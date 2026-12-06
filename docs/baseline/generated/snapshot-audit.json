@@ -1,0 +1,3401 @@
+{
+  "schema_version": 1,
+  "phase": "PHASE 00",
+  "base_commit": "33a516d88c0c4c1490ebc37a6491a1042535b9f9",
+  "git": {
+    "base_commit": "33a516d88c0c4c1490ebc37a6491a1042535b9f9",
+    "trees": {
+      "bin": {
+        "expected_tree_oid": "d093b1283675fd1eb9cb148aa58922b7a1f674b6",
+        "base_tree_oid": "d093b1283675fd1eb9cb148aa58922b7a1f674b6",
+        "head_tree_oid": "d093b1283675fd1eb9cb148aa58922b7a1f674b6",
+        "unchanged_since_base": true,
+        "dirty_paths": []
+      },
+      "resources": {
+        "expected_tree_oid": "cd5c1acc9369d13ce1c441bc9ef34ea8f696882e",
+        "base_tree_oid": "cd5c1acc9369d13ce1c441bc9ef34ea8f696882e",
+        "head_tree_oid": "cd5c1acc9369d13ce1c441bc9ef34ea8f696882e",
+        "unchanged_since_base": true,
+        "dirty_paths": []
+      },
+      "sources": {
+        "expected_tree_oid": "dcb27494980387d65af542bad6b44e75e67e0acc",
+        "base_tree_oid": "dcb27494980387d65af542bad6b44e75e67e0acc",
+        "head_tree_oid": "dcb27494980387d65af542bad6b44e75e67e0acc",
+        "unchanged_since_base": true,
+        "dirty_paths": []
+      }
+    },
+    "head": "33a516d88c0c4c1490ebc37a6491a1042535b9f9",
+    "is_descendant_of_base": true
+  },
+  "working_trees": {
+    "bin": {
+      "files": 1,
+      "bytes": 15921930,
+      "content_sha256": "0e72f9e65ef1c7e70e15b7cf800c39ebd859cb74d11ddc846f46b30177c14b93",
+      "matches_phase00_digest": true
+    },
+    "resources": {
+      "files": 3515,
+      "bytes": 30223087,
+      "content_sha256": "4e05fcaecb32dbf2942a3c70295b1c88b7be9fbfdd37b246736cc38d4a117019",
+      "matches_phase00_digest": true
+    },
+    "sources": {
+      "files": 7587,
+      "bytes": 46221796,
+      "content_sha256": "ef244a4a999637f986dc03b0f0c11733a18ef00ed33cd5f09472ff2aa1d1a6d0",
+      "matches_phase00_digest": true
+    }
+  },
+  "apk": {
+    "apk_size_bytes": 15921930,
+    "apk_sha256": "472eb568f6dc618dbfe8837d885888c98b7d25db8e775f0b87fabe5b61a6bb01",
+    "package": "com.google.android.music",
+    "version_code": "82611",
+    "version_name": "8.22.8261-1.P",
+    "min_sdk": "16",
+    "target_sdk": "28",
+    "compile_sdk": "29",
+    "signatures": {
+      "v1": true,
+      "v2": true,
+      "v3": true
+    },
+    "certificates": [
+      {
+        "subject": "Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US",
+        "issuer": "Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US",
+        "serial": "14042372374541250701",
+        "not_valid_before": "2008-08-21 23:13:34+00:00",
+        "not_valid_after": "2036-01-07 23:13:34+00:00",
+        "sha1": "38918a453d07199354f8b19af05ec6562ced5788",
+        "sha256": "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+        "md5": "cde9f6208d672b54b1dacc0b7029f5eb"
+      }
+    ],
+    "native_lib_entries": [],
+    "zip_entry_timestamps": [
+      [
+        2009,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "apk_non_dir_entries": 3112,
+    "resources_files": 3515,
+    "common_paths": 146,
+    "byte_identical_common": [
+      "META-INF/CERT.RSA",
+      "META-INF/services/com.fasterxml.jackson.core.JsonFactory",
+      "META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader",
+      "android-support-multidex.version.txt",
+      "assets/dial/certs/README",
+      "assets/dial/certs/sonos-root--ca-new.crt",
+      "assets/dial/certs/sonos-root-ca.crt",
+      "build-data.properties",
+      "classes.dex",
+      "classes2.dex",
+      "com/google/api/client/googleapis/google.jks",
+      "org/codehaus/jackson/impl/VERSION.txt"
+    ],
+    "crlf_normalized_only": [
+      "META-INF/CERT.SF",
+      "META-INF/MANIFEST.MF"
+    ],
+    "jadx_decoded_xml_common_count": 132,
+    "other_differing_common": [],
+    "apk_only_entries_count": 2966,
+    "jadx_only_entries_count": 3369,
+    "jadx_file_based_resources": 3094,
+    "jadx_file_based_resources_byte_identical_to_apk": 1741,
+    "non_xml_file_resources_missing_from_apk": [],
+    "arsc_public_entries": 7203,
+    "public_xml_entries": 7203,
+    "public_xml_vs_arsc_diff_keys": [
+      [
+        "drawable",
+        "$avd_hide_password__0"
+      ],
+      [
+        "drawable",
+        "$avd_hide_password__1"
+      ],
+      [
+        "drawable",
+        "$avd_hide_password__2"
+      ],
+      [
+        "drawable",
+        "$avd_show_password__0"
+      ],
+      [
+        "drawable",
+        "$avd_show_password__1"
+      ],
+      [
+        "drawable",
+        "$avd_show_password__2"
+      ],
+      [
+        "drawable",
+        "res_0x7f080000_avd_hide_password__0"
+      ],
+      [
+        "drawable",
+        "res_0x7f080001_avd_hide_password__1"
+      ],
+      [
+        "drawable",
+        "res_0x7f080002_avd_hide_password__2"
+      ],
+      [
+        "drawable",
+        "res_0x7f080003_avd_show_password__0"
+      ],
+      [
+        "drawable",
+        "res_0x7f080004_avd_show_password__1"
+      ],
+      [
+        "drawable",
+        "res_0x7f080005_avd_show_password__2"
+      ]
+    ]
+  },
+  "dex": {
+    "classes_by_dex": {
+      "classes.dex": 8615,
+      "classes2.dex": 8069
+    },
+    "methods_by_dex": {
+      "classes.dex": 65508,
+      "classes2.dex": 54241
+    },
+    "app_classes_by_dex": {
+      "classes.dex": 1216,
+      "classes2.dex": 3074
+    },
+    "total_classes": 16684,
+    "total_methods": 119749,
+    "total_app_classes": 4290
+  },
+  "java": {
+    "file_count": 7587,
+    "parse_ok": 7572,
+    "parse_fail": 15,
+    "syntax_errors": [
+      {
+        "path": "android/support/v4/widget/AutoSizeableTextView.java",
+        "description": "Expected '='",
+        "line": 9,
+        "token": "static",
+        "snippet": "static {"
+      },
+      {
+        "path": "android/support/v7/widget/ActionMenuView.java",
+        "description": "Expected expression",
+        "line": 139,
+        "token": "?",
+        "snippet": "?? r13;"
+      },
+      {
+        "path": "android/support/v7/widget/ActivityChooserView.java",
+        "description": "Expected expression",
+        "line": 82,
+        "token": "?",
+        "snippet": "?? r0 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;"
+      },
+      {
+        "path": "android/support/v7/widget/StaggeredGridLayoutManager.java",
+        "description": "Expected expression",
+        "line": 868,
+        "token": "?",
+        "snippet": "?? r9 = 0;"
+      },
+      {
+        "path": "com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java",
+        "description": "Expected type",
+        "line": 309,
+        "token": "protected",
+        "snippet": "protected final JsonToken _parseNegNumber() throws IOException {"
+      },
+      {
+        "path": "com/google/android/gms/ads/internal/overlay/zzy.java",
+        "description": "Expected catch/finally block",
+        "line": 268,
+        "token": "}",
+        "snippet": "} catch (IllegalStateException e2) {"
+      },
+      {
+        "path": "com/google/android/gms/internal/zzjb.java",
+        "description": "Expected expression",
+        "line": 23,
+        "token": "?",
+        "snippet": "?? zzjcVar = new zzjc(context, zzqcVar, zzawVar, zzeVar);"
+      },
+      {
+        "path": "com/google/android/gms/internal/zzqv.java",
+        "description": "Expected catch/finally block",
+        "line": 804,
+        "token": "}",
+        "snippet": "}"
+      },
+      {
+        "path": "com/google/android/music/store/MediaStoreImporter.java",
+        "description": "Expected expression",
+        "line": 803,
+        "token": "?",
+        "snippet": "?? playList = new PlayList();"
+      },
+      {
+        "path": "com/google/android/music/sync/common/AbstractSyncAdapter.java",
+        "description": "Expected catch/finally block",
+        "line": 325,
+        "token": "}",
+        "snippet": "}"
+      },
+      {
+        "path": "com/google/android/music/utils/MetajamLookupHelper.java",
+        "description": "Expected expression",
+        "line": 148,
+        "token": "?",
+        "snippet": "?? r1 = AlbumContract.getAudioInNautilusAlbumCount(this.mContext, metajamId, false) > 0 ? 1 : 0;"
+      },
+      {
+        "path": "com/google/api/client/util/Types.java",
+        "description": "Expected expression",
+        "line": 131,
+        "token": "?",
+        "snippet": "?? genericDeclaration = typeVariable.getGenericDeclaration();"
+      },
+      {
+        "path": "com/google/common/collect/Sets.java",
+        "description": "Expected expression",
+        "line": 143,
+        "token": "?",
+        "snippet": "?? r1 = (Object) sortedSet.last();"
+      },
+      {
+        "path": "com/google/protobuf/ByteString.java",
+        "description": "Expected expression",
+        "line": 60,
+        "token": "?",
+        "snippet": "?? iterator2 = former.iterator2();"
+      },
+      {
+        "path": "org/codehaus/jackson/impl/ReaderBasedParser.java",
+        "description": "Expected type",
+        "line": 551,
+        "token": "private",
+        "snippet": "private final JsonToken parseNumberText2(boolean z) throws IOException, JsonParseException {"
+      }
+    ],
+    "declared_types_including_nested": 13702,
+    "stub_total": 330,
+    "stub_files": 230,
+    "app_stub_total": 89,
+    "stub_dex_resolved": 329,
+    "stub_dex_concrete_code": 319,
+    "app_stubs": [
+      {
+        "path": "com/google/android/music/Feature.java",
+        "signature": "com.google.android.music.Feature.isTopChartsAndNewReleasesEnabled(android.content.Context):boolean",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.Feature",
+          "instructions": 43,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ads/AudioAdPlayerController.java",
+        "signature": "com.google.android.music.ads.AudioAdPlayerController.AnonymousClass3.getCurrentCompanion():com.google.ads.interactivemedia.v3.impl.data.CompanionData",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.ads.AudioAdPlayerController$3",
+          "instructions": 33,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/art/ArtDescriptorHandler.java",
+        "signature": "com.google.android.music.art.ArtDescriptorHandler.addArtBySuggestedMixId(com.google.android.music.art.ArtRequest, long):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.art.ArtDescriptorHandler",
+          "instructions": 34,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/autocache/DailyWindow.java",
+        "signature": "com.google.android.music.autocache.DailyWindow.getTriggerTime(long):long",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.autocache.DailyWindow",
+          "instructions": 66,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/browse/BrowserUtil.java",
+        "signature": "com.google.android.music.browse.BrowserUtil.addAutoPlaylistItems(com.google.android.music.utils.ColumnIndexableCursor, java.util.List, com.google.android.music.browse.BrowserUtil$Options):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.browse.BrowserUtil",
+          "instructions": 109,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/browse/EntityBrowserSource.java",
+        "signature": "com.google.android.music.browse.EntityBrowserSource.createMediaIdFromEntity(android.content.Context, com.google.play.music.entitybrowser.v1.Entity, com.google.android.music.store.TagNormalizer):com.google.android.music.browse.BrowserUtil$InternalMediaItem",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.browse.EntityBrowserSource",
+          "instructions": 226,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/browse/InnerjamToMediaItemMapper.java",
+        "signature": "com.google.android.music.browse.InnerjamToMediaItemMapper.getInnerjamHomePageMediaItems(android.content.Context, com.google.android.music.provider.repositories.AdaptiveHomeContentProviderRepository, android.net.Uri):java.util.List",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.browse.InnerjamToMediaItemMapper",
+          "instructions": 244,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/cache/DiskCache.java",
+        "signature": "com.google.android.music.cache.DiskCache.putString(java.lang.String, java.lang.String, long):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.cache.Cache",
+          "instructions": 0,
+          "has_code": false,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/cache/DiskCache.java",
+        "signature": "com.google.android.music.cache.DiskCache.putProtoLite(java.lang.String, com.google.protobuf.MessageLite, long):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.cache.Cache",
+          "instructions": 0,
+          "has_code": false,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/cloudclient/AdaptiveHomeCloudRepository.java",
+        "signature": "com.google.android.music.cloudclient.AdaptiveHomeCloudRepository.getHome(com.google.internal.play.music.context.v1.ClientContextV1Proto$ClientType, boolean, com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient$PlaylogMusicClientExtension$InnerjamRequestTriggerInfo$TriggerType):com.google.android.music.cloudclient.VersionedResponse",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.cloudclient.AdaptiveHomeCloudRepository",
+          "instructions": 68,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/cloudclient/MusicRequest.java",
+        "signature": "com.google.android.music.cloudclient.MusicRequest.prepareRedirectRequestAndUpdateCookies(org.apache.http.HttpResponse, java.util.List):org.apache.http.client.methods.HttpGet",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.cloudclient.MusicRequest",
+          "instructions": 105,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/cloudclient/SyncQueueRequest.java",
+        "signature": "com.google.android.music.cloudclient.SyncQueueRequest.onSuccess(com.google.android.music.cloudclient.SyncCloudQueueResponseJson):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.cloudclient.SyncQueueRequest",
+          "instructions": 379,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/cloudclient/Throttler.java",
+        "signature": "com.google.android.music.cloudclient.Throttler.isAllowed(java.lang.String):boolean",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.cloudclient.Throttler",
+          "instructions": 39,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/config/sync/ConfigSyncHelper.java",
+        "signature": "com.google.android.music.config.sync.ConfigSyncHelper.processConfigResult(android.content.Context, com.google.android.music.preferences.MusicPreferences, com.google.android.music.sync.api.MusicApiClient$GetResult):com.google.android.music.config.sync.SyncConfigResult",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.config.sync.ConfigSyncHelper",
+          "instructions": 382,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/content/ContentFiltersManager.java",
+        "signature": "com.google.android.music.content.ContentFiltersManager.AnonymousClass2.onServiceConnected(android.content.ComponentName, android.os.IBinder):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.content.ContentFiltersManager$2",
+          "instructions": 66,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/dial/DialDevice.java",
+        "signature": "com.google.android.music.dial.DialDevice.AnonymousClass9.onResultReceived(com.google.android.music.dial.model.GenericDialEvent):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.dial.DialDevice$8",
+          "instructions": 58,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/dial/GenericDialEventFactory.java",
+        "signature": "com.google.android.music.dial.GenericDialEventFactory.fromString(java.lang.String):com.google.android.music.dial.model.GenericDialEvent",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.dial.GenericDialEventFactory",
+          "instructions": 193,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/dial/WebSocket.java",
+        "signature": "com.google.android.music.dial.WebSocket.readMessages():boolean",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.dial.WebSocket",
+          "instructions": 310,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/dial/WebSocket.java",
+        "signature": "com.google.android.music.dial.WebSocket.doTeardown(int):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.dial.WebSocket",
+          "instructions": 56,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/dial/WebSocket.java",
+        "signature": "com.google.android.music.dial.WebSocket.getSSLInterestSet():int",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.dial.WebSocket",
+          "instructions": 39,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/download/MplayHandler.java",
+        "signature": "com.google.android.music.download.MplayHandler.downloadTo(java.io.OutputStream):void",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.download.MplayHandler",
+          "instructions": 261,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/download/MplayHandler.java",
+        "signature": "com.google.android.music.download.MplayHandler.getDownloadStream(java.lang.String):java.io.InputStream",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.download.MplayHandler",
+          "instructions": 1201,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/download/cache/BaseCacheManager.java",
+        "signature": "com.google.android.music.download.cache.BaseCacheManager.getTempFileLocation(com.google.android.music.download.ContentIdentifier, int, long, int, com.google.android.music.download.cache.CacheStrategy):com.google.android.music.download.cache.FileLocation",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.download.cache.BaseCacheManager",
+          "instructions": 103,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/download/cache/BaseCacheManager.java",
+        "signature": "com.google.android.music.download.cache.BaseCacheManager.storeInCache(com.google.android.music.download.DownloadRequest, com.google.android.music.download.DownloadProgress):java.lang.String",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.download.cache.BaseCacheManager",
+          "instructions": 297,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/download/cache/CacheUtils.java",
+        "signature": "com.google.android.music.download.cache.CacheUtils.ArtworkPathResolver.resolveArtworkPath(java.lang.String, int):java.io.File",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.download.cache.CacheUtils$ArtworkPathResolver",
+          "instructions": 29,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/download/keepon/Keepon2Worker.java",
+        "signature": "com.google.android.music.download.keepon.Keepon2Worker.handleProgress(com.google.android.music.download.TrackDownloadProgress):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.download.keepon.Keepon2Worker",
+          "instructions": 105,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/download/stream2/StreamRequestHandler.java",
+        "signature": "com.google.android.music.download.stream2.StreamRequestHandler.handle(org.apache.http.HttpRequest, org.apache.http.HttpResponse, org.apache.http.protocol.HttpContext):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.download.stream2.StreamRequestHandler",
+          "instructions": 215,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/download/stream2/StreamingContent.java",
+        "signature": "com.google.android.music.download.stream2.StreamingContent.waitForContentType():void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.download.stream2.StreamingContent",
+          "instructions": 55,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/eventlog/GoogleTagManagerClient.java",
+        "signature": "com.google.android.music.eventlog.GoogleTagManagerClient.getIntValue(java.lang.String, java.lang.Object):com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient$PlaylogMusicClientExtension$Container$ContainerType",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.eventlog.GoogleTagManagerClient",
+          "instructions": 39,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/keepon/database/KeepOnTableHelper.java",
+        "signature": "com.google.android.music.keepon.database.KeepOnTableHelper.exists(com.google.android.music.store.DatabaseWrapper, com.google.android.music.activitymanagement.KeepOnManager$Item):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.keepon.database.KeepOnTableHelper",
+          "instructions": 40,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/mix/PlayQueueFeeder.java",
+        "signature": "com.google.android.music.mix.PlayQueueFeeder.requestContentSync(com.google.android.music.mix.MixDescriptor, java.util.List, boolean, boolean, boolean):com.google.android.music.mix.PlayQueueFeeder$FeedResult",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.mix.PlayQueueFeeder",
+          "instructions": 266,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/mix/PlayQueueFeeder.java",
+        "signature": "com.google.android.music.mix.PlayQueueFeeder.resetWoodstockRadioSync(android.content.Context, com.google.android.music.mix.WoodstockManager, com.google.android.music.mix.MixDescriptor, java.util.List, int, boolean, boolean):com.google.android.music.mix.PlayQueueFeeder$RadioFeedResult",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.mix.PlayQueueFeeder",
+          "instructions": 347,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/mix/PlayQueueFeeder.java",
+        "signature": "com.google.android.music.mix.PlayQueueFeeder.handleMoreContent(com.google.android.music.mix.MixDescriptor, java.util.List, boolean, boolean, boolean, com.google.android.music.mix.PlayQueueFeeder$Listener):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.mix.PlayQueueFeeder",
+          "instructions": 261,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/mix/WoodstockManager.java",
+        "signature": "com.google.android.music.mix.WoodstockManager.attemptSkip(java.lang.String, java.lang.String, long, com.google.android.music.store.ContainerDescriptor, boolean):int",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.mix.WoodstockManager",
+          "instructions": 161,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/playback2/MediaSessionCallback.java",
+        "signature": "com.google.android.music.playback2.MediaSessionCallback.lambda$playSongListOrMixDescriptor$0$MediaSessionCallback(com.google.android.music.medialist.SongList, com.google.android.music.mix.MixDescriptor, boolean):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.playback2.MediaSessionCallback",
+          "instructions": 2,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/playback2/MusicPlaybackService.java",
+        "signature": "com.google.android.music.playback2.MusicPlaybackService.AnonymousClass11.onReceive(android.content.Context, android.content.Intent):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.playback2.MusicPlaybackService$11",
+          "instructions": 132,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/playback2/remote/cast/CastRemotePlaybackClient2.java",
+        "signature": "com.google.android.music.playback2.remote.cast.CastRemotePlaybackClient2.handleLoadCloudQueue(com.google.android.music.playback2.players.PlayContext, boolean, boolean, java.lang.String, boolean):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.playback2.remote.cast.CastRemotePlaybackClient2",
+          "instructions": 277,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/playback2/remote/cast/CastRemotePlaybackClient2.java",
+        "signature": "com.google.android.music.playback2.remote.cast.CastRemotePlaybackClient2.processIdleOnErrorStatusUpdate(org.json.JSONObject):com.google.android.music.cast.CastUtilsV2$PlaybackErrorInfo",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.playback2.remote.cast.CastRemotePlaybackClient2",
+          "instructions": 128,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/provider/framework/utils/ParcelFileDescriptorFactory.java",
+        "signature": "com.google.android.music.provider.framework.utils.ParcelFileDescriptorFactory.newForBytes(byte[]):android.os.ParcelFileDescriptor",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.provider.framework.utils.ParcelFileDescriptorFactory",
+          "instructions": 30,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/search/ClusteredSearchHelper.java",
+        "signature": "com.google.android.music.search.ClusteredSearchHelper.query():com.google.android.music.search.SearchCursor",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.search.ClusteredSearchHelper",
+          "instructions": 52,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/ActivityEventsUtils.java",
+        "signature": "com.google.android.music.store.ActivityEventsUtils.getActivityEvents(com.google.android.music.store.DatabaseWrapper, java.lang.String, java.util.List):java.util.List",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.ActivityEventsUtils",
+          "instructions": 439,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/ArtistDelegatedContentProvider.java",
+        "signature": "com.google.android.music.store.ArtistDelegatedContentProvider.getArtistByIdCursor(com.google.android.music.store.MusicContentQuery, com.google.android.music.store.MusicContentQueryState):android.database.Cursor",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.ArtistDelegatedContentProvider",
+          "instructions": 105,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/AutoPlaylistCursorFactory.java",
+        "signature": "com.google.android.music.store.AutoPlaylistCursorFactory.createRow(com.google.android.music.store.Store, java.lang.String[], long):java.util.ArrayList",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.AutoPlaylistCursorFactory",
+          "instructions": 256,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/BasePlayQueue.java",
+        "signature": "com.google.android.music.store.BasePlayQueue.playNext(com.google.android.music.store.ContainerDescriptor, android.database.Cursor, boolean, int, android.os.Bundle):com.google.android.music.store.PlayQueueAddResult",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.BasePlayQueue",
+          "instructions": 299,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/CloudQueuePlayQueue.java",
+        "signature": "com.google.android.music.store.CloudQueuePlayQueue.applyDiffsFromCloudQueue(com.google.android.music.store.DatabaseWrapper, long, java.util.List, java.util.Map, java.util.Map, java.util.List, java.lang.String, boolean, boolean, java.util.Map):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.CloudQueuePlayQueue",
+          "instructions": 352,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/DownloadQueueContentProviderHelper.java",
+        "signature": "com.google.android.music.store.DownloadQueueContentProviderHelper.getDownloadQueueMusicContent(android.content.Context, com.google.android.music.store.Store, java.lang.String[], android.os.CancellationSignal):android.database.Cursor",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.DownloadQueueContentProviderHelper",
+          "instructions": 151,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/Filters.java",
+        "signature": "com.google.android.music.store.Filters.getMusicFilterIndex(android.content.Context, boolean, boolean):int",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.Filters",
+          "instructions": 37,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MainstageContentProviderHelper.java",
+        "signature": "com.google.android.music.store.MainstageContentProviderHelper.queryRecent(android.content.Context, android.net.Uri, java.lang.String[], com.google.android.music.store.Store, int):android.database.Cursor",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MainstageContentProviderHelper",
+          "instructions": 187,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MediaStoreImportHelper.java",
+        "signature": "com.google.android.music.store.MediaStoreImportHelper.AnonymousClass2.run():void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MediaStoreImportHelper$1",
+          "instructions": 25,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MediaStoreImportHelper.java",
+        "signature": "com.google.android.music.store.MediaStoreImportHelper.Receiver.onBroadcastReceived(android.content.Context, android.content.Intent):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MediaStoreImportHelper$Receiver",
+          "instructions": 88,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MediaStoreImporter.java",
+        "signature": "com.google.android.music.store.MediaStoreImporter.importAudioFiles(android.database.Cursor):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MediaStoreImporter",
+          "instructions": 381,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MediaStoreImporter.java",
+        "signature": "com.google.android.music.store.MediaStoreImporter.removeDeletedAudioFiles():void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MediaStoreImporter",
+          "instructions": 83,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MediaStoreImporter.java",
+        "signature": "com.google.android.music.store.MediaStoreImporter.setLocalMusicAlbumArtistBasedOnRemoteDup(android.content.Context):int",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MediaStoreImporter",
+          "instructions": 150,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MusicContentProvider.java",
+        "signature": "com.google.android.music.store.MusicContentProvider.query(com.google.android.music.store.MusicContentQuery, com.google.android.music.store.MusicContentQueryState):android.database.Cursor",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MusicContentProvider",
+          "instructions": 3450,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MusicContentProvider.java",
+        "signature": "com.google.android.music.store.MusicContentProvider.handleSetAccount(android.net.Uri, android.content.ContentValues):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MusicContentProvider",
+          "instructions": 212,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MusicFile.java",
+        "signature": "com.google.android.music.store.MusicFile.deleteAndGetLocalCacheFilepath(android.content.Context, com.google.android.music.store.DatabaseWrapper, int, java.lang.String):java.lang.String",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MusicFile",
+          "instructions": 74,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/MusicFileDatabaseRepository.java",
+        "signature": "com.google.android.music.store.MusicFileDatabaseRepository.hasRemoteSongs(int):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.MusicFileDatabaseRepository",
+          "instructions": 21,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/PlaylistContentProviderHelper.java",
+        "signature": "com.google.android.music.store.PlaylistContentProviderHelper.query(android.net.Uri, int, java.lang.String[]):android.database.Cursor",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.PlaylistContentProviderHelper",
+          "instructions": 109,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/PodcastContentProviderHelper.java",
+        "signature": "com.google.android.music.store.PodcastContentProviderHelper.insertEpisodes(com.google.android.music.store.Store, java.lang.String):android.net.Uri",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.PodcastContentProviderHelper",
+          "instructions": 70,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/RecentItemsManager.java",
+        "signature": "com.google.android.music.store.RecentItemsManager.addRecentlyPlayedRadio(com.google.android.music.store.DatabaseWrapper):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.RecentItemsManager",
+          "instructions": 120,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/RecentItemsManager.java",
+        "signature": "com.google.android.music.store.RecentItemsManager.addRecentlyAddedAlbums(com.google.android.music.store.DatabaseWrapper):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.RecentItemsManager",
+          "instructions": 169,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/SearchManagerHandler.java",
+        "signature": "com.google.android.music.store.SearchManagerHandler.getMixedResultsCursor(android.content.Context, java.lang.String, java.lang.String):android.database.Cursor",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.SearchManagerHandler",
+          "instructions": 363,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/SoundSearchPlaylistHelper.java",
+        "signature": "com.google.android.music.store.SoundSearchPlaylistHelper.getSoundSearchPlaylistEntries(android.content.Context):java.util.List",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.SoundSearchPlaylistHelper",
+          "instructions": 76,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/Store.java",
+        "signature": "com.google.android.music.store.Store.getAutoPlayIsAllLocal(long):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.Store",
+          "instructions": 87,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/Store.java",
+        "signature": "com.google.android.music.store.Store.updateCachedFileLocation(com.google.android.music.download.ContentIdentifier, java.lang.String, int, long, int, java.util.UUID, int, int):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.Store",
+          "instructions": 336,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/Store.java",
+        "signature": "com.google.android.music.store.Store.deleteAllMatchingLocalMusicFiles(long):int",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.Store",
+          "instructions": 100,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/Store.java",
+        "signature": "com.google.android.music.store.Store.deleteFromMediaStore(android.content.Context, long):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.Store",
+          "instructions": 94,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/Store.java",
+        "signature": "com.google.android.music.store.Store.tryToInsertOrUpdateExternalSongs(com.google.android.music.store.DatabaseWrapper, int, java.util.List, boolean):java.util.List",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.Store",
+          "instructions": 261,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/Store.java",
+        "signature": "com.google.android.music.store.Store.replaceSuggestedSeeds(com.google.android.music.store.DatabaseWrapper, int, java.lang.String[]):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.Store",
+          "instructions": 171,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/store/Store.java",
+        "signature": "com.google.android.music.store.Store.removeOrphanedSuggestedMixes(com.google.android.music.store.DatabaseWrapper):int",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.store.Store",
+          "instructions": 83,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/api/MusicApiClientImpl.java",
+        "signature": "com.google.android.music.sync.api.MusicApiClientImpl.createAndExecuteMethod(com.google.android.music.sync.api.MusicApiClientImpl$HttpRequestCreator, android.accounts.Account, java.lang.String):com.google.android.music.sync.api.MusicApiClientImpl$MethodExecutionResult",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.api.MusicApiClientImpl",
+          "instructions": 392,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/common/AbstractSyncAdapter.java",
+        "signature": "com.google.android.music.sync.common.AbstractSyncAdapter.upload(android.content.SyncResult, java.util.HashMap):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.common.AbstractSyncAdapter",
+          "instructions": 83,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/common/DownstreamMerger.java",
+        "signature": "com.google.android.music.sync.common.DownstreamMerger.call():java.lang.Void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.common.DownstreamMerger",
+          "instructions": 101,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/common/DownstreamReader.java",
+        "signature": "com.google.android.music.sync.common.DownstreamReader.call():java.lang.Void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.common.DownstreamReader",
+          "instructions": 83,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/common/UpstreamReader.java",
+        "signature": "com.google.android.music.sync.common.UpstreamReader.call():java.lang.Void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.common.UpstreamReader",
+          "instructions": 39,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/google/MusicSyncAdapter.java",
+        "signature": "com.google.android.music.sync.google.MusicSyncAdapter.fetchDataFromServer(android.accounts.Account, com.google.android.music.sync.common.AbstractSyncAdapter$DownstreamFetchQueue, java.util.HashMap):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.google.MusicSyncAdapter",
+          "instructions": 513,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/google/MusicUpstreamReader.java",
+        "signature": "com.google.android.music.sync.google.MusicUpstreamReader.fillQueueWithPlaylistTombstones():int",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.google.MusicUpstreamReader",
+          "instructions": 44,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/google/MusicUpstreamReader.java",
+        "signature": "com.google.android.music.sync.google.MusicUpstreamReader.fillQueueWithEntryTombstones():int",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.google.MusicUpstreamReader",
+          "instructions": 43,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/google/MusicUpstreamReader.java",
+        "signature": "com.google.android.music.sync.google.MusicUpstreamReader.fillQueueWithPlaylistChanges():int",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.sync.google.MusicUpstreamReader",
+          "instructions": 55,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/sync/google/model/MagicPlaylistRequest.java",
+        "signature": "com.google.android.music.sync.google.model.MagicPlaylistRequest.isValid():boolean",
+        "dex_match": {
+          "dex": "classes.dex",
+          "dex_class": "com.google.android.music.sync.google.model.MagicPlaylistRequest",
+          "instructions": 39,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ui/BaseActivity.java",
+        "signature": "com.google.android.music.ui.BaseActivity.onCreateDialog(int, android.os.Bundle):android.app.Dialog",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.ui.BaseActivity",
+          "instructions": 38,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ui/ModifyPlaylistFragment.java",
+        "signature": "com.google.android.music.ui.ModifyPlaylistFragment.handleEdit():void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.ui.ModifyPlaylistFragment",
+          "instructions": 48,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ui/cardlib/layout/PlayCardViewSmall.java",
+        "signature": "com.google.android.music.ui.cardlib.layout.PlayCardViewSmall.onLayout(boolean, int, int, int, int):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.ui.cardlib.layout.PlayCardView",
+          "instructions": 63,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ui/common/ExpandingScrollView.java",
+        "signature": "com.google.android.music.ui.common.ExpandingScrollView.onTouchEvent(android.view.MotionEvent):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.ui.common.ExpandingScrollView",
+          "instructions": 155,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ui/common/ScrollableViewGroup.java",
+        "signature": "com.google.android.music.ui.common.ScrollableViewGroup.onTouchEvent(android.view.MotionEvent):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.ui.common.ScrollableViewGroup",
+          "instructions": 50,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ui/url/MediaStoreContentUriAction.java",
+        "signature": "com.google.android.music.ui.url.MediaStoreContentUriAction.findLocalIdBySourceId(android.content.Context, android.net.Uri, java.lang.String, java.lang.String, java.lang.String):long",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.ui.url.MediaStoreContentUriAction",
+          "instructions": 105,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ui/url/ThumbsUpAction.java",
+        "signature": "com.google.android.music.ui.url.ThumbsUpAction.lambda$run$0$ThumbsUpAction(com.google.android.music.ui.url.MusicUrlActionContext, java.lang.String):void",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.ui.url.ThumbsUpAction",
+          "instructions": 99,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/ui/utils/ViewUtils.java",
+        "signature": "com.google.android.music.ui.utils.ViewUtils.getPlayCardFromChildView(android.view.View):com.google.android.music.ui.cardlib.layout.PlayCardView",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.ui.utils.ViewUtils",
+          "instructions": 28,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      },
+      {
+        "path": "com/google/android/music/utils/IOUtils.java",
+        "signature": "com.google.android.music.utils.IOUtils.isWritableDirectory(java.io.File):boolean",
+        "dex_match": {
+          "dex": "classes2.dex",
+          "dex_class": "com.google.android.music.utils.IOUtils",
+          "instructions": 64,
+          "has_code": true,
+          "erased_return_bridge": false
+        }
+      }
+    ],
+    "jadx_warn_counts": {
+      "Removed duplicated region for block": 458,
+      "Code restructure failed": 456,
+      "Can't rename method to resolve collision": 417,
+      "Multi-variable type inference failed": 161,
+      "Type inference failed for": 161,
+      "Can't fix incorrect switch cases order, some code will duplicate": 34,
+      "'super' call moved to the top of the method (can break code semantics)": 30,
+      "Illegal instructions before constructor call": 23,
+      "Unsupported multi-entry loop pattern (BACK_EDGE": 8,
+      "Can't wrap try/catch for region": 7,
+      "Incorrect types in method signature": 5,
+      "Not initialized variable reg": 3,
+      "Finally extract failed": 2,
+      "'this' call moved to the top of the method (can break code semantics)": 1
+    },
+    "jadx_rename_reasons": {
+      "invalid class name": 663,
+      "collision with root package name": 161,
+      "collision with other inner class name": 157,
+      "avoid collision after fix types in other method": 2,
+      "invalid class name and collision with other inner class name": 1,
+      "not valid java name": 1
+    },
+    "import_collisions_count": 87,
+    "import_collisions": [
+      {
+        "path": "android/support/v4/app/ActivityCompat.java",
+        "import": "android.support.v4.app.SharedElementCallback",
+        "conflict": "android.app.SharedElementCallback"
+      },
+      {
+        "path": "android/support/v4/app/Person.java",
+        "import": "android.app.Person",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "android/support/v4/app/RemoteInput.java",
+        "import": "android.app.RemoteInput",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "android/support/v4/media/MediaSessionManager.java",
+        "import": "android.media.session.MediaSessionManager",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "android/support/v4/media/app/NotificationCompat.java",
+        "import": "android.support.v4.app.NotificationCompat",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "android/support/v7/app/AppCompatDelegateImpl.java",
+        "import": "android.view.ActionMode",
+        "conflict": "android.support.v7.view.ActionMode"
+      },
+      {
+        "path": "android/support/v7/view/SupportActionModeWrapper.java",
+        "import": "android.view.ActionMode",
+        "conflict": "android.support.v7.view.ActionMode"
+      },
+      {
+        "path": "android/support/v7/view/menu/MenuItemWrapperICS.java",
+        "import": "android.view.ActionProvider",
+        "conflict": "android.support.v4.view.ActionProvider"
+      },
+      {
+        "path": "com/google/ads/interactivemedia/v3/impl/a.java",
+        "import": "com.google.ads.interactivemedia.v3.impl.data.a",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/ads/interactivemedia/v3/impl/data/g.java",
+        "import": "com.google.ads.interactivemedia.v3.impl.g",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/ads/interactivemedia/v3/impl/data/i.java",
+        "import": "com.google.ads.interactivemedia.v3.impl.g",
+        "conflict": "com.google.ads.interactivemedia.v3.impl.data.g"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/Common.java",
+        "import": "com.google.wireless.android.finsky.proto2api.Common",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/DocDetails.java",
+        "import": "com.google.wireless.android.finsky.dfe.proto2api.DocDetails",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/DocV2.java",
+        "import": "com.google.wireless.android.finsky.dfe.proto2api.DocDetails",
+        "conflict": "com.google.android.finsky.protos.nano.DocDetails"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/DocV2.java",
+        "import": "com.google.wireless.android.finsky.proto2api.Common",
+        "conflict": "com.google.android.finsky.protos.nano.Common"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/FilterRules.java",
+        "import": "com.google.wireless.android.finsky.proto2api.FilterRules",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/PromotionCampaignStep.java",
+        "import": "com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignStep",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/ResolveLink.java",
+        "import": "com.google.wireless.android.finsky.dfe.proto2api.ResolveLink",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/SearchSuggest.java",
+        "import": "com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/SubscriptionAction.java",
+        "import": "com.google.wireless.android.finsky.dfe.proto2api.SubscriptionAction",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/SubscriptionSummaryContainer.java",
+        "import": "com.google.wireless.android.finsky.dfe.proto2api.SubscriptionSummaryContainer",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/TextLine.java",
+        "import": "com.google.wireless.android.finsky.dfe.proto2api.TextLine",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/UserSettingDirtyData.java",
+        "import": "com.google.wireless.android.finsky.proto2api.UserSettingDirtyData",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/finsky/protos/nano/WatchAction.java",
+        "import": "com.google.wireless.android.finsky.dfe.video.proto2api.WatchAction",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/ads/internal/overlay/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/analytics/zzf.java",
+        "import": "com.google.android.gms.analytics.zzf",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/analytics/zzg.java",
+        "import": "com.google.android.gms.analytics.zzg",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/appdatasearch/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/appinvite/model/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/auth/api/credentials/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/auth/api/proxy/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/auth/api/signin/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/auth/firstparty/dataservice/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/auth/firstparty/delegate/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/auth/firstparty/shared/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/auth/frp/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/auth/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/cast/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/common/images/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/common/server/response/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/common/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/feedback/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/herrevad/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/internal/zzcfz.java",
+        "import": "com.google.android.gms.internal.zzcfz",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/location/places/internal/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/location/places/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/location/reporting/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/location/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/maps/model/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/maps/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/people/model/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/plus/service/v2whitelisted/models/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/search/corpora/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/search/global/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/search/ime/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/search/nativeapi/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/search/queries/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/tagmanager/zzak.java",
+        "import": "com.google.android.gms.internal.zzak",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/udc/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/gms/wearable/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/libraries/performance/primes/CrashMetricService.java",
+        "import": "com.google.android.libraries.performance.primes.CrashMetricService",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/libraries/performance/primes/PrimesExecutors.java",
+        "import": "com.google.android.libraries.performance.primes.PrimesExecutors",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/libraries/performance/primes/flags/PrimesShutdown.java",
+        "import": "com.google.android.libraries.performance.primes.flags.PrimesShutdown",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/material/snackbar/BaseTransientBottomBar.java",
+        "import": "com.google.android.material.snackbar.BaseTransientBottomBar",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/music/ads/AudioAdsLatencyLogger.java",
+        "import": "com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient",
+        "conflict": "com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient"
+      },
+      {
+        "path": "com/google/android/music/cast/CastSenderEventInfoBuilder.java",
+        "import": "com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient",
+        "conflict": "com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient"
+      },
+      {
+        "path": "com/google/android/music/eventlog/MusicEventLogger.java",
+        "import": "com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient",
+        "conflict": "com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient"
+      },
+      {
+        "path": "com/google/android/music/playback2/NotificationManager.java",
+        "import": "android.support.v4.media.app.NotificationCompat",
+        "conflict": "android.support.v4.app.NotificationCompat"
+      },
+      {
+        "path": "com/google/android/music/settings/RecommendationHistoryManager.java",
+        "import": "com.google.android.music.settings.RecommendationHistoryManager",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/play/analytics/MetalogHelper.java",
+        "import": "com.google.wireless.android.play.logging.proto.Metalog",
+        "conflict": "com.google.android.play.analytics.nano.Metalog"
+      },
+      {
+        "path": "com/google/android/play/analytics/PlayEventLogger.java",
+        "import": "com.google.wireless.android.play.logging.proto.PlayLoggingClient",
+        "conflict": "com.google.android.play.analytics.nano.PlayLoggingClient"
+      },
+      {
+        "path": "com/google/android/play/analytics/nano/Metalog.java",
+        "import": "com.google.wireless.android.play.logging.proto.Metalog",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/play/analytics/nano/PlayLoggingClient.java",
+        "import": "com.google.wireless.android.play.logging.proto.PlayLoggingClient",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/play/image/BasicBitmapLoader.java",
+        "import": "com.google.android.play.image.BasicBitmapLoader",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/android/volley/ok/GoogleOkHttpStack.java",
+        "import": "com.squareup.okhttp.Request",
+        "conflict": "com.android.volley.Request"
+      },
+      {
+        "path": "com/google/common/flogger/GoogleLoggingApi.java",
+        "import": "com.google.common.flogger.GoogleLoggingApi",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/common/flogger/LoggingApi.java",
+        "import": "com.google.common.flogger.LoggingApi",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/firebase/appindexing/builders/IndexableBuilder.java",
+        "import": "com.google.firebase.appindexing.builders.IndexableBuilder",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/firebase/appindexing/internal/zzb.java",
+        "import": "com.google.android.gms.common.internal.safeparcel.zzb",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/protobuf/AbstractMessageLite.java",
+        "import": "com.google.protobuf.AbstractMessageLite",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/protobuf/GeneratedMessageLite.java",
+        "import": "com.google.protobuf.GeneratedMessageLite",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/protobuf/nano/ExtendableMessageNano.java",
+        "import": "com.google.protobuf.nano.ExtendableMessageNano",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/google/wireless/android/finsky/dfe/billing/nano/PurchaseHistoryDetails.java",
+        "import": "com.google.wireless.android.finsky.proto2api.Common",
+        "conflict": "com.google.android.finsky.protos.nano.Common"
+      },
+      {
+        "path": "com/google/wireless/android/skyjam/proto/log/client/nano/MusicClientEvent.java",
+        "import": "com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient",
+        "conflict": "com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient"
+      },
+      {
+        "path": "com/google/wireless/android/skyjam/proto/log/client/nano/PlayMusicLogClient.java",
+        "import": "com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient",
+        "conflict": "top-level type in same file"
+      },
+      {
+        "path": "com/squareup/okhttp/internal/http/AuthenticatorAdapter.java",
+        "import": "java.net.Authenticator",
+        "conflict": "com.squareup.okhttp.Authenticator"
+      },
+      {
+        "path": "org/junit/runners/model/FrameworkMember.java",
+        "import": "org.junit.runners.model.FrameworkMember",
+        "conflict": "top-level type in same file"
+      }
+    ],
+    "unresolved_imports": {
+      "android.content.pm.IPackageStatsObserver": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/libraries/performance/primes/metriccapture/PackageStatsCapture.java"
+        ]
+      },
+      "android.net.http.AndroidHttpClient": {
+        "count": 5,
+        "example_files": [
+          "com/android/volley/toolbox/Volley.java",
+          "com/google/android/gms/internal/zzad.java",
+          "com/google/android/music/cloudclient/MusicCloudImpl.java",
+          "com/google/android/music/download/TrackDownloadTask.java",
+          "com/google/android/music/sync/api/MusicApiClientImpl.java"
+        ]
+      },
+      "android.support.v4.widget.AutoSizeableTextView": {
+        "count": 3,
+        "example_files": [
+          "android/support/v7/widget/AppCompatButton.java",
+          "android/support/v7/widget/AppCompatTextHelper.java",
+          "android/support/v7/widget/AppCompatTextView.java"
+        ]
+      },
+      "android.support.v7.widget.ActionMenuView": {
+        "count": 4,
+        "example_files": [
+          "android/support/v7/view/menu/ActionMenuItemView.java",
+          "android/support/v7/widget/ActionMenuPresenter.java",
+          "android/support/v7/widget/Toolbar.java",
+          "com/google/android/material/bottomappbar/BottomAppBar.java"
+        ]
+      },
+      "android.support.v7.widget.StaggeredGridLayoutManager": {
+        "count": 4,
+        "example_files": [
+          "com/google/android/music/ui/MaterialMainstageFragment.java",
+          "com/google/android/music/ui/adaptivehome/AdaptiveHomeFragment.java",
+          "com/google/android/music/ui/adaptivehome/AdaptiveHomeItemAdapter.java",
+          "com/google/android/music/ui/adaptivehome/AdaptiveHomeModuleFragment.java"
+        ]
+      },
+      "com.fasterxml.jackson.core.json.ReaderBasedJsonParser": {
+        "count": 1,
+        "example_files": [
+          "com/fasterxml/jackson/core/JsonFactory.java"
+        ]
+      },
+      "com.google.android.music.store.MediaStoreImporter": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/sync/google/MusicSyncAdapter.java"
+        ]
+      },
+      "com.google.android.music.sync.common.AbstractSyncAdapter": {
+        "count": 9,
+        "example_files": [
+          "com/google/android/music/sync/common/DownstreamMerger.java",
+          "com/google/android/music/sync/common/DownstreamReader.java",
+          "com/google/android/music/sync/common/UpstreamReader.java",
+          "com/google/android/music/sync/common/UpstreamSender.java",
+          "com/google/android/music/sync/google/MusicDownstreamMerger.java"
+        ]
+      },
+      "com.google.android.music.utils.MetajamLookupHelper": {
+        "count": 4,
+        "example_files": [
+          "com/google/android/music/deeplink/AbstractMetajamPlayUrlAction.java",
+          "com/google/android/music/ui/AppNavigationMetajamHelper.java",
+          "com/google/android/music/ui/url/AddToPlaylistAction.java",
+          "com/google/android/music/utils/AutoValue_MetajamLookupHelper_Result.java"
+        ]
+      },
+      "com.google.api.client.util.Types": {
+        "count": 2,
+        "example_files": [
+          "com/google/api/client/json/JsonGenerator.java",
+          "com/google/api/client/json/JsonParser.java"
+        ]
+      },
+      "com.google.common.collect.Sets": {
+        "count": 14,
+        "example_files": [
+          "com/google/android/music/StrictShuffler.java",
+          "com/google/android/music/cloudclient/SetQueueRequest.java",
+          "com/google/android/music/dial/RemoteDeviceManager.java",
+          "com/google/android/music/firebase/appindex/BatchingFirebaseAppIndex.java",
+          "com/google/android/music/medialist/MediaList.java"
+        ]
+      },
+      "com.google.common.flogger.backend.google.GooglePlatform": {
+        "count": 1,
+        "example_files": [
+          "com/google/common/flogger/backend/PlatformProvider.java"
+        ]
+      },
+      "com.google.common.flogger.backend.system.DefaultPlatform": {
+        "count": 1,
+        "example_files": [
+          "com/google/common/flogger/backend/PlatformProvider.java"
+        ]
+      },
+      "com.google.protobuf.ByteString": {
+        "count": 8,
+        "example_files": [
+          "com/google/android/libraries/performance/primes/CpuProfilingService.java",
+          "com/google/android/music/awareness/AwarenessClientContextDecorator.java",
+          "com/google/internal/play/music/context/v1/ClientContextV1Proto.java",
+          "com/google/play/music/entitybrowser/v1/EntityList.java",
+          "com/google/protobuf/AbstractMessageLite.java"
+        ]
+      },
+      "dalvik.system.VMStack": {
+        "count": 1,
+        "example_files": [
+          "com/google/common/flogger/backend/android/AndroidPlatform.java"
+        ]
+      },
+      "libcore.io.Memory": {
+        "count": 1,
+        "example_files": [
+          "com/google/protobuf/UnsafeUtil.java"
+        ]
+      },
+      "org.apache.http.ConnectionClosedException": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java"
+        ]
+      },
+      "org.apache.http.ConnectionReuseStrategy": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.Header": {
+        "count": 11,
+        "example_files": [
+          "com/android/volley/toolbox/AdaptedHttpStack.java",
+          "com/google/android/gms/internal/zzu.java",
+          "com/google/android/music/cast/WplayExchanger.java",
+          "com/google/android/music/cloudclient/MusicRequest.java",
+          "com/google/android/music/dial/RemoteDeviceManager.java"
+        ]
+      },
+      "org.apache.http.HttpEntity": {
+        "count": 15,
+        "example_files": [
+          "com/google/android/common/http/NetworkStatsEntity.java",
+          "com/google/android/gms/internal/zzaa.java",
+          "com/google/android/gms/internal/zzu.java",
+          "com/google/android/music/cloudclient/MusicCloudImpl.java",
+          "com/google/android/music/cloudclient/MusicRequest.java"
+        ]
+      },
+      "org.apache.http.HttpEntityEnclosingRequest": {
+        "count": 3,
+        "example_files": [
+          "com/google/android/pseudonymous_http/PseudonymousCookieSource.java",
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.HttpException": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.HttpHost": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.HttpRequest": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.HttpRequestInterceptor": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.HttpResponse": {
+        "count": 21,
+        "example_files": [
+          "com/google/android/gms/internal/zzaa.java",
+          "com/google/android/gms/internal/zzx.java",
+          "com/google/android/gms/internal/zzz.java",
+          "com/google/android/music/cast/CastTokenClientImpl.java",
+          "com/google/android/music/cast/WplayExchanger.java"
+        ]
+      },
+      "org.apache.http.ProtocolException": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/pseudonymous_http/PseudonymousCookieSource.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.ProtocolVersion": {
+        "count": 3,
+        "example_files": [
+          "com/android/volley/toolbox/BaseHttpStack.java",
+          "com/google/android/gms/internal/zzaa.java",
+          "com/google/android/volley/ok/GoogleOkHttpStack.java"
+        ]
+      },
+      "org.apache.http.StatusLine": {
+        "count": 6,
+        "example_files": [
+          "com/google/android/gms/internal/zzu.java",
+          "com/google/android/music/cast/WplayExchanger.java",
+          "com/google/android/music/cloudclient/MusicRequest.java",
+          "com/google/android/music/dial/RemoteDeviceManager.java",
+          "com/google/android/music/sync/google/gcm/GcmRegistrationHandler.java"
+        ]
+      },
+      "org.apache.http.client.AuthenticationHandler": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.client.ClientProtocolException": {
+        "count": 6,
+        "example_files": [
+          "com/google/android/music/cloudclient/http/MusicHttpClient.java",
+          "com/google/android/music/cloudclient/http/MusicHttpStack.java",
+          "com/google/android/music/cloudclient/http/OkHttpStack.java",
+          "com/google/android/pseudonymous_http/PseudonymousCookieSource.java",
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.client.HttpClient": {
+        "count": 5,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java",
+          "com/google/android/music/dial/RemoteDeviceManager.java",
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.client.HttpRequestRetryHandler": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.client.HttpResponseException": {
+        "count": 7,
+        "example_files": [
+          "com/google/android/music/cloudclient/MusicRequest.java",
+          "com/google/android/music/download/ArtDownloadTask.java",
+          "com/google/android/music/download/MplayHandler.java",
+          "com/google/android/music/download/ServiceUnavailableException.java",
+          "com/google/android/music/download/TrackDownloadTask.java"
+        ]
+      },
+      "org.apache.http.client.RedirectHandler": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.client.RequestDirector": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.client.ResponseHandler": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.client.UserTokenHandler": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.client.entity.UrlEncodedFormEntity": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/cast/CastTokenClientImpl.java"
+        ]
+      },
+      "org.apache.http.client.methods.AbortableHttpRequest": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/AbortRequestOnCloseInputStream.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpDelete": {
+        "count": 3,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java",
+          "com/google/android/music/cloudclient/MusicCloudImpl.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpEntityEnclosingRequestBase": {
+        "count": 3,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java",
+          "com/google/android/volley/ok/GoogleOkHttpStack.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpGet": {
+        "count": 10,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java",
+          "com/google/android/music/cast/WplayExchanger.java",
+          "com/google/android/music/cloudclient/MusicCloudImpl.java",
+          "com/google/android/music/dial/RemoteDeviceManager.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpHead": {
+        "count": 2,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpOptions": {
+        "count": 2,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpPost": {
+        "count": 6,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java",
+          "com/google/android/music/cast/CastTokenClientImpl.java",
+          "com/google/android/music/cloudclient/MusicCloudImpl.java",
+          "com/google/android/music/sync/api/MusicApiClientImpl.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpPut": {
+        "count": 3,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java",
+          "com/google/android/music/cloudclient/MusicCloudImpl.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpRequestBase": {
+        "count": 5,
+        "example_files": [
+          "com/google/android/music/cast/CastTokenClientImpl.java",
+          "com/google/android/music/cloudclient/MusicRequest.java",
+          "com/google/android/music/download/ArtDownloadTask.java",
+          "com/google/android/music/download/MplayHandler.java",
+          "com/google/android/music/sharedpreview/SharedPreviewClient.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpTrace": {
+        "count": 2,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java"
+        ]
+      },
+      "org.apache.http.client.methods.HttpUriRequest": {
+        "count": 14,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java",
+          "com/google/android/music/cast/WplayExchanger.java",
+          "com/google/android/music/cloudclient/MusicRequest.java",
+          "com/google/android/music/cloudclient/http/MusicHttpClient.java"
+        ]
+      },
+      "org.apache.http.client.params.HttpClientParams": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.conn.ClientConnectionManager": {
+        "count": 3,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.conn.ClientConnectionOperator": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.conn.ClientConnectionRequest": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.conn.ConnectionKeepAliveStrategy": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.conn.ConnectionPoolTimeoutException": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.conn.ManagedClientConnection": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.conn.params.ConnManagerParamBean": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.conn.params.ConnPerRouteBean": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.conn.routing.HttpRoute": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantRequestDirector.java",
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.conn.routing.HttpRoutePlanner": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.conn.scheme.Scheme": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.conn.scheme.SchemeRegistry": {
+        "count": 3,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java",
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.entity.AbstractHttpEntity": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/music/cloudclient/MusicCloudImpl.java",
+          "com/google/android/music/download/stream2/InputStreamEntity.java"
+        ]
+      },
+      "org.apache.http.entity.BasicHttpEntity": {
+        "count": 3,
+        "example_files": [
+          "com/android/volley/toolbox/BaseHttpStack.java",
+          "com/google/android/gms/internal/zzaa.java",
+          "com/google/android/volley/ok/GoogleOkHttpStack.java"
+        ]
+      },
+      "org.apache.http.entity.ByteArrayEntity": {
+        "count": 2,
+        "example_files": [
+          "com/android/volley/toolbox/HttpClientStack.java",
+          "com/google/android/gms/internal/zzx.java"
+        ]
+      },
+      "org.apache.http.entity.HttpEntityWrapper": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/common/http/NetworkStatsEntity.java"
+        ]
+      },
+      "org.apache.http.entity.StringEntity": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/sync/google/gcm/GcmRegistrationHandler.java"
+        ]
+      },
+      "org.apache.http.impl.DefaultConnectionReuseStrategy": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java"
+        ]
+      },
+      "org.apache.http.impl.DefaultHttpResponseFactory": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java"
+        ]
+      },
+      "org.apache.http.impl.DefaultHttpServerConnection": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java"
+        ]
+      },
+      "org.apache.http.impl.client.DefaultHttpClient": {
+        "count": 3,
+        "example_files": [
+          "com/google/android/music/dial/RemoteDeviceManager.java",
+          "com/google/android/music/youtube/YouTubeUtils.java",
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.impl.client.DefaultHttpRequestRetryHandler": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/dial/RemoteDeviceManager.java"
+        ]
+      },
+      "org.apache.http.impl.client.DefaultRequestDirector": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.impl.client.EntityEnclosingRequestWrapper": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/pseudonymous_http/PseudonymousCookieSource.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.impl.client.RequestWrapper": {
+        "count": 3,
+        "example_files": [
+          "com/google/android/pseudonymous_http/PseudonymousCookieSource.java",
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java"
+        ]
+      },
+      "org.apache.http.impl.conn.AbstractPoolEntry": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.impl.conn.tsccm.AbstractConnPool": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.impl.conn.tsccm.BasicPoolEntry": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.impl.conn.tsccm.BasicPooledConnAdapter": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.impl.conn.tsccm.ConnPoolByRoute": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.impl.conn.tsccm.PoolEntryRequest": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.impl.conn.tsccm.ThreadSafeClientConnManager": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.impl.conn.tsccm.WaitingThreadAborter": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/elegant/ElegantThreadSafeConnManager.java"
+        ]
+      },
+      "org.apache.http.impl.cookie.DateParseException": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/gms/internal/zzy.java"
+        ]
+      },
+      "org.apache.http.impl.cookie.DateUtils": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/gms/internal/zzu.java",
+          "com/google/android/gms/internal/zzy.java"
+        ]
+      },
+      "org.apache.http.message.BasicHeader": {
+        "count": 3,
+        "example_files": [
+          "com/android/volley/toolbox/BaseHttpStack.java",
+          "com/google/android/gms/internal/zzaa.java",
+          "com/google/android/pseudonymous_http/PseudonymousCookieSource.java"
+        ]
+      },
+      "org.apache.http.message.BasicHttpResponse": {
+        "count": 3,
+        "example_files": [
+          "com/android/volley/toolbox/BaseHttpStack.java",
+          "com/google/android/gms/internal/zzaa.java",
+          "com/google/android/volley/ok/GoogleOkHttpStack.java"
+        ]
+      },
+      "org.apache.http.message.BasicNameValuePair": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/cast/CastTokenClientImpl.java"
+        ]
+      },
+      "org.apache.http.message.BasicStatusLine": {
+        "count": 3,
+        "example_files": [
+          "com/android/volley/toolbox/BaseHttpStack.java",
+          "com/google/android/gms/internal/zzaa.java",
+          "com/google/android/volley/ok/GoogleOkHttpStack.java"
+        ]
+      },
+      "org.apache.http.params.BasicHttpParams": {
+        "count": 3,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java",
+          "com/google/android/music/youtube/YouTubeUtils.java",
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.params.HttpProtocolParams": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.protocol.BasicHttpContext": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java",
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.protocol.BasicHttpProcessor": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java",
+          "com/google/android/volley/AndroidHttpClient.java"
+        ]
+      },
+      "org.apache.http.protocol.HttpContext": {
+        "count": 4,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java",
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/GoogleHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.protocol.HttpProcessor": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.protocol.HttpRequestExecutor": {
+        "count": 2,
+        "example_files": [
+          "com/google/android/volley/AndroidHttpClient.java",
+          "com/google/android/volley/elegant/ElegantRequestDirector.java"
+        ]
+      },
+      "org.apache.http.protocol.HttpRequestHandler": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamRequestHandler.java"
+        ]
+      },
+      "org.apache.http.protocol.HttpRequestHandlerRegistry": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java"
+        ]
+      },
+      "org.apache.http.protocol.HttpService": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java"
+        ]
+      },
+      "org.apache.http.protocol.ResponseConnControl": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java"
+        ]
+      },
+      "org.apache.http.protocol.ResponseContent": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/stream2/StreamingHttpServer.java"
+        ]
+      },
+      "org.apache.http.util.EncodingUtils": {
+        "count": 1,
+        "example_files": [
+          "com/google/android/music/download/RequestSigningUtil.java"
+        ]
+      },
+      "org.apache.http.util.EntityUtils": {
+        "count": 3,
+        "example_files": [
+          "com/google/android/music/cast/CastTokenClientImpl.java",
+          "com/google/android/music/dial/RemoteDeviceManager.java",
+          "com/google/android/music/youtube/YouTubeUtils.java"
+        ]
+      },
+      "org.codehaus.jackson.impl.ReaderBasedParser": {
+        "count": 1,
+        "example_files": [
+          "org/codehaus/jackson/JsonFactory.java"
+        ]
+      },
+      "sun.misc.Unsafe": {
+        "count": 3,
+        "example_files": [
+          "com/google/common/util/concurrent/AbstractFuture.java",
+          "com/google/protobuf/MessageSchema.java",
+          "com/google/protobuf/UnsafeUtil.java"
+        ]
+      }
+    },
+    "unresolved_c_dollar_tokens": {
+      "C$AutoValue_MixDescriptor": [
+        "com/google/android/music/mix/AutoValue_MixDescriptor.java"
+      ]
+    },
+    "r_java_files": [
+      "android/support/compat/R.java",
+      "android/support/mediacompat/R.java",
+      "android/support/v7/appcompat/R.java",
+      "android/support/v7/recyclerview/R.java",
+      "android/support/v7/resources/R.java",
+      "androidx/browser/R.java",
+      "androidx/coordinatorlayout/R.java",
+      "androidx/drawerlayout/R.java",
+      "androidx/mediarouter/R.java",
+      "androidx/swiperefreshlayout/R.java",
+      "androidx/transition/R.java",
+      "androidx/work/R.java",
+      "com/google/android/gms/R.java",
+      "com/google/android/gms/ads/R.java",
+      "com/google/android/gms/ads_lite/R.java",
+      "com/google/android/gms/base/R.java",
+      "com/google/android/libraries/bind/R.java",
+      "com/google/android/libraries/flowlayoutmanager/R.java",
+      "com/google/android/libraries/performance/primes/R.java",
+      "com/google/android/material/R.java",
+      "com/google/android/material/appbar/R.java",
+      "com/google/android/material/badge/R.java",
+      "com/google/android/material/bottomappbar/R.java",
+      "com/google/android/material/bottomnavigation/R.java",
+      "com/google/android/material/bottomsheet/R.java",
+      "com/google/android/material/button/R.java",
+      "com/google/android/material/checkbox/R.java",
+      "com/google/android/material/datepicker/R.java",
+      "com/google/android/material/elevation/R.java",
+      "com/google/android/material/floatingactionbutton/R.java",
+      "com/google/android/material/internal/R.java",
+      "com/google/android/material/radiobutton/R.java",
+      "com/google/android/material/resources/R.java",
+      "com/google/android/material/shape/R.java",
+      "com/google/android/material/slider/R.java",
+      "com/google/android/material/snackbar/R.java",
+      "com/google/android/material/textfield/R.java",
+      "com/google/android/material/textview/R.java",
+      "com/google/android/music/R.java",
+      "com/google/android/play/R.java",
+      "com/mobeta/android/dslv/R.java"
+    ],
+    "r_import_counts": {
+      "com.google.android.music.R": 320,
+      "android.support.v7.appcompat.R": 57,
+      "com.google.android.play.R": 46,
+      "com.google.android.libraries.bind.R": 13,
+      "androidx.mediarouter.R": 9,
+      "android.support.compat.R": 8,
+      "android.support.v7.resources.R": 3,
+      "com.google.android.gms.ads.R": 3,
+      "com.google.android.gms.base.R": 2,
+      "android.support.mediacompat.R": 1,
+      "android.support.v7.recyclerview.R": 1,
+      "androidx.browser.R": 1,
+      "androidx.coordinatorlayout.R": 1,
+      "androidx.drawerlayout.R": 1,
+      "androidx.swiperefreshlayout.R": 1,
+      "androidx.work.R": 1,
+      "com.google.android.gms.R": 1,
+      "com.google.android.gms.ads_lite.R": 1
+    },
+    "buildconfig_mention_files": [],
+    "lambda_arrow_occurrences": 2347,
+    "lambda_arrow_files": 113,
+    "library_groups": {
+      "app": {
+        "files": 2041,
+        "bytes": 12955120,
+        "stubs": 89,
+        "syntax_errors": 3
+      },
+      "android_support": {
+        "files": 370,
+        "bytes": 4073428,
+        "stubs": 34,
+        "syntax_errors": 4
+      },
+      "android_arch": {
+        "files": 72,
+        "bytes": 216211,
+        "stubs": 1,
+        "syntax_errors": 0
+      },
+      "androidx": {
+        "files": 253,
+        "bytes": 1878643,
+        "stubs": 20,
+        "syntax_errors": 0
+      },
+      "material": {
+        "files": 140,
+        "bytes": 2956261,
+        "stubs": 5,
+        "syntax_errors": 0
+      },
+      "gms_firebase_gsf": {
+        "files": 2248,
+        "bytes": 8964457,
+        "stubs": 60,
+        "syntax_errors": 3
+      },
+      "google_play_primes_bind_finsky": {
+        "files": 502,
+        "bytes": 4013667,
+        "stubs": 13,
+        "syntax_errors": 0
+      },
+      "google_music_wireless_protos": {
+        "files": 785,
+        "bytes": 4336224,
+        "stubs": 0,
+        "syntax_errors": 0
+      },
+      "guava_flogger_inject": {
+        "files": 169,
+        "bytes": 554862,
+        "stubs": 3,
+        "syntax_errors": 1
+      },
+      "protobuf_lite": {
+        "files": 103,
+        "bytes": 1058034,
+        "stubs": 22,
+        "syntax_errors": 1
+      },
+      "exoplayer": {
+        "files": 128,
+        "bytes": 782610,
+        "stubs": 18,
+        "syntax_errors": 0
+      },
+      "jackson_google_api_client": {
+        "files": 160,
+        "bytes": 1168327,
+        "stubs": 37,
+        "syntax_errors": 3
+      },
+      "ads_ima": {
+        "files": 154,
+        "bytes": 535838,
+        "stubs": 4,
+        "syntax_errors": 0
+      },
+      "okhttp_okio_volley": {
+        "files": 145,
+        "bytes": 715584,
+        "stubs": 12,
+        "syntax_errors": 0
+      },
+      "junit_hamcrest_bundled_in_prod": {
+        "files": 104,
+        "bytes": 176963,
+        "stubs": 0,
+        "syntax_errors": 0
+      },
+      "other_obfuscated_misc": {
+        "files": 213,
+        "bytes": 1835567,
+        "stubs": 12,
+        "syntax_errors": 0
+      }
+    },
+    "app_api_usage": {
+      "setUserVisibleHint": {
+        "occurrences": 8,
+        "files": 4
+      },
+      "PendingIntent_get": {
+        "occurrences": 29,
+        "files": 18
+      },
+      "registerReceiver": {
+        "occurrences": 45,
+        "files": 36
+      },
+      "startForegroundService": {
+        "occurrences": 18,
+        "files": 7
+      },
+      "Html_fromHtml": {
+        "occurrences": 11,
+        "files": 10
+      }
+    },
+    "hardcoded_resource_ids_outside_r": []
+  },
+  "resources": {
+    "xml_file_count": 1694,
+    "malformed_xml": [],
+    "res_dir_count": 305,
+    "defined_resource_counts": {
+      "anim": 52,
+      "animator": 13,
+      "array": 3,
+      "attr": 925,
+      "bool": 14,
+      "color": 559,
+      "dimen": 1131,
+      "drawable": 947,
+      "integer": 56,
+      "interpolator": 13,
+      "layout": 392,
+      "menu": 2,
+      "mipmap": 4,
+      "plurals": 15,
+      "raw": 2,
+      "string": 1127,
+      "style": 956,
+      "xml": 10
+    },
+    "declared_plus_ids": 685,
+    "invalid_file_resource_names": [],
+    "duplicate_value_definitions_same_file": [],
+    "checked_app_resource_references": 16377,
+    "missing_app_resource_refs": {
+      "attr(bare)/?0x1000001": [
+        "res/values/attrs.xml"
+      ],
+      "attr(style-item)/?0x1000001": [
+        "res/values/attrs.xml"
+      ]
+    },
+    "resources_without_default_compatible_config": [
+      {
+        "type": "animator",
+        "name": "design_appbar_state_list_animator",
+        "folders": [
+          "animator-v21"
+        ]
+      },
+      {
+        "type": "color",
+        "name": "abc_color_highlight_material",
+        "folders": [
+          "color-v23"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "abc_action_bar_item_background_material",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "avd_hide_password",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "avd_show_password",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "mtrl_popupmenu_background",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "notification_action_background",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "play_highlight_overlay_action_button_selector",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "play_highlight_overlay_mask_rect",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "play_highlight_overlay_mask_round",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "res_0x7f080000_avd_hide_password__0",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "res_0x7f080001_avd_hide_password__1",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "res_0x7f080002_avd_hide_password__2",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "res_0x7f080003_avd_show_password__0",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "res_0x7f080004_avd_show_password__1",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "res_0x7f080005_avd_show_password__2",
+        "folders": [
+          "drawable-v21"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "abc_control_background_material",
+        "folders": [
+          "drawable-v23"
+        ]
+      },
+      {
+        "type": "drawable",
+        "name": "mtrl_popupmenu_background_dark",
+        "folders": [
+          "drawable-v23"
+        ]
+      }
+    ],
+    "unescaped_apostrophes_count": 62,
+    "unescaped_apostrophes": [
+      {
+        "file": "res/values-af/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "Ek is deel van 'n gesinsintekening"
+      },
+      {
+        "file": "res/values-af/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "Ek skakel oor na 'n ander musiekprogram"
+      },
+      {
+        "file": "res/values-be/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "\u042f \u0437'\u044f\u045e\u043b\u044f\u044e\u0441\u044f \u045e\u0434\u0437\u0435\u043b\u044c\u043d\u0456\u043a\u0430\u043c \u0441\u044f\u043c\u0435\u0439\u043d\u0430\u0439 \u043f\u0430\u0434\u043f\u0456\u0441\u043a\u0456"
+      },
+      {
+        "file": "res/values-ca/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "No trobo la m\u00fasica que m'agrada"
+      },
+      {
+        "file": "res/values-ca/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "Formo part d'una subscripci\u00f3 familiar"
+      },
+      {
+        "file": "res/values-ca/arrays.xml",
+        "item": "subsCancellationReasons[7]",
+        "text": "L'he comprat per error"
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "NNNtrackstolibrary[0]",
+        "text": "S'ha afegit %d\u00a0can\u00e7\u00f3 a la col\u00b7lecci\u00f3."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "NNNtrackstolibrary[1]",
+        "text": "S'han afegit %d\u00a0can\u00e7ons a la col\u00b7lecci\u00f3."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "NNNtrackstoplaylist[0]",
+        "text": "S'ha afegit %1$d\u00a0can\u00e7\u00f3 a %2$s."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "NNNtrackstoplaylist[1]",
+        "text": "S'han afegit %1$d\u00a0can\u00e7ons a %2$s."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "NNsong_added[0]",
+        "text": "Nom\u00e9s s'ha afegit %1$d\u00a0can\u00e7\u00f3. La cua pot tenir %2$d\u00a0can\u00e7ons com a m\u00e0xim."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "NNsong_added[1]",
+        "text": "Nom\u00e9s s'han afegit %1$d\u00a0can\u00e7ons. La cua pot tenir %2$d\u00a0can\u00e7ons com a m\u00e0xim."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "Nadding_dupe_song_to_playlist_dialog_message[1]",
+        "text": "Algunes d'aquestes can\u00e7ons ja s\u00f3n a la llista de reproducci\u00f3."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "Nsongs_removed[0]",
+        "text": "S'ha suprimit 1 can\u00e7\u00f3."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "Nsongs_removed[1]",
+        "text": "S'han suprimit %d can\u00e7ons."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "fopless_on_trial_subscribe_banner[0]",
+        "text": "QUEDA %1$d\u00a0DIA. SUBSCRIU-T'HI ARA."
+      },
+      {
+        "file": "res/values-ca/plurals.xml",
+        "item": "fopless_on_trial_subscribe_banner[1]",
+        "text": "QUEDEN %1$d\u00a0DIES. SUBSCRIU-T'HI ARA."
+      },
+      {
+        "file": "res/values-en-rAU/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "I can't find music that I like"
+      },
+      {
+        "file": "res/values-en-rAU/arrays.xml",
+        "item": "subsCancellationReasons[2]",
+        "text": "I can't find features that I want"
+      },
+      {
+        "file": "res/values-en-rAU/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "I'm part of a family subscription"
+      },
+      {
+        "file": "res/values-en-rAU/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "I'm switching to another music app"
+      },
+      {
+        "file": "res/values-en-rGB/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "I can't find music that I like"
+      },
+      {
+        "file": "res/values-en-rGB/arrays.xml",
+        "item": "subsCancellationReasons[2]",
+        "text": "I can't find features that I want"
+      },
+      {
+        "file": "res/values-en-rGB/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "I'm part of a family subscription"
+      },
+      {
+        "file": "res/values-en-rGB/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "I'm switching to another music app"
+      },
+      {
+        "file": "res/values-en-rIN/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "I can't find music that I like"
+      },
+      {
+        "file": "res/values-en-rIN/arrays.xml",
+        "item": "subsCancellationReasons[2]",
+        "text": "I can't find features that I want"
+      },
+      {
+        "file": "res/values-en-rIN/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "I'm part of a family subscription"
+      },
+      {
+        "file": "res/values-en-rIN/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "I'm switching to another music app"
+      },
+      {
+        "file": "res/values-fr-rCA/arrays.xml",
+        "item": "subsCancellationReasons[0]",
+        "text": "Je veux \u00e9conomiser de l'argent"
+      },
+      {
+        "file": "res/values-fr-rCA/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "Je n'arrive pas \u00e0 trouver de la musique qui me pla\u00eet"
+      },
+      {
+        "file": "res/values-fr-rCA/arrays.xml",
+        "item": "subsCancellationReasons[3]",
+        "text": "J'\u00e9prouve des probl\u00e8mes techniques"
+      },
+      {
+        "file": "res/values-fr-rCA/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "Je fais partie d'un abonnement familial"
+      },
+      {
+        "file": "res/values-fr-rCA/arrays.xml",
+        "item": "subsCancellationReasons[7]",
+        "text": "J'ai achet\u00e9 l'abonnement par erreur"
+      },
+      {
+        "file": "res/values-fr-rCA/plurals.xml",
+        "item": "NNsong_added[0]",
+        "text": "Seulement %1$d\u00a0chanson a \u00e9t\u00e9 ajout\u00e9e. La limite pour la file d'attente est de %2$d\u00a0chansons."
+      },
+      {
+        "file": "res/values-fr-rCA/plurals.xml",
+        "item": "NNsong_added[1]",
+        "text": "Seulement %1$d\u00a0chansons ont \u00e9t\u00e9 ajout\u00e9es. La limite pour la file d'attente est de %2$d\u00a0chansons."
+      },
+      {
+        "file": "res/values-fr-rCA/plurals.xml",
+        "item": "Nadding_dupe_song_to_playlist_dialog_message[0]",
+        "text": "L'une de ces chansons se trouve d\u00e9j\u00e0 dans la liste de lecture."
+      },
+      {
+        "file": "res/values-fr-rCA/plurals.xml",
+        "item": "Nupgrade_to_family_plan_summary[0]",
+        "text": "Jusqu'\u00e0 %d\u00a0membre"
+      },
+      {
+        "file": "res/values-fr-rCA/plurals.xml",
+        "item": "Nupgrade_to_family_plan_summary[1]",
+        "text": "Jusqu'\u00e0 %d\u00a0membres"
+      },
+      {
+        "file": "res/values-fr/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "J'utilise un abonnement familial."
+      },
+      {
+        "file": "res/values-fr/arrays.xml",
+        "item": "subsCancellationReasons[7]",
+        "text": "J'ai effectu\u00e9 cet achat par erreur."
+      },
+      {
+        "file": "res/values-fr/plurals.xml",
+        "item": "NNsong_added[0]",
+        "text": "%1$d\u00a0titre ajout\u00e9. La file d'attente peut contenir %2$d\u00a0titres."
+      },
+      {
+        "file": "res/values-fr/plurals.xml",
+        "item": "NNsong_added[1]",
+        "text": "%1$d\u00a0titres ajout\u00e9s. La file d'attente peut contenir %2$d\u00a0titres."
+      },
+      {
+        "file": "res/values-fr/plurals.xml",
+        "item": "Nadding_dupe_song_to_playlist_dialog_message[0]",
+        "text": "L'un de ces titres figure d\u00e9j\u00e0 dans cette playlist."
+      },
+      {
+        "file": "res/values-it/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "Sto per passare a un'altra app di musica"
+      },
+      {
+        "file": "res/values-it/arrays.xml",
+        "item": "subsCancellationReasons[7]",
+        "text": "Ho effettuato l'acquisto per sbaglio"
+      },
+      {
+        "file": "res/values-ml/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "I can't find music I like"
+      },
+      {
+        "file": "res/values-ml/arrays.xml",
+        "item": "subsCancellationReasons[2]",
+        "text": "I can't find features I want"
+      },
+      {
+        "file": "res/values-ml/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "I'm part of a family subscription"
+      },
+      {
+        "file": "res/values-ml/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "I'm switching to another music app"
+      },
+      {
+        "file": "res/values-pa/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "I can't find music I like"
+      },
+      {
+        "file": "res/values-pa/arrays.xml",
+        "item": "subsCancellationReasons[2]",
+        "text": "I can't find features I want"
+      },
+      {
+        "file": "res/values-pa/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "I'm part of a family subscription"
+      },
+      {
+        "file": "res/values-pa/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "I'm switching to another music app"
+      },
+      {
+        "file": "res/values-rm/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "I can't find music I like"
+      },
+      {
+        "file": "res/values-rm/arrays.xml",
+        "item": "subsCancellationReasons[2]",
+        "text": "I can't find features I want"
+      },
+      {
+        "file": "res/values-rm/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "I'm part of a family subscription"
+      },
+      {
+        "file": "res/values-rm/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "I'm switching to another music app"
+      },
+      {
+        "file": "res/values/arrays.xml",
+        "item": "subsCancellationReasons[1]",
+        "text": "I can't find music I like"
+      },
+      {
+        "file": "res/values/arrays.xml",
+        "item": "subsCancellationReasons[2]",
+        "text": "I can't find features I want"
+      },
+      {
+        "file": "res/values/arrays.xml",
+        "item": "subsCancellationReasons[5]",
+        "text": "I'm part of a family subscription"
+      },
+      {
+        "file": "res/values/arrays.xml",
+        "item": "subsCancellationReasons[6]",
+        "text": "I'm switching to another music app"
+      }
+    ],
+    "strict_format_errors": [
+      {
+        "file": "res/values/strings.xml",
+        "item": "albums_corpus_section_data",
+        "near": "%$uri"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "albums_corpus_section_icon_uri",
+        "near": "%$uri"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "artists_corpus_section_data",
+        "near": "%$uri"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "artists_corpus_section_icon_uri",
+        "near": "%$uri"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "playlists_corpus_section_data",
+        "near": "%$uri"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "playlists_corpus_section_icon_uri",
+        "near": "%$uri"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "playlists_corpus_section_text_1",
+        "near": "%playlist"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "songs_corpus_section_data",
+        "near": "%music_id/%song_id"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "top_tracks_corpus_section_data",
+        "near": "%track_url"
+      },
+      {
+        "file": "res/values/strings.xml",
+        "item": "top_tracks_corpus_section_text_1",
+        "near": "%track"
+      }
+    ],
+    "multi_unindexed_format_errors": [
+      {
+        "file": "res/values-ms-rMY/strings.xml",
+        "item": "play_percent_downloaded"
+      }
+    ],
+    "manifest": {
+      "apk_element_count": 474,
+      "jadx_element_count": 474,
+      "duplicate_top_level_tags": {
+        "original-package": 2
+      },
+      "component_counts": {
+        "activity": 59,
+        "activity-alias": 6,
+        "provider": 6,
+        "receiver": 32,
+        "service": 26
+      },
+      "component_process_counts": {
+        "activity-alias::main": 1,
+        "activity-alias::ui": 5,
+        "activity::main": 4,
+        "activity::ui": 55,
+        "provider::main": 5,
+        "provider::ui": 1,
+        "receiver::main": 32,
+        "service::main": 26
+      },
+      "duplicate_component_names": {},
+      "duplicate_provider_authorities": {},
+      "implicit_exported_with_intent_filters": [
+        {
+          "type": "activity-alias",
+          "name": "com.google.android.music.MusicPicker.GetContent",
+          "enabled": "@bool/atMostApi18",
+          "actions": [
+            "android.intent.action.GET_CONTENT"
+          ]
+        },
+        {
+          "type": "activity",
+          "name": "com.google.android.music.ui.search.ClusteredSearchActivity",
+          "enabled": null,
+          "actions": [
+            "android.intent.action.SEARCH"
+          ]
+        },
+        {
+          "type": "activity",
+          "name": "com.google.android.music.ui.MusicUrlHandlerActivity",
+          "enabled": null,
+          "actions": [
+            "android.intent.action.VIEW",
+            "android.intent.action.VIEW",
+            "android.intent.action.VIEW"
+          ]
+        },
+        {
+          "type": "activity",
+          "name": "com.google.android.music.ui.navigation.AppNavigationTrampolineActivity",
+          "enabled": null,
+          "actions": [
+            "android.intent.action.VIEW"
+          ]
+        },
+        {
+          "type": "service",
+          "name": "com.google.android.music.wear.MusicWearableListenerService",
+          "enabled": "@bool/enableWearDataTransfer",
+          "actions": [
+            "com.google.android.gms.wearable.DATA_CHANGED",
+            "com.google.android.gms.wearable.MESSAGE_RECEIVED",
+            "com.google.android.gms.wearable.CHANNEL_EVENT"
+          ]
+        },
+        {
+          "type": "receiver",
+          "name": "com.google.android.wearable.datatransfer.DataSyncEventReceiver",
+          "enabled": "@bool/enableWearDataTransfer",
+          "actions": [
+            "android.intent.action.BATTERY_LOW",
+            "android.intent.action.BATTERY_OKAY"
+          ]
+        }
+      ],
+      "resource_refs_count": 81,
+      "resource_refs_missing_default": [],
+      "uses_permissions": [
+        "android.permission.WRITE_SETTINGS",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.WAKE_LOCK",
+        "android.permission.INTERNET",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.MANAGE_ACCOUNTS",
+        "android.permission.GET_ACCOUNTS",
+        "android.permission.USE_CREDENTIALS",
+        "android.permission.AUTHENTICATE_ACCOUNTS",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.READ_SYNC_SETTINGS",
+        "android.permission.READ_SYNC_STATS",
+        "android.permission.WRITE_SYNC_SETTINGS",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "com.google.android.providers.gsf.permission.READ_GSERVICES",
+        "android.permission.SUBSCRIBED_FEEDS_READ",
+        "android.permission.SUBSCRIBED_FEEDS_WRITE",
+        "com.google.android.c2dm.permission.RECEIVE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.BLUETOOTH",
+        "com.google.android.gms.permission.ACTIVITY_RECOGNITION",
+        "android.permission.GET_PACKAGE_SIZE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.BIND_JOB_SERVICE",
+        "com.google.android.music.permission.C2D_MESSAGE",
+        "com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY"
+      ],
+      "class_hierarchy_problems": [
+        {
+          "where": "service",
+          "class": "com.google.android.music.playback.MusicPlaybackService",
+          "issue": "not in DEX"
+        },
+        {
+          "where": "service",
+          "class": "com.google.android.music.sync.google.gcm.DeviceGroupNotificationIntentService",
+          "issue": "not in DEX"
+        }
+      ]
+    }
+  },
+  "baseline_expectations": {
+    "java_files": 7587,
+    "java_parse_ok": 7572,
+    "java_parse_fail": 15,
+    "stub_total": 330,
+    "app_stub_total": 89,
+    "import_collisions": 87,
+    "unescaped_apostrophes": 62,
+    "malformed_xml": 0,
+    "missing_app_xml_resource_refs": 2,
+    "duplicate_component_names": 0,
+    "manifest_components_missing_from_dex": 2,
+    "non_xml_file_res_missing_from_apk": 0,
+    "hardcoded_app_resource_ids_outside_r": 0
+  },
+  "observed_expectations": {
+    "java_files": 7587,
+    "java_parse_ok": 7572,
+    "java_parse_fail": 15,
+    "stub_total": 330,
+    "app_stub_total": 89,
+    "import_collisions": 87,
+    "unescaped_apostrophes": 62,
+    "malformed_xml": 0,
+    "missing_app_xml_resource_refs": 2,
+    "duplicate_component_names": 0,
+    "manifest_components_missing_from_dex": 2,
+    "non_xml_file_res_missing_from_apk": 0,
+    "hardcoded_app_resource_ids_outside_r": 0
+  },
+  "failures": [],
+  "passed": true
+}

@@ -1,0 +1,6 @@
+# Pinned dependencies for the read-only Phase 00 baseline audit tool.
+# Python 3.11+ recommended.
+androguard==4.1.4
+javalang==0.13.0
+lxml==6.2.1
+loguru==0.8.0

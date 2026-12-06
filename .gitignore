@@ -1,0 +1,17 @@
+# Gradle / Android Studio generated state (introduced in Phase 01+)
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+
+# Python audit tooling caches / virtualenvs
+__pycache__/
+*.pyc
+.venv/
+
+# Rebuilt APK/AAB artifacts anywhere except the read-only original reference APK
+*.apk
+*.aab
+!bin/og/*.apk
