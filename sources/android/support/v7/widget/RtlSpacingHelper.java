@@ -4,16 +4,12 @@ package android.support.v7.widget;
 class RtlSpacingHelper {
     private int mLeft = 0;
     private int mRight = 0;
-    private int mStart = Integer.MIN_VALUE;
-    private int mEnd = Integer.MIN_VALUE;
+    private int mStart = RecyclerView.UNDEFINED_DURATION;
+    private int mEnd = RecyclerView.UNDEFINED_DURATION;
     private int mExplicitLeft = 0;
     private int mExplicitRight = 0;
     private boolean mIsRtl = false;
     private boolean mIsRelative = false;
-
-    public int getEnd() {
-        return this.mIsRtl ? this.mLeft : this.mRight;
-    }
 
     public int getLeft() {
         return this.mLeft;
@@ -25,6 +21,32 @@ class RtlSpacingHelper {
 
     public int getStart() {
         return this.mIsRtl ? this.mRight : this.mLeft;
+    }
+
+    public int getEnd() {
+        return this.mIsRtl ? this.mLeft : this.mRight;
+    }
+
+    public void setRelative(int i, int i2) {
+        this.mStart = i;
+        this.mEnd = i2;
+        this.mIsRelative = true;
+        if (this.mIsRtl) {
+            if (i2 != Integer.MIN_VALUE) {
+                this.mLeft = i2;
+            }
+            if (i != Integer.MIN_VALUE) {
+                this.mRight = i;
+                return;
+            }
+            return;
+        }
+        if (i != Integer.MIN_VALUE) {
+            this.mLeft = i;
+        }
+        if (i2 != Integer.MIN_VALUE) {
+            this.mRight = i2;
+        }
     }
 
     public void setAbsolute(int i, int i2) {
@@ -69,28 +91,6 @@ class RtlSpacingHelper {
                 i4 = this.mExplicitRight;
             }
             this.mRight = i4;
-        }
-    }
-
-    public void setRelative(int i, int i2) {
-        this.mStart = i;
-        this.mEnd = i2;
-        this.mIsRelative = true;
-        if (this.mIsRtl) {
-            if (i2 != Integer.MIN_VALUE) {
-                this.mLeft = i2;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.mRight = i;
-                return;
-            }
-            return;
-        }
-        if (i != Integer.MIN_VALUE) {
-            this.mLeft = i;
-        }
-        if (i2 != Integer.MIN_VALUE) {
-            this.mRight = i2;
         }
     }
 }

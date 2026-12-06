@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.play.layout.PlayCardViewMini xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/play_card" android:focusable="true" android:nextFocusRight="@+id/li_overflow" android:layout_width="match_parent" android:layout_height="0dp" android:foreground="@drawable/play_highlight_round_overlay_light" style="@style/PlayCardViewGroup">
+    <include layout="@layout/play_card_mini_content"/>
+</com.google.android.play.layout.PlayCardViewMini>

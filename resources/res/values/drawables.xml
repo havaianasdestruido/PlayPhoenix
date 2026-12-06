@@ -2,5 +2,10 @@
 <resources>
     <drawable name="notification_template_icon_bg">#3333b5e5</drawable>
     <drawable name="notification_template_icon_low_bg">#0cffffff</drawable>
+    <drawable name="play_highlight_overlay_action_button">@drawable/play_highlight_button_overlay</drawable>
+    <drawable name="play_highlight_overlay_action_button_light">@drawable/play_highlight_button_overlay</drawable>
+    <drawable name="play_overlay_pressed_dark">@drawable/play_highlight_overlay_pressed_blue</drawable>
     <drawable name="play_overlay_pressed_light">@drawable/play_highlight_overlay_pressed_blue</drawable>
+    <drawable name="play_overlay_round_pressed_dark">@drawable/play_highlight_round_overlay_pressed_blue</drawable>
+    <drawable name="play_overlay_round_pressed_light">@drawable/play_highlight_round_overlay_pressed_blue</drawable>
 </resources>

@@ -69,8 +69,8 @@ class ResourcesFlusher {
             }
             sDrawableCacheFieldFetched = true;
         }
-        Field field = sDrawableCacheField;
         Object obj = null;
+        Field field = sDrawableCacheField;
         if (field != null) {
             try {
                 obj = field.get(resources);

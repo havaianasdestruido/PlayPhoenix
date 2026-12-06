@@ -19,33 +19,51 @@ public class BindingViewGroupHelper extends DataViewHelper {
     private boolean isOwnedByParent;
     private final ViewGroup viewGroup;
 
-    public BindingViewGroupHelper(DataView dataView) {
-        super(dataView);
-        Util.checkPrecondition(dataView instanceof BindingViewGroup);
-        Util.checkPrecondition(dataView instanceof ViewGroup);
-        this.viewGroup = (ViewGroup) dataView;
+    public BindingViewGroupHelper(DataView view) {
+        super(view);
+        Util.checkPrecondition(view instanceof BindingViewGroup);
+        Util.checkPrecondition(view instanceof ViewGroup);
+        this.viewGroup = (ViewGroup) view;
     }
 
-    private static Data getDataForChild(View view, Data data) {
-        Data scope;
-        return (data == null || (scope = data.getScope(view.getId())) == null) ? data : scope;
+    public void setOwnedByParent(boolean isOwnedByParent) {
+        this.isOwnedByParent = isOwnedByParent;
     }
 
-    public static void markDescendantsAsOwned(ViewGroup viewGroup) {
-        int childCount = viewGroup.getChildCount();
-        while (true) {
-            childCount--;
-            if (childCount < 0) {
-                return;
-            }
-            View childAt = viewGroup.getChildAt(childCount);
-            if (childAt instanceof ViewGroup) {
-                if (childAt instanceof BindingViewGroup) {
-                    ((BindingViewGroup) childAt).setOwnedByParent(true);
-                }
-                markDescendantsAsOwned((ViewGroup) childAt);
-            }
+    public boolean isOwnedByParent() {
+        return this.isOwnedByParent;
+    }
+
+    public void setCardGroup(EditableCardGroup cardGroup) {
+        this.editableCardGroup = cardGroup;
+    }
+
+    @Override // com.google.android.libraries.bind.data.DataViewHelper
+    public void setDataRow(DataList dataRow) {
+        this.boundData = null;
+        super.setDataRow(dataRow);
+    }
+
+    @Override // com.google.android.libraries.bind.data.DataViewHelper
+    public Data getData() {
+        return getDataRow() != null ? getDataRow().getData(0) : this.boundData;
+    }
+
+    public void onFinishInflate() {
+        markDescendantsAsOwned(this.viewGroup);
+    }
+
+    public void onDataUpdated(Data data) {
+        setData(data);
+        ViewGroup viewGroup = this.viewGroup;
+        if (viewGroup instanceof Bound) {
+            ((Bound) viewGroup).updateBoundData(data);
         }
+        sendDataToChildrenWhoWantIt(this.viewGroup, data);
+    }
+
+    public void setData(Data data) {
+        this.boundData = data;
     }
 
     public static void sendDataToChildrenWhoWantIt(ViewGroup viewGroup, Data data) {
@@ -67,6 +85,17 @@ public class BindingViewGroupHelper extends DataViewHelper {
         }
     }
 
+    private static Data getDataForChild(View child, Data data) {
+        if (data == null) {
+            return data;
+        }
+        Data scope = data.getScope(child.getId());
+        if (scope != null) {
+            return scope;
+        }
+        return data;
+    }
+
     public void draw(Canvas canvas) {
         ViewGroup viewGroup = this.viewGroup;
         if (viewGroup instanceof BindingViewGroup) {
@@ -74,43 +103,15 @@ public class BindingViewGroupHelper extends DataViewHelper {
         }
     }
 
-    @Override // com.google.android.libraries.bind.data.DataViewHelper
-    public Data getData() {
-        return getDataRow() != null ? getDataRow().getData(0) : this.boundData;
-    }
-
-    public boolean isOwnedByParent() {
-        return this.isOwnedByParent;
-    }
-
-    public void onDataUpdated(Data data) {
-        setData(data);
-        ViewGroup viewGroup = this.viewGroup;
-        if (viewGroup instanceof Bound) {
-            ((Bound) viewGroup).updateBoundData(data);
+    public static void markDescendantsAsOwned(ViewGroup viewGroup) {
+        for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+            View childAt = viewGroup.getChildAt(childCount);
+            if (childAt instanceof ViewGroup) {
+                if (childAt instanceof BindingViewGroup) {
+                    ((BindingViewGroup) childAt).setOwnedByParent(true);
+                }
+                markDescendantsAsOwned((ViewGroup) childAt);
+            }
         }
-        sendDataToChildrenWhoWantIt(this.viewGroup, data);
-    }
-
-    public void onFinishInflate() {
-        markDescendantsAsOwned(this.viewGroup);
-    }
-
-    public void setCardGroup(EditableCardGroup editableCardGroup) {
-        this.editableCardGroup = editableCardGroup;
-    }
-
-    public void setData(Data data) {
-        this.boundData = data;
-    }
-
-    @Override // com.google.android.libraries.bind.data.DataViewHelper
-    public void setDataRow(DataList dataList) {
-        this.boundData = null;
-        super.setDataRow(dataList);
-    }
-
-    public void setOwnedByParent(boolean z) {
-        this.isOwnedByParent = z;
     }
 }

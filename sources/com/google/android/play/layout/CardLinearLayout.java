@@ -6,20 +6,20 @@ import android.widget.LinearLayout;
 import com.google.android.play.cardview.CardViewGroupDelegate;
 import com.google.android.play.cardview.CardViewGroupDelegates;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class CardLinearLayout extends LinearLayout {
     public CardLinearLayout(Context context) {
         this(context, null);
     }
 
-    public CardLinearLayout(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        getCardViewGroupDelegate().initialize(this, context, attributeSet, 0);
+    public CardLinearLayout(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        getCardViewGroupDelegate().initialize(this, context, attrs, 0);
     }
 
-    public CardLinearLayout(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        getCardViewGroupDelegate().initialize(this, context, attributeSet, i);
+    public CardLinearLayout(Context context, AttributeSet attrs, int defStyle) {
+        super(context, attrs, defStyle);
+        getCardViewGroupDelegate().initialize(this, context, attrs, defStyle);
     }
 
     public CardViewGroupDelegate getCardViewGroupDelegate() {

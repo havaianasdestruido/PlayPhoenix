@@ -4,5 +4,5 @@ import android.content.Context;
 
 /* loaded from: classes.dex */
 public interface ContextDependentProperty<ReturnT> {
-    ReturnT apply(Context context, Data data);
+    ReturnT apply(Context context, Data self);
 }

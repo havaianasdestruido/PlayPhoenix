@@ -2,7 +2,7 @@ package com.google.android.play.utils;
 
 import android.animation.TimeInterpolator;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class BakedBezierInterpolator implements TimeInterpolator {
     public static final BakedBezierInterpolator INSTANCE = new BakedBezierInterpolator();
     private static final float STEP_SIZE;
@@ -17,16 +17,18 @@ public class BakedBezierInterpolator implements TimeInterpolator {
     }
 
     @Override // android.animation.TimeInterpolator
-    public float getInterpolation(float f) {
-        if (f >= 1.0f) {
+    public float getInterpolation(float input) {
+        if (input >= 1.0f) {
             return 1.0f;
         }
-        if (f <= 0.0f) {
+        if (input <= 0.0f) {
             return 0.0f;
         }
         float[] fArr = VALUES;
-        int min = Math.min((int) ((fArr.length - 1) * f), fArr.length - 2);
-        float f2 = STEP_SIZE;
-        return fArr[min] + (((f - (min * f2)) / f2) * (fArr[min + 1] - fArr[min]));
+        int min = Math.min((int) ((fArr.length - 1) * input), fArr.length - 2);
+        float f = STEP_SIZE;
+        float f2 = (input - (min * f)) / f;
+        float[] fArr2 = VALUES;
+        return fArr2[min] + (f2 * (fArr2[min + 1] - fArr2[min]));
     }
 }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.music.ui.MultiRowClusterView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:music="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/default_padding" android:layout_marginRight="@dimen/default_padding" android:layout_marginStart="@dimen/default_padding" android:layout_marginEnd="@dimen/default_padding" music:cardLayoutId="@layout/music_card_mini" music:cols="@integer/mainstage_recents_cols" music:rows="@integer/mainstage_recents_rows">
+    <include android:id="@+id/cluster_header" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/play_card_cluster_header"/>
+</com.google.android.music.ui.MultiRowClusterView>

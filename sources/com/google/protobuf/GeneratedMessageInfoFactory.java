@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 class GeneratedMessageInfoFactory implements MessageInfoFactory {
     private static final GeneratedMessageInfoFactory instance = new GeneratedMessageInfoFactory();
 
@@ -12,20 +12,20 @@ class GeneratedMessageInfoFactory implements MessageInfoFactory {
     }
 
     @Override // com.google.protobuf.MessageInfoFactory
-    public boolean isSupported(Class<?> cls) {
-        return GeneratedMessageLite.class.isAssignableFrom(cls);
+    public boolean isSupported(Class<?> messageType) {
+        return GeneratedMessageLite.class.isAssignableFrom(messageType);
     }
 
     @Override // com.google.protobuf.MessageInfoFactory
-    public MessageInfo messageInfoFor(Class<?> cls) {
-        if (!GeneratedMessageLite.class.isAssignableFrom(cls)) {
-            String valueOf = String.valueOf(cls.getName());
+    public MessageInfo messageInfoFor(Class<?> messageType) {
+        if (!GeneratedMessageLite.class.isAssignableFrom(messageType)) {
+            String valueOf = String.valueOf(messageType.getName());
             throw new IllegalArgumentException(valueOf.length() != 0 ? "Unsupported message type: ".concat(valueOf) : new String("Unsupported message type: "));
         }
         try {
-            return (MessageInfo) GeneratedMessageLite.getDefaultInstance(cls.asSubclass(GeneratedMessageLite.class)).buildMessageInfo();
+            return (MessageInfo) GeneratedMessageLite.getDefaultInstance(messageType.asSubclass(GeneratedMessageLite.class)).buildMessageInfo();
         } catch (Exception e) {
-            String valueOf2 = String.valueOf(cls.getName());
+            String valueOf2 = String.valueOf(messageType.getName());
             throw new RuntimeException(valueOf2.length() != 0 ? "Unable to get message info for ".concat(valueOf2) : new String("Unable to get message info for "), e);
         }
     }

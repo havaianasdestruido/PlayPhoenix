@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:name="vector_play_triangle" android:height="32dp" android:width="32dp" android:viewportWidth="32" android:viewportHeight="32">
+    <path android:fillColor="#ffffffff" android:pathData="M 22.222005208,16.0                           l -9.76953125,6.19921875                           l 0.0,-12.411417643                           l 9.76953125,6.19921875                           Z"/>
+</vector>

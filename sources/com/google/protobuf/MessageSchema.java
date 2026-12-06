@@ -15,7 +15,7 @@ import java.util.Map;
 import sun.misc.Unsafe;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class MessageSchema<T> implements Schema<T> {
     private static final int[] EMPTY_INT_ARRAY = new int[0];
     private static final Unsafe UNSAFE = UnsafeUtil.getUnsafe();
@@ -37,10 +37,1939 @@ public final class MessageSchema<T> implements Schema<T> {
     private final UnknownFieldSchema<?, ?> unknownFieldSchema;
     private final boolean useCachedSizeField;
 
+    private MessageSchema(int[] buffer, Object[] objects, int minFieldNumber, int maxFieldNumber, MessageLite defaultInstance, boolean proto3, boolean useCachedSizeField, int[] intArray, int checkInitialized, int mapFieldPositions, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
+        this.buffer = buffer;
+        this.objects = objects;
+        this.minFieldNumber = minFieldNumber;
+        this.maxFieldNumber = maxFieldNumber;
+        this.lite = defaultInstance instanceof GeneratedMessageLite;
+        this.proto3 = proto3;
+        this.hasExtensions = extensionSchema != null && extensionSchema.hasExtensions(defaultInstance);
+        this.useCachedSizeField = useCachedSizeField;
+        this.intArray = intArray;
+        this.checkInitializedCount = checkInitialized;
+        this.repeatedFieldOffsetStart = mapFieldPositions;
+        this.newInstanceSchema = newInstanceSchema;
+        this.listFieldSchema = listFieldSchema;
+        this.unknownFieldSchema = unknownFieldSchema;
+        this.extensionSchema = extensionSchema;
+        this.defaultInstance = defaultInstance;
+        this.mapFieldSchema = mapFieldSchema;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static <T> MessageSchema<T> newSchema(Class<T> messageClass, MessageInfo messageInfo, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
+        if (messageInfo instanceof RawMessageInfo) {
+            return newSchemaForRawMessageInfo((RawMessageInfo) messageInfo, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
+        }
+        return newSchemaForMessageInfo((StructuralMessageInfo) messageInfo, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:172:0x037b  */
+    /* JADX WARN: Removed duplicated region for block: B:190:0x03d7  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    static <T> com.google.protobuf.MessageSchema<T> newSchemaForRawMessageInfo(com.google.protobuf.RawMessageInfo r36, com.google.protobuf.NewInstanceSchema r37, com.google.protobuf.ListFieldSchema r38, com.google.protobuf.UnknownFieldSchema<?, ?> r39, com.google.protobuf.ExtensionSchema<?> r40, com.google.protobuf.MapFieldSchema r41) {
+        /*
+            Method dump skipped, instructions count: 1085
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.newSchemaForRawMessageInfo(com.google.protobuf.RawMessageInfo, com.google.protobuf.NewInstanceSchema, com.google.protobuf.ListFieldSchema, com.google.protobuf.UnknownFieldSchema, com.google.protobuf.ExtensionSchema, com.google.protobuf.MapFieldSchema):com.google.protobuf.MessageSchema");
+    }
+
+    private static Field reflectField(Class<?> messageClass, String fieldName) {
+        try {
+            return messageClass.getDeclaredField(fieldName);
+        } catch (NoSuchFieldException e) {
+            Field[] declaredFields = messageClass.getDeclaredFields();
+            for (Field field : declaredFields) {
+                if (fieldName.equals(field.getName())) {
+                    return field;
+                }
+            }
+            String name = messageClass.getName();
+            String arrays = Arrays.toString(declaredFields);
+            StringBuilder sb = new StringBuilder(String.valueOf(fieldName).length() + 40 + String.valueOf(name).length() + String.valueOf(arrays).length());
+            sb.append("Field ");
+            sb.append(fieldName);
+            sb.append(" for ");
+            sb.append(name);
+            sb.append(" not found. Known fields are ");
+            sb.append(arrays);
+            throw new RuntimeException(sb.toString());
+        }
+    }
+
+    static <T> MessageSchema<T> newSchemaForMessageInfo(StructuralMessageInfo messageInfo, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
+        int fieldNumber;
+        int fieldNumber2;
+        int i;
+        boolean z = messageInfo.getSyntax() == ProtoSyntax.PROTO3;
+        FieldInfo[] fields = messageInfo.getFields();
+        if (fields.length == 0) {
+            fieldNumber = 0;
+            fieldNumber2 = 0;
+        } else {
+            fieldNumber = fields[0].getFieldNumber();
+            fieldNumber2 = fields[fields.length - 1].getFieldNumber();
+        }
+        int length = fields.length;
+        int[] iArr = new int[length * 3];
+        Object[] objArr = new Object[length * 2];
+        int i2 = 0;
+        int i3 = 0;
+        for (FieldInfo fieldInfo : fields) {
+            if (fieldInfo.getType() == FieldType.MAP) {
+                i2++;
+            } else if (fieldInfo.getType().id() >= 18 && fieldInfo.getType().id() <= 49) {
+                i3++;
+            }
+        }
+        int[] iArr2 = i2 > 0 ? new int[i2] : null;
+        int[] iArr3 = i3 > 0 ? new int[i3] : null;
+        int[] checkInitialized = messageInfo.getCheckInitialized();
+        if (checkInitialized == null) {
+            checkInitialized = EMPTY_INT_ARRAY;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = 0;
+        int i8 = 0;
+        while (i4 < fields.length) {
+            FieldInfo fieldInfo2 = fields[i4];
+            int fieldNumber3 = fieldInfo2.getFieldNumber();
+            storeFieldData(fieldInfo2, iArr, i5, z, objArr);
+            if (i6 < checkInitialized.length && checkInitialized[i6] == fieldNumber3) {
+                checkInitialized[i6] = i5;
+                i6++;
+            }
+            if (fieldInfo2.getType() == FieldType.MAP) {
+                iArr2[i7] = i5;
+                i7++;
+                i = i5;
+            } else if (fieldInfo2.getType().id() < 18 || fieldInfo2.getType().id() > 49) {
+                i = i5;
+            } else {
+                i = i5;
+                iArr3[i8] = (int) UnsafeUtil.objectFieldOffset(fieldInfo2.getField());
+                i8++;
+            }
+            i4++;
+            i5 = i + 3;
+        }
+        if (iArr2 == null) {
+            iArr2 = EMPTY_INT_ARRAY;
+        }
+        if (iArr3 == null) {
+            iArr3 = EMPTY_INT_ARRAY;
+        }
+        int[] iArr4 = new int[checkInitialized.length + iArr2.length + iArr3.length];
+        System.arraycopy(checkInitialized, 0, iArr4, 0, checkInitialized.length);
+        System.arraycopy(iArr2, 0, iArr4, checkInitialized.length, iArr2.length);
+        System.arraycopy(iArr3, 0, iArr4, checkInitialized.length + iArr2.length, iArr3.length);
+        return new MessageSchema<>(iArr, objArr, fieldNumber, fieldNumber2, messageInfo.getDefaultInstance(), z, true, iArr4, checkInitialized.length, checkInitialized.length + iArr2.length, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
+    }
+
+    private static void storeFieldData(FieldInfo fi, int[] buffer, int bufferIndex, boolean proto3, Object[] objects) {
+        int objectFieldOffset;
+        int id;
+        int objectFieldOffset2;
+        int i;
+        OneofInfo oneof = fi.getOneof();
+        if (oneof != null) {
+            objectFieldOffset = (int) UnsafeUtil.objectFieldOffset(oneof.getValueField());
+            id = fi.getType().id() + 51;
+            objectFieldOffset2 = (int) UnsafeUtil.objectFieldOffset(oneof.getCaseField());
+            i = 0;
+        } else {
+            FieldType type = fi.getType();
+            objectFieldOffset = (int) UnsafeUtil.objectFieldOffset(fi.getField());
+            id = type.id();
+            if (!proto3 && !type.isList() && !type.isMap()) {
+                objectFieldOffset2 = (int) UnsafeUtil.objectFieldOffset(fi.getPresenceField());
+                i = Integer.numberOfTrailingZeros(fi.getPresenceMask());
+            } else if (fi.getCachedSizeField() == null) {
+                objectFieldOffset2 = 0;
+                i = 0;
+            } else {
+                objectFieldOffset2 = (int) UnsafeUtil.objectFieldOffset(fi.getCachedSizeField());
+                i = 0;
+            }
+        }
+        buffer[bufferIndex] = fi.getFieldNumber();
+        buffer[bufferIndex + 1] = (fi.isRequired() ? 268435456 : 0) | (fi.isEnforceUtf8() ? 536870912 : 0) | (id << 20) | objectFieldOffset;
+        buffer[bufferIndex + 2] = objectFieldOffset2 | (i << 20);
+        Class<?> messageFieldClass = fi.getMessageFieldClass();
+        if (fi.getMapDefaultEntry() != null) {
+            int i2 = (bufferIndex / 3) * 2;
+            objects[i2] = fi.getMapDefaultEntry();
+            if (messageFieldClass != null) {
+                objects[i2 + 1] = messageFieldClass;
+            } else if (fi.getEnumVerifier() != null) {
+                objects[i2 + 1] = fi.getEnumVerifier();
+            }
+        } else if (messageFieldClass != null) {
+            objects[((bufferIndex / 3) * 2) + 1] = messageFieldClass;
+        } else if (fi.getEnumVerifier() != null) {
+            objects[((bufferIndex / 3) * 2) + 1] = fi.getEnumVerifier();
+        }
+    }
+
+    @Override // com.google.protobuf.Schema
+    public T newInstance() {
+        return (T) this.newInstanceSchema.newInstance(this.defaultInstance);
+    }
+
+    @Override // com.google.protobuf.Schema
+    public boolean equals(T message, T other) {
+        int length = this.buffer.length;
+        for (int i = 0; i < length; i += 3) {
+            if (!equals(message, other, i)) {
+                return false;
+            }
+        }
+        if (!this.unknownFieldSchema.getFromMessage(message).equals(this.unknownFieldSchema.getFromMessage(other))) {
+            return false;
+        }
+        if (this.hasExtensions) {
+            return this.extensionSchema.getExtensions(message).equals(this.extensionSchema.getExtensions(other));
+        }
+        return true;
+    }
+
+    private boolean equals(T message, T other, int pos) {
+        int typeAndOffsetAt = typeAndOffsetAt(pos);
+        long offset = offset(typeAndOffsetAt);
+        switch (type(typeAndOffsetAt)) {
+            case 0:
+                return arePresentForEquals(message, other, pos) && Double.doubleToLongBits(UnsafeUtil.getDouble(message, offset)) == Double.doubleToLongBits(UnsafeUtil.getDouble(other, offset));
+            case 1:
+                return arePresentForEquals(message, other, pos) && Float.floatToIntBits(UnsafeUtil.getFloat(message, offset)) == Float.floatToIntBits(UnsafeUtil.getFloat(other, offset));
+            case 2:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getLong(message, offset) == UnsafeUtil.getLong(other, offset);
+            case 3:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getLong(message, offset) == UnsafeUtil.getLong(other, offset);
+            case 4:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getInt(message, offset) == UnsafeUtil.getInt(other, offset);
+            case 5:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getLong(message, offset) == UnsafeUtil.getLong(other, offset);
+            case 6:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getInt(message, offset) == UnsafeUtil.getInt(other, offset);
+            case 7:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getBoolean(message, offset) == UnsafeUtil.getBoolean(other, offset);
+            case 8:
+                return arePresentForEquals(message, other, pos) && SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
+            case 9:
+                return arePresentForEquals(message, other, pos) && SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
+            case 10:
+                return arePresentForEquals(message, other, pos) && SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
+            case 11:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getInt(message, offset) == UnsafeUtil.getInt(other, offset);
+            case 12:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getInt(message, offset) == UnsafeUtil.getInt(other, offset);
+            case 13:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getInt(message, offset) == UnsafeUtil.getInt(other, offset);
+            case 14:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getLong(message, offset) == UnsafeUtil.getLong(other, offset);
+            case 15:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getInt(message, offset) == UnsafeUtil.getInt(other, offset);
+            case 16:
+                return arePresentForEquals(message, other, pos) && UnsafeUtil.getLong(message, offset) == UnsafeUtil.getLong(other, offset);
+            case 17:
+                return arePresentForEquals(message, other, pos) && SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+            case 31:
+            case 32:
+            case 33:
+            case 34:
+            case 35:
+            case 36:
+            case 37:
+            case 38:
+            case 39:
+            case 40:
+            case 41:
+            case 42:
+            case 43:
+            case 44:
+            case 45:
+            case 46:
+            case 47:
+            case 48:
+            case 49:
+                return SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
+            case 50:
+                return SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
+            case 51:
+            case 52:
+            case 53:
+            case 54:
+            case 55:
+            case 56:
+            case 57:
+            case 58:
+            case 59:
+            case 60:
+            case 61:
+            case 62:
+            case 63:
+            case 64:
+            case 65:
+            case 66:
+            case 67:
+            case 68:
+                return isOneofCaseEqual(message, other, pos) && SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
+            default:
+                return true;
+        }
+    }
+
+    @Override // com.google.protobuf.Schema
+    public int hashCode(T message) {
+        int length = this.buffer.length;
+        int i = 0;
+        for (int i2 = 0; i2 < length; i2 += 3) {
+            int typeAndOffsetAt = typeAndOffsetAt(i2);
+            int numberAt = numberAt(i2);
+            long offset = offset(typeAndOffsetAt);
+            switch (type(typeAndOffsetAt)) {
+                case 0:
+                    i = (i * 53) + Internal.hashLong(Double.doubleToLongBits(UnsafeUtil.getDouble(message, offset)));
+                    break;
+                case 1:
+                    i = (i * 53) + Float.floatToIntBits(UnsafeUtil.getFloat(message, offset));
+                    break;
+                case 2:
+                    i = (i * 53) + Internal.hashLong(UnsafeUtil.getLong(message, offset));
+                    break;
+                case 3:
+                    i = (i * 53) + Internal.hashLong(UnsafeUtil.getLong(message, offset));
+                    break;
+                case 4:
+                    i = (i * 53) + UnsafeUtil.getInt(message, offset);
+                    break;
+                case 5:
+                    i = (i * 53) + Internal.hashLong(UnsafeUtil.getLong(message, offset));
+                    break;
+                case 6:
+                    i = (i * 53) + UnsafeUtil.getInt(message, offset);
+                    break;
+                case 7:
+                    i = (i * 53) + Internal.hashBoolean(UnsafeUtil.getBoolean(message, offset));
+                    break;
+                case 8:
+                    i = (i * 53) + ((String) UnsafeUtil.getObject(message, offset)).hashCode();
+                    break;
+                case 9:
+                    Object object = UnsafeUtil.getObject(message, offset);
+                    i = (i * 53) + (object != null ? object.hashCode() : 37);
+                    break;
+                case 10:
+                    i = (i * 53) + UnsafeUtil.getObject(message, offset).hashCode();
+                    break;
+                case 11:
+                    i = (i * 53) + UnsafeUtil.getInt(message, offset);
+                    break;
+                case 12:
+                    i = (i * 53) + UnsafeUtil.getInt(message, offset);
+                    break;
+                case 13:
+                    i = (i * 53) + UnsafeUtil.getInt(message, offset);
+                    break;
+                case 14:
+                    i = (i * 53) + Internal.hashLong(UnsafeUtil.getLong(message, offset));
+                    break;
+                case 15:
+                    i = (i * 53) + UnsafeUtil.getInt(message, offset);
+                    break;
+                case 16:
+                    i = (i * 53) + Internal.hashLong(UnsafeUtil.getLong(message, offset));
+                    break;
+                case 17:
+                    Object object2 = UnsafeUtil.getObject(message, offset);
+                    i = (i * 53) + (object2 != null ? object2.hashCode() : 37);
+                    break;
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
+                case 25:
+                case 26:
+                case 27:
+                case 28:
+                case 29:
+                case 30:
+                case 31:
+                case 32:
+                case 33:
+                case 34:
+                case 35:
+                case 36:
+                case 37:
+                case 38:
+                case 39:
+                case 40:
+                case 41:
+                case 42:
+                case 43:
+                case 44:
+                case 45:
+                case 46:
+                case 47:
+                case 48:
+                case 49:
+                    i = (i * 53) + UnsafeUtil.getObject(message, offset).hashCode();
+                    break;
+                case 50:
+                    i = (i * 53) + UnsafeUtil.getObject(message, offset).hashCode();
+                    break;
+                case 51:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + Internal.hashLong(Double.doubleToLongBits(oneofDoubleAt(message, offset)));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 52:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + Float.floatToIntBits(oneofFloatAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 53:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + Internal.hashLong(oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 54:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + Internal.hashLong(oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 55:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + oneofIntAt(message, offset);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 56:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + Internal.hashLong(oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 57:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + oneofIntAt(message, offset);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 58:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + Internal.hashBoolean(oneofBooleanAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 59:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + ((String) UnsafeUtil.getObject(message, offset)).hashCode();
+                        break;
+                    } else {
+                        break;
+                    }
+                case 60:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + UnsafeUtil.getObject(message, offset).hashCode();
+                        break;
+                    } else {
+                        break;
+                    }
+                case 61:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + UnsafeUtil.getObject(message, offset).hashCode();
+                        break;
+                    } else {
+                        break;
+                    }
+                case 62:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + oneofIntAt(message, offset);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 63:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + oneofIntAt(message, offset);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 64:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + oneofIntAt(message, offset);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 65:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + Internal.hashLong(oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 66:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + oneofIntAt(message, offset);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 67:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + Internal.hashLong(oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 68:
+                    if (isOneofPresent(message, numberAt, i2)) {
+                        i = (i * 53) + UnsafeUtil.getObject(message, offset).hashCode();
+                        break;
+                    } else {
+                        break;
+                    }
+            }
+        }
+        int hashCode = (i * 53) + this.unknownFieldSchema.getFromMessage(message).hashCode();
+        if (this.hasExtensions) {
+            return (hashCode * 53) + this.extensionSchema.getExtensions(message).hashCode();
+        }
+        return hashCode;
+    }
+
+    @Override // com.google.protobuf.Schema
+    public void mergeFrom(T message, T other) {
+        if (other == null) {
+            throw null;
+        }
+        for (int i = 0; i < this.buffer.length; i += 3) {
+            mergeSingleField(message, other, i);
+        }
+        if (!this.proto3) {
+            SchemaUtil.mergeUnknownFields(this.unknownFieldSchema, message, other);
+            if (this.hasExtensions) {
+                SchemaUtil.mergeExtensions(this.extensionSchema, message, other);
+            }
+        }
+    }
+
+    private void mergeSingleField(T message, T other, int pos) {
+        int typeAndOffsetAt = typeAndOffsetAt(pos);
+        long offset = offset(typeAndOffsetAt);
+        int numberAt = numberAt(pos);
+        switch (type(typeAndOffsetAt)) {
+            case 0:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putDouble(message, offset, UnsafeUtil.getDouble(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 1:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putFloat(message, offset, UnsafeUtil.getFloat(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 2:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putLong(message, offset, UnsafeUtil.getLong(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 3:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putLong(message, offset, UnsafeUtil.getLong(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 4:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putInt(message, offset, UnsafeUtil.getInt(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 5:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putLong(message, offset, UnsafeUtil.getLong(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 6:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putInt(message, offset, UnsafeUtil.getInt(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 7:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putBoolean(message, offset, UnsafeUtil.getBoolean(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 8:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putObject(message, offset, UnsafeUtil.getObject(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 9:
+                mergeMessage(message, other, pos);
+                return;
+            case 10:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putObject(message, offset, UnsafeUtil.getObject(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 11:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putInt(message, offset, UnsafeUtil.getInt(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 12:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putInt(message, offset, UnsafeUtil.getInt(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 13:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putInt(message, offset, UnsafeUtil.getInt(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 14:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putLong(message, offset, UnsafeUtil.getLong(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 15:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putInt(message, offset, UnsafeUtil.getInt(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 16:
+                if (isFieldPresent(other, pos)) {
+                    UnsafeUtil.putLong(message, offset, UnsafeUtil.getLong(other, offset));
+                    setFieldPresent(message, pos);
+                    return;
+                }
+                return;
+            case 17:
+                mergeMessage(message, other, pos);
+                return;
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+            case 31:
+            case 32:
+            case 33:
+            case 34:
+            case 35:
+            case 36:
+            case 37:
+            case 38:
+            case 39:
+            case 40:
+            case 41:
+            case 42:
+            case 43:
+            case 44:
+            case 45:
+            case 46:
+            case 47:
+            case 48:
+            case 49:
+                this.listFieldSchema.mergeListsAt(message, other, offset);
+                return;
+            case 50:
+                SchemaUtil.mergeMap(this.mapFieldSchema, message, other, offset);
+                return;
+            case 51:
+            case 52:
+            case 53:
+            case 54:
+            case 55:
+            case 56:
+            case 57:
+            case 58:
+            case 59:
+                if (isOneofPresent(other, numberAt, pos)) {
+                    UnsafeUtil.putObject(message, offset, UnsafeUtil.getObject(other, offset));
+                    setOneofPresent(message, numberAt, pos);
+                    return;
+                }
+                return;
+            case 60:
+                mergeOneofMessage(message, other, pos);
+                return;
+            case 61:
+            case 62:
+            case 63:
+            case 64:
+            case 65:
+            case 66:
+            case 67:
+                if (isOneofPresent(other, numberAt, pos)) {
+                    UnsafeUtil.putObject(message, offset, UnsafeUtil.getObject(other, offset));
+                    setOneofPresent(message, numberAt, pos);
+                    return;
+                }
+                return;
+            case 68:
+                mergeOneofMessage(message, other, pos);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private void mergeMessage(T message, T other, int pos) {
+        long offset = offset(typeAndOffsetAt(pos));
+        if (!isFieldPresent(other, pos)) {
+            return;
+        }
+        Object object = UnsafeUtil.getObject(message, offset);
+        Object object2 = UnsafeUtil.getObject(other, offset);
+        if (object != null && object2 != null) {
+            UnsafeUtil.putObject(message, offset, Internal.mergeMessage(object, object2));
+            setFieldPresent(message, pos);
+        } else if (object2 != null) {
+            UnsafeUtil.putObject(message, offset, object2);
+            setFieldPresent(message, pos);
+        }
+    }
+
+    private void mergeOneofMessage(T message, T other, int pos) {
+        int typeAndOffsetAt = typeAndOffsetAt(pos);
+        int numberAt = numberAt(pos);
+        long offset = offset(typeAndOffsetAt);
+        if (!isOneofPresent(other, numberAt, pos)) {
+            return;
+        }
+        Object object = UnsafeUtil.getObject(message, offset);
+        Object object2 = UnsafeUtil.getObject(other, offset);
+        if (object != null && object2 != null) {
+            UnsafeUtil.putObject(message, offset, Internal.mergeMessage(object, object2));
+            setOneofPresent(message, numberAt, pos);
+        } else if (object2 != null) {
+            UnsafeUtil.putObject(message, offset, object2);
+            setOneofPresent(message, numberAt, pos);
+        }
+    }
+
+    @Override // com.google.protobuf.Schema
+    public int getSerializedSize(T message) {
+        return this.proto3 ? getSerializedSizeProto3(message) : getSerializedSizeProto2(message);
+    }
+
+    private int getSerializedSizeProto2(T message) {
+        int i;
+        int i2;
+        Unsafe unsafe = UNSAFE;
+        int i3 = 0;
+        int i4 = -1;
+        int i5 = 0;
+        for (int i6 = 0; i6 < this.buffer.length; i6 += 3) {
+            int typeAndOffsetAt = typeAndOffsetAt(i6);
+            int numberAt = numberAt(i6);
+            int type = type(typeAndOffsetAt);
+            if (type > 17) {
+                if (this.useCachedSizeField && type >= FieldType.DOUBLE_LIST_PACKED.id() && type <= FieldType.SINT64_LIST_PACKED.id()) {
+                    i = this.buffer[i6 + 2] & 1048575;
+                    i2 = 0;
+                } else {
+                    i = 0;
+                    i2 = 0;
+                }
+            } else {
+                i = this.buffer[i6 + 2];
+                int i7 = 1048575 & i;
+                i2 = 1 << (i >>> 20);
+                if (i7 != i4) {
+                    i5 = unsafe.getInt(message, i7);
+                    i4 = i7;
+                }
+            }
+            int i8 = i2;
+            long offset = offset(typeAndOffsetAt);
+            switch (type) {
+                case 0:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeDoubleSize(numberAt, 0.0d);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 1:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeFloatSize(numberAt, 0.0f);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 2:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeInt64Size(numberAt, unsafe.getLong(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 3:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeUInt64Size(numberAt, unsafe.getLong(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 4:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeInt32Size(numberAt, unsafe.getInt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 5:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeFixed64Size(numberAt, 0L);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 6:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeFixed32Size(numberAt, 0);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 7:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeBoolSize(numberAt, true);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 8:
+                    if ((i5 & i8) != 0) {
+                        Object object = unsafe.getObject(message, offset);
+                        if (object instanceof ByteString) {
+                            i3 += CodedOutputStream.computeBytesSize(numberAt, (ByteString) object);
+                            break;
+                        } else {
+                            i3 += CodedOutputStream.computeStringSize(numberAt, (String) object);
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                case 9:
+                    if ((i5 & i8) != 0) {
+                        i3 += SchemaUtil.computeSizeMessage(numberAt, unsafe.getObject(message, offset), getMessageFieldSchema(i6));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 10:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeBytesSize(numberAt, (ByteString) unsafe.getObject(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 11:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeUInt32Size(numberAt, unsafe.getInt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 12:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeEnumSize(numberAt, unsafe.getInt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 13:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeSFixed32Size(numberAt, 0);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 14:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeSFixed64Size(numberAt, 0L);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 15:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeSInt32Size(numberAt, unsafe.getInt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 16:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeSInt64Size(numberAt, unsafe.getLong(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 17:
+                    if ((i5 & i8) != 0) {
+                        i3 += CodedOutputStream.computeGroupSize(numberAt, (MessageLite) unsafe.getObject(message, offset), getMessageFieldSchema(i6));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 18:
+                    i3 += SchemaUtil.computeSizeFixed64List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 19:
+                    i3 += SchemaUtil.computeSizeFixed32List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 20:
+                    i3 += SchemaUtil.computeSizeInt64List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 21:
+                    i3 += SchemaUtil.computeSizeUInt64List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 22:
+                    i3 += SchemaUtil.computeSizeInt32List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 23:
+                    i3 += SchemaUtil.computeSizeFixed64List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 24:
+                    i3 += SchemaUtil.computeSizeFixed32List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 25:
+                    i3 += SchemaUtil.computeSizeBoolList(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 26:
+                    i3 += SchemaUtil.computeSizeStringList(numberAt, (List) unsafe.getObject(message, offset));
+                    break;
+                case 27:
+                    i3 += SchemaUtil.computeSizeMessageList(numberAt, (List) unsafe.getObject(message, offset), getMessageFieldSchema(i6));
+                    break;
+                case 28:
+                    i3 += SchemaUtil.computeSizeByteStringList(numberAt, (List) unsafe.getObject(message, offset));
+                    break;
+                case 29:
+                    i3 += SchemaUtil.computeSizeUInt32List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 30:
+                    i3 += SchemaUtil.computeSizeEnumList(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 31:
+                    i3 += SchemaUtil.computeSizeFixed32List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 32:
+                    i3 += SchemaUtil.computeSizeFixed64List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 33:
+                    i3 += SchemaUtil.computeSizeSInt32List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 34:
+                    i3 += SchemaUtil.computeSizeSInt64List(numberAt, (List) unsafe.getObject(message, offset), false);
+                    break;
+                case 35:
+                    int computeSizeFixed64ListNoTag = SchemaUtil.computeSizeFixed64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed64ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed64ListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed64ListNoTag) + computeSizeFixed64ListNoTag;
+                        break;
+                    }
+                case 36:
+                    int computeSizeFixed32ListNoTag = SchemaUtil.computeSizeFixed32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed32ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed32ListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed32ListNoTag) + computeSizeFixed32ListNoTag;
+                        break;
+                    }
+                case 37:
+                    int computeSizeInt64ListNoTag = SchemaUtil.computeSizeInt64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeInt64ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeInt64ListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeInt64ListNoTag) + computeSizeInt64ListNoTag;
+                        break;
+                    }
+                case 38:
+                    int computeSizeUInt64ListNoTag = SchemaUtil.computeSizeUInt64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeUInt64ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeUInt64ListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeUInt64ListNoTag) + computeSizeUInt64ListNoTag;
+                        break;
+                    }
+                case 39:
+                    int computeSizeInt32ListNoTag = SchemaUtil.computeSizeInt32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeInt32ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeInt32ListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeInt32ListNoTag) + computeSizeInt32ListNoTag;
+                        break;
+                    }
+                case 40:
+                    int computeSizeFixed64ListNoTag2 = SchemaUtil.computeSizeFixed64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed64ListNoTag2 <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed64ListNoTag2);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed64ListNoTag2) + computeSizeFixed64ListNoTag2;
+                        break;
+                    }
+                case 41:
+                    int computeSizeFixed32ListNoTag2 = SchemaUtil.computeSizeFixed32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed32ListNoTag2 <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed32ListNoTag2);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed32ListNoTag2) + computeSizeFixed32ListNoTag2;
+                        break;
+                    }
+                case 42:
+                    int computeSizeBoolListNoTag = SchemaUtil.computeSizeBoolListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeBoolListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeBoolListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeBoolListNoTag) + computeSizeBoolListNoTag;
+                        break;
+                    }
+                case 43:
+                    int computeSizeUInt32ListNoTag = SchemaUtil.computeSizeUInt32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeUInt32ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeUInt32ListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeUInt32ListNoTag) + computeSizeUInt32ListNoTag;
+                        break;
+                    }
+                case 44:
+                    int computeSizeEnumListNoTag = SchemaUtil.computeSizeEnumListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeEnumListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeEnumListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeEnumListNoTag) + computeSizeEnumListNoTag;
+                        break;
+                    }
+                case 45:
+                    int computeSizeFixed32ListNoTag3 = SchemaUtil.computeSizeFixed32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed32ListNoTag3 <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed32ListNoTag3);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed32ListNoTag3) + computeSizeFixed32ListNoTag3;
+                        break;
+                    }
+                case 46:
+                    int computeSizeFixed64ListNoTag3 = SchemaUtil.computeSizeFixed64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed64ListNoTag3 <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed64ListNoTag3);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed64ListNoTag3) + computeSizeFixed64ListNoTag3;
+                        break;
+                    }
+                case 47:
+                    int computeSizeSInt32ListNoTag = SchemaUtil.computeSizeSInt32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeSInt32ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeSInt32ListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeSInt32ListNoTag) + computeSizeSInt32ListNoTag;
+                        break;
+                    }
+                case 48:
+                    int computeSizeSInt64ListNoTag = SchemaUtil.computeSizeSInt64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeSInt64ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeSInt64ListNoTag);
+                        }
+                        i3 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeSInt64ListNoTag) + computeSizeSInt64ListNoTag;
+                        break;
+                    }
+                case 49:
+                    i3 += SchemaUtil.computeSizeGroupList(numberAt, (List) unsafe.getObject(message, offset), getMessageFieldSchema(i6));
+                    break;
+                case 50:
+                    i3 += this.mapFieldSchema.getSerializedSize(numberAt, unsafe.getObject(message, offset), getMapFieldDefaultEntry(i6));
+                    break;
+                case 51:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeDoubleSize(numberAt, 0.0d);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 52:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeFloatSize(numberAt, 0.0f);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 53:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeInt64Size(numberAt, oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 54:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeUInt64Size(numberAt, oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 55:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeInt32Size(numberAt, oneofIntAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 56:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeFixed64Size(numberAt, 0L);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 57:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeFixed32Size(numberAt, 0);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 58:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeBoolSize(numberAt, true);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 59:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        Object object2 = unsafe.getObject(message, offset);
+                        if (object2 instanceof ByteString) {
+                            i3 += CodedOutputStream.computeBytesSize(numberAt, (ByteString) object2);
+                            break;
+                        } else {
+                            i3 += CodedOutputStream.computeStringSize(numberAt, (String) object2);
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                case 60:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += SchemaUtil.computeSizeMessage(numberAt, unsafe.getObject(message, offset), getMessageFieldSchema(i6));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 61:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeBytesSize(numberAt, (ByteString) unsafe.getObject(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 62:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeUInt32Size(numberAt, oneofIntAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 63:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeEnumSize(numberAt, oneofIntAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 64:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeSFixed32Size(numberAt, 0);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 65:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeSFixed64Size(numberAt, 0L);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 66:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeSInt32Size(numberAt, oneofIntAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 67:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeSInt64Size(numberAt, oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 68:
+                    if (isOneofPresent(message, numberAt, i6)) {
+                        i3 += CodedOutputStream.computeGroupSize(numberAt, (MessageLite) unsafe.getObject(message, offset), getMessageFieldSchema(i6));
+                        break;
+                    } else {
+                        break;
+                    }
+            }
+        }
+        int unknownFieldsSerializedSize = i3 + getUnknownFieldsSerializedSize(this.unknownFieldSchema, message);
+        if (this.hasExtensions) {
+            return unknownFieldsSerializedSize + this.extensionSchema.getExtensions(message).getSerializedSize();
+        }
+        return unknownFieldsSerializedSize;
+    }
+
+    private int getSerializedSizeProto3(T message) {
+        int i;
+        Unsafe unsafe = UNSAFE;
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.buffer.length; i3 += 3) {
+            int typeAndOffsetAt = typeAndOffsetAt(i3);
+            int type = type(typeAndOffsetAt);
+            int numberAt = numberAt(i3);
+            long offset = offset(typeAndOffsetAt);
+            if (type >= FieldType.DOUBLE_LIST_PACKED.id() && type <= FieldType.SINT64_LIST_PACKED.id()) {
+                i = this.buffer[i3 + 2] & 1048575;
+            } else {
+                i = 0;
+            }
+            switch (type) {
+                case 0:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeDoubleSize(numberAt, 0.0d);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 1:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeFloatSize(numberAt, 0.0f);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 2:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeInt64Size(numberAt, UnsafeUtil.getLong(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 3:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeUInt64Size(numberAt, UnsafeUtil.getLong(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 4:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeInt32Size(numberAt, UnsafeUtil.getInt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 5:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeFixed64Size(numberAt, 0L);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 6:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeFixed32Size(numberAt, 0);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 7:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeBoolSize(numberAt, true);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 8:
+                    if (isFieldPresent(message, i3)) {
+                        Object object = UnsafeUtil.getObject(message, offset);
+                        if (object instanceof ByteString) {
+                            i2 += CodedOutputStream.computeBytesSize(numberAt, (ByteString) object);
+                            break;
+                        } else {
+                            i2 += CodedOutputStream.computeStringSize(numberAt, (String) object);
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                case 9:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += SchemaUtil.computeSizeMessage(numberAt, UnsafeUtil.getObject(message, offset), getMessageFieldSchema(i3));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 10:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeBytesSize(numberAt, (ByteString) UnsafeUtil.getObject(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 11:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeUInt32Size(numberAt, UnsafeUtil.getInt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 12:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeEnumSize(numberAt, UnsafeUtil.getInt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 13:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeSFixed32Size(numberAt, 0);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 14:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeSFixed64Size(numberAt, 0L);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 15:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeSInt32Size(numberAt, UnsafeUtil.getInt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 16:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeSInt64Size(numberAt, UnsafeUtil.getLong(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 17:
+                    if (isFieldPresent(message, i3)) {
+                        i2 += CodedOutputStream.computeGroupSize(numberAt, (MessageLite) UnsafeUtil.getObject(message, offset), getMessageFieldSchema(i3));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 18:
+                    i2 += SchemaUtil.computeSizeFixed64List(numberAt, listAt(message, offset), false);
+                    break;
+                case 19:
+                    i2 += SchemaUtil.computeSizeFixed32List(numberAt, listAt(message, offset), false);
+                    break;
+                case 20:
+                    i2 += SchemaUtil.computeSizeInt64List(numberAt, listAt(message, offset), false);
+                    break;
+                case 21:
+                    i2 += SchemaUtil.computeSizeUInt64List(numberAt, listAt(message, offset), false);
+                    break;
+                case 22:
+                    i2 += SchemaUtil.computeSizeInt32List(numberAt, listAt(message, offset), false);
+                    break;
+                case 23:
+                    i2 += SchemaUtil.computeSizeFixed64List(numberAt, listAt(message, offset), false);
+                    break;
+                case 24:
+                    i2 += SchemaUtil.computeSizeFixed32List(numberAt, listAt(message, offset), false);
+                    break;
+                case 25:
+                    i2 += SchemaUtil.computeSizeBoolList(numberAt, listAt(message, offset), false);
+                    break;
+                case 26:
+                    i2 += SchemaUtil.computeSizeStringList(numberAt, listAt(message, offset));
+                    break;
+                case 27:
+                    i2 += SchemaUtil.computeSizeMessageList(numberAt, listAt(message, offset), getMessageFieldSchema(i3));
+                    break;
+                case 28:
+                    i2 += SchemaUtil.computeSizeByteStringList(numberAt, listAt(message, offset));
+                    break;
+                case 29:
+                    i2 += SchemaUtil.computeSizeUInt32List(numberAt, listAt(message, offset), false);
+                    break;
+                case 30:
+                    i2 += SchemaUtil.computeSizeEnumList(numberAt, listAt(message, offset), false);
+                    break;
+                case 31:
+                    i2 += SchemaUtil.computeSizeFixed32List(numberAt, listAt(message, offset), false);
+                    break;
+                case 32:
+                    i2 += SchemaUtil.computeSizeFixed64List(numberAt, listAt(message, offset), false);
+                    break;
+                case 33:
+                    i2 += SchemaUtil.computeSizeSInt32List(numberAt, listAt(message, offset), false);
+                    break;
+                case 34:
+                    i2 += SchemaUtil.computeSizeSInt64List(numberAt, listAt(message, offset), false);
+                    break;
+                case 35:
+                    int computeSizeFixed64ListNoTag = SchemaUtil.computeSizeFixed64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed64ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed64ListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed64ListNoTag) + computeSizeFixed64ListNoTag;
+                        break;
+                    }
+                case 36:
+                    int computeSizeFixed32ListNoTag = SchemaUtil.computeSizeFixed32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed32ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed32ListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed32ListNoTag) + computeSizeFixed32ListNoTag;
+                        break;
+                    }
+                case 37:
+                    int computeSizeInt64ListNoTag = SchemaUtil.computeSizeInt64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeInt64ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeInt64ListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeInt64ListNoTag) + computeSizeInt64ListNoTag;
+                        break;
+                    }
+                case 38:
+                    int computeSizeUInt64ListNoTag = SchemaUtil.computeSizeUInt64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeUInt64ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeUInt64ListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeUInt64ListNoTag) + computeSizeUInt64ListNoTag;
+                        break;
+                    }
+                case 39:
+                    int computeSizeInt32ListNoTag = SchemaUtil.computeSizeInt32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeInt32ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeInt32ListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeInt32ListNoTag) + computeSizeInt32ListNoTag;
+                        break;
+                    }
+                case 40:
+                    int computeSizeFixed64ListNoTag2 = SchemaUtil.computeSizeFixed64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed64ListNoTag2 <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed64ListNoTag2);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed64ListNoTag2) + computeSizeFixed64ListNoTag2;
+                        break;
+                    }
+                case 41:
+                    int computeSizeFixed32ListNoTag2 = SchemaUtil.computeSizeFixed32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed32ListNoTag2 <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed32ListNoTag2);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed32ListNoTag2) + computeSizeFixed32ListNoTag2;
+                        break;
+                    }
+                case 42:
+                    int computeSizeBoolListNoTag = SchemaUtil.computeSizeBoolListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeBoolListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeBoolListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeBoolListNoTag) + computeSizeBoolListNoTag;
+                        break;
+                    }
+                case 43:
+                    int computeSizeUInt32ListNoTag = SchemaUtil.computeSizeUInt32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeUInt32ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeUInt32ListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeUInt32ListNoTag) + computeSizeUInt32ListNoTag;
+                        break;
+                    }
+                case 44:
+                    int computeSizeEnumListNoTag = SchemaUtil.computeSizeEnumListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeEnumListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeEnumListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeEnumListNoTag) + computeSizeEnumListNoTag;
+                        break;
+                    }
+                case 45:
+                    int computeSizeFixed32ListNoTag3 = SchemaUtil.computeSizeFixed32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed32ListNoTag3 <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed32ListNoTag3);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed32ListNoTag3) + computeSizeFixed32ListNoTag3;
+                        break;
+                    }
+                case 46:
+                    int computeSizeFixed64ListNoTag3 = SchemaUtil.computeSizeFixed64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeFixed64ListNoTag3 <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeFixed64ListNoTag3);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeFixed64ListNoTag3) + computeSizeFixed64ListNoTag3;
+                        break;
+                    }
+                case 47:
+                    int computeSizeSInt32ListNoTag = SchemaUtil.computeSizeSInt32ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeSInt32ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeSInt32ListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeSInt32ListNoTag) + computeSizeSInt32ListNoTag;
+                        break;
+                    }
+                case 48:
+                    int computeSizeSInt64ListNoTag = SchemaUtil.computeSizeSInt64ListNoTag((List) unsafe.getObject(message, offset));
+                    if (computeSizeSInt64ListNoTag <= 0) {
+                        break;
+                    } else {
+                        if (this.useCachedSizeField) {
+                            unsafe.putInt(message, i, computeSizeSInt64ListNoTag);
+                        }
+                        i2 += CodedOutputStream.computeTagSize(numberAt) + CodedOutputStream.computeUInt32SizeNoTag(computeSizeSInt64ListNoTag) + computeSizeSInt64ListNoTag;
+                        break;
+                    }
+                case 49:
+                    i2 += SchemaUtil.computeSizeGroupList(numberAt, listAt(message, offset), getMessageFieldSchema(i3));
+                    break;
+                case 50:
+                    i2 += this.mapFieldSchema.getSerializedSize(numberAt, UnsafeUtil.getObject(message, offset), getMapFieldDefaultEntry(i3));
+                    break;
+                case 51:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeDoubleSize(numberAt, 0.0d);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 52:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeFloatSize(numberAt, 0.0f);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 53:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeInt64Size(numberAt, oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 54:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeUInt64Size(numberAt, oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 55:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeInt32Size(numberAt, oneofIntAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 56:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeFixed64Size(numberAt, 0L);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 57:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeFixed32Size(numberAt, 0);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 58:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeBoolSize(numberAt, true);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 59:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        Object object2 = UnsafeUtil.getObject(message, offset);
+                        if (object2 instanceof ByteString) {
+                            i2 += CodedOutputStream.computeBytesSize(numberAt, (ByteString) object2);
+                            break;
+                        } else {
+                            i2 += CodedOutputStream.computeStringSize(numberAt, (String) object2);
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                case 60:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += SchemaUtil.computeSizeMessage(numberAt, UnsafeUtil.getObject(message, offset), getMessageFieldSchema(i3));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 61:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeBytesSize(numberAt, (ByteString) UnsafeUtil.getObject(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 62:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeUInt32Size(numberAt, oneofIntAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 63:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeEnumSize(numberAt, oneofIntAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 64:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeSFixed32Size(numberAt, 0);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 65:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeSFixed64Size(numberAt, 0L);
+                        break;
+                    } else {
+                        break;
+                    }
+                case 66:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeSInt32Size(numberAt, oneofIntAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 67:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeSInt64Size(numberAt, oneofLongAt(message, offset));
+                        break;
+                    } else {
+                        break;
+                    }
+                case 68:
+                    if (isOneofPresent(message, numberAt, i3)) {
+                        i2 += CodedOutputStream.computeGroupSize(numberAt, (MessageLite) UnsafeUtil.getObject(message, offset), getMessageFieldSchema(i3));
+                        break;
+                    } else {
+                        break;
+                    }
+            }
+        }
+        return i2 + getUnknownFieldsSerializedSize(this.unknownFieldSchema, message);
+    }
+
+    private <UT, UB> int getUnknownFieldsSerializedSize(UnknownFieldSchema<UT, UB> schema, T message) {
+        return schema.getSerializedSize(schema.getFromMessage(message));
+    }
+
+    private static List<?> listAt(Object message, long offset) {
+        return (List) UnsafeUtil.getObject(message, offset);
+    }
+
+    @Override // com.google.protobuf.Schema
+    public void writeTo(T message, Writer writer) throws IOException {
+        if (writer.fieldOrder() == Writer.FieldOrder.DESCENDING) {
+            writeFieldsInDescendingOrder(message, writer);
+        } else if (this.proto3) {
+            writeFieldsInAscendingOrderProto3(message, writer);
+        } else {
+            writeFieldsInAscendingOrderProto2(message, writer);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0030  */
+    /* JADX WARN: Removed duplicated region for block: B:191:0x0596  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    private void writeFieldsInAscendingOrderProto2(T r18, com.google.protobuf.Writer r19) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 1600
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.writeFieldsInAscendingOrderProto2(java.lang.Object, com.google.protobuf.Writer):void");
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0028  */
+    /* JADX WARN: Removed duplicated region for block: B:164:0x05af  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    private void writeFieldsInAscendingOrderProto3(T r13, com.google.protobuf.Writer r14) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 1624
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.writeFieldsInAscendingOrderProto3(java.lang.Object, com.google.protobuf.Writer):void");
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:164:0x05b4  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    private void writeFieldsInDescendingOrder(T r11, com.google.protobuf.Writer r12) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 1624
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.writeFieldsInDescendingOrder(java.lang.Object, com.google.protobuf.Writer):void");
+    }
+
+    private <K, V> void writeMapHelper(Writer writer, int number, Object mapField, int pos) throws IOException {
+        if (mapField != null) {
+            writer.writeMap(number, this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos)), this.mapFieldSchema.forMapData(mapField));
+        }
+    }
+
+    private <UT, UB> void writeUnknownInMessageTo(UnknownFieldSchema<UT, UB> schema, T message, Writer writer) throws IOException {
+        schema.writeTo(schema.getFromMessage(message), writer);
+    }
+
+    @Override // com.google.protobuf.Schema
+    public void mergeFrom(T message, Reader reader, ExtensionRegistryLite extensionRegistry) throws IOException {
+        if (extensionRegistry == null) {
+            throw null;
+        }
+        mergeFromHelper(this.unknownFieldSchema, this.extensionSchema, message, reader, extensionRegistry);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0077, code lost:
+        r1 = r16.checkInitializedCount;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x007b, code lost:
+        if (r1 >= r16.repeatedFieldOffsetStart) goto L326;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x007d, code lost:
+        r14 = filterMapUnknownEnumValues(r19, r16.intArray[r1], r14, r17);
+        r1 = r1 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:365:?, code lost:
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x0088, code lost:
+        if (r14 == null) goto L330;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x008a, code lost:
+        r17.setBuilderToMessage(r19, r14);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x008d, code lost:
+        return;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    private <UT, UB, ET extends com.google.protobuf.FieldSet.FieldDescriptorLite<ET>> void mergeFromHelper(com.google.protobuf.UnknownFieldSchema<UT, UB> r17, com.google.protobuf.ExtensionSchema<ET> r18, T r19, com.google.protobuf.Reader r20, com.google.protobuf.ExtensionRegistryLite r21) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 1744
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.mergeFromHelper(com.google.protobuf.UnknownFieldSchema, com.google.protobuf.ExtensionSchema, java.lang.Object, com.google.protobuf.Reader, com.google.protobuf.ExtensionRegistryLite):void");
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static UnknownFieldSetLite getMutableUnknownFields(Object message) {
+        GeneratedMessageLite generatedMessageLite = (GeneratedMessageLite) message;
+        UnknownFieldSetLite unknownFieldSetLite = generatedMessageLite.unknownFields;
+        if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
+            UnknownFieldSetLite newInstance = UnknownFieldSetLite.newInstance();
+            generatedMessageLite.unknownFields = newInstance;
+            return newInstance;
+        }
+        return unknownFieldSetLite;
+    }
+
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.google.protobuf.MessageSchema$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public /* synthetic */ class AnonymousClass1 {
+    /* loaded from: classes2.dex */
+    public static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
@@ -117,32 +2046,54 @@ public final class MessageSchema<T> implements Schema<T> {
         }
     }
 
-    private MessageSchema(int[] iArr, Object[] objArr, int i, int i2, MessageLite messageLite, boolean z, boolean z2, int[] iArr2, int i3, int i4, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
-        this.buffer = iArr;
-        this.objects = objArr;
-        this.minFieldNumber = i;
-        this.maxFieldNumber = i2;
-        this.lite = messageLite instanceof GeneratedMessageLite;
-        this.proto3 = z;
-        this.hasExtensions = extensionSchema != null && extensionSchema.hasExtensions(messageLite);
-        this.useCachedSizeField = z2;
-        this.intArray = iArr2;
-        this.checkInitializedCount = i3;
-        this.repeatedFieldOffsetStart = i4;
-        this.newInstanceSchema = newInstanceSchema;
-        this.listFieldSchema = listFieldSchema;
-        this.unknownFieldSchema = unknownFieldSchema;
-        this.extensionSchema = extensionSchema;
-        this.defaultInstance = messageLite;
-        this.mapFieldSchema = mapFieldSchema;
-    }
-
-    private boolean arePresentForEquals(T t, T t2, int i) {
-        return isFieldPresent(t, i) == isFieldPresent(t2, i);
-    }
-
-    private static <T> boolean booleanAt(T t, long j) {
-        return UnsafeUtil.getBoolean(t, j);
+    private int decodeMapEntryValue(byte[] data, int position, int limit, WireFormat.FieldType fieldType, Class<?> messageType, ArrayDecoders.Registers registers) throws IOException {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
+            case 1:
+                int decodeVarint64 = ArrayDecoders.decodeVarint64(data, position, registers);
+                registers.object1 = Boolean.valueOf(registers.long1 != 0);
+                return decodeVarint64;
+            case 2:
+                return ArrayDecoders.decodeBytes(data, position, registers);
+            case 3:
+                registers.object1 = Double.valueOf(ArrayDecoders.decodeDouble(data, position));
+                return position + 8;
+            case 4:
+            case 5:
+                registers.object1 = Integer.valueOf(ArrayDecoders.decodeFixed32(data, position));
+                return position + 4;
+            case 6:
+            case 7:
+                registers.object1 = Long.valueOf(ArrayDecoders.decodeFixed64(data, position));
+                return position + 8;
+            case 8:
+                registers.object1 = Float.valueOf(ArrayDecoders.decodeFloat(data, position));
+                return position + 4;
+            case 9:
+            case 10:
+            case 11:
+                int decodeVarint32 = ArrayDecoders.decodeVarint32(data, position, registers);
+                registers.object1 = Integer.valueOf(registers.int1);
+                return decodeVarint32;
+            case 12:
+            case 13:
+                int decodeVarint642 = ArrayDecoders.decodeVarint64(data, position, registers);
+                registers.object1 = Long.valueOf(registers.long1);
+                return decodeVarint642;
+            case 14:
+                return ArrayDecoders.decodeMessageField(Protobuf.getInstance().schemaFor((Class) messageType), data, position, limit, registers);
+            case 15:
+                int decodeVarint322 = ArrayDecoders.decodeVarint32(data, position, registers);
+                registers.object1 = Integer.valueOf(CodedInputStream.decodeZigZag32(registers.int1));
+                return decodeVarint322;
+            case 16:
+                int decodeVarint643 = ArrayDecoders.decodeVarint64(data, position, registers);
+                registers.object1 = Long.valueOf(CodedInputStream.decodeZigZag64(registers.long1));
+                return decodeVarint643;
+            case 17:
+                return ArrayDecoders.decodeStringRequireUtf8(data, position, registers);
+            default:
+                throw new RuntimeException("unsupported field type.");
+        }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -153,575 +2104,1572 @@ public final class MessageSchema<T> implements Schema<T> {
     /* JADX WARN: Type inference failed for: r13v2, types: [java.lang.Object] */
     /* JADX WARN: Type inference failed for: r13v3 */
     /* JADX WARN: Type inference failed for: r19v0, types: [java.util.Map, java.util.Map<K, V>] */
-    /* JADX WARN: Type inference failed for: r1v6, types: [int] */
-    private <K, V> int decodeMapEntry(byte[] bArr, int i, int i2, MapEntryLite.Metadata<K, V> metadata, Map<K, V> map, ArrayDecoders.Registers registers) {
-        int i3;
-        int decodeVarint32 = ArrayDecoders.decodeVarint32(bArr, i, registers);
-        int i4 = registers.int1;
-        if (i4 < 0 || i4 > i2 - decodeVarint32) {
+    /* JADX WARN: Type inference failed for: r1v10, types: [int] */
+    private <K, V> int decodeMapEntry(byte[] data, int position, int limit, MapEntryLite.Metadata<K, V> metadata, Map<K, V> target, ArrayDecoders.Registers registers) throws IOException {
+        int i;
+        int decodeVarint32 = ArrayDecoders.decodeVarint32(data, position, registers);
+        int i2 = registers.int1;
+        if (i2 < 0 || i2 > limit - decodeVarint32) {
             throw InvalidProtocolBufferException.truncatedMessage();
         }
-        int i5 = decodeVarint32 + i4;
+        int i3 = decodeVarint32 + i2;
         K k = metadata.defaultKey;
         V v = metadata.defaultValue;
-        while (decodeVarint32 < i5) {
-            int i6 = decodeVarint32 + 1;
-            byte b = bArr[decodeVarint32];
-            if (b < 0) {
-                i3 = ArrayDecoders.decodeVarint32(b, bArr, i6, registers);
-                b = registers.int1;
+        while (decodeVarint32 < i3) {
+            int i4 = decodeVarint32 + 1;
+            byte b = data[decodeVarint32];
+            if (b >= 0) {
+                i = i4;
             } else {
-                i3 = i6;
+                i = ArrayDecoders.decodeVarint32(b, data, i4, registers);
+                b = registers.int1;
             }
-            int i7 = b & 7;
-            switch (b >>> 3) {
-                case 1:
-                    if (i7 != metadata.keyType.getWireType()) {
-                        break;
-                    } else {
-                        decodeVarint32 = decodeMapEntryValue(bArr, i3, i2, metadata.keyType, null, registers);
-                        k = registers.object1;
-                        continue;
-                    }
-                case 2:
-                    if (i7 != metadata.valueType.getWireType()) {
-                        break;
-                    } else {
-                        decodeVarint32 = decodeMapEntryValue(bArr, i3, i2, metadata.valueType, metadata.defaultValue.getClass(), registers);
-                        v = registers.object1;
-                        continue;
-                    }
+            int i5 = b >>> 3;
+            int i6 = b & 7;
+            if (i5 == 1) {
+                if (i6 == metadata.keyType.getWireType()) {
+                    decodeVarint32 = decodeMapEntryValue(data, i, limit, metadata.keyType, null, registers);
+                    k = registers.object1;
+                } else {
+                    decodeVarint32 = ArrayDecoders.skipField(b, data, i, limit, registers);
+                }
+            } else {
+                if (i5 == 2 && i6 == metadata.valueType.getWireType()) {
+                    decodeVarint32 = decodeMapEntryValue(data, i, limit, metadata.valueType, metadata.defaultValue.getClass(), registers);
+                    v = registers.object1;
+                }
+                decodeVarint32 = ArrayDecoders.skipField(b, data, i, limit, registers);
             }
-            decodeVarint32 = ArrayDecoders.skipField(b, bArr, i3, i2, registers);
         }
-        if (decodeVarint32 == i5) {
-            map.put(k, v);
-            return i5;
+        if (decodeVarint32 != i3) {
+            throw InvalidProtocolBufferException.parseFailure();
         }
-        throw InvalidProtocolBufferException.parseFailure();
+        target.put(k, v);
+        return i3;
     }
 
-    private int decodeMapEntryValue(byte[] bArr, int i, int i2, WireFormat.FieldType fieldType, Class<?> cls, ArrayDecoders.Registers registers) {
-        int decodeVarint64;
-        Object valueOf;
-        Object valueOf2;
-        Object valueOf3;
-        int i3;
-        long j;
-        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
-            case 1:
-                decodeVarint64 = ArrayDecoders.decodeVarint64(bArr, i, registers);
-                valueOf = Boolean.valueOf(registers.long1 != 0);
-                registers.object1 = valueOf;
-                return decodeVarint64;
-            case 2:
-                return ArrayDecoders.decodeBytes(bArr, i, registers);
-            case 3:
-                valueOf2 = Double.valueOf(ArrayDecoders.decodeDouble(bArr, i));
-                registers.object1 = valueOf2;
-                return i + 8;
-            case 4:
-            case 5:
-                valueOf3 = Integer.valueOf(ArrayDecoders.decodeFixed32(bArr, i));
-                registers.object1 = valueOf3;
-                return i + 4;
-            case 6:
-            case 7:
-                valueOf2 = Long.valueOf(ArrayDecoders.decodeFixed64(bArr, i));
-                registers.object1 = valueOf2;
-                return i + 8;
-            case 8:
-                valueOf3 = Float.valueOf(ArrayDecoders.decodeFloat(bArr, i));
-                registers.object1 = valueOf3;
-                return i + 4;
-            case 9:
-            case 10:
-            case 11:
-                decodeVarint64 = ArrayDecoders.decodeVarint32(bArr, i, registers);
-                i3 = registers.int1;
-                valueOf = Integer.valueOf(i3);
-                registers.object1 = valueOf;
-                return decodeVarint64;
-            case 12:
-            case 13:
-                decodeVarint64 = ArrayDecoders.decodeVarint64(bArr, i, registers);
-                j = registers.long1;
-                valueOf = Long.valueOf(j);
-                registers.object1 = valueOf;
-                return decodeVarint64;
-            case 14:
-                return ArrayDecoders.decodeMessageField(Protobuf.getInstance().schemaFor((Class) cls), bArr, i, i2, registers);
-            case 15:
-                decodeVarint64 = ArrayDecoders.decodeVarint32(bArr, i, registers);
-                i3 = CodedInputStream.decodeZigZag32(registers.int1);
-                valueOf = Integer.valueOf(i3);
-                registers.object1 = valueOf;
-                return decodeVarint64;
-            case 16:
-                decodeVarint64 = ArrayDecoders.decodeVarint64(bArr, i, registers);
-                j = CodedInputStream.decodeZigZag64(registers.long1);
-                valueOf = Long.valueOf(j);
-                registers.object1 = valueOf;
-                return decodeVarint64;
-            case 17:
-                return ArrayDecoders.decodeStringRequireUtf8(bArr, i, registers);
-            default:
-                throw new RuntimeException("unsupported field type.");
+    private int parseRepeatedField(T message, byte[] data, int position, int limit, int tag, int number, int wireType, int bufferPosition, long typeAndOffset, int fieldType, long fieldOffset, ArrayDecoders.Registers registers) throws IOException {
+        int decodeVarint32List;
+        Internal.ProtobufList protobufList = (Internal.ProtobufList) UNSAFE.getObject(message, fieldOffset);
+        if (!protobufList.isModifiable()) {
+            int size = protobufList.size();
+            protobufList = protobufList.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+            UNSAFE.putObject(message, fieldOffset, protobufList);
         }
-    }
-
-    private static <T> double doubleAt(T t, long j) {
-        return UnsafeUtil.getDouble(t, j);
-    }
-
-    private boolean equals(T t, T t2, int i) {
-        int typeAndOffsetAt = typeAndOffsetAt(i);
-        long offset = offset(typeAndOffsetAt);
-        switch (type(typeAndOffsetAt)) {
-            case 0:
-                return arePresentForEquals(t, t2, i) && Double.doubleToLongBits(UnsafeUtil.getDouble(t, offset)) == Double.doubleToLongBits(UnsafeUtil.getDouble(t2, offset));
-            case 1:
-                return arePresentForEquals(t, t2, i) && Float.floatToIntBits(UnsafeUtil.getFloat(t, offset)) == Float.floatToIntBits(UnsafeUtil.getFloat(t2, offset));
-            case 2:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getLong(t, offset) == UnsafeUtil.getLong(t2, offset);
-            case 3:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getLong(t, offset) == UnsafeUtil.getLong(t2, offset);
-            case 4:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getInt(t, offset) == UnsafeUtil.getInt(t2, offset);
-            case 5:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getLong(t, offset) == UnsafeUtil.getLong(t2, offset);
-            case 6:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getInt(t, offset) == UnsafeUtil.getInt(t2, offset);
-            case 7:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getBoolean(t, offset) == UnsafeUtil.getBoolean(t2, offset);
-            case 8:
-                return arePresentForEquals(t, t2, i) && SchemaUtil.safeEquals(UnsafeUtil.getObject(t, offset), UnsafeUtil.getObject(t2, offset));
-            case 9:
-                return arePresentForEquals(t, t2, i) && SchemaUtil.safeEquals(UnsafeUtil.getObject(t, offset), UnsafeUtil.getObject(t2, offset));
-            case 10:
-                return arePresentForEquals(t, t2, i) && SchemaUtil.safeEquals(UnsafeUtil.getObject(t, offset), UnsafeUtil.getObject(t2, offset));
-            case 11:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getInt(t, offset) == UnsafeUtil.getInt(t2, offset);
-            case 12:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getInt(t, offset) == UnsafeUtil.getInt(t2, offset);
-            case 13:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getInt(t, offset) == UnsafeUtil.getInt(t2, offset);
-            case 14:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getLong(t, offset) == UnsafeUtil.getLong(t2, offset);
-            case 15:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getInt(t, offset) == UnsafeUtil.getInt(t2, offset);
-            case 16:
-                return arePresentForEquals(t, t2, i) && UnsafeUtil.getLong(t, offset) == UnsafeUtil.getLong(t2, offset);
-            case 17:
-                return arePresentForEquals(t, t2, i) && SchemaUtil.safeEquals(UnsafeUtil.getObject(t, offset), UnsafeUtil.getObject(t2, offset));
+        switch (fieldType) {
             case 18:
+            case 35:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedDoubleList(data, position, protobufList, registers);
+                }
+                if (wireType == 1) {
+                    return ArrayDecoders.decodeDoubleList(tag, data, position, limit, protobufList, registers);
+                }
+                break;
             case 19:
+            case 36:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedFloatList(data, position, protobufList, registers);
+                }
+                if (wireType == 5) {
+                    return ArrayDecoders.decodeFloatList(tag, data, position, limit, protobufList, registers);
+                }
+                break;
             case 20:
             case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
-            case 29:
-            case 30:
-            case 31:
-            case 32:
-            case 33:
-            case 34:
-            case 35:
-            case 36:
             case 37:
             case 38:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedVarint64List(data, position, protobufList, registers);
+                }
+                if (wireType == 0) {
+                    return ArrayDecoders.decodeVarint64List(tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 22:
+            case 29:
             case 39:
-            case 40:
-            case 41:
-            case 42:
             case 43:
-            case 44:
-            case 45:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedVarint32List(data, position, protobufList, registers);
+                }
+                if (wireType == 0) {
+                    return ArrayDecoders.decodeVarint32List(tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 23:
+            case 32:
+            case 40:
             case 46:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedFixed64List(data, position, protobufList, registers);
+                }
+                if (wireType == 1) {
+                    return ArrayDecoders.decodeFixed64List(tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 24:
+            case 31:
+            case 41:
+            case 45:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedFixed32List(data, position, protobufList, registers);
+                }
+                if (wireType == 5) {
+                    return ArrayDecoders.decodeFixed32List(tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 25:
+            case 42:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedBoolList(data, position, protobufList, registers);
+                }
+                if (wireType == 0) {
+                    return ArrayDecoders.decodeBoolList(tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 26:
+                if (wireType == 2) {
+                    if ((typeAndOffset & 536870912) == 0) {
+                        return ArrayDecoders.decodeStringList(tag, data, position, limit, protobufList, registers);
+                    }
+                    return ArrayDecoders.decodeStringListRequireUtf8(tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 27:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodeMessageList(getMessageFieldSchema(bufferPosition), tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 28:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodeBytesList(tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 30:
+            case 44:
+                if (wireType == 2) {
+                    decodeVarint32List = ArrayDecoders.decodePackedVarint32List(data, position, protobufList, registers);
+                } else if (wireType == 0) {
+                    decodeVarint32List = ArrayDecoders.decodeVarint32List(tag, data, position, limit, protobufList, registers);
+                }
+                GeneratedMessageLite generatedMessageLite = (GeneratedMessageLite) message;
+                UnknownFieldSetLite unknownFieldSetLite = generatedMessageLite.unknownFields;
+                if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
+                    unknownFieldSetLite = null;
+                }
+                UnknownFieldSetLite unknownFieldSetLite2 = (UnknownFieldSetLite) SchemaUtil.filterUnknownEnumList(number, (List<Integer>) protobufList, getEnumFieldVerifier(bufferPosition), unknownFieldSetLite, (UnknownFieldSchema<UT, UnknownFieldSetLite>) this.unknownFieldSchema);
+                if (unknownFieldSetLite2 != null) {
+                    generatedMessageLite.unknownFields = unknownFieldSetLite2;
+                }
+                return decodeVarint32List;
+            case 33:
             case 47:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedSInt32List(data, position, protobufList, registers);
+                }
+                if (wireType == 0) {
+                    return ArrayDecoders.decodeSInt32List(tag, data, position, limit, protobufList, registers);
+                }
+                break;
+            case 34:
             case 48:
+                if (wireType == 2) {
+                    return ArrayDecoders.decodePackedSInt64List(data, position, protobufList, registers);
+                }
+                if (wireType == 0) {
+                    return ArrayDecoders.decodeSInt64List(tag, data, position, limit, protobufList, registers);
+                }
+                break;
             case 49:
-            case 50:
-                return SchemaUtil.safeEquals(UnsafeUtil.getObject(t, offset), UnsafeUtil.getObject(t2, offset));
+                if (wireType == 3) {
+                    return ArrayDecoders.decodeGroupList(getMessageFieldSchema(bufferPosition), tag, data, position, limit, protobufList, registers);
+                }
+                break;
+        }
+        return position;
+    }
+
+    private <K, V> int parseMapField(T message, byte[] data, int position, int limit, int bufferPosition, long fieldOffset, ArrayDecoders.Registers registers) throws IOException {
+        Unsafe unsafe = UNSAFE;
+        Object mapFieldDefaultEntry = getMapFieldDefaultEntry(bufferPosition);
+        Object object = unsafe.getObject(message, fieldOffset);
+        if (this.mapFieldSchema.isImmutable(object)) {
+            Object newMapField = this.mapFieldSchema.newMapField(mapFieldDefaultEntry);
+            this.mapFieldSchema.mergeFrom(newMapField, object);
+            unsafe.putObject(message, fieldOffset, newMapField);
+            object = newMapField;
+        }
+        return decodeMapEntry(data, position, limit, this.mapFieldSchema.forMapMetadata(mapFieldDefaultEntry), this.mapFieldSchema.forMutableMapData(object), registers);
+    }
+
+    private int parseOneofField(T message, byte[] data, int position, int limit, int tag, int number, int wireType, int typeAndOffset, int fieldType, long fieldOffset, int bufferPosition, ArrayDecoders.Registers registers) throws IOException {
+        Object obj;
+        Object obj2;
+        Unsafe unsafe = UNSAFE;
+        long j = this.buffer[bufferPosition + 2] & 1048575;
+        switch (fieldType) {
             case 51:
+                if (wireType == 1) {
+                    unsafe.putObject(message, fieldOffset, Double.valueOf(ArrayDecoders.decodeDouble(data, position)));
+                    int i = position + 8;
+                    unsafe.putInt(message, j, number);
+                    return i;
+                }
+                break;
             case 52:
+                if (wireType == 5) {
+                    unsafe.putObject(message, fieldOffset, Float.valueOf(ArrayDecoders.decodeFloat(data, position)));
+                    int i2 = position + 4;
+                    unsafe.putInt(message, j, number);
+                    return i2;
+                }
+                break;
             case 53:
             case 54:
+                if (wireType == 0) {
+                    int decodeVarint64 = ArrayDecoders.decodeVarint64(data, position, registers);
+                    unsafe.putObject(message, fieldOffset, Long.valueOf(registers.long1));
+                    unsafe.putInt(message, j, number);
+                    return decodeVarint64;
+                }
+                break;
             case 55:
-            case 56:
-            case 57:
-            case 58:
-            case 59:
-            case 60:
-            case 61:
             case 62:
-            case 63:
-            case 64:
+                if (wireType == 0) {
+                    int decodeVarint32 = ArrayDecoders.decodeVarint32(data, position, registers);
+                    unsafe.putObject(message, fieldOffset, Integer.valueOf(registers.int1));
+                    unsafe.putInt(message, j, number);
+                    return decodeVarint32;
+                }
+                break;
+            case 56:
             case 65:
+                if (wireType == 1) {
+                    unsafe.putObject(message, fieldOffset, Long.valueOf(ArrayDecoders.decodeFixed64(data, position)));
+                    int i3 = position + 8;
+                    unsafe.putInt(message, j, number);
+                    return i3;
+                }
+                break;
+            case 57:
+            case 64:
+                if (wireType == 5) {
+                    unsafe.putObject(message, fieldOffset, Integer.valueOf(ArrayDecoders.decodeFixed32(data, position)));
+                    int i4 = position + 4;
+                    unsafe.putInt(message, j, number);
+                    return i4;
+                }
+                break;
+            case 58:
+                if (wireType == 0) {
+                    int decodeVarint642 = ArrayDecoders.decodeVarint64(data, position, registers);
+                    unsafe.putObject(message, fieldOffset, Boolean.valueOf(registers.long1 != 0));
+                    unsafe.putInt(message, j, number);
+                    return decodeVarint642;
+                }
+                break;
+            case 59:
+                if (wireType == 2) {
+                    int decodeVarint322 = ArrayDecoders.decodeVarint32(data, position, registers);
+                    int i5 = registers.int1;
+                    if (i5 == 0) {
+                        unsafe.putObject(message, fieldOffset, "");
+                    } else if ((typeAndOffset & 536870912) != 0 && !Utf8.isValidUtf8(data, decodeVarint322, decodeVarint322 + i5)) {
+                        throw InvalidProtocolBufferException.invalidUtf8();
+                    } else {
+                        unsafe.putObject(message, fieldOffset, new String(data, decodeVarint322, i5, Internal.UTF_8));
+                        decodeVarint322 += i5;
+                    }
+                    unsafe.putInt(message, j, number);
+                    return decodeVarint322;
+                }
+                break;
+            case 60:
+                if (wireType == 2) {
+                    int decodeMessageField = ArrayDecoders.decodeMessageField(getMessageFieldSchema(bufferPosition), data, position, limit, registers);
+                    if (unsafe.getInt(message, j) == number) {
+                        obj = unsafe.getObject(message, fieldOffset);
+                    } else {
+                        obj = null;
+                    }
+                    if (obj == null) {
+                        unsafe.putObject(message, fieldOffset, registers.object1);
+                    } else {
+                        unsafe.putObject(message, fieldOffset, Internal.mergeMessage(obj, registers.object1));
+                    }
+                    unsafe.putInt(message, j, number);
+                    return decodeMessageField;
+                }
+                break;
+            case 61:
+                if (wireType == 2) {
+                    int decodeBytes = ArrayDecoders.decodeBytes(data, position, registers);
+                    unsafe.putObject(message, fieldOffset, registers.object1);
+                    unsafe.putInt(message, j, number);
+                    return decodeBytes;
+                }
+                break;
+            case 63:
+                if (wireType == 0) {
+                    int decodeVarint323 = ArrayDecoders.decodeVarint32(data, position, registers);
+                    int i6 = registers.int1;
+                    Internal.EnumVerifier enumFieldVerifier = getEnumFieldVerifier(bufferPosition);
+                    if (enumFieldVerifier == null || enumFieldVerifier.isInRange(i6)) {
+                        unsafe.putObject(message, fieldOffset, Integer.valueOf(i6));
+                        unsafe.putInt(message, j, number);
+                    } else {
+                        getMutableUnknownFields(message).storeField(tag, Long.valueOf(i6));
+                    }
+                    return decodeVarint323;
+                }
+                break;
             case 66:
+                if (wireType == 0) {
+                    int decodeVarint324 = ArrayDecoders.decodeVarint32(data, position, registers);
+                    unsafe.putObject(message, fieldOffset, Integer.valueOf(CodedInputStream.decodeZigZag32(registers.int1)));
+                    unsafe.putInt(message, j, number);
+                    return decodeVarint324;
+                }
+                break;
             case 67:
+                if (wireType == 0) {
+                    int decodeVarint643 = ArrayDecoders.decodeVarint64(data, position, registers);
+                    unsafe.putObject(message, fieldOffset, Long.valueOf(CodedInputStream.decodeZigZag64(registers.long1)));
+                    unsafe.putInt(message, j, number);
+                    return decodeVarint643;
+                }
+                break;
             case 68:
-                return isOneofCaseEqual(t, t2, i) && SchemaUtil.safeEquals(UnsafeUtil.getObject(t, offset), UnsafeUtil.getObject(t2, offset));
-            default:
-                return true;
+                if (wireType == 3) {
+                    int decodeGroupField = ArrayDecoders.decodeGroupField(getMessageFieldSchema(bufferPosition), data, position, limit, (tag & (-8)) | 4, registers);
+                    if (unsafe.getInt(message, j) == number) {
+                        obj2 = unsafe.getObject(message, fieldOffset);
+                    } else {
+                        obj2 = null;
+                    }
+                    if (obj2 == null) {
+                        unsafe.putObject(message, fieldOffset, registers.object1);
+                    } else {
+                        unsafe.putObject(message, fieldOffset, Internal.mergeMessage(obj2, registers.object1));
+                    }
+                    unsafe.putInt(message, j, number);
+                    return decodeGroupField;
+                }
+                break;
+        }
+        return position;
+    }
+
+    private Schema getMessageFieldSchema(int pos) {
+        int i = (pos / 3) * 2;
+        Schema schema = (Schema) this.objects[i];
+        if (schema != null) {
+            return schema;
+        }
+        Schema<T> schemaFor = Protobuf.getInstance().schemaFor((Class) ((Class) this.objects[i + 1]));
+        this.objects[i] = schemaFor;
+        return schemaFor;
+    }
+
+    private Object getMapFieldDefaultEntry(int pos) {
+        return this.objects[(pos / 3) * 2];
+    }
+
+    private Internal.EnumVerifier getEnumFieldVerifier(int pos) {
+        return (Internal.EnumVerifier) this.objects[((pos / 3) * 2) + 1];
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public int parseProto2Message(T message, byte[] data, int position, int limit, int endGroup, ArrayDecoders.Registers registers) throws IOException {
+        Unsafe unsafe;
+        int i;
+        MessageSchema<T> messageSchema;
+        int i2;
+        int i3;
+        int i4;
+        T t;
+        byte b;
+        int i5;
+        int positionForFieldNumber;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        ArrayDecoders.Registers registers2;
+        int i11;
+        int i12;
+        int i13;
+        int i14;
+        int i15;
+        MessageSchema<T> messageSchema2 = this;
+        T t2 = message;
+        byte[] bArr = data;
+        int i16 = limit;
+        int i17 = endGroup;
+        ArrayDecoders.Registers registers3 = registers;
+        Unsafe unsafe2 = UNSAFE;
+        int i18 = position;
+        int i19 = -1;
+        int i20 = 0;
+        int i21 = 0;
+        int i22 = 0;
+        int i23 = -1;
+        while (true) {
+            if (i18 >= i16) {
+                unsafe = unsafe2;
+                i = i17;
+                messageSchema = messageSchema2;
+                i2 = i18;
+                i3 = i23;
+                i4 = i22;
+            } else {
+                int i24 = i18 + 1;
+                byte b2 = bArr[i18];
+                if (b2 >= 0) {
+                    b = b2;
+                    i5 = i24;
+                } else {
+                    i5 = ArrayDecoders.decodeVarint32(b2, bArr, i24, registers3);
+                    b = registers3.int1;
+                }
+                int i25 = b >>> 3;
+                int i26 = b & 7;
+                if (i25 > i19) {
+                    positionForFieldNumber = messageSchema2.positionForFieldNumber(i25, i20 / 3);
+                } else {
+                    positionForFieldNumber = messageSchema2.positionForFieldNumber(i25);
+                }
+                if (positionForFieldNumber == -1) {
+                    i6 = i25;
+                    i2 = i5;
+                    i7 = b;
+                    i8 = i22;
+                    i9 = i23;
+                    unsafe = unsafe2;
+                    i10 = 0;
+                } else {
+                    int i27 = messageSchema2.buffer[positionForFieldNumber + 1];
+                    int type = type(i27);
+                    long offset = offset(i27);
+                    int i28 = b;
+                    if (type <= 17) {
+                        int i29 = messageSchema2.buffer[positionForFieldNumber + 2];
+                        int i30 = 1 << (i29 >>> 20);
+                        int i31 = i29 & 1048575;
+                        if (i31 == i23) {
+                            i11 = positionForFieldNumber;
+                        } else {
+                            if (i23 == -1) {
+                                i11 = positionForFieldNumber;
+                            } else {
+                                i11 = positionForFieldNumber;
+                                unsafe2.putInt(t2, i23, i22);
+                            }
+                            i22 = unsafe2.getInt(t2, i31);
+                            i23 = i31;
+                        }
+                        switch (type) {
+                            case 0:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                i14 = i5;
+                                if (i26 == 1) {
+                                    UnsafeUtil.putDouble(t2, offset, ArrayDecoders.decodeDouble(bArr, i14));
+                                    i18 = i14 + 8;
+                                    i22 |= i30;
+                                    i17 = endGroup;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    break;
+                                } else {
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                }
+                            case 1:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                i14 = i5;
+                                if (i26 == 5) {
+                                    UnsafeUtil.putFloat(t2, offset, ArrayDecoders.decodeFloat(bArr, i14));
+                                    i18 = i14 + 4;
+                                    i22 |= i30;
+                                    i17 = endGroup;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    break;
+                                } else {
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                }
+                            case 2:
+                            case 3:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                i14 = i5;
+                                if (i26 == 0) {
+                                    int decodeVarint64 = ArrayDecoders.decodeVarint64(bArr, i14, registers3);
+                                    unsafe2.putLong(message, offset, registers3.long1);
+                                    i22 |= i30;
+                                    i20 = i12;
+                                    i18 = decodeVarint64;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    i17 = endGroup;
+                                    break;
+                                } else {
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                }
+                            case 4:
+                            case 11:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                i14 = i5;
+                                if (i26 == 0) {
+                                    i18 = ArrayDecoders.decodeVarint32(bArr, i14, registers3);
+                                    unsafe2.putInt(t2, offset, registers3.int1);
+                                    i22 |= i30;
+                                    i17 = endGroup;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    break;
+                                } else {
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                }
+                            case 5:
+                            case 14:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                if (i26 != 1) {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                } else {
+                                    unsafe2.putLong(message, offset, ArrayDecoders.decodeFixed64(bArr, i5));
+                                    i18 = i5 + 8;
+                                    i22 |= i30;
+                                    i17 = endGroup;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    break;
+                                }
+                            case 6:
+                            case 13:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                if (i26 != 5) {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                } else {
+                                    unsafe2.putInt(t2, offset, ArrayDecoders.decodeFixed32(bArr, i5));
+                                    i18 = i5 + 4;
+                                    i22 |= i30;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    i17 = endGroup;
+                                    break;
+                                }
+                            case 7:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                if (i26 != 0) {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                } else {
+                                    i18 = ArrayDecoders.decodeVarint64(bArr, i5, registers3);
+                                    UnsafeUtil.putBoolean(t2, offset, registers3.long1 != 0);
+                                    i22 |= i30;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    i17 = endGroup;
+                                    break;
+                                }
+                            case 8:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                if (i26 != 2) {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                } else {
+                                    if ((i27 & 536870912) == 0) {
+                                        i18 = ArrayDecoders.decodeString(bArr, i5, registers3);
+                                    } else {
+                                        i18 = ArrayDecoders.decodeStringRequireUtf8(bArr, i5, registers3);
+                                    }
+                                    unsafe2.putObject(t2, offset, registers3.object1);
+                                    i22 |= i30;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    i17 = endGroup;
+                                    break;
+                                }
+                            case 9:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                if (i26 == 2) {
+                                    i18 = ArrayDecoders.decodeMessageField(messageSchema2.getMessageFieldSchema(i12), bArr, i5, limit, registers3);
+                                    if ((i22 & i30) == 0) {
+                                        unsafe2.putObject(t2, offset, registers3.object1);
+                                    } else {
+                                        unsafe2.putObject(t2, offset, Internal.mergeMessage(unsafe2.getObject(t2, offset), registers3.object1));
+                                    }
+                                    i22 |= i30;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    i17 = endGroup;
+                                    break;
+                                } else {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                }
+                            case 10:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                if (i26 != 2) {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                } else {
+                                    i18 = ArrayDecoders.decodeBytes(bArr, i5, registers3);
+                                    unsafe2.putObject(t2, offset, registers3.object1);
+                                    i22 |= i30;
+                                    i17 = endGroup;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    break;
+                                }
+                            case 12:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                if (i26 != 0) {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                } else {
+                                    i18 = ArrayDecoders.decodeVarint32(bArr, i5, registers3);
+                                    int i32 = registers3.int1;
+                                    Internal.EnumVerifier enumFieldVerifier = messageSchema2.getEnumFieldVerifier(i12);
+                                    if (enumFieldVerifier == null || enumFieldVerifier.isInRange(i32)) {
+                                        unsafe2.putInt(t2, offset, i32);
+                                        i22 |= i30;
+                                        i17 = endGroup;
+                                        i20 = i12;
+                                        i21 = i13;
+                                        i19 = i6;
+                                        i16 = limit;
+                                        break;
+                                    } else {
+                                        getMutableUnknownFields(message).storeField(i13, Long.valueOf(i32));
+                                        i17 = endGroup;
+                                        i20 = i12;
+                                        i21 = i13;
+                                        i19 = i6;
+                                        i16 = limit;
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 15:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                bArr = data;
+                                if (i26 != 0) {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                } else {
+                                    i18 = ArrayDecoders.decodeVarint32(bArr, i5, registers3);
+                                    unsafe2.putInt(t2, offset, CodedInputStream.decodeZigZag32(registers3.int1));
+                                    i22 |= i30;
+                                    i17 = endGroup;
+                                    i20 = i12;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    break;
+                                }
+                            case 16:
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                if (i26 == 0) {
+                                    bArr = data;
+                                    int decodeVarint642 = ArrayDecoders.decodeVarint64(bArr, i5, registers3);
+                                    unsafe2.putLong(message, offset, CodedInputStream.decodeZigZag64(registers3.long1));
+                                    i22 |= i30;
+                                    i20 = i12;
+                                    i18 = decodeVarint642;
+                                    i21 = i13;
+                                    i19 = i6;
+                                    i16 = limit;
+                                    i17 = endGroup;
+                                    break;
+                                } else {
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                }
+                            case 17:
+                                if (i26 != 3) {
+                                    i12 = i11;
+                                    i13 = i28;
+                                    i6 = i25;
+                                    i14 = i5;
+                                    i8 = i22;
+                                    i9 = i23;
+                                    i10 = i12;
+                                    unsafe = unsafe2;
+                                    i2 = i14;
+                                    i7 = i13;
+                                    break;
+                                } else {
+                                    int i33 = i11;
+                                    i18 = ArrayDecoders.decodeGroupField(messageSchema2.getMessageFieldSchema(i33), data, i5, limit, (i25 << 3) | 4, registers);
+                                    if ((i22 & i30) == 0) {
+                                        unsafe2.putObject(t2, offset, registers3.object1);
+                                    } else {
+                                        unsafe2.putObject(t2, offset, Internal.mergeMessage(unsafe2.getObject(t2, offset), registers3.object1));
+                                    }
+                                    i22 |= i30;
+                                    bArr = data;
+                                    i17 = endGroup;
+                                    i20 = i33;
+                                    i21 = i28;
+                                    i19 = i25;
+                                    i16 = limit;
+                                    break;
+                                }
+                            default:
+                                i14 = i5;
+                                i12 = i11;
+                                i13 = i28;
+                                i6 = i25;
+                                i8 = i22;
+                                i9 = i23;
+                                i10 = i12;
+                                unsafe = unsafe2;
+                                i2 = i14;
+                                i7 = i13;
+                                break;
+                        }
+                    } else {
+                        int i34 = positionForFieldNumber;
+                        i6 = i25;
+                        bArr = data;
+                        int i35 = i5;
+                        if (type == 27) {
+                            if (i26 != 2) {
+                                i10 = i34;
+                                i8 = i22;
+                                i9 = i23;
+                                unsafe = unsafe2;
+                                i15 = i35;
+                                i7 = i28;
+                                i2 = i15;
+                            } else {
+                                Internal.ProtobufList protobufList = (Internal.ProtobufList) unsafe2.getObject(t2, offset);
+                                if (!protobufList.isModifiable()) {
+                                    int size = protobufList.size();
+                                    protobufList = protobufList.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+                                    unsafe2.putObject(t2, offset, protobufList);
+                                }
+                                i18 = ArrayDecoders.decodeMessageList(messageSchema2.getMessageFieldSchema(i34), i28, data, i35, limit, protobufList, registers);
+                                i17 = endGroup;
+                                i21 = i28;
+                                i19 = i6;
+                                i20 = i34;
+                                i22 = i22;
+                                i16 = limit;
+                            }
+                        } else {
+                            i10 = i34;
+                            i8 = i22;
+                            if (type <= 49) {
+                                i9 = i23;
+                                unsafe = unsafe2;
+                                i7 = i28;
+                                i18 = parseRepeatedField(message, data, i35, limit, i28, i6, i26, i10, i27, type, offset, registers);
+                                if (i18 != i35) {
+                                    messageSchema2 = this;
+                                    t2 = message;
+                                    bArr = data;
+                                    i16 = limit;
+                                    i17 = endGroup;
+                                    registers3 = registers;
+                                    i19 = i6;
+                                    i21 = i7;
+                                    i23 = i9;
+                                    i20 = i10;
+                                    i22 = i8;
+                                    unsafe2 = unsafe;
+                                } else {
+                                    i2 = i18;
+                                }
+                            } else {
+                                unsafe = unsafe2;
+                                i15 = i35;
+                                i7 = i28;
+                                i9 = i23;
+                                if (type == 50) {
+                                    if (i26 == 2) {
+                                        i18 = parseMapField(message, data, i15, limit, i10, offset, registers);
+                                        if (i18 != i15) {
+                                            messageSchema2 = this;
+                                            t2 = message;
+                                            bArr = data;
+                                            i16 = limit;
+                                            i17 = endGroup;
+                                            registers3 = registers;
+                                            i19 = i6;
+                                            i21 = i7;
+                                            i23 = i9;
+                                            i20 = i10;
+                                            i22 = i8;
+                                            unsafe2 = unsafe;
+                                        } else {
+                                            i2 = i18;
+                                        }
+                                    } else {
+                                        i2 = i15;
+                                    }
+                                } else {
+                                    i18 = parseOneofField(message, data, i15, limit, i7, i6, i26, i27, type, offset, i10, registers);
+                                    if (i18 == i15) {
+                                        i2 = i18;
+                                    } else {
+                                        messageSchema2 = this;
+                                        t2 = message;
+                                        bArr = data;
+                                        i16 = limit;
+                                        i17 = endGroup;
+                                        registers3 = registers;
+                                        i19 = i6;
+                                        i21 = i7;
+                                        i23 = i9;
+                                        i20 = i10;
+                                        i22 = i8;
+                                        unsafe2 = unsafe;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                int i36 = i7;
+                if (i36 == endGroup && endGroup != 0) {
+                    messageSchema = this;
+                    i = endGroup;
+                    i21 = i36;
+                    i3 = i9;
+                    i4 = i8;
+                } else {
+                    if (!this.hasExtensions) {
+                        registers2 = registers;
+                    } else {
+                        registers2 = registers;
+                        if (registers2.extensionRegistry != ExtensionRegistryLite.getEmptyRegistry()) {
+                            i18 = ArrayDecoders.decodeExtensionOrUnknownField(i36, data, i2, limit, message, this.defaultInstance, this.unknownFieldSchema, registers);
+                            t2 = message;
+                            bArr = data;
+                            i16 = limit;
+                            i21 = i36;
+                            messageSchema2 = this;
+                            registers3 = registers2;
+                            i19 = i6;
+                            i23 = i9;
+                            i20 = i10;
+                            i22 = i8;
+                            i17 = endGroup;
+                            unsafe2 = unsafe;
+                        }
+                    }
+                    i18 = ArrayDecoders.decodeUnknownField(i36, data, i2, limit, getMutableUnknownFields(message), registers);
+                    t2 = message;
+                    bArr = data;
+                    i16 = limit;
+                    i21 = i36;
+                    messageSchema2 = this;
+                    registers3 = registers2;
+                    i19 = i6;
+                    i23 = i9;
+                    i20 = i10;
+                    i22 = i8;
+                    i17 = endGroup;
+                    unsafe2 = unsafe;
+                }
+            }
+        }
+        if (i3 == -1) {
+            t = message;
+        } else {
+            long j = i3;
+            t = message;
+            unsafe.putInt(t, j, i4);
+        }
+        UnknownFieldSetLite unknownFieldSetLite = null;
+        for (int i37 = messageSchema.checkInitializedCount; i37 < messageSchema.repeatedFieldOffsetStart; i37++) {
+            unknownFieldSetLite = (UnknownFieldSetLite) messageSchema.filterMapUnknownEnumValues(t, messageSchema.intArray[i37], unknownFieldSetLite, messageSchema.unknownFieldSchema);
+        }
+        if (unknownFieldSetLite != null) {
+            messageSchema.unknownFieldSchema.setBuilderToMessage(t, unknownFieldSetLite);
+        }
+        if (i == 0) {
+            if (i2 != limit) {
+                throw InvalidProtocolBufferException.parseFailure();
+            }
+        } else if (i2 > limit || i21 != i) {
+            throw InvalidProtocolBufferException.parseFailure();
+        }
+        return i2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v12, types: [int] */
+    private int parseProto3Message(T message, byte[] data, int position, int limit, ArrayDecoders.Registers registers) throws IOException {
+        byte b;
+        int i;
+        int positionForFieldNumber;
+        int i2;
+        int i3;
+        Unsafe unsafe;
+        int i4;
+        int i5;
+        MessageSchema<T> messageSchema = this;
+        T t = message;
+        byte[] bArr = data;
+        int i6 = limit;
+        ArrayDecoders.Registers registers2 = registers;
+        Unsafe unsafe2 = UNSAFE;
+        int i7 = -1;
+        int i8 = position;
+        int i9 = -1;
+        int i10 = 0;
+        while (i8 < i6) {
+            int i11 = i8 + 1;
+            byte b2 = bArr[i8];
+            if (b2 >= 0) {
+                b = b2;
+                i = i11;
+            } else {
+                i = ArrayDecoders.decodeVarint32(b2, bArr, i11, registers2);
+                b = registers2.int1;
+            }
+            int i12 = b >>> 3;
+            int i13 = b & 7;
+            if (i12 > i9) {
+                positionForFieldNumber = messageSchema.positionForFieldNumber(i12, i10 / 3);
+            } else {
+                positionForFieldNumber = messageSchema.positionForFieldNumber(i12);
+            }
+            if (positionForFieldNumber == i7) {
+                i2 = i12;
+                i3 = i;
+                unsafe = unsafe2;
+                i4 = 0;
+            } else {
+                int i14 = messageSchema.buffer[positionForFieldNumber + 1];
+                int type = type(i14);
+                long offset = offset(i14);
+                if (type <= 17) {
+                    switch (type) {
+                        case 0:
+                            int i15 = positionForFieldNumber;
+                            if (i13 == 1) {
+                                UnsafeUtil.putDouble(t, offset, ArrayDecoders.decodeDouble(bArr, i));
+                                i8 = i + 8;
+                                i9 = i12;
+                                i10 = i15;
+                                i7 = -1;
+                                continue;
+                            } else {
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i4 = i15;
+                                i3 = i5;
+                                break;
+                            }
+                        case 1:
+                            int i16 = positionForFieldNumber;
+                            if (i13 == 5) {
+                                UnsafeUtil.putFloat(t, offset, ArrayDecoders.decodeFloat(bArr, i));
+                                i8 = i + 4;
+                                i9 = i12;
+                                i10 = i16;
+                                i7 = -1;
+                                continue;
+                            } else {
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i4 = i16;
+                                i3 = i5;
+                                break;
+                            }
+                        case 2:
+                        case 3:
+                            int i17 = positionForFieldNumber;
+                            if (i13 != 0) {
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i4 = i17;
+                                i3 = i5;
+                                break;
+                            } else {
+                                int decodeVarint64 = ArrayDecoders.decodeVarint64(bArr, i, registers2);
+                                unsafe2.putLong(message, offset, registers2.long1);
+                                i8 = decodeVarint64;
+                                i9 = i12;
+                                i10 = i17;
+                                i7 = -1;
+                                continue;
+                            }
+                        case 4:
+                        case 11:
+                            int i18 = positionForFieldNumber;
+                            if (i13 != 0) {
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i4 = i18;
+                                i3 = i5;
+                                break;
+                            } else {
+                                i8 = ArrayDecoders.decodeVarint32(bArr, i, registers2);
+                                unsafe2.putInt(t, offset, registers2.int1);
+                                i9 = i12;
+                                i10 = i18;
+                                i7 = -1;
+                                continue;
+                            }
+                        case 5:
+                        case 14:
+                            if (i13 == 1) {
+                                unsafe2.putLong(message, offset, ArrayDecoders.decodeFixed64(bArr, i));
+                                i8 = i + 8;
+                                i9 = i12;
+                                i10 = positionForFieldNumber;
+                                i7 = -1;
+                                continue;
+                            } else {
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i4 = positionForFieldNumber;
+                                i3 = i5;
+                                break;
+                            }
+                        case 6:
+                        case 13:
+                            if (i13 == 5) {
+                                unsafe2.putInt(t, offset, ArrayDecoders.decodeFixed32(bArr, i));
+                                i8 = i + 4;
+                                i10 = positionForFieldNumber;
+                                i9 = i12;
+                                i7 = -1;
+                                continue;
+                            } else {
+                                i4 = positionForFieldNumber;
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i3 = i5;
+                                break;
+                            }
+                        case 7:
+                            if (i13 != 0) {
+                                i4 = positionForFieldNumber;
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i3 = i5;
+                                break;
+                            } else {
+                                int decodeVarint642 = ArrayDecoders.decodeVarint64(bArr, i, registers2);
+                                UnsafeUtil.putBoolean(t, offset, registers2.long1 != 0);
+                                i8 = decodeVarint642;
+                                i10 = positionForFieldNumber;
+                                i9 = i12;
+                                i7 = -1;
+                                continue;
+                            }
+                        case 8:
+                            if (i13 != 2) {
+                                i4 = positionForFieldNumber;
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i3 = i5;
+                                break;
+                            } else {
+                                if ((536870912 & i14) == 0) {
+                                    i8 = ArrayDecoders.decodeString(bArr, i, registers2);
+                                } else {
+                                    i8 = ArrayDecoders.decodeStringRequireUtf8(bArr, i, registers2);
+                                }
+                                unsafe2.putObject(t, offset, registers2.object1);
+                                i10 = positionForFieldNumber;
+                                i9 = i12;
+                                i7 = -1;
+                                continue;
+                            }
+                        case 9:
+                            if (i13 != 2) {
+                                i4 = positionForFieldNumber;
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i3 = i5;
+                                break;
+                            } else {
+                                i8 = ArrayDecoders.decodeMessageField(messageSchema.getMessageFieldSchema(positionForFieldNumber), bArr, i, i6, registers2);
+                                Object object = unsafe2.getObject(t, offset);
+                                if (object == null) {
+                                    unsafe2.putObject(t, offset, registers2.object1);
+                                } else {
+                                    unsafe2.putObject(t, offset, Internal.mergeMessage(object, registers2.object1));
+                                }
+                                i10 = positionForFieldNumber;
+                                i9 = i12;
+                                i7 = -1;
+                                continue;
+                            }
+                        case 10:
+                            if (i13 != 2) {
+                                i4 = positionForFieldNumber;
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i3 = i5;
+                                break;
+                            } else {
+                                i8 = ArrayDecoders.decodeBytes(bArr, i, registers2);
+                                unsafe2.putObject(t, offset, registers2.object1);
+                                i10 = positionForFieldNumber;
+                                i9 = i12;
+                                i7 = -1;
+                                continue;
+                            }
+                        case 12:
+                            int i19 = positionForFieldNumber;
+                            if (i13 != 0) {
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i4 = i19;
+                                i3 = i5;
+                                break;
+                            } else {
+                                i8 = ArrayDecoders.decodeVarint32(bArr, i, registers2);
+                                unsafe2.putInt(t, offset, registers2.int1);
+                                i9 = i12;
+                                i10 = i19;
+                                i7 = -1;
+                                continue;
+                            }
+                        case 15:
+                            int i20 = positionForFieldNumber;
+                            if (i13 != 0) {
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i4 = i20;
+                                i3 = i5;
+                                break;
+                            } else {
+                                i8 = ArrayDecoders.decodeVarint32(bArr, i, registers2);
+                                unsafe2.putInt(t, offset, CodedInputStream.decodeZigZag32(registers2.int1));
+                                i9 = i12;
+                                i10 = i20;
+                                i7 = -1;
+                                continue;
+                            }
+                        case 16:
+                            if (i13 != 0) {
+                                i2 = i12;
+                                i5 = i;
+                                unsafe = unsafe2;
+                                i4 = positionForFieldNumber;
+                                i3 = i5;
+                                break;
+                            } else {
+                                int decodeVarint643 = ArrayDecoders.decodeVarint64(bArr, i, registers2);
+                                unsafe2.putLong(message, offset, CodedInputStream.decodeZigZag64(registers2.long1));
+                                i8 = decodeVarint643;
+                                i9 = i12;
+                                i10 = positionForFieldNumber;
+                                i7 = -1;
+                                continue;
+                            }
+                        default:
+                            i2 = i12;
+                            i5 = i;
+                            unsafe = unsafe2;
+                            i4 = positionForFieldNumber;
+                            i3 = i5;
+                            break;
+                    }
+                } else if (type == 27) {
+                    if (i13 != 2) {
+                        i4 = positionForFieldNumber;
+                        i2 = i12;
+                        i5 = i;
+                        unsafe = unsafe2;
+                        i3 = i5;
+                    } else {
+                        Internal.ProtobufList protobufList = (Internal.ProtobufList) unsafe2.getObject(t, offset);
+                        if (!protobufList.isModifiable()) {
+                            int size = protobufList.size();
+                            protobufList = protobufList.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+                            unsafe2.putObject(t, offset, protobufList);
+                        }
+                        i8 = ArrayDecoders.decodeMessageList(messageSchema.getMessageFieldSchema(positionForFieldNumber), b, data, i, limit, protobufList, registers);
+                        i9 = i12;
+                        i10 = positionForFieldNumber;
+                        i7 = -1;
+                    }
+                } else {
+                    i4 = positionForFieldNumber;
+                    if (type <= 49) {
+                        i2 = i12;
+                        int i21 = i;
+                        unsafe = unsafe2;
+                        i8 = parseRepeatedField(message, data, i, limit, b, i12, i13, i4, i14, type, offset, registers);
+                        if (i8 != i21) {
+                            i7 = -1;
+                            messageSchema = this;
+                            t = message;
+                            bArr = data;
+                            i6 = limit;
+                            registers2 = registers;
+                            unsafe2 = unsafe;
+                            i10 = i4;
+                            i9 = i2;
+                        } else {
+                            i3 = i8;
+                        }
+                    } else {
+                        i2 = i12;
+                        i5 = i;
+                        unsafe = unsafe2;
+                        if (type == 50) {
+                            if (i13 == 2) {
+                                i8 = parseMapField(message, data, i5, limit, i4, offset, registers);
+                                if (i8 != i5) {
+                                    i7 = -1;
+                                    messageSchema = this;
+                                    t = message;
+                                    bArr = data;
+                                    i6 = limit;
+                                    registers2 = registers;
+                                    unsafe2 = unsafe;
+                                    i10 = i4;
+                                    i9 = i2;
+                                } else {
+                                    i3 = i8;
+                                }
+                            } else {
+                                i3 = i5;
+                            }
+                        } else {
+                            i8 = parseOneofField(message, data, i5, limit, b, i2, i13, i14, type, offset, i4, registers);
+                            if (i8 == i5) {
+                                i3 = i8;
+                            } else {
+                                i7 = -1;
+                                messageSchema = this;
+                                t = message;
+                                bArr = data;
+                                i6 = limit;
+                                registers2 = registers;
+                                unsafe2 = unsafe;
+                                i10 = i4;
+                                i9 = i2;
+                            }
+                        }
+                    }
+                }
+            }
+            i8 = ArrayDecoders.decodeUnknownField(b, data, i3, limit, getMutableUnknownFields(message), registers);
+            i7 = -1;
+            messageSchema = this;
+            t = message;
+            bArr = data;
+            i6 = limit;
+            registers2 = registers;
+            unsafe2 = unsafe;
+            i10 = i4;
+            i9 = i2;
+        }
+        if (i8 != limit) {
+            throw InvalidProtocolBufferException.parseFailure();
+        }
+        return i8;
+    }
+
+    @Override // com.google.protobuf.Schema
+    public void mergeFrom(T message, byte[] data, int position, int limit, ArrayDecoders.Registers registers) throws IOException {
+        if (this.proto3) {
+            parseProto3Message(message, data, position, limit, registers);
+        } else {
+            parseProto2Message(message, data, position, limit, 0, registers);
         }
     }
 
-    private final <UT, UB> UB filterMapUnknownEnumValues(Object obj, int i, UB ub, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
-        Internal.EnumVerifier enumFieldVerifier;
-        int numberAt = numberAt(i);
-        Object object = UnsafeUtil.getObject(obj, offset(typeAndOffsetAt(i)));
-        return (object == null || (enumFieldVerifier = getEnumFieldVerifier(i)) == null) ? ub : (UB) filterUnknownEnumMap(i, numberAt, this.mapFieldSchema.forMutableMapData(object), enumFieldVerifier, ub, unknownFieldSchema);
+    @Override // com.google.protobuf.Schema
+    public void makeImmutable(T message) {
+        int i;
+        int i2 = this.checkInitializedCount;
+        while (true) {
+            i = this.repeatedFieldOffsetStart;
+            if (i2 >= i) {
+                break;
+            }
+            long offset = offset(typeAndOffsetAt(this.intArray[i2]));
+            Object object = UnsafeUtil.getObject(message, offset);
+            if (object != null) {
+                UnsafeUtil.putObject(message, offset, this.mapFieldSchema.toImmutable(object));
+            }
+            i2++;
+        }
+        int length = this.intArray.length;
+        while (i < length) {
+            this.listFieldSchema.makeImmutableListAt(message, this.intArray[i]);
+            i++;
+        }
+        this.unknownFieldSchema.makeImmutable(message);
+        if (this.hasExtensions) {
+            this.extensionSchema.makeImmutable(message);
+        }
     }
 
-    private final <K, V, UT, UB> UB filterUnknownEnumMap(int i, int i2, Map<K, V> map, Internal.EnumVerifier enumVerifier, UB ub, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
-        MapEntryLite.Metadata<?, ?> forMapMetadata = this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(i));
-        Iterator<Map.Entry<K, V>> it = map.entrySet().iterator();
+    private final <K, V> void mergeMap(Object message, int pos, Object mapDefaultEntry, ExtensionRegistryLite extensionRegistry, Reader reader) throws IOException {
+        long offset = offset(typeAndOffsetAt(pos));
+        Object object = UnsafeUtil.getObject(message, offset);
+        if (object == null) {
+            object = this.mapFieldSchema.newMapField(mapDefaultEntry);
+            UnsafeUtil.putObject(message, offset, object);
+        } else if (this.mapFieldSchema.isImmutable(object)) {
+            Object newMapField = this.mapFieldSchema.newMapField(mapDefaultEntry);
+            this.mapFieldSchema.mergeFrom(newMapField, object);
+            UnsafeUtil.putObject(message, offset, newMapField);
+            object = newMapField;
+        }
+        reader.readMap(this.mapFieldSchema.forMutableMapData(object), this.mapFieldSchema.forMapMetadata(mapDefaultEntry), extensionRegistry);
+    }
+
+    private final <UT, UB> UB filterMapUnknownEnumValues(Object message, int pos, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
+        int numberAt = numberAt(pos);
+        Object object = UnsafeUtil.getObject(message, offset(typeAndOffsetAt(pos)));
+        if (object == null) {
+            return unknownFields;
+        }
+        Internal.EnumVerifier enumFieldVerifier = getEnumFieldVerifier(pos);
+        if (enumFieldVerifier == null) {
+            return unknownFields;
+        }
+        return (UB) filterUnknownEnumMap(pos, numberAt, this.mapFieldSchema.forMutableMapData(object), enumFieldVerifier, unknownFields, unknownFieldSchema);
+    }
+
+    private final <K, V, UT, UB> UB filterUnknownEnumMap(int pos, int number, Map<K, V> mapData, Internal.EnumVerifier enumVerifier, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
+        MapEntryLite.Metadata<?, ?> forMapMetadata = this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos));
+        Iterator<Map.Entry<K, V>> it = mapData.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<K, V> next = it.next();
             if (!enumVerifier.isInRange(((Integer) next.getValue()).intValue())) {
-                if (ub == null) {
-                    ub = unknownFieldSchema.newBuilder();
+                if (unknownFields == null) {
+                    unknownFields = unknownFieldSchema.newBuilder();
                 }
                 ByteString.CodedBuilder newCodedBuilder = ByteString.newCodedBuilder(MapEntryLite.computeSerializedSize(forMapMetadata, next.getKey(), next.getValue()));
                 try {
                     MapEntryLite.writeTo(newCodedBuilder.getCodedOutput(), forMapMetadata, next.getKey(), next.getValue());
-                    unknownFieldSchema.addLengthDelimited(ub, i2, newCodedBuilder.build());
+                    unknownFieldSchema.addLengthDelimited(unknownFields, number, newCodedBuilder.build());
                     it.remove();
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
             }
         }
-        return ub;
+        return unknownFields;
     }
 
-    private static <T> float floatAt(T t, long j) {
-        return UnsafeUtil.getFloat(t, j);
-    }
-
-    private Internal.EnumVerifier getEnumFieldVerifier(int i) {
-        int i2 = i / 3;
-        return (Internal.EnumVerifier) this.objects[i2 + i2 + 1];
-    }
-
-    private Object getMapFieldDefaultEntry(int i) {
-        int i2 = i / 3;
-        return this.objects[i2 + i2];
-    }
-
-    private Schema getMessageFieldSchema(int i) {
-        int i2 = i / 3;
-        int i3 = i2 + i2;
-        Schema schema = (Schema) this.objects[i3];
-        if (schema != null) {
-            return schema;
-        }
-        Schema<T> schemaFor = Protobuf.getInstance().schemaFor((Class) ((Class) this.objects[i3 + 1]));
-        this.objects[i3] = schemaFor;
-        return schemaFor;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static UnknownFieldSetLite getMutableUnknownFields(Object obj) {
-        GeneratedMessageLite generatedMessageLite = (GeneratedMessageLite) obj;
-        UnknownFieldSetLite unknownFieldSetLite = generatedMessageLite.unknownFields;
-        if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
-            UnknownFieldSetLite newInstance = UnknownFieldSetLite.newInstance();
-            generatedMessageLite.unknownFields = newInstance;
-            return newInstance;
-        }
-        return unknownFieldSetLite;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x01ad, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x01bf, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x01d1, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:118:0x01e3, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:123:0x01f4, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:128:0x0205, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:133:0x0216, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:138:0x0227, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:143:0x0238, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:148:0x0249, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:149:0x024b, code lost:
-        r2.putInt(r17, r12, r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:150:0x024f, code lost:
-        r4 = (com.google.protobuf.CodedOutputStream.computeTagSize(r10) + com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(r3)) + r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:167:0x0300, code lost:
-        if ((r8 & r15) != 0) goto L13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:168:0x0302, code lost:
-        r3 = com.google.protobuf.CodedOutputStream.computeGroupSize(r10, (com.google.protobuf.MessageLite) r2.getObject(r17, r13), getMessageFieldSchema(r5));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:178:0x032d, code lost:
-        if ((r8 & r15) != 0) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:179:0x032f, code lost:
-        r3 = com.google.protobuf.CodedOutputStream.computeSFixed64Size(r10, 0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:181:0x0336, code lost:
-        if ((r8 & r15) != 0) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:182:0x0338, code lost:
-        r4 = com.google.protobuf.CodedOutputStream.computeSFixed32Size(r10, 0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:193:0x035b, code lost:
-        if ((r8 & r15) != 0) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:194:0x035d, code lost:
-        r3 = r2.getObject(r17, r13);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:195:0x0361, code lost:
-        r3 = com.google.protobuf.CodedOutputStream.computeBytesSize(r10, (com.google.protobuf.ByteString) r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:197:0x036a, code lost:
-        if ((r8 & r15) != 0) goto L44;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:198:0x036c, code lost:
-        r3 = com.google.protobuf.SchemaUtil.computeSizeMessage(r10, r2.getObject(r17, r13), getMessageFieldSchema(r5));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:202:0x0383, code lost:
-        if ((r3 instanceof com.google.protobuf.ByteString) != false) goto L41;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:204:0x0386, code lost:
-        r3 = com.google.protobuf.CodedOutputStream.computeStringSize(r10, (java.lang.String) r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:206:0x0390, code lost:
-        if ((r8 & r15) != 0) goto L52;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:207:0x0392, code lost:
-        r3 = com.google.protobuf.CodedOutputStream.computeBoolSize(r10, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0068, code lost:
-        if (isOneofPresent(r17, r10, r5) != false) goto L13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0088, code lost:
-        if (isOneofPresent(r17, r10, r5) != false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0090, code lost:
-        if (isOneofPresent(r17, r10, r5) != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00b0, code lost:
-        if (isOneofPresent(r17, r10, r5) != false) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00b8, code lost:
-        if (isOneofPresent(r17, r10, r5) != false) goto L44;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x00c8, code lost:
-        if ((r3 instanceof com.google.protobuf.ByteString) != false) goto L41;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x00d0, code lost:
-        if (isOneofPresent(r17, r10, r5) != false) goto L52;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x0165, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x0177, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x0189, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x019b, code lost:
-        if (r16.useCachedSizeField != false) goto L81;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private int getSerializedSizeProto2(T r17) {
-        /*
-            Method dump skipped, instructions count: 1178
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.getSerializedSizeProto2(java.lang.Object):int");
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x017c, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x018e, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x01a0, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:115:0x01b1, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:120:0x01c2, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:125:0x01d3, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:130:0x01e4, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x01f5, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:140:0x0206, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:141:0x0208, code lost:
-        r2.putInt(r16, r6, r7);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:142:0x020c, code lost:
-        r6 = (com.google.protobuf.CodedOutputStream.computeTagSize(r8) + com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(r7)) + r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:192:0x032c, code lost:
-        if ((r6 instanceof com.google.protobuf.ByteString) != false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:194:0x032f, code lost:
-        r6 = com.google.protobuf.CodedOutputStream.computeStringSize(r8, (java.lang.String) r6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00a6, code lost:
-        if ((r6 instanceof com.google.protobuf.ByteString) != false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x0122, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x0134, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x0146, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x0158, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x016a, code lost:
-        if (r15.useCachedSizeField != false) goto L103;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private int getSerializedSizeProto3(T r16) {
-        /*
-            Method dump skipped, instructions count: 1088
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.getSerializedSizeProto3(java.lang.Object):int");
-    }
-
-    private <UT, UB> int getUnknownFieldsSerializedSize(UnknownFieldSchema<UT, UB> unknownFieldSchema, T t) {
-        return unknownFieldSchema.getSerializedSize(unknownFieldSchema.getFromMessage(t));
-    }
-
-    private static <T> int intAt(T t, long j) {
-        return UnsafeUtil.getInt(t, j);
-    }
-
-    private static boolean isEnforceUtf8(int i) {
-        return (i & 536870912) != 0;
-    }
-
-    private boolean isFieldPresent(T t, int i) {
-        int presenceMaskAndOffsetAt = presenceMaskAndOffsetAt(i);
-        long j = 1048575 & presenceMaskAndOffsetAt;
-        if (j != 1048575) {
-            return (UnsafeUtil.getInt(t, j) & (1 << (presenceMaskAndOffsetAt >>> 20))) != 0;
-        }
-        int typeAndOffsetAt = typeAndOffsetAt(i);
-        long offset = offset(typeAndOffsetAt);
-        switch (type(typeAndOffsetAt)) {
-            case 0:
-                return UnsafeUtil.getDouble(t, offset) != 0.0d;
-            case 1:
-                return UnsafeUtil.getFloat(t, offset) != 0.0f;
-            case 2:
-                return UnsafeUtil.getLong(t, offset) != 0;
-            case 3:
-                return UnsafeUtil.getLong(t, offset) != 0;
-            case 4:
-                return UnsafeUtil.getInt(t, offset) != 0;
-            case 5:
-                return UnsafeUtil.getLong(t, offset) != 0;
-            case 6:
-                return UnsafeUtil.getInt(t, offset) != 0;
-            case 7:
-                return UnsafeUtil.getBoolean(t, offset);
-            case 8:
-                Object object = UnsafeUtil.getObject(t, offset);
-                if (object instanceof String) {
-                    return !((String) object).isEmpty();
+    @Override // com.google.protobuf.Schema
+    public final boolean isInitialized(T message) {
+        int i;
+        int i2 = -1;
+        int i3 = 0;
+        for (int i4 = 0; i4 < this.checkInitializedCount; i4++) {
+            int i5 = this.intArray[i4];
+            int numberAt = numberAt(i5);
+            int typeAndOffsetAt = typeAndOffsetAt(i5);
+            if (this.proto3) {
+                i = 0;
+            } else {
+                int i6 = this.buffer[i5 + 2];
+                int i7 = 1048575 & i6;
+                i = 1 << (i6 >>> 20);
+                if (i7 != i2) {
+                    i3 = UNSAFE.getInt(message, i7);
+                    i2 = i7;
                 }
-                if (object instanceof ByteString) {
-                    return !ByteString.EMPTY.equals(object);
+            }
+            if (isRequired(typeAndOffsetAt) && !isFieldPresent(message, i5, i3, i)) {
+                return false;
+            }
+            int type = type(typeAndOffsetAt);
+            if (type == 9 || type == 17) {
+                if (isFieldPresent(message, i5, i3, i) && !isInitialized(message, typeAndOffsetAt, getMessageFieldSchema(i5))) {
+                    return false;
                 }
-                throw new IllegalArgumentException();
-            case 9:
-                return UnsafeUtil.getObject(t, offset) != null;
-            case 10:
-                return !ByteString.EMPTY.equals(UnsafeUtil.getObject(t, offset));
-            case 11:
-                return UnsafeUtil.getInt(t, offset) != 0;
-            case 12:
-                return UnsafeUtil.getInt(t, offset) != 0;
-            case 13:
-                return UnsafeUtil.getInt(t, offset) != 0;
-            case 14:
-                return UnsafeUtil.getLong(t, offset) != 0;
-            case 15:
-                return UnsafeUtil.getInt(t, offset) != 0;
-            case 16:
-                return UnsafeUtil.getLong(t, offset) != 0;
-            case 17:
-                return UnsafeUtil.getObject(t, offset) != null;
-            default:
-                throw new IllegalArgumentException();
+            } else {
+                if (type != 27) {
+                    if (type == 60 || type == 68) {
+                        if (isOneofPresent(message, numberAt, i5) && !isInitialized(message, typeAndOffsetAt, getMessageFieldSchema(i5))) {
+                            return false;
+                        }
+                    } else if (type != 49) {
+                        if (type == 50 && !isMapInitialized(message, typeAndOffsetAt, i5)) {
+                            return false;
+                        }
+                    }
+                }
+                if (!isListInitialized(message, typeAndOffsetAt, i5)) {
+                    return false;
+                }
+            }
         }
-    }
-
-    private boolean isFieldPresent(T t, int i, int i2, int i3, int i4) {
-        return i2 == 1048575 ? isFieldPresent(t, i) : (i3 & i4) != 0;
+        return !this.hasExtensions || this.extensionSchema.getExtensions(message).isInitialized();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    private static boolean isInitialized(Object obj, int i, Schema schema) {
-        return schema.isInitialized(UnsafeUtil.getObject(obj, offset(i)));
+    private static boolean isInitialized(Object message, int typeAndOffset, Schema schema) {
+        return schema.isInitialized(UnsafeUtil.getObject(message, offset(typeAndOffset)));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    private <N> boolean isListInitialized(Object obj, int i, int i2) {
-        List list = (List) UnsafeUtil.getObject(obj, offset(i));
+    private <N> boolean isListInitialized(Object message, int typeAndOffset, int pos) {
+        List list = (List) UnsafeUtil.getObject(message, offset(typeAndOffset));
         if (list.isEmpty()) {
             return true;
         }
-        Schema messageFieldSchema = getMessageFieldSchema(i2);
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            if (!messageFieldSchema.isInitialized(list.get(i3))) {
+        Schema messageFieldSchema = getMessageFieldSchema(pos);
+        for (int i = 0; i < list.size(); i++) {
+            if (!messageFieldSchema.isInitialized(list.get(i))) {
                 return false;
             }
         }
@@ -732,12 +3680,12 @@ public final class MessageSchema<T> implements Schema<T> {
     /* JADX WARN: Type inference failed for: r5v11 */
     /* JADX WARN: Type inference failed for: r5v6 */
     /* JADX WARN: Type inference failed for: r5v8, types: [com.google.protobuf.Schema] */
-    private boolean isMapInitialized(T t, int i, int i2) {
-        Map<?, ?> forMapData = this.mapFieldSchema.forMapData(UnsafeUtil.getObject(t, offset(i)));
+    private boolean isMapInitialized(T message, int typeAndOffset, int pos) {
+        Map<?, ?> forMapData = this.mapFieldSchema.forMapData(UnsafeUtil.getObject(message, offset(typeAndOffset)));
         if (forMapData.isEmpty()) {
             return true;
         }
-        if (this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(i2)).valueType.getJavaType() != WireFormat.JavaType.MESSAGE) {
+        if (this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos)).valueType.getJavaType() != WireFormat.JavaType.MESSAGE) {
             return true;
         }
         Schema<T> schema = 0;
@@ -754,1293 +3702,226 @@ public final class MessageSchema<T> implements Schema<T> {
         return true;
     }
 
-    private boolean isOneofCaseEqual(T t, T t2, int i) {
-        long presenceMaskAndOffsetAt = presenceMaskAndOffsetAt(i) & 1048575;
-        return UnsafeUtil.getInt(t, presenceMaskAndOffsetAt) == UnsafeUtil.getInt(t2, presenceMaskAndOffsetAt);
-    }
-
-    private boolean isOneofPresent(T t, int i, int i2) {
-        return UnsafeUtil.getInt(t, (long) (presenceMaskAndOffsetAt(i2) & 1048575)) == i;
-    }
-
-    private static boolean isRequired(int i) {
-        return (i & 268435456) != 0;
-    }
-
-    private static List<?> listAt(Object obj, long j) {
-        return (List) UnsafeUtil.getObject(obj, j);
-    }
-
-    private static <T> long longAt(T t, long j) {
-        return UnsafeUtil.getLong(t, j);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0074, code lost:
-        r1 = r16.checkInitializedCount;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:328:?, code lost:
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0078, code lost:
-        if (r1 >= r16.repeatedFieldOffsetStart) goto L290;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x007a, code lost:
-        r14 = filterMapUnknownEnumValues(r19, r16.intArray[r1], r14, r17);
-        r1 = r1 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0085, code lost:
-        if (r14 == null) goto L294;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0087, code lost:
-        r17.setBuilderToMessage(r19, r14);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x008a, code lost:
-        return;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private <UT, UB, ET extends com.google.protobuf.FieldSet.FieldDescriptorLite<ET>> void mergeFromHelper(com.google.protobuf.UnknownFieldSchema<UT, UB> r17, com.google.protobuf.ExtensionSchema<ET> r18, T r19, com.google.protobuf.Reader r20, com.google.protobuf.ExtensionRegistryLite r21) {
-        /*
-            Method dump skipped, instructions count: 1554
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.mergeFromHelper(com.google.protobuf.UnknownFieldSchema, com.google.protobuf.ExtensionSchema, java.lang.Object, com.google.protobuf.Reader, com.google.protobuf.ExtensionRegistryLite):void");
-    }
-
-    private final <K, V> void mergeMap(Object obj, int i, Object obj2, ExtensionRegistryLite extensionRegistryLite, Reader reader) {
-        long offset = offset(typeAndOffsetAt(i));
-        Object object = UnsafeUtil.getObject(obj, offset);
-        if (object == null) {
-            object = this.mapFieldSchema.newMapField(obj2);
-            UnsafeUtil.putObject(obj, offset, object);
-        } else if (this.mapFieldSchema.isImmutable(object)) {
-            Object newMapField = this.mapFieldSchema.newMapField(obj2);
-            this.mapFieldSchema.mergeFrom(newMapField, object);
-            UnsafeUtil.putObject(obj, offset, newMapField);
-            object = newMapField;
-        }
-        reader.readMap(this.mapFieldSchema.forMutableMapData(object), this.mapFieldSchema.forMapMetadata(obj2), extensionRegistryLite);
-    }
-
-    private void mergeMessage(T t, T t2, int i) {
-        long offset = offset(typeAndOffsetAt(i));
-        if (isFieldPresent(t2, i)) {
-            Object object = UnsafeUtil.getObject(t, offset);
-            Object object2 = UnsafeUtil.getObject(t2, offset);
-            if (object != null && object2 != null) {
-                object2 = Internal.mergeMessage(object, object2);
-            } else if (object2 == null) {
-                return;
-            }
-            UnsafeUtil.putObject(t, offset, object2);
-            setFieldPresent(t, i);
-        }
-    }
-
-    private void mergeOneofMessage(T t, T t2, int i) {
-        int typeAndOffsetAt = typeAndOffsetAt(i);
-        int numberAt = numberAt(i);
-        long offset = offset(typeAndOffsetAt);
-        if (isOneofPresent(t2, numberAt, i)) {
-            Object object = isOneofPresent(t, numberAt, i) ? UnsafeUtil.getObject(t, offset) : null;
-            Object object2 = UnsafeUtil.getObject(t2, offset);
-            if (object != null && object2 != null) {
-                object2 = Internal.mergeMessage(object, object2);
-            } else if (object2 == null) {
-                return;
-            }
-            UnsafeUtil.putObject(t, offset, object2);
-            setOneofPresent(t, numberAt, i);
-        }
-    }
-
-    private void mergeSingleField(T t, T t2, int i) {
-        int typeAndOffsetAt = typeAndOffsetAt(i);
-        long offset = offset(typeAndOffsetAt);
-        int numberAt = numberAt(i);
-        switch (type(typeAndOffsetAt)) {
-            case 0:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putDouble(t, offset, UnsafeUtil.getDouble(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 1:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putFloat(t, offset, UnsafeUtil.getFloat(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 2:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putLong(t, offset, UnsafeUtil.getLong(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 3:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putLong(t, offset, UnsafeUtil.getLong(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 4:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putInt(t, offset, UnsafeUtil.getInt(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 5:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putLong(t, offset, UnsafeUtil.getLong(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 6:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putInt(t, offset, UnsafeUtil.getInt(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 7:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putBoolean(t, offset, UnsafeUtil.getBoolean(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 8:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putObject(t, offset, UnsafeUtil.getObject(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 9:
-                mergeMessage(t, t2, i);
-                return;
-            case 10:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putObject(t, offset, UnsafeUtil.getObject(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 11:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putInt(t, offset, UnsafeUtil.getInt(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 12:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putInt(t, offset, UnsafeUtil.getInt(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 13:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putInt(t, offset, UnsafeUtil.getInt(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 14:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putLong(t, offset, UnsafeUtil.getLong(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 15:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putInt(t, offset, UnsafeUtil.getInt(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 16:
-                if (isFieldPresent(t2, i)) {
-                    UnsafeUtil.putLong(t, offset, UnsafeUtil.getLong(t2, offset));
-                    setFieldPresent(t, i);
-                    return;
-                }
-                return;
-            case 17:
-                mergeMessage(t, t2, i);
-                return;
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
-            case 29:
-            case 30:
-            case 31:
-            case 32:
-            case 33:
-            case 34:
-            case 35:
-            case 36:
-            case 37:
-            case 38:
-            case 39:
-            case 40:
-            case 41:
-            case 42:
-            case 43:
-            case 44:
-            case 45:
-            case 46:
-            case 47:
-            case 48:
-            case 49:
-                this.listFieldSchema.mergeListsAt(t, t2, offset);
-                return;
-            case 50:
-                SchemaUtil.mergeMap(this.mapFieldSchema, t, t2, offset);
-                return;
-            case 51:
-            case 52:
-            case 53:
-            case 54:
-            case 55:
-            case 56:
-            case 57:
-            case 58:
-            case 59:
-                if (isOneofPresent(t2, numberAt, i)) {
-                    UnsafeUtil.putObject(t, offset, UnsafeUtil.getObject(t2, offset));
-                    setOneofPresent(t, numberAt, i);
-                    return;
-                }
-                return;
-            case 60:
-                mergeOneofMessage(t, t2, i);
-                return;
-            case 61:
-            case 62:
-            case 63:
-            case 64:
-            case 65:
-            case 66:
-            case 67:
-                if (isOneofPresent(t2, numberAt, i)) {
-                    UnsafeUtil.putObject(t, offset, UnsafeUtil.getObject(t2, offset));
-                    setOneofPresent(t, numberAt, i);
-                    return;
-                }
-                return;
-            case 68:
-                mergeOneofMessage(t, t2, i);
-                return;
-            default:
-                return;
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> MessageSchema<T> newSchema(Class<T> cls, MessageInfo messageInfo, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
-        return messageInfo instanceof RawMessageInfo ? newSchemaForRawMessageInfo((RawMessageInfo) messageInfo, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema) : newSchemaForMessageInfo((StructuralMessageInfo) messageInfo, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
-    }
-
-    static <T> MessageSchema<T> newSchemaForMessageInfo(StructuralMessageInfo structuralMessageInfo, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
-        int fieldNumber;
-        int fieldNumber2;
-        int i;
-        boolean z = structuralMessageInfo.getSyntax() == ProtoSyntax.PROTO3;
-        FieldInfo[] fields = structuralMessageInfo.getFields();
-        if (fields.length == 0) {
-            fieldNumber = 0;
-            fieldNumber2 = 0;
+    private void writeString(int fieldNumber, Object value, Writer writer) throws IOException {
+        if (value instanceof String) {
+            writer.writeString(fieldNumber, (String) value);
         } else {
-            fieldNumber = fields[0].getFieldNumber();
-            fieldNumber2 = fields[fields.length - 1].getFieldNumber();
-        }
-        int length = fields.length;
-        int[] iArr = new int[length * 3];
-        Object[] objArr = new Object[length + length];
-        int i2 = 0;
-        int i3 = 0;
-        for (FieldInfo fieldInfo : fields) {
-            if (fieldInfo.getType() == FieldType.MAP) {
-                i2++;
-            } else if (fieldInfo.getType().id() >= 18 && fieldInfo.getType().id() <= 49) {
-                i3++;
-            }
-        }
-        int[] iArr2 = i2 > 0 ? new int[i2] : null;
-        int[] iArr3 = i3 > 0 ? new int[i3] : null;
-        int[] checkInitialized = structuralMessageInfo.getCheckInitialized();
-        if (checkInitialized == null) {
-            checkInitialized = EMPTY_INT_ARRAY;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        int i7 = 0;
-        int i8 = 0;
-        while (i4 < fields.length) {
-            FieldInfo fieldInfo2 = fields[i4];
-            int fieldNumber3 = fieldInfo2.getFieldNumber();
-            storeFieldData(fieldInfo2, iArr, i5, objArr);
-            if (i6 < checkInitialized.length && checkInitialized[i6] == fieldNumber3) {
-                checkInitialized[i6] = i5;
-                i6++;
-            }
-            if (fieldInfo2.getType() == FieldType.MAP) {
-                iArr2[i7] = i5;
-                i7++;
-            } else if (fieldInfo2.getType().id() >= 18 && fieldInfo2.getType().id() <= 49) {
-                i = i5;
-                iArr3[i8] = (int) UnsafeUtil.objectFieldOffset(fieldInfo2.getField());
-                i8++;
-                i4++;
-                i5 = i + 3;
-            }
-            i = i5;
-            i4++;
-            i5 = i + 3;
-        }
-        if (iArr2 == null) {
-            iArr2 = EMPTY_INT_ARRAY;
-        }
-        if (iArr3 == null) {
-            iArr3 = EMPTY_INT_ARRAY;
-        }
-        int[] iArr4 = new int[checkInitialized.length + iArr2.length + iArr3.length];
-        System.arraycopy(checkInitialized, 0, iArr4, 0, checkInitialized.length);
-        System.arraycopy(iArr2, 0, iArr4, checkInitialized.length, iArr2.length);
-        System.arraycopy(iArr3, 0, iArr4, checkInitialized.length + iArr2.length, iArr3.length);
-        return new MessageSchema<>(iArr, objArr, fieldNumber, fieldNumber2, structuralMessageInfo.getDefaultInstance(), z, true, iArr4, checkInitialized.length, checkInitialized.length + iArr2.length, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:122:0x024d  */
-    /* JADX WARN: Removed duplicated region for block: B:123:0x0250  */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x0268  */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x026b  */
-    /* JADX WARN: Removed duplicated region for block: B:161:0x0319  */
-    /* JADX WARN: Removed duplicated region for block: B:162:0x031b  */
-    /* JADX WARN: Removed duplicated region for block: B:164:0x031e  */
-    /* JADX WARN: Removed duplicated region for block: B:182:0x037b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    static <T> com.google.protobuf.MessageSchema<T> newSchemaForRawMessageInfo(com.google.protobuf.RawMessageInfo r34, com.google.protobuf.NewInstanceSchema r35, com.google.protobuf.ListFieldSchema r36, com.google.protobuf.UnknownFieldSchema<?, ?> r37, com.google.protobuf.ExtensionSchema<?> r38, com.google.protobuf.MapFieldSchema r39) {
-        /*
-            Method dump skipped, instructions count: 998
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.newSchemaForRawMessageInfo(com.google.protobuf.RawMessageInfo, com.google.protobuf.NewInstanceSchema, com.google.protobuf.ListFieldSchema, com.google.protobuf.UnknownFieldSchema, com.google.protobuf.ExtensionSchema, com.google.protobuf.MapFieldSchema):com.google.protobuf.MessageSchema");
-    }
-
-    private int numberAt(int i) {
-        return this.buffer[i];
-    }
-
-    private static long offset(int i) {
-        return i & 1048575;
-    }
-
-    private static <T> boolean oneofBooleanAt(T t, long j) {
-        return ((Boolean) UnsafeUtil.getObject(t, j)).booleanValue();
-    }
-
-    private static <T> double oneofDoubleAt(T t, long j) {
-        return ((Double) UnsafeUtil.getObject(t, j)).doubleValue();
-    }
-
-    private static <T> float oneofFloatAt(T t, long j) {
-        return ((Float) UnsafeUtil.getObject(t, j)).floatValue();
-    }
-
-    private static <T> int oneofIntAt(T t, long j) {
-        return ((Integer) UnsafeUtil.getObject(t, j)).intValue();
-    }
-
-    private static <T> long oneofLongAt(T t, long j) {
-        return ((Long) UnsafeUtil.getObject(t, j)).longValue();
-    }
-
-    private <K, V> int parseMapField(T t, byte[] bArr, int i, int i2, int i3, long j, ArrayDecoders.Registers registers) {
-        Unsafe unsafe = UNSAFE;
-        Object mapFieldDefaultEntry = getMapFieldDefaultEntry(i3);
-        Object object = unsafe.getObject(t, j);
-        if (this.mapFieldSchema.isImmutable(object)) {
-            Object newMapField = this.mapFieldSchema.newMapField(mapFieldDefaultEntry);
-            this.mapFieldSchema.mergeFrom(newMapField, object);
-            unsafe.putObject(t, j, newMapField);
-            object = newMapField;
-        }
-        return decodeMapEntry(bArr, i, i2, this.mapFieldSchema.forMapMetadata(mapFieldDefaultEntry), this.mapFieldSchema.forMutableMapData(object), registers);
-    }
-
-    private int parseOneofField(T t, byte[] bArr, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, int i8, ArrayDecoders.Registers registers) {
-        int decodeVarint64;
-        long j2;
-        int i9;
-        int decodeVarint642;
-        Object valueOf;
-        Object obj;
-        Unsafe unsafe = UNSAFE;
-        long j3 = this.buffer[i8 + 2] & 1048575;
-        switch (i7) {
-            case 51:
-                if (i5 == 1) {
-                    unsafe.putObject(t, j, Double.valueOf(ArrayDecoders.decodeDouble(bArr, i)));
-                    unsafe.putInt(t, j3, i4);
-                    return i + 8;
-                }
-                return i;
-            case 52:
-                if (i5 == 5) {
-                    unsafe.putObject(t, j, Float.valueOf(ArrayDecoders.decodeFloat(bArr, i)));
-                    unsafe.putInt(t, j3, i4);
-                    return i + 4;
-                }
-                return i;
-            case 53:
-            case 54:
-                if (i5 == 0) {
-                    decodeVarint64 = ArrayDecoders.decodeVarint64(bArr, i, registers);
-                    j2 = registers.long1;
-                    obj = Long.valueOf(j2);
-                    unsafe.putObject(t, j, obj);
-                    unsafe.putInt(t, j3, i4);
-                    return decodeVarint64;
-                }
-                return i;
-            case 55:
-            case 62:
-                if (i5 == 0) {
-                    decodeVarint64 = ArrayDecoders.decodeVarint32(bArr, i, registers);
-                    i9 = registers.int1;
-                    obj = Integer.valueOf(i9);
-                    unsafe.putObject(t, j, obj);
-                    unsafe.putInt(t, j3, i4);
-                    return decodeVarint64;
-                }
-                return i;
-            case 56:
-            case 65:
-                if (i5 == 1) {
-                    unsafe.putObject(t, j, Long.valueOf(ArrayDecoders.decodeFixed64(bArr, i)));
-                    unsafe.putInt(t, j3, i4);
-                    return i + 8;
-                }
-                return i;
-            case 57:
-            case 64:
-                if (i5 == 5) {
-                    unsafe.putObject(t, j, Integer.valueOf(ArrayDecoders.decodeFixed32(bArr, i)));
-                    unsafe.putInt(t, j3, i4);
-                    return i + 4;
-                }
-                return i;
-            case 58:
-                if (i5 == 0) {
-                    decodeVarint642 = ArrayDecoders.decodeVarint64(bArr, i, registers);
-                    valueOf = Boolean.valueOf(registers.long1 != 0);
-                    unsafe.putObject(t, j, valueOf);
-                    unsafe.putInt(t, j3, i4);
-                    return decodeVarint642;
-                }
-                return i;
-            case 59:
-                if (i5 == 2) {
-                    decodeVarint642 = ArrayDecoders.decodeVarint32(bArr, i, registers);
-                    int i10 = registers.int1;
-                    if (i10 == 0) {
-                        valueOf = "";
-                        unsafe.putObject(t, j, valueOf);
-                        unsafe.putInt(t, j3, i4);
-                        return decodeVarint642;
-                    } else if ((i6 & 536870912) == 0 || Utf8.isValidUtf8(bArr, decodeVarint642, decodeVarint642 + i10)) {
-                        unsafe.putObject(t, j, new String(bArr, decodeVarint642, i10, Internal.UTF_8));
-                        decodeVarint642 += i10;
-                        unsafe.putInt(t, j3, i4);
-                        return decodeVarint642;
-                    } else {
-                        throw InvalidProtocolBufferException.invalidUtf8();
-                    }
-                }
-                return i;
-            case 60:
-                if (i5 == 2) {
-                    decodeVarint642 = ArrayDecoders.decodeMessageField(getMessageFieldSchema(i8), bArr, i, i2, registers);
-                    Object object = unsafe.getInt(t, j3) == i4 ? unsafe.getObject(t, j) : null;
-                    valueOf = registers.object1;
-                    if (object != null) {
-                        valueOf = Internal.mergeMessage(object, valueOf);
-                    }
-                    unsafe.putObject(t, j, valueOf);
-                    unsafe.putInt(t, j3, i4);
-                    return decodeVarint642;
-                }
-                return i;
-            case 61:
-                if (i5 == 2) {
-                    decodeVarint64 = ArrayDecoders.decodeBytes(bArr, i, registers);
-                    obj = registers.object1;
-                    unsafe.putObject(t, j, obj);
-                    unsafe.putInt(t, j3, i4);
-                    return decodeVarint64;
-                }
-                return i;
-            case 63:
-                if (i5 == 0) {
-                    int decodeVarint32 = ArrayDecoders.decodeVarint32(bArr, i, registers);
-                    int i11 = registers.int1;
-                    Internal.EnumVerifier enumFieldVerifier = getEnumFieldVerifier(i8);
-                    if (enumFieldVerifier == null || enumFieldVerifier.isInRange(i11)) {
-                        unsafe.putObject(t, j, Integer.valueOf(i11));
-                        unsafe.putInt(t, j3, i4);
-                    } else {
-                        getMutableUnknownFields(t).storeField(i3, Long.valueOf(i11));
-                    }
-                    return decodeVarint32;
-                }
-                return i;
-            case 66:
-                if (i5 == 0) {
-                    decodeVarint64 = ArrayDecoders.decodeVarint32(bArr, i, registers);
-                    i9 = CodedInputStream.decodeZigZag32(registers.int1);
-                    obj = Integer.valueOf(i9);
-                    unsafe.putObject(t, j, obj);
-                    unsafe.putInt(t, j3, i4);
-                    return decodeVarint64;
-                }
-                return i;
-            case 67:
-                if (i5 == 0) {
-                    decodeVarint64 = ArrayDecoders.decodeVarint64(bArr, i, registers);
-                    j2 = CodedInputStream.decodeZigZag64(registers.long1);
-                    obj = Long.valueOf(j2);
-                    unsafe.putObject(t, j, obj);
-                    unsafe.putInt(t, j3, i4);
-                    return decodeVarint64;
-                }
-                return i;
-            case 68:
-                if (i5 == 3) {
-                    decodeVarint642 = ArrayDecoders.decodeGroupField(getMessageFieldSchema(i8), bArr, i, i2, (i3 & (-8)) | 4, registers);
-                    Object object2 = unsafe.getInt(t, j3) == i4 ? unsafe.getObject(t, j) : null;
-                    valueOf = registers.object1;
-                    if (object2 != null) {
-                        valueOf = Internal.mergeMessage(object2, valueOf);
-                    }
-                    unsafe.putObject(t, j, valueOf);
-                    unsafe.putInt(t, j3, i4);
-                    return decodeVarint642;
-                }
-                return i;
-            default:
-                return i;
+            writer.writeBytes(fieldNumber, (ByteString) value);
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x027e, code lost:
-        if (r0 != r15) goto L152;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x0280, code lost:
-        r15 = r30;
-        r14 = r31;
-        r12 = r32;
-        r13 = r34;
-        r11 = r35;
-        r1 = r19;
-        r2 = r20;
-        r6 = r24;
-        r7 = r25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x0294, code lost:
-        r2 = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x02c7, code lost:
-        if (r0 != r15) goto L152;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:118:0x02e8, code lost:
-        if (r0 != r15) goto L152;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v10, types: [int] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private int parseProto3Message(T r31, byte[] r32, int r33, int r34, com.google.protobuf.ArrayDecoders.Registers r35) {
-        /*
-            Method dump skipped, instructions count: 852
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.parseProto3Message(java.lang.Object, byte[], int, int, com.google.protobuf.ArrayDecoders$Registers):int");
-    }
-
-    private int parseRepeatedField(T t, byte[] bArr, int i, int i2, int i3, int i4, int i5, int i6, long j, int i7, long j2, ArrayDecoders.Registers registers) {
-        int decodeVarint32List;
-        Unsafe unsafe = UNSAFE;
-        Internal.ProtobufList protobufList = (Internal.ProtobufList) unsafe.getObject(t, j2);
-        if (!protobufList.isModifiable()) {
-            int size = protobufList.size();
-            protobufList = protobufList.mutableCopyWithCapacity(size == 0 ? 10 : size + size);
-            unsafe.putObject(t, j2, protobufList);
-        }
-        switch (i7) {
-            case 18:
-            case 35:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedDoubleList(bArr, i, protobufList, registers);
-                }
-                if (i5 == 1) {
-                    return ArrayDecoders.decodeDoubleList(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 19:
-            case 36:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedFloatList(bArr, i, protobufList, registers);
-                }
-                if (i5 == 5) {
-                    return ArrayDecoders.decodeFloatList(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 20:
-            case 21:
-            case 37:
-            case 38:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedVarint64List(bArr, i, protobufList, registers);
-                }
-                if (i5 == 0) {
-                    return ArrayDecoders.decodeVarint64List(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 22:
-            case 29:
-            case 39:
-            case 43:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedVarint32List(bArr, i, protobufList, registers);
-                }
-                if (i5 == 0) {
-                    return ArrayDecoders.decodeVarint32List(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 23:
-            case 32:
-            case 40:
-            case 46:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedFixed64List(bArr, i, protobufList, registers);
-                }
-                if (i5 == 1) {
-                    return ArrayDecoders.decodeFixed64List(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 24:
-            case 31:
-            case 41:
-            case 45:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedFixed32List(bArr, i, protobufList, registers);
-                }
-                if (i5 == 5) {
-                    return ArrayDecoders.decodeFixed32List(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 25:
-            case 42:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedBoolList(bArr, i, protobufList, registers);
-                }
-                if (i5 == 0) {
-                    return ArrayDecoders.decodeBoolList(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 26:
-                if (i5 == 2) {
-                    int i8 = ((j & 536870912) > 0L ? 1 : ((j & 536870912) == 0L ? 0 : -1));
-                    Internal.ProtobufList protobufList2 = protobufList;
-                    return i8 == 0 ? ArrayDecoders.decodeStringList(i3, bArr, i, i2, protobufList2, registers) : ArrayDecoders.decodeStringListRequireUtf8(i3, bArr, i, i2, protobufList2, registers);
-                }
-                break;
-            case 27:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodeMessageList(getMessageFieldSchema(i6), i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 28:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodeBytesList(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 30:
-            case 44:
-                if (i5 == 2) {
-                    decodeVarint32List = ArrayDecoders.decodePackedVarint32List(bArr, i, protobufList, registers);
-                } else if (i5 == 0) {
-                    decodeVarint32List = ArrayDecoders.decodeVarint32List(i3, bArr, i, i2, protobufList, registers);
-                }
-                GeneratedMessageLite generatedMessageLite = (GeneratedMessageLite) t;
-                UnknownFieldSetLite unknownFieldSetLite = generatedMessageLite.unknownFields;
-                if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
-                    unknownFieldSetLite = null;
-                }
-                UnknownFieldSetLite unknownFieldSetLite2 = (UnknownFieldSetLite) SchemaUtil.filterUnknownEnumList(i4, (List<Integer>) protobufList, getEnumFieldVerifier(i6), unknownFieldSetLite, (UnknownFieldSchema<UT, UnknownFieldSetLite>) this.unknownFieldSchema);
-                if (unknownFieldSetLite2 == null) {
-                    return decodeVarint32List;
-                }
-                generatedMessageLite.unknownFields = unknownFieldSetLite2;
-                return decodeVarint32List;
-            case 33:
-            case 47:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedSInt32List(bArr, i, protobufList, registers);
-                }
-                if (i5 == 0) {
-                    return ArrayDecoders.decodeSInt32List(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 34:
-            case 48:
-                if (i5 == 2) {
-                    return ArrayDecoders.decodePackedSInt64List(bArr, i, protobufList, registers);
-                }
-                if (i5 == 0) {
-                    return ArrayDecoders.decodeSInt64List(i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-            case 49:
-                if (i5 == 3) {
-                    return ArrayDecoders.decodeGroupList(getMessageFieldSchema(i6), i3, bArr, i, i2, protobufList, registers);
-                }
-                break;
-        }
-        return i;
-    }
-
-    private int positionForFieldNumber(int i) {
-        if (i < this.minFieldNumber || i > this.maxFieldNumber) {
-            return -1;
-        }
-        return slowPositionForFieldNumber(i, 0);
-    }
-
-    private int positionForFieldNumber(int i, int i2) {
-        if (i < this.minFieldNumber || i > this.maxFieldNumber) {
-            return -1;
-        }
-        return slowPositionForFieldNumber(i, i2);
-    }
-
-    private int presenceMaskAndOffsetAt(int i) {
-        return this.buffer[i + 2];
-    }
-
-    private <E> void readGroupList(Object obj, long j, Reader reader, Schema<E> schema, ExtensionRegistryLite extensionRegistryLite) {
-        reader.readGroupList(this.listFieldSchema.mutableListAt(obj, j), schema, extensionRegistryLite);
-    }
-
-    private <E> void readMessageList(Object obj, int i, Reader reader, Schema<E> schema, ExtensionRegistryLite extensionRegistryLite) {
-        reader.readMessageList(this.listFieldSchema.mutableListAt(obj, offset(i)), schema, extensionRegistryLite);
-    }
-
-    private void readString(Object obj, int i, Reader reader) {
-        long offset;
-        Object readBytes;
-        if (isEnforceUtf8(i)) {
-            offset = offset(i);
-            readBytes = reader.readStringRequireUtf8();
+    private void readString(Object message, int typeAndOffset, Reader reader) throws IOException {
+        if (isEnforceUtf8(typeAndOffset)) {
+            UnsafeUtil.putObject(message, offset(typeAndOffset), reader.readStringRequireUtf8());
         } else if (this.lite) {
-            offset = offset(i);
-            readBytes = reader.readString();
+            UnsafeUtil.putObject(message, offset(typeAndOffset), reader.readString());
         } else {
-            offset = offset(i);
-            readBytes = reader.readBytes();
-        }
-        UnsafeUtil.putObject(obj, offset, readBytes);
-    }
-
-    private void readStringList(Object obj, int i, Reader reader) {
-        if (isEnforceUtf8(i)) {
-            reader.readStringListRequireUtf8(this.listFieldSchema.mutableListAt(obj, offset(i)));
-        } else {
-            reader.readStringList(this.listFieldSchema.mutableListAt(obj, offset(i)));
+            UnsafeUtil.putObject(message, offset(typeAndOffset), reader.readBytes());
         }
     }
 
-    private static Field reflectField(Class<?> cls, String str) {
-        try {
-            return cls.getDeclaredField(str);
-        } catch (NoSuchFieldException e) {
-            Field[] declaredFields = cls.getDeclaredFields();
-            for (Field field : declaredFields) {
-                if (str.equals(field.getName())) {
-                    return field;
-                }
+    private void readStringList(Object message, int typeAndOffset, Reader reader) throws IOException {
+        if (isEnforceUtf8(typeAndOffset)) {
+            reader.readStringListRequireUtf8(this.listFieldSchema.mutableListAt(message, offset(typeAndOffset)));
+        } else {
+            reader.readStringList(this.listFieldSchema.mutableListAt(message, offset(typeAndOffset)));
+        }
+    }
+
+    private <E> void readMessageList(Object message, int typeAndOffset, Reader reader, Schema<E> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
+        reader.readMessageList(this.listFieldSchema.mutableListAt(message, offset(typeAndOffset)), schema, extensionRegistry);
+    }
+
+    private <E> void readGroupList(Object message, long offset, Reader reader, Schema<E> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
+        reader.readGroupList(this.listFieldSchema.mutableListAt(message, offset), schema, extensionRegistry);
+    }
+
+    private int numberAt(int pos) {
+        return this.buffer[pos];
+    }
+
+    private int typeAndOffsetAt(int pos) {
+        return this.buffer[pos + 1];
+    }
+
+    private int presenceMaskAndOffsetAt(int pos) {
+        return this.buffer[pos + 2];
+    }
+
+    private static int type(int value) {
+        return (value & 267386880) >>> 20;
+    }
+
+    private static boolean isRequired(int value) {
+        return (value & 268435456) != 0;
+    }
+
+    private static boolean isEnforceUtf8(int value) {
+        return (value & 536870912) != 0;
+    }
+
+    private static long offset(int value) {
+        return value & 1048575;
+    }
+
+    private static <T> double doubleAt(T message, long offset) {
+        return UnsafeUtil.getDouble(message, offset);
+    }
+
+    private static <T> float floatAt(T message, long offset) {
+        return UnsafeUtil.getFloat(message, offset);
+    }
+
+    private static <T> int intAt(T message, long offset) {
+        return UnsafeUtil.getInt(message, offset);
+    }
+
+    private static <T> long longAt(T message, long offset) {
+        return UnsafeUtil.getLong(message, offset);
+    }
+
+    private static <T> boolean booleanAt(T message, long offset) {
+        return UnsafeUtil.getBoolean(message, offset);
+    }
+
+    private static <T> double oneofDoubleAt(T message, long offset) {
+        return ((Double) UnsafeUtil.getObject(message, offset)).doubleValue();
+    }
+
+    private static <T> float oneofFloatAt(T message, long offset) {
+        return ((Float) UnsafeUtil.getObject(message, offset)).floatValue();
+    }
+
+    private static <T> int oneofIntAt(T message, long offset) {
+        return ((Integer) UnsafeUtil.getObject(message, offset)).intValue();
+    }
+
+    private static <T> long oneofLongAt(T message, long offset) {
+        return ((Long) UnsafeUtil.getObject(message, offset)).longValue();
+    }
+
+    private static <T> boolean oneofBooleanAt(T message, long offset) {
+        return ((Boolean) UnsafeUtil.getObject(message, offset)).booleanValue();
+    }
+
+    private boolean arePresentForEquals(T message, T other, int pos) {
+        return isFieldPresent(message, pos) == isFieldPresent(other, pos);
+    }
+
+    private boolean isFieldPresent(T message, int pos, int presenceField, int presenceMask) {
+        if (this.proto3) {
+            return isFieldPresent(message, pos);
+        }
+        return (presenceField & presenceMask) != 0;
+    }
+
+    private boolean isFieldPresent(T message, int pos) {
+        if (this.proto3) {
+            int typeAndOffsetAt = typeAndOffsetAt(pos);
+            long offset = offset(typeAndOffsetAt);
+            switch (type(typeAndOffsetAt)) {
+                case 0:
+                    return UnsafeUtil.getDouble(message, offset) != 0.0d;
+                case 1:
+                    return UnsafeUtil.getFloat(message, offset) != 0.0f;
+                case 2:
+                    return UnsafeUtil.getLong(message, offset) != 0;
+                case 3:
+                    return UnsafeUtil.getLong(message, offset) != 0;
+                case 4:
+                    return UnsafeUtil.getInt(message, offset) != 0;
+                case 5:
+                    return UnsafeUtil.getLong(message, offset) != 0;
+                case 6:
+                    return UnsafeUtil.getInt(message, offset) != 0;
+                case 7:
+                    return UnsafeUtil.getBoolean(message, offset);
+                case 8:
+                    Object object = UnsafeUtil.getObject(message, offset);
+                    if (object instanceof String) {
+                        return !((String) object).isEmpty();
+                    }
+                    if (object instanceof ByteString) {
+                        return !ByteString.EMPTY.equals(object);
+                    }
+                    throw new IllegalArgumentException();
+                case 9:
+                    return UnsafeUtil.getObject(message, offset) != null;
+                case 10:
+                    return !ByteString.EMPTY.equals(UnsafeUtil.getObject(message, offset));
+                case 11:
+                    return UnsafeUtil.getInt(message, offset) != 0;
+                case 12:
+                    return UnsafeUtil.getInt(message, offset) != 0;
+                case 13:
+                    return UnsafeUtil.getInt(message, offset) != 0;
+                case 14:
+                    return UnsafeUtil.getLong(message, offset) != 0;
+                case 15:
+                    return UnsafeUtil.getInt(message, offset) != 0;
+                case 16:
+                    return UnsafeUtil.getLong(message, offset) != 0;
+                case 17:
+                    return UnsafeUtil.getObject(message, offset) != null;
+                default:
+                    throw new IllegalArgumentException();
             }
-            String name = cls.getName();
-            String arrays = Arrays.toString(declaredFields);
-            throw new RuntimeException(new StringBuilder(String.valueOf(str).length() + 40 + String.valueOf(name).length() + String.valueOf(arrays).length()).append("Field ").append(str).append(" for ").append(name).append(" not found. Known fields are ").append(arrays).toString());
         }
+        int presenceMaskAndOffsetAt = presenceMaskAndOffsetAt(pos);
+        return (UnsafeUtil.getInt(message, (long) (presenceMaskAndOffsetAt & 1048575)) & (1 << (presenceMaskAndOffsetAt >>> 20))) != 0;
     }
 
-    private void setFieldPresent(T t, int i) {
-        int presenceMaskAndOffsetAt = presenceMaskAndOffsetAt(i);
-        long j = 1048575 & presenceMaskAndOffsetAt;
-        if (j == 1048575) {
+    private void setFieldPresent(T message, int pos) {
+        if (this.proto3) {
             return;
         }
-        UnsafeUtil.putInt(t, j, (1 << (presenceMaskAndOffsetAt >>> 20)) | UnsafeUtil.getInt(t, j));
+        int presenceMaskAndOffsetAt = presenceMaskAndOffsetAt(pos);
+        long j = presenceMaskAndOffsetAt & 1048575;
+        UnsafeUtil.putInt(message, j, UnsafeUtil.getInt(message, j) | (1 << (presenceMaskAndOffsetAt >>> 20)));
     }
 
-    private void setOneofPresent(T t, int i, int i2) {
-        UnsafeUtil.putInt(t, presenceMaskAndOffsetAt(i2) & 1048575, i);
+    private boolean isOneofPresent(T message, int fieldNumber, int pos) {
+        return UnsafeUtil.getInt(message, (long) (presenceMaskAndOffsetAt(pos) & 1048575)) == fieldNumber;
     }
 
-    private int slowPositionForFieldNumber(int i, int i2) {
-        int length = (this.buffer.length / 3) - 1;
-        while (i2 <= length) {
-            int i3 = (length + i2) >>> 1;
-            int i4 = i3 * 3;
-            int numberAt = numberAt(i4);
-            if (i == numberAt) {
-                return i4;
-            }
-            if (i < numberAt) {
-                length = i3 - 1;
-            } else {
-                i2 = i3 + 1;
-            }
+    private boolean isOneofCaseEqual(T message, T other, int pos) {
+        long presenceMaskAndOffsetAt = presenceMaskAndOffsetAt(pos) & 1048575;
+        return UnsafeUtil.getInt(message, presenceMaskAndOffsetAt) == UnsafeUtil.getInt(other, presenceMaskAndOffsetAt);
+    }
+
+    private void setOneofPresent(T message, int fieldNumber, int pos) {
+        UnsafeUtil.putInt(message, presenceMaskAndOffsetAt(pos) & 1048575, fieldNumber);
+    }
+
+    private int positionForFieldNumber(final int number) {
+        if (number >= this.minFieldNumber && number <= this.maxFieldNumber) {
+            return slowPositionForFieldNumber(number, 0);
         }
         return -1;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x007f  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00b8  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private static void storeFieldData(com.google.protobuf.FieldInfo r8, int[] r9, int r10, java.lang.Object[] r11) {
-        /*
-            com.google.protobuf.OneofInfo r0 = r8.getOneof()
-            r1 = 0
-            if (r0 == 0) goto L25
-            com.google.protobuf.FieldType r2 = r8.getType()
-            int r2 = r2.id()
-            int r2 = r2 + 51
-            java.lang.reflect.Field r3 = r0.getValueField()
-            long r3 = com.google.protobuf.UnsafeUtil.objectFieldOffset(r3)
-            int r4 = (int) r3
-            java.lang.reflect.Field r0 = r0.getCaseField()
-        L1e:
-            long r5 = com.google.protobuf.UnsafeUtil.objectFieldOffset(r0)
-            int r0 = (int) r5
-        L23:
-            r3 = 0
-            goto L67
-        L25:
-            com.google.protobuf.FieldType r0 = r8.getType()
-            java.lang.reflect.Field r2 = r8.getField()
-            long r2 = com.google.protobuf.UnsafeUtil.objectFieldOffset(r2)
-            int r4 = (int) r2
-            int r2 = r0.id()
-            boolean r3 = r0.isList()
-            if (r3 != 0) goto L5a
-            boolean r0 = r0.isMap()
-            if (r0 != 0) goto L5a
-            java.lang.reflect.Field r0 = r8.getPresenceField()
-            if (r0 != 0) goto L4c
-            r0 = 1048575(0xfffff, float:1.469367E-39)
-            goto L51
-        L4c:
-            long r5 = com.google.protobuf.UnsafeUtil.objectFieldOffset(r0)
-            int r0 = (int) r5
-        L51:
-            int r3 = r8.getPresenceMask()
-            int r3 = java.lang.Integer.numberOfTrailingZeros(r3)
-            goto L67
-        L5a:
-            java.lang.reflect.Field r0 = r8.getCachedSizeField()
-            if (r0 != 0) goto L62
-            r0 = 0
-            goto L23
-        L62:
-            java.lang.reflect.Field r0 = r8.getCachedSizeField()
-            goto L1e
-        L67:
-            int r5 = r8.getFieldNumber()
-            r9[r10] = r5
-            int r5 = r10 + 1
-            boolean r6 = r8.isEnforceUtf8()
-            if (r6 == 0) goto L78
-            r6 = 536870912(0x20000000, float:1.0842022E-19)
-            goto L79
-        L78:
-            r6 = 0
-        L79:
-            boolean r7 = r8.isRequired()
-            if (r7 == 0) goto L81
-            r1 = 268435456(0x10000000, float:2.5243549E-29)
-        L81:
-            r1 = r1 | r6
-            int r2 = r2 << 20
-            r1 = r1 | r2
-            r1 = r1 | r4
-            r9[r5] = r1
-            int r1 = r10 + 2
-            int r2 = r3 << 20
-            r0 = r0 | r2
-            r9[r1] = r0
-            java.lang.Class r9 = r8.getMessageFieldClass()
-            java.lang.Object r0 = r8.getMapDefaultEntry()
-            if (r0 == 0) goto Lb8
-            int r10 = r10 / 3
-            int r10 = r10 + r10
-            java.lang.Object r0 = r8.getMapDefaultEntry()
-            r11[r10] = r0
-            if (r9 == 0) goto La9
-            int r10 = r10 + 1
-            r11[r10] = r9
-            return
-        La9:
-            com.google.protobuf.Internal$EnumVerifier r9 = r8.getEnumVerifier()
-            if (r9 == 0) goto Ld3
-            int r10 = r10 + 1
-            com.google.protobuf.Internal$EnumVerifier r8 = r8.getEnumVerifier()
-            r11[r10] = r8
-            return
-        Lb8:
-            if (r9 == 0) goto Lc2
-            int r10 = r10 / 3
-            int r10 = r10 + r10
-            int r10 = r10 + 1
-            r11[r10] = r9
-            return
-        Lc2:
-            com.google.protobuf.Internal$EnumVerifier r9 = r8.getEnumVerifier()
-            if (r9 == 0) goto Ld3
-            int r10 = r10 / 3
-            int r10 = r10 + r10
-            int r10 = r10 + 1
-            com.google.protobuf.Internal$EnumVerifier r8 = r8.getEnumVerifier()
-            r11[r10] = r8
-        Ld3:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.storeFieldData(com.google.protobuf.FieldInfo, int[], int, java.lang.Object[]):void");
-    }
-
-    private static int type(int i) {
-        return (i >>> 20) & 255;
-    }
-
-    private int typeAndOffsetAt(int i) {
-        return this.buffer[i + 1];
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:170:0x0491  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private void writeFieldsInAscendingOrderProto2(T r18, com.google.protobuf.Writer r19) {
-        /*
-            Method dump skipped, instructions count: 1338
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.writeFieldsInAscendingOrderProto2(java.lang.Object, com.google.protobuf.Writer):void");
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:178:0x0528  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private void writeFieldsInAscendingOrderProto3(T r13, com.google.protobuf.Writer r14) {
-        /*
-            Method dump skipped, instructions count: 1488
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.writeFieldsInAscendingOrderProto3(java.lang.Object, com.google.protobuf.Writer):void");
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:252:0x052f A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private void writeFieldsInDescendingOrder(T r11, com.google.protobuf.Writer r12) {
-        /*
-            Method dump skipped, instructions count: 1494
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.writeFieldsInDescendingOrder(java.lang.Object, com.google.protobuf.Writer):void");
-    }
-
-    private <K, V> void writeMapHelper(Writer writer, int i, Object obj, int i2) {
-        if (obj != null) {
-            writer.writeMap(i, this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(i2)), this.mapFieldSchema.forMapData(obj));
+    private int positionForFieldNumber(final int number, final int min) {
+        if (number >= this.minFieldNumber && number <= this.maxFieldNumber) {
+            return slowPositionForFieldNumber(number, min);
         }
+        return -1;
     }
 
-    private void writeString(int i, Object obj, Writer writer) {
-        if (obj instanceof String) {
-            writer.writeString(i, (String) obj);
-        } else {
-            writer.writeBytes(i, (ByteString) obj);
-        }
-    }
-
-    private <UT, UB> void writeUnknownInMessageTo(UnknownFieldSchema<UT, UB> unknownFieldSchema, T t, Writer writer) {
-        unknownFieldSchema.writeTo(unknownFieldSchema.getFromMessage(t), writer);
-    }
-
-    @Override // com.google.protobuf.Schema
-    public boolean equals(T t, T t2) {
-        int length = this.buffer.length;
-        for (int i = 0; i < length; i += 3) {
-            if (!equals(t, t2, i)) {
-                return false;
+    private int slowPositionForFieldNumber(final int number, int min) {
+        int length = (this.buffer.length / 3) - 1;
+        while (min <= length) {
+            int i = (length + min) >>> 1;
+            int i2 = i * 3;
+            int numberAt = numberAt(i2);
+            if (number == numberAt) {
+                return i2;
             }
-        }
-        if (this.unknownFieldSchema.getFromMessage(t).equals(this.unknownFieldSchema.getFromMessage(t2))) {
-            if (this.hasExtensions) {
-                return this.extensionSchema.getExtensions(t).equals(this.extensionSchema.getExtensions(t2));
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override // com.google.protobuf.Schema
-    public int getSerializedSize(T t) {
-        return this.proto3 ? getSerializedSizeProto3(t) : getSerializedSizeProto2(t);
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x00c7, code lost:
-        if (r3 != null) goto L75;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
-        if (r3 != null) goto L75;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00db, code lost:
-        r7 = r3.hashCode();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x00df, code lost:
-        r2 = (r2 * 53) + r7;
-     */
-    @Override // com.google.protobuf.Schema
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public int hashCode(T r9) {
-        /*
-            Method dump skipped, instructions count: 468
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.hashCode(java.lang.Object):int");
-    }
-
-    @Override // com.google.protobuf.Schema
-    public final boolean isInitialized(T t) {
-        int i;
-        int i2;
-        int i3 = 1048575;
-        int i4 = 0;
-        int i5 = 0;
-        while (i5 < this.checkInitializedCount) {
-            int i6 = this.intArray[i5];
-            int numberAt = numberAt(i6);
-            int typeAndOffsetAt = typeAndOffsetAt(i6);
-            int i7 = this.buffer[i6 + 2];
-            int i8 = i7 & 1048575;
-            int i9 = 1 << (i7 >>> 20);
-            if (i8 != i3) {
-                if (i8 != 1048575) {
-                    i4 = UNSAFE.getInt(t, i8);
-                }
-                i2 = i4;
-                i = i8;
+            if (number < numberAt) {
+                length = i - 1;
             } else {
-                i = i3;
-                i2 = i4;
+                min = i + 1;
             }
-            if (isRequired(typeAndOffsetAt) && !isFieldPresent(t, i6, i, i2, i9)) {
-                return false;
-            }
-            switch (type(typeAndOffsetAt)) {
-                case 9:
-                case 17:
-                    if (isFieldPresent(t, i6, i, i2, i9) && !isInitialized(t, typeAndOffsetAt, getMessageFieldSchema(i6))) {
-                        return false;
-                    }
-                    break;
-                case 27:
-                case 49:
-                    if (isListInitialized(t, typeAndOffsetAt, i6)) {
-                        break;
-                    } else {
-                        return false;
-                    }
-                case 50:
-                    if (isMapInitialized(t, typeAndOffsetAt, i6)) {
-                        break;
-                    } else {
-                        return false;
-                    }
-                case 60:
-                case 68:
-                    if (isOneofPresent(t, numberAt, i6) && !isInitialized(t, typeAndOffsetAt, getMessageFieldSchema(i6))) {
-                        return false;
-                    }
-                    break;
-            }
-            i5++;
-            i3 = i;
-            i4 = i2;
         }
-        return !this.hasExtensions || this.extensionSchema.getExtensions(t).isInitialized();
-    }
-
-    @Override // com.google.protobuf.Schema
-    public void makeImmutable(T t) {
-        int i;
-        int i2 = this.checkInitializedCount;
-        while (true) {
-            i = this.repeatedFieldOffsetStart;
-            if (i2 >= i) {
-                break;
-            }
-            long offset = offset(typeAndOffsetAt(this.intArray[i2]));
-            Object object = UnsafeUtil.getObject(t, offset);
-            if (object != null) {
-                UnsafeUtil.putObject(t, offset, this.mapFieldSchema.toImmutable(object));
-            }
-            i2++;
-        }
-        int length = this.intArray.length;
-        while (i < length) {
-            this.listFieldSchema.makeImmutableListAt(t, this.intArray[i]);
-            i++;
-        }
-        this.unknownFieldSchema.makeImmutable(t);
-        if (this.hasExtensions) {
-            this.extensionSchema.makeImmutable(t);
-        }
-    }
-
-    @Override // com.google.protobuf.Schema
-    public void mergeFrom(T t, Reader reader, ExtensionRegistryLite extensionRegistryLite) {
-        if (extensionRegistryLite == null) {
-            throw new NullPointerException();
-        }
-        mergeFromHelper(this.unknownFieldSchema, this.extensionSchema, t, reader, extensionRegistryLite);
-    }
-
-    @Override // com.google.protobuf.Schema
-    public void mergeFrom(T t, T t2) {
-        if (t2 == null) {
-            throw new NullPointerException();
-        }
-        for (int i = 0; i < this.buffer.length; i += 3) {
-            mergeSingleField(t, t2, i);
-        }
-        SchemaUtil.mergeUnknownFields(this.unknownFieldSchema, t, t2);
-        if (this.hasExtensions) {
-            SchemaUtil.mergeExtensions(this.extensionSchema, t, t2);
-        }
-    }
-
-    @Override // com.google.protobuf.Schema
-    public void mergeFrom(T t, byte[] bArr, int i, int i2, ArrayDecoders.Registers registers) {
-        if (this.proto3) {
-            parseProto3Message(t, bArr, i, i2, registers);
-        } else {
-            parseProto2Message(t, bArr, i, i2, 0, registers);
-        }
-    }
-
-    @Override // com.google.protobuf.Schema
-    public T newInstance() {
-        return (T) this.newInstanceSchema.newInstance(this.defaultInstance);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:122:0x03b3, code lost:
-        if (r0 != r19) goto L209;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:123:0x03b5, code lost:
-        r15 = r29;
-        r14 = r30;
-        r12 = r31;
-        r13 = r33;
-        r11 = r34;
-        r9 = r35;
-        r2 = r17;
-        r3 = r19;
-        r5 = r20;
-        r6 = r21;
-        r1 = r25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:125:0x03cf, code lost:
-        r2 = r0;
-        r8 = r25;
-        r0 = r34;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:131:0x03fc, code lost:
-        if (r0 != r15) goto L209;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x041d, code lost:
-        if (r0 != r15) goto L209;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    public int parseProto2Message(T r30, byte[] r31, int r32, int r33, int r34, com.google.protobuf.ArrayDecoders.Registers r35) {
-        /*
-            Method dump skipped, instructions count: 1258
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.protobuf.MessageSchema.parseProto2Message(java.lang.Object, byte[], int, int, int, com.google.protobuf.ArrayDecoders$Registers):int");
-    }
-
-    @Override // com.google.protobuf.Schema
-    public void writeTo(T t, Writer writer) {
-        if (writer.fieldOrder() == Writer.FieldOrder.DESCENDING) {
-            writeFieldsInDescendingOrder(t, writer);
-        } else if (this.proto3) {
-            writeFieldsInAscendingOrderProto3(t, writer);
-        } else {
-            writeFieldsInAscendingOrderProto2(t, writer);
-        }
+        return -1;
     }
 }

@@ -34,68 +34,6 @@ public final class RemoteInput {
     private final CharSequence mLabel;
     private final String mResultKey;
 
-    /* loaded from: classes.dex */
-    public final class Builder {
-        private CharSequence[] mChoices;
-        private CharSequence mLabel;
-        private final String mResultKey;
-        private final Set<String> mAllowedDataTypes = new HashSet();
-        private final Bundle mExtras = new Bundle();
-        private boolean mAllowFreeFormTextInput = true;
-        private int mEditChoicesBeforeSending = 0;
-
-        public Builder(String str) {
-            if (str == null) {
-                throw new IllegalArgumentException("Result key can't be null");
-            }
-            this.mResultKey = str;
-        }
-
-        public Builder addExtras(Bundle bundle) {
-            if (bundle != null) {
-                this.mExtras.putAll(bundle);
-            }
-            return this;
-        }
-
-        public RemoteInput build() {
-            return new RemoteInput(this.mResultKey, this.mLabel, this.mChoices, this.mAllowFreeFormTextInput, this.mEditChoicesBeforeSending, this.mExtras, this.mAllowedDataTypes);
-        }
-
-        public Bundle getExtras() {
-            return this.mExtras;
-        }
-
-        public Builder setAllowDataType(String str, boolean z) {
-            if (z) {
-                this.mAllowedDataTypes.add(str);
-            } else {
-                this.mAllowedDataTypes.remove(str);
-            }
-            return this;
-        }
-
-        public Builder setAllowFreeFormInput(boolean z) {
-            this.mAllowFreeFormTextInput = z;
-            return this;
-        }
-
-        public Builder setChoices(CharSequence[] charSequenceArr) {
-            this.mChoices = charSequenceArr;
-            return this;
-        }
-
-        public Builder setEditChoicesBeforeSending(int i) {
-            this.mEditChoicesBeforeSending = i;
-            return this;
-        }
-
-        public Builder setLabel(CharSequence charSequence) {
-            this.mLabel = charSequence;
-            return this;
-        }
-    }
-
     @Retention(RetentionPolicy.SOURCE)
     /* loaded from: classes.dex */
     public @interface EditChoicesBeforeSending {
@@ -120,28 +58,133 @@ public final class RemoteInput {
         }
     }
 
-    public static void addDataResultToIntent(RemoteInput remoteInput, Intent intent, Map<String, Uri> map) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            android.app.RemoteInput.addDataResultToIntent(fromCompat(remoteInput), intent, map);
-        } else if (Build.VERSION.SDK_INT >= 16) {
-            Intent clipDataIntentFromIntent = getClipDataIntentFromIntent(intent);
-            if (clipDataIntentFromIntent == null) {
-                clipDataIntentFromIntent = new Intent();
+    public String getResultKey() {
+        return this.mResultKey;
+    }
+
+    public CharSequence getLabel() {
+        return this.mLabel;
+    }
+
+    public CharSequence[] getChoices() {
+        return this.mChoices;
+    }
+
+    public Set<String> getAllowedDataTypes() {
+        return this.mAllowedDataTypes;
+    }
+
+    public boolean isDataOnly() {
+        return (getAllowFreeFormInput() || (getChoices() != null && getChoices().length != 0) || getAllowedDataTypes() == null || getAllowedDataTypes().isEmpty()) ? false : true;
+    }
+
+    public boolean getAllowFreeFormInput() {
+        return this.mAllowFreeFormTextInput;
+    }
+
+    public int getEditChoicesBeforeSending() {
+        return this.mEditChoicesBeforeSending;
+    }
+
+    public Bundle getExtras() {
+        return this.mExtras;
+    }
+
+    /* loaded from: classes.dex */
+    public static final class Builder {
+        private CharSequence[] mChoices;
+        private CharSequence mLabel;
+        private final String mResultKey;
+        private final Set<String> mAllowedDataTypes = new HashSet();
+        private final Bundle mExtras = new Bundle();
+        private boolean mAllowFreeFormTextInput = true;
+        private int mEditChoicesBeforeSending = 0;
+
+        public Builder(String str) {
+            if (str == null) {
+                throw new IllegalArgumentException("Result key can't be null");
             }
-            for (Map.Entry<String, Uri> entry : map.entrySet()) {
-                String key = entry.getKey();
-                Uri value = entry.getValue();
-                if (key != null) {
-                    Bundle bundleExtra = clipDataIntentFromIntent.getBundleExtra(getExtraResultsKeyForData(key));
-                    if (bundleExtra == null) {
-                        bundleExtra = new Bundle();
-                    }
-                    bundleExtra.putString(remoteInput.getResultKey(), value.toString());
-                    clipDataIntentFromIntent.putExtra(getExtraResultsKeyForData(key), bundleExtra);
+            this.mResultKey = str;
+        }
+
+        public Builder setLabel(CharSequence charSequence) {
+            this.mLabel = charSequence;
+            return this;
+        }
+
+        public Builder setChoices(CharSequence[] charSequenceArr) {
+            this.mChoices = charSequenceArr;
+            return this;
+        }
+
+        public Builder setAllowDataType(String str, boolean z) {
+            if (z) {
+                this.mAllowedDataTypes.add(str);
+            } else {
+                this.mAllowedDataTypes.remove(str);
+            }
+            return this;
+        }
+
+        public Builder setAllowFreeFormInput(boolean z) {
+            this.mAllowFreeFormTextInput = z;
+            return this;
+        }
+
+        public Builder setEditChoicesBeforeSending(int i) {
+            this.mEditChoicesBeforeSending = i;
+            return this;
+        }
+
+        public Builder addExtras(Bundle bundle) {
+            if (bundle != null) {
+                this.mExtras.putAll(bundle);
+            }
+            return this;
+        }
+
+        public Bundle getExtras() {
+            return this.mExtras;
+        }
+
+        public RemoteInput build() {
+            return new RemoteInput(this.mResultKey, this.mLabel, this.mChoices, this.mAllowFreeFormTextInput, this.mEditChoicesBeforeSending, this.mExtras, this.mAllowedDataTypes);
+        }
+    }
+
+    public static Map<String, Uri> getDataResultsFromIntent(Intent intent, String str) {
+        Intent clipDataIntentFromIntent;
+        String string;
+        if (Build.VERSION.SDK_INT >= 26) {
+            return android.app.RemoteInput.getDataResultsFromIntent(intent, str);
+        }
+        if (Build.VERSION.SDK_INT < 16 || (clipDataIntentFromIntent = getClipDataIntentFromIntent(intent)) == null) {
+            return null;
+        }
+        HashMap hashMap = new HashMap();
+        for (String str2 : clipDataIntentFromIntent.getExtras().keySet()) {
+            if (str2.startsWith(EXTRA_DATA_TYPE_RESULTS_DATA)) {
+                String substring = str2.substring(EXTRA_DATA_TYPE_RESULTS_DATA.length());
+                if (!substring.isEmpty() && (string = clipDataIntentFromIntent.getBundleExtra(str2).getString(str)) != null && !string.isEmpty()) {
+                    hashMap.put(substring, Uri.parse(string));
                 }
             }
-            intent.setClipData(ClipData.newIntent(RESULTS_CLIP_LABEL, clipDataIntentFromIntent));
         }
+        if (hashMap.isEmpty()) {
+            return null;
+        }
+        return hashMap;
+    }
+
+    public static Bundle getResultsFromIntent(Intent intent) {
+        Intent clipDataIntentFromIntent;
+        if (Build.VERSION.SDK_INT >= 20) {
+            return android.app.RemoteInput.getResultsFromIntent(intent);
+        }
+        if (Build.VERSION.SDK_INT < 16 || (clipDataIntentFromIntent = getClipDataIntentFromIntent(intent)) == null) {
+            return null;
+        }
+        return (Bundle) clipDataIntentFromIntent.getExtras().getParcelable(EXTRA_RESULTS_DATA);
     }
 
     public static void addResultsToIntent(RemoteInput[] remoteInputArr, Intent intent, Bundle bundle) {
@@ -184,95 +227,28 @@ public final class RemoteInput {
         }
     }
 
-    static android.app.RemoteInput fromCompat(RemoteInput remoteInput) {
-        RemoteInput.Builder addExtras = new RemoteInput.Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras());
-        if (Build.VERSION.SDK_INT >= 29) {
-            addExtras.setEditChoicesBeforeSending(remoteInput.getEditChoicesBeforeSending());
-        }
-        return addExtras.build();
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static android.app.RemoteInput[] fromCompat(RemoteInput[] remoteInputArr) {
-        if (remoteInputArr == null) {
-            return null;
-        }
-        android.app.RemoteInput[] remoteInputArr2 = new android.app.RemoteInput[remoteInputArr.length];
-        for (int i = 0; i < remoteInputArr.length; i++) {
-            remoteInputArr2[i] = fromCompat(remoteInputArr[i]);
-        }
-        return remoteInputArr2;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static RemoteInput fromPlatform(android.app.RemoteInput remoteInput) {
-        Builder addExtras = new Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras());
-        if (Build.VERSION.SDK_INT >= 29) {
-            addExtras.setEditChoicesBeforeSending(remoteInput.getEditChoicesBeforeSending());
-        }
-        return addExtras.build();
-    }
-
-    private static Intent getClipDataIntentFromIntent(Intent intent) {
-        ClipData clipData = intent.getClipData();
-        if (clipData == null) {
-            return null;
-        }
-        ClipDescription description = clipData.getDescription();
-        if (description.hasMimeType("text/vnd.android.intent") && description.getLabel().toString().contentEquals(RESULTS_CLIP_LABEL)) {
-            return clipData.getItemAt(0).getIntent();
-        }
-        return null;
-    }
-
-    public static Map<String, Uri> getDataResultsFromIntent(Intent intent, String str) {
-        Intent clipDataIntentFromIntent;
-        String string;
+    public static void addDataResultToIntent(RemoteInput remoteInput, Intent intent, Map<String, Uri> map) {
         if (Build.VERSION.SDK_INT >= 26) {
-            return android.app.RemoteInput.getDataResultsFromIntent(intent, str);
-        }
-        if (Build.VERSION.SDK_INT < 16 || (clipDataIntentFromIntent = getClipDataIntentFromIntent(intent)) == null) {
-            return null;
-        }
-        HashMap hashMap = new HashMap();
-        for (String str2 : clipDataIntentFromIntent.getExtras().keySet()) {
-            if (str2.startsWith(EXTRA_DATA_TYPE_RESULTS_DATA)) {
-                String substring = str2.substring(EXTRA_DATA_TYPE_RESULTS_DATA.length());
-                if (!substring.isEmpty() && (string = clipDataIntentFromIntent.getBundleExtra(str2).getString(str)) != null && !string.isEmpty()) {
-                    hashMap.put(substring, Uri.parse(string));
+            android.app.RemoteInput.addDataResultToIntent(fromCompat(remoteInput), intent, map);
+        } else if (Build.VERSION.SDK_INT >= 16) {
+            Intent clipDataIntentFromIntent = getClipDataIntentFromIntent(intent);
+            if (clipDataIntentFromIntent == null) {
+                clipDataIntentFromIntent = new Intent();
+            }
+            for (Map.Entry<String, Uri> entry : map.entrySet()) {
+                String key = entry.getKey();
+                Uri value = entry.getValue();
+                if (key != null) {
+                    Bundle bundleExtra = clipDataIntentFromIntent.getBundleExtra(getExtraResultsKeyForData(key));
+                    if (bundleExtra == null) {
+                        bundleExtra = new Bundle();
+                    }
+                    bundleExtra.putString(remoteInput.getResultKey(), value.toString());
+                    clipDataIntentFromIntent.putExtra(getExtraResultsKeyForData(key), bundleExtra);
                 }
             }
+            intent.setClipData(ClipData.newIntent(RESULTS_CLIP_LABEL, clipDataIntentFromIntent));
         }
-        if (hashMap.isEmpty()) {
-            return null;
-        }
-        return hashMap;
-    }
-
-    private static String getExtraResultsKeyForData(String str) {
-        return EXTRA_DATA_TYPE_RESULTS_DATA + str;
-    }
-
-    public static Bundle getResultsFromIntent(Intent intent) {
-        Intent clipDataIntentFromIntent;
-        if (Build.VERSION.SDK_INT >= 20) {
-            return android.app.RemoteInput.getResultsFromIntent(intent);
-        }
-        if (Build.VERSION.SDK_INT < 16 || (clipDataIntentFromIntent = getClipDataIntentFromIntent(intent)) == null) {
-            return null;
-        }
-        return (Bundle) clipDataIntentFromIntent.getExtras().getParcelable(EXTRA_RESULTS_DATA);
-    }
-
-    public static int getResultsSource(Intent intent) {
-        Intent clipDataIntentFromIntent;
-        if (Build.VERSION.SDK_INT >= 28) {
-            return android.app.RemoteInput.getResultsSource(intent);
-        }
-        if (Build.VERSION.SDK_INT < 16 || (clipDataIntentFromIntent = getClipDataIntentFromIntent(intent)) == null) {
-            return 0;
-        }
-        return clipDataIntentFromIntent.getExtras().getInt(EXTRA_RESULTS_SOURCE, 0);
     }
 
     public static void setResultsSource(Intent intent, int i) {
@@ -288,35 +264,50 @@ public final class RemoteInput {
         }
     }
 
-    public boolean getAllowFreeFormInput() {
-        return this.mAllowFreeFormTextInput;
+    public static int getResultsSource(Intent intent) {
+        Intent clipDataIntentFromIntent;
+        if (Build.VERSION.SDK_INT >= 28) {
+            return android.app.RemoteInput.getResultsSource(intent);
+        }
+        if (Build.VERSION.SDK_INT < 16 || (clipDataIntentFromIntent = getClipDataIntentFromIntent(intent)) == null) {
+            return 0;
+        }
+        return clipDataIntentFromIntent.getExtras().getInt(EXTRA_RESULTS_SOURCE, 0);
     }
 
-    public Set<String> getAllowedDataTypes() {
-        return this.mAllowedDataTypes;
+    private static String getExtraResultsKeyForData(String str) {
+        return EXTRA_DATA_TYPE_RESULTS_DATA + str;
     }
 
-    public CharSequence[] getChoices() {
-        return this.mChoices;
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static android.app.RemoteInput[] fromCompat(RemoteInput[] remoteInputArr) {
+        if (remoteInputArr == null) {
+            return null;
+        }
+        android.app.RemoteInput[] remoteInputArr2 = new android.app.RemoteInput[remoteInputArr.length];
+        for (int i = 0; i < remoteInputArr.length; i++) {
+            remoteInputArr2[i] = fromCompat(remoteInputArr[i]);
+        }
+        return remoteInputArr2;
     }
 
-    public int getEditChoicesBeforeSending() {
-        return this.mEditChoicesBeforeSending;
+    static android.app.RemoteInput fromCompat(RemoteInput remoteInput) {
+        RemoteInput.Builder addExtras = new RemoteInput.Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras());
+        if (Build.VERSION.SDK_INT >= 29) {
+            addExtras.setEditChoicesBeforeSending(remoteInput.getEditChoicesBeforeSending());
+        }
+        return addExtras.build();
     }
 
-    public Bundle getExtras() {
-        return this.mExtras;
-    }
-
-    public CharSequence getLabel() {
-        return this.mLabel;
-    }
-
-    public String getResultKey() {
-        return this.mResultKey;
-    }
-
-    public boolean isDataOnly() {
-        return (getAllowFreeFormInput() || (getChoices() != null && getChoices().length != 0) || getAllowedDataTypes() == null || getAllowedDataTypes().isEmpty()) ? false : true;
+    private static Intent getClipDataIntentFromIntent(Intent intent) {
+        ClipData clipData = intent.getClipData();
+        if (clipData == null) {
+            return null;
+        }
+        ClipDescription description = clipData.getDescription();
+        if (!description.hasMimeType("text/vnd.android.intent") || !description.getLabel().equals(RESULTS_CLIP_LABEL)) {
+            return null;
+        }
+        return clipData.getItemAt(0).getIntent();
     }
 }

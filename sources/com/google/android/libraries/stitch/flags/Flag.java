@@ -5,8 +5,8 @@ public abstract class Flag {
     private final String name;
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public Flag(String str) {
-        this.name = str;
+    public Flag(String name) {
+        this.name = name;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/material_container_bg" android:paddingTop="@dimen/material_container_info_padding" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <include layout="@layout/material_container_title_area"/>
+</RelativeLayout>

@@ -3,15 +3,13 @@ package com.google.android.libraries.bind.widget;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
-import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.support.v4.view.ViewCompat;
-import android.support.v4.widget.TextViewCompat;
 import android.support.v7.widget.AppCompatTextView;
 import android.text.Spannable;
 import android.util.AttributeSet;
 import android.widget.TextView;
-import com.google.android.libraries.bind.R$styleable;
+import com.google.android.libraries.bind.R;
 import com.google.android.libraries.bind.data.Bound;
 import com.google.android.libraries.bind.data.BoundHelper;
 import com.google.android.libraries.bind.data.Data;
@@ -21,22 +19,10 @@ public class BoundTextView extends AppCompatTextView implements Bound {
     public static final BoundSpannableFactory SPANNABLE_FACTORY = new BoundSpannableFactory();
     private final Data.Key<Integer> bindDrawableEndResIdKey;
     private final Data.Key<Integer> bindDrawableStartResIdKey;
-    private final Data.Key<Object> bindDrawableTintKey;
     private final Data.Key<Object> bindTextColorKey;
     private final Data.Key<Object> bindTextColorLinkKey;
     private Data.Key<CharSequence> bindTextKey;
-    private final Data.Key<Integer> bindTextSizeResIdKey;
     private final BoundHelper boundHelper;
-    private final int originalTextColor;
-    private final float originalTextSize;
-
-    /* loaded from: classes.dex */
-    public final class BoundSpannableFactory extends Spannable.Factory {
-        @Override // android.text.Spannable.Factory
-        public Spannable newSpannable(CharSequence charSequence) {
-            return charSequence instanceof Spannable ? (Spannable) charSequence : super.newSpannable(charSequence);
-        }
-    }
 
     /* loaded from: classes.dex */
     public interface ContextDependentCharSequenceProvider {
@@ -47,62 +33,41 @@ public class BoundTextView extends AppCompatTextView implements Bound {
         this(context, null, 0);
     }
 
-    public BoundTextView(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
+    public BoundTextView(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
     }
 
-    public BoundTextView(Context context, AttributeSet attributeSet, int i) {
-        this(context, attributeSet, i, 0);
+    public BoundTextView(Context context, AttributeSet attrs, int defStyle) {
+        this(context, attrs, defStyle, 0);
     }
 
-    public BoundTextView(Context context, AttributeSet attributeSet, int i, int i2) {
-        super(context, attributeSet, i);
+    public BoundTextView(Context context, AttributeSet attrs, int defStyle, int defStyleRes) {
+        super(context, attrs, defStyle);
         String string;
-        this.boundHelper = makeBoundHelper(context, attributeSet);
-        this.originalTextColor = getCurrentTextColor();
-        this.originalTextSize = getTextSize();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R$styleable.BoundTextView, i, i2);
-        if (isInEditMode() && (string = obtainStyledAttributes.getString(R$styleable.BoundTextView_bind__editModeText)) != null) {
+        this.boundHelper = makeBoundHelper(context, attrs);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attrs, R.styleable.BoundTextView, defStyle, defStyleRes);
+        if (isInEditMode() && (string = obtainStyledAttributes.getString(R.styleable.BoundTextView_bind__editModeText)) != null) {
             setText(string);
         }
-        this.bindTextKey = BoundHelper.getDataKey(obtainStyledAttributes, R$styleable.BoundTextView_bindText);
-        this.bindTextColorKey = BoundHelper.getDataKey(obtainStyledAttributes, R$styleable.BoundTextView_bindTextColor);
-        this.bindTextColorLinkKey = BoundHelper.getDataKey(obtainStyledAttributes, R$styleable.BoundTextView_bindTextColorLink);
-        this.bindDrawableStartResIdKey = BoundHelper.getDataKey(obtainStyledAttributes, R$styleable.BoundTextView_bindDrawableStart);
-        this.bindDrawableEndResIdKey = BoundHelper.getDataKey(obtainStyledAttributes, R$styleable.BoundTextView_bindDrawableEnd);
-        this.bindDrawableTintKey = BoundHelper.getDataKey(obtainStyledAttributes, R$styleable.BoundTextView_bindDrawableTint);
-        this.bindTextSizeResIdKey = BoundHelper.getDataKey(obtainStyledAttributes, R$styleable.BoundTextView_bindTextSizeResId);
+        this.bindTextKey = BoundHelper.getDataKey(obtainStyledAttributes, R.styleable.BoundTextView_bindText);
+        this.bindTextColorKey = BoundHelper.getDataKey(obtainStyledAttributes, R.styleable.BoundTextView_bindTextColor);
+        this.bindTextColorLinkKey = BoundHelper.getDataKey(obtainStyledAttributes, R.styleable.BoundTextView_bindTextColorLink);
+        this.bindDrawableStartResIdKey = BoundHelper.getDataKey(obtainStyledAttributes, R.styleable.BoundTextView_bindDrawableStart);
+        this.bindDrawableEndResIdKey = BoundHelper.getDataKey(obtainStyledAttributes, R.styleable.BoundTextView_bindDrawableEnd);
         obtainStyledAttributes.recycle();
         setSpannableFactory(SPANNABLE_FACTORY);
     }
 
-    private void updateBoundDrawableIfSpecified(Drawable[] drawableArr, Data data, Data.Key<Integer> key, boolean z) {
-        if (key != null) {
-            Integer asInteger = data == null ? null : data.getAsInteger(key, getContext());
-            drawableArr[(ViewCompat.getLayoutDirection(this) == 0 && z) ? (char) 0 : (char) 2] = asInteger != null ? getContext().getResources().getDrawable(asInteger.intValue()) : null;
-        }
+    protected BoundHelper makeBoundHelper(Context context, AttributeSet attrs) {
+        return new BoundHelper(context, attrs, this);
     }
 
-    protected BoundHelper getBoundHelper() {
-        return this.boundHelper;
-    }
-
-    protected BoundHelper makeBoundHelper(Context context, AttributeSet attributeSet) {
-        return new BoundHelper(context, attributeSet, this);
-    }
-
-    public void setBindTextKey(Data.Key<CharSequence> key) {
-        this.bindTextKey = key;
-    }
-
-    protected void setSpannableText(Spannable spannable) {
-        setText(spannable, TextView.BufferType.NORMAL);
+    protected void setSpannableText(Spannable spannableText) {
+        setText(spannableText, TextView.BufferType.NORMAL);
     }
 
     @Override // com.google.android.libraries.bind.data.Bound
     public void updateBoundData(Data data) {
-        int color;
-        ColorStateList valueOf;
         this.boundHelper.updateBoundData(data);
         Data.Key<CharSequence> key = this.bindTextKey;
         if (key != null) {
@@ -112,23 +77,29 @@ public class BoundTextView extends AppCompatTextView implements Bound {
                 Object obj = data.get(key, getContext());
                 if (obj instanceof Spannable) {
                     setSpannableText((Spannable) obj);
+                } else if (obj instanceof CharSequence) {
+                    setText((CharSequence) obj, TextView.BufferType.NORMAL);
+                } else if (obj instanceof ContextDependentCharSequenceProvider) {
+                    setText(((ContextDependentCharSequenceProvider) obj).getCharSequence(getContext()), TextView.BufferType.NORMAL);
                 } else {
-                    setText(obj instanceof CharSequence ? (CharSequence) obj : obj instanceof ContextDependentCharSequenceProvider ? ((ContextDependentCharSequenceProvider) obj).getCharSequence(getContext()) : obj == null ? null : obj.toString(), TextView.BufferType.NORMAL);
+                    setText(obj == null ? null : obj.toString(), TextView.BufferType.NORMAL);
                 }
             }
         }
         Data.Key<Object> key2 = this.bindTextColorKey;
         if (key2 != null) {
             Object obj2 = data == null ? null : data.get(key2, getContext());
-            if (obj2 instanceof ColorStateList) {
+            if (obj2 == null) {
+                setTextColor(-1);
+            } else if (obj2 instanceof ColorStateList) {
                 setTextColor((ColorStateList) obj2);
             } else {
-                setTextColor(obj2 instanceof Integer ? getContext().getResources().getColor(((Integer) obj2).intValue()) : this.originalTextColor);
+                setTextColor(getContext().getResources().getColor(((Integer) obj2).intValue()));
             }
         }
         Data.Key<Object> key3 = this.bindTextColorLinkKey;
         if (key3 != null) {
-            Object obj3 = data == null ? null : data.get(key3, getContext());
+            Object obj3 = data != null ? data.get(key3, getContext()) : null;
             if (obj3 instanceof ColorStateList) {
                 setLinkTextColor((ColorStateList) obj3);
             } else if (obj3 != null) {
@@ -141,24 +112,31 @@ public class BoundTextView extends AppCompatTextView implements Bound {
             updateBoundDrawableIfSpecified(compoundDrawables, data, this.bindDrawableEndResIdKey, false);
             setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], compoundDrawables[2], compoundDrawables[3]);
         }
-        Data.Key<Object> key4 = this.bindDrawableTintKey;
-        if (key4 != null) {
-            Object obj4 = data == null ? null : data.get(key4, getContext());
-            if (obj4 instanceof ColorStateList) {
-                valueOf = (ColorStateList) obj4;
-            } else {
-                if (obj4 instanceof String) {
-                    color = Color.parseColor((String) obj4);
-                } else if (obj4 != null) {
-                    color = getContext().getResources().getColor(((Integer) obj4).intValue());
-                }
-                valueOf = ColorStateList.valueOf(color);
-            }
-            TextViewCompat.setCompoundDrawableTintList(this, valueOf);
+    }
+
+    private void updateBoundDrawableIfSpecified(Drawable[] drawables, Data data, Data.Key<Integer> bindDrawableResIdKey, boolean isStart) {
+        if (bindDrawableResIdKey != null) {
+            Integer asInteger = data == null ? null : data.getAsInteger(bindDrawableResIdKey, getContext());
+            drawables[(ViewCompat.getLayoutDirection(this) == 0 && isStart) ? (char) 0 : (char) 2] = asInteger != null ? getContext().getResources().getDrawable(asInteger.intValue()) : null;
         }
-        Data.Key<Integer> key5 = this.bindTextSizeResIdKey;
-        if (key5 != null) {
-            setTextSize(0, (data != null ? (Integer) data.get(key5, getContext()) : null) != null ? getContext().getResources().getDimension(data.getAsInteger(this.bindTextSizeResIdKey, getContext()).intValue()) : this.originalTextSize);
+    }
+
+    protected BoundHelper getBoundHelper() {
+        return this.boundHelper;
+    }
+
+    public void setBindTextKey(Data.Key<CharSequence> bindTextKey) {
+        this.bindTextKey = bindTextKey;
+    }
+
+    /* loaded from: classes.dex */
+    public static final class BoundSpannableFactory extends Spannable.Factory {
+        @Override // android.text.Spannable.Factory
+        public Spannable newSpannable(CharSequence source) {
+            if (source instanceof Spannable) {
+                return (Spannable) source;
+            }
+            return super.newSpannable(source);
         }
     }
 }

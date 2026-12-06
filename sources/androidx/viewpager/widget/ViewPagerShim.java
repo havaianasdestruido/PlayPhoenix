@@ -9,8 +9,8 @@ public class ViewPagerShim extends ViewPager {
         super(context);
     }
 
-    public ViewPagerShim(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
+    public ViewPagerShim(Context context, AttributeSet attrs) {
+        super(context, attrs);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

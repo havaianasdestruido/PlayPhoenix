@@ -15,25 +15,25 @@ public class BoundFrameLayout extends FrameLayout implements Bound {
         this(context, null);
     }
 
-    public BoundFrameLayout(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
+    public BoundFrameLayout(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
     }
 
-    public BoundFrameLayout(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        this.boundHelper = makeBoundHelper(context, attributeSet);
+    public BoundFrameLayout(Context context, AttributeSet attrs, int defStyle) {
+        super(context, attrs, defStyle);
+        this.boundHelper = makeBoundHelper(context, attrs);
     }
 
-    protected BoundHelper getBoundHelper() {
-        return this.boundHelper;
-    }
-
-    protected BoundHelper makeBoundHelper(Context context, AttributeSet attributeSet) {
-        return new BoundHelper(context, attributeSet, this);
+    protected BoundHelper makeBoundHelper(Context context, AttributeSet attrs) {
+        return new BoundHelper(context, attrs, this);
     }
 
     @Override // com.google.android.libraries.bind.data.Bound
     public void updateBoundData(Data data) {
         this.boundHelper.updateBoundData(data);
+    }
+
+    protected BoundHelper getBoundHelper() {
+        return this.boundHelper;
     }
 }

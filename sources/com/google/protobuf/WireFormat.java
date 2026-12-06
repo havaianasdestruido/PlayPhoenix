@@ -1,15 +1,93 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class WireFormat {
     static final int MESSAGE_SET_ITEM_TAG = makeTag(1, 3);
     static final int MESSAGE_SET_ITEM_END_TAG = makeTag(1, 4);
     static final int MESSAGE_SET_TYPE_ID_TAG = makeTag(2, 0);
     static final int MESSAGE_SET_MESSAGE_TAG = makeTag(3, 2);
 
+    public static int getTagWireType(final int tag) {
+        return tag & 7;
+    }
+
+    public static int getTagFieldNumber(final int tag) {
+        return tag >>> 3;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static int makeTag(final int fieldNumber, final int wireType) {
+        return (fieldNumber << 3) | wireType;
+    }
+
+    /* loaded from: classes2.dex */
+    public enum JavaType {
+        INT(0),
+        LONG(0L),
+        FLOAT(Float.valueOf(0.0f)),
+        DOUBLE(Double.valueOf(0.0d)),
+        BOOLEAN(false),
+        STRING(""),
+        BYTE_STRING(ByteString.EMPTY),
+        ENUM(null),
+        MESSAGE(null);
+        
+        private final Object defaultDefault;
+
+        JavaType(final Object defaultDefault) {
+            this.defaultDefault = defaultDefault;
+        }
+    }
+
+    /* loaded from: classes2.dex */
+    public enum FieldType {
+        DOUBLE(JavaType.DOUBLE, 1),
+        FLOAT(JavaType.FLOAT, 5),
+        INT64(JavaType.LONG, 0),
+        UINT64(JavaType.LONG, 0),
+        INT32(JavaType.INT, 0),
+        FIXED64(JavaType.LONG, 1),
+        FIXED32(JavaType.INT, 5),
+        BOOL(JavaType.BOOLEAN, 0),
+        STRING(JavaType.STRING, 2) { // from class: com.google.protobuf.WireFormat.FieldType.1
+        },
+        GROUP(JavaType.MESSAGE, 3) { // from class: com.google.protobuf.WireFormat.FieldType.2
+        },
+        MESSAGE(JavaType.MESSAGE, 2) { // from class: com.google.protobuf.WireFormat.FieldType.3
+        },
+        BYTES(JavaType.BYTE_STRING, 2) { // from class: com.google.protobuf.WireFormat.FieldType.4
+        },
+        UINT32(JavaType.INT, 0),
+        ENUM(JavaType.ENUM, 0),
+        SFIXED32(JavaType.INT, 5),
+        SFIXED64(JavaType.LONG, 1),
+        SINT32(JavaType.INT, 0),
+        SINT64(JavaType.LONG, 0);
+        
+        private final JavaType javaType;
+        private final int wireType;
+
+        /* synthetic */ FieldType(JavaType javaType, int i, AnonymousClass1 anonymousClass1) {
+            this(javaType, i);
+        }
+
+        FieldType(final JavaType javaType, final int wireType) {
+            this.javaType = javaType;
+            this.wireType = wireType;
+        }
+
+        public JavaType getJavaType() {
+            return this.javaType;
+        }
+
+        public int getWireType() {
+            return this.wireType;
+        }
+    }
+
     /* renamed from: com.google.protobuf.WireFormat$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    /* synthetic */ class AnonymousClass1 {
+    /* loaded from: classes2.dex */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
@@ -88,83 +166,5 @@ public final class WireFormat {
             } catch (NoSuchFieldError e18) {
             }
         }
-    }
-
-    /* loaded from: classes.dex */
-    public enum FieldType {
-        DOUBLE(JavaType.DOUBLE, 1),
-        FLOAT(JavaType.FLOAT, 5),
-        INT64(JavaType.LONG, 0),
-        UINT64(JavaType.LONG, 0),
-        INT32(JavaType.INT, 0),
-        FIXED64(JavaType.LONG, 1),
-        FIXED32(JavaType.INT, 5),
-        BOOL(JavaType.BOOLEAN, 0),
-        STRING(JavaType.STRING, 2) { // from class: com.google.protobuf.WireFormat.FieldType.1
-        },
-        GROUP(JavaType.MESSAGE, 3) { // from class: com.google.protobuf.WireFormat.FieldType.2
-        },
-        MESSAGE(JavaType.MESSAGE, 2) { // from class: com.google.protobuf.WireFormat.FieldType.3
-        },
-        BYTES(JavaType.BYTE_STRING, 2) { // from class: com.google.protobuf.WireFormat.FieldType.4
-        },
-        UINT32(JavaType.INT, 0),
-        ENUM(JavaType.ENUM, 0),
-        SFIXED32(JavaType.INT, 5),
-        SFIXED64(JavaType.LONG, 1),
-        SINT32(JavaType.INT, 0),
-        SINT64(JavaType.LONG, 0);
-        
-        private final JavaType javaType;
-        private final int wireType;
-
-        FieldType(JavaType javaType, int i) {
-            this.javaType = javaType;
-            this.wireType = i;
-        }
-
-        /* synthetic */ FieldType(JavaType javaType, int i, AnonymousClass1 anonymousClass1) {
-            this(javaType, i);
-        }
-
-        public JavaType getJavaType() {
-            return this.javaType;
-        }
-
-        public int getWireType() {
-            return this.wireType;
-        }
-    }
-
-    /* loaded from: classes.dex */
-    public enum JavaType {
-        INT(0),
-        LONG(0L),
-        FLOAT(Float.valueOf(0.0f)),
-        DOUBLE(Double.valueOf(0.0d)),
-        BOOLEAN(false),
-        STRING(""),
-        BYTE_STRING(ByteString.EMPTY),
-        ENUM(null),
-        MESSAGE(null);
-        
-        private final Object defaultDefault;
-
-        JavaType(Object obj) {
-            this.defaultDefault = obj;
-        }
-    }
-
-    public static int getTagFieldNumber(int i) {
-        return i >>> 3;
-    }
-
-    public static int getTagWireType(int i) {
-        return i & 7;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int makeTag(int i, int i2) {
-        return (i << 3) | i2;
     }
 }

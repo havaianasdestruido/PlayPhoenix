@@ -15,7 +15,19 @@ public class ViewUtils {
     static final Property<View, Float> TRANSITION_ALPHA;
 
     static {
-        IMPL = Build.VERSION.SDK_INT >= 29 ? new ViewUtilsApi29() : Build.VERSION.SDK_INT >= 23 ? new ViewUtilsApi23() : Build.VERSION.SDK_INT >= 22 ? new ViewUtilsApi22() : Build.VERSION.SDK_INT >= 21 ? new ViewUtilsApi21() : Build.VERSION.SDK_INT >= 19 ? new ViewUtilsApi19() : new ViewUtilsBase();
+        if (Build.VERSION.SDK_INT >= 29) {
+            IMPL = new ViewUtilsApi29();
+        } else if (Build.VERSION.SDK_INT >= 23) {
+            IMPL = new ViewUtilsApi23();
+        } else if (Build.VERSION.SDK_INT >= 22) {
+            IMPL = new ViewUtilsApi22();
+        } else if (Build.VERSION.SDK_INT >= 21) {
+            IMPL = new ViewUtilsApi21();
+        } else if (Build.VERSION.SDK_INT >= 19) {
+            IMPL = new ViewUtilsApi19();
+        } else {
+            IMPL = new ViewUtilsBase();
+        }
         TRANSITION_ALPHA = new Property<View, Float>(Float.class, "translationAlpha") { // from class: androidx.transition.ViewUtils.1
             @Override // android.util.Property
             public Float get(View view) {
@@ -41,13 +53,24 @@ public class ViewUtils {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static void clearNonTransitionAlpha(View view) {
-        IMPL.clearNonTransitionAlpha(view);
+    public static ViewOverlayImpl getOverlay(View view) {
+        if (Build.VERSION.SDK_INT >= 18) {
+            return new ViewOverlayApi18(view);
+        }
+        return ViewOverlayApi14.createFrom(view);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static ViewOverlayImpl getOverlay(View view) {
-        return Build.VERSION.SDK_INT >= 18 ? new ViewOverlayApi18(view) : ViewOverlayApi14.createFrom(view);
+    public static WindowIdImpl getWindowId(View view) {
+        if (Build.VERSION.SDK_INT >= 18) {
+            return new WindowIdApi18(view);
+        }
+        return new WindowIdApi14(view.getWindowToken());
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static void setTransitionAlpha(View view, float f) {
+        IMPL.setTransitionAlpha(view, f);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -56,23 +79,13 @@ public class ViewUtils {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static WindowIdImpl getWindowId(View view) {
-        return Build.VERSION.SDK_INT >= 18 ? new WindowIdApi18(view) : new WindowIdApi14(view.getWindowToken());
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
     public static void saveNonTransitionAlpha(View view) {
         IMPL.saveNonTransitionAlpha(view);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setLeftTopRightBottom(View view, int i, int i2, int i3, int i4) {
-        IMPL.setLeftTopRightBottom(view, i, i2, i3, i4);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setTransitionAlpha(View view, float f) {
-        IMPL.setTransitionAlpha(view, f);
+    public static void clearNonTransitionAlpha(View view) {
+        IMPL.clearNonTransitionAlpha(view);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -88,5 +101,10 @@ public class ViewUtils {
     /* JADX INFO: Access modifiers changed from: package-private */
     public static void transformMatrixToLocal(View view, Matrix matrix) {
         IMPL.transformMatrixToLocal(view, matrix);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static void setLeftTopRightBottom(View view, int i, int i2, int i3, int i4) {
+        IMPL.setLeftTopRightBottom(view, i, i2, i3, i4);
     }
 }

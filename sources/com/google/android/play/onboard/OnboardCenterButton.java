@@ -5,20 +5,19 @@ import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.widget.Button;
 import android.widget.FrameLayout;
-import com.google.android.play.R$dimen;
-import com.google.android.play.R$id;
+import com.google.android.play.R;
 import com.google.android.play.utils.PlayTouchDelegate;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class OnboardCenterButton extends FrameLayout {
     private Button mButton;
     private Rect mCurrentTouchRect;
     private Rect mNewTouchRect;
     private final int mTouchExtension;
 
-    public OnboardCenterButton(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        this.mTouchExtension = getResources().getDimensionPixelSize(R$dimen.play_onboard__onboard_v2_touch_extension);
+    public OnboardCenterButton(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        this.mTouchExtension = getResources().getDimensionPixelSize(R.dimen.play_onboard__onboard_v2_touch_extension);
         this.mNewTouchRect = new Rect();
         this.mCurrentTouchRect = new Rect();
     }
@@ -26,12 +25,12 @@ public class OnboardCenterButton extends FrameLayout {
     @Override // android.view.View
     protected void onFinishInflate() {
         super.onFinishInflate();
-        this.mButton = (Button) findViewById(R$id.play_onboard_center_button);
+        this.mButton = (Button) findViewById(R.id.play_onboard_center_button);
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
+    protected void onLayout(boolean changed, int l, int t, int r, int b) {
+        super.onLayout(changed, l, t, r, b);
         if (this.mButton.getVisibility() == 8) {
             return;
         }

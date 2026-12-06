@@ -33,16 +33,16 @@ public class GroupChatInvitation implements Parcelable {
     }
 
     @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeString(this.mRoomAddress);
         parcel.writeString(this.mInviter);
         parcel.writeString(this.mReason);
         parcel.writeString(this.mPassword);
         parcel.writeLong(this.mGroupContactId);
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
     }
 }

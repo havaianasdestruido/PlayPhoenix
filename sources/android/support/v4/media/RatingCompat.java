@@ -1,7 +1,10 @@
 package android.support.v4.media;
 
+import android.media.Rating;
+import android.os.Build;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.util.Log;
 
 /* loaded from: classes.dex */
 public final class RatingCompat implements Parcelable {
@@ -18,6 +21,7 @@ public final class RatingCompat implements Parcelable {
             return new RatingCompat[i];
         }
     };
+    private Object mRatingObj;
     private final int mRatingStyle;
     private final float mRatingValue;
 
@@ -26,20 +30,166 @@ public final class RatingCompat implements Parcelable {
         this.mRatingValue = f;
     }
 
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Rating:style=");
+        sb.append(this.mRatingStyle);
+        sb.append(" rating=");
+        float f = this.mRatingValue;
+        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
+        return sb.toString();
+    }
+
     @Override // android.os.Parcelable
     public int describeContents() {
         return this.mRatingStyle;
-    }
-
-    public String toString() {
-        StringBuilder append = new StringBuilder().append("Rating:style=").append(this.mRatingStyle).append(" rating=");
-        float f = this.mRatingValue;
-        return append.append(f < 0.0f ? "unrated" : String.valueOf(f)).toString();
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeInt(this.mRatingStyle);
         parcel.writeFloat(this.mRatingValue);
+    }
+
+    public static RatingCompat newUnratedRating(int i) {
+        switch (i) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                return new RatingCompat(i, -1.0f);
+            default:
+                return null;
+        }
+    }
+
+    public static RatingCompat newHeartRating(boolean z) {
+        return new RatingCompat(1, z ? 1.0f : 0.0f);
+    }
+
+    public static RatingCompat newThumbRating(boolean z) {
+        return new RatingCompat(2, z ? 1.0f : 0.0f);
+    }
+
+    public static RatingCompat newStarRating(int i, float f) {
+        float f2;
+        if (i == 3) {
+            f2 = 3.0f;
+        } else if (i == 4) {
+            f2 = 4.0f;
+        } else if (i == 5) {
+            f2 = 5.0f;
+        } else {
+            Log.e("Rating", "Invalid rating style (" + i + ") for a star rating");
+            return null;
+        }
+        if (f < 0.0f || f > f2) {
+            Log.e("Rating", "Trying to set out of range star-based rating");
+            return null;
+        }
+        return new RatingCompat(i, f);
+    }
+
+    public static RatingCompat newPercentageRating(float f) {
+        if (f < 0.0f || f > 100.0f) {
+            Log.e("Rating", "Invalid percentage-based rating value");
+            return null;
+        }
+        return new RatingCompat(6, f);
+    }
+
+    public boolean isRated() {
+        return this.mRatingValue >= 0.0f;
+    }
+
+    public int getRatingStyle() {
+        return this.mRatingStyle;
+    }
+
+    public boolean hasHeart() {
+        return this.mRatingStyle == 1 && this.mRatingValue == 1.0f;
+    }
+
+    public boolean isThumbUp() {
+        return this.mRatingStyle == 2 && this.mRatingValue == 1.0f;
+    }
+
+    public float getStarRating() {
+        int i = this.mRatingStyle;
+        if ((i == 3 || i == 4 || i == 5) && isRated()) {
+            return this.mRatingValue;
+        }
+        return -1.0f;
+    }
+
+    public float getPercentRating() {
+        if (this.mRatingStyle != 6 || !isRated()) {
+            return -1.0f;
+        }
+        return this.mRatingValue;
+    }
+
+    public static RatingCompat fromRating(Object obj) {
+        RatingCompat newUnratedRating;
+        if (obj == null || Build.VERSION.SDK_INT < 19) {
+            return null;
+        }
+        Rating rating = (Rating) obj;
+        int ratingStyle = rating.getRatingStyle();
+        if (rating.isRated()) {
+            switch (ratingStyle) {
+                case 1:
+                    newUnratedRating = newHeartRating(rating.hasHeart());
+                    break;
+                case 2:
+                    newUnratedRating = newThumbRating(rating.isThumbUp());
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                    newUnratedRating = newStarRating(ratingStyle, rating.getStarRating());
+                    break;
+                case 6:
+                    newUnratedRating = newPercentageRating(rating.getPercentRating());
+                    break;
+                default:
+                    return null;
+            }
+        } else {
+            newUnratedRating = newUnratedRating(ratingStyle);
+        }
+        newUnratedRating.mRatingObj = obj;
+        return newUnratedRating;
+    }
+
+    public Object getRating() {
+        if (this.mRatingObj == null && Build.VERSION.SDK_INT >= 19) {
+            if (isRated()) {
+                int i = this.mRatingStyle;
+                switch (i) {
+                    case 1:
+                        this.mRatingObj = Rating.newHeartRating(hasHeart());
+                        break;
+                    case 2:
+                        this.mRatingObj = Rating.newThumbRating(isThumbUp());
+                        break;
+                    case 3:
+                    case 4:
+                    case 5:
+                        this.mRatingObj = Rating.newStarRating(i, getStarRating());
+                        break;
+                    case 6:
+                        this.mRatingObj = Rating.newPercentageRating(getPercentRating());
+                        break;
+                    default:
+                        return null;
+                }
+            } else {
+                this.mRatingObj = Rating.newUnratedRating(this.mRatingStyle);
+            }
+        }
+        return this.mRatingObj;
     }
 }

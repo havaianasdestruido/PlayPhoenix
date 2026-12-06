@@ -1,6 +1,6 @@
 package com.google.common.util.concurrent;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface AsyncCallable<V> {
-    ListenableFuture<V> call();
+    ListenableFuture<V> call() throws Exception;
 }

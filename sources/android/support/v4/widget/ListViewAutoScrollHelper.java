@@ -12,6 +12,11 @@ public class ListViewAutoScrollHelper extends AutoScrollHelper {
     }
 
     @Override // android.support.v4.widget.AutoScrollHelper
+    public void scrollTargetBy(int i, int i2) {
+        ListViewCompat.scrollListBy(this.mTarget, i2);
+    }
+
+    @Override // android.support.v4.widget.AutoScrollHelper
     public boolean canTargetScrollHorizontally(int i) {
         return false;
     }
@@ -27,16 +32,16 @@ public class ListViewAutoScrollHelper extends AutoScrollHelper {
         int firstVisiblePosition = listView.getFirstVisiblePosition();
         int i2 = firstVisiblePosition + childCount;
         if (i > 0) {
-            return i2 < count || listView.getChildAt(childCount + (-1)).getBottom() > listView.getHeight();
-        } else if (i < 0) {
-            return firstVisiblePosition > 0 || listView.getChildAt(0).getTop() < 0;
-        } else {
+            if (i2 >= count && listView.getChildAt(childCount - 1).getBottom() <= listView.getHeight()) {
+                return false;
+            }
+        } else if (i >= 0) {
             return false;
+        } else {
+            if (firstVisiblePosition <= 0 && listView.getChildAt(0).getTop() >= 0) {
+                return false;
+            }
         }
-    }
-
-    @Override // android.support.v4.widget.AutoScrollHelper
-    public void scrollTargetBy(int i, int i2) {
-        ListViewCompat.scrollListBy(this.mTarget, i2);
+        return true;
     }
 }

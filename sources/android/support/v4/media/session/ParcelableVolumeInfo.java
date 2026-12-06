@@ -24,6 +24,14 @@ public class ParcelableVolumeInfo implements Parcelable {
     public int maxVolume;
     public int volumeType;
 
+    public ParcelableVolumeInfo(int i, int i2, int i3, int i4, int i5) {
+        this.volumeType = i;
+        this.audioStream = i2;
+        this.controlType = i3;
+        this.maxVolume = i4;
+        this.currentVolume = i5;
+    }
+
     public ParcelableVolumeInfo(Parcel parcel) {
         this.volumeType = parcel.readInt();
         this.controlType = parcel.readInt();

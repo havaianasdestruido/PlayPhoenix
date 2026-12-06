@@ -12,9 +12,9 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.Build;
-import com.google.android.play.R$color;
+import com.google.android.play.R;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class RoundRectDrawableWithShadow extends CardViewBackgroundDrawable {
     private static RectF sCornerRect;
     private final RectF mCardBounds;
@@ -27,12 +27,12 @@ public class RoundRectDrawableWithShadow extends CardViewBackgroundDrawable {
     private float mShadowSize;
     private final int mShadowStartColor;
 
-    public RoundRectDrawableWithShadow(Resources resources, ColorStateList colorStateList, float f, float f2, float f3) {
-        super(colorStateList, f, f3);
+    public RoundRectDrawableWithShadow(Resources resources, ColorStateList colorStateList, float radius, float shadowSize, float inset) {
+        super(colorStateList, radius, inset);
         this.mDirty = true;
-        this.mShadowStartColor = resources.getColor(R$color.play_card_shadow_start_color);
-        this.mShadowEndColor = resources.getColor(R$color.play_card_shadow_end_color);
-        setShadowSize(f2);
+        this.mShadowStartColor = resources.getColor(R.color.play_card_shadow_start_color);
+        this.mShadowEndColor = resources.getColor(R.color.play_card_shadow_end_color);
+        setShadowSize(shadowSize);
         Paint paint = new Paint(5);
         this.mCornerShadowPaint = paint;
         paint.setStyle(Paint.Style.FILL);
@@ -41,57 +41,80 @@ public class RoundRectDrawableWithShadow extends CardViewBackgroundDrawable {
         this.mEdgeShadowPaint = new Paint(this.mCornerShadowPaint);
     }
 
-    private void buildComponents(Rect rect) {
-        this.mCardBounds.set(rect);
-        if (this.mInsetOverrides != null) {
-            this.mCardBounds.left += this.mInsetOverrides.left == -1 ? this.mInset : this.mInsetOverrides.left;
-            this.mCardBounds.top += this.mInsetOverrides.top == -1 ? this.mInset : this.mInsetOverrides.top;
-            this.mCardBounds.right -= this.mInsetOverrides.right == -1 ? this.mInset : this.mInsetOverrides.right;
-            this.mCardBounds.bottom -= this.mInsetOverrides.bottom == -1 ? this.mInset : this.mInsetOverrides.bottom;
-        } else {
-            this.mCardBounds.inset(this.mInset, this.mInset);
-        }
-        buildShadowCorners();
+    @Override // android.graphics.drawable.Drawable
+    public void setAlpha(int alpha) {
+        this.mPaint.setAlpha(alpha);
+        this.mCornerShadowPaint.setAlpha(alpha);
+        this.mEdgeShadowPaint.setAlpha(alpha);
     }
 
-    private void buildShadowCorners() {
-        RectF rectF = new RectF(-this.mCornerRadius, -this.mCornerRadius, this.mCornerRadius, this.mCornerRadius);
-        RectF rectF2 = new RectF(rectF);
-        float f = this.mShadowSize;
-        rectF2.inset(-f, -f);
-        Path path = this.mCornerShadowPath;
-        if (path == null) {
-            this.mCornerShadowPath = new Path();
-        } else {
-            path.reset();
+    @Override // android.graphics.drawable.Drawable
+    protected void onBoundsChange(Rect bounds) {
+        super.onBoundsChange(bounds);
+        this.mDirty = true;
+    }
+
+    void setShadowSize(float shadowSize) {
+        if (shadowSize < 0.0f) {
+            throw new IllegalArgumentException("invalid shadow size");
         }
-        this.mCornerShadowPath.setFillType(Path.FillType.EVEN_ODD);
-        this.mCornerShadowPath.moveTo(-this.mCornerRadius, 0.0f);
-        this.mCornerShadowPath.rLineTo(-this.mShadowSize, 0.0f);
-        this.mCornerShadowPath.arcTo(rectF2, 180.0f, 90.0f, false);
-        this.mCornerShadowPath.arcTo(rectF, 270.0f, -90.0f, false);
-        this.mCornerShadowPath.close();
-        float f2 = this.mCornerRadius / (this.mCornerRadius + this.mShadowSize);
-        if (this.mCornerRadius + this.mShadowSize > 0.0f) {
-            Paint paint = this.mCornerShadowPaint;
-            float f3 = this.mCornerRadius;
-            float f4 = this.mShadowSize;
-            int i = this.mShadowStartColor;
-            paint.setShader(new RadialGradient(0.0f, 0.0f, f3 + f4, new int[]{i, i, this.mShadowEndColor}, new float[]{0.0f, f2, 1.0f}, Shader.TileMode.CLAMP));
+        if (this.mRawShadowSize == shadowSize) {
+            return;
         }
-        Paint paint2 = this.mEdgeShadowPaint;
-        float f5 = this.mCornerRadius;
-        float f6 = this.mShadowSize;
-        float f7 = this.mCornerRadius;
-        float f8 = this.mShadowSize;
-        int i2 = this.mShadowStartColor;
-        paint2.setShader(new LinearGradient(0.0f, (-f5) + f6, 0.0f, (-f7) - f8, new int[]{i2, i2, this.mShadowEndColor}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
+        this.mRawShadowSize = shadowSize;
+        this.mShadowSize = shadowSize * 1.5f;
+        this.mDirty = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter cf) {
+        this.mPaint.setColorFilter(cf);
+        this.mCornerShadowPaint.setColorFilter(cf);
+        this.mEdgeShadowPaint.setColorFilter(cf);
+    }
+
+    @Override // com.google.android.play.cardview.CardViewBackgroundDrawable, android.graphics.drawable.Drawable
+    public int getOpacity() {
+        return -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        if (this.mDirty) {
+            buildComponents(getBounds());
+            this.mDirty = false;
+        }
+        canvas.translate(0.0f, this.mRawShadowSize / 2.0f);
+        drawShadow(canvas);
+        canvas.translate(0.0f, (-this.mRawShadowSize) / 2.0f);
+        if (Build.VERSION.SDK_INT >= 17) {
+            canvas.drawRoundRect(this.mCardBounds, this.mCornerRadius, this.mCornerRadius, this.mPaint);
+            return;
+        }
+        if (sCornerRect == null) {
+            sCornerRect = new RectF();
+        }
+        float f = this.mCornerRadius * 2.0f;
+        float width = this.mCardBounds.width() - f;
+        float height = this.mCardBounds.height() - f;
+        sCornerRect.set(this.mCardBounds.left, this.mCardBounds.top, this.mCardBounds.left + (this.mCornerRadius * 2.0f), this.mCardBounds.top + (this.mCornerRadius * 2.0f));
+        canvas.drawArc(sCornerRect, 180.0f, 90.0f, true, this.mPaint);
+        sCornerRect.offset(width, 0.0f);
+        canvas.drawArc(sCornerRect, 270.0f, 90.0f, true, this.mPaint);
+        sCornerRect.offset(0.0f, height);
+        canvas.drawArc(sCornerRect, 0.0f, 90.0f, true, this.mPaint);
+        sCornerRect.offset(-width, 0.0f);
+        canvas.drawArc(sCornerRect, 90.0f, 90.0f, true, this.mPaint);
+        canvas.drawRect(this.mCornerRadius + this.mCardBounds.left, this.mCardBounds.top, this.mCardBounds.right - this.mCornerRadius, this.mCornerRadius + this.mCardBounds.top, this.mPaint);
+        canvas.drawRect(this.mCornerRadius + this.mCardBounds.left, this.mCardBounds.bottom - this.mCornerRadius, this.mCardBounds.right - this.mCornerRadius, this.mCardBounds.bottom, this.mPaint);
+        canvas.drawRect(this.mCardBounds.left, this.mCornerRadius + this.mCardBounds.top, this.mCardBounds.right, this.mCardBounds.bottom - this.mCornerRadius, this.mPaint);
     }
 
     private void drawShadow(Canvas canvas) {
         float f = (-this.mCornerRadius) - this.mShadowSize;
         float f2 = this.mCornerRadius + (this.mRawShadowSize / 2.0f);
-        float f3 = f2 + f2;
+        float f3 = f2 * 2.0f;
         boolean z = this.mCardBounds.width() - f3 > 0.0f;
         boolean z2 = this.mCardBounds.height() - f3 > 0.0f;
         int save = canvas.save();
@@ -127,81 +150,47 @@ public class RoundRectDrawableWithShadow extends CardViewBackgroundDrawable {
         canvas.restoreToCount(save4);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public void draw(Canvas canvas) {
-        if (this.mDirty) {
-            buildComponents(getBounds());
-            this.mDirty = false;
+    private void buildShadowCorners() {
+        RectF rectF = new RectF(-this.mCornerRadius, -this.mCornerRadius, this.mCornerRadius, this.mCornerRadius);
+        RectF rectF2 = new RectF(rectF);
+        float f = this.mShadowSize;
+        rectF2.inset(-f, -f);
+        Path path = this.mCornerShadowPath;
+        if (path == null) {
+            this.mCornerShadowPath = new Path();
+        } else {
+            path.reset();
         }
-        canvas.translate(0.0f, this.mRawShadowSize / 2.0f);
-        drawShadow(canvas);
-        canvas.translate(0.0f, (-this.mRawShadowSize) / 2.0f);
-        if (Build.VERSION.SDK_INT >= 17) {
-            canvas.drawRoundRect(this.mCardBounds, this.mCornerRadius, this.mCornerRadius, this.mPaint);
-            return;
+        this.mCornerShadowPath.setFillType(Path.FillType.EVEN_ODD);
+        this.mCornerShadowPath.moveTo(-this.mCornerRadius, 0.0f);
+        this.mCornerShadowPath.rLineTo(-this.mShadowSize, 0.0f);
+        this.mCornerShadowPath.arcTo(rectF2, 180.0f, 90.0f, false);
+        this.mCornerShadowPath.arcTo(rectF, 270.0f, -90.0f, false);
+        this.mCornerShadowPath.close();
+        float f2 = this.mCornerRadius / (this.mCornerRadius + this.mShadowSize);
+        if (this.mCornerRadius + this.mShadowSize > 0.0f) {
+            Paint paint = this.mCornerShadowPaint;
+            float f3 = this.mShadowSize + this.mCornerRadius;
+            int i = this.mShadowStartColor;
+            paint.setShader(new RadialGradient(0.0f, 0.0f, f3, new int[]{i, i, this.mShadowEndColor}, new float[]{0.0f, f2, 1.0f}, Shader.TileMode.CLAMP));
         }
-        if (sCornerRect == null) {
-            sCornerRect = new RectF();
-        }
-        float f = this.mCornerRadius;
-        float f2 = f + f;
-        float width = this.mCardBounds.width() - f2;
-        float height = this.mCardBounds.height();
-        RectF rectF = sCornerRect;
-        float f3 = this.mCardBounds.left;
-        float f4 = this.mCardBounds.top;
-        float f5 = this.mCardBounds.left;
-        float f6 = this.mCornerRadius;
-        float f7 = this.mCardBounds.top;
-        float f8 = this.mCornerRadius;
-        rectF.set(f3, f4, f5 + f6 + f6, f7 + f8 + f8);
-        canvas.drawArc(sCornerRect, 180.0f, 90.0f, true, this.mPaint);
-        sCornerRect.offset(width, 0.0f);
-        canvas.drawArc(sCornerRect, 270.0f, 90.0f, true, this.mPaint);
-        sCornerRect.offset(0.0f, height - f2);
-        canvas.drawArc(sCornerRect, 0.0f, 90.0f, true, this.mPaint);
-        sCornerRect.offset(-width, 0.0f);
-        canvas.drawArc(sCornerRect, 90.0f, 90.0f, true, this.mPaint);
-        canvas.drawRect(this.mCornerRadius + this.mCardBounds.left, this.mCardBounds.top, this.mCardBounds.right - this.mCornerRadius, this.mCornerRadius + this.mCardBounds.top, this.mPaint);
-        canvas.drawRect(this.mCornerRadius + this.mCardBounds.left, this.mCardBounds.bottom - this.mCornerRadius, this.mCardBounds.right - this.mCornerRadius, this.mCardBounds.bottom, this.mPaint);
-        canvas.drawRect(this.mCardBounds.left, this.mCornerRadius + this.mCardBounds.top, this.mCardBounds.right, this.mCardBounds.bottom - this.mCornerRadius, this.mPaint);
+        Paint paint2 = this.mEdgeShadowPaint;
+        float f4 = (-this.mCornerRadius) + this.mShadowSize;
+        float f5 = (-this.mCornerRadius) - this.mShadowSize;
+        int i2 = this.mShadowStartColor;
+        paint2.setShader(new LinearGradient(0.0f, f4, 0.0f, f5, new int[]{i2, i2, this.mShadowEndColor}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
     }
 
-    @Override // com.google.android.play.cardview.CardViewBackgroundDrawable, android.graphics.drawable.Drawable
-    public int getOpacity() {
-        return -1;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    protected void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.mDirty = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setAlpha(int i) {
-        this.mPaint.setAlpha(i);
-        this.mCornerShadowPaint.setAlpha(i);
-        this.mEdgeShadowPaint.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
-        this.mPaint.setColorFilter(colorFilter);
-        this.mCornerShadowPaint.setColorFilter(colorFilter);
-        this.mEdgeShadowPaint.setColorFilter(colorFilter);
-    }
-
-    void setShadowSize(float f) {
-        if (f < 0.0f) {
-            throw new IllegalArgumentException("invalid shadow size");
+    private void buildComponents(Rect bounds) {
+        this.mCardBounds.set(bounds);
+        if (this.mInsetOverrides != null) {
+            this.mCardBounds.left += this.mInsetOverrides.left == -1 ? this.mInset : this.mInsetOverrides.left;
+            this.mCardBounds.top += this.mInsetOverrides.top == -1 ? this.mInset : this.mInsetOverrides.top;
+            this.mCardBounds.right -= this.mInsetOverrides.right == -1 ? this.mInset : this.mInsetOverrides.right;
+            this.mCardBounds.bottom -= this.mInsetOverrides.bottom == -1 ? this.mInset : this.mInsetOverrides.bottom;
+        } else {
+            this.mCardBounds.inset(this.mInset, this.mInset);
         }
-        if (this.mRawShadowSize == f) {
-            return;
-        }
-        this.mRawShadowSize = f;
-        this.mShadowSize = f * 1.5f;
-        this.mDirty = true;
-        invalidateSelf();
+        buildShadowCorners();
     }
 }

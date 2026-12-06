@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtrackstolibrary">
+        <item quantity="one">%d Titel zur Mediathek hinzugefügt.</item>
+        <item quantity="other">%d Titel zur Mediathek hinzugefügt.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">%1$d Titel zu &quot;%2$s&quot; hinzugefügt.</item>
+        <item quantity="other">%1$d Titel zu &quot;%2$s&quot; hinzugefügt.</item>
+    </plurals>
+    <plurals name="NNsong_added">
+        <item quantity="one">Nur %1$d Titel hinzugefügt. Die Wiedergabeliste kann maximal %2$d Titel enthalten.</item>
+        <item quantity="other">Nur %1$d Titel hinzugefügt. Die Wiedergabeliste kann maximal %2$d Titel enthalten.</item>
+    </plurals>
+    <plurals name="Nadding_dupe_song_to_playlist_dialog_message">
+        <item quantity="one">Dieser Titel ist bereits in dieser Playlist enthalten.</item>
+        <item quantity="other">Einige dieser Titel sind bereits in dieser Playlist enthalten.</item>
+    </plurals>
+    <plurals name="Nadding_dupe_song_to_playlist_dialog_title">
+        <item quantity="one">Doppelten Titel hinzufügen?</item>
+        <item quantity="other">Doppelte Titel hinzufügen?</item>
+    </plurals>
+    <plurals name="Nnewpodcastepisodes">
+        <item quantity="one">Neue Folge</item>
+        <item quantity="other">%d neue Folgen</item>
+    </plurals>
+    <plurals name="Npodcastepisodes">
+        <item quantity="one">1 Folge</item>
+        <item quantity="other">%1$d Folgen</item>
+    </plurals>
+    <plurals name="Nscrubber_description_hours">
+        <item quantity="one">%d Stunde</item>
+        <item quantity="other">%d Stunden</item>
+    </plurals>
+    <plurals name="Nscrubber_description_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <plurals name="Nscrubber_description_seconds">
+        <item quantity="one">%d Sekunde</item>
+        <item quantity="other">%d Sekunden</item>
+    </plurals>
+    <plurals name="Nsongs">
+        <item quantity="one">%d Titel</item>
+        <item quantity="other">%d Titel</item>
+    </plurals>
+    <plurals name="Nsongs_removed">
+        <item quantity="one">Titel entfernt.</item>
+        <item quantity="other">%d Titel entfernt.</item>
+    </plurals>
+    <plurals name="Nupgrade_to_family_plan_summary">
+        <item quantity="one">Maximal %d Mitglied</item>
+        <item quantity="other">Maximal %d Mitglieder</item>
+    </plurals>
+    <plurals name="fopless_on_trial_subscribe_banner">
+        <item quantity="one">NOCH %1$d TAG. JETZT ABONNIEREN.</item>
+        <item quantity="other">NOCH %1$d TAGE. JETZT ABONNIEREN.</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d neue Benachrichtigung</item>
+        <item quantity="other">%d neue Benachrichtigungen</item>
+    </plurals>
+</resources>

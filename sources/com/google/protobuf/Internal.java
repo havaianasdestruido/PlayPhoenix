@@ -2,10 +2,11 @@ package com.google.protobuf;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
+import java.util.AbstractList;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class Internal {
     public static final byte[] EMPTY_BYTE_ARRAY;
     public static final ByteBuffer EMPTY_BYTE_BUFFER;
@@ -13,116 +14,151 @@ public final class Internal {
     static final Charset UTF_8 = Charset.forName("UTF-8");
     static final Charset ISO_8859_1 = Charset.forName("ISO-8859-1");
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface BooleanList extends ProtobufList<Boolean> {
     }
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface DoubleList extends ProtobufList<Double> {
     }
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface EnumLite {
         int getNumber();
     }
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface EnumLiteMap<T extends EnumLite> {
-        T findValueByNumber(int i);
+        T findValueByNumber(int number);
     }
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface EnumVerifier {
-        boolean isInRange(int i);
+        boolean isInRange(int number);
     }
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface FloatList extends ProtobufList<Float> {
     }
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface IntList extends ProtobufList<Integer> {
+        void addInt(int element);
+
+        @Override // com.google.protobuf.Internal.ProtobufList
+        ProtobufList<Integer> mutableCopyWithCapacity(int capacity);
     }
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface LongList extends ProtobufList<Long> {
+        void addLong(long element);
+
+        @Override // com.google.protobuf.Internal.ProtobufList
+        ProtobufList<Long> mutableCopyWithCapacity(int capacity);
     }
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface ProtobufList<E> extends List<E>, RandomAccess {
         boolean isModifiable();
 
         void makeImmutable();
 
-        ProtobufList<E> mutableCopyWithCapacity(int i);
+        ProtobufList<E> mutableCopyWithCapacity(int capacity);
     }
 
     static {
         byte[] bArr = new byte[0];
         EMPTY_BYTE_ARRAY = bArr;
         EMPTY_BYTE_BUFFER = ByteBuffer.wrap(bArr);
-        EMPTY_CODED_INPUT_STREAM = CodedInputStream.newInstance(bArr);
+        EMPTY_CODED_INPUT_STREAM = CodedInputStream.newInstance(EMPTY_BYTE_ARRAY);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T checkNotNull(T t) {
-        if (t != null) {
-            return t;
+    public static <T> T checkNotNull(T obj) {
+        if (obj == null) {
+            throw null;
         }
-        throw new NullPointerException();
+        return obj;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T checkNotNull(T t, String str) {
-        if (t != null) {
-            return t;
+    public static <T> T checkNotNull(T obj, String message) {
+        if (obj == null) {
+            throw new NullPointerException(message);
         }
-        throw new NullPointerException(str);
+        return obj;
     }
 
-    public static int hashBoolean(boolean z) {
-        return z ? 1231 : 1237;
+    public static boolean isValidUtf8(byte[] byteArray) {
+        return Utf8.isValidUtf8(byteArray);
     }
 
-    public static int hashCode(byte[] bArr) {
-        return hashCode(bArr, 0, bArr.length);
+    public static String toStringUtf8(byte[] bytes) {
+        return new String(bytes, UTF_8);
     }
 
-    static int hashCode(byte[] bArr, int i, int i2) {
-        int partialHash = partialHash(i2, bArr, i, i2);
+    public static int hashLong(long n) {
+        return (int) (n ^ (n >>> 32));
+    }
+
+    public static int hashBoolean(boolean b) {
+        return b ? 1231 : 1237;
+    }
+
+    public static int hashCode(byte[] bytes) {
+        return hashCode(bytes, 0, bytes.length);
+    }
+
+    static int hashCode(byte[] bytes, int offset, int length) {
+        int partialHash = partialHash(length, bytes, offset, length);
         if (partialHash == 0) {
             return 1;
         }
         return partialHash;
     }
 
-    public static int hashLong(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isProto1Group(MessageLite messageLite) {
-        return (messageLite instanceof AbstractMutableMessageLite) && ((AbstractMutableMessageLite) messageLite).isProto1Group();
-    }
-
-    public static boolean isValidUtf8(byte[] bArr) {
-        return Utf8.isValidUtf8(bArr);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object mergeMessage(Object obj, Object obj2) {
-        return ((MessageLite) obj).toBuilder().mergeFrom((MessageLite) obj2).buildPartial();
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int partialHash(int i, byte[] bArr, int i2, int i3) {
-        for (int i4 = i2; i4 < i2 + i3; i4++) {
-            i = (i * 31) + bArr[i4];
+    public static int partialHash(int h, byte[] bytes, int offset, int length) {
+        int i = h;
+        for (int i2 = offset; i2 < offset + length; i2++) {
+            i = (i * 31) + bytes[i2];
         }
         return i;
     }
 
-    public static String toStringUtf8(byte[] bArr) {
-        return new String(bArr, UTF_8);
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static boolean isProto1Group(MessageLite message) {
+        return (message instanceof AbstractMutableMessageLite) && ((AbstractMutableMessageLite) message).isProto1Group();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static Object mergeMessage(Object destination, Object source) {
+        return ((MessageLite) destination).toBuilder().mergeFrom((MessageLite) source).buildPartial();
+    }
+
+    /* loaded from: classes2.dex */
+    public static class ListAdapter<F, T> extends AbstractList<T> {
+        private final Converter<F, T> converter;
+        private final List<F> fromList;
+
+        /* loaded from: classes2.dex */
+        public interface Converter<F, T> {
+            T convert(F from);
+        }
+
+        public ListAdapter(List<F> fromList, Converter<F, T> converter) {
+            this.fromList = fromList;
+            this.converter = converter;
+        }
+
+        @Override // java.util.AbstractList, java.util.List
+        public T get(int index) {
+            return this.converter.convert(this.fromList.get(index));
+        }
+
+        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        public int size() {
+            return this.fromList.size();
+        }
     }
 }

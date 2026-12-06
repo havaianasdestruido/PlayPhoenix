@@ -1,0 +1,106 @@
+package com.google.wireless.android.finsky.dfe.apps.proto2api;
+
+import com.google.protobuf.GeneratedMessageLite;
+import com.google.protobuf.Parser;
+import com.google.wireless.android.finsky.proto2api.Common;
+
+/* loaded from: classes2.dex */
+public final class IapReward extends GeneratedMessageLite<IapReward, Builder> implements IapRewardOrBuilder {
+    private static final IapReward DEFAULT_INSTANCE;
+    private static volatile Parser<IapReward> PARSER;
+    private int bitField0_;
+    private byte memoizedIsInitialized = 2;
+    private Common.Image rewardBadge_;
+
+    private IapReward() {
+    }
+
+    /* loaded from: classes2.dex */
+    public static final class Builder extends GeneratedMessageLite.Builder<IapReward, Builder> implements IapRewardOrBuilder {
+        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            this();
+        }
+
+        private Builder() {
+            super(IapReward.DEFAULT_INSTANCE);
+        }
+    }
+
+    /* renamed from: com.google.wireless.android.finsky.dfe.apps.proto2api.IapReward$1  reason: invalid class name */
+    /* loaded from: classes2.dex */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+
+        static {
+            int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
+            $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke = iArr;
+            try {
+                iArr[GeneratedMessageLite.MethodToInvoke.NEW_MUTABLE_INSTANCE.ordinal()] = 1;
+            } catch (NoSuchFieldError e) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.NEW_BUILDER.ordinal()] = 2;
+            } catch (NoSuchFieldError e2) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.BUILD_MESSAGE_INFO.ordinal()] = 3;
+            } catch (NoSuchFieldError e3) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.GET_DEFAULT_INSTANCE.ordinal()] = 4;
+            } catch (NoSuchFieldError e4) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.GET_PARSER.ordinal()] = 5;
+            } catch (NoSuchFieldError e5) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.GET_MEMOIZED_IS_INITIALIZED.ordinal()] = 6;
+            } catch (NoSuchFieldError e6) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.SET_MEMOIZED_IS_INITIALIZED.ordinal()] = 7;
+            } catch (NoSuchFieldError e7) {
+            }
+        }
+    }
+
+    @Override // com.google.protobuf.GeneratedMessageLite
+    protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
+            case 1:
+                return new IapReward();
+            case 2:
+                return new Builder(null);
+            case 3:
+                return newMessageInfo(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0001\u0004\u0004\u0001\u0000\u0000\u0001\u0004Љ\u0003", new Object[]{"bitField0_", "rewardBadge_"});
+            case 4:
+                return DEFAULT_INSTANCE;
+            case 5:
+                Parser<IapReward> parser = PARSER;
+                if (parser == null) {
+                    synchronized (IapReward.class) {
+                        parser = PARSER;
+                        if (parser == null) {
+                            parser = new GeneratedMessageLite.DefaultInstanceBasedParser<>(DEFAULT_INSTANCE);
+                            PARSER = parser;
+                        }
+                    }
+                }
+                return parser;
+            case 6:
+                return Byte.valueOf(this.memoizedIsInitialized);
+            case 7:
+                this.memoizedIsInitialized = (byte) (arg0 == null ? 0 : 1);
+                return null;
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    static {
+        IapReward iapReward = new IapReward();
+        DEFAULT_INSTANCE = iapReward;
+        GeneratedMessageLite.registerDefaultInstance(IapReward.class, iapReward);
+    }
+}

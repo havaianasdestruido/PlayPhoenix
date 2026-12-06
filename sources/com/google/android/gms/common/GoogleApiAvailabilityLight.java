@@ -5,17 +5,20 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.text.TextUtils;
-import com.google.android.gms.common.internal.GmsIntents;
-import com.google.android.gms.common.util.DeviceProperties;
-import com.google.android.gms.common.wrappers.Wrappers;
-import com.google.android.gms.libs.platform.PendingIntentCompat;
+import com.google.android.gms.common.internal.zzp;
+import com.google.android.gms.common.util.zzi;
+import com.google.android.gms.internal.zzaca;
 
 /* loaded from: classes.dex */
 public class GoogleApiAvailabilityLight {
     public static final int GOOGLE_PLAY_SERVICES_VERSION_CODE = GooglePlayServicesUtilLight.GOOGLE_PLAY_SERVICES_VERSION_CODE;
-    private static final GoogleApiAvailabilityLight INSTANCE = new GoogleApiAvailabilityLight();
+    private static final GoogleApiAvailabilityLight zzaJT = new GoogleApiAvailabilityLight();
 
-    static String getTrackingId(Context context, String str) {
+    public static GoogleApiAvailabilityLight getInstance() {
+        return zzaJT;
+    }
+
+    static String zzC(Context context, String str) {
         StringBuilder sb = new StringBuilder();
         sb.append("gcore_");
         sb.append(GOOGLE_PLAY_SERVICES_VERSION_CODE);
@@ -30,22 +33,29 @@ public class GoogleApiAvailabilityLight {
         sb.append("-");
         if (context != null) {
             try {
-                sb.append(Wrappers.packageManager(context).getPackageInfo(context.getPackageName(), 0).versionCode);
+                sb.append(zzaca.zzbp(context).getPackageInfo(context.getPackageName(), 0).versionCode);
             } catch (PackageManager.NameNotFoundException e) {
             }
         }
         return sb.toString();
     }
 
+    public int getApkVersion(Context context) {
+        return GooglePlayServicesUtilLight.getApkVersion(context);
+    }
+
+    @Deprecated
+    public Intent getErrorResolutionIntent(int i) {
+        return getErrorResolutionIntent(null, i, null);
+    }
+
     public Intent getErrorResolutionIntent(Context context, int i, String str) {
-        switch (i) {
-            case 1:
-            case 2:
-                return (context == null || !DeviceProperties.isWearableWithoutPlayStore(context)) ? GmsIntents.createPlayStoreIntent("com.google.android.gms", getTrackingId(context, str)) : GmsIntents.createAndroidWearUpdateIntent();
-            case 3:
-                return GmsIntents.createSettingsIntent("com.google.android.gms");
-            default:
-                return null;
+        if (i == 1 || i == 2) {
+            return (context == null || !zzi.zzbh(context)) ? zzp.zzK("com.google.android.gms", zzC(context, str)) : zzp.zzzV();
+        } else if (i != 3) {
+            return null;
+        } else {
+            return zzp.zzda("com.google.android.gms");
         }
     }
 
@@ -58,7 +68,7 @@ public class GoogleApiAvailabilityLight {
         if (errorResolutionIntent == null) {
             return null;
         }
-        return PendingIntentCompat.getActivity(context, i2, errorResolutionIntent, PendingIntentCompat.FLAG_MUTABLE | 134217728);
+        return PendingIntent.getActivity(context, i2, errorResolutionIntent, 268435456);
     }
 
     public String getErrorString(int i) {
@@ -66,18 +76,30 @@ public class GoogleApiAvailabilityLight {
     }
 
     public int isGooglePlayServicesAvailable(Context context) {
-        return isGooglePlayServicesAvailable(context, GOOGLE_PLAY_SERVICES_VERSION_CODE);
-    }
-
-    public int isGooglePlayServicesAvailable(Context context, int i) {
-        int isGooglePlayServicesAvailable = GooglePlayServicesUtilLight.isGooglePlayServicesAvailable(context, i);
+        int isGooglePlayServicesAvailable = GooglePlayServicesUtilLight.isGooglePlayServicesAvailable(context);
         if (GooglePlayServicesUtilLight.isPlayServicesPossiblyUpdating(context, isGooglePlayServicesAvailable)) {
             return 18;
         }
         return isGooglePlayServicesAvailable;
     }
 
+    public boolean isPlayServicesPossiblyUpdating(Context context, int i) {
+        return GooglePlayServicesUtilLight.isPlayServicesPossiblyUpdating(context, i);
+    }
+
     public boolean isUserResolvableError(int i) {
         return GooglePlayServicesUtilLight.isUserRecoverableError(i);
+    }
+
+    public boolean zzB(Context context, String str) {
+        return GooglePlayServicesUtilLight.zzB(context, str);
+    }
+
+    public void zzaN(Context context) throws GooglePlayServicesRepairableException, GooglePlayServicesNotAvailableException {
+        GooglePlayServicesUtilLight.zzau(context);
+    }
+
+    public void zzaO(Context context) {
+        GooglePlayServicesUtilLight.zzaO(context);
     }
 }

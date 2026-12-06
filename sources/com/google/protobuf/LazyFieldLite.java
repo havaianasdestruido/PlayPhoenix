@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class LazyFieldLite {
     private static final ExtensionRegistryLite EMPTY_REGISTRY = ExtensionRegistryLite.getEmptyRegistry();
     private ByteString delayedBytes;
@@ -8,42 +8,43 @@ public class LazyFieldLite {
     private volatile ByteString memoizedBytes;
     protected volatile MessageLite value;
 
-    protected void ensureInitialized(MessageLite messageLite) {
-        ByteString byteString;
-        if (this.value != null) {
-            return;
-        }
-        synchronized (this) {
-            if (this.value != null) {
-                return;
-            }
-            try {
-                if (this.delayedBytes != null) {
-                    this.value = messageLite.getParserForType().parseFrom(this.delayedBytes, this.extensionRegistry);
-                    byteString = this.delayedBytes;
-                } else {
-                    this.value = messageLite;
-                    byteString = ByteString.EMPTY;
-                }
-                this.memoizedBytes = byteString;
-            } catch (InvalidProtocolBufferException e) {
-                this.value = messageLite;
-                this.memoizedBytes = ByteString.EMPTY;
-            }
-        }
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (obj instanceof LazyFieldLite) {
-            LazyFieldLite lazyFieldLite = (LazyFieldLite) obj;
-            MessageLite messageLite = this.value;
-            MessageLite messageLite2 = lazyFieldLite.value;
-            return (messageLite == null && messageLite2 == null) ? toByteString().equals(lazyFieldLite.toByteString()) : (messageLite == null || messageLite2 == null) ? messageLite != null ? messageLite.equals(lazyFieldLite.getValue(messageLite.getDefaultInstanceForType())) : getValue(messageLite2.getDefaultInstanceForType()).equals(messageLite2) : messageLite.equals(messageLite2);
+        if (!(o instanceof LazyFieldLite)) {
+            return false;
         }
-        return false;
+        LazyFieldLite lazyFieldLite = (LazyFieldLite) o;
+        MessageLite messageLite = this.value;
+        MessageLite messageLite2 = lazyFieldLite.value;
+        if (messageLite == null && messageLite2 == null) {
+            return toByteString().equals(lazyFieldLite.toByteString());
+        }
+        if (messageLite != null && messageLite2 != null) {
+            return messageLite.equals(messageLite2);
+        }
+        if (messageLite != null) {
+            return messageLite.equals(lazyFieldLite.getValue(messageLite.getDefaultInstanceForType()));
+        }
+        return getValue(messageLite2.getDefaultInstanceForType()).equals(messageLite2);
+    }
+
+    public int hashCode() {
+        return 1;
+    }
+
+    public MessageLite getValue(MessageLite defaultInstance) {
+        ensureInitialized(defaultInstance);
+        return this.value;
+    }
+
+    public MessageLite setValue(MessageLite value) {
+        MessageLite messageLite = this.value;
+        this.delayedBytes = null;
+        this.memoizedBytes = null;
+        this.value = value;
+        return messageLite;
     }
 
     public int getSerializedSize() {
@@ -60,23 +61,6 @@ public class LazyFieldLite {
         return 0;
     }
 
-    public MessageLite getValue(MessageLite messageLite) {
-        ensureInitialized(messageLite);
-        return this.value;
-    }
-
-    public int hashCode() {
-        return 1;
-    }
-
-    public MessageLite setValue(MessageLite messageLite) {
-        MessageLite messageLite2 = this.value;
-        this.delayedBytes = null;
-        this.memoizedBytes = null;
-        this.value = messageLite;
-        return messageLite2;
-    }
-
     public ByteString toByteString() {
         if (this.memoizedBytes != null) {
             return this.memoizedBytes;
@@ -89,8 +73,35 @@ public class LazyFieldLite {
             if (this.memoizedBytes != null) {
                 return this.memoizedBytes;
             }
-            this.memoizedBytes = this.value == null ? ByteString.EMPTY : this.value.toByteString();
+            if (this.value == null) {
+                this.memoizedBytes = ByteString.EMPTY;
+            } else {
+                this.memoizedBytes = this.value.toByteString();
+            }
             return this.memoizedBytes;
+        }
+    }
+
+    protected void ensureInitialized(MessageLite defaultInstance) {
+        if (this.value != null) {
+            return;
+        }
+        synchronized (this) {
+            if (this.value != null) {
+                return;
+            }
+            try {
+                if (this.delayedBytes != null) {
+                    this.value = defaultInstance.getParserForType().parseFrom(this.delayedBytes, this.extensionRegistry);
+                    this.memoizedBytes = this.delayedBytes;
+                } else {
+                    this.value = defaultInstance;
+                    this.memoizedBytes = ByteString.EMPTY;
+                }
+            } catch (InvalidProtocolBufferException e) {
+                this.value = defaultInstance;
+                this.memoizedBytes = ByteString.EMPTY;
+            }
         }
     }
 }

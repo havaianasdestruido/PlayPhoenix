@@ -2,7 +2,7 @@ package com.google.common.collect;
 
 import java.util.ListIterator;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class UnmodifiableListIterator<E> extends UnmodifiableIterator<E> implements ListIterator<E> {
     @Override // java.util.ListIterator
     @Deprecated

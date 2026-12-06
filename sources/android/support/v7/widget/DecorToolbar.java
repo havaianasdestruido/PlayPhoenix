@@ -8,6 +8,8 @@ import android.support.v7.view.menu.MenuPresenter;
 import android.view.Menu;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.AdapterView;
+import android.widget.SpinnerAdapter;
 
 /* loaded from: classes.dex */
 public interface DecorToolbar {
@@ -20,6 +22,8 @@ public interface DecorToolbar {
     Context getContext();
 
     int getDisplayOptions();
+
+    int getDropdownSelectedPosition();
 
     Menu getMenu();
 
@@ -45,6 +49,10 @@ public interface DecorToolbar {
 
     void setDisplayOptions(int i);
 
+    void setDropdownParams(SpinnerAdapter spinnerAdapter, AdapterView.OnItemSelectedListener onItemSelectedListener);
+
+    void setDropdownSelectedPosition(int i);
+
     void setEmbeddedTabView(ScrollingTabContainerView scrollingTabContainerView);
 
     void setHomeButtonEnabled(boolean z);
@@ -60,6 +68,12 @@ public interface DecorToolbar {
     void setMenuCallbacks(MenuPresenter.Callback callback, MenuBuilder.Callback callback2);
 
     void setMenuPrepared();
+
+    void setNavigationContentDescription(int i);
+
+    void setNavigationIcon(Drawable drawable);
+
+    void setNavigationMode(int i);
 
     void setVisibility(int i);
 

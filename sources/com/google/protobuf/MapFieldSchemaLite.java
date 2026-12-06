@@ -3,24 +3,47 @@ package com.google.protobuf;
 import com.google.protobuf.MapEntryLite;
 import java.util.Map;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 class MapFieldSchemaLite implements MapFieldSchema {
-    private static <K, V> int getSerializedSizeLite(int i, Object obj, Object obj2) {
-        MapFieldLite mapFieldLite = (MapFieldLite) obj;
-        MapEntryLite mapEntryLite = (MapEntryLite) obj2;
-        int i2 = 0;
-        if (mapFieldLite.isEmpty()) {
-            return 0;
-        }
-        for (Map.Entry<K, V> entry : mapFieldLite.entrySet()) {
-            i2 += mapEntryLite.computeMessageSize(i, entry.getKey(), entry.getValue());
-        }
-        return i2;
+    @Override // com.google.protobuf.MapFieldSchema
+    public Map<?, ?> forMutableMapData(Object mapField) {
+        return (MapFieldLite) mapField;
     }
 
-    private static <K, V> MapFieldLite<K, V> mergeFromLite(Object obj, Object obj2) {
-        MapFieldLite<K, V> mapFieldLite = (MapFieldLite) obj;
-        MapFieldLite<K, V> mapFieldLite2 = (MapFieldLite) obj2;
+    @Override // com.google.protobuf.MapFieldSchema
+    public MapEntryLite.Metadata<?, ?> forMapMetadata(Object mapDefaultEntry) {
+        return ((MapEntryLite) mapDefaultEntry).getMetadata();
+    }
+
+    @Override // com.google.protobuf.MapFieldSchema
+    public Map<?, ?> forMapData(Object mapField) {
+        return (MapFieldLite) mapField;
+    }
+
+    @Override // com.google.protobuf.MapFieldSchema
+    public boolean isImmutable(Object mapField) {
+        return !((MapFieldLite) mapField).isMutable();
+    }
+
+    @Override // com.google.protobuf.MapFieldSchema
+    public Object toImmutable(Object mapField) {
+        ((MapFieldLite) mapField).makeImmutable();
+        return mapField;
+    }
+
+    @Override // com.google.protobuf.MapFieldSchema
+    public Object newMapField(Object unused) {
+        return MapFieldLite.emptyMapField().mutableCopy();
+    }
+
+    @Override // com.google.protobuf.MapFieldSchema
+    public Object mergeFrom(Object destMapField, Object srcMapField) {
+        return mergeFromLite(destMapField, srcMapField);
+    }
+
+    private static <K, V> MapFieldLite<K, V> mergeFromLite(Object destMapField, Object srcMapField) {
+        MapFieldLite<K, V> mapFieldLite = (MapFieldLite) destMapField;
+        MapFieldLite<K, V> mapFieldLite2 = (MapFieldLite) srcMapField;
         if (!mapFieldLite2.isEmpty()) {
             if (!mapFieldLite.isMutable()) {
                 mapFieldLite = mapFieldLite.mutableCopy();
@@ -31,43 +54,20 @@ class MapFieldSchemaLite implements MapFieldSchema {
     }
 
     @Override // com.google.protobuf.MapFieldSchema
-    public Map<?, ?> forMapData(Object obj) {
-        return (MapFieldLite) obj;
+    public int getSerializedSize(int fieldNumber, Object mapField, Object mapDefaultEntry) {
+        return getSerializedSizeLite(fieldNumber, mapField, mapDefaultEntry);
     }
 
-    @Override // com.google.protobuf.MapFieldSchema
-    public MapEntryLite.Metadata<?, ?> forMapMetadata(Object obj) {
-        return ((MapEntryLite) obj).getMetadata();
-    }
-
-    @Override // com.google.protobuf.MapFieldSchema
-    public Map<?, ?> forMutableMapData(Object obj) {
-        return (MapFieldLite) obj;
-    }
-
-    @Override // com.google.protobuf.MapFieldSchema
-    public int getSerializedSize(int i, Object obj, Object obj2) {
-        return getSerializedSizeLite(i, obj, obj2);
-    }
-
-    @Override // com.google.protobuf.MapFieldSchema
-    public boolean isImmutable(Object obj) {
-        return !((MapFieldLite) obj).isMutable();
-    }
-
-    @Override // com.google.protobuf.MapFieldSchema
-    public Object mergeFrom(Object obj, Object obj2) {
-        return mergeFromLite(obj, obj2);
-    }
-
-    @Override // com.google.protobuf.MapFieldSchema
-    public Object newMapField(Object obj) {
-        return MapFieldLite.emptyMapField().mutableCopy();
-    }
-
-    @Override // com.google.protobuf.MapFieldSchema
-    public Object toImmutable(Object obj) {
-        ((MapFieldLite) obj).makeImmutable();
-        return obj;
+    private static <K, V> int getSerializedSizeLite(int fieldNumber, Object mapField, Object defaultEntry) {
+        MapFieldLite mapFieldLite = (MapFieldLite) mapField;
+        MapEntryLite mapEntryLite = (MapEntryLite) defaultEntry;
+        int i = 0;
+        if (mapFieldLite.isEmpty()) {
+            return 0;
+        }
+        for (Map.Entry<K, V> entry : mapFieldLite.entrySet()) {
+            i += mapEntryLite.computeMessageSize(fieldNumber, entry.getKey(), entry.getValue());
+        }
+        return i;
     }
 }

@@ -2,9 +2,9 @@ package android.support.v7.view.menu;
 
 import android.content.Context;
 import android.content.res.Resources;
+import android.os.Parcelable;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R$dimen;
-import android.support.v7.appcompat.R$layout;
+import android.support.v7.appcompat.R;
 import android.support.v7.view.menu.MenuPresenter;
 import android.support.v7.widget.MenuPopupWindow;
 import android.view.Gravity;
@@ -19,10 +19,9 @@ import android.widget.ListView;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
-/* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-public final class StandardMenuPopup extends MenuPopup implements PopupWindow.OnDismissListener, AdapterView.OnItemClickListener, MenuPresenter, View.OnKeyListener {
-    private static final int ITEM_LAYOUT = R$layout.abc_popup_menu_item_layout;
+final class StandardMenuPopup extends MenuPopup implements MenuPresenter, View.OnKeyListener, AdapterView.OnItemClickListener, PopupWindow.OnDismissListener {
+    private static final int ITEM_LAYOUT = R.layout.abc_popup_menu_item_layout;
     private final MenuAdapter mAdapter;
     private View mAnchorView;
     private int mContentWidth;
@@ -43,14 +42,13 @@ public final class StandardMenuPopup extends MenuPopup implements PopupWindow.On
     final ViewTreeObserver.OnGlobalLayoutListener mGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: android.support.v7.view.menu.StandardMenuPopup.1
         @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
         public void onGlobalLayout() {
-            if (!StandardMenuPopup.this.isShowing() || StandardMenuPopup.this.mPopup.isModal()) {
-                return;
-            }
-            View view = StandardMenuPopup.this.mShownAnchorView;
-            if (view == null || !view.isShown()) {
-                StandardMenuPopup.this.dismiss();
-            } else {
-                StandardMenuPopup.this.mPopup.show();
+            if (StandardMenuPopup.this.isShowing() && !StandardMenuPopup.this.mPopup.isModal()) {
+                View view = StandardMenuPopup.this.mShownAnchorView;
+                if (view == null || !view.isShown()) {
+                    StandardMenuPopup.this.dismiss();
+                } else {
+                    StandardMenuPopup.this.mPopup.show();
+                }
             }
         }
     };
@@ -76,14 +74,24 @@ public final class StandardMenuPopup extends MenuPopup implements PopupWindow.On
         this.mContext = context;
         this.mMenu = menuBuilder;
         this.mOverflowOnly = z;
-        this.mAdapter = new MenuAdapter(menuBuilder, LayoutInflater.from(context), z, ITEM_LAYOUT);
+        this.mAdapter = new MenuAdapter(menuBuilder, LayoutInflater.from(context), this.mOverflowOnly, ITEM_LAYOUT);
         this.mPopupStyleAttr = i;
         this.mPopupStyleRes = i2;
         Resources resources = context.getResources();
-        this.mPopupMaxWidth = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R$dimen.abc_config_prefDialogWidth));
+        this.mPopupMaxWidth = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
         this.mAnchorView = view;
-        this.mPopup = new MenuPopupWindow(context, null, i, i2);
+        this.mPopup = new MenuPopupWindow(this.mContext, null, this.mPopupStyleAttr, this.mPopupStyleRes);
         menuBuilder.addMenuPresenter(this, context);
+    }
+
+    @Override // android.support.v7.view.menu.MenuPopup
+    public void setForceShowIcon(boolean z) {
+        this.mAdapter.setForceShowIcon(z);
+    }
+
+    @Override // android.support.v7.view.menu.MenuPopup
+    public void setGravity(int i) {
+        this.mDropDownGravity = i;
     }
 
     private boolean tryShow() {
@@ -119,7 +127,7 @@ public final class StandardMenuPopup extends MenuPopup implements PopupWindow.On
         ListView listView = this.mPopup.getListView();
         listView.setOnKeyListener(this);
         if (this.mShowTitle && this.mMenu.getHeaderTitle() != null) {
-            FrameLayout frameLayout = (FrameLayout) LayoutInflater.from(this.mContext).inflate(R$layout.abc_popup_menu_header_item_layout, (ViewGroup) listView, false);
+            FrameLayout frameLayout = (FrameLayout) LayoutInflater.from(this.mContext).inflate(R.layout.abc_popup_menu_header_item_layout, (ViewGroup) listView, false);
             TextView textView = (TextView) frameLayout.findViewById(16908310);
             if (textView != null) {
                 textView.setText(this.mMenu.getHeaderTitle());
@@ -132,8 +140,11 @@ public final class StandardMenuPopup extends MenuPopup implements PopupWindow.On
         return true;
     }
 
-    @Override // android.support.v7.view.menu.MenuPopup
-    public void addMenu(MenuBuilder menuBuilder) {
+    @Override // android.support.v7.view.menu.ShowableListMenu
+    public void show() {
+        if (!tryShow()) {
+            throw new IllegalStateException("StandardMenuPopup cannot be used without an anchor");
+        }
     }
 
     @Override // android.support.v7.view.menu.ShowableListMenu
@@ -143,31 +154,13 @@ public final class StandardMenuPopup extends MenuPopup implements PopupWindow.On
         }
     }
 
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public boolean flagActionItems() {
-        return false;
-    }
-
-    @Override // android.support.v7.view.menu.ShowableListMenu
-    public ListView getListView() {
-        return this.mPopup.getListView();
+    @Override // android.support.v7.view.menu.MenuPopup
+    public void addMenu(MenuBuilder menuBuilder) {
     }
 
     @Override // android.support.v7.view.menu.ShowableListMenu
     public boolean isShowing() {
         return !this.mWasDismissed && this.mPopup.isShowing();
-    }
-
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
-        if (menuBuilder != this.mMenu) {
-            return;
-        }
-        dismiss();
-        MenuPresenter.Callback callback = this.mPresenterCallback;
-        if (callback != null) {
-            callback.onCloseMenu(menuBuilder, z);
-        }
     }
 
     @Override // android.widget.PopupWindow.OnDismissListener
@@ -189,13 +182,18 @@ public final class StandardMenuPopup extends MenuPopup implements PopupWindow.On
         }
     }
 
-    @Override // android.view.View.OnKeyListener
-    public boolean onKey(View view, int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 1 && i == 82) {
-            dismiss();
-            return true;
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void updateMenuView(boolean z) {
+        this.mHasContentWidth = false;
+        MenuAdapter menuAdapter = this.mAdapter;
+        if (menuAdapter != null) {
+            menuAdapter.notifyDataSetChanged();
         }
-        return false;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void setCallback(MenuPresenter.Callback callback) {
+        this.mPresenterCallback = callback;
     }
 
     @Override // android.support.v7.view.menu.MenuPresenter
@@ -224,24 +222,54 @@ public final class StandardMenuPopup extends MenuPopup implements PopupWindow.On
         return false;
     }
 
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
+        if (menuBuilder != this.mMenu) {
+            return;
+        }
+        dismiss();
+        MenuPresenter.Callback callback = this.mPresenterCallback;
+        if (callback != null) {
+            callback.onCloseMenu(menuBuilder, z);
+        }
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public boolean flagActionItems() {
+        return false;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public Parcelable onSaveInstanceState() {
+        return null;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void onRestoreInstanceState(Parcelable parcelable) {
+    }
+
     @Override // android.support.v7.view.menu.MenuPopup
     public void setAnchorView(View view) {
         this.mAnchorView = view;
     }
 
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public void setCallback(MenuPresenter.Callback callback) {
-        this.mPresenterCallback = callback;
+    @Override // android.view.View.OnKeyListener
+    public boolean onKey(View view, int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() == 1 && i == 82) {
+            dismiss();
+            return true;
+        }
+        return false;
     }
 
     @Override // android.support.v7.view.menu.MenuPopup
-    public void setForceShowIcon(boolean z) {
-        this.mAdapter.setForceShowIcon(z);
+    public void setOnDismissListener(PopupWindow.OnDismissListener onDismissListener) {
+        this.mOnDismissListener = onDismissListener;
     }
 
-    @Override // android.support.v7.view.menu.MenuPopup
-    public void setGravity(int i) {
-        this.mDropDownGravity = i;
+    @Override // android.support.v7.view.menu.ShowableListMenu
+    public ListView getListView() {
+        return this.mPopup.getListView();
     }
 
     @Override // android.support.v7.view.menu.MenuPopup
@@ -250,33 +278,12 @@ public final class StandardMenuPopup extends MenuPopup implements PopupWindow.On
     }
 
     @Override // android.support.v7.view.menu.MenuPopup
-    public void setOnDismissListener(PopupWindow.OnDismissListener onDismissListener) {
-        this.mOnDismissListener = onDismissListener;
+    public void setVerticalOffset(int i) {
+        this.mPopup.setVerticalOffset(i);
     }
 
     @Override // android.support.v7.view.menu.MenuPopup
     public void setShowTitle(boolean z) {
         this.mShowTitle = z;
-    }
-
-    @Override // android.support.v7.view.menu.MenuPopup
-    public void setVerticalOffset(int i) {
-        this.mPopup.setVerticalOffset(i);
-    }
-
-    @Override // android.support.v7.view.menu.ShowableListMenu
-    public void show() {
-        if (!tryShow()) {
-            throw new IllegalStateException("StandardMenuPopup cannot be used without an anchor");
-        }
-    }
-
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public void updateMenuView(boolean z) {
-        this.mHasContentWidth = false;
-        MenuAdapter menuAdapter = this.mAdapter;
-        if (menuAdapter != null) {
-            menuAdapter.notifyDataSetChanged();
-        }
     }
 }

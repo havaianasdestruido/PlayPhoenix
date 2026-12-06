@@ -11,12 +11,9 @@ import android.support.v4.view.ViewCompat;
 import android.text.TextPaint;
 import android.util.AttributeSet;
 import android.view.View;
-import com.google.android.play.R$color;
-import com.google.android.play.R$dimen;
-import com.google.android.play.R$string;
-import com.google.android.play.R$styleable;
+import com.google.android.play.R;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class StarRatingBar extends View implements StarRatingBarDelegate {
     private String mFormattedRating;
     private final float mGap;
@@ -40,96 +37,121 @@ public class StarRatingBar extends View implements StarRatingBarDelegate {
     private float mTextWidth;
     private int starColor;
 
+    private static Path initializeLeftHalfStarPath(PointF[] vertices) {
+        Path path = new Path();
+        path.setFillType(Path.FillType.EVEN_ODD);
+        path.moveTo(vertices[0].x, vertices[0].y);
+        for (int length = vertices.length / 2; length < vertices.length; length++) {
+            path.lineTo(vertices[length].x, vertices[length].y);
+        }
+        path.close();
+        return path;
+    }
+
+    private static Path initializeRightHalfStarPath(PointF[] vertices) {
+        Path path = new Path();
+        path.setFillType(Path.FillType.EVEN_ODD);
+        path.moveTo(vertices[0].x, vertices[0].y);
+        for (int i = 1; i <= vertices.length / 2; i++) {
+            path.lineTo(vertices[i].x, vertices[i].y);
+        }
+        path.close();
+        return path;
+    }
+
     public StarRatingBar(Context context) {
         this(context, null);
     }
 
-    public StarRatingBar(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
+    public StarRatingBar(Context context, AttributeSet attrs) {
+        super(context, attrs);
         Resources resources = context.getResources();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R$styleable.StarRatingBar);
-        this.mGap = obtainStyledAttributes.getDimensionPixelSize(R$styleable.StarRatingBar_gap, 0);
-        this.mRating = obtainStyledAttributes.getFloat(R$styleable.StarRatingBar_rating, 0.0f);
-        double dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(R$styleable.StarRatingBar_star_height, resources.getDimensionPixelSize(R$dimen.play_star_height_default));
-        this.mStarHeight = dimensionPixelSize;
-        this.mRange = obtainStyledAttributes.getInt(R$styleable.StarRatingBar_range, 5);
-        this.mShowEmptyStars = obtainStyledAttributes.getBoolean(R$styleable.StarRatingBar_show_empty_stars, true);
-        this.mIsInCompactMode = obtainStyledAttributes.getBoolean(R$styleable.StarRatingBar_compact_mode, false);
-        this.mTextSize = obtainStyledAttributes.getDimensionPixelSize(R$styleable.StarRatingBar_text_size, resources.getDimensionPixelSize(R$dimen.play_medium_size));
-        this.starColor = obtainStyledAttributes.getColor(R$styleable.StarRatingBar_star_color, resources.getColor(R$color.play_white));
-        int color = obtainStyledAttributes.getColor(R$styleable.StarRatingBar_star_bg_color, resources.getColor(R$color.play_transparent));
-        int color2 = obtainStyledAttributes.getColor(R$styleable.StarRatingBar_text_color, resources.getColor(R$color.play_secondary_text));
-        this.mTextColor = color2;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attrs, R.styleable.StarRatingBar);
+        this.mGap = obtainStyledAttributes.getDimensionPixelSize(R.styleable.StarRatingBar_gap, 0);
+        this.mRating = obtainStyledAttributes.getFloat(R.styleable.StarRatingBar_rating, 0.0f);
+        this.mStarHeight = obtainStyledAttributes.getDimensionPixelSize(R.styleable.StarRatingBar_star_height, resources.getDimensionPixelSize(R.dimen.play_star_height_default));
+        this.mRange = obtainStyledAttributes.getInt(R.styleable.StarRatingBar_range, 5);
+        this.mShowEmptyStars = obtainStyledAttributes.getBoolean(R.styleable.StarRatingBar_show_empty_stars, true);
+        this.mIsInCompactMode = obtainStyledAttributes.getBoolean(R.styleable.StarRatingBar_compact_mode, false);
+        this.mTextSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.StarRatingBar_text_size, resources.getDimensionPixelSize(R.dimen.play_medium_size));
+        this.starColor = obtainStyledAttributes.getColor(R.styleable.StarRatingBar_star_color, resources.getColor(R.color.play_white));
+        int color = obtainStyledAttributes.getColor(R.styleable.StarRatingBar_star_bg_color, resources.getColor(R.color.play_transparent));
+        this.mTextColor = obtainStyledAttributes.getColor(R.styleable.StarRatingBar_text_color, resources.getColor(R.color.play_secondary_text));
         obtainStyledAttributes.recycle();
         Paint paint = new Paint(1);
         this.mStarPaint = paint;
         paint.setColor(this.starColor);
-        paint.setStyle(Paint.Style.FILL);
+        this.mStarPaint.setStyle(Paint.Style.FILL);
         Paint paint2 = new Paint(1);
         this.mStarBackgroundPaint = paint2;
         paint2.setColor(color);
-        paint2.setStyle(Paint.Style.FILL);
-        double radiusForStarHeight = StarRatingBarUtils.getRadiusForStarHeight(dimensionPixelSize);
+        this.mStarBackgroundPaint.setStyle(Paint.Style.FILL);
+        double radiusForStarHeight = StarRatingBarUtils.getRadiusForStarHeight(this.mStarHeight);
         this.mRadius = radiusForStarHeight;
         this.mHalfStarWidth = (float) StarRatingBarUtils.getHalfStarWidthForRadius(radiusForStarHeight);
         TextPaint textPaint = new TextPaint(1);
         this.mTextPaint = textPaint;
         textPaint.density = resources.getDisplayMetrics().density;
-        textPaint.setTextSize(this.mTextSize);
-        textPaint.setFakeBoldText(false);
-        textPaint.setColor(color2);
+        this.mTextPaint.setTextSize(this.mTextSize);
+        this.mTextPaint.setFakeBoldText(false);
+        this.mTextPaint.setColor(this.mTextColor);
         updateTextHeightAndBaseline();
         updateRatingDescription();
-        PointF[] initializeStarVertices = StarRatingBarUtils.initializeStarVertices(radiusForStarHeight);
+        PointF[] initializeStarVertices = StarRatingBarUtils.initializeStarVertices(this.mRadius);
         this.mStarPath = StarRatingBarUtils.initializeStarPath(initializeStarVertices);
         this.mLeftHalfStarPath = initializeLeftHalfStarPath(initializeStarVertices);
         this.mRightHalfStarPath = initializeRightHalfStarPath(initializeStarVertices);
         setWillNotDraw(false);
     }
 
-    private int getNumOfHalfStars() {
-        return Float.compare(this.mRating % 1.0f, 0.0f) > 0 ? 1 : 0;
-    }
-
-    private static Path initializeLeftHalfStarPath(PointF[] pointFArr) {
-        Path path = new Path();
-        path.setFillType(Path.FillType.EVEN_ODD);
-        path.moveTo(pointFArr[0].x, pointFArr[0].y);
-        for (int length = pointFArr.length >> 1; length < pointFArr.length; length++) {
-            path.lineTo(pointFArr[length].x, pointFArr[length].y);
-        }
-        path.close();
-        return path;
-    }
-
-    private static Path initializeRightHalfStarPath(PointF[] pointFArr) {
-        Path path = new Path();
-        path.setFillType(Path.FillType.EVEN_ODD);
-        path.moveTo(pointFArr[0].x, pointFArr[0].y);
-        for (int i = 1; i <= (pointFArr.length >> 1); i++) {
-            path.lineTo(pointFArr[i].x, pointFArr[i].y);
-        }
-        path.close();
-        return path;
-    }
-
-    private void updateRatingDescription() {
-        this.mFormattedRating = StarRatingBarUtils.getFormattedRating(this.mRating);
-    }
-
-    private void updateTextHeightAndBaseline() {
-        Paint.FontMetrics fontMetrics = this.mTextPaint.getFontMetrics();
-        this.mTextHeight = (int) (Math.abs(fontMetrics.top) + Math.abs(fontMetrics.bottom));
-        this.mTextBaseline = (int) Math.abs(fontMetrics.top);
-    }
-
-    @Override // android.view.View
-    public int getBaseline() {
-        return this.mIsInCompactMode ? getPaddingTop() + this.mTextBaseline : getMeasuredHeight();
-    }
-
     public float getRating() {
         return this.mRating;
+    }
+
+    public void setRating(float rating) {
+        if (this.mRating == rating) {
+            return;
+        }
+        this.mRating = rating;
+        updateRatingDescription();
+        setContentDescription(getResources().getString(R.string.play_star_rating_content_description, this.mFormattedRating));
+        if (this.mIsInCompactMode || !this.mShowEmptyStars) {
+            requestLayout();
+        }
+        invalidate();
+    }
+
+    public void setCompactMode(boolean compactMode) {
+        if (this.mIsInCompactMode == compactMode) {
+            return;
+        }
+        this.mIsInCompactMode = compactMode;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setShowEmptyStars(boolean showEmptyStars) {
+        if (this.mShowEmptyStars == showEmptyStars) {
+            return;
+        }
+        this.mShowEmptyStars = showEmptyStars;
+        requestLayout();
+        invalidate();
+    }
+
+    public void setTextSize(int textSize) {
+        if (this.mTextSize == textSize) {
+            return;
+        }
+        this.mTextSize = textSize;
+        this.mTextPaint.setTextSize(textSize);
+        updateTextHeightAndBaseline();
+        requestLayout();
+        invalidate();
+    }
+
+    public void setStarColor(int starColor) {
+        this.starColor = starColor;
     }
 
     protected int getStarColor() {
@@ -138,6 +160,11 @@ public class StarRatingBar extends View implements StarRatingBarDelegate {
 
     protected int getTextColor() {
         return this.mTextColor;
+    }
+
+    @Override // android.view.View
+    public int getBaseline() {
+        return this.mIsInCompactMode ? getPaddingTop() + this.mTextBaseline : getMeasuredHeight();
     }
 
     @Override // android.view.View
@@ -160,34 +187,29 @@ public class StarRatingBar extends View implements StarRatingBarDelegate {
             canvas.drawText(this.mFormattedRating, f, f2 + this.mTextBaseline, this.mTextPaint);
             canvas.restore();
             canvas.save();
-            float f3 = this.mHalfStarWidth;
-            float f4 = this.mTextWidth;
-            float f5 = this.mGap;
-            float f6 = f + f3 + f4 + f5 + f5;
+            float f3 = f + this.mHalfStarWidth + this.mTextWidth + (this.mGap * 2.0f);
             double d = this.mRadius;
             double d2 = this.mHalfStarWidth;
             Double.isNaN(d2);
-            canvas.translate(f6, (((paddingTop - getPaddingBottom()) + getMeasuredHeight()) - (this.mTextHeight / 2)) + ((float) (d - d2)));
+            canvas.translate(f3, (((paddingTop - getPaddingBottom()) + getMeasuredHeight()) - (this.mTextHeight / 2)) + ((float) (d - d2)));
             canvas.drawPath(this.mStarPath, this.mStarPaint);
             canvas.restore();
         } else {
             int i = (int) this.mRating;
             int numOfHalfStars = getNumOfHalfStars();
-            float f7 = paddingStart + this.mHalfStarWidth;
-            float f8 = paddingTop + ((float) this.mRadius);
             int i2 = 0;
+            float f4 = paddingStart + this.mHalfStarWidth;
+            float f5 = paddingTop + ((float) this.mRadius);
             while (i2 < i) {
                 canvas.save();
-                float f9 = this.mHalfStarWidth;
-                canvas.translate((i2 * (f9 + f9 + this.mGap)) + f7, f8);
+                canvas.translate((i2 * ((this.mHalfStarWidth * 2.0f) + this.mGap)) + f4, f5);
                 canvas.drawPath(this.mStarPath, this.mStarPaint);
                 canvas.restore();
                 i2++;
             }
             if (numOfHalfStars == 1) {
                 canvas.save();
-                float f10 = this.mHalfStarWidth;
-                canvas.translate((i2 * (f10 + f10 + this.mGap)) + f7, f8);
+                canvas.translate((i2 * ((this.mHalfStarWidth * 2.0f) + this.mGap)) + f4, f5);
                 canvas.drawPath(this.mLeftHalfStarPath, this.mStarPaint);
                 canvas.drawPath(this.mRightHalfStarPath, this.mStarBackgroundPaint);
                 canvas.restore();
@@ -195,13 +217,12 @@ public class StarRatingBar extends View implements StarRatingBarDelegate {
             }
             if (this.mShowEmptyStars) {
                 while (true) {
-                    float f11 = i2;
-                    if (f11 >= this.mRange) {
+                    float f6 = i2;
+                    if (f6 >= this.mRange) {
                         break;
                     }
                     canvas.save();
-                    float f12 = this.mHalfStarWidth;
-                    canvas.translate((f11 * (f12 + f12 + this.mGap)) + f7, f8);
+                    canvas.translate((f6 * ((this.mHalfStarWidth * 2.0f) + this.mGap)) + f4, f5);
                     canvas.drawPath(this.mStarPath, this.mStarBackgroundPaint);
                     canvas.restore();
                     i2++;
@@ -212,77 +233,42 @@ public class StarRatingBar extends View implements StarRatingBarDelegate {
     }
 
     @Override // android.view.View
-    protected void onMeasure(int i, int i2) {
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         int paddingLeft;
-        double paddingTop;
-        double d;
-        if (View.MeasureSpec.getMode(i) == 1073741824 && View.MeasureSpec.getMode(i2) == 1073741824) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int i;
+        if (View.MeasureSpec.getMode(widthMeasureSpec) == 1073741824 && View.MeasureSpec.getMode(heightMeasureSpec) == 1073741824) {
+            setMeasuredDimension(View.MeasureSpec.getSize(widthMeasureSpec), View.MeasureSpec.getSize(heightMeasureSpec));
             return;
         }
         if (this.mIsInCompactMode) {
             this.mTextWidth = this.mTextPaint.measureText(this.mFormattedRating);
-            int paddingLeft2 = getPaddingLeft();
-            int paddingRight = getPaddingRight();
-            float f = this.mTextWidth;
-            float f2 = this.mGap;
-            float f3 = this.mHalfStarWidth;
-            paddingLeft = (int) (paddingLeft2 + paddingRight + f + f2 + f2 + f3 + f3);
-            paddingTop = getPaddingTop() + getPaddingBottom();
-            d = Math.max(this.mTextHeight, this.mStarHeight);
+            paddingLeft = (int) (getPaddingLeft() + getPaddingRight() + this.mTextWidth + (this.mGap * 2.0f) + (this.mHalfStarWidth * 2.0f));
+            double paddingTop = getPaddingTop() + getPaddingBottom();
+            double max = Math.max(this.mTextHeight, this.mStarHeight);
+            Double.isNaN(paddingTop);
+            i = (int) (paddingTop + max);
         } else {
             float ceil = this.mShowEmptyStars ? this.mRange : (float) Math.ceil(this.mRating);
-            paddingLeft = (int) (getPaddingLeft() + getPaddingRight() + ((ceil + ceil) * this.mHalfStarWidth) + ((ceil - 1.0f) * this.mGap));
-            paddingTop = getPaddingTop() + getPaddingBottom();
-            d = this.mStarHeight;
+            paddingLeft = (int) (getPaddingLeft() + getPaddingRight() + (2.0f * ceil * this.mHalfStarWidth) + ((ceil - 1.0f) * this.mGap));
+            double paddingTop2 = getPaddingTop() + getPaddingBottom();
+            double d = this.mStarHeight;
+            Double.isNaN(paddingTop2);
+            i = (int) (paddingTop2 + d);
         }
-        Double.isNaN(paddingTop);
-        setMeasuredDimension(paddingLeft, (int) (paddingTop + d));
+        setMeasuredDimension(paddingLeft, i);
     }
 
-    public void setCompactMode(boolean z) {
-        if (this.mIsInCompactMode == z) {
-            return;
-        }
-        this.mIsInCompactMode = z;
-        requestLayout();
-        invalidate();
+    private int getNumOfHalfStars() {
+        return Float.compare(this.mRating % 1.0f, 0.0f) > 0 ? 1 : 0;
     }
 
-    public void setRating(float f) {
-        if (this.mRating == f) {
-            return;
-        }
-        this.mRating = f;
-        updateRatingDescription();
-        setContentDescription(getResources().getString(R$string.play_star_rating_content_description, this.mFormattedRating));
-        if (this.mIsInCompactMode || !this.mShowEmptyStars) {
-            requestLayout();
-        }
-        invalidate();
+    private void updateTextHeightAndBaseline() {
+        Paint.FontMetrics fontMetrics = this.mTextPaint.getFontMetrics();
+        this.mTextHeight = (int) (Math.abs(fontMetrics.top) + Math.abs(fontMetrics.bottom));
+        this.mTextBaseline = (int) Math.abs(fontMetrics.top);
     }
 
-    public void setShowEmptyStars(boolean z) {
-        if (this.mShowEmptyStars == z) {
-            return;
-        }
-        this.mShowEmptyStars = z;
-        requestLayout();
-        invalidate();
-    }
-
-    public void setStarColor(int i) {
-        this.starColor = i;
-    }
-
-    public void setTextSize(int i) {
-        if (this.mTextSize == i) {
-            return;
-        }
-        this.mTextSize = i;
-        this.mTextPaint.setTextSize(i);
-        updateTextHeightAndBaseline();
-        requestLayout();
-        invalidate();
+    private void updateRatingDescription() {
+        this.mFormattedRating = StarRatingBarUtils.getFormattedRating(this.mRating);
     }
 }

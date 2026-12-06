@@ -20,14 +20,27 @@ public class AppCompatCheckedTextView extends CheckedTextView {
 
     public AppCompatCheckedTextView(Context context, AttributeSet attributeSet, int i) {
         super(TintContextWrapper.wrap(context), attributeSet, i);
-        ThemeUtils.checkAppCompatTheme(this, getContext());
         AppCompatTextHelper appCompatTextHelper = new AppCompatTextHelper(this);
         this.mTextHelper = appCompatTextHelper;
         appCompatTextHelper.loadFromAttributes(attributeSet, i);
-        appCompatTextHelper.applyCompoundDrawablesTints();
+        this.mTextHelper.applyCompoundDrawablesTints();
         TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(getContext(), attributeSet, TINT_ATTRS, i, 0);
         setCheckMarkDrawable(obtainStyledAttributes.getDrawable(0));
         obtainStyledAttributes.recycle();
+    }
+
+    @Override // android.widget.CheckedTextView
+    public void setCheckMarkDrawable(int i) {
+        setCheckMarkDrawable(AppCompatResources.getDrawable(getContext(), i));
+    }
+
+    @Override // android.widget.TextView
+    public void setTextAppearance(Context context, int i) {
+        super.setTextAppearance(context, i);
+        AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
+        if (appCompatTextHelper != null) {
+            appCompatTextHelper.onSetTextAppearance(context, i);
+        }
     }
 
     @Override // android.widget.CheckedTextView, android.widget.TextView, android.view.View
@@ -44,22 +57,8 @@ public class AppCompatCheckedTextView extends CheckedTextView {
         return AppCompatHintHelper.onCreateInputConnection(super.onCreateInputConnection(editorInfo), editorInfo, this);
     }
 
-    @Override // android.widget.CheckedTextView
-    public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(AppCompatResources.getDrawable(getContext(), i));
-    }
-
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
         super.setCustomSelectionActionModeCallback(TextViewCompat.wrapCustomSelectionActionModeCallback(this, callback));
-    }
-
-    @Override // android.widget.TextView
-    public void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
-        if (appCompatTextHelper != null) {
-            appCompatTextHelper.onSetTextAppearance(context, i);
-        }
     }
 }

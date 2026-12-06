@@ -8,57 +8,6 @@ class ViewBoundsCheck {
     final Callback mCallback;
 
     /* loaded from: classes.dex */
-    class BoundFlags {
-        int mBoundFlags = 0;
-        int mChildEnd;
-        int mChildStart;
-        int mRvEnd;
-        int mRvStart;
-
-        BoundFlags() {
-        }
-
-        void addFlags(int i) {
-            this.mBoundFlags = i | this.mBoundFlags;
-        }
-
-        boolean boundsMatch() {
-            int i = this.mBoundFlags;
-            if ((i & 7) == 0 || (i & compare(this.mChildStart, this.mRvStart)) != 0) {
-                int i2 = this.mBoundFlags;
-                if ((i2 & 112) == 0 || (i2 & (compare(this.mChildStart, this.mRvEnd) << 4)) != 0) {
-                    int i3 = this.mBoundFlags;
-                    if ((i3 & 1792) == 0 || (i3 & (compare(this.mChildEnd, this.mRvStart) << 8)) != 0) {
-                        int i4 = this.mBoundFlags;
-                        return (i4 & 28672) == 0 || (i4 & (compare(this.mChildEnd, this.mRvEnd) << 12)) != 0;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-
-        int compare(int i, int i2) {
-            if (i > i2) {
-                return 1;
-            }
-            return i == i2 ? 2 : 4;
-        }
-
-        void resetFlags() {
-            this.mBoundFlags = 0;
-        }
-
-        void setBounds(int i, int i2, int i3, int i4) {
-            this.mRvStart = i;
-            this.mRvEnd = i2;
-            this.mChildStart = i3;
-            this.mChildEnd = i4;
-        }
-    }
-
-    /* loaded from: classes.dex */
     interface Callback {
         View getChildAt(int i);
 
@@ -74,6 +23,60 @@ class ViewBoundsCheck {
     /* JADX INFO: Access modifiers changed from: package-private */
     public ViewBoundsCheck(Callback callback) {
         this.mCallback = callback;
+    }
+
+    /* loaded from: classes.dex */
+    static class BoundFlags {
+        int mBoundFlags = 0;
+        int mChildEnd;
+        int mChildStart;
+        int mRvEnd;
+        int mRvStart;
+
+        BoundFlags() {
+        }
+
+        void setBounds(int i, int i2, int i3, int i4) {
+            this.mRvStart = i;
+            this.mRvEnd = i2;
+            this.mChildStart = i3;
+            this.mChildEnd = i4;
+        }
+
+        void addFlags(int i) {
+            this.mBoundFlags = i | this.mBoundFlags;
+        }
+
+        void resetFlags() {
+            this.mBoundFlags = 0;
+        }
+
+        int compare(int i, int i2) {
+            if (i > i2) {
+                return 1;
+            }
+            if (i == i2) {
+                return 2;
+            }
+            return 4;
+        }
+
+        boolean boundsMatch() {
+            int i = this.mBoundFlags;
+            if ((i & 7) == 0 || (i & (compare(this.mChildStart, this.mRvStart) << 0)) != 0) {
+                int i2 = this.mBoundFlags;
+                if ((i2 & 112) == 0 || (i2 & (compare(this.mChildStart, this.mRvEnd) << 4)) != 0) {
+                    int i3 = this.mBoundFlags;
+                    if ((i3 & 1792) == 0 || (i3 & (compare(this.mChildEnd, this.mRvStart) << 8)) != 0) {
+                        int i4 = this.mBoundFlags;
+                        return (i4 & 28672) == 0 || (i4 & (compare(this.mChildEnd, this.mRvEnd) << 12)) != 0;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -102,5 +105,16 @@ class ViewBoundsCheck {
             i += i5;
         }
         return view;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public boolean isViewWithinBoundFlags(View view, int i) {
+        this.mBoundFlags.setBounds(this.mCallback.getParentStart(), this.mCallback.getParentEnd(), this.mCallback.getChildStart(view), this.mCallback.getChildEnd(view));
+        if (i != 0) {
+            this.mBoundFlags.resetFlags();
+            this.mBoundFlags.addFlags(i);
+            return this.mBoundFlags.boundsMatch();
+        }
+        return false;
     }
 }

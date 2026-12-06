@@ -5,23 +5,316 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.LazyField;
 import com.google.protobuf.MessageLite;
 import com.google.protobuf.WireFormat;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class FieldSet<T extends FieldDescriptorLite<T>> {
     private static final FieldSet DEFAULT_INSTANCE = new FieldSet(true);
     final SmallSortedMap<T, Object> fields;
     private boolean hasLazyField;
     private boolean isImmutable;
 
+    /* loaded from: classes2.dex */
+    public interface FieldDescriptorLite<T extends FieldDescriptorLite<T>> extends Comparable<T> {
+        WireFormat.JavaType getLiteJavaType();
+
+        WireFormat.FieldType getLiteType();
+
+        int getNumber();
+
+        MessageLite.Builder internalMergeFrom(MessageLite.Builder to, MessageLite from);
+
+        MutableMessageLite internalMergeFrom(MutableMessageLite from, MutableMessageLite to);
+
+        boolean isPacked();
+
+        boolean isRepeated();
+    }
+
+    private FieldSet() {
+        this.fields = SmallSortedMap.newFieldMap(16);
+    }
+
+    private FieldSet(final boolean dummy) {
+        this(SmallSortedMap.newFieldMap(0));
+        makeImmutable();
+    }
+
+    private FieldSet(SmallSortedMap<T, Object> fields) {
+        this.fields = fields;
+        makeImmutable();
+    }
+
+    public static <T extends FieldDescriptorLite<T>> FieldSet<T> newFieldSet() {
+        return new FieldSet<>();
+    }
+
+    public static <T extends FieldDescriptorLite<T>> FieldSet<T> emptySet() {
+        return DEFAULT_INSTANCE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public boolean isEmpty() {
+        return this.fields.isEmpty();
+    }
+
+    public void makeImmutable() {
+        if (this.isImmutable) {
+            return;
+        }
+        this.fields.makeImmutable();
+        this.isImmutable = true;
+    }
+
+    public boolean isImmutable() {
+        return this.isImmutable;
+    }
+
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof FieldSet)) {
+            return false;
+        }
+        return this.fields.equals(((FieldSet) o).fields);
+    }
+
+    public int hashCode() {
+        return this.fields.hashCode();
+    }
+
+    /* renamed from: clone */
+    public FieldSet<T> m10clone() {
+        FieldSet<T> newFieldSet = newFieldSet();
+        for (int i = 0; i < this.fields.getNumArrayEntries(); i++) {
+            Map.Entry<T, Object> arrayEntryAt = this.fields.getArrayEntryAt(i);
+            newFieldSet.setField(arrayEntryAt.getKey(), arrayEntryAt.getValue());
+        }
+        for (Map.Entry<T, Object> entry : this.fields.getOverflowEntries()) {
+            newFieldSet.setField(entry.getKey(), entry.getValue());
+        }
+        newFieldSet.hasLazyField = this.hasLazyField;
+        return newFieldSet;
+    }
+
+    public Iterator<Map.Entry<T, Object>> iterator() {
+        if (this.hasLazyField) {
+            return new LazyField.LazyIterator(this.fields.entrySet().iterator());
+        }
+        return this.fields.entrySet().iterator();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public Iterator<Map.Entry<T, Object>> descendingIterator() {
+        if (this.hasLazyField) {
+            return new LazyField.LazyIterator(this.fields.descendingEntrySet().iterator());
+        }
+        return this.fields.descendingEntrySet().iterator();
+    }
+
+    public Object getField(final T descriptor) {
+        Object obj = this.fields.get(descriptor);
+        if (obj instanceof LazyField) {
+            return ((LazyField) obj).getValue();
+        }
+        return obj;
+    }
+
+    public void setField(final T descriptor, Object value) {
+        if (descriptor.isRepeated()) {
+            if (!(value instanceof List)) {
+                throw new IllegalArgumentException("Wrong object type used with protocol message reflection.");
+            }
+            ArrayList<Object> arrayList = new ArrayList();
+            arrayList.addAll((List) value);
+            for (Object obj : arrayList) {
+                verifyType(descriptor.getLiteType(), obj);
+            }
+            value = arrayList;
+        } else {
+            verifyType(descriptor.getLiteType(), value);
+        }
+        if (value instanceof LazyField) {
+            this.hasLazyField = true;
+        }
+        this.fields.put((SmallSortedMap<T, Object>) descriptor, (T) value);
+    }
+
+    public void addRepeatedField(final T descriptor, final Object value) {
+        List list;
+        if (!descriptor.isRepeated()) {
+            throw new IllegalArgumentException("addRepeatedField() can only be called on repeated fields.");
+        }
+        verifyType(descriptor.getLiteType(), value);
+        Object field = getField(descriptor);
+        if (field == null) {
+            list = new ArrayList();
+            this.fields.put((SmallSortedMap<T, Object>) descriptor, (T) list);
+        } else {
+            list = (List) field;
+        }
+        list.add(value);
+    }
+
+    private void verifyType(final WireFormat.FieldType type, final Object value) {
+        if (!isValidType(type, value)) {
+            throw new IllegalArgumentException("Wrong object type used with protocol message reflection.");
+        }
+    }
+
+    private static boolean isValidType(final WireFormat.FieldType type, final Object value) {
+        Internal.checkNotNull(value);
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[type.getJavaType().ordinal()]) {
+            case 1:
+                return value instanceof Integer;
+            case 2:
+                return value instanceof Long;
+            case 3:
+                return value instanceof Float;
+            case 4:
+                return value instanceof Double;
+            case 5:
+                return value instanceof Boolean;
+            case 6:
+                return value instanceof String;
+            case 7:
+                return (value instanceof ByteString) || (value instanceof byte[]);
+            case 8:
+                return (value instanceof Integer) || (value instanceof Internal.EnumLite);
+            case 9:
+                return (value instanceof MessageLite) || (value instanceof LazyField);
+            default:
+                return false;
+        }
+    }
+
+    public boolean isInitialized() {
+        for (int i = 0; i < this.fields.getNumArrayEntries(); i++) {
+            if (!isInitialized(this.fields.getArrayEntryAt(i))) {
+                return false;
+            }
+        }
+        for (Map.Entry<T, Object> entry : this.fields.getOverflowEntries()) {
+            if (!isInitialized(entry)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static <T extends FieldDescriptorLite<T>> boolean isInitialized(final Map.Entry<T, Object> entry) {
+        T key = entry.getKey();
+        if (key.getLiteJavaType() == WireFormat.JavaType.MESSAGE) {
+            if (key.isRepeated()) {
+                for (MessageLite messageLite : (List) entry.getValue()) {
+                    if (!messageLite.isInitialized()) {
+                        return false;
+                    }
+                }
+            } else {
+                Object value = entry.getValue();
+                if (value instanceof MessageLite) {
+                    if (!((MessageLite) value).isInitialized()) {
+                        return false;
+                    }
+                } else if (value instanceof LazyField) {
+                    return true;
+                } else {
+                    throw new IllegalArgumentException("Wrong object type used with protocol message reflection.");
+                }
+            }
+        }
+        return true;
+    }
+
+    static int getWireFormatForFieldType(final WireFormat.FieldType type, boolean isPacked) {
+        if (isPacked) {
+            return 2;
+        }
+        return type.getWireType();
+    }
+
+    public void mergeFrom(final FieldSet<T> other) {
+        for (int i = 0; i < other.fields.getNumArrayEntries(); i++) {
+            mergeFromField(other.fields.getArrayEntryAt(i));
+        }
+        for (Map.Entry<T, Object> entry : other.fields.getOverflowEntries()) {
+            mergeFromField(entry);
+        }
+    }
+
+    private static Object cloneIfMutable(Object value) {
+        if (value instanceof MutableMessageLite) {
+            return ((MutableMessageLite) value).clone();
+        }
+        if (value instanceof byte[]) {
+            byte[] bArr = (byte[]) value;
+            byte[] bArr2 = new byte[bArr.length];
+            System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
+            return bArr2;
+        }
+        return value;
+    }
+
+    private void mergeFromField(final Map.Entry<T, Object> entry) {
+        MessageLite build;
+        T key = entry.getKey();
+        Object value = entry.getValue();
+        if (value instanceof LazyField) {
+            value = ((LazyField) value).getValue();
+        }
+        if (key.isRepeated()) {
+            Object field = getField(key);
+            if (field == null) {
+                field = new ArrayList();
+            }
+            for (Object obj : (List) value) {
+                ((List) field).add(cloneIfMutable(obj));
+            }
+            this.fields.put((SmallSortedMap<T, Object>) key, (T) field);
+        } else if (key.getLiteJavaType() == WireFormat.JavaType.MESSAGE) {
+            Object field2 = getField(key);
+            if (field2 == null) {
+                this.fields.put((SmallSortedMap<T, Object>) key, (T) cloneIfMutable(value));
+                return;
+            }
+            if (field2 instanceof MutableMessageLite) {
+                build = key.internalMergeFrom((MutableMessageLite) field2, (MutableMessageLite) value);
+            } else {
+                build = key.internalMergeFrom(((MessageLite) field2).toBuilder(), (MessageLite) value).build();
+            }
+            this.fields.put((SmallSortedMap<T, Object>) key, (T) build);
+        } else {
+            this.fields.put((SmallSortedMap<T, Object>) key, (T) cloneIfMutable(value));
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static void writeElement(final CodedOutputStream output, final WireFormat.FieldType type, final int number, final Object value) throws IOException {
+        if (type == WireFormat.FieldType.GROUP) {
+            MessageLite messageLite = (MessageLite) value;
+            if (Internal.isProto1Group(messageLite)) {
+                output.writeTag(number, 3);
+                output.writeGroupNoTag(messageLite);
+                return;
+            }
+            output.writeGroup(number, messageLite);
+            return;
+        }
+        output.writeTag(number, getWireFormatForFieldType(type, false));
+        writeElementNoTag(output, type, value);
+    }
+
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.google.protobuf.FieldSet$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public /* synthetic */ class AnonymousClass1 {
+    /* loaded from: classes2.dex */
+    public static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
 
@@ -141,381 +434,80 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         }
     }
 
-    /* loaded from: classes.dex */
-    public interface FieldDescriptorLite<T extends FieldDescriptorLite<T>> extends Comparable<T> {
-        WireFormat.JavaType getLiteJavaType();
-
-        WireFormat.FieldType getLiteType();
-
-        int getNumber();
-
-        MessageLite.Builder internalMergeFrom(MessageLite.Builder builder, MessageLite messageLite);
-
-        MutableMessageLite internalMergeFrom(MutableMessageLite mutableMessageLite, MutableMessageLite mutableMessageLite2);
-
-        boolean isPacked();
-
-        boolean isRepeated();
-    }
-
-    private FieldSet() {
-        this.fields = SmallSortedMap.newFieldMap(16);
-    }
-
-    private FieldSet(SmallSortedMap<T, Object> smallSortedMap) {
-        this.fields = smallSortedMap;
-        makeImmutable();
-    }
-
-    private FieldSet(boolean z) {
-        this(SmallSortedMap.newFieldMap(0));
-        makeImmutable();
-    }
-
-    private static Object cloneIfMutable(Object obj) {
-        if (obj instanceof MutableMessageLite) {
-            return ((MutableMessageLite) obj).clone();
-        }
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            byte[] bArr2 = new byte[bArr.length];
-            System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
-            return bArr2;
-        }
-        return obj;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeElementSize(WireFormat.FieldType fieldType, int i, Object obj) {
-        int computeTagSize = CodedOutputStream.computeTagSize(i);
-        if (fieldType == WireFormat.FieldType.GROUP && !Internal.isProto1Group((MessageLite) obj)) {
-            computeTagSize += computeTagSize;
-        }
-        return computeTagSize + computeElementSizeNoTag(fieldType, obj);
-    }
-
-    static int computeElementSizeNoTag(WireFormat.FieldType fieldType, Object obj) {
-        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
+    static void writeElementNoTag(final CodedOutputStream output, final WireFormat.FieldType type, final Object value) throws IOException {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[type.ordinal()]) {
             case 1:
-                return CodedOutputStream.computeDoubleSizeNoTag(((Double) obj).doubleValue());
-            case 2:
-                return CodedOutputStream.computeFloatSizeNoTag(((Float) obj).floatValue());
-            case 3:
-                return CodedOutputStream.computeInt64SizeNoTag(((Long) obj).longValue());
-            case 4:
-                return CodedOutputStream.computeUInt64SizeNoTag(((Long) obj).longValue());
-            case 5:
-                return CodedOutputStream.computeInt32SizeNoTag(((Integer) obj).intValue());
-            case 6:
-                return CodedOutputStream.computeFixed64SizeNoTag(((Long) obj).longValue());
-            case 7:
-                return CodedOutputStream.computeFixed32SizeNoTag(((Integer) obj).intValue());
-            case 8:
-                return CodedOutputStream.computeBoolSizeNoTag(((Boolean) obj).booleanValue());
-            case 9:
-                return CodedOutputStream.computeGroupSizeNoTag((MessageLite) obj);
-            case 10:
-                return obj instanceof LazyField ? CodedOutputStream.computeLazyFieldSizeNoTag((LazyField) obj) : CodedOutputStream.computeMessageSizeNoTag((MessageLite) obj);
-            case 11:
-                return obj instanceof ByteString ? CodedOutputStream.computeBytesSizeNoTag((ByteString) obj) : CodedOutputStream.computeStringSizeNoTag((String) obj);
-            case 12:
-                return obj instanceof ByteString ? CodedOutputStream.computeBytesSizeNoTag((ByteString) obj) : CodedOutputStream.computeByteArraySizeNoTag((byte[]) obj);
-            case 13:
-                return CodedOutputStream.computeUInt32SizeNoTag(((Integer) obj).intValue());
-            case 14:
-                return CodedOutputStream.computeSFixed32SizeNoTag(((Integer) obj).intValue());
-            case 15:
-                return CodedOutputStream.computeSFixed64SizeNoTag(((Long) obj).longValue());
-            case 16:
-                return CodedOutputStream.computeSInt32SizeNoTag(((Integer) obj).intValue());
-            case 17:
-                return CodedOutputStream.computeSInt64SizeNoTag(((Long) obj).longValue());
-            case 18:
-                return obj instanceof Internal.EnumLite ? CodedOutputStream.computeEnumSizeNoTag(((Internal.EnumLite) obj).getNumber()) : CodedOutputStream.computeEnumSizeNoTag(((Integer) obj).intValue());
-            default:
-                throw new RuntimeException("There is no way to get here, but the compiler thinks otherwise.");
-        }
-    }
-
-    public static int computeFieldSize(FieldDescriptorLite<?> fieldDescriptorLite, Object obj) {
-        WireFormat.FieldType liteType = fieldDescriptorLite.getLiteType();
-        int number = fieldDescriptorLite.getNumber();
-        if (fieldDescriptorLite.isRepeated()) {
-            int i = 0;
-            List<Object> list = (List) obj;
-            if (fieldDescriptorLite.isPacked()) {
-                for (Object obj2 : list) {
-                    i += computeElementSizeNoTag(liteType, obj2);
-                }
-                return CodedOutputStream.computeTagSize(number) + i + CodedOutputStream.computeRawVarint32Size(i);
-            }
-            for (Object obj3 : list) {
-                i += computeElementSize(liteType, number, obj3);
-            }
-            return i;
-        }
-        return computeElementSize(liteType, number, obj);
-    }
-
-    public static <T extends FieldDescriptorLite<T>> FieldSet<T> emptySet() {
-        return DEFAULT_INSTANCE;
-    }
-
-    private int getMessageSetSerializedSize(Map.Entry<T, Object> entry) {
-        T key = entry.getKey();
-        Object value = entry.getValue();
-        if (key.getLiteJavaType() != WireFormat.JavaType.MESSAGE || key.isRepeated() || key.isPacked()) {
-            return computeFieldSize(key, value);
-        }
-        boolean z = value instanceof LazyField;
-        int number = entry.getKey().getNumber();
-        return z ? CodedOutputStream.computeLazyFieldMessageSetExtensionSize(number, (LazyField) value) : CodedOutputStream.computeMessageSetExtensionSize(number, (MessageLite) value);
-    }
-
-    static int getWireFormatForFieldType(WireFormat.FieldType fieldType, boolean z) {
-        if (z) {
-            return 2;
-        }
-        return fieldType.getWireType();
-    }
-
-    private static <T extends FieldDescriptorLite<T>> boolean isInitialized(Map.Entry<T, Object> entry) {
-        T key = entry.getKey();
-        if (key.getLiteJavaType() == WireFormat.JavaType.MESSAGE) {
-            boolean isRepeated = key.isRepeated();
-            Object value = entry.getValue();
-            if (isRepeated) {
-                for (MessageLite messageLite : (List) value) {
-                    if (!messageLite.isInitialized()) {
-                        return false;
-                    }
-                }
-            } else if (!(value instanceof MessageLite)) {
-                if (value instanceof LazyField) {
-                    return true;
-                }
-                throw new IllegalArgumentException("Wrong object type used with protocol message reflection.");
-            } else if (!((MessageLite) value).isInitialized()) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    private static boolean isValidType(WireFormat.FieldType fieldType, Object obj) {
-        Internal.checkNotNull(obj);
-        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[fieldType.getJavaType().ordinal()]) {
-            case 1:
-                return obj instanceof Integer;
-            case 2:
-                return obj instanceof Long;
-            case 3:
-                return obj instanceof Float;
-            case 4:
-                return obj instanceof Double;
-            case 5:
-                return obj instanceof Boolean;
-            case 6:
-                return obj instanceof String;
-            case 7:
-                return (obj instanceof ByteString) || (obj instanceof byte[]);
-            case 8:
-                return (obj instanceof Integer) || (obj instanceof Internal.EnumLite);
-            case 9:
-                return (obj instanceof MessageLite) || (obj instanceof LazyField);
-            default:
-                return false;
-        }
-    }
-
-    private void mergeFromField(Map.Entry<T, Object> entry) {
-        T key = entry.getKey();
-        Object value = entry.getValue();
-        if (value instanceof LazyField) {
-            value = ((LazyField) value).getValue();
-        }
-        if (key.isRepeated()) {
-            Object field = getField(key);
-            if (field == null) {
-                field = new ArrayList();
-            }
-            for (Object obj : (List) value) {
-                ((List) field).add(cloneIfMutable(obj));
-            }
-            this.fields.put((SmallSortedMap<T, Object>) key, (T) field);
-        } else if (key.getLiteJavaType() != WireFormat.JavaType.MESSAGE) {
-            this.fields.put((SmallSortedMap<T, Object>) key, (T) cloneIfMutable(value));
-        } else {
-            Object field2 = getField(key);
-            if (field2 == null) {
-                this.fields.put((SmallSortedMap<T, Object>) key, (T) cloneIfMutable(value));
-            } else {
-                this.fields.put((SmallSortedMap<T, Object>) key, (T) (field2 instanceof MutableMessageLite ? key.internalMergeFrom((MutableMessageLite) field2, (MutableMessageLite) value) : key.internalMergeFrom(((MessageLite) field2).toBuilder(), (MessageLite) value).build()));
-            }
-        }
-    }
-
-    public static <T extends FieldDescriptorLite<T>> FieldSet<T> newFieldSet() {
-        return new FieldSet<>();
-    }
-
-    private void verifyType(T t, Object obj) {
-        if (!isValidType(t.getLiteType(), obj)) {
-            throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(t.getNumber()), t.getLiteType().getJavaType(), obj.getClass().getName()));
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void writeElement(CodedOutputStream codedOutputStream, WireFormat.FieldType fieldType, int i, Object obj) {
-        if (fieldType != WireFormat.FieldType.GROUP) {
-            codedOutputStream.writeTag(i, getWireFormatForFieldType(fieldType, false));
-            writeElementNoTag(codedOutputStream, fieldType, obj);
-            return;
-        }
-        MessageLite messageLite = (MessageLite) obj;
-        if (!Internal.isProto1Group(messageLite)) {
-            codedOutputStream.writeGroup(i, messageLite);
-            return;
-        }
-        codedOutputStream.writeTag(i, 3);
-        codedOutputStream.writeGroupNoTag(messageLite);
-    }
-
-    static void writeElementNoTag(CodedOutputStream codedOutputStream, WireFormat.FieldType fieldType, Object obj) {
-        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
-            case 1:
-                codedOutputStream.writeDoubleNoTag(((Double) obj).doubleValue());
+                output.writeDoubleNoTag(((Double) value).doubleValue());
                 return;
             case 2:
-                codedOutputStream.writeFloatNoTag(((Float) obj).floatValue());
+                output.writeFloatNoTag(((Float) value).floatValue());
                 return;
             case 3:
-                codedOutputStream.writeInt64NoTag(((Long) obj).longValue());
+                output.writeInt64NoTag(((Long) value).longValue());
                 return;
             case 4:
-                codedOutputStream.writeUInt64NoTag(((Long) obj).longValue());
+                output.writeUInt64NoTag(((Long) value).longValue());
                 return;
             case 5:
-                codedOutputStream.writeInt32NoTag(((Integer) obj).intValue());
+                output.writeInt32NoTag(((Integer) value).intValue());
                 return;
             case 6:
-                codedOutputStream.writeFixed64NoTag(((Long) obj).longValue());
+                output.writeFixed64NoTag(((Long) value).longValue());
                 return;
             case 7:
-                codedOutputStream.writeFixed32NoTag(((Integer) obj).intValue());
+                output.writeFixed32NoTag(((Integer) value).intValue());
                 return;
             case 8:
-                codedOutputStream.writeBoolNoTag(((Boolean) obj).booleanValue());
+                output.writeBoolNoTag(((Boolean) value).booleanValue());
                 return;
             case 9:
-                codedOutputStream.writeGroupNoTag((MessageLite) obj);
+                output.writeGroupNoTag((MessageLite) value);
                 return;
             case 10:
-                codedOutputStream.writeMessageNoTag((MessageLite) obj);
+                output.writeMessageNoTag((MessageLite) value);
                 return;
             case 11:
-                if (obj instanceof ByteString) {
-                    codedOutputStream.writeBytesNoTag((ByteString) obj);
+                if (value instanceof ByteString) {
+                    output.writeBytesNoTag((ByteString) value);
                     return;
                 } else {
-                    codedOutputStream.writeStringNoTag((String) obj);
+                    output.writeStringNoTag((String) value);
                     return;
                 }
             case 12:
-                if (obj instanceof ByteString) {
-                    codedOutputStream.writeBytesNoTag((ByteString) obj);
+                if (value instanceof ByteString) {
+                    output.writeBytesNoTag((ByteString) value);
                     return;
                 } else {
-                    codedOutputStream.writeByteArrayNoTag((byte[]) obj);
+                    output.writeByteArrayNoTag((byte[]) value);
                     return;
                 }
             case 13:
-                codedOutputStream.writeUInt32NoTag(((Integer) obj).intValue());
+                output.writeUInt32NoTag(((Integer) value).intValue());
                 return;
             case 14:
-                codedOutputStream.writeSFixed32NoTag(((Integer) obj).intValue());
+                output.writeSFixed32NoTag(((Integer) value).intValue());
                 return;
             case 15:
-                codedOutputStream.writeSFixed64NoTag(((Long) obj).longValue());
+                output.writeSFixed64NoTag(((Long) value).longValue());
                 return;
             case 16:
-                codedOutputStream.writeSInt32NoTag(((Integer) obj).intValue());
+                output.writeSInt32NoTag(((Integer) value).intValue());
                 return;
             case 17:
-                codedOutputStream.writeSInt64NoTag(((Long) obj).longValue());
+                output.writeSInt64NoTag(((Long) value).longValue());
                 return;
             case 18:
-                if (obj instanceof Internal.EnumLite) {
-                    codedOutputStream.writeEnumNoTag(((Internal.EnumLite) obj).getNumber());
+                if (value instanceof Internal.EnumLite) {
+                    output.writeEnumNoTag(((Internal.EnumLite) value).getNumber());
                     return;
                 } else {
-                    codedOutputStream.writeEnumNoTag(((Integer) obj).intValue());
+                    output.writeEnumNoTag(((Integer) value).intValue());
                     return;
                 }
             default:
                 return;
         }
-    }
-
-    public void addRepeatedField(T t, Object obj) {
-        List list;
-        if (!t.isRepeated()) {
-            throw new IllegalArgumentException("addRepeatedField() can only be called on repeated fields.");
-        }
-        verifyType(t, obj);
-        Object field = getField(t);
-        if (field == null) {
-            list = new ArrayList();
-            this.fields.put((SmallSortedMap<T, Object>) t, (T) list);
-        } else {
-            list = (List) field;
-        }
-        list.add(obj);
-    }
-
-    /* renamed from: clone */
-    public FieldSet<T> m7clone() {
-        FieldSet<T> newFieldSet = newFieldSet();
-        for (int i = 0; i < this.fields.getNumArrayEntries(); i++) {
-            Map.Entry<T, Object> arrayEntryAt = this.fields.getArrayEntryAt(i);
-            newFieldSet.setField(arrayEntryAt.getKey(), arrayEntryAt.getValue());
-        }
-        for (Map.Entry<T, Object> entry : this.fields.getOverflowEntries()) {
-            newFieldSet.setField(entry.getKey(), entry.getValue());
-        }
-        newFieldSet.hasLazyField = this.hasLazyField;
-        return newFieldSet;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Iterator<Map.Entry<T, Object>> descendingIterator() {
-        return this.hasLazyField ? new LazyField.LazyIterator(this.fields.descendingEntrySet().iterator()) : this.fields.descendingEntrySet().iterator();
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof FieldSet) {
-            return this.fields.equals(((FieldSet) obj).fields);
-        }
-        return false;
-    }
-
-    public Object getField(T t) {
-        Object obj = this.fields.get(t);
-        return obj instanceof LazyField ? ((LazyField) obj).getValue() : obj;
-    }
-
-    public int getMessageSetSerializedSize() {
-        int i = 0;
-        for (int i2 = 0; i2 < this.fields.getNumArrayEntries(); i2++) {
-            i += getMessageSetSerializedSize(this.fields.getArrayEntryAt(i2));
-        }
-        for (Map.Entry<T, Object> entry : this.fields.getOverflowEntries()) {
-            i += getMessageSetSerializedSize(entry);
-        }
-        return i;
     }
 
     public int getSerializedSize() {
@@ -530,71 +522,109 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         return i;
     }
 
-    public int hashCode() {
-        return this.fields.hashCode();
+    public int getMessageSetSerializedSize() {
+        int i = 0;
+        for (int i2 = 0; i2 < this.fields.getNumArrayEntries(); i2++) {
+            i += getMessageSetSerializedSize(this.fields.getArrayEntryAt(i2));
+        }
+        for (Map.Entry<T, Object> entry : this.fields.getOverflowEntries()) {
+            i += getMessageSetSerializedSize(entry);
+        }
+        return i;
+    }
+
+    private int getMessageSetSerializedSize(final Map.Entry<T, Object> entry) {
+        T key = entry.getKey();
+        Object value = entry.getValue();
+        if (key.getLiteJavaType() == WireFormat.JavaType.MESSAGE && !key.isRepeated() && !key.isPacked()) {
+            if (value instanceof LazyField) {
+                return CodedOutputStream.computeLazyFieldMessageSetExtensionSize(entry.getKey().getNumber(), (LazyField) value);
+            }
+            return CodedOutputStream.computeMessageSetExtensionSize(entry.getKey().getNumber(), (MessageLite) value);
+        }
+        return computeFieldSize(key, value);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isEmpty() {
-        return this.fields.isEmpty();
+    public static int computeElementSize(final WireFormat.FieldType type, final int number, final Object value) {
+        int computeTagSize = CodedOutputStream.computeTagSize(number);
+        if (type == WireFormat.FieldType.GROUP && !Internal.isProto1Group((MessageLite) value)) {
+            computeTagSize *= 2;
+        }
+        return computeTagSize + computeElementSizeNoTag(type, value);
     }
 
-    public boolean isImmutable() {
-        return this.isImmutable;
+    static int computeElementSizeNoTag(final WireFormat.FieldType type, final Object value) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[type.ordinal()]) {
+            case 1:
+                return CodedOutputStream.computeDoubleSizeNoTag(((Double) value).doubleValue());
+            case 2:
+                return CodedOutputStream.computeFloatSizeNoTag(((Float) value).floatValue());
+            case 3:
+                return CodedOutputStream.computeInt64SizeNoTag(((Long) value).longValue());
+            case 4:
+                return CodedOutputStream.computeUInt64SizeNoTag(((Long) value).longValue());
+            case 5:
+                return CodedOutputStream.computeInt32SizeNoTag(((Integer) value).intValue());
+            case 6:
+                return CodedOutputStream.computeFixed64SizeNoTag(((Long) value).longValue());
+            case 7:
+                return CodedOutputStream.computeFixed32SizeNoTag(((Integer) value).intValue());
+            case 8:
+                return CodedOutputStream.computeBoolSizeNoTag(((Boolean) value).booleanValue());
+            case 9:
+                return CodedOutputStream.computeGroupSizeNoTag((MessageLite) value);
+            case 10:
+                if (value instanceof LazyField) {
+                    return CodedOutputStream.computeLazyFieldSizeNoTag((LazyField) value);
+                }
+                return CodedOutputStream.computeMessageSizeNoTag((MessageLite) value);
+            case 11:
+                if (value instanceof ByteString) {
+                    return CodedOutputStream.computeBytesSizeNoTag((ByteString) value);
+                }
+                return CodedOutputStream.computeStringSizeNoTag((String) value);
+            case 12:
+                if (value instanceof ByteString) {
+                    return CodedOutputStream.computeBytesSizeNoTag((ByteString) value);
+                }
+                return CodedOutputStream.computeByteArraySizeNoTag((byte[]) value);
+            case 13:
+                return CodedOutputStream.computeUInt32SizeNoTag(((Integer) value).intValue());
+            case 14:
+                return CodedOutputStream.computeSFixed32SizeNoTag(((Integer) value).intValue());
+            case 15:
+                return CodedOutputStream.computeSFixed64SizeNoTag(((Long) value).longValue());
+            case 16:
+                return CodedOutputStream.computeSInt32SizeNoTag(((Integer) value).intValue());
+            case 17:
+                return CodedOutputStream.computeSInt64SizeNoTag(((Long) value).longValue());
+            case 18:
+                if (value instanceof Internal.EnumLite) {
+                    return CodedOutputStream.computeEnumSizeNoTag(((Internal.EnumLite) value).getNumber());
+                }
+                return CodedOutputStream.computeEnumSizeNoTag(((Integer) value).intValue());
+            default:
+                throw new RuntimeException("There is no way to get here, but the compiler thinks otherwise.");
+        }
     }
 
-    public boolean isInitialized() {
-        for (int i = 0; i < this.fields.getNumArrayEntries(); i++) {
-            if (!isInitialized(this.fields.getArrayEntryAt(i))) {
-                return false;
+    public static int computeFieldSize(final FieldDescriptorLite<?> descriptor, final Object value) {
+        WireFormat.FieldType liteType = descriptor.getLiteType();
+        int number = descriptor.getNumber();
+        if (descriptor.isRepeated()) {
+            int i = 0;
+            if (descriptor.isPacked()) {
+                for (Object obj : (List) value) {
+                    i += computeElementSizeNoTag(liteType, obj);
+                }
+                return CodedOutputStream.computeTagSize(number) + i + CodedOutputStream.computeRawVarint32Size(i);
             }
-        }
-        for (Map.Entry<T, Object> entry : this.fields.getOverflowEntries()) {
-            if (!isInitialized(entry)) {
-                return false;
+            for (Object obj2 : (List) value) {
+                i += computeElementSize(liteType, number, obj2);
             }
+            return i;
         }
-        return true;
-    }
-
-    public Iterator<Map.Entry<T, Object>> iterator() {
-        return this.hasLazyField ? new LazyField.LazyIterator(this.fields.entrySet().iterator()) : this.fields.entrySet().iterator();
-    }
-
-    public void makeImmutable() {
-        if (this.isImmutable) {
-            return;
-        }
-        this.fields.makeImmutable();
-        this.isImmutable = true;
-    }
-
-    public void mergeFrom(FieldSet<T> fieldSet) {
-        for (int i = 0; i < fieldSet.fields.getNumArrayEntries(); i++) {
-            mergeFromField(fieldSet.fields.getArrayEntryAt(i));
-        }
-        for (Map.Entry<T, Object> entry : fieldSet.fields.getOverflowEntries()) {
-            mergeFromField(entry);
-        }
-    }
-
-    public void setField(T t, Object obj) {
-        if (!t.isRepeated()) {
-            verifyType(t, obj);
-        } else if (!(obj instanceof List)) {
-            throw new IllegalArgumentException("Wrong object type used with protocol message reflection.");
-        } else {
-            ArrayList arrayList = new ArrayList();
-            arrayList.addAll((List) obj);
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                verifyType(t, arrayList.get(i));
-            }
-            obj = arrayList;
-        }
-        if (obj instanceof LazyField) {
-            this.hasLazyField = true;
-        }
-        this.fields.put((SmallSortedMap<T, Object>) t, (T) obj);
+        return computeElementSize(liteType, number, value);
     }
 }

@@ -7,31 +7,25 @@ import android.util.Log;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-public final class FragmentManagerViewModel extends ViewModel {
+public class FragmentManagerViewModel extends ViewModel {
     private static final ViewModelProvider.Factory FACTORY = new ViewModelProvider.Factory() { // from class: android.support.v4.app.FragmentManagerViewModel.1
         @Override // android.arch.lifecycle.ViewModelProvider.Factory
         public <T extends ViewModel> T create(Class<T> cls) {
             return new FragmentManagerViewModel(true);
         }
     };
-    private static final String TAG = "FragmentManager";
     private final boolean mStateAutomaticallySaved;
-    private final HashMap<String, Fragment> mRetainedFragments = new HashMap<>();
+    private final HashSet<Fragment> mRetainedFragments = new HashSet<>();
     private final HashMap<String, FragmentManagerViewModel> mChildNonConfigs = new HashMap<>();
     private final HashMap<String, ViewModelStore> mViewModelStores = new HashMap<>();
     private boolean mHasBeenCleared = false;
     private boolean mHasSavedSnapshot = false;
-    private boolean mIsStateSaved = false;
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentManagerViewModel(boolean z) {
-        this.mStateAutomaticallySaved = z;
-    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static FragmentManagerViewModel getInstance(ViewModelStore viewModelStore) {
@@ -39,56 +33,48 @@ public final class FragmentManagerViewModel extends ViewModel {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void addRetainedFragment(Fragment fragment) {
-        String str;
-        if (this.mIsStateSaved) {
-            if (!FragmentManager.isLoggingEnabled(2)) {
-                return;
-            }
-            str = "Ignoring addRetainedFragment as the state is already saved";
-        } else if (this.mRetainedFragments.containsKey(fragment.mWho)) {
-            return;
-        } else {
-            this.mRetainedFragments.put(fragment.mWho, fragment);
-            if (!FragmentManager.isLoggingEnabled(2)) {
-                return;
-            }
-            str = "Updating retained Fragments: Added " + fragment;
+    public FragmentManagerViewModel(boolean z) {
+        this.mStateAutomaticallySaved = z;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // android.arch.lifecycle.ViewModel
+    public void onCleared() {
+        if (FragmentManagerImpl.DEBUG) {
+            Log.d("FragmentManager", "onCleared called for " + this);
         }
-        Log.v(TAG, str);
+        this.mHasBeenCleared = true;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearNonConfigState(Fragment fragment) {
-        if (FragmentManager.isLoggingEnabled(3)) {
-            Log.d(TAG, "Clearing non-config state for " + fragment);
-        }
-        FragmentManagerViewModel fragmentManagerViewModel = this.mChildNonConfigs.get(fragment.mWho);
-        if (fragmentManagerViewModel != null) {
-            fragmentManagerViewModel.onCleared();
-            this.mChildNonConfigs.remove(fragment.mWho);
-        }
-        ViewModelStore viewModelStore = this.mViewModelStores.get(fragment.mWho);
-        if (viewModelStore != null) {
-            viewModelStore.clear();
-            this.mViewModelStores.remove(fragment.mWho);
-        }
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        FragmentManagerViewModel fragmentManagerViewModel = (FragmentManagerViewModel) obj;
-        return this.mRetainedFragments.equals(fragmentManagerViewModel.mRetainedFragments) && this.mChildNonConfigs.equals(fragmentManagerViewModel.mChildNonConfigs) && this.mViewModelStores.equals(fragmentManagerViewModel.mViewModelStores);
+    public boolean isCleared() {
+        return this.mHasBeenCleared;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findRetainedFragmentByWho(String str) {
-        return this.mRetainedFragments.get(str);
+    public boolean addRetainedFragment(Fragment fragment) {
+        return this.mRetainedFragments.add(fragment);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public Collection<Fragment> getRetainedFragments() {
+        return this.mRetainedFragments;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public boolean shouldDestroy(Fragment fragment) {
+        if (this.mRetainedFragments.contains(fragment)) {
+            if (this.mStateAutomaticallySaved) {
+                return this.mHasBeenCleared;
+            }
+            return !this.mHasSavedSnapshot;
+        }
+        return true;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public boolean removeRetainedFragment(Fragment fragment) {
+        return this.mRetainedFragments.remove(fragment);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -103,8 +89,58 @@ public final class FragmentManagerViewModel extends ViewModel {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public Collection<Fragment> getRetainedFragments() {
-        return new ArrayList(this.mRetainedFragments.values());
+    public ViewModelStore getViewModelStore(Fragment fragment) {
+        ViewModelStore viewModelStore = this.mViewModelStores.get(fragment.mWho);
+        if (viewModelStore == null) {
+            ViewModelStore viewModelStore2 = new ViewModelStore();
+            this.mViewModelStores.put(fragment.mWho, viewModelStore2);
+            return viewModelStore2;
+        }
+        return viewModelStore;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void clearNonConfigState(Fragment fragment) {
+        if (FragmentManagerImpl.DEBUG) {
+            Log.d("FragmentManager", "Clearing non-config state for " + fragment);
+        }
+        FragmentManagerViewModel fragmentManagerViewModel = this.mChildNonConfigs.get(fragment.mWho);
+        if (fragmentManagerViewModel != null) {
+            fragmentManagerViewModel.onCleared();
+            this.mChildNonConfigs.remove(fragment.mWho);
+        }
+        ViewModelStore viewModelStore = this.mViewModelStores.get(fragment.mWho);
+        if (viewModelStore != null) {
+            viewModelStore.clear();
+            this.mViewModelStores.remove(fragment.mWho);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Deprecated
+    public void restoreFromSnapshot(FragmentManagerNonConfig fragmentManagerNonConfig) {
+        this.mRetainedFragments.clear();
+        this.mChildNonConfigs.clear();
+        this.mViewModelStores.clear();
+        if (fragmentManagerNonConfig != null) {
+            Collection<Fragment> fragments = fragmentManagerNonConfig.getFragments();
+            if (fragments != null) {
+                this.mRetainedFragments.addAll(fragments);
+            }
+            Map<String, FragmentManagerNonConfig> childNonConfigs = fragmentManagerNonConfig.getChildNonConfigs();
+            if (childNonConfigs != null) {
+                for (Map.Entry<String, FragmentManagerNonConfig> entry : childNonConfigs.entrySet()) {
+                    FragmentManagerViewModel fragmentManagerViewModel = new FragmentManagerViewModel(this.mStateAutomaticallySaved);
+                    fragmentManagerViewModel.restoreFromSnapshot(entry.getValue());
+                    this.mChildNonConfigs.put(entry.getKey(), fragmentManagerViewModel);
+                }
+            }
+            Map<String, ViewModelStore> viewModelStores = fragmentManagerNonConfig.getViewModelStores();
+            if (viewModelStores != null) {
+                this.mViewModelStores.putAll(viewModelStores);
+            }
+        }
+        this.mHasSavedSnapshot = false;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -124,103 +160,29 @@ public final class FragmentManagerViewModel extends ViewModel {
         if (this.mRetainedFragments.isEmpty() && hashMap.isEmpty() && this.mViewModelStores.isEmpty()) {
             return null;
         }
-        return new FragmentManagerNonConfig(new ArrayList(this.mRetainedFragments.values()), hashMap, new HashMap(this.mViewModelStores));
+        return new FragmentManagerNonConfig(new ArrayList(this.mRetainedFragments), hashMap, new HashMap(this.mViewModelStores));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ViewModelStore getViewModelStore(Fragment fragment) {
-        ViewModelStore viewModelStore = this.mViewModelStores.get(fragment.mWho);
-        if (viewModelStore == null) {
-            ViewModelStore viewModelStore2 = new ViewModelStore();
-            this.mViewModelStores.put(fragment.mWho, viewModelStore2);
-            return viewModelStore2;
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return viewModelStore;
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        FragmentManagerViewModel fragmentManagerViewModel = (FragmentManagerViewModel) obj;
+        return this.mRetainedFragments.equals(fragmentManagerViewModel.mRetainedFragments) && this.mChildNonConfigs.equals(fragmentManagerViewModel.mChildNonConfigs) && this.mViewModelStores.equals(fragmentManagerViewModel.mViewModelStores);
     }
 
     public int hashCode() {
         return (((this.mRetainedFragments.hashCode() * 31) + this.mChildNonConfigs.hashCode()) * 31) + this.mViewModelStores.hashCode();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isCleared() {
-        return this.mHasBeenCleared;
-    }
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.arch.lifecycle.ViewModel
-    public void onCleared() {
-        if (FragmentManager.isLoggingEnabled(3)) {
-            Log.d(TAG, "onCleared called for " + this);
-        }
-        this.mHasBeenCleared = true;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeRetainedFragment(Fragment fragment) {
-        String str;
-        if (!this.mIsStateSaved) {
-            if (!(this.mRetainedFragments.remove(fragment.mWho) != null) || !FragmentManager.isLoggingEnabled(2)) {
-                return;
-            }
-            str = "Updating retained Fragments: Removed " + fragment;
-        } else if (!FragmentManager.isLoggingEnabled(2)) {
-            return;
-        } else {
-            str = "Ignoring removeRetainedFragment as the state is already saved";
-        }
-        Log.v(TAG, str);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Deprecated
-    public void restoreFromSnapshot(FragmentManagerNonConfig fragmentManagerNonConfig) {
-        this.mRetainedFragments.clear();
-        this.mChildNonConfigs.clear();
-        this.mViewModelStores.clear();
-        if (fragmentManagerNonConfig != null) {
-            Collection<Fragment> fragments = fragmentManagerNonConfig.getFragments();
-            if (fragments != null) {
-                for (Fragment fragment : fragments) {
-                    if (fragment != null) {
-                        this.mRetainedFragments.put(fragment.mWho, fragment);
-                    }
-                }
-            }
-            Map<String, FragmentManagerNonConfig> childNonConfigs = fragmentManagerNonConfig.getChildNonConfigs();
-            if (childNonConfigs != null) {
-                for (Map.Entry<String, FragmentManagerNonConfig> entry : childNonConfigs.entrySet()) {
-                    FragmentManagerViewModel fragmentManagerViewModel = new FragmentManagerViewModel(this.mStateAutomaticallySaved);
-                    fragmentManagerViewModel.restoreFromSnapshot(entry.getValue());
-                    this.mChildNonConfigs.put(entry.getKey(), fragmentManagerViewModel);
-                }
-            }
-            Map<String, ViewModelStore> viewModelStores = fragmentManagerNonConfig.getViewModelStores();
-            if (viewModelStores != null) {
-                this.mViewModelStores.putAll(viewModelStores);
-            }
-        }
-        this.mHasSavedSnapshot = false;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setIsStateSaved(boolean z) {
-        this.mIsStateSaved = z;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean shouldDestroy(Fragment fragment) {
-        if (this.mRetainedFragments.containsKey(fragment.mWho)) {
-            return this.mStateAutomaticallySaved ? this.mHasBeenCleared : !this.mHasSavedSnapshot;
-        }
-        return true;
-    }
-
     public String toString() {
         StringBuilder sb = new StringBuilder("FragmentManagerViewModel{");
         sb.append(Integer.toHexString(System.identityHashCode(this)));
         sb.append("} Fragments (");
-        Iterator<Fragment> it = this.mRetainedFragments.values().iterator();
+        Iterator<Fragment> it = this.mRetainedFragments.iterator();
         while (it.hasNext()) {
             sb.append(it.next());
             if (it.hasNext()) {

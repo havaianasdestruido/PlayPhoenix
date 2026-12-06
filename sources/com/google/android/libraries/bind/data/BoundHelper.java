@@ -9,8 +9,7 @@ import android.os.Build;
 import android.support.v4.view.ViewCompat;
 import android.util.AttributeSet;
 import android.view.View;
-import android.widget.LinearLayout;
-import com.google.android.libraries.bind.R$styleable;
+import com.google.android.libraries.bind.R;
 import com.google.android.libraries.bind.data.Data;
 import com.google.android.libraries.bind.logging.Logd;
 
@@ -22,7 +21,6 @@ public class BoundHelper {
     private Integer bindEnabledKey;
     private Integer bindImportantForAccessibilityKey;
     private Integer bindInvisibilityKey;
-    private Integer bindLayoutWeightKey;
     private Integer bindMinHeightKey;
     private Integer bindOnClickListenerKey;
     private Integer bindTransitionNameKey;
@@ -31,22 +29,49 @@ public class BoundHelper {
     private final int invisibilityMode;
     protected final View view;
 
-    public BoundHelper(Context context, AttributeSet attributeSet, View view) {
+    public BoundHelper(Context context, AttributeSet attrs, View view) {
         this.context = context;
         this.view = view;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R$styleable.BoundView);
-        this.bindBackgroundKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindBackground);
-        this.bindContentDescriptionKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindContentDescription);
-        this.bindImportantForAccessibilityKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindImportantForAccessibility);
-        this.bindEnabledKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindEnabled);
-        this.bindOnClickListenerKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindOnClickListener);
-        this.bindInvisibilityKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindInvisibility);
-        this.bindMinHeightKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindMinHeight);
-        this.bindLayoutWeightKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindLayoutWeight);
-        this.bindVisibilityKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindVisibility);
-        this.bindTransitionNameKey = getInteger(obtainStyledAttributes, R$styleable.BoundView_bindTransitionName);
-        this.invisibilityMode = obtainStyledAttributes.getInteger(R$styleable.BoundView_invisibilityMode, 8);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attrs, R.styleable.BoundView);
+        this.bindBackgroundKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindBackground);
+        this.bindContentDescriptionKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindContentDescription);
+        this.bindImportantForAccessibilityKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindImportantForAccessibility);
+        this.bindEnabledKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindEnabled);
+        this.bindOnClickListenerKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindOnClickListener);
+        this.bindInvisibilityKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindInvisibility);
+        this.bindMinHeightKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindMinHeight);
+        this.bindVisibilityKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindVisibility);
+        this.bindTransitionNameKey = getInteger(obtainStyledAttributes, R.styleable.BoundView_bindTransitionName);
+        this.invisibilityMode = obtainStyledAttributes.getInteger(R.styleable.BoundView_invisibilityMode, 8);
         obtainStyledAttributes.recycle();
+    }
+
+    public void updateBoundData(Data data) {
+        bindBackground(data);
+        bindContentDescription(data);
+        bindImportantForAccessibility(data);
+        bindEnabled(data);
+        bindInvisibility(data);
+        bindMinHeight(data);
+        bindOnClickListener(data);
+        bindTransitionName(data);
+        bindVisibility(data);
+    }
+
+    public static Integer getInteger(TypedArray a2, int attr) {
+        int resourceId = a2.getResourceId(attr, Integer.MAX_VALUE);
+        if (resourceId == Integer.MAX_VALUE) {
+            return null;
+        }
+        return Integer.valueOf(resourceId);
+    }
+
+    public static <V> Data.Key<V> getDataKey(TypedArray a2, int attr) {
+        int resourceId = a2.getResourceId(attr, Integer.MAX_VALUE);
+        if (resourceId == Integer.MAX_VALUE) {
+            return null;
+        }
+        return Data.key(resourceId);
     }
 
     private void bindBackground(Data data) {
@@ -67,17 +92,14 @@ public class BoundHelper {
         }
     }
 
+    protected void setBackgroundDrawable(String colorHexString) {
+        this.view.setBackground(new ColorDrawable(Color.parseColor(colorHexString)));
+    }
+
     private void bindContentDescription(Data data) {
         Integer num = this.bindContentDescriptionKey;
         if (num != null) {
             this.view.setContentDescription(data == null ? null : (CharSequence) data.get(num.intValue()));
-        }
-    }
-
-    private void bindEnabled(Data data) {
-        Integer num = this.bindEnabledKey;
-        if (num != null) {
-            this.view.setEnabled((data == null || !data.containsKey(num.intValue()) || data.get(this.bindEnabledKey.intValue(), this.context).equals(Boolean.FALSE)) ? false : true);
         }
     }
 
@@ -89,19 +111,17 @@ public class BoundHelper {
         }
     }
 
-    private void bindInvisibility(Data data) {
-        int invisibility = getInvisibility(data);
-        if (invisibility >= 0) {
-            this.view.setVisibility(invisibility);
+    private void bindTransitionName(Data data) {
+        if (this.bindTransitionNameKey != null && Build.VERSION.SDK_INT >= 21) {
+            this.view.setTransitionName(data == null ? null : data.getAsString(this.bindTransitionNameKey.intValue(), this.context));
         }
     }
 
-    private void bindLayoutWeight(Data data) {
-        if (this.bindLayoutWeightKey == null || !(this.view.getLayoutParams() instanceof LinearLayout.LayoutParams)) {
-            return;
+    private void bindEnabled(Data data) {
+        Integer num = this.bindEnabledKey;
+        if (num != null) {
+            this.view.setEnabled((data == null || !data.containsKey(num.intValue()) || data.get(this.bindEnabledKey.intValue(), this.context).equals(Boolean.FALSE)) ? false : true);
         }
-        Number number = data == null ? 0 : (Number) data.get(this.bindLayoutWeightKey.intValue(), this.context);
-        ((LinearLayout.LayoutParams) this.view.getLayoutParams()).weight = number == null ? 0.0f : number.intValue();
     }
 
     private void bindMinHeight(Data data) {
@@ -123,11 +143,15 @@ public class BoundHelper {
         }
     }
 
-    private void bindTransitionName(Data data) {
-        if (this.bindTransitionNameKey == null || Build.VERSION.SDK_INT < 21) {
-            return;
+    private void bindInvisibility(Data data) {
+        int invisibility = getInvisibility(data);
+        if (invisibility >= 0) {
+            this.view.setVisibility(invisibility);
         }
-        this.view.setTransitionName(data == null ? null : data.getAsString(this.bindTransitionNameKey.intValue(), this.context));
+    }
+
+    public int getInvisibility(Data data) {
+        return getVisibility(this.context, data, this.bindInvisibilityKey, Integer.valueOf(this.invisibilityMode), true);
     }
 
     private void bindVisibility(Data data) {
@@ -137,58 +161,28 @@ public class BoundHelper {
         }
     }
 
-    public static <V> Data.Key<V> getDataKey(TypedArray typedArray, int i) {
-        int resourceId = typedArray.getResourceId(i, Integer.MAX_VALUE);
-        if (resourceId == Integer.MAX_VALUE) {
-            return null;
-        }
-        return Data.key(resourceId);
+    public int getVisibility(Data data) {
+        return getVisibility(this.context, data, this.bindVisibilityKey, Integer.valueOf(this.invisibilityMode), false);
     }
 
-    public static Integer getInteger(TypedArray typedArray, int i) {
-        int resourceId = typedArray.getResourceId(i, Integer.MAX_VALUE);
-        if (resourceId == Integer.MAX_VALUE) {
-            return null;
-        }
-        return Integer.valueOf(resourceId);
-    }
-
-    private static int getVisibility(Context context, Data data, Integer num, Integer num2, boolean z) {
-        if (num != null) {
-            int intValue = (data == null || !data.containsKey(num.intValue()) || ((data.get(num.intValue(), context) instanceof Boolean) && !((Boolean) data.get(num.intValue(), context)).booleanValue())) ? num2.intValue() : 0;
-            if (z) {
+    private static int getVisibility(Context context, Data data, Integer key, Integer invisibilityMode, boolean negate) {
+        int intValue;
+        if (key != null) {
+            if (data == null || !data.containsKey(key.intValue())) {
+                intValue = invisibilityMode.intValue();
+            } else if (data.get(key.intValue(), context) instanceof Boolean) {
+                intValue = ((Boolean) data.get(key.intValue(), context)).booleanValue() ? 0 : invisibilityMode.intValue();
+            } else {
+                intValue = 0;
+            }
+            if (negate) {
                 if (intValue == 0) {
-                    return num2.intValue();
+                    return invisibilityMode.intValue();
                 }
                 return 0;
             }
             return intValue;
         }
         return -1;
-    }
-
-    public int getInvisibility(Data data) {
-        return getVisibility(this.context, data, this.bindInvisibilityKey, Integer.valueOf(this.invisibilityMode), true);
-    }
-
-    public int getVisibility(Data data) {
-        return getVisibility(this.context, data, this.bindVisibilityKey, Integer.valueOf(this.invisibilityMode), false);
-    }
-
-    protected void setBackgroundDrawable(String str) {
-        this.view.setBackground(new ColorDrawable(Color.parseColor(str)));
-    }
-
-    public void updateBoundData(Data data) {
-        bindBackground(data);
-        bindContentDescription(data);
-        bindImportantForAccessibility(data);
-        bindEnabled(data);
-        bindInvisibility(data);
-        bindMinHeight(data);
-        bindLayoutWeight(data);
-        bindOnClickListener(data);
-        bindTransitionName(data);
-        bindVisibility(data);
     }
 }

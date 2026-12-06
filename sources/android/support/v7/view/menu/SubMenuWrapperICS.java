@@ -19,13 +19,15 @@ public class SubMenuWrapperICS extends MenuWrapperICS implements SubMenu {
     }
 
     @Override // android.view.SubMenu
-    public void clearHeader() {
-        this.mSubMenu.clearHeader();
+    public SubMenu setHeaderTitle(int i) {
+        this.mSubMenu.setHeaderTitle(i);
+        return this;
     }
 
     @Override // android.view.SubMenu
-    public MenuItem getItem() {
-        return getMenuItemWrapper(this.mSubMenu.getItem());
+    public SubMenu setHeaderTitle(CharSequence charSequence) {
+        this.mSubMenu.setHeaderTitle(charSequence);
+        return this;
     }
 
     @Override // android.view.SubMenu
@@ -41,21 +43,14 @@ public class SubMenuWrapperICS extends MenuWrapperICS implements SubMenu {
     }
 
     @Override // android.view.SubMenu
-    public SubMenu setHeaderTitle(int i) {
-        this.mSubMenu.setHeaderTitle(i);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public SubMenu setHeaderTitle(CharSequence charSequence) {
-        this.mSubMenu.setHeaderTitle(charSequence);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
     public SubMenu setHeaderView(View view) {
         this.mSubMenu.setHeaderView(view);
         return this;
+    }
+
+    @Override // android.view.SubMenu
+    public void clearHeader() {
+        this.mSubMenu.clearHeader();
     }
 
     @Override // android.view.SubMenu
@@ -68,5 +63,10 @@ public class SubMenuWrapperICS extends MenuWrapperICS implements SubMenu {
     public SubMenu setIcon(Drawable drawable) {
         this.mSubMenu.setIcon(drawable);
         return this;
+    }
+
+    @Override // android.view.SubMenu
+    public MenuItem getItem() {
+        return getMenuItemWrapper(this.mSubMenu.getItem());
     }
 }

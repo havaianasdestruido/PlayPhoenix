@@ -14,9 +14,9 @@ public class DialogCompat {
             return dialog.requireViewById(i);
         }
         View findViewById = dialog.findViewById(i);
-        if (findViewById != null) {
-            return findViewById;
+        if (findViewById == null) {
+            throw new IllegalArgumentException("ID does not reference a View inside this Dialog");
         }
-        throw new IllegalArgumentException("ID does not reference a View inside this Dialog");
+        return findViewById;
     }
 }

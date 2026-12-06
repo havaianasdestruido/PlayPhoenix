@@ -1,19 +1,21 @@
 package com.google.common.hash;
 
-import java.nio.charset.Charset;
+import com.google.common.base.Preconditions;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 abstract class AbstractHashFunction implements HashFunction {
-    public HashCode hashBytes(byte[] bArr) {
-        return hashBytes(bArr, 0, bArr.length);
-    }
-
-    public HashCode hashBytes(byte[] bArr, int i, int i2) {
-        throw null;
-    }
-
     @Override // com.google.common.hash.HashFunction
-    public HashCode hashString(CharSequence charSequence, Charset charset) {
-        throw null;
+    public HashCode hashBytes(byte[] input) {
+        return hashBytes(input, 0, input.length);
+    }
+
+    public HashCode hashBytes(byte[] input, int off, int len) {
+        Preconditions.checkPositionIndexes(off, off + len, input.length);
+        return newHasher(len).putBytes(input, off, len).hash();
+    }
+
+    public Hasher newHasher(int expectedInputSize) {
+        Preconditions.checkArgument(expectedInputSize >= 0, "expectedInputSize must be >= 0 but was %s", expectedInputSize);
+        return newHasher();
     }
 }

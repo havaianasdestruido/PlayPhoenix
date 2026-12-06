@@ -7,9 +7,9 @@ import com.google.android.libraries.bind.card.EditableCardGroup;
 public interface BindingViewGroup extends DataView {
     boolean isOwnedByParent();
 
-    void setCardGroup(EditableCardGroup editableCardGroup);
+    void setCardGroup(EditableCardGroup cardGroup);
 
-    void setOwnedByParent(boolean z);
+    void setOwnedByParent(boolean value);
 
     void superDrawProxy(Canvas canvas);
 }

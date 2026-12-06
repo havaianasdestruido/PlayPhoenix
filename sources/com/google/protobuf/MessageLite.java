@@ -1,17 +1,18 @@
 package com.google.protobuf;
 
+import java.io.IOException;
 import java.io.OutputStream;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface MessageLite extends MessageLiteOrBuilder {
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface Builder extends MessageLiteOrBuilder, Cloneable {
         MessageLite build();
 
         MessageLite buildPartial();
 
-        Builder mergeFrom(MessageLite messageLite);
+        Builder mergeFrom(MessageLite other);
     }
 
     Parser<? extends MessageLite> getParserForType();
@@ -22,9 +23,13 @@ public interface MessageLite extends MessageLiteOrBuilder {
 
     Builder toBuilder();
 
+    byte[] toByteArray();
+
     ByteString toByteString();
 
-    void writeTo(CodedOutputStream codedOutputStream);
+    void writeDelimitedTo(OutputStream output) throws IOException;
 
-    void writeTo(OutputStream outputStream);
+    void writeTo(CodedOutputStream output) throws IOException;
+
+    void writeTo(OutputStream output) throws IOException;
 }

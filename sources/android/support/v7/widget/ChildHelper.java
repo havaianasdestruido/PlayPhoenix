@@ -15,111 +15,6 @@ public class ChildHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
-    public class Bucket {
-        long mData = 0;
-        Bucket mNext;
-
-        Bucket() {
-        }
-
-        private void ensureNext() {
-            if (this.mNext == null) {
-                this.mNext = new Bucket();
-            }
-        }
-
-        void clear(int i) {
-            if (i < 64) {
-                this.mData &= (1 << i) ^ (-1);
-                return;
-            }
-            Bucket bucket = this.mNext;
-            if (bucket != null) {
-                bucket.clear(i - 64);
-            }
-        }
-
-        int countOnesBefore(int i) {
-            Bucket bucket = this.mNext;
-            return bucket == null ? i >= 64 ? Long.bitCount(this.mData) : Long.bitCount(this.mData & ((1 << i) - 1)) : i < 64 ? Long.bitCount(this.mData & ((1 << i) - 1)) : bucket.countOnesBefore(i - 64) + Long.bitCount(this.mData);
-        }
-
-        boolean get(int i) {
-            if (i < 64) {
-                return (this.mData & (1 << i)) != 0;
-            }
-            ensureNext();
-            return this.mNext.get(i - 64);
-        }
-
-        void insert(int i, boolean z) {
-            if (i >= 64) {
-                ensureNext();
-                this.mNext.insert(i - 64, z);
-                return;
-            }
-            long j = this.mData;
-            boolean z2 = (Long.MIN_VALUE & j) != 0;
-            long j2 = (1 << i) - 1;
-            long j3 = ((-1) ^ j2) & j;
-            this.mData = (j & j2) | (j3 + j3);
-            if (z) {
-                set(i);
-            } else {
-                clear(i);
-            }
-            if (z2 || this.mNext != null) {
-                ensureNext();
-                this.mNext.insert(0, z2);
-            }
-        }
-
-        boolean remove(int i) {
-            if (i >= 64) {
-                ensureNext();
-                return this.mNext.remove(i - 64);
-            }
-            long j = 1 << i;
-            long j2 = this.mData;
-            boolean z = (j2 & j) != 0;
-            long j3 = j2 & (j ^ (-1));
-            this.mData = j3;
-            long j4 = j - 1;
-            this.mData = Long.rotateRight((j4 ^ (-1)) & j3, 1) | (j3 & j4);
-            Bucket bucket = this.mNext;
-            if (bucket != null) {
-                if (bucket.get(0)) {
-                    set(63);
-                }
-                this.mNext.remove(0);
-            }
-            return z;
-        }
-
-        void reset() {
-            this.mData = 0L;
-            Bucket bucket = this.mNext;
-            if (bucket != null) {
-                bucket.reset();
-            }
-        }
-
-        void set(int i) {
-            if (i < 64) {
-                this.mData |= 1 << i;
-                return;
-            }
-            ensureNext();
-            this.mNext.set(i - 64);
-        }
-
-        public String toString() {
-            return this.mNext == null ? Long.toBinaryString(this.mData) : this.mNext.toString() + "xx" + Long.toBinaryString(this.mData);
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
     public interface Callback {
         void addView(View view, int i);
 
@@ -149,6 +44,39 @@ public class ChildHelper {
         this.mCallback = callback;
     }
 
+    private void hideViewInternal(View view) {
+        this.mHiddenViews.add(view);
+        this.mCallback.onEnteredHiddenState(view);
+    }
+
+    private boolean unhideViewInternal(View view) {
+        if (this.mHiddenViews.remove(view)) {
+            this.mCallback.onLeftHiddenState(view);
+            return true;
+        }
+        return false;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void addView(View view, boolean z) {
+        addView(view, -1, z);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void addView(View view, int i, boolean z) {
+        int offset;
+        if (i < 0) {
+            offset = this.mCallback.getChildCount();
+        } else {
+            offset = getOffset(i);
+        }
+        this.mBucket.insert(offset, z);
+        if (z) {
+            hideViewInternal(view);
+        }
+        this.mCallback.addView(view, offset);
+    }
+
     private int getOffset(int i) {
         if (i < 0) {
             return -1;
@@ -166,124 +94,6 @@ public class ChildHelper {
             i2 += countOnesBefore;
         }
         return -1;
-    }
-
-    private void hideViewInternal(View view) {
-        this.mHiddenViews.add(view);
-        this.mCallback.onEnteredHiddenState(view);
-    }
-
-    private boolean unhideViewInternal(View view) {
-        if (this.mHiddenViews.remove(view)) {
-            this.mCallback.onLeftHiddenState(view);
-            return true;
-        }
-        return false;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addView(View view, int i, boolean z) {
-        int childCount = i < 0 ? this.mCallback.getChildCount() : getOffset(i);
-        this.mBucket.insert(childCount, z);
-        if (z) {
-            hideViewInternal(view);
-        }
-        this.mCallback.addView(view, childCount);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addView(View view, boolean z) {
-        addView(view, -1, z);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void attachViewToParent(View view, int i, ViewGroup.LayoutParams layoutParams, boolean z) {
-        int childCount = i < 0 ? this.mCallback.getChildCount() : getOffset(i);
-        this.mBucket.insert(childCount, z);
-        if (z) {
-            hideViewInternal(view);
-        }
-        this.mCallback.attachViewToParent(view, childCount, layoutParams);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void detachViewFromParent(int i) {
-        int offset = getOffset(i);
-        this.mBucket.remove(offset);
-        this.mCallback.detachViewFromParent(offset);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View findHiddenNonRemovedView(int i) {
-        int size = this.mHiddenViews.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            View view = this.mHiddenViews.get(i2);
-            RecyclerView.ViewHolder childViewHolder = this.mCallback.getChildViewHolder(view);
-            if (childViewHolder.getLayoutPosition() == i && !childViewHolder.isInvalid() && !childViewHolder.isRemoved()) {
-                return view;
-            }
-        }
-        return null;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View getChildAt(int i) {
-        return this.mCallback.getChildAt(getOffset(i));
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getChildCount() {
-        return this.mCallback.getChildCount() - this.mHiddenViews.size();
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View getUnfilteredChildAt(int i) {
-        return this.mCallback.getChildAt(i);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getUnfilteredChildCount() {
-        return this.mCallback.getChildCount();
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void hide(View view) {
-        int indexOfChild = this.mCallback.indexOfChild(view);
-        if (indexOfChild < 0) {
-            throw new IllegalArgumentException("view is not a child, cannot hide " + view);
-        }
-        this.mBucket.set(indexOfChild);
-        hideViewInternal(view);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int indexOfChild(View view) {
-        int indexOfChild = this.mCallback.indexOfChild(view);
-        if (indexOfChild == -1 || this.mBucket.get(indexOfChild)) {
-            return -1;
-        }
-        return indexOfChild - this.mBucket.countOnesBefore(indexOfChild);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isHidden(View view) {
-        return this.mHiddenViews.contains(view);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeAllViewsUnfiltered() {
-        this.mBucket.reset();
-        int size = this.mHiddenViews.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                this.mCallback.removeAllViews();
-                return;
-            } else {
-                this.mCallback.onLeftHiddenState(this.mHiddenViews.get(size));
-                this.mHiddenViews.remove(size);
-            }
-        }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -312,6 +122,112 @@ public class ChildHelper {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
+    public View getChildAt(int i) {
+        return this.mCallback.getChildAt(getOffset(i));
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void removeAllViewsUnfiltered() {
+        this.mBucket.reset();
+        for (int size = this.mHiddenViews.size() - 1; size >= 0; size--) {
+            this.mCallback.onLeftHiddenState(this.mHiddenViews.get(size));
+            this.mHiddenViews.remove(size);
+        }
+        this.mCallback.removeAllViews();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public View findHiddenNonRemovedView(int i) {
+        int size = this.mHiddenViews.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            View view = this.mHiddenViews.get(i2);
+            RecyclerView.ViewHolder childViewHolder = this.mCallback.getChildViewHolder(view);
+            if (childViewHolder.getLayoutPosition() == i && !childViewHolder.isInvalid() && !childViewHolder.isRemoved()) {
+                return view;
+            }
+        }
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void attachViewToParent(View view, int i, ViewGroup.LayoutParams layoutParams, boolean z) {
+        int offset;
+        if (i < 0) {
+            offset = this.mCallback.getChildCount();
+        } else {
+            offset = getOffset(i);
+        }
+        this.mBucket.insert(offset, z);
+        if (z) {
+            hideViewInternal(view);
+        }
+        this.mCallback.attachViewToParent(view, offset, layoutParams);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public int getChildCount() {
+        return this.mCallback.getChildCount() - this.mHiddenViews.size();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public int getUnfilteredChildCount() {
+        return this.mCallback.getChildCount();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public View getUnfilteredChildAt(int i) {
+        return this.mCallback.getChildAt(i);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void detachViewFromParent(int i) {
+        int offset = getOffset(i);
+        this.mBucket.remove(offset);
+        this.mCallback.detachViewFromParent(offset);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public int indexOfChild(View view) {
+        int indexOfChild = this.mCallback.indexOfChild(view);
+        if (indexOfChild == -1 || this.mBucket.get(indexOfChild)) {
+            return -1;
+        }
+        return indexOfChild - this.mBucket.countOnesBefore(indexOfChild);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public boolean isHidden(View view) {
+        return this.mHiddenViews.contains(view);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void hide(View view) {
+        int indexOfChild = this.mCallback.indexOfChild(view);
+        if (indexOfChild < 0) {
+            throw new IllegalArgumentException("view is not a child, cannot hide " + view);
+        }
+        this.mBucket.set(indexOfChild);
+        hideViewInternal(view);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void unhide(View view) {
+        int indexOfChild = this.mCallback.indexOfChild(view);
+        if (indexOfChild < 0) {
+            throw new IllegalArgumentException("view is not a child, cannot hide " + view);
+        } else if (!this.mBucket.get(indexOfChild)) {
+            throw new RuntimeException("trying to unhide a view that was not hidden" + view);
+        } else {
+            this.mBucket.clear(indexOfChild);
+            unhideViewInternal(view);
+        }
+    }
+
+    public String toString() {
+        return this.mBucket.toString() + ", hidden list:" + this.mHiddenViews.size();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
     public boolean removeViewIfHidden(View view) {
         int indexOfChild = this.mCallback.indexOfChild(view);
         if (indexOfChild == -1) {
@@ -327,20 +243,119 @@ public class ChildHelper {
         }
     }
 
-    public String toString() {
-        return this.mBucket.toString() + ", hidden list:" + this.mHiddenViews.size();
-    }
-
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void unhide(View view) {
-        int indexOfChild = this.mCallback.indexOfChild(view);
-        if (indexOfChild < 0) {
-            throw new IllegalArgumentException("view is not a child, cannot hide " + view);
+    /* loaded from: classes.dex */
+    public static class Bucket {
+        long mData = 0;
+        Bucket mNext;
+
+        Bucket() {
         }
-        if (!this.mBucket.get(indexOfChild)) {
-            throw new RuntimeException("trying to unhide a view that was not hidden" + view);
+
+        void set(int i) {
+            if (i >= 64) {
+                ensureNext();
+                this.mNext.set(i - 64);
+                return;
+            }
+            this.mData |= 1 << i;
         }
-        this.mBucket.clear(indexOfChild);
-        unhideViewInternal(view);
+
+        private void ensureNext() {
+            if (this.mNext == null) {
+                this.mNext = new Bucket();
+            }
+        }
+
+        void clear(int i) {
+            if (i >= 64) {
+                Bucket bucket = this.mNext;
+                if (bucket != null) {
+                    bucket.clear(i - 64);
+                    return;
+                }
+                return;
+            }
+            this.mData &= (1 << i) ^ (-1);
+        }
+
+        boolean get(int i) {
+            if (i < 64) {
+                return (this.mData & (1 << i)) != 0;
+            }
+            ensureNext();
+            return this.mNext.get(i - 64);
+        }
+
+        void reset() {
+            this.mData = 0L;
+            Bucket bucket = this.mNext;
+            if (bucket != null) {
+                bucket.reset();
+            }
+        }
+
+        void insert(int i, boolean z) {
+            if (i >= 64) {
+                ensureNext();
+                this.mNext.insert(i - 64, z);
+                return;
+            }
+            boolean z2 = (this.mData & Long.MIN_VALUE) != 0;
+            long j = (1 << i) - 1;
+            long j2 = this.mData;
+            this.mData = ((j2 & (j ^ (-1))) << 1) | (j2 & j);
+            if (z) {
+                set(i);
+            } else {
+                clear(i);
+            }
+            if (z2 || this.mNext != null) {
+                ensureNext();
+                this.mNext.insert(0, z2);
+            }
+        }
+
+        boolean remove(int i) {
+            if (i >= 64) {
+                ensureNext();
+                return this.mNext.remove(i - 64);
+            }
+            long j = 1 << i;
+            boolean z = (this.mData & j) != 0;
+            long j2 = this.mData & (j ^ (-1));
+            this.mData = j2;
+            long j3 = j - 1;
+            this.mData = (j2 & j3) | Long.rotateRight((j3 ^ (-1)) & j2, 1);
+            Bucket bucket = this.mNext;
+            if (bucket != null) {
+                if (bucket.get(0)) {
+                    set(63);
+                }
+                this.mNext.remove(0);
+            }
+            return z;
+        }
+
+        int countOnesBefore(int i) {
+            Bucket bucket = this.mNext;
+            if (bucket == null) {
+                if (i >= 64) {
+                    return Long.bitCount(this.mData);
+                }
+                return Long.bitCount(this.mData & ((1 << i) - 1));
+            } else if (i < 64) {
+                return Long.bitCount(this.mData & ((1 << i) - 1));
+            } else {
+                return bucket.countOnesBefore(i - 64) + Long.bitCount(this.mData);
+            }
+        }
+
+        public String toString() {
+            if (this.mNext == null) {
+                return Long.toBinaryString(this.mData);
+            }
+            return this.mNext.toString() + "xx" + Long.toBinaryString(this.mData);
+        }
     }
 }

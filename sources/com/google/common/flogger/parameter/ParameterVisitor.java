@@ -3,11 +3,11 @@ package com.google.common.flogger.parameter;
 import com.google.common.flogger.backend.FormatChar;
 import com.google.common.flogger.backend.FormatOptions;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface ParameterVisitor {
-    void visit(Object obj, FormatChar formatChar, FormatOptions formatOptions);
+    void visit(Object value, FormatChar format, FormatOptions options);
 
-    void visitDateTime(Object obj, DateTimeFormat dateTimeFormat, FormatOptions formatOptions);
+    void visitDateTime(Object value, DateTimeFormat format, FormatOptions options);
 
     void visitMissing();
 

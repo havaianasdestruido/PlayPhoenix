@@ -1,20 +1,22 @@
 package android.support.v4.view;
 
 import android.animation.ValueAnimator;
-import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.support.compat.R$id;
+import android.support.compat.R;
 import android.support.v4.view.AccessibilityDelegateCompat;
-import android.util.AttributeSet;
+import android.support.v4.view.accessibility.AccessibilityNodeInfoCompat;
+import android.support.v4.view.accessibility.AccessibilityViewCommand;
+import android.text.TextUtils;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.Display;
 import android.view.KeyEvent;
+import android.view.PointerIcon;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -26,6 +28,7 @@ import android.view.accessibility.AccessibilityManager;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -42,385 +45,50 @@ public class ViewCompat {
     private static final AtomicInteger sNextGeneratedId = new AtomicInteger(1);
     private static WeakHashMap<View, ViewPropertyAnimatorCompat> sViewPropertyAnimatorMap = null;
     private static boolean sAccessibilityDelegateCheckFailed = false;
-    private static final int[] ACCESSIBILITY_ACTIONS_RESOURCE_IDS = {R$id.accessibility_custom_action_0, R$id.accessibility_custom_action_1, R$id.accessibility_custom_action_2, R$id.accessibility_custom_action_3, R$id.accessibility_custom_action_4, R$id.accessibility_custom_action_5, R$id.accessibility_custom_action_6, R$id.accessibility_custom_action_7, R$id.accessibility_custom_action_8, R$id.accessibility_custom_action_9, R$id.accessibility_custom_action_10, R$id.accessibility_custom_action_11, R$id.accessibility_custom_action_12, R$id.accessibility_custom_action_13, R$id.accessibility_custom_action_14, R$id.accessibility_custom_action_15, R$id.accessibility_custom_action_16, R$id.accessibility_custom_action_17, R$id.accessibility_custom_action_18, R$id.accessibility_custom_action_19, R$id.accessibility_custom_action_20, R$id.accessibility_custom_action_21, R$id.accessibility_custom_action_22, R$id.accessibility_custom_action_23, R$id.accessibility_custom_action_24, R$id.accessibility_custom_action_25, R$id.accessibility_custom_action_26, R$id.accessibility_custom_action_27, R$id.accessibility_custom_action_28, R$id.accessibility_custom_action_29, R$id.accessibility_custom_action_30, R$id.accessibility_custom_action_31};
-    private static final OnReceiveContentViewBehavior NO_OP_ON_RECEIVE_CONTENT_VIEW_BEHAVIOR = new OnReceiveContentViewBehavior() { // from class: android.support.v4.view.ViewCompat.1
-        @Override // android.support.v4.view.OnReceiveContentViewBehavior
-        public ContentInfoCompat onReceiveContent(ContentInfoCompat contentInfoCompat) {
-            return contentInfoCompat;
-        }
-    };
+    private static final int[] ACCESSIBILITY_ACTIONS_RESOURCE_IDS = {R.id.accessibility_custom_action_0, R.id.accessibility_custom_action_1, R.id.accessibility_custom_action_2, R.id.accessibility_custom_action_3, R.id.accessibility_custom_action_4, R.id.accessibility_custom_action_5, R.id.accessibility_custom_action_6, R.id.accessibility_custom_action_7, R.id.accessibility_custom_action_8, R.id.accessibility_custom_action_9, R.id.accessibility_custom_action_10, R.id.accessibility_custom_action_11, R.id.accessibility_custom_action_12, R.id.accessibility_custom_action_13, R.id.accessibility_custom_action_14, R.id.accessibility_custom_action_15, R.id.accessibility_custom_action_16, R.id.accessibility_custom_action_17, R.id.accessibility_custom_action_18, R.id.accessibility_custom_action_19, R.id.accessibility_custom_action_20, R.id.accessibility_custom_action_21, R.id.accessibility_custom_action_22, R.id.accessibility_custom_action_23, R.id.accessibility_custom_action_24, R.id.accessibility_custom_action_25, R.id.accessibility_custom_action_26, R.id.accessibility_custom_action_27, R.id.accessibility_custom_action_28, R.id.accessibility_custom_action_29, R.id.accessibility_custom_action_30, R.id.accessibility_custom_action_31};
     private static AccessibilityPaneVisibilityManager sAccessibilityPaneVisibilityManager = new AccessibilityPaneVisibilityManager();
-
-    /* loaded from: classes.dex */
-    class AccessibilityPaneVisibilityManager implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-        private WeakHashMap<View, Boolean> mPanesToVisible = new WeakHashMap<>();
-
-        AccessibilityPaneVisibilityManager() {
-        }
-
-        private void checkPaneVisibility(View view, boolean z) {
-            boolean z2 = view.getVisibility() == 0;
-            if (z != z2) {
-                ViewCompat.notifyViewAccessibilityStateChangedIfNeeded(view, z2 ? 16 : 32);
-                this.mPanesToVisible.put(view, Boolean.valueOf(z2));
-            }
-        }
-
-        private void registerForLayoutCallback(View view) {
-            view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-        }
-
-        @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-        public void onGlobalLayout() {
-            if (Build.VERSION.SDK_INT < 28) {
-                for (Map.Entry<View, Boolean> entry : this.mPanesToVisible.entrySet()) {
-                    checkPaneVisibility(entry.getKey(), entry.getValue().booleanValue());
-                }
-            }
-        }
-
-        @Override // android.view.View.OnAttachStateChangeListener
-        public void onViewAttachedToWindow(View view) {
-            registerForLayoutCallback(view);
-        }
-
-        @Override // android.view.View.OnAttachStateChangeListener
-        public void onViewDetachedFromWindow(View view) {
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public abstract class AccessibilityViewProperty<T> {
-        private final int mContentChangeType;
-        private final int mFrameworkMinimumSdk;
-        private final int mTagKey;
-        private final Class<T> mType;
-
-        AccessibilityViewProperty(int i, Class<T> cls, int i2) {
-            this(i, cls, 0, i2);
-        }
-
-        AccessibilityViewProperty(int i, Class<T> cls, int i2, int i3) {
-            this.mTagKey = i;
-            this.mType = cls;
-            this.mContentChangeType = i2;
-            this.mFrameworkMinimumSdk = i3;
-        }
-
-        private boolean extrasAvailable() {
-            return Build.VERSION.SDK_INT >= 19;
-        }
-
-        private boolean frameworkAvailable() {
-            return Build.VERSION.SDK_INT >= this.mFrameworkMinimumSdk;
-        }
-
-        abstract T frameworkGet(View view);
-
-        T get(View view) {
-            if (frameworkAvailable()) {
-                return frameworkGet(view);
-            }
-            if (extrasAvailable()) {
-                T t = (T) view.getTag(this.mTagKey);
-                if (this.mType.isInstance(t)) {
-                    return t;
-                }
-                return null;
-            }
-            return null;
-        }
-    }
-
-    /* loaded from: classes.dex */
-    class Api21Impl {
-        static void callCompatInsetAnimationCallback(WindowInsets windowInsets, View view) {
-            View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(R$id.tag_window_insets_animation_callback);
-            if (onApplyWindowInsetsListener != null) {
-                onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
-            }
-        }
-
-        static WindowInsetsCompat computeSystemWindowInsets(View view, WindowInsetsCompat windowInsetsCompat, Rect rect) {
-            WindowInsets windowInsets = windowInsetsCompat.toWindowInsets();
-            if (windowInsets != null) {
-                return WindowInsetsCompat.toWindowInsetsCompat(view.computeSystemWindowInsets(windowInsets, rect), view);
-            }
-            rect.setEmpty();
-            return windowInsetsCompat;
-        }
-
-        static void setOnApplyWindowInsetsListener(final View view, final OnApplyWindowInsetsListener onApplyWindowInsetsListener) {
-            if (Build.VERSION.SDK_INT < 30) {
-                view.setTag(R$id.tag_on_apply_window_listener, onApplyWindowInsetsListener);
-            }
-            if (onApplyWindowInsetsListener == null) {
-                view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(R$id.tag_window_insets_animation_callback));
-            } else {
-                view.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: android.support.v4.view.ViewCompat.Api21Impl.1
-                    WindowInsetsCompat mLastInsets = null;
-
-                    @Override // android.view.View.OnApplyWindowInsetsListener
-                    public WindowInsets onApplyWindowInsets(View view2, WindowInsets windowInsets) {
-                        WindowInsetsCompat windowInsetsCompat = WindowInsetsCompat.toWindowInsetsCompat(windowInsets, view2);
-                        if (Build.VERSION.SDK_INT < 30) {
-                            Api21Impl.callCompatInsetAnimationCallback(windowInsets, view);
-                            if (windowInsetsCompat.equals(this.mLastInsets)) {
-                                return onApplyWindowInsetsListener.onApplyWindowInsets(view2, windowInsetsCompat).toWindowInsets();
-                            }
-                        }
-                        this.mLastInsets = windowInsetsCompat;
-                        WindowInsetsCompat onApplyWindowInsets = onApplyWindowInsetsListener.onApplyWindowInsets(view2, windowInsetsCompat);
-                        if (Build.VERSION.SDK_INT >= 30) {
-                            return onApplyWindowInsets.toWindowInsets();
-                        }
-                        ViewCompat.requestApplyInsets(view2);
-                        return onApplyWindowInsets.toWindowInsets();
-                    }
-                });
-            }
-        }
-    }
-
-    /* loaded from: classes.dex */
-    class Api23Impl {
-        public static WindowInsetsCompat getRootWindowInsets(View view) {
-            WindowInsets rootWindowInsets = view.getRootWindowInsets();
-            if (rootWindowInsets == null) {
-                return null;
-            }
-            WindowInsetsCompat windowInsetsCompat = WindowInsetsCompat.toWindowInsetsCompat(rootWindowInsets);
-            windowInsetsCompat.setRootWindowInsets(windowInsetsCompat);
-            windowInsetsCompat.copyRootViewBounds(view.getRootView());
-            return windowInsetsCompat;
-        }
-    }
-
-    /* loaded from: classes.dex */
-    class Api29Impl {
-        static void saveAttributeDataForStyleable(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-            view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
-        }
-    }
 
     /* loaded from: classes.dex */
     public interface OnUnhandledKeyEventListenerCompat {
         boolean onUnhandledKeyEvent(View view, KeyEvent keyEvent);
     }
 
-    /* loaded from: classes.dex */
-    class UnhandledKeyEventManager {
-        private static final ArrayList<WeakReference<View>> sViewsWithListeners = new ArrayList<>();
-        private WeakHashMap<View, Boolean> mViewsContainingListeners = null;
-        private SparseArray<WeakReference<View>> mCapturedKeys = null;
-        private WeakReference<KeyEvent> mLastDispatchedPreViewKeyEvent = null;
-
-        UnhandledKeyEventManager() {
+    private static Rect getEmptyTempRect() {
+        if (sThreadLocalRect == null) {
+            sThreadLocalRect = new ThreadLocal<>();
         }
-
-        static UnhandledKeyEventManager at(View view) {
-            UnhandledKeyEventManager unhandledKeyEventManager = (UnhandledKeyEventManager) view.getTag(R$id.tag_unhandled_key_event_manager);
-            if (unhandledKeyEventManager == null) {
-                UnhandledKeyEventManager unhandledKeyEventManager2 = new UnhandledKeyEventManager();
-                view.setTag(R$id.tag_unhandled_key_event_manager, unhandledKeyEventManager2);
-                return unhandledKeyEventManager2;
-            }
-            return unhandledKeyEventManager;
+        Rect rect = sThreadLocalRect.get();
+        if (rect == null) {
+            rect = new Rect();
+            sThreadLocalRect.set(rect);
         }
-
-        private View dispatchInOrder(View view, KeyEvent keyEvent) {
-            View dispatchInOrder;
-            WeakHashMap<View, Boolean> weakHashMap = this.mViewsContainingListeners;
-            if (weakHashMap != null && weakHashMap.containsKey(view)) {
-                if (view instanceof ViewGroup) {
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    int childCount = viewGroup.getChildCount();
-                    do {
-                        childCount--;
-                        if (childCount >= 0) {
-                            dispatchInOrder = dispatchInOrder(viewGroup.getChildAt(childCount), keyEvent);
-                        }
-                    } while (dispatchInOrder == null);
-                    return dispatchInOrder;
-                }
-                if (onUnhandledKeyEvent(view, keyEvent)) {
-                    return view;
-                }
-            }
-            return null;
-        }
-
-        private SparseArray<WeakReference<View>> getCapturedKeys() {
-            if (this.mCapturedKeys == null) {
-                this.mCapturedKeys = new SparseArray<>();
-            }
-            return this.mCapturedKeys;
-        }
-
-        private boolean onUnhandledKeyEvent(View view, KeyEvent keyEvent) {
-            ArrayList arrayList = (ArrayList) view.getTag(R$id.tag_unhandled_key_listeners);
-            if (arrayList != null) {
-                int size = arrayList.size();
-                do {
-                    size--;
-                    if (size < 0) {
-                        return false;
-                    }
-                } while (!((OnUnhandledKeyEventListenerCompat) arrayList.get(size)).onUnhandledKeyEvent(view, keyEvent));
-                return true;
-            }
-            return false;
-        }
-
-        private void recalcViewsWithUnhandled() {
-            WeakHashMap<View, Boolean> weakHashMap = this.mViewsContainingListeners;
-            if (weakHashMap != null) {
-                weakHashMap.clear();
-            }
-            ArrayList<WeakReference<View>> arrayList = sViewsWithListeners;
-            if (arrayList.isEmpty()) {
-                return;
-            }
-            synchronized (arrayList) {
-                if (this.mViewsContainingListeners == null) {
-                    this.mViewsContainingListeners = new WeakHashMap<>();
-                }
-                int size = arrayList.size();
-                while (true) {
-                    size--;
-                    if (size >= 0) {
-                        ArrayList<WeakReference<View>> arrayList2 = sViewsWithListeners;
-                        View view = arrayList2.get(size).get();
-                        if (view == null) {
-                            arrayList2.remove(size);
-                        } else {
-                            this.mViewsContainingListeners.put(view, Boolean.TRUE);
-                            for (ViewParent parent = view.getParent(); parent instanceof View; parent = parent.getParent()) {
-                                this.mViewsContainingListeners.put((View) parent, Boolean.TRUE);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        boolean dispatch(View view, KeyEvent keyEvent) {
-            if (keyEvent.getAction() == 0) {
-                recalcViewsWithUnhandled();
-            }
-            View dispatchInOrder = dispatchInOrder(view, keyEvent);
-            if (keyEvent.getAction() == 0) {
-                int keyCode = keyEvent.getKeyCode();
-                if (dispatchInOrder != null && !KeyEvent.isModifierKey(keyCode)) {
-                    getCapturedKeys().put(keyCode, new WeakReference<>(dispatchInOrder));
-                }
-            }
-            return dispatchInOrder != null;
-        }
-
-        boolean preDispatch(KeyEvent keyEvent) {
-            int indexOfKey;
-            WeakReference<KeyEvent> weakReference = this.mLastDispatchedPreViewKeyEvent;
-            if (weakReference == null || weakReference.get() != keyEvent) {
-                this.mLastDispatchedPreViewKeyEvent = new WeakReference<>(keyEvent);
-                SparseArray<WeakReference<View>> capturedKeys = getCapturedKeys();
-                WeakReference<View> weakReference2 = null;
-                if (keyEvent.getAction() == 1 && (indexOfKey = capturedKeys.indexOfKey(keyEvent.getKeyCode())) >= 0) {
-                    weakReference2 = capturedKeys.valueAt(indexOfKey);
-                    capturedKeys.removeAt(indexOfKey);
-                }
-                if (weakReference2 == null) {
-                    weakReference2 = capturedKeys.get(keyEvent.getKeyCode());
-                }
-                if (weakReference2 != null) {
-                    View view = weakReference2.get();
-                    if (view != null && ViewCompat.isAttachedToWindow(view)) {
-                        onUnhandledKeyEvent(view, keyEvent);
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
+        rect.setEmpty();
+        return rect;
     }
 
-    private static AccessibilityViewProperty<Boolean> accessibilityHeadingProperty() {
-        return new AccessibilityViewProperty<Boolean>(R$id.tag_accessibility_heading, Boolean.class, 28) { // from class: android.support.v4.view.ViewCompat.5
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
-            public Boolean frameworkGet(View view) {
-                return Boolean.valueOf(view.isAccessibilityHeading());
-            }
-        };
+    @Deprecated
+    public static boolean canScrollVertically(View view, int i) {
+        return view.canScrollVertically(i);
     }
 
-    public static ViewPropertyAnimatorCompat animate(View view) {
-        if (sViewPropertyAnimatorMap == null) {
-            sViewPropertyAnimatorMap = new WeakHashMap<>();
+    public static void setAccessibilityDelegate(View view, AccessibilityDelegateCompat accessibilityDelegateCompat) {
+        if (accessibilityDelegateCompat == null && (getAccessibilityDelegateInternal(view) instanceof AccessibilityDelegateCompat.AccessibilityDelegateAdapter)) {
+            accessibilityDelegateCompat = new AccessibilityDelegateCompat();
         }
-        ViewPropertyAnimatorCompat viewPropertyAnimatorCompat = sViewPropertyAnimatorMap.get(view);
-        if (viewPropertyAnimatorCompat == null) {
-            ViewPropertyAnimatorCompat viewPropertyAnimatorCompat2 = new ViewPropertyAnimatorCompat(view);
-            sViewPropertyAnimatorMap.put(view, viewPropertyAnimatorCompat2);
-            return viewPropertyAnimatorCompat2;
-        }
-        return viewPropertyAnimatorCompat;
+        view.setAccessibilityDelegate(accessibilityDelegateCompat == null ? null : accessibilityDelegateCompat.getBridge());
     }
 
-    private static void compatOffsetLeftAndRight(View view, int i) {
-        view.offsetLeftAndRight(i);
-        if (view.getVisibility() == 0) {
-            tickleInvalidationFlag(view);
-            ViewParent parent = view.getParent();
-            if (parent instanceof View) {
-                tickleInvalidationFlag((View) parent);
-            }
+    public static int getImportantForAutofill(View view) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return view.getImportantForAutofill();
         }
+        return 0;
     }
 
-    private static void compatOffsetTopAndBottom(View view, int i) {
-        view.offsetTopAndBottom(i);
-        if (view.getVisibility() == 0) {
-            tickleInvalidationFlag(view);
-            ViewParent parent = view.getParent();
-            if (parent instanceof View) {
-                tickleInvalidationFlag((View) parent);
-            }
+    public static void setImportantForAutofill(View view, int i) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            view.setImportantForAutofill(i);
         }
-    }
-
-    public static WindowInsetsCompat computeSystemWindowInsets(View view, WindowInsetsCompat windowInsetsCompat, Rect rect) {
-        return Build.VERSION.SDK_INT >= 21 ? Api21Impl.computeSystemWindowInsets(view, windowInsetsCompat, rect) : windowInsetsCompat;
-    }
-
-    public static WindowInsetsCompat dispatchApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
-        WindowInsets windowInsets;
-        if (Build.VERSION.SDK_INT >= 21 && (windowInsets = windowInsetsCompat.toWindowInsets()) != null) {
-            WindowInsets dispatchApplyWindowInsets = view.dispatchApplyWindowInsets(windowInsets);
-            if (!dispatchApplyWindowInsets.equals(windowInsets)) {
-                return WindowInsetsCompat.toWindowInsetsCompat(dispatchApplyWindowInsets, view);
-            }
-        }
-        return windowInsetsCompat;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean dispatchUnhandledKeyEventBeforeCallback(View view, KeyEvent keyEvent) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return false;
-        }
-        return UnhandledKeyEventManager.at(view).dispatch(view, keyEvent);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean dispatchUnhandledKeyEventBeforeHierarchy(View view, KeyEvent keyEvent) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return false;
-        }
-        return UnhandledKeyEventManager.at(view).preDispatch(keyEvent);
     }
 
     public static AccessibilityDelegateCompat getAccessibilityDelegate(View view) {
@@ -428,11 +96,26 @@ public class ViewCompat {
         if (accessibilityDelegateInternal == null) {
             return null;
         }
-        return accessibilityDelegateInternal instanceof AccessibilityDelegateCompat.AccessibilityDelegateAdapter ? ((AccessibilityDelegateCompat.AccessibilityDelegateAdapter) accessibilityDelegateInternal).mCompat : new AccessibilityDelegateCompat(accessibilityDelegateInternal);
+        if (accessibilityDelegateInternal instanceof AccessibilityDelegateCompat.AccessibilityDelegateAdapter) {
+            return ((AccessibilityDelegateCompat.AccessibilityDelegateAdapter) accessibilityDelegateInternal).mCompat;
+        }
+        return new AccessibilityDelegateCompat(accessibilityDelegateInternal);
+    }
+
+    static AccessibilityDelegateCompat getOrCreateAccessibilityDelegateCompat(View view) {
+        AccessibilityDelegateCompat accessibilityDelegate = getAccessibilityDelegate(view);
+        if (accessibilityDelegate == null) {
+            accessibilityDelegate = new AccessibilityDelegateCompat();
+        }
+        setAccessibilityDelegate(view, accessibilityDelegate);
+        return accessibilityDelegate;
     }
 
     private static View.AccessibilityDelegate getAccessibilityDelegateInternal(View view) {
-        return Build.VERSION.SDK_INT >= 29 ? view.getAccessibilityDelegate() : getAccessibilityDelegateThroughReflection(view);
+        if (Build.VERSION.SDK_INT >= 29) {
+            return view.getAccessibilityDelegate();
+        }
+        return getAccessibilityDelegateThroughReflection(view);
     }
 
     private static View.AccessibilityDelegate getAccessibilityDelegateThroughReflection(View view) {
@@ -461,69 +144,49 @@ public class ViewCompat {
         }
     }
 
-    public static int getAccessibilityLiveRegion(View view) {
-        if (Build.VERSION.SDK_INT >= 19) {
-            return view.getAccessibilityLiveRegion();
+    public static boolean hasTransientState(View view) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            return view.hasTransientState();
         }
-        return 0;
+        return false;
     }
 
-    public static CharSequence getAccessibilityPaneTitle(View view) {
-        return paneTitleProperty().get(view);
+    public static void setHasTransientState(View view, boolean z) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            view.setHasTransientState(z);
+        }
     }
 
-    public static ColorStateList getBackgroundTintList(View view) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            return view.getBackgroundTintList();
+    public static void postInvalidateOnAnimation(View view) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            view.postInvalidateOnAnimation();
+        } else {
+            view.postInvalidate();
         }
-        if (view instanceof TintableBackgroundView) {
-            return ((TintableBackgroundView) view).getSupportBackgroundTintList();
-        }
-        return null;
     }
 
-    public static PorterDuff.Mode getBackgroundTintMode(View view) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            return view.getBackgroundTintMode();
+    public static void postInvalidateOnAnimation(View view, int i, int i2, int i3, int i4) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            view.postInvalidateOnAnimation(i, i2, i3, i4);
+        } else {
+            view.postInvalidate(i, i2, i3, i4);
         }
-        if (view instanceof TintableBackgroundView) {
-            return ((TintableBackgroundView) view).getSupportBackgroundTintMode();
-        }
-        return null;
     }
 
-    public static Rect getClipBounds(View view) {
-        if (Build.VERSION.SDK_INT >= 18) {
-            return view.getClipBounds();
+    public static void postOnAnimation(View view, Runnable runnable) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            view.postOnAnimation(runnable);
+        } else {
+            view.postDelayed(runnable, ValueAnimator.getFrameDelay());
         }
-        return null;
     }
 
-    public static Display getDisplay(View view) {
-        if (Build.VERSION.SDK_INT >= 17) {
-            return view.getDisplay();
+    public static void postOnAnimationDelayed(View view, Runnable runnable, long j) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            view.postOnAnimationDelayed(runnable, j);
+        } else {
+            view.postDelayed(runnable, ValueAnimator.getFrameDelay() + j);
         }
-        if (isAttachedToWindow(view)) {
-            return ((WindowManager) view.getContext().getSystemService("window")).getDefaultDisplay();
-        }
-        return null;
-    }
-
-    private static Rect getEmptyTempRect() {
-        if (sThreadLocalRect == null) {
-            sThreadLocalRect = new ThreadLocal<>();
-        }
-        Rect rect = sThreadLocalRect.get();
-        if (rect == null) {
-            rect = new Rect();
-            sThreadLocalRect.set(rect);
-        }
-        rect.setEmpty();
-        return rect;
-    }
-
-    private static OnReceiveContentViewBehavior getFallback(View view) {
-        return view instanceof OnReceiveContentViewBehavior ? (OnReceiveContentViewBehavior) view : NO_OP_ON_RECEIVE_CONTENT_VIEW_BEHAVIOR;
     }
 
     public static int getImportantForAccessibility(View view) {
@@ -533,11 +196,68 @@ public class ViewCompat {
         return 0;
     }
 
-    public static int getImportantForAutofill(View view) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return view.getImportantForAutofill();
+    public static void setImportantForAccessibility(View view, int i) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            view.setImportantForAccessibility(i);
+        } else if (Build.VERSION.SDK_INT >= 16) {
+            if (i == 4) {
+                i = 2;
+            }
+            view.setImportantForAccessibility(i);
         }
-        return 0;
+    }
+
+    public static void replaceAccessibilityAction(View view, AccessibilityNodeInfoCompat.AccessibilityActionCompat accessibilityActionCompat, CharSequence charSequence, AccessibilityViewCommand accessibilityViewCommand) {
+        if (accessibilityViewCommand == null && charSequence == null) {
+            removeAccessibilityAction(view, accessibilityActionCompat.getId());
+        } else {
+            addAccessibilityAction(view, accessibilityActionCompat.createReplacementAction(charSequence, accessibilityViewCommand));
+        }
+    }
+
+    private static void addAccessibilityAction(View view, AccessibilityNodeInfoCompat.AccessibilityActionCompat accessibilityActionCompat) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            getOrCreateAccessibilityDelegateCompat(view);
+            removeActionWithId(accessibilityActionCompat.getId(), view);
+            getActionList(view).add(accessibilityActionCompat);
+            notifyViewAccessibilityStateChangedIfNeeded(view, 0);
+        }
+    }
+
+    public static void removeAccessibilityAction(View view, int i) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            removeActionWithId(i, view);
+            notifyViewAccessibilityStateChangedIfNeeded(view, 0);
+        }
+    }
+
+    private static void removeActionWithId(int i, View view) {
+        List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> actionList = getActionList(view);
+        for (int i2 = 0; i2 < actionList.size(); i2++) {
+            if (actionList.get(i2).getId() == i) {
+                actionList.remove(i2);
+                return;
+            }
+        }
+    }
+
+    private static List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> getActionList(View view) {
+        ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_accessibility_actions);
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList();
+            view.setTag(R.id.tag_accessibility_actions, arrayList2);
+            return arrayList2;
+        }
+        return arrayList;
+    }
+
+    public static void setLayerPaint(View view, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 17) {
+            view.setLayerPaint(paint);
+            return;
+        }
+        view.setLayerType(view.getLayerType(), paint);
+        view.invalidate();
     }
 
     public static int getLayoutDirection(View view) {
@@ -547,33 +267,51 @@ public class ViewCompat {
         return 0;
     }
 
+    public static ViewParent getParentForAccessibility(View view) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            return view.getParentForAccessibility();
+        }
+        return view.getParent();
+    }
+
     @Deprecated
     public static int getMeasuredWidthAndState(View view) {
         return view.getMeasuredWidthAndState();
     }
 
-    public static int getMinimumHeight(View view) {
-        if (Build.VERSION.SDK_INT >= 16) {
-            return view.getMinimumHeight();
-        }
-        if (!sMinHeightFieldFetched) {
-            try {
-                Field declaredField = View.class.getDeclaredField("mMinHeight");
-                sMinHeightField = declaredField;
-                declaredField.setAccessible(true);
-            } catch (NoSuchFieldException e) {
-            }
-            sMinHeightFieldFetched = true;
-        }
-        Field field = sMinHeightField;
-        if (field != null) {
-            try {
-                return ((Integer) field.get(view)).intValue();
-            } catch (Exception e2) {
-                return 0;
-            }
+    public static int getAccessibilityLiveRegion(View view) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            return view.getAccessibilityLiveRegion();
         }
         return 0;
+    }
+
+    public static void setAccessibilityLiveRegion(View view, int i) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            view.setAccessibilityLiveRegion(i);
+        }
+    }
+
+    public static int getPaddingStart(View view) {
+        if (Build.VERSION.SDK_INT >= 17) {
+            return view.getPaddingStart();
+        }
+        return view.getPaddingLeft();
+    }
+
+    public static int getPaddingEnd(View view) {
+        if (Build.VERSION.SDK_INT >= 17) {
+            return view.getPaddingEnd();
+        }
+        return view.getPaddingRight();
+    }
+
+    public static void setPaddingRelative(View view, int i, int i2, int i3, int i4) {
+        if (Build.VERSION.SDK_INT >= 17) {
+            view.setPaddingRelative(i, i2, i3, i4);
+        } else {
+            view.setPadding(i, i2, i3, i4);
+        }
     }
 
     public static int getMinimumWidth(View view) {
@@ -600,27 +338,75 @@ public class ViewCompat {
         return 0;
     }
 
-    public static String[] getOnReceiveContentMimeTypes(View view) {
-        return (String[]) view.getTag(R$id.tag_on_receive_content_mime_types);
-    }
-
-    public static int getPaddingEnd(View view) {
-        return Build.VERSION.SDK_INT >= 17 ? view.getPaddingEnd() : view.getPaddingRight();
-    }
-
-    public static int getPaddingStart(View view) {
-        return Build.VERSION.SDK_INT >= 17 ? view.getPaddingStart() : view.getPaddingLeft();
-    }
-
-    public static WindowInsetsCompat getRootWindowInsets(View view) {
-        if (Build.VERSION.SDK_INT >= 23) {
-            return Api23Impl.getRootWindowInsets(view);
+    public static int getMinimumHeight(View view) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            return view.getMinimumHeight();
         }
-        return null;
+        if (!sMinHeightFieldFetched) {
+            try {
+                Field declaredField = View.class.getDeclaredField("mMinHeight");
+                sMinHeightField = declaredField;
+                declaredField.setAccessible(true);
+            } catch (NoSuchFieldException e) {
+            }
+            sMinHeightFieldFetched = true;
+        }
+        Field field = sMinHeightField;
+        if (field != null) {
+            try {
+                return ((Integer) field.get(view)).intValue();
+            } catch (Exception e2) {
+                return 0;
+            }
+        }
+        return 0;
     }
 
-    public static final CharSequence getStateDescription(View view) {
-        return stateDescriptionProperty().get(view);
+    public static ViewPropertyAnimatorCompat animate(View view) {
+        if (sViewPropertyAnimatorMap == null) {
+            sViewPropertyAnimatorMap = new WeakHashMap<>();
+        }
+        ViewPropertyAnimatorCompat viewPropertyAnimatorCompat = sViewPropertyAnimatorMap.get(view);
+        if (viewPropertyAnimatorCompat == null) {
+            ViewPropertyAnimatorCompat viewPropertyAnimatorCompat2 = new ViewPropertyAnimatorCompat(view);
+            sViewPropertyAnimatorMap.put(view, viewPropertyAnimatorCompat2);
+            return viewPropertyAnimatorCompat2;
+        }
+        return viewPropertyAnimatorCompat;
+    }
+
+    @Deprecated
+    public static void setScaleX(View view, float f) {
+        view.setScaleX(f);
+    }
+
+    @Deprecated
+    public static void setScaleY(View view, float f) {
+        view.setScaleY(f);
+    }
+
+    public static void setElevation(View view, float f) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            view.setElevation(f);
+        }
+    }
+
+    public static float getElevation(View view) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            return view.getElevation();
+        }
+        return 0.0f;
+    }
+
+    public static void setTransitionName(View view, String str) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            view.setTransitionName(str);
+            return;
+        }
+        if (sTransitionNameMap == null) {
+            sTransitionNameMap = new WeakHashMap<>();
+        }
+        sTransitionNameMap.put(view, str);
     }
 
     public static String getTransitionName(View view) {
@@ -641,11 +427,63 @@ public class ViewCompat {
         return 0;
     }
 
-    public static boolean hasOnClickListeners(View view) {
-        if (Build.VERSION.SDK_INT >= 15) {
-            return view.hasOnClickListeners();
+    public static void requestApplyInsets(View view) {
+        if (Build.VERSION.SDK_INT >= 20) {
+            view.requestApplyInsets();
+        } else if (Build.VERSION.SDK_INT >= 16) {
+            view.requestFitSystemWindows();
+        }
+    }
+
+    public static boolean getFitsSystemWindows(View view) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            return view.getFitsSystemWindows();
         }
         return false;
+    }
+
+    @Deprecated
+    public static void setFitsSystemWindows(View view, boolean z) {
+        view.setFitsSystemWindows(z);
+    }
+
+    public static void setOnApplyWindowInsetsListener(View view, final OnApplyWindowInsetsListener onApplyWindowInsetsListener) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            if (onApplyWindowInsetsListener == null) {
+                view.setOnApplyWindowInsetsListener(null);
+            } else {
+                view.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: android.support.v4.view.ViewCompat.1
+                    @Override // android.view.View.OnApplyWindowInsetsListener
+                    public WindowInsets onApplyWindowInsets(View view2, WindowInsets windowInsets) {
+                        return OnApplyWindowInsetsListener.this.onApplyWindowInsets(view2, WindowInsetsCompat.toWindowInsetsCompat(windowInsets)).toWindowInsets();
+                    }
+                });
+            }
+        }
+    }
+
+    public static WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            WindowInsets windowInsets = windowInsetsCompat.toWindowInsets();
+            WindowInsets onApplyWindowInsets = view.onApplyWindowInsets(windowInsets);
+            if (!onApplyWindowInsets.equals(windowInsets)) {
+                windowInsets = new WindowInsets(onApplyWindowInsets);
+            }
+            return WindowInsetsCompat.toWindowInsetsCompat(windowInsets);
+        }
+        return windowInsetsCompat;
+    }
+
+    public static WindowInsetsCompat dispatchApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            WindowInsets windowInsets = windowInsetsCompat.toWindowInsets();
+            WindowInsets dispatchApplyWindowInsets = view.dispatchApplyWindowInsets(windowInsets);
+            if (!dispatchApplyWindowInsets.equals(windowInsets)) {
+                windowInsets = new WindowInsets(dispatchApplyWindowInsets);
+            }
+            return WindowInsetsCompat.toWindowInsetsCompat(windowInsets);
+        }
+        return windowInsetsCompat;
     }
 
     public static boolean hasOverlappingRendering(View view) {
@@ -655,27 +493,75 @@ public class ViewCompat {
         return true;
     }
 
-    public static boolean hasTransientState(View view) {
-        if (Build.VERSION.SDK_INT >= 16) {
-            return view.hasTransientState();
+    public static boolean isPaddingRelative(View view) {
+        if (Build.VERSION.SDK_INT >= 17) {
+            return view.isPaddingRelative();
         }
         return false;
     }
 
-    public static boolean isAccessibilityHeading(View view) {
-        Boolean bool = accessibilityHeadingProperty().get(view);
-        if (bool == null) {
-            return false;
+    public static void setBackground(View view, Drawable drawable) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            view.setBackground(drawable);
+        } else {
+            view.setBackgroundDrawable(drawable);
         }
-        return bool.booleanValue();
     }
 
-    public static boolean isAttachedToWindow(View view) {
-        return Build.VERSION.SDK_INT >= 19 ? view.isAttachedToWindow() : view.getWindowToken() != null;
+    public static ColorStateList getBackgroundTintList(View view) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            return view.getBackgroundTintList();
+        }
+        if (view instanceof TintableBackgroundView) {
+            return ((TintableBackgroundView) view).getSupportBackgroundTintList();
+        }
+        return null;
     }
 
-    public static boolean isLaidOut(View view) {
-        return Build.VERSION.SDK_INT >= 19 ? view.isLaidOut() : view.getWidth() > 0 && view.getHeight() > 0;
+    public static void setBackgroundTintList(View view, ColorStateList colorStateList) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            view.setBackgroundTintList(colorStateList);
+            if (Build.VERSION.SDK_INT == 21) {
+                Drawable background = view.getBackground();
+                boolean z = (view.getBackgroundTintList() == null && view.getBackgroundTintMode() == null) ? false : true;
+                if (background != null && z) {
+                    if (background.isStateful()) {
+                        background.setState(view.getDrawableState());
+                    }
+                    view.setBackground(background);
+                }
+            }
+        } else if (view instanceof TintableBackgroundView) {
+            ((TintableBackgroundView) view).setSupportBackgroundTintList(colorStateList);
+        }
+    }
+
+    public static PorterDuff.Mode getBackgroundTintMode(View view) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            return view.getBackgroundTintMode();
+        }
+        if (view instanceof TintableBackgroundView) {
+            return ((TintableBackgroundView) view).getSupportBackgroundTintMode();
+        }
+        return null;
+    }
+
+    public static void setBackgroundTintMode(View view, PorterDuff.Mode mode) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            view.setBackgroundTintMode(mode);
+            if (Build.VERSION.SDK_INT == 21) {
+                Drawable background = view.getBackground();
+                boolean z = (view.getBackgroundTintList() == null && view.getBackgroundTintMode() == null) ? false : true;
+                if (background != null && z) {
+                    if (background.isStateful()) {
+                        background.setState(view.getDrawableState());
+                    }
+                    view.setBackground(background);
+                }
+            }
+        } else if (view instanceof TintableBackgroundView) {
+            ((TintableBackgroundView) view).setSupportBackgroundTintMode(mode);
+        }
     }
 
     public static boolean isNestedScrollingEnabled(View view) {
@@ -688,325 +574,6 @@ public class ViewCompat {
         return false;
     }
 
-    public static boolean isScreenReaderFocusable(View view) {
-        Boolean bool = screenReaderFocusableProperty().get(view);
-        if (bool == null) {
-            return false;
-        }
-        return bool.booleanValue();
-    }
-
-    static void notifyViewAccessibilityStateChangedIfNeeded(View view, int i) {
-        AccessibilityManager accessibilityManager = (AccessibilityManager) view.getContext().getSystemService("accessibility");
-        if (accessibilityManager.isEnabled()) {
-            boolean z = getAccessibilityPaneTitle(view) != null && view.getVisibility() == 0;
-            if (getAccessibilityLiveRegion(view) != 0 || z) {
-                AccessibilityEvent obtain = AccessibilityEvent.obtain();
-                obtain.setEventType(z ? 32 : 2048);
-                obtain.setContentChangeTypes(i);
-                if (z) {
-                    obtain.getText().add(getAccessibilityPaneTitle(view));
-                    setViewImportanceForAccessibilityIfNeeded(view);
-                }
-                view.sendAccessibilityEventUnchecked(obtain);
-            } else if (i != 32) {
-                if (view.getParent() != null) {
-                    try {
-                        view.getParent().notifySubtreeAccessibilityStateChanged(view, view, i);
-                    } catch (AbstractMethodError e) {
-                        Log.e("ViewCompat", view.getParent().getClass().getSimpleName() + " does not fully implement ViewParent", e);
-                    }
-                }
-            } else {
-                AccessibilityEvent obtain2 = AccessibilityEvent.obtain();
-                view.onInitializeAccessibilityEvent(obtain2);
-                obtain2.setEventType(32);
-                obtain2.setContentChangeTypes(i);
-                obtain2.setSource(view);
-                view.onPopulateAccessibilityEvent(obtain2);
-                obtain2.getText().add(getAccessibilityPaneTitle(view));
-                accessibilityManager.sendAccessibilityEvent(obtain2);
-            }
-        }
-    }
-
-    public static void offsetLeftAndRight(View view, int i) {
-        if (Build.VERSION.SDK_INT >= 23) {
-            view.offsetLeftAndRight(i);
-        } else if (Build.VERSION.SDK_INT < 21) {
-            compatOffsetLeftAndRight(view, i);
-        } else {
-            Rect emptyTempRect = getEmptyTempRect();
-            ViewParent parent = view.getParent();
-            boolean z = false;
-            if (parent instanceof View) {
-                View view2 = (View) parent;
-                emptyTempRect.set(view2.getLeft(), view2.getTop(), view2.getRight(), view2.getBottom());
-                if (!emptyTempRect.intersects(view.getLeft(), view.getTop(), view.getRight(), view.getBottom())) {
-                    z = true;
-                }
-            }
-            compatOffsetLeftAndRight(view, i);
-            if (z && emptyTempRect.intersect(view.getLeft(), view.getTop(), view.getRight(), view.getBottom())) {
-                ((View) parent).invalidate(emptyTempRect);
-            }
-        }
-    }
-
-    public static void offsetTopAndBottom(View view, int i) {
-        if (Build.VERSION.SDK_INT >= 23) {
-            view.offsetTopAndBottom(i);
-        } else if (Build.VERSION.SDK_INT < 21) {
-            compatOffsetTopAndBottom(view, i);
-        } else {
-            Rect emptyTempRect = getEmptyTempRect();
-            ViewParent parent = view.getParent();
-            boolean z = false;
-            if (parent instanceof View) {
-                View view2 = (View) parent;
-                emptyTempRect.set(view2.getLeft(), view2.getTop(), view2.getRight(), view2.getBottom());
-                if (!emptyTempRect.intersects(view.getLeft(), view.getTop(), view.getRight(), view.getBottom())) {
-                    z = true;
-                }
-            }
-            compatOffsetTopAndBottom(view, i);
-            if (z && emptyTempRect.intersect(view.getLeft(), view.getTop(), view.getRight(), view.getBottom())) {
-                ((View) parent).invalidate(emptyTempRect);
-            }
-        }
-    }
-
-    public static WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
-        WindowInsets windowInsets;
-        if (Build.VERSION.SDK_INT >= 21 && (windowInsets = windowInsetsCompat.toWindowInsets()) != null) {
-            WindowInsets onApplyWindowInsets = view.onApplyWindowInsets(windowInsets);
-            if (!onApplyWindowInsets.equals(windowInsets)) {
-                return WindowInsetsCompat.toWindowInsetsCompat(onApplyWindowInsets, view);
-            }
-        }
-        return windowInsetsCompat;
-    }
-
-    private static AccessibilityViewProperty<CharSequence> paneTitleProperty() {
-        return new AccessibilityViewProperty<CharSequence>(R$id.tag_accessibility_pane_title, CharSequence.class, 8, 28) { // from class: android.support.v4.view.ViewCompat.3
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
-            public CharSequence frameworkGet(View view) {
-                return view.getAccessibilityPaneTitle();
-            }
-        };
-    }
-
-    public static ContentInfoCompat performReceiveContent(View view, ContentInfoCompat contentInfoCompat) {
-        OnReceiveContentListener onReceiveContentListener = (OnReceiveContentListener) view.getTag(R$id.tag_on_receive_content_listener);
-        if (onReceiveContentListener != null) {
-            ContentInfoCompat onReceiveContent = onReceiveContentListener.onReceiveContent(view, contentInfoCompat);
-            if (onReceiveContent == null) {
-                return null;
-            }
-            return getFallback(view).onReceiveContent(onReceiveContent);
-        }
-        return getFallback(view).onReceiveContent(contentInfoCompat);
-    }
-
-    public static void postInvalidateOnAnimation(View view) {
-        if (Build.VERSION.SDK_INT >= 16) {
-            view.postInvalidateOnAnimation();
-        } else {
-            view.postInvalidate();
-        }
-    }
-
-    public static void postOnAnimation(View view, Runnable runnable) {
-        if (Build.VERSION.SDK_INT >= 16) {
-            view.postOnAnimation(runnable);
-        } else {
-            view.postDelayed(runnable, ValueAnimator.getFrameDelay());
-        }
-    }
-
-    public static void postOnAnimationDelayed(View view, Runnable runnable, long j) {
-        if (Build.VERSION.SDK_INT >= 16) {
-            view.postOnAnimationDelayed(runnable, j);
-        } else {
-            view.postDelayed(runnable, ValueAnimator.getFrameDelay() + j);
-        }
-    }
-
-    public static void requestApplyInsets(View view) {
-        if (Build.VERSION.SDK_INT >= 20) {
-            view.requestApplyInsets();
-        } else if (Build.VERSION.SDK_INT >= 16) {
-            view.requestFitSystemWindows();
-        }
-    }
-
-    public static void saveAttributeDataForStyleable(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            Api29Impl.saveAttributeDataForStyleable(view, context, iArr, attributeSet, typedArray, i, i2);
-        }
-    }
-
-    private static AccessibilityViewProperty<Boolean> screenReaderFocusableProperty() {
-        return new AccessibilityViewProperty<Boolean>(R$id.tag_screen_reader_focusable, Boolean.class, 28) { // from class: android.support.v4.view.ViewCompat.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
-            public Boolean frameworkGet(View view) {
-                return Boolean.valueOf(view.isScreenReaderFocusable());
-            }
-        };
-    }
-
-    public static void setAccessibilityDelegate(View view, AccessibilityDelegateCompat accessibilityDelegateCompat) {
-        if (accessibilityDelegateCompat == null && (getAccessibilityDelegateInternal(view) instanceof AccessibilityDelegateCompat.AccessibilityDelegateAdapter)) {
-            accessibilityDelegateCompat = new AccessibilityDelegateCompat();
-        }
-        view.setAccessibilityDelegate(accessibilityDelegateCompat == null ? null : accessibilityDelegateCompat.getBridge());
-    }
-
-    public static void setBackground(View view, Drawable drawable) {
-        if (Build.VERSION.SDK_INT >= 16) {
-            view.setBackground(drawable);
-        } else {
-            view.setBackgroundDrawable(drawable);
-        }
-    }
-
-    public static void setBackgroundTintList(View view, ColorStateList colorStateList) {
-        if (Build.VERSION.SDK_INT < 21) {
-            if (view instanceof TintableBackgroundView) {
-                ((TintableBackgroundView) view).setSupportBackgroundTintList(colorStateList);
-                return;
-            }
-            return;
-        }
-        view.setBackgroundTintList(colorStateList);
-        if (Build.VERSION.SDK_INT == 21) {
-            Drawable background = view.getBackground();
-            boolean z = (view.getBackgroundTintList() == null && view.getBackgroundTintMode() == null) ? false : true;
-            if (background == null || !z) {
-                return;
-            }
-            if (background.isStateful()) {
-                background.setState(view.getDrawableState());
-            }
-            view.setBackground(background);
-        }
-    }
-
-    public static void setBackgroundTintMode(View view, PorterDuff.Mode mode) {
-        if (Build.VERSION.SDK_INT < 21) {
-            if (view instanceof TintableBackgroundView) {
-                ((TintableBackgroundView) view).setSupportBackgroundTintMode(mode);
-                return;
-            }
-            return;
-        }
-        view.setBackgroundTintMode(mode);
-        if (Build.VERSION.SDK_INT == 21) {
-            Drawable background = view.getBackground();
-            boolean z = (view.getBackgroundTintList() == null && view.getBackgroundTintMode() == null) ? false : true;
-            if (background == null || !z) {
-                return;
-            }
-            if (background.isStateful()) {
-                background.setState(view.getDrawableState());
-            }
-            view.setBackground(background);
-        }
-    }
-
-    public static void setClipBounds(View view, Rect rect) {
-        if (Build.VERSION.SDK_INT >= 18) {
-            view.setClipBounds(rect);
-        }
-    }
-
-    public static void setElevation(View view, float f) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            view.setElevation(f);
-        }
-    }
-
-    public static void setHasTransientState(View view, boolean z) {
-        if (Build.VERSION.SDK_INT >= 16) {
-            view.setHasTransientState(z);
-        }
-    }
-
-    public static void setImportantForAccessibility(View view, int i) {
-        if (Build.VERSION.SDK_INT >= 19) {
-            view.setImportantForAccessibility(i);
-        } else if (Build.VERSION.SDK_INT >= 16) {
-            if (i == 4) {
-                i = 2;
-            }
-            view.setImportantForAccessibility(i);
-        }
-    }
-
-    public static void setImportantForAutofill(View view, int i) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            view.setImportantForAutofill(i);
-        }
-    }
-
-    public static void setOnApplyWindowInsetsListener(View view, OnApplyWindowInsetsListener onApplyWindowInsetsListener) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            Api21Impl.setOnApplyWindowInsetsListener(view, onApplyWindowInsetsListener);
-        }
-    }
-
-    public static void setPaddingRelative(View view, int i, int i2, int i3, int i4) {
-        if (Build.VERSION.SDK_INT >= 17) {
-            view.setPaddingRelative(i, i2, i3, i4);
-        } else {
-            view.setPadding(i, i2, i3, i4);
-        }
-    }
-
-    public static void setScrollIndicators(View view, int i, int i2) {
-        if (Build.VERSION.SDK_INT >= 23) {
-            view.setScrollIndicators(i, i2);
-        }
-    }
-
-    public static void setTransitionName(View view, String str) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            view.setTransitionName(str);
-            return;
-        }
-        if (sTransitionNameMap == null) {
-            sTransitionNameMap = new WeakHashMap<>();
-        }
-        sTransitionNameMap.put(view, str);
-    }
-
-    private static void setViewImportanceForAccessibilityIfNeeded(View view) {
-        if (getImportantForAccessibility(view) == 0) {
-            setImportantForAccessibility(view, 1);
-        }
-        for (ViewParent parent = view.getParent(); parent instanceof View; parent = parent.getParent()) {
-            if (getImportantForAccessibility((View) parent) == 4) {
-                setImportantForAccessibility(view, 2);
-                return;
-            }
-        }
-    }
-
-    private static AccessibilityViewProperty<CharSequence> stateDescriptionProperty() {
-        return new AccessibilityViewProperty<CharSequence>(R$id.tag_state_description, CharSequence.class, 64, 30) { // from class: android.support.v4.view.ViewCompat.4
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
-            public CharSequence frameworkGet(View view) {
-                return view.getStateDescription();
-            }
-        };
-    }
-
     public static void stopNestedScroll(View view) {
         if (Build.VERSION.SDK_INT >= 21) {
             view.stopNestedScroll();
@@ -1015,9 +582,493 @@ public class ViewCompat {
         }
     }
 
+    public static boolean isLaidOut(View view) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            return view.isLaidOut();
+        }
+        return view.getWidth() > 0 && view.getHeight() > 0;
+    }
+
+    public static float getZ(View view) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            return view.getZ();
+        }
+        return 0.0f;
+    }
+
+    public static void offsetTopAndBottom(View view, int i) {
+        if (Build.VERSION.SDK_INT >= 23) {
+            view.offsetTopAndBottom(i);
+        } else if (Build.VERSION.SDK_INT >= 21) {
+            Rect emptyTempRect = getEmptyTempRect();
+            boolean z = false;
+            ViewParent parent = view.getParent();
+            if (parent instanceof View) {
+                View view2 = (View) parent;
+                emptyTempRect.set(view2.getLeft(), view2.getTop(), view2.getRight(), view2.getBottom());
+                z = !emptyTempRect.intersects(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+            }
+            compatOffsetTopAndBottom(view, i);
+            if (z && emptyTempRect.intersect(view.getLeft(), view.getTop(), view.getRight(), view.getBottom())) {
+                ((View) parent).invalidate(emptyTempRect);
+            }
+        } else {
+            compatOffsetTopAndBottom(view, i);
+        }
+    }
+
+    private static void compatOffsetTopAndBottom(View view, int i) {
+        view.offsetTopAndBottom(i);
+        if (view.getVisibility() == 0) {
+            tickleInvalidationFlag(view);
+            ViewParent parent = view.getParent();
+            if (parent instanceof View) {
+                tickleInvalidationFlag((View) parent);
+            }
+        }
+    }
+
+    public static void offsetLeftAndRight(View view, int i) {
+        if (Build.VERSION.SDK_INT >= 23) {
+            view.offsetLeftAndRight(i);
+        } else if (Build.VERSION.SDK_INT >= 21) {
+            Rect emptyTempRect = getEmptyTempRect();
+            boolean z = false;
+            ViewParent parent = view.getParent();
+            if (parent instanceof View) {
+                View view2 = (View) parent;
+                emptyTempRect.set(view2.getLeft(), view2.getTop(), view2.getRight(), view2.getBottom());
+                z = !emptyTempRect.intersects(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+            }
+            compatOffsetLeftAndRight(view, i);
+            if (z && emptyTempRect.intersect(view.getLeft(), view.getTop(), view.getRight(), view.getBottom())) {
+                ((View) parent).invalidate(emptyTempRect);
+            }
+        } else {
+            compatOffsetLeftAndRight(view, i);
+        }
+    }
+
+    private static void compatOffsetLeftAndRight(View view, int i) {
+        view.offsetLeftAndRight(i);
+        if (view.getVisibility() == 0) {
+            tickleInvalidationFlag(view);
+            ViewParent parent = view.getParent();
+            if (parent instanceof View) {
+                tickleInvalidationFlag((View) parent);
+            }
+        }
+    }
+
     private static void tickleInvalidationFlag(View view) {
         float translationY = view.getTranslationY();
         view.setTranslationY(1.0f + translationY);
         view.setTranslationY(translationY);
+    }
+
+    public static void setClipBounds(View view, Rect rect) {
+        if (Build.VERSION.SDK_INT >= 18) {
+            view.setClipBounds(rect);
+        }
+    }
+
+    public static Rect getClipBounds(View view) {
+        if (Build.VERSION.SDK_INT >= 18) {
+            return view.getClipBounds();
+        }
+        return null;
+    }
+
+    public static boolean isAttachedToWindow(View view) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            return view.isAttachedToWindow();
+        }
+        return view.getWindowToken() != null;
+    }
+
+    public static boolean hasOnClickListeners(View view) {
+        if (Build.VERSION.SDK_INT >= 15) {
+            return view.hasOnClickListeners();
+        }
+        return false;
+    }
+
+    public static void setScrollIndicators(View view, int i, int i2) {
+        if (Build.VERSION.SDK_INT >= 23) {
+            view.setScrollIndicators(i, i2);
+        }
+    }
+
+    public static void setPointerIcon(View view, PointerIconCompat pointerIconCompat) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            view.setPointerIcon((PointerIcon) (pointerIconCompat != null ? pointerIconCompat.getPointerIcon() : null));
+        }
+    }
+
+    public static Display getDisplay(View view) {
+        if (Build.VERSION.SDK_INT >= 17) {
+            return view.getDisplay();
+        }
+        if (isAttachedToWindow(view)) {
+            return ((WindowManager) view.getContext().getSystemService("window")).getDefaultDisplay();
+        }
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static boolean dispatchUnhandledKeyEventBeforeHierarchy(View view, KeyEvent keyEvent) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return false;
+        }
+        return UnhandledKeyEventManager.at(view).preDispatch(keyEvent);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static boolean dispatchUnhandledKeyEventBeforeCallback(View view, KeyEvent keyEvent) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return false;
+        }
+        return UnhandledKeyEventManager.at(view).dispatch(view, keyEvent);
+    }
+
+    public static boolean isScreenReaderFocusable(View view) {
+        Boolean bool = screenReaderFocusableProperty().get(view);
+        if (bool == null) {
+            return false;
+        }
+        return bool.booleanValue();
+    }
+
+    private static AccessibilityViewProperty<Boolean> screenReaderFocusableProperty() {
+        return new AccessibilityViewProperty<Boolean>(R.id.tag_screen_reader_focusable, Boolean.class, 28) { // from class: android.support.v4.view.ViewCompat.3
+            /* JADX INFO: Access modifiers changed from: package-private */
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public Boolean frameworkGet(View view) {
+                return Boolean.valueOf(view.isScreenReaderFocusable());
+            }
+
+            /* JADX INFO: Access modifiers changed from: package-private */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public void frameworkSet(View view, Boolean bool) {
+                view.setScreenReaderFocusable(bool.booleanValue());
+            }
+
+            /* JADX INFO: Access modifiers changed from: package-private */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public boolean shouldUpdate(Boolean bool, Boolean bool2) {
+                return !booleanNullToFalseEquals(bool, bool2);
+            }
+        };
+    }
+
+    public static CharSequence getAccessibilityPaneTitle(View view) {
+        return paneTitleProperty().get(view);
+    }
+
+    private static AccessibilityViewProperty<CharSequence> paneTitleProperty() {
+        return new AccessibilityViewProperty<CharSequence>(R.id.tag_accessibility_pane_title, CharSequence.class, 8, 28) { // from class: android.support.v4.view.ViewCompat.4
+            /* JADX INFO: Access modifiers changed from: package-private */
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public CharSequence frameworkGet(View view) {
+                return view.getAccessibilityPaneTitle();
+            }
+
+            /* JADX INFO: Access modifiers changed from: package-private */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public void frameworkSet(View view, CharSequence charSequence) {
+                view.setAccessibilityPaneTitle(charSequence);
+            }
+
+            /* JADX INFO: Access modifiers changed from: package-private */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public boolean shouldUpdate(CharSequence charSequence, CharSequence charSequence2) {
+                return !TextUtils.equals(charSequence, charSequence2);
+            }
+        };
+    }
+
+    public static boolean isAccessibilityHeading(View view) {
+        Boolean bool = accessibilityHeadingProperty().get(view);
+        if (bool == null) {
+            return false;
+        }
+        return bool.booleanValue();
+    }
+
+    public static void setAccessibilityHeading(View view, boolean z) {
+        accessibilityHeadingProperty().set(view, Boolean.valueOf(z));
+    }
+
+    private static AccessibilityViewProperty<Boolean> accessibilityHeadingProperty() {
+        return new AccessibilityViewProperty<Boolean>(R.id.tag_accessibility_heading, Boolean.class, 28) { // from class: android.support.v4.view.ViewCompat.5
+            /* JADX INFO: Access modifiers changed from: package-private */
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public Boolean frameworkGet(View view) {
+                return Boolean.valueOf(view.isAccessibilityHeading());
+            }
+
+            /* JADX INFO: Access modifiers changed from: package-private */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public void frameworkSet(View view, Boolean bool) {
+                view.setAccessibilityHeading(bool.booleanValue());
+            }
+
+            /* JADX INFO: Access modifiers changed from: package-private */
+            @Override // android.support.v4.view.ViewCompat.AccessibilityViewProperty
+            public boolean shouldUpdate(Boolean bool, Boolean bool2) {
+                return !booleanNullToFalseEquals(bool, bool2);
+            }
+        };
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* loaded from: classes.dex */
+    public static abstract class AccessibilityViewProperty<T> {
+        private final int mContentChangeType;
+        private final int mFrameworkMinimumSdk;
+        private final int mTagKey;
+        private final Class<T> mType;
+
+        abstract T frameworkGet(View view);
+
+        abstract void frameworkSet(View view, T t);
+
+        AccessibilityViewProperty(int i, Class<T> cls, int i2) {
+            this(i, cls, 0, i2);
+        }
+
+        AccessibilityViewProperty(int i, Class<T> cls, int i2, int i3) {
+            this.mTagKey = i;
+            this.mType = cls;
+            this.mContentChangeType = i2;
+            this.mFrameworkMinimumSdk = i3;
+        }
+
+        void set(View view, T t) {
+            if (frameworkAvailable()) {
+                frameworkSet(view, t);
+            } else if (extrasAvailable() && shouldUpdate(get(view), t)) {
+                ViewCompat.getOrCreateAccessibilityDelegateCompat(view);
+                view.setTag(this.mTagKey, t);
+                ViewCompat.notifyViewAccessibilityStateChangedIfNeeded(view, 0);
+            }
+        }
+
+        T get(View view) {
+            if (frameworkAvailable()) {
+                return frameworkGet(view);
+            }
+            if (extrasAvailable()) {
+                T t = (T) view.getTag(this.mTagKey);
+                if (this.mType.isInstance(t)) {
+                    return t;
+                }
+                return null;
+            }
+            return null;
+        }
+
+        private boolean frameworkAvailable() {
+            return Build.VERSION.SDK_INT >= this.mFrameworkMinimumSdk;
+        }
+
+        private boolean extrasAvailable() {
+            return Build.VERSION.SDK_INT >= 19;
+        }
+
+        boolean shouldUpdate(T t, T t2) {
+            return !t2.equals(t);
+        }
+
+        boolean booleanNullToFalseEquals(Boolean bool, Boolean bool2) {
+            return (bool == null ? false : bool.booleanValue()) == (bool2 == null ? false : bool2.booleanValue());
+        }
+    }
+
+    static void notifyViewAccessibilityStateChangedIfNeeded(View view, int i) {
+        if (!((AccessibilityManager) view.getContext().getSystemService("accessibility")).isEnabled()) {
+            return;
+        }
+        boolean z = getAccessibilityPaneTitle(view) != null;
+        if (getAccessibilityLiveRegion(view) != 0 || (z && view.getVisibility() == 0)) {
+            AccessibilityEvent obtain = AccessibilityEvent.obtain();
+            obtain.setEventType(z ? 32 : 2048);
+            obtain.setContentChangeTypes(i);
+            view.sendAccessibilityEventUnchecked(obtain);
+        } else if (view.getParent() != null) {
+            try {
+                view.getParent().notifySubtreeAccessibilityStateChanged(view, view, i);
+            } catch (AbstractMethodError e) {
+                Log.e("ViewCompat", view.getParent().getClass().getSimpleName() + " does not fully implement ViewParent", e);
+            }
+        }
+    }
+
+    /* loaded from: classes.dex */
+    static class AccessibilityPaneVisibilityManager implements View.OnAttachStateChangeListener, ViewTreeObserver.OnGlobalLayoutListener {
+        private WeakHashMap<View, Boolean> mPanesToVisible = new WeakHashMap<>();
+
+        AccessibilityPaneVisibilityManager() {
+        }
+
+        @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        public void onGlobalLayout() {
+            for (Map.Entry<View, Boolean> entry : this.mPanesToVisible.entrySet()) {
+                checkPaneVisibility(entry.getKey(), entry.getValue().booleanValue());
+            }
+        }
+
+        @Override // android.view.View.OnAttachStateChangeListener
+        public void onViewAttachedToWindow(View view) {
+            registerForLayoutCallback(view);
+        }
+
+        @Override // android.view.View.OnAttachStateChangeListener
+        public void onViewDetachedFromWindow(View view) {
+        }
+
+        private void checkPaneVisibility(View view, boolean z) {
+            boolean z2 = view.getVisibility() == 0;
+            if (z != z2) {
+                if (z2) {
+                    ViewCompat.notifyViewAccessibilityStateChangedIfNeeded(view, 16);
+                }
+                this.mPanesToVisible.put(view, Boolean.valueOf(z2));
+            }
+        }
+
+        private void registerForLayoutCallback(View view) {
+            view.getViewTreeObserver().addOnGlobalLayoutListener(this);
+        }
+    }
+
+    /* loaded from: classes.dex */
+    static class UnhandledKeyEventManager {
+        private static final ArrayList<WeakReference<View>> sViewsWithListeners = new ArrayList<>();
+        private WeakHashMap<View, Boolean> mViewsContainingListeners = null;
+        private SparseArray<WeakReference<View>> mCapturedKeys = null;
+        private WeakReference<KeyEvent> mLastDispatchedPreViewKeyEvent = null;
+
+        UnhandledKeyEventManager() {
+        }
+
+        private SparseArray<WeakReference<View>> getCapturedKeys() {
+            if (this.mCapturedKeys == null) {
+                this.mCapturedKeys = new SparseArray<>();
+            }
+            return this.mCapturedKeys;
+        }
+
+        static UnhandledKeyEventManager at(View view) {
+            UnhandledKeyEventManager unhandledKeyEventManager = (UnhandledKeyEventManager) view.getTag(R.id.tag_unhandled_key_event_manager);
+            if (unhandledKeyEventManager == null) {
+                UnhandledKeyEventManager unhandledKeyEventManager2 = new UnhandledKeyEventManager();
+                view.setTag(R.id.tag_unhandled_key_event_manager, unhandledKeyEventManager2);
+                return unhandledKeyEventManager2;
+            }
+            return unhandledKeyEventManager;
+        }
+
+        boolean dispatch(View view, KeyEvent keyEvent) {
+            if (keyEvent.getAction() == 0) {
+                recalcViewsWithUnhandled();
+            }
+            View dispatchInOrder = dispatchInOrder(view, keyEvent);
+            if (keyEvent.getAction() == 0) {
+                int keyCode = keyEvent.getKeyCode();
+                if (dispatchInOrder != null && !KeyEvent.isModifierKey(keyCode)) {
+                    getCapturedKeys().put(keyCode, new WeakReference<>(dispatchInOrder));
+                }
+            }
+            return dispatchInOrder != null;
+        }
+
+        private View dispatchInOrder(View view, KeyEvent keyEvent) {
+            WeakHashMap<View, Boolean> weakHashMap = this.mViewsContainingListeners;
+            if (weakHashMap == null || !weakHashMap.containsKey(view)) {
+                return null;
+            }
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View dispatchInOrder = dispatchInOrder(viewGroup.getChildAt(childCount), keyEvent);
+                    if (dispatchInOrder != null) {
+                        return dispatchInOrder;
+                    }
+                }
+            }
+            if (onUnhandledKeyEvent(view, keyEvent)) {
+                return view;
+            }
+            return null;
+        }
+
+        boolean preDispatch(KeyEvent keyEvent) {
+            int indexOfKey;
+            WeakReference<KeyEvent> weakReference = this.mLastDispatchedPreViewKeyEvent;
+            if (weakReference == null || weakReference.get() != keyEvent) {
+                this.mLastDispatchedPreViewKeyEvent = new WeakReference<>(keyEvent);
+                WeakReference<View> weakReference2 = null;
+                SparseArray<WeakReference<View>> capturedKeys = getCapturedKeys();
+                if (keyEvent.getAction() == 1 && (indexOfKey = capturedKeys.indexOfKey(keyEvent.getKeyCode())) >= 0) {
+                    weakReference2 = capturedKeys.valueAt(indexOfKey);
+                    capturedKeys.removeAt(indexOfKey);
+                }
+                if (weakReference2 == null) {
+                    weakReference2 = capturedKeys.get(keyEvent.getKeyCode());
+                }
+                if (weakReference2 != null) {
+                    View view = weakReference2.get();
+                    if (view != null && ViewCompat.isAttachedToWindow(view)) {
+                        onUnhandledKeyEvent(view, keyEvent);
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+
+        private boolean onUnhandledKeyEvent(View view, KeyEvent keyEvent) {
+            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    if (((OnUnhandledKeyEventListenerCompat) arrayList.get(size)).onUnhandledKeyEvent(view, keyEvent)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
+
+        private void recalcViewsWithUnhandled() {
+            WeakHashMap<View, Boolean> weakHashMap = this.mViewsContainingListeners;
+            if (weakHashMap != null) {
+                weakHashMap.clear();
+            }
+            if (sViewsWithListeners.isEmpty()) {
+                return;
+            }
+            synchronized (sViewsWithListeners) {
+                if (this.mViewsContainingListeners == null) {
+                    this.mViewsContainingListeners = new WeakHashMap<>();
+                }
+                for (int size = sViewsWithListeners.size() - 1; size >= 0; size--) {
+                    View view = sViewsWithListeners.get(size).get();
+                    if (view == null) {
+                        sViewsWithListeners.remove(size);
+                    } else {
+                        this.mViewsContainingListeners.put(view, Boolean.TRUE);
+                        for (ViewParent parent = view.getParent(); parent instanceof View; parent = parent.getParent()) {
+                            this.mViewsContainingListeners.put((View) parent, Boolean.TRUE);
+                        }
+                    }
+                }
+            }
+        }
     }
 }

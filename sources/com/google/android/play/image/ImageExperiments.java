@@ -1,21 +1,31 @@
 package com.google.android.play.image;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class ImageExperiments {
     private static ImageExperiments sInstance;
     private DpiScaleFactorExperiment mDpiScaleFactorExperiment;
+    private ImageCachingExperiment mImageCachingExperiment;
     private QualityBucketExperiment mQualityBucketExperiment;
+    private TtlExperiment ttlExperiment;
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface DpiScaleFactorExperiment {
         float getDpiScaleFactor();
     }
 
-    /* loaded from: classes.dex */
-    public interface QualityBucketExperiment {
+    /* loaded from: classes2.dex */
+    public interface ImageCachingExperiment {
+        boolean alwaysReuseCachedImage();
     }
 
-    private ImageExperiments() {
+    /* loaded from: classes2.dex */
+    public interface QualityBucketExperiment {
+        int getQualityBucket();
+    }
+
+    /* loaded from: classes2.dex */
+    public interface TtlExperiment {
+        long getTtlInDays();
     }
 
     public static ImageExperiments get() {
@@ -25,11 +35,22 @@ public class ImageExperiments {
         return sInstance;
     }
 
-    public DpiScaleFactorExperiment getDpiScaleFactorExperiment() {
-        return this.mDpiScaleFactorExperiment;
+    private ImageExperiments() {
     }
 
     public QualityBucketExperiment getQualityBucketExperiment() {
         return this.mQualityBucketExperiment;
+    }
+
+    public TtlExperiment getTtlExperiment() {
+        return this.ttlExperiment;
+    }
+
+    public ImageCachingExperiment getImageCachingExperiment() {
+        return this.mImageCachingExperiment;
+    }
+
+    public DpiScaleFactorExperiment getDpiScaleFactorExperiment() {
+        return this.mDpiScaleFactorExperiment;
     }
 }

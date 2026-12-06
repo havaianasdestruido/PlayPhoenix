@@ -3,6 +3,7 @@ package com.google.android.aidl;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.RemoteException;
 
 /* loaded from: classes.dex */
 public abstract class BaseProxy implements IInterface {
@@ -10,9 +11,9 @@ public abstract class BaseProxy implements IInterface {
     private final IBinder mRemote;
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public BaseProxy(IBinder iBinder, String str) {
-        this.mRemote = iBinder;
-        this.mDescriptor = str;
+    public BaseProxy(IBinder remote, String descriptor) {
+        this.mRemote = remote;
+        this.mDescriptor = descriptor;
     }
 
     @Override // android.os.IInterface
@@ -28,11 +29,11 @@ public abstract class BaseProxy implements IInterface {
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public Parcel transactAndReadException(int i, Parcel parcel) {
+    public Parcel transactAndReadException(int code, Parcel in) throws RemoteException {
         Parcel obtain = Parcel.obtain();
         try {
             try {
-                this.mRemote.transact(i, parcel, obtain, 0);
+                this.mRemote.transact(code, in, obtain, 0);
                 obtain.readException();
                 return obtain;
             } catch (RuntimeException e) {
@@ -40,28 +41,19 @@ public abstract class BaseProxy implements IInterface {
                 throw e;
             }
         } finally {
-            parcel.recycle();
+            in.recycle();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public void transactAndReadExceptionReturnVoid(int i, Parcel parcel) {
+    public void transactAndReadExceptionReturnVoid(int code, Parcel in) throws RemoteException {
         Parcel obtain = Parcel.obtain();
         try {
-            this.mRemote.transact(i, parcel, obtain, 0);
+            this.mRemote.transact(code, in, obtain, 0);
             obtain.readException();
         } finally {
-            parcel.recycle();
+            in.recycle();
             obtain.recycle();
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void transactOneway(int i, Parcel parcel) {
-        try {
-            this.mRemote.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
         }
     }
 }

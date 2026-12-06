@@ -15,21 +15,27 @@ class ActionBarBackgroundDrawable extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        Drawable drawable;
-        if (!this.mContainer.mIsSplit) {
-            if (this.mContainer.mBackground != null) {
-                this.mContainer.mBackground.draw(canvas);
-            }
-            if (this.mContainer.mStackedBackground == null || !this.mContainer.mIsStacked) {
+        if (this.mContainer.mIsSplit) {
+            if (this.mContainer.mSplitBackground != null) {
+                this.mContainer.mSplitBackground.draw(canvas);
                 return;
             }
-            drawable = this.mContainer.mStackedBackground;
-        } else if (this.mContainer.mSplitBackground == null) {
             return;
-        } else {
-            drawable = this.mContainer.mSplitBackground;
         }
-        drawable.draw(canvas);
+        if (this.mContainer.mBackground != null) {
+            this.mContainer.mBackground.draw(canvas);
+        }
+        if (this.mContainer.mStackedBackground != null && this.mContainer.mIsStacked) {
+            this.mContainer.mStackedBackground.draw(canvas);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter colorFilter) {
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -39,25 +45,12 @@ class ActionBarBackgroundDrawable extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public void getOutline(Outline outline) {
-        Drawable drawable;
         if (this.mContainer.mIsSplit) {
-            if (this.mContainer.mSplitBackground == null) {
-                return;
+            if (this.mContainer.mSplitBackground != null) {
+                this.mContainer.mSplitBackground.getOutline(outline);
             }
-            drawable = this.mContainer.mSplitBackground;
-        } else if (this.mContainer.mBackground == null) {
-            return;
-        } else {
-            drawable = this.mContainer.mBackground;
+        } else if (this.mContainer.mBackground != null) {
+            this.mContainer.mBackground.getOutline(outline);
         }
-        drawable.getOutline(outline);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
     }
 }

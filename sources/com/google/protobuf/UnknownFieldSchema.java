@@ -1,93 +1,97 @@
 package com.google.protobuf;
 
+import java.io.IOException;
+
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class UnknownFieldSchema<T, B> {
-    abstract void addFixed32(B b, int i, int i2);
+    abstract void addFixed32(B fields, int number, int value);
 
-    abstract void addFixed64(B b, int i, long j);
+    abstract void addFixed64(B fields, int number, long value);
 
-    abstract void addGroup(B b, int i, T t);
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void addLengthDelimited(B b, int i, ByteString byteString);
+    abstract void addGroup(B fields, int number, T subFieldSet);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void addVarint(B b, int i, long j);
+    public abstract void addLengthDelimited(B fields, int number, ByteString value);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract B getBuilderFromMessage(Object obj);
+    public abstract void addVarint(B fields, int number, long value);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract T getFromMessage(Object obj);
+    public abstract B getBuilderFromMessage(Object message);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getSerializedSize(T t);
+    public abstract T getFromMessage(Object message);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getSerializedSizeAsMessageSet(T t);
+    public abstract int getSerializedSize(T unknowns);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void makeImmutable(Object obj);
+    public abstract int getSerializedSizeAsMessageSet(T message);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract T merge(T t, T t2);
-
-    final void mergeFrom(B b, Reader reader) {
-        while (reader.getFieldNumber() != Integer.MAX_VALUE && mergeOneFieldFrom(b, reader)) {
-        }
-    }
+    public abstract void makeImmutable(Object message);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean mergeOneFieldFrom(B b, Reader reader) {
-        int tag = reader.getTag();
-        int tagFieldNumber = WireFormat.getTagFieldNumber(tag);
-        switch (WireFormat.getTagWireType(tag)) {
-            case 0:
-                addVarint(b, tagFieldNumber, reader.readInt64());
-                return true;
-            case 1:
-                addFixed64(b, tagFieldNumber, reader.readFixed64());
-                return true;
-            case 2:
-                addLengthDelimited(b, tagFieldNumber, reader.readBytes());
-                return true;
-            case 3:
-                B newBuilder = newBuilder();
-                int makeTag = WireFormat.makeTag(tagFieldNumber, 4);
-                mergeFrom(newBuilder, reader);
-                if (makeTag == reader.getTag()) {
-                    addGroup(b, tagFieldNumber, toImmutable(newBuilder));
-                    return true;
-                }
-                throw InvalidProtocolBufferException.invalidEndTag();
-            case 4:
-                return false;
-            case 5:
-                addFixed32(b, tagFieldNumber, reader.readFixed32());
-                return true;
-            default:
-                throw InvalidProtocolBufferException.invalidWireType();
-        }
-    }
+    public abstract T merge(T destination, T source);
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public abstract B newBuilder();
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void setBuilderToMessage(Object obj, B b);
+    public abstract void setBuilderToMessage(Object message, B builder);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void setToMessage(Object obj, T t);
+    public abstract void setToMessage(Object message, T fields);
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public abstract boolean shouldDiscardUnknownFields(Reader reader);
 
-    abstract T toImmutable(B b);
+    abstract T toImmutable(B fields);
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeAsMessageSetTo(T t, Writer writer);
+    public abstract void writeAsMessageSetTo(T unknownFields, Writer writer) throws IOException;
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeTo(T t, Writer writer);
+    public abstract void writeTo(T unknownFields, Writer writer) throws IOException;
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public final boolean mergeOneFieldFrom(B unknownFields, Reader reader) throws IOException {
+        int tag = reader.getTag();
+        int tagFieldNumber = WireFormat.getTagFieldNumber(tag);
+        int tagWireType = WireFormat.getTagWireType(tag);
+        if (tagWireType == 0) {
+            addVarint(unknownFields, tagFieldNumber, reader.readInt64());
+            return true;
+        } else if (tagWireType == 1) {
+            addFixed64(unknownFields, tagFieldNumber, reader.readFixed64());
+            return true;
+        } else if (tagWireType == 2) {
+            addLengthDelimited(unknownFields, tagFieldNumber, reader.readBytes());
+            return true;
+        } else if (tagWireType != 3) {
+            if (tagWireType != 4) {
+                if (tagWireType == 5) {
+                    addFixed32(unknownFields, tagFieldNumber, reader.readFixed32());
+                    return true;
+                }
+                throw InvalidProtocolBufferException.invalidWireType();
+            }
+            return false;
+        } else {
+            B newBuilder = newBuilder();
+            int makeTag = WireFormat.makeTag(tagFieldNumber, 4);
+            mergeFrom(newBuilder, reader);
+            if (makeTag != reader.getTag()) {
+                throw InvalidProtocolBufferException.invalidEndTag();
+            }
+            addGroup(unknownFields, tagFieldNumber, toImmutable(newBuilder));
+            return true;
+        }
+    }
+
+    final void mergeFrom(B unknownFields, Reader reader) throws IOException {
+        while (reader.getFieldNumber() != Integer.MAX_VALUE && mergeOneFieldFrom(unknownFields, reader)) {
+        }
+    }
 }

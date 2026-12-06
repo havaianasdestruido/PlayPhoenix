@@ -3,23 +3,22 @@ package com.google.android.gms.common.server;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
-import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 
 /* loaded from: classes.dex */
-public class FavaDiagnosticsEntity extends AbstractSafeParcelable implements ReflectedParcelable {
-    public static final Parcelable.Creator<FavaDiagnosticsEntity> CREATOR = new FavaDiagnosticsEntityCreator();
+public class FavaDiagnosticsEntity extends com.google.android.gms.common.internal.safeparcel.zza implements ReflectedParcelable {
+    public static final Parcelable.Creator<FavaDiagnosticsEntity> CREATOR = new zza();
     final int mVersionCode;
-    public final String namespace;
-    public final int typeNum;
+    public final String zzaTl;
+    public final int zzaTm;
 
     public FavaDiagnosticsEntity(int i, String str, int i2) {
         this.mVersionCode = i;
-        this.namespace = str;
-        this.typeNum = i2;
+        this.zzaTl = str;
+        this.zzaTm = i2;
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        FavaDiagnosticsEntityCreator.writeToParcel(this, parcel, i);
+        zza.zza(this, parcel, i);
     }
 }

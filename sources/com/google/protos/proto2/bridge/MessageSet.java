@@ -1,18 +1,31 @@
 package com.google.protos.proto2.bridge;
 
 import com.google.protobuf.GeneratedMessageLite;
-import com.google.protobuf.MessageLiteOrBuilder;
 import com.google.protobuf.Parser;
 
-/* loaded from: classes.dex */
-public final class MessageSet extends GeneratedMessageLite.ExtendableMessage<MessageSet, Builder> implements MessageLiteOrBuilder {
+/* loaded from: classes2.dex */
+public final class MessageSet extends GeneratedMessageLite.ExtendableMessage<MessageSet, Builder> implements MessageSetOrBuilder {
     private static final MessageSet DEFAULT_INSTANCE;
     private static volatile Parser<MessageSet> PARSER;
     private byte memoizedIsInitialized = 2;
 
+    private MessageSet() {
+    }
+
+    /* loaded from: classes2.dex */
+    public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<MessageSet, Builder> implements MessageSetOrBuilder {
+        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            this();
+        }
+
+        private Builder() {
+            super(MessageSet.DEFAULT_INSTANCE);
+        }
+    }
+
     /* renamed from: com.google.protos.proto2.bridge.MessageSet$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    /* synthetic */ class AnonymousClass1 {
+    /* loaded from: classes2.dex */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
@@ -49,29 +62,9 @@ public final class MessageSet extends GeneratedMessageLite.ExtendableMessage<Mes
         }
     }
 
-    /* loaded from: classes.dex */
-    public final class Builder extends GeneratedMessageLite.ExtendableBuilder<MessageSet, Builder> implements MessageLiteOrBuilder {
-        private Builder() {
-            super(MessageSet.DEFAULT_INSTANCE);
-        }
-
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
-            this();
-        }
-    }
-
-    static {
-        MessageSet messageSet = new MessageSet();
-        DEFAULT_INSTANCE = messageSet;
-        GeneratedMessageLite.registerDefaultInstance(MessageSet.class, messageSet);
-    }
-
-    private MessageSet() {
-    }
-
     @Override // com.google.protobuf.GeneratedMessageLite
-    protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke methodToInvoke, Object obj, Object obj2) {
-        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[methodToInvoke.ordinal()]) {
+    protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
             case 1:
                 return new MessageSet();
             case 2:
@@ -95,10 +88,24 @@ public final class MessageSet extends GeneratedMessageLite.ExtendableMessage<Mes
             case 6:
                 return Byte.valueOf(this.memoizedIsInitialized);
             case 7:
-                this.memoizedIsInitialized = obj == null ? (byte) 0 : (byte) 1;
+                this.memoizedIsInitialized = (byte) (arg0 == null ? 0 : 1);
                 return null;
             default:
                 throw new UnsupportedOperationException();
         }
+    }
+
+    static {
+        MessageSet messageSet = new MessageSet();
+        DEFAULT_INSTANCE = messageSet;
+        GeneratedMessageLite.registerDefaultInstance(MessageSet.class, messageSet);
+    }
+
+    public static MessageSet getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static Parser<MessageSet> parser() {
+        return DEFAULT_INSTANCE.getParserForType();
     }
 }

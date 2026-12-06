@@ -2,36 +2,30 @@ package com.google.common.flogger.parameter;
 
 import com.google.common.flogger.backend.FormatOptions;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class Parameter {
     private final int index;
     private final FormatOptions options;
 
+    protected abstract void accept(ParameterVisitor visitor, Object value);
+
     /* JADX INFO: Access modifiers changed from: protected */
-    public Parameter(FormatOptions formatOptions, int i) {
-        if (formatOptions == null) {
+    public Parameter(FormatOptions options, int index) {
+        if (options == null) {
             throw new IllegalArgumentException("format options cannot be null");
         }
-        if (i < 0) {
-            throw new IllegalArgumentException(new StringBuilder(26).append("invalid index: ").append(i).toString());
+        if (index < 0) {
+            StringBuilder sb = new StringBuilder(26);
+            sb.append("invalid index: ");
+            sb.append(index);
+            throw new IllegalArgumentException(sb.toString());
         }
-        this.index = i;
-        this.options = formatOptions;
+        this.index = index;
+        this.options = options;
     }
 
-    protected abstract void accept(ParameterVisitor parameterVisitor, Object obj);
-
-    public final void accept(ParameterVisitor parameterVisitor, Object[] objArr) {
-        if (getIndex() >= objArr.length) {
-            parameterVisitor.visitMissing();
-            return;
-        }
-        Object obj = objArr[getIndex()];
-        if (obj != null) {
-            accept(parameterVisitor, obj);
-        } else {
-            parameterVisitor.visitNull();
-        }
+    public final int getIndex() {
+        return this.index;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -39,7 +33,17 @@ public abstract class Parameter {
         return this.options;
     }
 
-    public final int getIndex() {
-        return this.index;
+    public final void accept(ParameterVisitor visitor, Object[] args) {
+        if (getIndex() < args.length) {
+            Object obj = args[getIndex()];
+            if (obj != null) {
+                accept(visitor, obj);
+                return;
+            } else {
+                visitor.visitNull();
+                return;
+            }
+        }
+        visitor.visitMissing();
     }
 }

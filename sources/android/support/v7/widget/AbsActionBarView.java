@@ -6,8 +6,7 @@ import android.content.res.TypedArray;
 import android.support.v4.view.ViewCompat;
 import android.support.v4.view.ViewPropertyAnimatorCompat;
 import android.support.v4.view.ViewPropertyAnimatorListener;
-import android.support.v7.appcompat.R$attr;
-import android.support.v7.appcompat.R$styleable;
+import android.support.v7.appcompat.R;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
@@ -27,41 +26,6 @@ public abstract class AbsActionBarView extends ViewGroup {
     protected final VisibilityAnimListener mVisAnimListener;
     protected ViewPropertyAnimatorCompat mVisibilityAnim;
 
-    /* loaded from: classes.dex */
-    public class VisibilityAnimListener implements ViewPropertyAnimatorListener {
-        private boolean mCanceled = false;
-        int mFinalVisibility;
-
-        protected VisibilityAnimListener() {
-        }
-
-        @Override // android.support.v4.view.ViewPropertyAnimatorListener
-        public void onAnimationCancel(View view) {
-            this.mCanceled = true;
-        }
-
-        @Override // android.support.v4.view.ViewPropertyAnimatorListener
-        public void onAnimationEnd(View view) {
-            if (this.mCanceled) {
-                return;
-            }
-            AbsActionBarView.this.mVisibilityAnim = null;
-            AbsActionBarView.super.setVisibility(this.mFinalVisibility);
-        }
-
-        @Override // android.support.v4.view.ViewPropertyAnimatorListener
-        public void onAnimationStart(View view) {
-            AbsActionBarView.super.setVisibility(0);
-            this.mCanceled = false;
-        }
-
-        public VisibilityAnimListener withFinalVisibility(ViewPropertyAnimatorCompat viewPropertyAnimatorCompat, int i) {
-            AbsActionBarView.this.mVisibilityAnim = viewPropertyAnimatorCompat;
-            this.mFinalVisibility = i;
-            return this;
-        }
-    }
-
     AbsActionBarView(Context context) {
         this(context, null);
     }
@@ -75,60 +39,23 @@ public abstract class AbsActionBarView extends ViewGroup {
         super(context, attributeSet, i);
         this.mVisAnimListener = new VisibilityAnimListener();
         TypedValue typedValue = new TypedValue();
-        if (!context.getTheme().resolveAttribute(R$attr.actionBarPopupTheme, typedValue, true) || typedValue.resourceId == 0) {
-            this.mPopupContext = context;
-        } else {
+        if (context.getTheme().resolveAttribute(R.attr.actionBarPopupTheme, typedValue, true) && typedValue.resourceId != 0) {
             this.mPopupContext = new ContextThemeWrapper(context, typedValue.resourceId);
+        } else {
+            this.mPopupContext = context;
         }
-    }
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static int next(int i, int i2, boolean z) {
-        return z ? i - i2 : i + i2;
-    }
-
-    public int getAnimatedVisibility() {
-        return this.mVisibilityAnim != null ? this.mVisAnimListener.mFinalVisibility : getVisibility();
-    }
-
-    public int getContentHeight() {
-        return this.mContentHeight;
-    }
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int measureChildView(View view, int i, int i2, int i3) {
-        view.measure(View.MeasureSpec.makeMeasureSpec(i, Integer.MIN_VALUE), i2);
-        return Math.max(0, (i - view.getMeasuredWidth()) - i3);
     }
 
     @Override // android.view.View
     protected void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(null, R$styleable.ActionBar, R$attr.actionBarStyle, 0);
-        setContentHeight(obtainStyledAttributes.getLayoutDimension(R$styleable.ActionBar_height, 0));
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(null, R.styleable.ActionBar, R.attr.actionBarStyle, 0);
+        setContentHeight(obtainStyledAttributes.getLayoutDimension(R.styleable.ActionBar_height, 0));
         obtainStyledAttributes.recycle();
         ActionMenuPresenter actionMenuPresenter = this.mActionMenuPresenter;
         if (actionMenuPresenter != null) {
             actionMenuPresenter.onConfigurationChanged(configuration);
         }
-    }
-
-    @Override // android.view.View
-    public boolean onHoverEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 9) {
-            this.mEatingHover = false;
-        }
-        if (!this.mEatingHover) {
-            boolean onHoverEvent = super.onHoverEvent(motionEvent);
-            if (actionMasked == 9 && !onHoverEvent) {
-                this.mEatingHover = true;
-            }
-        }
-        if (actionMasked == 10 || actionMasked == 3) {
-            this.mEatingHover = false;
-        }
-        return true;
     }
 
     @Override // android.view.View
@@ -149,22 +76,58 @@ public abstract class AbsActionBarView extends ViewGroup {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int positionChild(View view, int i, int i2, int i3, boolean z) {
-        int measuredWidth = view.getMeasuredWidth();
-        int measuredHeight = view.getMeasuredHeight();
-        int i4 = i2 + ((i3 - measuredHeight) / 2);
-        if (z) {
-            view.layout(i - measuredWidth, i4, i, measuredHeight + i4);
-        } else {
-            view.layout(i, i4, i + measuredWidth, measuredHeight + i4);
+    @Override // android.view.View
+    public boolean onHoverEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 9) {
+            this.mEatingHover = false;
         }
-        return z ? -measuredWidth : measuredWidth;
+        if (!this.mEatingHover) {
+            boolean onHoverEvent = super.onHoverEvent(motionEvent);
+            if (actionMasked == 9 && !onHoverEvent) {
+                this.mEatingHover = true;
+            }
+        }
+        if (actionMasked == 10 || actionMasked == 3) {
+            this.mEatingHover = false;
+        }
+        return true;
     }
 
     public void setContentHeight(int i) {
         this.mContentHeight = i;
         requestLayout();
+    }
+
+    public int getContentHeight() {
+        return this.mContentHeight;
+    }
+
+    public int getAnimatedVisibility() {
+        if (this.mVisibilityAnim != null) {
+            return this.mVisAnimListener.mFinalVisibility;
+        }
+        return getVisibility();
+    }
+
+    public ViewPropertyAnimatorCompat setupAnimatorToVisibility(int i, long j) {
+        ViewPropertyAnimatorCompat viewPropertyAnimatorCompat = this.mVisibilityAnim;
+        if (viewPropertyAnimatorCompat != null) {
+            viewPropertyAnimatorCompat.cancel();
+        }
+        if (i != 0) {
+            ViewPropertyAnimatorCompat alpha = ViewCompat.animate(this).alpha(0.0f);
+            alpha.setDuration(j);
+            alpha.setListener(this.mVisAnimListener.withFinalVisibility(alpha, i));
+            return alpha;
+        }
+        if (getVisibility() != 0) {
+            setAlpha(0.0f);
+        }
+        ViewPropertyAnimatorCompat alpha2 = ViewCompat.animate(this).alpha(1.0f);
+        alpha2.setDuration(j);
+        alpha2.setListener(this.mVisAnimListener.withFinalVisibility(alpha2, i));
+        return alpha2;
     }
 
     @Override // android.view.View
@@ -178,22 +141,70 @@ public abstract class AbsActionBarView extends ViewGroup {
         }
     }
 
-    public ViewPropertyAnimatorCompat setupAnimatorToVisibility(int i, long j) {
-        ViewPropertyAnimatorCompat alpha;
-        ViewPropertyAnimatorCompat viewPropertyAnimatorCompat = this.mVisibilityAnim;
-        if (viewPropertyAnimatorCompat != null) {
-            viewPropertyAnimatorCompat.cancel();
+    public boolean showOverflowMenu() {
+        ActionMenuPresenter actionMenuPresenter = this.mActionMenuPresenter;
+        if (actionMenuPresenter != null) {
+            return actionMenuPresenter.showOverflowMenu();
         }
-        if (i == 0) {
-            if (getVisibility() != 0) {
-                setAlpha(0.0f);
-            }
-            alpha = ViewCompat.animate(this).alpha(1.0f);
+        return false;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public int measureChildView(View view, int i, int i2, int i3) {
+        view.measure(View.MeasureSpec.makeMeasureSpec(i, RecyclerView.UNDEFINED_DURATION), i2);
+        return Math.max(0, (i - view.getMeasuredWidth()) - i3);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public static int next(int i, int i2, boolean z) {
+        return z ? i - i2 : i + i2;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public int positionChild(View view, int i, int i2, int i3, boolean z) {
+        int measuredWidth = view.getMeasuredWidth();
+        int measuredHeight = view.getMeasuredHeight();
+        int i4 = i2 + ((i3 - measuredHeight) / 2);
+        if (z) {
+            view.layout(i - measuredWidth, i4, i, measuredHeight + i4);
         } else {
-            alpha = ViewCompat.animate(this).alpha(0.0f);
+            view.layout(i, i4, i + measuredWidth, measuredHeight + i4);
         }
-        alpha.setDuration(j);
-        alpha.setListener(this.mVisAnimListener.withFinalVisibility(alpha, i));
-        return alpha;
+        return z ? -measuredWidth : measuredWidth;
+    }
+
+    /* loaded from: classes.dex */
+    protected class VisibilityAnimListener implements ViewPropertyAnimatorListener {
+        private boolean mCanceled = false;
+        int mFinalVisibility;
+
+        protected VisibilityAnimListener() {
+        }
+
+        public VisibilityAnimListener withFinalVisibility(ViewPropertyAnimatorCompat viewPropertyAnimatorCompat, int i) {
+            AbsActionBarView.this.mVisibilityAnim = viewPropertyAnimatorCompat;
+            this.mFinalVisibility = i;
+            return this;
+        }
+
+        @Override // android.support.v4.view.ViewPropertyAnimatorListener
+        public void onAnimationStart(View view) {
+            AbsActionBarView.super.setVisibility(0);
+            this.mCanceled = false;
+        }
+
+        @Override // android.support.v4.view.ViewPropertyAnimatorListener
+        public void onAnimationEnd(View view) {
+            if (this.mCanceled) {
+                return;
+            }
+            AbsActionBarView.this.mVisibilityAnim = null;
+            AbsActionBarView.super.setVisibility(this.mFinalVisibility);
+        }
+
+        @Override // android.support.v4.view.ViewPropertyAnimatorListener
+        public void onAnimationCancel(View view) {
+            this.mCanceled = true;
+        }
     }
 }

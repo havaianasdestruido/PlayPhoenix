@@ -2,25 +2,38 @@ package com.google.android.gms.common.api;
 
 import android.app.Activity;
 import android.app.PendingIntent;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
-import com.google.android.gms.common.api.internal.GoogleApiManager;
-import com.google.android.gms.common.internal.Preconditions;
-import com.google.android.gms.libs.platform.PendingIntentCompat;
+import com.google.android.gms.internal.zzzl;
 
 /* loaded from: classes.dex */
 public class GoogleApiActivity extends Activity implements DialogInterface.OnCancelListener {
-    protected int mResolutionStatus = 0;
+    protected int zzaKG = 0;
 
-    public static Intent getIntentForResolution(Context context, PendingIntent pendingIntent, int i, boolean z) {
+    public static PendingIntent zza(Context context, PendingIntent pendingIntent, int i) {
+        return zza(context, pendingIntent, i, true);
+    }
+
+    public static PendingIntent zza(Context context, PendingIntent pendingIntent, int i, boolean z) {
+        return PendingIntent.getActivity(context, 0, zzb(context, pendingIntent, i, z), 134217728);
+    }
+
+    private void zza(int i, zzzl zzzlVar) {
+        if (i == -1) {
+            zzzlVar.zzxj();
+        } else if (i != 0) {
+        } else {
+            zzzlVar.zza(new ConnectionResult(13, null), getIntent().getIntExtra("failing_client_id", -1));
+        }
+    }
+
+    public static Intent zzb(Context context, PendingIntent pendingIntent, int i, boolean z) {
         Intent intent = new Intent(context, GoogleApiActivity.class);
         intent.putExtra("pending_intent", pendingIntent);
         intent.putExtra("failing_client_id", i);
@@ -28,68 +41,34 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
         return intent;
     }
 
-    private static void logActivityNotFound(ActivityNotFoundException activityNotFoundException, PendingIntent pendingIntent) {
-        String valueOf = String.valueOf(pendingIntent);
-        String sb = new StringBuilder(String.valueOf(valueOf).length() + 36).append("Activity not found while launching ").append(valueOf).append(".").toString();
-        if (Build.FINGERPRINT.contains("generic")) {
-            sb = String.valueOf(sb).concat(" This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.");
-        }
-        Log.e("GoogleApiActivity", sb, activityNotFoundException);
-    }
-
-    private void notifyManager(int i, GoogleApiManager googleApiManager) {
-        switch (i) {
-            case -1:
-                googleApiManager.onErrorsResolved();
-                return;
-            case 0:
-                googleApiManager.onErrorResolutionFailed(new ConnectionResult(13, null), getIntent().getIntExtra("failing_client_id", -1));
-                return;
-            default:
-                return;
-        }
-    }
-
-    private void startResolution() {
+    private void zzwY() {
+        String str;
         Bundle extras = getIntent().getExtras();
         if (extras == null) {
-            Log.e("GoogleApiActivity", "Activity started without extras");
-            finish();
-            return;
-        }
-        PendingIntent pendingIntent = (PendingIntent) extras.get("pending_intent");
-        Integer num = (Integer) extras.get("error_code");
-        if (pendingIntent == null && num == null) {
-            Log.e("GoogleApiActivity", "Activity started without resolution");
-            finish();
-        } else if (pendingIntent == null) {
-            GoogleApiAvailability.getInstance().showErrorDialogFragment(this, ((Integer) Preconditions.checkNotNull(num)).intValue(), 2, this);
-            this.mResolutionStatus = 1;
+            str = "Activity started without extras";
         } else {
-            try {
-                startIntentSenderForResult(pendingIntent.getIntentSender(), 1, null, 0, 0, 0);
-                this.mResolutionStatus = 1;
-            } catch (ActivityNotFoundException e) {
-                if (extras.getBoolean("notify_manager", true)) {
-                    GoogleApiManager.getInstance(this).onErrorResolutionFailed(new ConnectionResult(22, null), getIntent().getIntExtra("failing_client_id", -1));
-                } else {
-                    logActivityNotFound(e, pendingIntent);
+            PendingIntent pendingIntent = (PendingIntent) extras.get("pending_intent");
+            Integer num = (Integer) extras.get("error_code");
+            if (pendingIntent != null || num != null) {
+                if (pendingIntent == null) {
+                    GoogleApiAvailability.getInstance().showErrorDialogFragment(this, num.intValue(), 2, this);
+                    this.zzaKG = 1;
+                    return;
                 }
-                this.mResolutionStatus = 1;
-                finish();
-            } catch (IntentSender.SendIntentException e2) {
-                Log.e("GoogleApiActivity", "Failed to launch pendingIntent", e2);
-                finish();
+                try {
+                    startIntentSenderForResult(pendingIntent.getIntentSender(), 1, null, 0, 0, 0);
+                    this.zzaKG = 1;
+                    return;
+                } catch (IntentSender.SendIntentException e) {
+                    Log.e("GoogleApiActivity", "Failed to launch pendingIntent", e);
+                    finish();
+                    return;
+                }
             }
+            str = "Activity started without resolution";
         }
-    }
-
-    public static PendingIntent wrapPendingIntent(Context context, PendingIntent pendingIntent, int i) {
-        return wrapPendingIntent(context, pendingIntent, i, true);
-    }
-
-    public static PendingIntent wrapPendingIntent(Context context, PendingIntent pendingIntent, int i, boolean z) {
-        return PendingIntentCompat.getActivity(context, 0, getIntentForResolution(context, pendingIntent, i, z), PendingIntentCompat.FLAG_MUTABLE | 134217728);
+        Log.e("GoogleApiActivity", str);
+        finish();
     }
 
     @Override // android.app.Activity
@@ -97,21 +76,21 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
         super.onActivityResult(i, i2, intent);
         if (i == 1) {
             boolean booleanExtra = getIntent().getBooleanExtra("notify_manager", true);
-            this.mResolutionStatus = 0;
-            setResultCodeAndData(i2, intent);
+            this.zzaKG = 0;
+            setResultCode(i2);
             if (booleanExtra) {
-                notifyManager(i2, GoogleApiManager.getInstance(this));
+                zza(i2, zzzl.zzaV(this));
             }
         } else if (i == 2) {
-            this.mResolutionStatus = 0;
-            setResultCodeAndData(i2, intent);
+            this.zzaKG = 0;
+            setResultCode(i2);
         }
         finish();
     }
 
     @Override // android.content.DialogInterface.OnCancelListener
     public void onCancel(DialogInterface dialogInterface) {
-        this.mResolutionStatus = 0;
+        this.zzaKG = 0;
         setResult(0);
         finish();
     }
@@ -120,20 +99,20 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle != null) {
-            this.mResolutionStatus = bundle.getInt("resolution");
+            this.zzaKG = bundle.getInt("resolution");
         }
-        if (this.mResolutionStatus != 1) {
-            startResolution();
+        if (this.zzaKG != 1) {
+            zzwY();
         }
     }
 
     @Override // android.app.Activity
     protected void onSaveInstanceState(Bundle bundle) {
-        bundle.putInt("resolution", this.mResolutionStatus);
+        bundle.putInt("resolution", this.zzaKG);
         super.onSaveInstanceState(bundle);
     }
 
-    protected void setResultCodeAndData(int i, Intent intent) {
-        setResult(i, intent);
+    protected void setResultCode(int i) {
+        setResult(i);
     }
 }

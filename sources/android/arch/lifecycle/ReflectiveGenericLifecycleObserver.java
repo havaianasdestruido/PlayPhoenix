@@ -12,7 +12,7 @@ public class ReflectiveGenericLifecycleObserver implements LifecycleEventObserve
     /* JADX INFO: Access modifiers changed from: package-private */
     public ReflectiveGenericLifecycleObserver(Object obj) {
         this.mWrapped = obj;
-        this.mInfo = ClassesInfoCache.sInstance.getInfo(obj.getClass());
+        this.mInfo = ClassesInfoCache.sInstance.getInfo(this.mWrapped.getClass());
     }
 
     @Override // android.arch.lifecycle.LifecycleEventObserver

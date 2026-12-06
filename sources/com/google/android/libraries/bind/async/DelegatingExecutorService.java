@@ -10,18 +10,18 @@ class DelegatingExecutorService extends AbstractExecutorService {
     private final Executor delegate;
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public DelegatingExecutorService(Executor executor) {
-        this.delegate = executor;
+    public DelegatingExecutorService(Executor delegate) {
+        this.delegate = delegate;
     }
 
     @Override // java.util.concurrent.ExecutorService
-    public boolean awaitTermination(long j, TimeUnit timeUnit) {
+    public void shutdown() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.concurrent.Executor
-    public void execute(Runnable runnable) {
-        this.delegate.execute(runnable);
+    @Override // java.util.concurrent.ExecutorService
+    public List<Runnable> shutdownNow() {
+        throw new UnsupportedOperationException();
     }
 
     @Override // java.util.concurrent.ExecutorService
@@ -35,12 +35,12 @@ class DelegatingExecutorService extends AbstractExecutorService {
     }
 
     @Override // java.util.concurrent.ExecutorService
-    public void shutdown() {
+    public boolean awaitTermination(long timeout, TimeUnit unit) throws InterruptedException {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public List<Runnable> shutdownNow() {
-        throw new UnsupportedOperationException();
+    @Override // java.util.concurrent.Executor
+    public void execute(Runnable command) {
+        this.delegate.execute(command);
     }
 }

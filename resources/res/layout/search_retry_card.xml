@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.music.ui.common.MinimalShadowedCard xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:foreground="@drawable/play_highlight_round_overlay_light" app:playCardBackgroundColor="@color/white" style="@style/PlayCardViewGroup">
+    <LinearLayout android:orientation="horizontal" android:padding="@dimen/default_padding" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp">
+        <ImageView android:layout_gravity="start|center_vertical" android:id="@+id/image" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_cloud_off_grey600_24dp"/>
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="24dp" android:layout_weight="1">
+            <TextView android:layout_gravity="start|center_vertical" android:id="@+id/message" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxWidth="250dp" android:text="@string/search_offline_retry_message"/>
+        </FrameLayout>
+        <Button android:textSize="@dimen/abc_text_size_button_material" android:textColor="@color/app_color_primary" android:layout_gravity="end|center_vertical" android:id="@+id/retry" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="48dp" android:text="@string/retry_button" android:textAllCaps="true"/>
+    </LinearLayout>
+</com.google.android.music.ui.common.MinimalShadowedCard>

@@ -4,9 +4,12 @@ import android.content.Context;
 import android.text.Spannable;
 import android.text.style.TextAppearanceSpan;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class SuggestionFormatter {
     private final Context mContext;
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public abstract CharSequence formatSuggestion(String query, String suggestion, int matchedStyle, int unmatchedStyle);
 
     /* JADX INFO: Access modifiers changed from: protected */
     public SuggestionFormatter(Context context) {
@@ -14,12 +17,9 @@ public abstract class SuggestionFormatter {
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public void applyTextStyle(int i, Spannable spannable, int i2, int i3) {
-        if (i2 != i3) {
-            spannable.setSpan(new TextAppearanceSpan(this.mContext, i), i2, i3, 0);
+    public void applyTextStyle(int style, Spannable text, int start, int end) {
+        if (start != end) {
+            text.setSpan(new TextAppearanceSpan(this.mContext, style), start, end, 0);
         }
     }
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract CharSequence formatSuggestion(String str, String str2, int i, int i2);
 }

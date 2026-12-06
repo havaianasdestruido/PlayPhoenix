@@ -3,7 +3,7 @@ package android.support.v7.widget;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
-import android.support.v7.appcompat.R$styleable;
+import android.support.v7.appcompat.R;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -31,13 +31,46 @@ public final class ViewStubCompat extends View {
     public ViewStubCompat(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.mLayoutResource = 0;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R$styleable.ViewStubCompat, i, 0);
-        this.mInflatedId = obtainStyledAttributes.getResourceId(R$styleable.ViewStubCompat_android_inflatedId, -1);
-        this.mLayoutResource = obtainStyledAttributes.getResourceId(R$styleable.ViewStubCompat_android_layout, 0);
-        setId(obtainStyledAttributes.getResourceId(R$styleable.ViewStubCompat_android_id, -1));
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.ViewStubCompat, i, 0);
+        this.mInflatedId = obtainStyledAttributes.getResourceId(R.styleable.ViewStubCompat_android_inflatedId, -1);
+        this.mLayoutResource = obtainStyledAttributes.getResourceId(R.styleable.ViewStubCompat_android_layout, 0);
+        setId(obtainStyledAttributes.getResourceId(R.styleable.ViewStubCompat_android_id, -1));
         obtainStyledAttributes.recycle();
         setVisibility(8);
         setWillNotDraw(true);
+    }
+
+    public int getInflatedId() {
+        return this.mInflatedId;
+    }
+
+    public void setInflatedId(int i) {
+        this.mInflatedId = i;
+    }
+
+    public int getLayoutResource() {
+        return this.mLayoutResource;
+    }
+
+    public void setLayoutResource(int i) {
+        this.mLayoutResource = i;
+    }
+
+    public void setLayoutInflater(LayoutInflater layoutInflater) {
+        this.mInflater = layoutInflater;
+    }
+
+    public LayoutInflater getLayoutInflater() {
+        return this.mInflater;
+    }
+
+    @Override // android.view.View
+    protected void onMeasure(int i, int i2) {
+        setMeasuredDimension(0, 0);
+    }
+
+    @Override // android.view.View
+    public void draw(Canvas canvas) {
     }
 
     @Override // android.view.View
@@ -45,19 +78,20 @@ public final class ViewStubCompat extends View {
     }
 
     @Override // android.view.View
-    public void draw(Canvas canvas) {
-    }
-
-    public int getInflatedId() {
-        return this.mInflatedId;
-    }
-
-    public LayoutInflater getLayoutInflater() {
-        return this.mInflater;
-    }
-
-    public int getLayoutResource() {
-        return this.mLayoutResource;
+    public void setVisibility(int i) {
+        WeakReference<View> weakReference = this.mInflatedViewRef;
+        if (weakReference != null) {
+            View view = weakReference.get();
+            if (view != null) {
+                view.setVisibility(i);
+                return;
+            }
+            throw new IllegalStateException("setVisibility called on un-referenced view");
+        }
+        super.setVisibility(i);
+        if (i == 0 || i == 4) {
+            inflate();
+        }
     }
 
     public View inflate() {
@@ -94,41 +128,7 @@ public final class ViewStubCompat extends View {
         throw new IllegalStateException("ViewStub must have a non-null ViewGroup viewParent");
     }
 
-    @Override // android.view.View
-    protected void onMeasure(int i, int i2) {
-        setMeasuredDimension(0, 0);
-    }
-
-    public void setInflatedId(int i) {
-        this.mInflatedId = i;
-    }
-
-    public void setLayoutInflater(LayoutInflater layoutInflater) {
-        this.mInflater = layoutInflater;
-    }
-
-    public void setLayoutResource(int i) {
-        this.mLayoutResource = i;
-    }
-
     public void setOnInflateListener(OnInflateListener onInflateListener) {
         this.mInflateListener = onInflateListener;
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        WeakReference<View> weakReference = this.mInflatedViewRef;
-        if (weakReference != null) {
-            View view = weakReference.get();
-            if (view == null) {
-                throw new IllegalStateException("setVisibility called on un-referenced view");
-            }
-            view.setVisibility(i);
-            return;
-        }
-        super.setVisibility(i);
-        if (i == 0 || i == 4) {
-            inflate();
-        }
     }
 }

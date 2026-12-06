@@ -4,6 +4,20 @@ import java.lang.reflect.Array;
 
 /* loaded from: classes.dex */
 final class GrowingArrayUtils {
+    static final /* synthetic */ boolean $assertionsDisabled = false;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v5, types: [java.lang.Object[], java.lang.Object] */
+    public static <T> T[] append(T[] tArr, int i, T t) {
+        if (i + 1 > tArr.length) {
+            Object[] objArr = (Object[]) Array.newInstance(tArr.getClass().getComponentType(), growSize(i));
+            System.arraycopy(tArr, 0, objArr, 0, i);
+            tArr = objArr;
+        }
+        tArr[i] = t;
+        return tArr;
+    }
+
     public static int[] append(int[] iArr, int i, int i2) {
         if (i + 1 > iArr.length) {
             int[] iArr2 = new int[growSize(i)];
@@ -14,22 +28,13 @@ final class GrowingArrayUtils {
         return iArr;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v4, types: [java.lang.Object[], java.lang.Object] */
-    public static <T> T[] append(T[] tArr, int i, T t) {
-        if (i + 1 > tArr.length) {
-            ?? r0 = (Object[]) Array.newInstance(tArr.getClass().getComponentType(), growSize(i));
-            System.arraycopy(tArr, 0, r0, 0, i);
-            tArr = r0;
-        }
-        tArr[i] = t;
-        return tArr;
-    }
-
     public static int growSize(int i) {
         if (i <= 4) {
             return 8;
         }
-        return i + i;
+        return i * 2;
+    }
+
+    private GrowingArrayUtils() {
     }
 }

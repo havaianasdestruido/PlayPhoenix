@@ -9,18 +9,32 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.EditText;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PlaySearchEditText extends EditText {
     public PlaySearchEditText(Context context) {
         super(context);
     }
 
-    public PlaySearchEditText(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        if (Build.VERSION.SDK_INT < 11 || Build.VERSION.SDK_INT > 22) {
-            return;
+    public PlaySearchEditText(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        if (Build.VERSION.SDK_INT >= 11 && Build.VERSION.SDK_INT <= 22) {
+            disableContextualActionBar();
         }
-        disableContextualActionBar();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public boolean onKeyPreIme(int keyCode, KeyEvent event) {
+        if (keyCode == 4 && hasFocus() && event.getAction() == 1) {
+            KeyEvent.DispatcherState keyDispatcherState = getKeyDispatcherState();
+            if (keyDispatcherState != null) {
+                keyDispatcherState.handleUpEvent(event);
+            }
+            if (!event.isCanceled()) {
+                clearFocus();
+                return true;
+            }
+        }
+        return super.onKeyPreIme(keyCode, event);
     }
 
     private void disableContextualActionBar() {
@@ -44,20 +58,5 @@ public class PlaySearchEditText extends EditText {
                 return false;
             }
         });
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public boolean onKeyPreIme(int i, KeyEvent keyEvent) {
-        if (i == 4 && hasFocus() && keyEvent.getAction() == 1) {
-            KeyEvent.DispatcherState keyDispatcherState = getKeyDispatcherState();
-            if (keyDispatcherState != null) {
-                keyDispatcherState.handleUpEvent(keyEvent);
-            }
-            if (!keyEvent.isCanceled()) {
-                clearFocus();
-                return true;
-            }
-        }
-        return super.onKeyPreIme(i, keyEvent);
     }
 }

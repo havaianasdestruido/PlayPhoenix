@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.play.layout.StarRatingBar xmlns:android="http://schemas.android.com/apk/res/android" xmlns:playcommon="http://schemas.android.com/apk/res-auto" android:padding="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" playcommon:gap="4dp" playcommon:range="8" playcommon:rating="2.1" playcommon:star_bg_color="#0f9d58" playcommon:star_color="@color/play_white" playcommon:star_height="30dp"/>

@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class CardViewBackgroundDrawable extends Drawable {
     protected ColorStateList mColorStateList;
     protected float mCornerRadius;
@@ -14,19 +14,29 @@ public abstract class CardViewBackgroundDrawable extends Drawable {
     protected Rect mInsetOverrides;
     protected Paint mPaint;
 
-    public CardViewBackgroundDrawable(ColorStateList colorStateList, float f, float f2) {
-        this.mCornerRadius = f;
+    public CardViewBackgroundDrawable(ColorStateList colorStateList, float radius, float inset) {
+        this.mCornerRadius = radius;
         this.mColorStateList = colorStateList;
         this.mDefaultColor = colorStateList.getDefaultColor();
         Paint paint = new Paint(5);
         this.mPaint = paint;
         paint.setColor(this.mDefaultColor);
-        this.mInset = f2;
+        this.mInset = inset;
+    }
+
+    public void setInsetOverrides(Rect insets) {
+        this.mInsetOverrides = insets;
     }
 
     @Override // android.graphics.drawable.Drawable
-    public int getOpacity() {
-        return -1;
+    protected boolean onStateChange(int[] states) {
+        ColorStateList colorStateList = this.mColorStateList;
+        if (colorStateList != null && colorStateList.isStateful()) {
+            this.mPaint.setColor(this.mColorStateList.getColorForState(states, this.mDefaultColor));
+            invalidateSelf();
+            return true;
+        }
+        return super.onStateChange(states);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -35,20 +45,9 @@ public abstract class CardViewBackgroundDrawable extends Drawable {
         return colorStateList != null && colorStateList.isStateful();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    protected boolean onStateChange(int[] iArr) {
-        ColorStateList colorStateList = this.mColorStateList;
-        if (colorStateList == null || !colorStateList.isStateful()) {
-            return super.onStateChange(iArr);
-        }
-        this.mPaint.setColor(this.mColorStateList.getColorForState(iArr, this.mDefaultColor));
-        invalidateSelf();
-        return true;
-    }
-
-    public void setBackgroundColor(int i) {
+    public void setBackgroundColor(int color) {
         this.mColorStateList = null;
-        this.mPaint.setColor(i);
+        this.mPaint.setColor(color);
         invalidateSelf();
     }
 
@@ -58,7 +57,8 @@ public abstract class CardViewBackgroundDrawable extends Drawable {
         invalidateSelf();
     }
 
-    public void setInsetOverrides(Rect rect) {
-        this.mInsetOverrides = rect;
+    @Override // android.graphics.drawable.Drawable
+    public int getOpacity() {
+        return -1;
     }
 }

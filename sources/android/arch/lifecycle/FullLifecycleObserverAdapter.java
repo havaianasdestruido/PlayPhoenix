@@ -2,14 +2,21 @@ package android.arch.lifecycle;
 
 import android.arch.lifecycle.Lifecycle;
 
+/* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-class FullLifecycleObserverAdapter implements LifecycleEventObserver {
+public class FullLifecycleObserverAdapter implements LifecycleEventObserver {
     private final FullLifecycleObserver mFullLifecycleObserver;
     private final LifecycleEventObserver mLifecycleEventObserver;
 
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public FullLifecycleObserverAdapter(FullLifecycleObserver fullLifecycleObserver, LifecycleEventObserver lifecycleEventObserver) {
+        this.mFullLifecycleObserver = fullLifecycleObserver;
+        this.mLifecycleEventObserver = lifecycleEventObserver;
+    }
+
     /* renamed from: android.arch.lifecycle.FullLifecycleObserverAdapter$1  reason: invalid class name */
     /* loaded from: classes.dex */
-    /* synthetic */ class AnonymousClass1 {
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$lifecycle$Lifecycle$Event;
 
         static {
@@ -44,12 +51,6 @@ class FullLifecycleObserverAdapter implements LifecycleEventObserver {
             } catch (NoSuchFieldError e7) {
             }
         }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FullLifecycleObserverAdapter(FullLifecycleObserver fullLifecycleObserver, LifecycleEventObserver lifecycleEventObserver) {
-        this.mFullLifecycleObserver = fullLifecycleObserver;
-        this.mLifecycleEventObserver = lifecycleEventObserver;
     }
 
     @Override // android.arch.lifecycle.LifecycleEventObserver

@@ -1,92 +1,39 @@
 package com.google.android.play.utils.config;
 
-/* loaded from: classes.dex */
+import android.content.ContentResolver;
+import android.content.Context;
+import com.google.android.gsf.GoogleSettingsContract;
+import com.google.android.gsf.Gservices;
+
+/* loaded from: classes2.dex */
 public abstract class GservicesValue<T> {
     private static volatile GservicesReader sGservicesReader = null;
     private final String mKey;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes2.dex */
     public interface GservicesReader {
-        Boolean getBoolean(String str, Boolean bool);
+        Boolean getBoolean(String key, Boolean defaultValue);
 
-        Float getFloat(String str, Float f);
+        Float getFloat(String key, Float defaultValue);
 
-        Integer getInt(String str, Integer num);
+        Integer getInt(String key, Integer defaultValue);
 
-        Long getLong(String str, Long l);
+        Long getLong(String key, Long defaultValue);
 
-        String getPartnerString(String str, String str2);
+        String getPartnerString(String key, String defaultValue);
 
-        String getString(String str, String str2);
+        String getString(String key, String defaultValue);
     }
 
-    private GservicesValue(String str) {
-        this.mKey = str;
+    protected abstract T retrieve();
+
+    public static void init(Context context, String[] prefixesToCache) {
+        sGservicesReader = new GservicesReaderImpl(context.getContentResolver(), prefixesToCache);
     }
 
-    public static GservicesValue<String> partnerSetting(final String str, final String str2) {
-        return new GservicesValue<String>(str) { // from class: com.google.android.play.utils.config.GservicesValue.6
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.android.play.utils.config.GservicesValue
-            public String retrieve() {
-                return GservicesValue.sGservicesReader.getPartnerString(str, str2);
-            }
-        };
-    }
-
-    public static GservicesValue<Boolean> value(final String str, final Boolean bool) {
-        return new GservicesValue<Boolean>(str) { // from class: com.google.android.play.utils.config.GservicesValue.1
-            /* JADX INFO: Access modifiers changed from: protected */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.android.play.utils.config.GservicesValue
-            public Boolean retrieve() {
-                return GservicesValue.sGservicesReader.getBoolean(str, bool);
-            }
-        };
-    }
-
-    public static GservicesValue<Float> value(final String str, final Float f) {
-        return new GservicesValue<Float>(str) { // from class: com.google.android.play.utils.config.GservicesValue.4
-            /* JADX INFO: Access modifiers changed from: protected */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.android.play.utils.config.GservicesValue
-            public Float retrieve() {
-                return GservicesValue.sGservicesReader.getFloat(str, f);
-            }
-        };
-    }
-
-    public static GservicesValue<Integer> value(final String str, final Integer num) {
-        return new GservicesValue<Integer>(str) { // from class: com.google.android.play.utils.config.GservicesValue.3
-            /* JADX INFO: Access modifiers changed from: protected */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.android.play.utils.config.GservicesValue
-            public Integer retrieve() {
-                return GservicesValue.sGservicesReader.getInt(str, num);
-            }
-        };
-    }
-
-    public static GservicesValue<Long> value(final String str, final Long l) {
-        return new GservicesValue<Long>(str) { // from class: com.google.android.play.utils.config.GservicesValue.2
-            /* JADX INFO: Access modifiers changed from: protected */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.android.play.utils.config.GservicesValue
-            public Long retrieve() {
-                return GservicesValue.sGservicesReader.getLong(str, l);
-            }
-        };
-    }
-
-    public static GservicesValue<String> value(final String str, final String str2) {
-        return new GservicesValue<String>(str) { // from class: com.google.android.play.utils.config.GservicesValue.5
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.android.play.utils.config.GservicesValue
-            public String retrieve() {
-                return GservicesValue.sGservicesReader.getString(str, str2);
-            }
-        };
+    private GservicesValue(String key) {
+        this.mKey = key;
     }
 
     public final T get() {
@@ -97,11 +44,124 @@ public abstract class GservicesValue<T> {
         return this.mKey;
     }
 
-    protected abstract T retrieve();
-
     public String toString() {
         String key = getKey();
         String valueOf = String.valueOf(get());
-        return new StringBuilder(String.valueOf(key).length() + 1 + String.valueOf(valueOf).length()).append(key).append(":").append(valueOf).toString();
+        StringBuilder sb = new StringBuilder(String.valueOf(key).length() + 1 + String.valueOf(valueOf).length());
+        sb.append(key);
+        sb.append(":");
+        sb.append(valueOf);
+        return sb.toString();
+    }
+
+    public static GservicesValue<Boolean> value(final String key, final Boolean defaultValue) {
+        return new GservicesValue<Boolean>(key) { // from class: com.google.android.play.utils.config.GservicesValue.1
+            /* JADX INFO: Access modifiers changed from: protected */
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // com.google.android.play.utils.config.GservicesValue
+            public Boolean retrieve() {
+                return GservicesValue.sGservicesReader.getBoolean(key, defaultValue);
+            }
+        };
+    }
+
+    public static GservicesValue<Long> value(final String key, final Long defaultValue) {
+        return new GservicesValue<Long>(key) { // from class: com.google.android.play.utils.config.GservicesValue.2
+            /* JADX INFO: Access modifiers changed from: protected */
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // com.google.android.play.utils.config.GservicesValue
+            public Long retrieve() {
+                return GservicesValue.sGservicesReader.getLong(key, defaultValue);
+            }
+        };
+    }
+
+    public static GservicesValue<Integer> value(final String key, final Integer defaultValue) {
+        return new GservicesValue<Integer>(key) { // from class: com.google.android.play.utils.config.GservicesValue.3
+            /* JADX INFO: Access modifiers changed from: protected */
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // com.google.android.play.utils.config.GservicesValue
+            public Integer retrieve() {
+                return GservicesValue.sGservicesReader.getInt(key, defaultValue);
+            }
+        };
+    }
+
+    public static GservicesValue<Float> value(final String key, final Float defaultValue) {
+        return new GservicesValue<Float>(key) { // from class: com.google.android.play.utils.config.GservicesValue.4
+            /* JADX INFO: Access modifiers changed from: protected */
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // com.google.android.play.utils.config.GservicesValue
+            public Float retrieve() {
+                return GservicesValue.sGservicesReader.getFloat(key, defaultValue);
+            }
+        };
+    }
+
+    public static GservicesValue<String> value(final String key, final String defaultValue) {
+        return new GservicesValue<String>(key) { // from class: com.google.android.play.utils.config.GservicesValue.5
+            /* JADX INFO: Access modifiers changed from: protected */
+            @Override // com.google.android.play.utils.config.GservicesValue
+            public String retrieve() {
+                return GservicesValue.sGservicesReader.getString(key, defaultValue);
+            }
+        };
+    }
+
+    public static GservicesValue<String> partnerSetting(final String key, final String defaultValue) {
+        return new GservicesValue<String>(key) { // from class: com.google.android.play.utils.config.GservicesValue.6
+            /* JADX INFO: Access modifiers changed from: protected */
+            @Override // com.google.android.play.utils.config.GservicesValue
+            public String retrieve() {
+                return GservicesValue.sGservicesReader.getPartnerString(key, defaultValue);
+            }
+        };
+    }
+
+    /* loaded from: classes2.dex */
+    private static class GservicesReaderImpl implements GservicesReader {
+        private final ContentResolver mContentResolver;
+
+        public GservicesReaderImpl(ContentResolver contentResolver, String[] prefixesToCache) {
+            this.mContentResolver = contentResolver;
+            Gservices.bulkCacheByPrefix(contentResolver, prefixesToCache);
+        }
+
+        @Override // com.google.android.play.utils.config.GservicesValue.GservicesReader
+        public Boolean getBoolean(String key, Boolean defaultValue) {
+            return Boolean.valueOf(Gservices.getBoolean(this.mContentResolver, key, defaultValue.booleanValue()));
+        }
+
+        @Override // com.google.android.play.utils.config.GservicesValue.GservicesReader
+        public Integer getInt(String key, Integer defaultValue) {
+            return Integer.valueOf(Gservices.getInt(this.mContentResolver, key, defaultValue.intValue()));
+        }
+
+        @Override // com.google.android.play.utils.config.GservicesValue.GservicesReader
+        public Float getFloat(String key, Float defaultValue) {
+            String string = Gservices.getString(this.mContentResolver, key, null);
+            if (string != null) {
+                try {
+                    return Float.valueOf(Float.parseFloat(string));
+                } catch (NumberFormatException e) {
+                }
+            }
+            return defaultValue;
+        }
+
+        @Override // com.google.android.play.utils.config.GservicesValue.GservicesReader
+        public Long getLong(String key, Long defaultValue) {
+            return Long.valueOf(Gservices.getLong(this.mContentResolver, key, defaultValue.longValue()));
+        }
+
+        @Override // com.google.android.play.utils.config.GservicesValue.GservicesReader
+        public String getString(String key, String defaultValue) {
+            return Gservices.getString(this.mContentResolver, key, defaultValue);
+        }
+
+        @Override // com.google.android.play.utils.config.GservicesValue.GservicesReader
+        public String getPartnerString(String key, String defaultValue) {
+            return GoogleSettingsContract.Partner.getString(this.mContentResolver, key, defaultValue);
+        }
     }
 }

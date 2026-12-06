@@ -19,7 +19,7 @@ public class TypefaceCompatApi28Impl extends TypefaceCompatApi26Impl {
     }
 
     @Override // android.support.v4.graphics.TypefaceCompatApi26Impl
-    protected Method obtainCreateFromFamiliesWithDefaultMethod(Class<?> cls) {
+    protected Method obtainCreateFromFamiliesWithDefaultMethod(Class<?> cls) throws NoSuchMethodException {
         Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), String.class, Integer.TYPE, Integer.TYPE);
         declaredMethod.setAccessible(true);
         return declaredMethod;

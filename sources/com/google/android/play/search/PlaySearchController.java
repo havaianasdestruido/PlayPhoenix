@@ -3,7 +3,7 @@ package com.google.android.play.search;
 import android.view.View;
 import java.util.ArrayList;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class PlaySearchController {
     private int mCurrentSearchMode;
     private View.OnClickListener mNavigationClickListener;
@@ -11,47 +11,81 @@ public final class PlaySearchController {
     private int mSteadyStateMode = 1;
     private String mCurrentQuery = "";
 
-    private void notifyQueryChangeInternal(boolean z) {
-        int size = this.mListeners.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                return;
-            }
-            this.mListeners.get(size).onQueryChanged(this.mCurrentQuery, z);
-        }
+    public void addPlaySearchListener(PlaySearchListener listener) {
+        this.mListeners.add(listener);
     }
 
-    private void setQueryInternal(String str, boolean z) {
-        if (this.mCurrentQuery.equals(str)) {
-            return;
-        }
-        this.mCurrentQuery = str;
-        notifyQueryChangeInternal(z);
+    public void removePlaySearchListener(PlaySearchListener listener) {
+        this.mListeners.remove(listener);
     }
 
-    public void addPlaySearchListener(PlaySearchListener playSearchListener) {
-        this.mListeners.add(playSearchListener);
+    public void setOnNavButtonClickListener(View.OnClickListener listener) {
+        this.mNavigationClickListener = listener;
     }
 
     public int getMode() {
         return this.mCurrentSearchMode;
     }
 
+    public boolean isInSteadyStateMode() {
+        return this.mCurrentSearchMode == this.mSteadyStateMode;
+    }
+
     public String getQuery() {
         return this.mCurrentQuery;
+    }
+
+    public void setSteadyStateMode(int searchBoxSteadyStateMode) {
+        this.mSteadyStateMode = searchBoxSteadyStateMode;
     }
 
     public int getSteadyStateMode() {
         return this.mSteadyStateMode;
     }
 
-    public boolean isInSteadyStateMode() {
-        return this.mCurrentSearchMode == this.mSteadyStateMode;
+    public void switchToSteadyStateMode() {
+        setMode(this.mSteadyStateMode);
+    }
+
+    public void setMode(int searchMode) {
+        if (this.mCurrentSearchMode == searchMode) {
+            return;
+        }
+        this.mCurrentSearchMode = searchMode;
+        for (int size = this.mListeners.size() - 1; size >= 0; size--) {
+            this.mListeners.get(size).onModeChanged(searchMode);
+        }
+    }
+
+    public void setQuery(String query) {
+        setQueryInternal(query, true);
     }
 
     public void notifyQueryChange() {
         notifyQueryChangeInternal(true);
+    }
+
+    public void onSuggestionClicked(PlaySearchSuggestionModel model) {
+        if (model.updateQueryOnClick) {
+            setQueryInternal(model.displayText, false);
+        }
+        for (int size = this.mListeners.size() - 1; size >= 0; size--) {
+            this.mListeners.get(size).onSuggestionClicked(model);
+        }
+    }
+
+    public boolean onSuggestionLongClicked(PlaySearchSuggestionModel model) {
+        boolean z = false;
+        for (int size = this.mListeners.size() - 1; size >= 0; size--) {
+            z |= this.mListeners.get(size).onSuggestionLongClicked(model);
+        }
+        return z;
+    }
+
+    public void onSearch() {
+        for (int size = this.mListeners.size() - 1; size >= 0; size--) {
+            this.mListeners.get(size).onSearch(this.mCurrentQuery);
+        }
     }
 
     public void onNavigationClicked(View view) {
@@ -61,71 +95,17 @@ public final class PlaySearchController {
         }
     }
 
-    public void onSearch() {
-        int size = this.mListeners.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                return;
-            }
-            this.mListeners.get(size).onSearch(this.mCurrentQuery);
-        }
-    }
-
-    public void onSuggestionClicked(PlaySearchSuggestionModel playSearchSuggestionModel) {
-        if (playSearchSuggestionModel.updateQueryOnClick) {
-            setQueryInternal(playSearchSuggestionModel.displayText, false);
-        }
-        int size = this.mListeners.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                return;
-            }
-            this.mListeners.get(size).onSuggestionClicked(playSearchSuggestionModel);
-        }
-    }
-
-    public boolean onSuggestionLongClicked(PlaySearchSuggestionModel playSearchSuggestionModel) {
-        boolean z = false;
-        for (int size = this.mListeners.size() - 1; size >= 0; size--) {
-            z |= this.mListeners.get(size).onSuggestionLongClicked(playSearchSuggestionModel);
-        }
-        return true == z;
-    }
-
-    public void removePlaySearchListener(PlaySearchListener playSearchListener) {
-        this.mListeners.remove(playSearchListener);
-    }
-
-    public void setMode(int i) {
-        if (this.mCurrentSearchMode == i) {
+    private void setQueryInternal(String query, boolean canUpdateSuggestions) {
+        if (this.mCurrentQuery.equals(query)) {
             return;
         }
-        this.mCurrentSearchMode = i;
-        int size = this.mListeners.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                return;
-            }
-            this.mListeners.get(size).onModeChanged(i);
+        this.mCurrentQuery = query;
+        notifyQueryChangeInternal(canUpdateSuggestions);
+    }
+
+    private void notifyQueryChangeInternal(boolean canUpdateSuggestions) {
+        for (int size = this.mListeners.size() - 1; size >= 0; size--) {
+            this.mListeners.get(size).onQueryChanged(this.mCurrentQuery, canUpdateSuggestions);
         }
-    }
-
-    public void setOnNavButtonClickListener(View.OnClickListener onClickListener) {
-        this.mNavigationClickListener = onClickListener;
-    }
-
-    public void setQuery(String str) {
-        setQueryInternal(str, true);
-    }
-
-    public void setSteadyStateMode(int i) {
-        this.mSteadyStateMode = i;
-    }
-
-    public void switchToSteadyStateMode() {
-        setMode(this.mSteadyStateMode);
     }
 }

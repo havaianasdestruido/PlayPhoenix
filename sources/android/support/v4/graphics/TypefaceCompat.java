@@ -8,8 +8,8 @@ import android.os.CancellationSignal;
 import android.os.Handler;
 import android.support.v4.content.res.FontResourcesParserCompat;
 import android.support.v4.content.res.ResourcesCompat;
-import androidx.collection.LruCache;
-import androidx.core.provider.FontsContractCompat;
+import android.support.v4.provider.FontsContractCompat;
+import android.support.v4.util.LruCache;
 
 /* loaded from: classes.dex */
 public class TypefaceCompat {
@@ -17,33 +17,34 @@ public class TypefaceCompat {
     private static final TypefaceCompatBaseImpl sTypefaceCompatImpl;
 
     static {
-        sTypefaceCompatImpl = Build.VERSION.SDK_INT >= 29 ? new TypefaceCompatApi29Impl() : Build.VERSION.SDK_INT >= 28 ? new TypefaceCompatApi28Impl() : Build.VERSION.SDK_INT >= 26 ? new TypefaceCompatApi26Impl() : (Build.VERSION.SDK_INT < 24 || !TypefaceCompatApi24Impl.isUsable()) ? Build.VERSION.SDK_INT >= 21 ? new TypefaceCompatApi21Impl() : new TypefaceCompatBaseImpl() : new TypefaceCompatApi24Impl();
+        if (Build.VERSION.SDK_INT >= 29) {
+            sTypefaceCompatImpl = new TypefaceCompatApi29Impl();
+        } else if (Build.VERSION.SDK_INT >= 28) {
+            sTypefaceCompatImpl = new TypefaceCompatApi28Impl();
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            sTypefaceCompatImpl = new TypefaceCompatApi26Impl();
+        } else if (Build.VERSION.SDK_INT >= 24 && TypefaceCompatApi24Impl.isUsable()) {
+            sTypefaceCompatImpl = new TypefaceCompatApi24Impl();
+        } else if (Build.VERSION.SDK_INT >= 21) {
+            sTypefaceCompatImpl = new TypefaceCompatApi21Impl();
+        } else {
+            sTypefaceCompatImpl = new TypefaceCompatBaseImpl();
+        }
         sTypefaceCache = new LruCache<>(16);
     }
 
-    public static Typeface create(Context context, Typeface typeface, int i) {
-        Typeface bestFontFromFamily;
-        if (context != null) {
-            return (Build.VERSION.SDK_INT >= 21 || (bestFontFromFamily = getBestFontFromFamily(context, typeface, i)) == null) ? Typeface.create(typeface, i) : bestFontFromFamily;
-        }
-        throw new IllegalArgumentException("Context cannot be null");
+    public static Typeface findFromCache(Resources resources, int i, int i2) {
+        return sTypefaceCache.get(createResourceUid(resources, i, i2));
     }
 
-    public static Typeface createFromFontInfo(Context context, CancellationSignal cancellationSignal, FontsContractCompat.FontInfo[] fontInfoArr, int i) {
-        return sTypefaceCompatImpl.createFromFontInfo(context, cancellationSignal, fontInfoArr, i);
+    private static String createResourceUid(Resources resources, int i, int i2) {
+        return resources.getResourcePackageName(i) + "-" + i + "-" + i2;
     }
 
     public static Typeface createFromResourcesFamilyXml(Context context, FontResourcesParserCompat.FamilyResourceEntry familyResourceEntry, Resources resources, int i, int i2, ResourcesCompat.FontCallback fontCallback, Handler handler, boolean z) {
         Typeface createFromFontFamilyFilesResourceEntry;
         if (familyResourceEntry instanceof FontResourcesParserCompat.ProviderResourceEntry) {
             FontResourcesParserCompat.ProviderResourceEntry providerResourceEntry = (FontResourcesParserCompat.ProviderResourceEntry) familyResourceEntry;
-            Typeface systemFontFamily = getSystemFontFamily(providerResourceEntry.getSystemFontFamilyName());
-            if (systemFontFamily != null) {
-                if (fontCallback != null) {
-                    fontCallback.callbackSuccessAsync(systemFontFamily, handler);
-                }
-                return systemFontFamily;
-            }
             boolean z2 = false;
             if (!z ? fontCallback == null : providerResourceEntry.getFetchStrategy() == 0) {
                 z2 = true;
@@ -73,31 +74,26 @@ public class TypefaceCompat {
         return createFromResourcesFontFile;
     }
 
-    private static String createResourceUid(Resources resources, int i, int i2) {
-        return resources.getResourcePackageName(i) + "-" + i + "-" + i2;
-    }
-
-    public static Typeface findFromCache(Resources resources, int i, int i2) {
-        return sTypefaceCache.get(createResourceUid(resources, i, i2));
+    public static Typeface createFromFontInfo(Context context, CancellationSignal cancellationSignal, FontsContractCompat.FontInfo[] fontInfoArr, int i) {
+        return sTypefaceCompatImpl.createFromFontInfo(context, cancellationSignal, fontInfoArr, i);
     }
 
     private static Typeface getBestFontFromFamily(Context context, Typeface typeface, int i) {
-        TypefaceCompatBaseImpl typefaceCompatBaseImpl = sTypefaceCompatImpl;
-        FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamily = typefaceCompatBaseImpl.getFontFamily(typeface);
+        FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamily = sTypefaceCompatImpl.getFontFamily(typeface);
         if (fontFamily == null) {
             return null;
         }
-        return typefaceCompatBaseImpl.createFromFontFamilyFilesResourceEntry(context, fontFamily, context.getResources(), i);
+        return sTypefaceCompatImpl.createFromFontFamilyFilesResourceEntry(context, fontFamily, context.getResources(), i);
     }
 
-    private static Typeface getSystemFontFamily(String str) {
-        if (str != null && !str.isEmpty()) {
-            Typeface create = Typeface.create(str, 0);
-            Typeface create2 = Typeface.create(Typeface.DEFAULT, 0);
-            if (create != null && !create.equals(create2)) {
-                return create;
-            }
+    public static Typeface create(Context context, Typeface typeface, int i) {
+        Typeface bestFontFromFamily;
+        if (context == null) {
+            throw new IllegalArgumentException("Context cannot be null");
         }
-        return null;
+        if (Build.VERSION.SDK_INT < 21 && (bestFontFromFamily = getBestFontFromFamily(context, typeface, i)) != null) {
+            return bestFontFromFamily;
+        }
+        return Typeface.create(typeface, i);
     }
 }

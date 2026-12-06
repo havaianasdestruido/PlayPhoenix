@@ -6,8 +6,8 @@ import java.util.Collection;
 import java.util.RandomAccess;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public final class FloatArrayList extends AbstractProtobufList<Float> implements Internal.FloatList, RandomAccess, PrimitiveNonBoxingCollection {
+/* loaded from: classes2.dex */
+public final class FloatArrayList extends AbstractProtobufList<Float> implements Internal.FloatList, PrimitiveNonBoxingCollection, RandomAccess {
     private static final FloatArrayList EMPTY_LIST;
     private float[] array;
     private int size;
@@ -23,128 +23,42 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         this(new float[10], 0);
     }
 
-    private FloatArrayList(float[] fArr, int i) {
-        this.array = fArr;
-        this.size = i;
+    private FloatArrayList(float[] other, int size) {
+        this.array = other;
+        this.size = size;
     }
 
-    private void addFloat(int i, float f) {
-        int i2;
+    @Override // java.util.AbstractList
+    protected void removeRange(int fromIndex, int toIndex) {
         ensureIsMutable();
-        if (i < 0 || i > (i2 = this.size)) {
-            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(i));
+        if (toIndex < fromIndex) {
+            throw new IndexOutOfBoundsException("toIndex < fromIndex");
         }
         float[] fArr = this.array;
-        if (i2 < fArr.length) {
-            System.arraycopy(fArr, i, fArr, i + 1, i2 - i);
-        } else {
-            float[] fArr2 = new float[((i2 * 3) / 2) + 1];
-            System.arraycopy(fArr, 0, fArr2, 0, i);
-            System.arraycopy(this.array, i, fArr2, i + 1, this.size - i);
-            this.array = fArr2;
-        }
-        this.array[i] = f;
-        this.size++;
+        System.arraycopy(fArr, toIndex, fArr, fromIndex, this.size - toIndex);
+        this.size -= toIndex - fromIndex;
         this.modCount++;
     }
 
-    private void ensureIndexInRange(int i) {
-        if (i < 0 || i >= this.size) {
-            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(i));
-        }
-    }
-
-    private String makeOutOfBoundsExceptionMessage(int i) {
-        return new StringBuilder(35).append("Index:").append(i).append(", Size:").append(this.size).toString();
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public void add(int i, Float f) {
-        addFloat(i, f.floatValue());
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(Float f) {
-        addFloat(f.floatValue());
-        return true;
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection<? extends Float> collection) {
-        ensureIsMutable();
-        Internal.checkNotNull(collection);
-        if (collection instanceof FloatArrayList) {
-            FloatArrayList floatArrayList = (FloatArrayList) collection;
-            int i = floatArrayList.size;
-            if (i == 0) {
-                return false;
-            }
-            int i2 = this.size;
-            if (Integer.MAX_VALUE - i2 >= i) {
-                int i3 = i2 + i;
-                float[] fArr = this.array;
-                if (i3 > fArr.length) {
-                    this.array = Arrays.copyOf(fArr, i3);
-                }
-                System.arraycopy(floatArrayList.array, 0, this.array, this.size, floatArrayList.size);
-                this.size = i3;
-                this.modCount++;
-                return true;
-            }
-            throw new OutOfMemoryError();
-        }
-        return super.addAll(collection);
-    }
-
-    public void addFloat(float f) {
-        ensureIsMutable();
-        int i = this.size;
-        float[] fArr = this.array;
-        if (i == fArr.length) {
-            float[] fArr2 = new float[((i * 3) / 2) + 1];
-            System.arraycopy(fArr, 0, fArr2, 0, i);
-            this.array = fArr2;
-        }
-        float[] fArr3 = this.array;
-        int i2 = this.size;
-        this.size = i2 + 1;
-        fArr3[i2] = f;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (obj instanceof FloatArrayList) {
-            FloatArrayList floatArrayList = (FloatArrayList) obj;
-            if (this.size != floatArrayList.size) {
+        if (!(o instanceof FloatArrayList)) {
+            return super.equals(o);
+        }
+        FloatArrayList floatArrayList = (FloatArrayList) o;
+        if (this.size != floatArrayList.size) {
+            return false;
+        }
+        float[] fArr = floatArrayList.array;
+        for (int i = 0; i < this.size; i++) {
+            if (Float.floatToIntBits(this.array[i]) != Float.floatToIntBits(fArr[i])) {
                 return false;
             }
-            float[] fArr = floatArrayList.array;
-            for (int i = 0; i < this.size; i++) {
-                if (Float.floatToIntBits(this.array[i]) != Float.floatToIntBits(fArr[i])) {
-                    return false;
-                }
-            }
-            return true;
         }
-        return super.equals(obj);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public Float get(int i) {
-        return Float.valueOf(getFloat(i));
-    }
-
-    public float getFloat(int i) {
-        ensureIndexInRange(i);
-        return this.array[i];
+        return true;
     }
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
@@ -156,73 +70,160 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public int indexOf(Object obj) {
-        if (obj instanceof Float) {
-            float floatValue = ((Float) obj).floatValue();
-            int size = size();
-            for (int i = 0; i < size; i++) {
-                if (this.array[i] == floatValue) {
-                    return i;
-                }
-            }
-            return -1;
-        }
-        return -1;
-    }
-
     @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Float> mutableCopyWithCapacity2(int i) {
-        if (i >= this.size) {
-            return new FloatArrayList(Arrays.copyOf(this.array, i), this.size);
+    public Internal.ProtobufList<Float> mutableCopyWithCapacity2(int capacity) {
+        if (capacity < this.size) {
+            throw new IllegalArgumentException();
         }
-        throw new IllegalArgumentException();
+        return new FloatArrayList(Arrays.copyOf(this.array, capacity), this.size);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public Float get(int index) {
+        return Float.valueOf(getFloat(index));
+    }
+
+    public float getFloat(int index) {
+        ensureIndexInRange(index);
+        return this.array[index];
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public int size() {
+        return this.size;
     }
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public Float remove(int i) {
-        int i2;
+    public Float set(int index, Float element) {
+        return Float.valueOf(setFloat(index, element.floatValue()));
+    }
+
+    public float setFloat(int index, float element) {
         ensureIsMutable();
-        ensureIndexInRange(i);
+        ensureIndexInRange(index);
         float[] fArr = this.array;
-        float f = fArr[i];
-        if (i < this.size - 1) {
-            System.arraycopy(fArr, i + 1, fArr, i, (i2 - i) - 1);
+        float f = fArr[index];
+        fArr[index] = element;
+        return f;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean add(Float element) {
+        addFloat(element.floatValue());
+        return true;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    public void add(int index, Float element) {
+        addFloat(index, element.floatValue());
+    }
+
+    public void addFloat(float element) {
+        ensureIsMutable();
+        int i = this.size;
+        float[] fArr = this.array;
+        if (i == fArr.length) {
+            float[] fArr2 = new float[((i * 3) / 2) + 1];
+            System.arraycopy(fArr, 0, fArr2, 0, i);
+            this.array = fArr2;
+        }
+        float[] fArr3 = this.array;
+        int i2 = this.size;
+        this.size = i2 + 1;
+        fArr3[i2] = element;
+    }
+
+    private void addFloat(int index, float element) {
+        int i;
+        ensureIsMutable();
+        if (index < 0 || index > (i = this.size)) {
+            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(index));
+        }
+        float[] fArr = this.array;
+        if (i < fArr.length) {
+            System.arraycopy(fArr, index, fArr, index + 1, i - index);
+        } else {
+            float[] fArr2 = new float[((i * 3) / 2) + 1];
+            System.arraycopy(fArr, 0, fArr2, 0, index);
+            System.arraycopy(this.array, index, fArr2, index + 1, this.size - index);
+            this.array = fArr2;
+        }
+        this.array[index] = element;
+        this.size++;
+        this.modCount++;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection<? extends Float> collection) {
+        ensureIsMutable();
+        Internal.checkNotNull(collection);
+        if (!(collection instanceof FloatArrayList)) {
+            return super.addAll(collection);
+        }
+        FloatArrayList floatArrayList = (FloatArrayList) collection;
+        int i = floatArrayList.size;
+        if (i == 0) {
+            return false;
+        }
+        int i2 = this.size;
+        if (Integer.MAX_VALUE - i2 < i) {
+            throw new OutOfMemoryError();
+        }
+        int i3 = i2 + i;
+        float[] fArr = this.array;
+        if (i3 > fArr.length) {
+            this.array = Arrays.copyOf(fArr, i3);
+        }
+        System.arraycopy(floatArrayList.array, 0, this.array, this.size, floatArrayList.size);
+        this.size = i3;
+        this.modCount++;
+        return true;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean remove(Object o) {
+        ensureIsMutable();
+        for (int i = 0; i < this.size; i++) {
+            if (o.equals(Float.valueOf(this.array[i]))) {
+                float[] fArr = this.array;
+                System.arraycopy(fArr, i + 1, fArr, i, (this.size - i) - 1);
+                this.size--;
+                this.modCount++;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    public Float remove(int index) {
+        int i;
+        ensureIsMutable();
+        ensureIndexInRange(index);
+        float[] fArr = this.array;
+        float f = fArr[index];
+        if (index < this.size - 1) {
+            System.arraycopy(fArr, index + 1, fArr, index, (i - index) - 1);
         }
         this.size--;
         this.modCount++;
         return Float.valueOf(f);
     }
 
-    @Override // java.util.AbstractList
-    protected void removeRange(int i, int i2) {
-        ensureIsMutable();
-        if (i2 < i) {
-            throw new IndexOutOfBoundsException("toIndex < fromIndex");
+    private void ensureIndexInRange(int index) {
+        if (index < 0 || index >= this.size) {
+            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(index));
         }
-        float[] fArr = this.array;
-        System.arraycopy(fArr, i2, fArr, i, this.size - i2);
-        this.size -= i2 - i;
-        this.modCount++;
     }
 
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public Float set(int i, Float f) {
-        return Float.valueOf(setFloat(i, f.floatValue()));
-    }
-
-    public float setFloat(int i, float f) {
-        ensureIsMutable();
-        ensureIndexInRange(i);
-        float[] fArr = this.array;
-        float f2 = fArr[i];
-        fArr[i] = f;
-        return f2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public int size() {
-        return this.size;
+    private String makeOutOfBoundsExceptionMessage(int index) {
+        int i = this.size;
+        StringBuilder sb = new StringBuilder(35);
+        sb.append("Index:");
+        sb.append(index);
+        sb.append(", Size:");
+        sb.append(i);
+        return sb.toString();
     }
 }

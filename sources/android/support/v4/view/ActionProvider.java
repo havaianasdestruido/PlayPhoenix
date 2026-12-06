@@ -14,6 +14,7 @@ public abstract class ActionProvider {
 
     /* loaded from: classes.dex */
     public interface SubUiVisibilityListener {
+        void onSubUiVisibilityChanged(boolean z);
     }
 
     /* loaded from: classes.dex */
@@ -21,11 +22,21 @@ public abstract class ActionProvider {
         void onActionProviderVisibilityChanged(boolean z);
     }
 
+    public abstract View onCreateActionView();
+
     public ActionProvider(Context context) {
         this.mContext = context;
     }
 
-    public boolean hasSubMenu() {
+    public Context getContext() {
+        return this.mContext;
+    }
+
+    public View onCreateActionView(MenuItem menuItem) {
+        return onCreateActionView();
+    }
+
+    public boolean overridesItemVisibility() {
         return false;
     }
 
@@ -33,26 +44,28 @@ public abstract class ActionProvider {
         return true;
     }
 
-    public abstract View onCreateActionView();
-
-    public View onCreateActionView(MenuItem menuItem) {
-        return onCreateActionView();
+    public void refreshVisibility() {
+        if (this.mVisibilityListener != null && overridesItemVisibility()) {
+            this.mVisibilityListener.onActionProviderVisibilityChanged(isVisible());
+        }
     }
 
     public boolean onPerformDefaultAction() {
         return false;
     }
 
-    public void onPrepareSubMenu(SubMenu subMenu) {
-    }
-
-    public boolean overridesItemVisibility() {
+    public boolean hasSubMenu() {
         return false;
     }
 
-    public void reset() {
-        this.mVisibilityListener = null;
-        this.mSubUiVisibilityListener = null;
+    public void onPrepareSubMenu(SubMenu subMenu) {
+    }
+
+    public void subUiVisibilityChanged(boolean z) {
+        SubUiVisibilityListener subUiVisibilityListener = this.mSubUiVisibilityListener;
+        if (subUiVisibilityListener != null) {
+            subUiVisibilityListener.onSubUiVisibilityChanged(z);
+        }
     }
 
     public void setSubUiVisibilityListener(SubUiVisibilityListener subUiVisibilityListener) {
@@ -64,5 +77,10 @@ public abstract class ActionProvider {
             Log.w("ActionProvider(support)", "setVisibilityListener: Setting a new ActionProvider.VisibilityListener when one is already set. Are you reusing this " + getClass().getSimpleName() + " instance while it is still in use somewhere else?");
         }
         this.mVisibilityListener = visibilityListener;
+    }
+
+    public void reset() {
+        this.mVisibilityListener = null;
+        this.mSubUiVisibilityListener = null;
     }
 }

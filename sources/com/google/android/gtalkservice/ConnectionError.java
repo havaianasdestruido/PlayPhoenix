@@ -24,6 +24,10 @@ public final class ConnectionError implements Parcelable {
         this.mError = parcel.readInt();
     }
 
+    public final String toString() {
+        return toString(this.mError);
+    }
+
     public static final String toString(int i) {
         switch (i) {
             case 1:
@@ -51,16 +55,12 @@ public final class ConnectionError implements Parcelable {
     }
 
     @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        return toString(this.mError);
+    public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.mError);
     }
 
     @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.mError);
+    public int describeContents() {
+        return 0;
     }
 }

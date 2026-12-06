@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:id="@+id/videoPlayerWithAdPlayback" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:id="@+id/video_player_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.7">
+            <VideoView android:layout_gravity="center" android:id="@+id/videoPlayer" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/video_upsell_container" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="0.3">
+            <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/fragment_upsell_video"/>
+        </FrameLayout>
+    </LinearLayout>
+    <include android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/create_instant_mix"/>
+</FrameLayout>

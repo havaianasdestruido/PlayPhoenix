@@ -3,16 +3,16 @@ package com.google.android.play.layout;
 import java.util.ArrayList;
 import java.util.List;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PlayCardWindowLifecycleTracker {
     private static PlayCardWindowLifecycleTracker INSTANCE = new PlayCardWindowLifecycleTracker();
     private List<CardLifecycleListener> mListenerList = new ArrayList();
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface CardLifecycleListener {
-        void onCardAttachedToWindow(PlayCardViewBase playCardViewBase);
+        void onCardAttachedToWindow(PlayCardViewBase card);
 
-        void onCardDetachedFromWindow(PlayCardViewBase playCardViewBase);
+        void onCardDetachedFromWindow(PlayCardViewBase card);
     }
 
     private PlayCardWindowLifecycleTracker() {
@@ -23,24 +23,16 @@ public class PlayCardWindowLifecycleTracker {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void cardAttachedToWindow(PlayCardViewBase playCardViewBase) {
-        int size = this.mListenerList.size();
-        while (true) {
-            size--;
-            if (size >= 0) {
-                this.mListenerList.get(size).onCardAttachedToWindow(playCardViewBase);
-            }
+    public synchronized void cardAttachedToWindow(PlayCardViewBase card) {
+        for (int size = this.mListenerList.size() - 1; size >= 0; size--) {
+            this.mListenerList.get(size).onCardAttachedToWindow(card);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void cardDetachedFromWindow(PlayCardViewBase playCardViewBase) {
-        int size = this.mListenerList.size();
-        while (true) {
-            size--;
-            if (size >= 0) {
-                this.mListenerList.get(size).onCardDetachedFromWindow(playCardViewBase);
-            }
+    public synchronized void cardDetachedFromWindow(PlayCardViewBase card) {
+        for (int size = this.mListenerList.size() - 1; size >= 0; size--) {
+            this.mListenerList.get(size).onCardDetachedFromWindow(card);
         }
     }
 }

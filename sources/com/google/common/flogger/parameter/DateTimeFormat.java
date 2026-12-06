@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public enum DateTimeFormat {
     TIME_HOUR_OF_DAY_PADDED('H'),
     TIME_HOUR_OF_DAY('k'),
@@ -47,18 +47,21 @@ public enum DateTimeFormat {
         for (DateTimeFormat dateTimeFormat : values()) {
             if (hashMap.put(Character.valueOf(dateTimeFormat.formatChar), dateTimeFormat) != null) {
                 String valueOf = String.valueOf(dateTimeFormat);
-                throw new IllegalStateException(new StringBuilder(String.valueOf(valueOf).length() + 28).append("duplicate format character: ").append(valueOf).toString());
+                StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 28);
+                sb.append("duplicate format character: ");
+                sb.append(valueOf);
+                throw new IllegalStateException(sb.toString());
             }
         }
         MAP = Collections.unmodifiableMap(hashMap);
     }
 
-    DateTimeFormat(char c) {
-        this.formatChar = c;
-    }
-
     public static final DateTimeFormat of(char c) {
         return MAP.get(Character.valueOf(c));
+    }
+
+    DateTimeFormat(char formatChar) {
+        this.formatChar = formatChar;
     }
 
     public char getChar() {

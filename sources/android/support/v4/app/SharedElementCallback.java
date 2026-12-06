@@ -28,29 +28,16 @@ public abstract class SharedElementCallback {
         void onSharedElementsReady();
     }
 
-    private static Bitmap createDrawableBitmap(Drawable drawable) {
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        if (intrinsicWidth <= 0 || intrinsicHeight <= 0) {
-            return null;
-        }
-        float min = Math.min(1.0f, 1048576.0f / (intrinsicWidth * intrinsicHeight));
-        if ((drawable instanceof BitmapDrawable) && min == 1.0f) {
-            return ((BitmapDrawable) drawable).getBitmap();
-        }
-        int i = (int) (intrinsicWidth * min);
-        int i2 = (int) (intrinsicHeight * min);
-        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        Rect bounds = drawable.getBounds();
-        int i3 = bounds.left;
-        int i4 = bounds.top;
-        int i5 = bounds.right;
-        int i6 = bounds.bottom;
-        drawable.setBounds(0, 0, i, i2);
-        drawable.draw(canvas);
-        drawable.setBounds(i3, i4, i5, i6);
-        return createBitmap;
+    public void onSharedElementStart(List<String> list, List<View> list2, List<View> list3) {
+    }
+
+    public void onSharedElementEnd(List<String> list, List<View> list2, List<View> list3) {
+    }
+
+    public void onRejectSharedElements(List<View> list) {
+    }
+
+    public void onMapSharedElements(List<String> list, Map<String, View> map) {
     }
 
     public Parcelable onCaptureSharedElementSnapshot(View view, Matrix matrix, RectF rectF) {
@@ -92,15 +79,39 @@ public abstract class SharedElementCallback {
         return createBitmap;
     }
 
+    private static Bitmap createDrawableBitmap(Drawable drawable) {
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        if (intrinsicWidth <= 0 || intrinsicHeight <= 0) {
+            return null;
+        }
+        float min = Math.min(1.0f, 1048576.0f / (intrinsicWidth * intrinsicHeight));
+        if ((drawable instanceof BitmapDrawable) && min == 1.0f) {
+            return ((BitmapDrawable) drawable).getBitmap();
+        }
+        int i = (int) (intrinsicWidth * min);
+        int i2 = (int) (intrinsicHeight * min);
+        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        Rect bounds = drawable.getBounds();
+        int i3 = bounds.left;
+        int i4 = bounds.top;
+        int i5 = bounds.right;
+        int i6 = bounds.bottom;
+        drawable.setBounds(0, 0, i, i2);
+        drawable.draw(canvas);
+        drawable.setBounds(i3, i4, i5, i6);
+        return createBitmap;
+    }
+
     public View onCreateSnapshotView(Context context, Parcelable parcelable) {
-        ImageView imageView = null;
         if (parcelable instanceof Bundle) {
             Bundle bundle = (Bundle) parcelable;
             Bitmap bitmap = (Bitmap) bundle.getParcelable(BUNDLE_SNAPSHOT_BITMAP);
             if (bitmap == null) {
                 return null;
             }
-            imageView = new ImageView(context);
+            ImageView imageView = new ImageView(context);
             imageView.setImageBitmap(bitmap);
             imageView.setScaleType(ImageView.ScaleType.valueOf(bundle.getString(BUNDLE_SNAPSHOT_IMAGE_SCALETYPE)));
             if (imageView.getScaleType() == ImageView.ScaleType.MATRIX) {
@@ -110,24 +121,14 @@ public abstract class SharedElementCallback {
                 imageView.setImageMatrix(matrix);
                 return imageView;
             }
+            return imageView;
         } else if (parcelable instanceof Bitmap) {
             ImageView imageView2 = new ImageView(context);
             imageView2.setImageBitmap((Bitmap) parcelable);
             return imageView2;
+        } else {
+            return null;
         }
-        return imageView;
-    }
-
-    public void onMapSharedElements(List<String> list, Map<String, View> map) {
-    }
-
-    public void onRejectSharedElements(List<View> list) {
-    }
-
-    public void onSharedElementEnd(List<String> list, List<View> list2, List<View> list3) {
-    }
-
-    public void onSharedElementStart(List<String> list, List<View> list2, List<View> list3) {
     }
 
     public void onSharedElementsArrived(List<String> list, List<View> list2, OnSharedElementsReadyListener onSharedElementsReadyListener) {

@@ -14,147 +14,33 @@ import org.xmlpull.v1.XmlPullParserException;
 
 /* loaded from: classes.dex */
 public class AnimationUtilsCompat {
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00cb, code lost:
-        return r1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private static android.view.animation.Interpolator createInterpolatorFromXml(android.content.Context r4, org.xmlpull.v1.XmlPullParser r5) {
-        /*
-            int r0 = r5.getDepth()
-            r1 = 0
-        L5:
-            int r2 = r5.next()
-            r3 = 3
-            if (r2 != r3) goto L12
-            int r3 = r5.getDepth()
-            if (r3 <= r0) goto Lcb
-        L12:
-            r3 = 1
-            if (r2 == r3) goto Lcb
-            r3 = 2
-            if (r2 != r3) goto L5
-            android.util.AttributeSet r1 = android.util.Xml.asAttributeSet(r5)
-            java.lang.String r2 = r5.getName()
-            java.lang.String r3 = "linearInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L2e
-            android.view.animation.LinearInterpolator r1 = new android.view.animation.LinearInterpolator
-            r1.<init>()
-            goto L5
-        L2e:
-            java.lang.String r3 = "accelerateInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L3d
-            android.view.animation.AccelerateInterpolator r2 = new android.view.animation.AccelerateInterpolator
-            r2.<init>(r4, r1)
-        L3b:
-            r1 = r2
-            goto L5
-        L3d:
-            java.lang.String r3 = "decelerateInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L4b
-            android.view.animation.DecelerateInterpolator r2 = new android.view.animation.DecelerateInterpolator
-            r2.<init>(r4, r1)
-            goto L3b
-        L4b:
-            java.lang.String r3 = "accelerateDecelerateInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L59
-            android.view.animation.AccelerateDecelerateInterpolator r1 = new android.view.animation.AccelerateDecelerateInterpolator
-            r1.<init>()
-            goto L5
-        L59:
-            java.lang.String r3 = "cycleInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L67
-            android.view.animation.CycleInterpolator r2 = new android.view.animation.CycleInterpolator
-            r2.<init>(r4, r1)
-            goto L3b
-        L67:
-            java.lang.String r3 = "anticipateInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L75
-            android.view.animation.AnticipateInterpolator r2 = new android.view.animation.AnticipateInterpolator
-            r2.<init>(r4, r1)
-            goto L3b
-        L75:
-            java.lang.String r3 = "overshootInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L83
-            android.view.animation.OvershootInterpolator r2 = new android.view.animation.OvershootInterpolator
-            r2.<init>(r4, r1)
-            goto L3b
-        L83:
-            java.lang.String r3 = "anticipateOvershootInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L91
-            android.view.animation.AnticipateOvershootInterpolator r2 = new android.view.animation.AnticipateOvershootInterpolator
-            r2.<init>(r4, r1)
-            goto L3b
-        L91:
-            java.lang.String r3 = "bounceInterpolator"
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto La0
-            android.view.animation.BounceInterpolator r1 = new android.view.animation.BounceInterpolator
-            r1.<init>()
-            goto L5
-        La0:
-            java.lang.String r3 = "pathInterpolator"
-            boolean r2 = r2.equals(r3)
-            if (r2 == 0) goto Lae
-            androidx.vectordrawable.graphics.drawable.PathInterpolatorCompat r2 = new androidx.vectordrawable.graphics.drawable.PathInterpolatorCompat
-            r2.<init>(r4, r1, r5)
-            goto L3b
-        Lae:
-            java.lang.RuntimeException r4 = new java.lang.RuntimeException
-            java.lang.StringBuilder r0 = new java.lang.StringBuilder
-            r0.<init>()
-            java.lang.String r1 = "Unknown interpolator name: "
-            java.lang.StringBuilder r0 = r0.append(r1)
-            java.lang.String r5 = r5.getName()
-            java.lang.StringBuilder r5 = r0.append(r5)
-            java.lang.String r5 = r5.toString()
-            r4.<init>(r5)
-            throw r4
-        Lcb:
-            return r1
-        */
-        throw new UnsupportedOperationException("Method not decompiled: androidx.vectordrawable.graphics.drawable.AnimationUtilsCompat.createInterpolatorFromXml(android.content.Context, org.xmlpull.v1.XmlPullParser):android.view.animation.Interpolator");
-    }
-
-    public static Interpolator loadInterpolator(Context context, int i) {
+    public static Interpolator loadInterpolator(Context context, int i) throws Resources.NotFoundException {
         if (Build.VERSION.SDK_INT >= 21) {
             return AnimationUtils.loadInterpolator(context, i);
         }
         XmlResourceParser xmlResourceParser = null;
         try {
             try {
-                try {
-                    if (i == 17563663) {
-                        return new FastOutLinearInInterpolator();
-                    }
-                    if (i == 17563661) {
-                        return new FastOutSlowInInterpolator();
-                    }
-                    if (i == 17563662) {
-                        return new LinearOutSlowInInterpolator();
-                    }
-                    XmlResourceParser animation = context.getResources().getAnimation(i);
-                    Interpolator createInterpolatorFromXml = createInterpolatorFromXml(context, animation);
-                    if (animation != null) {
-                        animation.close();
-                    }
-                    return createInterpolatorFromXml;
-                } catch (XmlPullParserException e) {
-                    Resources.NotFoundException notFoundException = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(i));
-                    notFoundException.initCause(e);
-                    throw notFoundException;
+                if (i == 17563663) {
+                    return new FastOutLinearInInterpolator();
                 }
-            } catch (IOException e2) {
+                if (i == 17563661) {
+                    return new FastOutSlowInInterpolator();
+                }
+                if (i == 17563662) {
+                    return new LinearOutSlowInInterpolator();
+                }
+                XmlResourceParser animation = context.getResources().getAnimation(i);
+                Interpolator createInterpolatorFromXml = createInterpolatorFromXml(context, context.getResources(), context.getTheme(), animation);
+                if (animation != null) {
+                    animation.close();
+                }
+                return createInterpolatorFromXml;
+            } catch (IOException e) {
+                Resources.NotFoundException notFoundException = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(i));
+                notFoundException.initCause(e);
+                throw notFoundException;
+            } catch (XmlPullParserException e2) {
                 Resources.NotFoundException notFoundException2 = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(i));
                 notFoundException2.initCause(e2);
                 throw notFoundException2;
@@ -165,5 +51,125 @@ public class AnimationUtilsCompat {
             }
             throw th;
         }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00d4, code lost:
+        return r4;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    private static android.view.animation.Interpolator createInterpolatorFromXml(android.content.Context r2, android.content.res.Resources r3, android.content.res.Resources.Theme r4, org.xmlpull.v1.XmlPullParser r5) throws org.xmlpull.v1.XmlPullParserException, java.io.IOException {
+        /*
+            int r3 = r5.getDepth()
+            r4 = 0
+        L6:
+            int r0 = r5.next()
+            r1 = 3
+            if (r0 != r1) goto L13
+            int r1 = r5.getDepth()
+            if (r1 <= r3) goto Ld4
+        L13:
+            r1 = 1
+            if (r0 == r1) goto Ld4
+            r1 = 2
+            if (r0 == r1) goto L1a
+            goto L6
+        L1a:
+            android.util.AttributeSet r4 = android.util.Xml.asAttributeSet(r5)
+            java.lang.String r0 = r5.getName()
+            java.lang.String r1 = "linearInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L31
+            android.view.animation.LinearInterpolator r4 = new android.view.animation.LinearInterpolator
+            r4.<init>()
+            goto Lb7
+        L31:
+            java.lang.String r1 = "accelerateInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L41
+            android.view.animation.AccelerateInterpolator r0 = new android.view.animation.AccelerateInterpolator
+            r0.<init>(r2, r4)
+            r4 = r0
+            goto Lb7
+        L41:
+            java.lang.String r1 = "decelerateInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L51
+            android.view.animation.DecelerateInterpolator r0 = new android.view.animation.DecelerateInterpolator
+            r0.<init>(r2, r4)
+            r4 = r0
+            goto Lb7
+        L51:
+            java.lang.String r1 = "accelerateDecelerateInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L5f
+            android.view.animation.AccelerateDecelerateInterpolator r4 = new android.view.animation.AccelerateDecelerateInterpolator
+            r4.<init>()
+            goto Lb7
+        L5f:
+            java.lang.String r1 = "cycleInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L6e
+            android.view.animation.CycleInterpolator r0 = new android.view.animation.CycleInterpolator
+            r0.<init>(r2, r4)
+            r4 = r0
+            goto Lb7
+        L6e:
+            java.lang.String r1 = "anticipateInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L7d
+            android.view.animation.AnticipateInterpolator r0 = new android.view.animation.AnticipateInterpolator
+            r0.<init>(r2, r4)
+            r4 = r0
+            goto Lb7
+        L7d:
+            java.lang.String r1 = "overshootInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L8c
+            android.view.animation.OvershootInterpolator r0 = new android.view.animation.OvershootInterpolator
+            r0.<init>(r2, r4)
+            r4 = r0
+            goto Lb7
+        L8c:
+            java.lang.String r1 = "anticipateOvershootInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L9b
+            android.view.animation.AnticipateOvershootInterpolator r0 = new android.view.animation.AnticipateOvershootInterpolator
+            r0.<init>(r2, r4)
+            r4 = r0
+            goto Lb7
+        L9b:
+            java.lang.String r1 = "bounceInterpolator"
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto La9
+            android.view.animation.BounceInterpolator r4 = new android.view.animation.BounceInterpolator
+            r4.<init>()
+            goto Lb7
+        La9:
+            java.lang.String r1 = "pathInterpolator"
+            boolean r0 = r0.equals(r1)
+            if (r0 == 0) goto Lb9
+            androidx.vectordrawable.graphics.drawable.PathInterpolatorCompat r0 = new androidx.vectordrawable.graphics.drawable.PathInterpolatorCompat
+            r0.<init>(r2, r4, r5)
+            r4 = r0
+        Lb7:
+            goto L6
+        Lb9:
+            java.lang.RuntimeException r2 = new java.lang.RuntimeException
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder
+            r3.<init>()
+            java.lang.String r4 = "Unknown interpolator name: "
+            r3.append(r4)
+            java.lang.String r4 = r5.getName()
+            r3.append(r4)
+            java.lang.String r3 = r3.toString()
+            r2.<init>(r3)
+            throw r2
+        Ld4:
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.vectordrawable.graphics.drawable.AnimationUtilsCompat.createInterpolatorFromXml(android.content.Context, android.content.res.Resources, android.content.res.Resources$Theme, org.xmlpull.v1.XmlPullParser):android.view.animation.Interpolator");
     }
 }

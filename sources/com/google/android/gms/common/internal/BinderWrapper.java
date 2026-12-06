@@ -7,22 +7,32 @@ import android.os.Parcelable;
 /* loaded from: classes.dex */
 public final class BinderWrapper implements Parcelable {
     public static final Parcelable.Creator<BinderWrapper> CREATOR = new Parcelable.Creator<BinderWrapper>() { // from class: com.google.android.gms.common.internal.BinderWrapper.1
-        /* JADX WARN: Can't rename method to resolve collision */
         @Override // android.os.Parcelable.Creator
+        /* renamed from: zzdt */
         public BinderWrapper createFromParcel(Parcel parcel) {
             return new BinderWrapper(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
         @Override // android.os.Parcelable.Creator
+        /* renamed from: zzfX */
         public BinderWrapper[] newArray(int i) {
             return new BinderWrapper[i];
         }
     };
-    private IBinder mBinder;
+    private IBinder zzsA;
+
+    public BinderWrapper() {
+        this.zzsA = null;
+    }
+
+    public BinderWrapper(IBinder iBinder) {
+        this.zzsA = null;
+        this.zzsA = iBinder;
+    }
 
     private BinderWrapper(Parcel parcel) {
-        this.mBinder = parcel.readStrongBinder();
+        this.zzsA = null;
+        this.zzsA = parcel.readStrongBinder();
     }
 
     @Override // android.os.Parcelable
@@ -32,6 +42,6 @@ public final class BinderWrapper implements Parcelable {
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.mBinder);
+        parcel.writeStrongBinder(this.zzsA);
     }
 }

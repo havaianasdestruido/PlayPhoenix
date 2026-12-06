@@ -2,7 +2,7 @@ package android.support.v4.view;
 
 import android.os.Build;
 import android.os.Bundle;
-import android.support.compat.R$id;
+import android.support.compat.R;
 import android.support.v4.view.accessibility.AccessibilityNodeInfoCompat;
 import android.support.v4.view.accessibility.AccessibilityNodeProviderCompat;
 import android.text.style.ClickableSpan;
@@ -24,7 +24,7 @@ public class AccessibilityDelegateCompat {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
-    public final class AccessibilityDelegateAdapter extends View.AccessibilityDelegate {
+    public static final class AccessibilityDelegateAdapter extends View.AccessibilityDelegate {
         final AccessibilityDelegateCompat mCompat;
 
         AccessibilityDelegateAdapter(AccessibilityDelegateCompat accessibilityDelegateCompat) {
@@ -34,15 +34,6 @@ public class AccessibilityDelegateCompat {
         @Override // android.view.View.AccessibilityDelegate
         public boolean dispatchPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             return this.mCompat.dispatchPopulateAccessibilityEvent(view, accessibilityEvent);
-        }
-
-        @Override // android.view.View.AccessibilityDelegate
-        public AccessibilityNodeProvider getAccessibilityNodeProvider(View view) {
-            AccessibilityNodeProviderCompat accessibilityNodeProvider = this.mCompat.getAccessibilityNodeProvider(view);
-            if (accessibilityNodeProvider != null) {
-                return (AccessibilityNodeProvider) accessibilityNodeProvider.getProvider();
-            }
-            return null;
         }
 
         @Override // android.view.View.AccessibilityDelegate
@@ -56,7 +47,6 @@ public class AccessibilityDelegateCompat {
             wrap.setScreenReaderFocusable(ViewCompat.isScreenReaderFocusable(view));
             wrap.setHeading(ViewCompat.isAccessibilityHeading(view));
             wrap.setPaneTitle(ViewCompat.getAccessibilityPaneTitle(view));
-            wrap.setStateDescription(ViewCompat.getStateDescription(view));
             this.mCompat.onInitializeAccessibilityNodeInfo(view, wrap);
             wrap.addSpansToExtras(accessibilityNodeInfo.getText(), view);
             List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> actionList = AccessibilityDelegateCompat.getActionList(view);
@@ -76,11 +66,6 @@ public class AccessibilityDelegateCompat {
         }
 
         @Override // android.view.View.AccessibilityDelegate
-        public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-            return this.mCompat.performAccessibilityAction(view, i, bundle);
-        }
-
-        @Override // android.view.View.AccessibilityDelegate
         public void sendAccessibilityEvent(View view, int i) {
             this.mCompat.sendAccessibilityEvent(view, i);
         }
@@ -88,6 +73,20 @@ public class AccessibilityDelegateCompat {
         @Override // android.view.View.AccessibilityDelegate
         public void sendAccessibilityEventUnchecked(View view, AccessibilityEvent accessibilityEvent) {
             this.mCompat.sendAccessibilityEventUnchecked(view, accessibilityEvent);
+        }
+
+        @Override // android.view.View.AccessibilityDelegate
+        public AccessibilityNodeProvider getAccessibilityNodeProvider(View view) {
+            AccessibilityNodeProviderCompat accessibilityNodeProvider = this.mCompat.getAccessibilityNodeProvider(view);
+            if (accessibilityNodeProvider != null) {
+                return (AccessibilityNodeProvider) accessibilityNodeProvider.getProvider();
+            }
+            return null;
+        }
+
+        @Override // android.view.View.AccessibilityDelegate
+        public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+            return this.mCompat.performAccessibilityAction(view, i, bundle);
         }
     }
 
@@ -100,9 +99,84 @@ public class AccessibilityDelegateCompat {
         this.mBridge = new AccessibilityDelegateAdapter(this);
     }
 
-    static List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> getActionList(View view) {
-        List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> list = (List) view.getTag(R$id.tag_accessibility_actions);
-        return list == null ? Collections.emptyList() : list;
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public View.AccessibilityDelegate getBridge() {
+        return this.mBridge;
+    }
+
+    public void sendAccessibilityEvent(View view, int i) {
+        this.mOriginalDelegate.sendAccessibilityEvent(view, i);
+    }
+
+    public void sendAccessibilityEventUnchecked(View view, AccessibilityEvent accessibilityEvent) {
+        this.mOriginalDelegate.sendAccessibilityEventUnchecked(view, accessibilityEvent);
+    }
+
+    public boolean dispatchPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        return this.mOriginalDelegate.dispatchPopulateAccessibilityEvent(view, accessibilityEvent);
+    }
+
+    public void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        this.mOriginalDelegate.onPopulateAccessibilityEvent(view, accessibilityEvent);
+    }
+
+    public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        this.mOriginalDelegate.onInitializeAccessibilityEvent(view, accessibilityEvent);
+    }
+
+    public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
+        this.mOriginalDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat.unwrap());
+    }
+
+    public boolean onRequestSendAccessibilityEvent(ViewGroup viewGroup, View view, AccessibilityEvent accessibilityEvent) {
+        return this.mOriginalDelegate.onRequestSendAccessibilityEvent(viewGroup, view, accessibilityEvent);
+    }
+
+    public AccessibilityNodeProviderCompat getAccessibilityNodeProvider(View view) {
+        AccessibilityNodeProvider accessibilityNodeProvider;
+        if (Build.VERSION.SDK_INT >= 16 && (accessibilityNodeProvider = this.mOriginalDelegate.getAccessibilityNodeProvider(view)) != null) {
+            return new AccessibilityNodeProviderCompat(accessibilityNodeProvider);
+        }
+        return null;
+    }
+
+    public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
+        List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> actionList = getActionList(view);
+        boolean z = false;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= actionList.size()) {
+                break;
+            }
+            AccessibilityNodeInfoCompat.AccessibilityActionCompat accessibilityActionCompat = actionList.get(i2);
+            if (accessibilityActionCompat.getId() != i) {
+                i2++;
+            } else {
+                z = accessibilityActionCompat.perform(view, bundle);
+                break;
+            }
+        }
+        if (!z && Build.VERSION.SDK_INT >= 16) {
+            z = this.mOriginalDelegate.performAccessibilityAction(view, i, bundle);
+        }
+        if (!z && i == R.id.accessibility_action_clickable_span) {
+            return performClickableSpanAction(bundle.getInt("ACCESSIBILITY_CLICKABLE_SPAN_ID", -1), view);
+        }
+        return z;
+    }
+
+    private boolean performClickableSpanAction(int i, View view) {
+        WeakReference weakReference;
+        SparseArray sparseArray = (SparseArray) view.getTag(R.id.tag_accessibility_clickable_spans);
+        if (sparseArray != null && (weakReference = (WeakReference) sparseArray.get(i)) != null) {
+            ClickableSpan clickableSpan = (ClickableSpan) weakReference.get();
+            if (isSpanStillValid(clickableSpan, view)) {
+                clickableSpan.onClick(view);
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
     private boolean isSpanStillValid(ClickableSpan clickableSpan, View view) {
@@ -117,79 +191,8 @@ public class AccessibilityDelegateCompat {
         return false;
     }
 
-    private boolean performClickableSpanAction(int i, View view) {
-        WeakReference weakReference;
-        SparseArray sparseArray = (SparseArray) view.getTag(R$id.tag_accessibility_clickable_spans);
-        if (sparseArray == null || (weakReference = (WeakReference) sparseArray.get(i)) == null) {
-            return false;
-        }
-        ClickableSpan clickableSpan = (ClickableSpan) weakReference.get();
-        if (isSpanStillValid(clickableSpan, view)) {
-            clickableSpan.onClick(view);
-            return true;
-        }
-        return false;
-    }
-
-    public boolean dispatchPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
-        return this.mOriginalDelegate.dispatchPopulateAccessibilityEvent(view, accessibilityEvent);
-    }
-
-    public AccessibilityNodeProviderCompat getAccessibilityNodeProvider(View view) {
-        AccessibilityNodeProvider accessibilityNodeProvider;
-        if (Build.VERSION.SDK_INT < 16 || (accessibilityNodeProvider = this.mOriginalDelegate.getAccessibilityNodeProvider(view)) == null) {
-            return null;
-        }
-        return new AccessibilityNodeProviderCompat(accessibilityNodeProvider);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View.AccessibilityDelegate getBridge() {
-        return this.mBridge;
-    }
-
-    public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
-        this.mOriginalDelegate.onInitializeAccessibilityEvent(view, accessibilityEvent);
-    }
-
-    public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
-        this.mOriginalDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat.unwrap());
-    }
-
-    public void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
-        this.mOriginalDelegate.onPopulateAccessibilityEvent(view, accessibilityEvent);
-    }
-
-    public boolean onRequestSendAccessibilityEvent(ViewGroup viewGroup, View view, AccessibilityEvent accessibilityEvent) {
-        return this.mOriginalDelegate.onRequestSendAccessibilityEvent(viewGroup, view, accessibilityEvent);
-    }
-
-    public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-        List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> actionList = getActionList(view);
-        boolean z = false;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= actionList.size()) {
-                break;
-            }
-            AccessibilityNodeInfoCompat.AccessibilityActionCompat accessibilityActionCompat = actionList.get(i2);
-            if (accessibilityActionCompat.getId() == i) {
-                z = accessibilityActionCompat.perform(view, bundle);
-                break;
-            }
-            i2++;
-        }
-        if (!z && Build.VERSION.SDK_INT >= 16) {
-            z = this.mOriginalDelegate.performAccessibilityAction(view, i, bundle);
-        }
-        return (z || i != R$id.accessibility_action_clickable_span) ? z : performClickableSpanAction(bundle.getInt("ACCESSIBILITY_CLICKABLE_SPAN_ID", -1), view);
-    }
-
-    public void sendAccessibilityEvent(View view, int i) {
-        this.mOriginalDelegate.sendAccessibilityEvent(view, i);
-    }
-
-    public void sendAccessibilityEventUnchecked(View view, AccessibilityEvent accessibilityEvent) {
-        this.mOriginalDelegate.sendAccessibilityEventUnchecked(view, accessibilityEvent);
+    static List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> getActionList(View view) {
+        List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> list = (List) view.getTag(R.id.tag_accessibility_actions);
+        return list == null ? Collections.emptyList() : list;
     }
 }

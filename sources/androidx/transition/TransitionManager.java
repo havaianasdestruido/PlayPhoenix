@@ -1,12 +1,13 @@
 package androidx.transition;
 
+import android.support.v4.util.ArrayMap;
 import android.support.v4.view.ViewCompat;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import androidx.collection.ArrayMap;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /* loaded from: classes.dex */
 public class TransitionManager {
@@ -14,9 +15,28 @@ public class TransitionManager {
     private static ThreadLocal<WeakReference<ArrayMap<ViewGroup, ArrayList<Transition>>>> sRunningTransitions = new ThreadLocal<>();
     static ArrayList<ViewGroup> sPendingTransitions = new ArrayList<>();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
+    static ArrayMap<ViewGroup, ArrayList<Transition>> getRunningTransitions() {
+        ArrayMap<ViewGroup, ArrayList<Transition>> arrayMap;
+        WeakReference<ArrayMap<ViewGroup, ArrayList<Transition>>> weakReference = sRunningTransitions.get();
+        if (weakReference != null && (arrayMap = weakReference.get()) != null) {
+            return arrayMap;
+        }
+        ArrayMap<ViewGroup, ArrayList<Transition>> arrayMap2 = new ArrayMap<>();
+        sRunningTransitions.set(new WeakReference<>(arrayMap2));
+        return arrayMap2;
+    }
+
+    private static void sceneChangeRunTransition(ViewGroup viewGroup, Transition transition) {
+        if (transition != null && viewGroup != null) {
+            MultiListener multiListener = new MultiListener(transition, viewGroup);
+            viewGroup.addOnAttachStateChangeListener(multiListener);
+            viewGroup.getViewTreeObserver().addOnPreDrawListener(multiListener);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
-    public class MultiListener implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public static class MultiListener implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
         ViewGroup mSceneRoot;
         Transition mTransition;
 
@@ -28,6 +48,24 @@ public class TransitionManager {
         private void removeListeners() {
             this.mSceneRoot.getViewTreeObserver().removeOnPreDrawListener(this);
             this.mSceneRoot.removeOnAttachStateChangeListener(this);
+        }
+
+        @Override // android.view.View.OnAttachStateChangeListener
+        public void onViewAttachedToWindow(View view) {
+        }
+
+        @Override // android.view.View.OnAttachStateChangeListener
+        public void onViewDetachedFromWindow(View view) {
+            removeListeners();
+            TransitionManager.sPendingTransitions.remove(this.mSceneRoot);
+            ArrayList<Transition> arrayList = TransitionManager.getRunningTransitions().get(this.mSceneRoot);
+            if (arrayList != null && arrayList.size() > 0) {
+                Iterator<Transition> it = arrayList.iterator();
+                while (it.hasNext()) {
+                    it.next().resume(this.mSceneRoot);
+                }
+            }
+            this.mTransition.clearValues(true);
         }
 
         @Override // android.view.ViewTreeObserver.OnPreDrawListener
@@ -53,9 +91,9 @@ public class TransitionManager {
                 });
                 this.mTransition.captureValues(this.mSceneRoot, false);
                 if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    for (int i = 0; i < size; i++) {
-                        ((Transition) arrayList2.get(i)).resume(this.mSceneRoot);
+                    Iterator it = arrayList2.iterator();
+                    while (it.hasNext()) {
+                        ((Transition) it.next()).resume(this.mSceneRoot);
                     }
                 }
                 this.mTransition.playTransition(this.mSceneRoot);
@@ -63,66 +101,14 @@ public class TransitionManager {
             }
             return true;
         }
-
-        @Override // android.view.View.OnAttachStateChangeListener
-        public void onViewAttachedToWindow(View view) {
-        }
-
-        @Override // android.view.View.OnAttachStateChangeListener
-        public void onViewDetachedFromWindow(View view) {
-            removeListeners();
-            TransitionManager.sPendingTransitions.remove(this.mSceneRoot);
-            ArrayList<Transition> arrayList = TransitionManager.getRunningTransitions().get(this.mSceneRoot);
-            if (arrayList != null && arrayList.size() > 0) {
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    arrayList.get(i).resume(this.mSceneRoot);
-                }
-            }
-            this.mTransition.clearValues(true);
-        }
-    }
-
-    public static void beginDelayedTransition(ViewGroup viewGroup, Transition transition) {
-        if (sPendingTransitions.contains(viewGroup) || !ViewCompat.isLaidOut(viewGroup)) {
-            return;
-        }
-        sPendingTransitions.add(viewGroup);
-        if (transition == null) {
-            transition = sDefaultTransition;
-        }
-        Transition mo4clone = transition.mo4clone();
-        sceneChangeSetup(viewGroup, mo4clone);
-        Scene.setCurrentScene(viewGroup, null);
-        sceneChangeRunTransition(viewGroup, mo4clone);
-    }
-
-    static ArrayMap<ViewGroup, ArrayList<Transition>> getRunningTransitions() {
-        ArrayMap<ViewGroup, ArrayList<Transition>> arrayMap;
-        WeakReference<ArrayMap<ViewGroup, ArrayList<Transition>>> weakReference = sRunningTransitions.get();
-        if (weakReference == null || (arrayMap = weakReference.get()) == null) {
-            ArrayMap<ViewGroup, ArrayList<Transition>> arrayMap2 = new ArrayMap<>();
-            sRunningTransitions.set(new WeakReference<>(arrayMap2));
-            return arrayMap2;
-        }
-        return arrayMap;
-    }
-
-    private static void sceneChangeRunTransition(ViewGroup viewGroup, Transition transition) {
-        if (transition == null || viewGroup == null) {
-            return;
-        }
-        MultiListener multiListener = new MultiListener(transition, viewGroup);
-        viewGroup.addOnAttachStateChangeListener(multiListener);
-        viewGroup.getViewTreeObserver().addOnPreDrawListener(multiListener);
     }
 
     private static void sceneChangeSetup(ViewGroup viewGroup, Transition transition) {
         ArrayList<Transition> arrayList = getRunningTransitions().get(viewGroup);
         if (arrayList != null && arrayList.size() > 0) {
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                arrayList.get(i).pause(viewGroup);
+            Iterator<Transition> it = arrayList.iterator();
+            while (it.hasNext()) {
+                it.next().pause(viewGroup);
             }
         }
         if (transition != null) {
@@ -131,6 +117,19 @@ public class TransitionManager {
         Scene currentScene = Scene.getCurrentScene(viewGroup);
         if (currentScene != null) {
             currentScene.exit();
+        }
+    }
+
+    public static void beginDelayedTransition(ViewGroup viewGroup, Transition transition) {
+        if (!sPendingTransitions.contains(viewGroup) && ViewCompat.isLaidOut(viewGroup)) {
+            sPendingTransitions.add(viewGroup);
+            if (transition == null) {
+                transition = sDefaultTransition;
+            }
+            Transition mo4clone = transition.mo4clone();
+            sceneChangeSetup(viewGroup, mo4clone);
+            Scene.setCurrentScene(viewGroup, null);
+            sceneChangeRunTransition(viewGroup, mo4clone);
         }
     }
 }

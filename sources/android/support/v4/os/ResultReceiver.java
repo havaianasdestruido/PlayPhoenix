@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.os.RemoteException;
 import android.support.v4.os.IResultReceiver;
 
 /* loaded from: classes.dex */
@@ -26,21 +27,6 @@ public class ResultReceiver implements Parcelable {
     final Handler mHandler = null;
 
     /* loaded from: classes.dex */
-    class MyResultReceiver extends IResultReceiver.Stub {
-        MyResultReceiver() {
-        }
-
-        @Override // android.support.v4.os.IResultReceiver
-        public void send(int i, Bundle bundle) {
-            if (ResultReceiver.this.mHandler != null) {
-                ResultReceiver.this.mHandler.post(new MyRunnable(i, bundle));
-            } else {
-                ResultReceiver.this.onReceiveResult(i, bundle);
-            }
-        }
-    }
-
-    /* loaded from: classes.dex */
     class MyRunnable implements Runnable {
         final int mResultCode;
         final Bundle mResultData;
@@ -56,16 +42,47 @@ public class ResultReceiver implements Parcelable {
         }
     }
 
-    ResultReceiver(Parcel parcel) {
-        this.mReceiver = IResultReceiver.Stub.asInterface(parcel.readStrongBinder());
+    /* loaded from: classes.dex */
+    class MyResultReceiver extends IResultReceiver.Stub {
+        MyResultReceiver() {
+        }
+
+        @Override // android.support.v4.os.IResultReceiver
+        public void send(int i, Bundle bundle) {
+            if (ResultReceiver.this.mHandler != null) {
+                ResultReceiver.this.mHandler.post(new MyRunnable(i, bundle));
+            } else {
+                ResultReceiver.this.onReceiveResult(i, bundle);
+            }
+        }
+    }
+
+    public void send(int i, Bundle bundle) {
+        if (this.mLocal) {
+            Handler handler = this.mHandler;
+            if (handler != null) {
+                handler.post(new MyRunnable(i, bundle));
+                return;
+            } else {
+                onReceiveResult(i, bundle);
+                return;
+            }
+        }
+        IResultReceiver iResultReceiver = this.mReceiver;
+        if (iResultReceiver != null) {
+            try {
+                iResultReceiver.send(i, bundle);
+            } catch (RemoteException e) {
+            }
+        }
+    }
+
+    protected void onReceiveResult(int i, Bundle bundle) {
     }
 
     @Override // android.os.Parcelable
     public int describeContents() {
         return 0;
-    }
-
-    protected void onReceiveResult(int i, Bundle bundle) {
     }
 
     @Override // android.os.Parcelable
@@ -76,5 +93,9 @@ public class ResultReceiver implements Parcelable {
             }
             parcel.writeStrongBinder(this.mReceiver.asBinder());
         }
+    }
+
+    ResultReceiver(Parcel parcel) {
+        this.mReceiver = IResultReceiver.Stub.asInterface(parcel.readStrongBinder());
     }
 }

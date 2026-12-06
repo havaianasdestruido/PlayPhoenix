@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtrackstolibrary">
+        <item quantity="one">%d brano aggiunto alla raccolta.</item>
+        <item quantity="other">%d brani aggiunti alla raccolta.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">%1$d brano aggiunto a %2$s.</item>
+        <item quantity="other">%1$d brani aggiunti a %2$s.</item>
+    </plurals>
+    <plurals name="NNsong_added">
+        <item quantity="one">Solo %1$d brano aggiunto. Possono esserci al massimo %2$d brani in coda.</item>
+        <item quantity="other">Solo %1$d brani aggiunti. Possono esserci al massimo %2$d brani in coda.</item>
+    </plurals>
+    <plurals name="Nadding_dupe_song_to_playlist_dialog_message">
+        <item quantity="one">Questo brano è già presente nella playlist.</item>
+        <item quantity="other">Alcuni di questi brani sono già presenti nella playlist.</item>
+    </plurals>
+    <plurals name="Nadding_dupe_song_to_playlist_dialog_title">
+        <item quantity="one">Aggiungere il brano duplicato?</item>
+        <item quantity="other">Aggiungere i brani duplicati?</item>
+    </plurals>
+    <plurals name="Nnewpodcastepisodes">
+        <item quantity="one">Nuova puntata</item>
+        <item quantity="other">%d nuove puntate</item>
+    </plurals>
+    <plurals name="Npodcastepisodes">
+        <item quantity="one">1 puntata</item>
+        <item quantity="other">%1$d puntate</item>
+    </plurals>
+    <plurals name="Nscrubber_description_hours">
+        <item quantity="one">%d ora</item>
+        <item quantity="other">%d ore</item>
+    </plurals>
+    <plurals name="Nscrubber_description_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minuti</item>
+    </plurals>
+    <plurals name="Nscrubber_description_seconds">
+        <item quantity="one">%d secondo</item>
+        <item quantity="other">%d secondi</item>
+    </plurals>
+    <plurals name="Nsongs">
+        <item quantity="one">%d brano</item>
+        <item quantity="other">%d brani</item>
+    </plurals>
+    <plurals name="Nsongs_removed">
+        <item quantity="one">brano rimosso.</item>
+        <item quantity="other">%d brani rimossi.</item>
+    </plurals>
+    <plurals name="Nupgrade_to_family_plan_summary">
+        <item quantity="one">Fino a %d membro</item>
+        <item quantity="other">Fino a %d membri</item>
+    </plurals>
+    <plurals name="fopless_on_trial_subscribe_banner">
+        <item quantity="one">%1$d GIORNO RIMANENTE. ABBONATI ORA.</item>
+        <item quantity="other">%1$d GIORNI RIMANENTI. ABBONATI ORA.</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nuova notifica</item>
+        <item quantity="other">%d nuove notifiche</item>
+    </plurals>
+</resources>

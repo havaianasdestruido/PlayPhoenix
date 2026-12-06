@@ -1,6 +1,7 @@
 package android.support.v4.view.accessibility;
 
 import android.os.Build;
+import android.view.View;
 import android.view.accessibility.AccessibilityRecord;
 
 /* loaded from: classes.dex */
@@ -10,6 +11,26 @@ public class AccessibilityRecordCompat {
     @Deprecated
     public AccessibilityRecordCompat(Object obj) {
         this.mRecord = (AccessibilityRecord) obj;
+    }
+
+    @Deprecated
+    public void setSource(View view) {
+        this.mRecord.setSource(view);
+    }
+
+    @Deprecated
+    public int getItemCount() {
+        return this.mRecord.getItemCount();
+    }
+
+    @Deprecated
+    public void setFromIndex(int i) {
+        this.mRecord.setFromIndex(i);
+    }
+
+    @Deprecated
+    public void setToIndex(int i) {
+        this.mRecord.setToIndex(i);
     }
 
     public static void setMaxScrollX(AccessibilityRecord accessibilityRecord, int i) {
@@ -25,31 +46,6 @@ public class AccessibilityRecordCompat {
     }
 
     @Deprecated
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof AccessibilityRecordCompat) {
-            AccessibilityRecord accessibilityRecord = this.mRecord;
-            AccessibilityRecord accessibilityRecord2 = ((AccessibilityRecordCompat) obj).mRecord;
-            if (accessibilityRecord == null) {
-                if (accessibilityRecord2 != null) {
-                    return false;
-                }
-            } else if (!accessibilityRecord.equals(accessibilityRecord2)) {
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Deprecated
-    public int getItemCount() {
-        return this.mRecord.getItemCount();
-    }
-
-    @Deprecated
     public int hashCode() {
         AccessibilityRecord accessibilityRecord = this.mRecord;
         if (accessibilityRecord == null) {
@@ -59,12 +55,22 @@ public class AccessibilityRecordCompat {
     }
 
     @Deprecated
-    public void setFromIndex(int i) {
-        this.mRecord.setFromIndex(i);
-    }
-
-    @Deprecated
-    public void setToIndex(int i) {
-        this.mRecord.setToIndex(i);
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        AccessibilityRecordCompat accessibilityRecordCompat = (AccessibilityRecordCompat) obj;
+        AccessibilityRecord accessibilityRecord = this.mRecord;
+        if (accessibilityRecord == null) {
+            if (accessibilityRecordCompat.mRecord != null) {
+                return false;
+            }
+        } else if (!accessibilityRecord.equals(accessibilityRecordCompat.mRecord)) {
+            return false;
+        }
+        return true;
     }
 }

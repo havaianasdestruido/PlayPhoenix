@@ -5,11 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.support.v4.view.ViewCompat;
 import android.support.v4.view.ViewPropertyAnimatorCompat;
 import android.support.v4.view.ViewPropertyAnimatorListenerAdapter;
-import android.support.v7.appcompat.R$attr;
-import android.support.v7.appcompat.R$drawable;
-import android.support.v7.appcompat.R$id;
-import android.support.v7.appcompat.R$string;
-import android.support.v7.appcompat.R$styleable;
+import android.support.v7.appcompat.R;
 import android.support.v7.content.res.AppCompatResources;
 import android.support.v7.view.menu.ActionMenuItem;
 import android.support.v7.view.menu.MenuBuilder;
@@ -23,6 +19,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.Window;
+import android.widget.AdapterView;
+import android.widget.Spinner;
+import android.widget.SpinnerAdapter;
 
 /* loaded from: classes.dex */
 public class ToolbarWidgetWrapper implements DecorToolbar {
@@ -37,6 +36,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
     boolean mMenuPrepared;
     private Drawable mNavIcon;
     private int mNavigationMode;
+    private Spinner mSpinner;
     private CharSequence mSubtitle;
     private View mTabView;
     CharSequence mTitle;
@@ -45,7 +45,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
     Window.Callback mWindowCallback;
 
     public ToolbarWidgetWrapper(Toolbar toolbar, boolean z) {
-        this(toolbar, z, R$string.abc_action_bar_up_description, R$drawable.abc_ic_ab_back_material);
+        this(toolbar, z, R.string.abc_action_bar_up_description, R.drawable.abc_ic_ab_back_material);
     }
 
     public ToolbarWidgetWrapper(Toolbar toolbar, boolean z, int i, int i2) {
@@ -57,56 +57,56 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         this.mSubtitle = toolbar.getSubtitle();
         this.mTitleSet = this.mTitle != null;
         this.mNavIcon = toolbar.getNavigationIcon();
-        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(toolbar.getContext(), null, R$styleable.ActionBar, R$attr.actionBarStyle, 0);
-        this.mDefaultNavigationIcon = obtainStyledAttributes.getDrawable(R$styleable.ActionBar_homeAsUpIndicator);
+        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(toolbar.getContext(), null, R.styleable.ActionBar, R.attr.actionBarStyle, 0);
+        this.mDefaultNavigationIcon = obtainStyledAttributes.getDrawable(R.styleable.ActionBar_homeAsUpIndicator);
         if (z) {
-            CharSequence text = obtainStyledAttributes.getText(R$styleable.ActionBar_title);
+            CharSequence text = obtainStyledAttributes.getText(R.styleable.ActionBar_title);
             if (!TextUtils.isEmpty(text)) {
                 setTitle(text);
             }
-            CharSequence text2 = obtainStyledAttributes.getText(R$styleable.ActionBar_subtitle);
+            CharSequence text2 = obtainStyledAttributes.getText(R.styleable.ActionBar_subtitle);
             if (!TextUtils.isEmpty(text2)) {
                 setSubtitle(text2);
             }
-            Drawable drawable2 = obtainStyledAttributes.getDrawable(R$styleable.ActionBar_logo);
+            Drawable drawable2 = obtainStyledAttributes.getDrawable(R.styleable.ActionBar_logo);
             if (drawable2 != null) {
                 setLogo(drawable2);
             }
-            Drawable drawable3 = obtainStyledAttributes.getDrawable(R$styleable.ActionBar_icon);
+            Drawable drawable3 = obtainStyledAttributes.getDrawable(R.styleable.ActionBar_icon);
             if (drawable3 != null) {
                 setIcon(drawable3);
             }
             if (this.mNavIcon == null && (drawable = this.mDefaultNavigationIcon) != null) {
                 setNavigationIcon(drawable);
             }
-            setDisplayOptions(obtainStyledAttributes.getInt(R$styleable.ActionBar_displayOptions, 0));
-            int resourceId = obtainStyledAttributes.getResourceId(R$styleable.ActionBar_customNavigationLayout, 0);
+            setDisplayOptions(obtainStyledAttributes.getInt(R.styleable.ActionBar_displayOptions, 0));
+            int resourceId = obtainStyledAttributes.getResourceId(R.styleable.ActionBar_customNavigationLayout, 0);
             if (resourceId != 0) {
                 setCustomView(LayoutInflater.from(this.mToolbar.getContext()).inflate(resourceId, (ViewGroup) this.mToolbar, false));
                 setDisplayOptions(this.mDisplayOpts | 16);
             }
-            int layoutDimension = obtainStyledAttributes.getLayoutDimension(R$styleable.ActionBar_height, 0);
+            int layoutDimension = obtainStyledAttributes.getLayoutDimension(R.styleable.ActionBar_height, 0);
             if (layoutDimension > 0) {
                 ViewGroup.LayoutParams layoutParams = this.mToolbar.getLayoutParams();
                 layoutParams.height = layoutDimension;
                 this.mToolbar.setLayoutParams(layoutParams);
             }
-            int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(R$styleable.ActionBar_contentInsetStart, -1);
-            int dimensionPixelOffset2 = obtainStyledAttributes.getDimensionPixelOffset(R$styleable.ActionBar_contentInsetEnd, -1);
+            int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.ActionBar_contentInsetStart, -1);
+            int dimensionPixelOffset2 = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.ActionBar_contentInsetEnd, -1);
             if (dimensionPixelOffset >= 0 || dimensionPixelOffset2 >= 0) {
                 this.mToolbar.setContentInsetsRelative(Math.max(dimensionPixelOffset, 0), Math.max(dimensionPixelOffset2, 0));
             }
-            int resourceId2 = obtainStyledAttributes.getResourceId(R$styleable.ActionBar_titleTextStyle, 0);
+            int resourceId2 = obtainStyledAttributes.getResourceId(R.styleable.ActionBar_titleTextStyle, 0);
             if (resourceId2 != 0) {
                 Toolbar toolbar2 = this.mToolbar;
                 toolbar2.setTitleTextAppearance(toolbar2.getContext(), resourceId2);
             }
-            int resourceId3 = obtainStyledAttributes.getResourceId(R$styleable.ActionBar_subtitleTextStyle, 0);
+            int resourceId3 = obtainStyledAttributes.getResourceId(R.styleable.ActionBar_subtitleTextStyle, 0);
             if (resourceId3 != 0) {
                 Toolbar toolbar3 = this.mToolbar;
                 toolbar3.setSubtitleTextAppearance(toolbar3.getContext(), resourceId3);
             }
-            int resourceId4 = obtainStyledAttributes.getResourceId(R$styleable.ActionBar_popupTheme, 0);
+            int resourceId4 = obtainStyledAttributes.getResourceId(R.styleable.ActionBar_popupTheme, 0);
             if (resourceId4 != 0) {
                 this.mToolbar.setPopupTheme(resourceId4);
             }
@@ -125,153 +125,11 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (ToolbarWidgetWrapper.this.mWindowCallback == null || !ToolbarWidgetWrapper.this.mMenuPrepared) {
-                    return;
+                if (ToolbarWidgetWrapper.this.mWindowCallback != null && ToolbarWidgetWrapper.this.mMenuPrepared) {
+                    ToolbarWidgetWrapper.this.mWindowCallback.onMenuItemSelected(0, this.mNavItem);
                 }
-                ToolbarWidgetWrapper.this.mWindowCallback.onMenuItemSelected(0, this.mNavItem);
             }
         });
-    }
-
-    private int detectDisplayOptions() {
-        if (this.mToolbar.getNavigationIcon() != null) {
-            this.mDefaultNavigationIcon = this.mToolbar.getNavigationIcon();
-            return 15;
-        }
-        return 11;
-    }
-
-    private void setTitleInt(CharSequence charSequence) {
-        this.mTitle = charSequence;
-        if ((this.mDisplayOpts & 8) != 0) {
-            this.mToolbar.setTitle(charSequence);
-        }
-    }
-
-    private void updateHomeAccessibility() {
-        if ((this.mDisplayOpts & 4) != 0) {
-            if (TextUtils.isEmpty(this.mHomeDescription)) {
-                this.mToolbar.setNavigationContentDescription(this.mDefaultNavigationContentDescription);
-            } else {
-                this.mToolbar.setNavigationContentDescription(this.mHomeDescription);
-            }
-        }
-    }
-
-    private void updateNavigationIcon() {
-        if ((this.mDisplayOpts & 4) == 0) {
-            this.mToolbar.setNavigationIcon((Drawable) null);
-            return;
-        }
-        Toolbar toolbar = this.mToolbar;
-        Drawable drawable = this.mNavIcon;
-        if (drawable == null) {
-            drawable = this.mDefaultNavigationIcon;
-        }
-        toolbar.setNavigationIcon(drawable);
-    }
-
-    private void updateToolbarLogo() {
-        Drawable drawable;
-        int i = this.mDisplayOpts;
-        if ((i & 2) == 0) {
-            drawable = null;
-        } else if ((i & 1) == 0 || (drawable = this.mLogo) == null) {
-            drawable = this.mIcon;
-        }
-        this.mToolbar.setLogo(drawable);
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public boolean canShowOverflowMenu() {
-        return this.mToolbar.canShowOverflowMenu();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public void collapseActionView() {
-        this.mToolbar.collapseActionView();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public void dismissPopupMenus() {
-        this.mToolbar.dismissPopupMenus();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public Context getContext() {
-        return this.mToolbar.getContext();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public int getDisplayOptions() {
-        return this.mDisplayOpts;
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public Menu getMenu() {
-        return this.mToolbar.getMenu();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public int getNavigationMode() {
-        return this.mNavigationMode;
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public CharSequence getTitle() {
-        return this.mToolbar.getTitle();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public ViewGroup getViewGroup() {
-        return this.mToolbar;
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public boolean hasExpandedActionView() {
-        return this.mToolbar.hasExpandedActionView();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public boolean hideOverflowMenu() {
-        return this.mToolbar.hideOverflowMenu();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public void initIndeterminateProgress() {
-        Log.i("ToolbarWidgetWrapper", "Progress display unsupported");
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public void initProgress() {
-        Log.i("ToolbarWidgetWrapper", "Progress display unsupported");
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public boolean isOverflowMenuShowPending() {
-        return this.mToolbar.isOverflowMenuShowPending();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public boolean isOverflowMenuShowing() {
-        return this.mToolbar.isOverflowMenuShowing();
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public void setCollapsible(boolean z) {
-        this.mToolbar.setCollapsible(z);
-    }
-
-    public void setCustomView(View view) {
-        View view2 = this.mCustomView;
-        if (view2 != null && (this.mDisplayOpts & 16) != 0) {
-            this.mToolbar.removeView(view2);
-        }
-        this.mCustomView = view;
-        if (view == null || (this.mDisplayOpts & 16) == 0) {
-            return;
-        }
-        this.mToolbar.addView(view);
     }
 
     public void setDefaultNavigationContentDescription(int i) {
@@ -284,70 +142,78 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         }
     }
 
+    private int detectDisplayOptions() {
+        if (this.mToolbar.getNavigationIcon() == null) {
+            return 11;
+        }
+        this.mDefaultNavigationIcon = this.mToolbar.getNavigationIcon();
+        return 15;
+    }
+
     @Override // android.support.v7.widget.DecorToolbar
-    public void setDisplayOptions(int i) {
-        View view;
-        CharSequence charSequence;
-        Toolbar toolbar;
-        int i2 = this.mDisplayOpts ^ i;
-        this.mDisplayOpts = i;
-        if (i2 != 0) {
-            if ((i2 & 4) != 0) {
-                if ((i & 4) != 0) {
-                    updateHomeAccessibility();
-                }
-                updateNavigationIcon();
-            }
-            if ((i2 & 3) != 0) {
-                updateToolbarLogo();
-            }
-            if ((i2 & 8) != 0) {
-                if ((i & 8) != 0) {
-                    this.mToolbar.setTitle(this.mTitle);
-                    toolbar = this.mToolbar;
-                    charSequence = this.mSubtitle;
-                } else {
-                    charSequence = null;
-                    this.mToolbar.setTitle((CharSequence) null);
-                    toolbar = this.mToolbar;
-                }
-                toolbar.setSubtitle(charSequence);
-            }
-            if ((i2 & 16) == 0 || (view = this.mCustomView) == null) {
-                return;
-            }
-            if ((i & 16) != 0) {
-                this.mToolbar.addView(view);
-            } else {
-                this.mToolbar.removeView(view);
-            }
+    public ViewGroup getViewGroup() {
+        return this.mToolbar;
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public Context getContext() {
+        return this.mToolbar.getContext();
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public boolean hasExpandedActionView() {
+        return this.mToolbar.hasExpandedActionView();
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void collapseActionView() {
+        this.mToolbar.collapseActionView();
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setWindowCallback(Window.Callback callback) {
+        this.mWindowCallback = callback;
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setWindowTitle(CharSequence charSequence) {
+        if (!this.mTitleSet) {
+            setTitleInt(charSequence);
         }
     }
 
     @Override // android.support.v7.widget.DecorToolbar
-    public void setEmbeddedTabView(ScrollingTabContainerView scrollingTabContainerView) {
-        View view = this.mTabView;
-        if (view != null) {
-            ViewParent parent = view.getParent();
-            Toolbar toolbar = this.mToolbar;
-            if (parent == toolbar) {
-                toolbar.removeView(this.mTabView);
-            }
+    public CharSequence getTitle() {
+        return this.mToolbar.getTitle();
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.mTitleSet = true;
+        setTitleInt(charSequence);
+    }
+
+    private void setTitleInt(CharSequence charSequence) {
+        this.mTitle = charSequence;
+        if ((this.mDisplayOpts & 8) != 0) {
+            this.mToolbar.setTitle(charSequence);
         }
-        this.mTabView = scrollingTabContainerView;
-        if (scrollingTabContainerView == null || this.mNavigationMode != 2) {
-            return;
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.mSubtitle = charSequence;
+        if ((this.mDisplayOpts & 8) != 0) {
+            this.mToolbar.setSubtitle(charSequence);
         }
-        this.mToolbar.addView(scrollingTabContainerView, 0);
-        Toolbar.LayoutParams layoutParams = (Toolbar.LayoutParams) this.mTabView.getLayoutParams();
-        layoutParams.width = -2;
-        layoutParams.height = -2;
-        layoutParams.gravity = 8388691;
-        scrollingTabContainerView.setAllowCollapse(true);
     }
 
     @Override // android.support.v7.widget.DecorToolbar
-    public void setHomeButtonEnabled(boolean z) {
+    public void initProgress() {
+        Log.i("ToolbarWidgetWrapper", "Progress display unsupported");
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void initIndeterminateProgress() {
+        Log.i("ToolbarWidgetWrapper", "Progress display unsupported");
     }
 
     @Override // android.support.v7.widget.DecorToolbar
@@ -371,20 +237,45 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         updateToolbarLogo();
     }
 
-    @Override // android.support.v7.widget.DecorToolbar
-    public void setMenu(Menu menu, MenuPresenter.Callback callback) {
-        if (this.mActionMenuPresenter == null) {
-            ActionMenuPresenter actionMenuPresenter = new ActionMenuPresenter(this.mToolbar.getContext());
-            this.mActionMenuPresenter = actionMenuPresenter;
-            actionMenuPresenter.setId(R$id.action_menu_presenter);
+    private void updateToolbarLogo() {
+        Drawable drawable;
+        int i = this.mDisplayOpts;
+        if ((i & 2) == 0) {
+            drawable = null;
+        } else if ((i & 1) != 0) {
+            drawable = this.mLogo;
+            if (drawable == null) {
+                drawable = this.mIcon;
+            }
+        } else {
+            drawable = this.mIcon;
         }
-        this.mActionMenuPresenter.setCallback(callback);
-        this.mToolbar.setMenu((MenuBuilder) menu, this.mActionMenuPresenter);
+        this.mToolbar.setLogo(drawable);
     }
 
     @Override // android.support.v7.widget.DecorToolbar
-    public void setMenuCallbacks(MenuPresenter.Callback callback, MenuBuilder.Callback callback2) {
-        this.mToolbar.setMenuCallbacks(callback, callback2);
+    public boolean canShowOverflowMenu() {
+        return this.mToolbar.canShowOverflowMenu();
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public boolean isOverflowMenuShowing() {
+        return this.mToolbar.isOverflowMenuShowing();
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public boolean isOverflowMenuShowPending() {
+        return this.mToolbar.isOverflowMenuShowPending();
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public boolean showOverflowMenu() {
+        return this.mToolbar.showOverflowMenu();
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public boolean hideOverflowMenu() {
+        return this.mToolbar.hideOverflowMenu();
     }
 
     @Override // android.support.v7.widget.DecorToolbar
@@ -392,48 +283,183 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         this.mMenuPrepared = true;
     }
 
-    public void setNavigationContentDescription(int i) {
-        setNavigationContentDescription(i == 0 ? null : getContext().getString(i));
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setMenu(Menu menu, MenuPresenter.Callback callback) {
+        if (this.mActionMenuPresenter == null) {
+            ActionMenuPresenter actionMenuPresenter = new ActionMenuPresenter(this.mToolbar.getContext());
+            this.mActionMenuPresenter = actionMenuPresenter;
+            actionMenuPresenter.setId(R.id.action_menu_presenter);
+        }
+        this.mActionMenuPresenter.setCallback(callback);
+        this.mToolbar.setMenu((MenuBuilder) menu, this.mActionMenuPresenter);
     }
 
-    public void setNavigationContentDescription(CharSequence charSequence) {
-        this.mHomeDescription = charSequence;
-        updateHomeAccessibility();
+    @Override // android.support.v7.widget.DecorToolbar
+    public void dismissPopupMenus() {
+        this.mToolbar.dismissPopupMenus();
     }
 
-    public void setNavigationIcon(Drawable drawable) {
-        this.mNavIcon = drawable;
-        updateNavigationIcon();
+    @Override // android.support.v7.widget.DecorToolbar
+    public int getDisplayOptions() {
+        return this.mDisplayOpts;
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.mSubtitle = charSequence;
-        if ((this.mDisplayOpts & 8) != 0) {
-            this.mToolbar.setSubtitle(charSequence);
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setDisplayOptions(int i) {
+        View view;
+        int i2 = this.mDisplayOpts ^ i;
+        this.mDisplayOpts = i;
+        if (i2 != 0) {
+            if ((i2 & 4) != 0) {
+                if ((i & 4) != 0) {
+                    updateHomeAccessibility();
+                }
+                updateNavigationIcon();
+            }
+            if ((i2 & 3) != 0) {
+                updateToolbarLogo();
+            }
+            if ((i2 & 8) != 0) {
+                if ((i & 8) != 0) {
+                    this.mToolbar.setTitle(this.mTitle);
+                    this.mToolbar.setSubtitle(this.mSubtitle);
+                } else {
+                    this.mToolbar.setTitle((CharSequence) null);
+                    this.mToolbar.setSubtitle((CharSequence) null);
+                }
+            }
+            if ((i2 & 16) != 0 && (view = this.mCustomView) != null) {
+                if ((i & 16) != 0) {
+                    this.mToolbar.addView(view);
+                } else {
+                    this.mToolbar.removeView(view);
+                }
+            }
         }
     }
 
-    public void setTitle(CharSequence charSequence) {
-        this.mTitleSet = true;
-        setTitleInt(charSequence);
-    }
-
     @Override // android.support.v7.widget.DecorToolbar
-    public void setVisibility(int i) {
-        this.mToolbar.setVisibility(i);
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public void setWindowCallback(Window.Callback callback) {
-        this.mWindowCallback = callback;
-    }
-
-    @Override // android.support.v7.widget.DecorToolbar
-    public void setWindowTitle(CharSequence charSequence) {
-        if (this.mTitleSet) {
-            return;
+    public void setEmbeddedTabView(ScrollingTabContainerView scrollingTabContainerView) {
+        View view = this.mTabView;
+        if (view != null) {
+            ViewParent parent = view.getParent();
+            Toolbar toolbar = this.mToolbar;
+            if (parent == toolbar) {
+                toolbar.removeView(this.mTabView);
+            }
         }
-        setTitleInt(charSequence);
+        this.mTabView = scrollingTabContainerView;
+        if (scrollingTabContainerView != null && this.mNavigationMode == 2) {
+            this.mToolbar.addView(scrollingTabContainerView, 0);
+            Toolbar.LayoutParams layoutParams = (Toolbar.LayoutParams) this.mTabView.getLayoutParams();
+            layoutParams.width = -2;
+            layoutParams.height = -2;
+            layoutParams.gravity = 8388691;
+            scrollingTabContainerView.setAllowCollapse(true);
+        }
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setCollapsible(boolean z) {
+        this.mToolbar.setCollapsible(z);
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setHomeButtonEnabled(boolean z) {
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public int getNavigationMode() {
+        return this.mNavigationMode;
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setNavigationMode(int i) {
+        View view;
+        int i2 = this.mNavigationMode;
+        if (i != i2) {
+            if (i2 != 1) {
+                if (i2 == 2 && (view = this.mTabView) != null) {
+                    ViewParent parent = view.getParent();
+                    Toolbar toolbar = this.mToolbar;
+                    if (parent == toolbar) {
+                        toolbar.removeView(this.mTabView);
+                    }
+                }
+            } else {
+                Spinner spinner = this.mSpinner;
+                if (spinner != null) {
+                    ViewParent parent2 = spinner.getParent();
+                    Toolbar toolbar2 = this.mToolbar;
+                    if (parent2 == toolbar2) {
+                        toolbar2.removeView(this.mSpinner);
+                    }
+                }
+            }
+            this.mNavigationMode = i;
+            if (i != 0) {
+                if (i != 1) {
+                    if (i == 2) {
+                        View view2 = this.mTabView;
+                        if (view2 != null) {
+                            this.mToolbar.addView(view2, 0);
+                            Toolbar.LayoutParams layoutParams = (Toolbar.LayoutParams) this.mTabView.getLayoutParams();
+                            layoutParams.width = -2;
+                            layoutParams.height = -2;
+                            layoutParams.gravity = 8388691;
+                            return;
+                        }
+                        return;
+                    }
+                    throw new IllegalArgumentException("Invalid navigation mode " + i);
+                }
+                ensureSpinner();
+                this.mToolbar.addView(this.mSpinner, 0);
+            }
+        }
+    }
+
+    private void ensureSpinner() {
+        if (this.mSpinner == null) {
+            this.mSpinner = new AppCompatSpinner(getContext(), null, R.attr.actionDropDownStyle);
+            this.mSpinner.setLayoutParams(new Toolbar.LayoutParams(-2, -2, 8388627));
+        }
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setDropdownParams(SpinnerAdapter spinnerAdapter, AdapterView.OnItemSelectedListener onItemSelectedListener) {
+        ensureSpinner();
+        this.mSpinner.setAdapter(spinnerAdapter);
+        this.mSpinner.setOnItemSelectedListener(onItemSelectedListener);
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setDropdownSelectedPosition(int i) {
+        Spinner spinner = this.mSpinner;
+        if (spinner == null) {
+            throw new IllegalStateException("Can't set dropdown selected position without an adapter");
+        }
+        spinner.setSelection(i);
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public int getDropdownSelectedPosition() {
+        Spinner spinner = this.mSpinner;
+        if (spinner != null) {
+            return spinner.getSelectedItemPosition();
+        }
+        return 0;
+    }
+
+    public void setCustomView(View view) {
+        View view2 = this.mCustomView;
+        if (view2 != null && (this.mDisplayOpts & 16) != 0) {
+            this.mToolbar.removeView(view2);
+        }
+        this.mCustomView = view;
+        if (view != null && (this.mDisplayOpts & 16) != 0) {
+            this.mToolbar.addView(view);
+        }
     }
 
     @Override // android.support.v7.widget.DecorToolbar
@@ -442,27 +468,75 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
             private boolean mCanceled = false;
 
             @Override // android.support.v4.view.ViewPropertyAnimatorListenerAdapter, android.support.v4.view.ViewPropertyAnimatorListener
-            public void onAnimationCancel(View view) {
-                this.mCanceled = true;
+            public void onAnimationStart(View view) {
+                ToolbarWidgetWrapper.this.mToolbar.setVisibility(0);
             }
 
             @Override // android.support.v4.view.ViewPropertyAnimatorListenerAdapter, android.support.v4.view.ViewPropertyAnimatorListener
             public void onAnimationEnd(View view) {
-                if (this.mCanceled) {
-                    return;
+                if (!this.mCanceled) {
+                    ToolbarWidgetWrapper.this.mToolbar.setVisibility(i);
                 }
-                ToolbarWidgetWrapper.this.mToolbar.setVisibility(i);
             }
 
             @Override // android.support.v4.view.ViewPropertyAnimatorListenerAdapter, android.support.v4.view.ViewPropertyAnimatorListener
-            public void onAnimationStart(View view) {
-                ToolbarWidgetWrapper.this.mToolbar.setVisibility(0);
+            public void onAnimationCancel(View view) {
+                this.mCanceled = true;
             }
         });
     }
 
     @Override // android.support.v7.widget.DecorToolbar
-    public boolean showOverflowMenu() {
-        return this.mToolbar.showOverflowMenu();
+    public void setNavigationIcon(Drawable drawable) {
+        this.mNavIcon = drawable;
+        updateNavigationIcon();
+    }
+
+    private void updateNavigationIcon() {
+        if ((this.mDisplayOpts & 4) != 0) {
+            Toolbar toolbar = this.mToolbar;
+            Drawable drawable = this.mNavIcon;
+            if (drawable == null) {
+                drawable = this.mDefaultNavigationIcon;
+            }
+            toolbar.setNavigationIcon(drawable);
+            return;
+        }
+        this.mToolbar.setNavigationIcon((Drawable) null);
+    }
+
+    public void setNavigationContentDescription(CharSequence charSequence) {
+        this.mHomeDescription = charSequence;
+        updateHomeAccessibility();
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setNavigationContentDescription(int i) {
+        setNavigationContentDescription(i == 0 ? null : getContext().getString(i));
+    }
+
+    private void updateHomeAccessibility() {
+        if ((this.mDisplayOpts & 4) != 0) {
+            if (TextUtils.isEmpty(this.mHomeDescription)) {
+                this.mToolbar.setNavigationContentDescription(this.mDefaultNavigationContentDescription);
+            } else {
+                this.mToolbar.setNavigationContentDescription(this.mHomeDescription);
+            }
+        }
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setVisibility(int i) {
+        this.mToolbar.setVisibility(i);
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public void setMenuCallbacks(MenuPresenter.Callback callback, MenuBuilder.Callback callback2) {
+        this.mToolbar.setMenuCallbacks(callback, callback2);
+    }
+
+    @Override // android.support.v7.widget.DecorToolbar
+    public Menu getMenu() {
+        return this.mToolbar.getMenu();
     }
 }

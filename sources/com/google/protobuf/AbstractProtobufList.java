@@ -6,67 +6,30 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 abstract class AbstractProtobufList<E> extends AbstractList<E> implements Internal.ProtobufList<E> {
     private boolean isMutable = true;
 
-    @Override // java.util.AbstractList, java.util.List
-    public void add(int i, E e) {
-        ensureIsMutable();
-        super.add(i, e);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(E e) {
-        ensureIsMutable();
-        return super.add(e);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection<? extends E> collection) {
-        ensureIsMutable();
-        return super.addAll(i, collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection<? extends E> collection) {
-        ensureIsMutable();
-        return super.addAll(collection);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public void clear() {
-        ensureIsMutable();
-        super.clear();
-    }
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void ensureIsMutable() {
-        if (!this.isMutable) {
-            throw new UnsupportedOperationException();
-        }
-    }
-
     @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (obj == this) {
+    public boolean equals(Object o) {
+        if (o == this) {
             return true;
         }
-        if (obj instanceof List) {
-            if (obj instanceof RandomAccess) {
-                List list = (List) obj;
-                int size = size();
-                if (size != list.size()) {
+        if (o instanceof List) {
+            if (!(o instanceof RandomAccess)) {
+                return super.equals(o);
+            }
+            List list = (List) o;
+            int size = size();
+            if (size != list.size()) {
+                return false;
+            }
+            for (int i = 0; i < size; i++) {
+                if (!get(i).equals(list.get(i))) {
                     return false;
                 }
-                for (int i = 0; i < size; i++) {
-                    if (!get(i).equals(list.get(i))) {
-                        return false;
-                    }
-                }
-                return true;
             }
-            return super.equals(obj);
+            return true;
         }
         return false;
     }
@@ -81,6 +44,36 @@ abstract class AbstractProtobufList<E> extends AbstractList<E> implements Intern
         return i;
     }
 
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean add(E e) {
+        ensureIsMutable();
+        return super.add(e);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public void add(int index, E element) {
+        ensureIsMutable();
+        super.add(index, element);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection<? extends E> c) {
+        ensureIsMutable();
+        return super.addAll(c);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public boolean addAll(int index, Collection<? extends E> c) {
+        ensureIsMutable();
+        return super.addAll(index, c);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public void clear() {
+        ensureIsMutable();
+        super.clear();
+    }
+
     @Override // com.google.protobuf.Internal.ProtobufList
     public boolean isModifiable() {
         return this.isMutable;
@@ -92,37 +85,39 @@ abstract class AbstractProtobufList<E> extends AbstractList<E> implements Intern
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public E remove(int i) {
+    public E remove(int index) {
         ensureIsMutable();
-        return (E) super.remove(i);
+        return (E) super.remove(index);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean remove(Object obj) {
+    public boolean remove(Object o) {
         ensureIsMutable();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
+        return super.remove(o);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean removeAll(Collection<?> collection) {
+    public boolean removeAll(Collection<?> c) {
         ensureIsMutable();
-        return super.removeAll(collection);
+        return super.removeAll(c);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean retainAll(Collection<?> collection) {
+    public boolean retainAll(Collection<?> c) {
         ensureIsMutable();
-        return super.retainAll(collection);
+        return super.retainAll(c);
     }
 
     @Override // java.util.AbstractList, java.util.List
-    public E set(int i, E e) {
+    public E set(int index, E element) {
         ensureIsMutable();
-        return (E) super.set(i, e);
+        return (E) super.set(index, element);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void ensureIsMutable() {
+        if (!this.isMutable) {
+            throw new UnsupportedOperationException();
+        }
     }
 }

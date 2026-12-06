@@ -10,16 +10,16 @@ public final class AccessibilityEventCompat {
         return new AccessibilityRecordCompat(accessibilityEvent);
     }
 
+    public static void setContentChangeTypes(AccessibilityEvent accessibilityEvent, int i) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            accessibilityEvent.setContentChangeTypes(i);
+        }
+    }
+
     public static int getContentChangeTypes(AccessibilityEvent accessibilityEvent) {
         if (Build.VERSION.SDK_INT >= 19) {
             return accessibilityEvent.getContentChangeTypes();
         }
         return 0;
-    }
-
-    public static void setContentChangeTypes(AccessibilityEvent accessibilityEvent, int i) {
-        if (Build.VERSION.SDK_INT >= 19) {
-            accessibilityEvent.setContentChangeTypes(i);
-        }
     }
 }

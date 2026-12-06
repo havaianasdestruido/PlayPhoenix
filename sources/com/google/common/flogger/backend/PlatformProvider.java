@@ -5,7 +5,7 @@ import com.google.common.flogger.backend.google.GooglePlatform;
 import com.google.common.flogger.backend.system.DefaultPlatform;
 import java.lang.reflect.InvocationTargetException;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class PlatformProvider {
     public static Platform getPlatform() {
         try {

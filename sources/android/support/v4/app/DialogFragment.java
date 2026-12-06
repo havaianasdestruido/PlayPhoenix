@@ -1,26 +1,19 @@
 package android.support.v4.app;
 
-import android.app.Activity;
 import android.app.Dialog;
-import android.arch.lifecycle.LifecycleOwner;
-import android.arch.lifecycle.Observer;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
 
 /* loaded from: classes.dex */
 public class DialogFragment extends Fragment implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     private static final String SAVED_BACK_STACK_ID = "android:backStackId";
     private static final String SAVED_CANCELABLE = "android:cancelable";
     private static final String SAVED_DIALOG_STATE_TAG = "android:savedDialogState";
-    private static final String SAVED_INTERNAL_DIALOG_SHOWING = "android:dialogShowing";
     private static final String SAVED_SHOWS_DIALOG = "android:showsDialog";
     private static final String SAVED_STYLE = "android:style";
     private static final String SAVED_THEME = "android:theme";
@@ -28,127 +21,71 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
     public static final int STYLE_NO_FRAME = 2;
     public static final int STYLE_NO_INPUT = 3;
     public static final int STYLE_NO_TITLE = 1;
-    private int mBackStackId;
-    private boolean mCancelable;
-    private boolean mCreatingDialog;
-    private Dialog mDialog;
-    private boolean mDialogCreated;
-    private Runnable mDismissRunnable;
-    private boolean mDismissed;
+    Dialog mDialog;
+    boolean mDismissed;
     private Handler mHandler;
-    private Observer<LifecycleOwner> mObserver;
-    private DialogInterface.OnCancelListener mOnCancelListener;
-    private DialogInterface.OnDismissListener mOnDismissListener;
-    private boolean mShownByMe;
-    private boolean mShowsDialog;
-    private int mStyle;
-    private int mTheme;
-    private boolean mViewDestroyed;
+    boolean mShownByMe;
+    boolean mViewDestroyed;
+    private Runnable mDismissRunnable = new Runnable() { // from class: android.support.v4.app.DialogFragment.1
+        @Override // java.lang.Runnable
+        public void run() {
+            if (DialogFragment.this.mDialog != null) {
+                DialogFragment dialogFragment = DialogFragment.this;
+                dialogFragment.onDismiss(dialogFragment.mDialog);
+            }
+        }
+    };
+    int mStyle = 0;
+    int mTheme = 0;
+    boolean mCancelable = true;
+    boolean mShowsDialog = true;
+    int mBackStackId = -1;
 
-    public DialogFragment() {
-        this.mDismissRunnable = new Runnable() { // from class: android.support.v4.app.DialogFragment.1
-            @Override // java.lang.Runnable
-            public void run() {
-                DialogFragment.this.mOnDismissListener.onDismiss(DialogFragment.this.mDialog);
-            }
-        };
-        this.mOnCancelListener = new DialogInterface.OnCancelListener() { // from class: android.support.v4.app.DialogFragment.2
-            @Override // android.content.DialogInterface.OnCancelListener
-            public void onCancel(DialogInterface dialogInterface) {
-                if (DialogFragment.this.mDialog != null) {
-                    DialogFragment dialogFragment = DialogFragment.this;
-                    dialogFragment.onCancel(dialogFragment.mDialog);
-                }
-            }
-        };
-        this.mOnDismissListener = new DialogInterface.OnDismissListener() { // from class: android.support.v4.app.DialogFragment.3
-            @Override // android.content.DialogInterface.OnDismissListener
-            public void onDismiss(DialogInterface dialogInterface) {
-                if (DialogFragment.this.mDialog != null) {
-                    DialogFragment dialogFragment = DialogFragment.this;
-                    dialogFragment.onDismiss(dialogFragment.mDialog);
-                }
-            }
-        };
-        this.mStyle = 0;
-        this.mTheme = 0;
-        this.mCancelable = true;
-        this.mShowsDialog = true;
-        this.mBackStackId = -1;
-        this.mObserver = new Observer<LifecycleOwner>() { // from class: android.support.v4.app.DialogFragment.4
-            @Override // android.arch.lifecycle.Observer
-            public void onChanged(LifecycleOwner lifecycleOwner) {
-                if (lifecycleOwner == null || !DialogFragment.this.mShowsDialog) {
-                    return;
-                }
-                View requireView = DialogFragment.this.requireView();
-                if (requireView.getParent() != null) {
-                    throw new IllegalStateException("DialogFragment can not be attached to a container view");
-                }
-                if (DialogFragment.this.mDialog != null) {
-                    if (FragmentManager.isLoggingEnabled(3)) {
-                        Log.d("FragmentManager", "DialogFragment " + this + " setting the content view on " + DialogFragment.this.mDialog);
-                    }
-                    DialogFragment.this.mDialog.setContentView(requireView);
-                }
-            }
-        };
-        this.mDialogCreated = false;
+    public void setStyle(int i, int i2) {
+        this.mStyle = i;
+        if (i == 2 || i == 3) {
+            this.mTheme = 16973913;
+        }
+        if (i2 != 0) {
+            this.mTheme = i2;
+        }
     }
 
-    public DialogFragment(int i) {
-        super(i);
-        this.mDismissRunnable = new Runnable() { // from class: android.support.v4.app.DialogFragment.1
-            @Override // java.lang.Runnable
-            public void run() {
-                DialogFragment.this.mOnDismissListener.onDismiss(DialogFragment.this.mDialog);
-            }
-        };
-        this.mOnCancelListener = new DialogInterface.OnCancelListener() { // from class: android.support.v4.app.DialogFragment.2
-            @Override // android.content.DialogInterface.OnCancelListener
-            public void onCancel(DialogInterface dialogInterface) {
-                if (DialogFragment.this.mDialog != null) {
-                    DialogFragment dialogFragment = DialogFragment.this;
-                    dialogFragment.onCancel(dialogFragment.mDialog);
-                }
-            }
-        };
-        this.mOnDismissListener = new DialogInterface.OnDismissListener() { // from class: android.support.v4.app.DialogFragment.3
-            @Override // android.content.DialogInterface.OnDismissListener
-            public void onDismiss(DialogInterface dialogInterface) {
-                if (DialogFragment.this.mDialog != null) {
-                    DialogFragment dialogFragment = DialogFragment.this;
-                    dialogFragment.onDismiss(dialogFragment.mDialog);
-                }
-            }
-        };
-        this.mStyle = 0;
-        this.mTheme = 0;
-        this.mCancelable = true;
-        this.mShowsDialog = true;
-        this.mBackStackId = -1;
-        this.mObserver = new Observer<LifecycleOwner>() { // from class: android.support.v4.app.DialogFragment.4
-            @Override // android.arch.lifecycle.Observer
-            public void onChanged(LifecycleOwner lifecycleOwner) {
-                if (lifecycleOwner == null || !DialogFragment.this.mShowsDialog) {
-                    return;
-                }
-                View requireView = DialogFragment.this.requireView();
-                if (requireView.getParent() != null) {
-                    throw new IllegalStateException("DialogFragment can not be attached to a container view");
-                }
-                if (DialogFragment.this.mDialog != null) {
-                    if (FragmentManager.isLoggingEnabled(3)) {
-                        Log.d("FragmentManager", "DialogFragment " + this + " setting the content view on " + DialogFragment.this.mDialog);
-                    }
-                    DialogFragment.this.mDialog.setContentView(requireView);
-                }
-            }
-        };
-        this.mDialogCreated = false;
+    public void show(FragmentManager fragmentManager, String str) {
+        this.mDismissed = false;
+        this.mShownByMe = true;
+        FragmentTransaction beginTransaction = fragmentManager.beginTransaction();
+        beginTransaction.add(this, str);
+        beginTransaction.commit();
     }
 
-    private void dismissInternal(boolean z, boolean z2) {
+    public int show(FragmentTransaction fragmentTransaction, String str) {
+        this.mDismissed = false;
+        this.mShownByMe = true;
+        fragmentTransaction.add(this, str);
+        this.mViewDestroyed = false;
+        int commit = fragmentTransaction.commit();
+        this.mBackStackId = commit;
+        return commit;
+    }
+
+    public void showNow(FragmentManager fragmentManager, String str) {
+        this.mDismissed = false;
+        this.mShownByMe = true;
+        FragmentTransaction beginTransaction = fragmentManager.beginTransaction();
+        beginTransaction.add(this, str);
+        beginTransaction.commitNow();
+    }
+
+    public void dismiss() {
+        dismissInternal(false, false);
+    }
+
+    public void dismissAllowingStateLoss() {
+        dismissInternal(true, false);
+    }
+
+    void dismissInternal(boolean z, boolean z2) {
         if (this.mDismissed) {
             return;
         }
@@ -168,11 +105,11 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
         this.mViewDestroyed = true;
         if (this.mBackStackId >= 0) {
-            getParentFragmentManager().popBackStack(this.mBackStackId, 1);
+            requireFragmentManager().popBackStack(this.mBackStackId, 1);
             this.mBackStackId = -1;
             return;
         }
-        FragmentTransaction beginTransaction = getParentFragmentManager().beginTransaction();
+        FragmentTransaction beginTransaction = requireFragmentManager().beginTransaction();
         beginTransaction.remove(this);
         if (z) {
             beginTransaction.commitAllowingStateLoss();
@@ -181,91 +118,56 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
     }
 
-    private void prepareDialog(Bundle bundle) {
-        if (this.mShowsDialog && !this.mDialogCreated) {
-            try {
-                this.mCreatingDialog = true;
-                Dialog onCreateDialog = onCreateDialog(bundle);
-                this.mDialog = onCreateDialog;
-                if (this.mShowsDialog) {
-                    setupDialog(onCreateDialog, this.mStyle);
-                    Context context = getContext();
-                    if (context instanceof Activity) {
-                        this.mDialog.setOwnerActivity((Activity) context);
-                    }
-                    this.mDialog.setCancelable(this.mCancelable);
-                    this.mDialog.setOnCancelListener(this.mOnCancelListener);
-                    this.mDialog.setOnDismissListener(this.mOnDismissListener);
-                    this.mDialogCreated = true;
-                } else {
-                    this.mDialog = null;
-                }
-            } finally {
-                this.mCreatingDialog = false;
-            }
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // android.support.v4.app.Fragment
-    public FragmentContainer createFragmentContainer() {
-        final FragmentContainer createFragmentContainer = super.createFragmentContainer();
-        return new FragmentContainer() { // from class: android.support.v4.app.DialogFragment.5
-            @Override // android.support.v4.app.FragmentContainer
-            public View onFindViewById(int i) {
-                View onFindViewById = DialogFragment.this.onFindViewById(i);
-                if (onFindViewById != null) {
-                    return onFindViewById;
-                }
-                if (createFragmentContainer.onHasView()) {
-                    return createFragmentContainer.onFindViewById(i);
-                }
-                return null;
-            }
-
-            @Override // android.support.v4.app.FragmentContainer
-            public boolean onHasView() {
-                return DialogFragment.this.onHasView() || createFragmentContainer.onHasView();
-            }
-        };
-    }
-
-    public void dismiss() {
-        dismissInternal(false, false);
-    }
-
-    public void dismissAllowingStateLoss() {
-        dismissInternal(true, false);
-    }
-
     public Dialog getDialog() {
         return this.mDialog;
     }
 
-    public boolean getShowsDialog() {
-        return this.mShowsDialog;
+    public final Dialog requireDialog() {
+        Dialog dialog = getDialog();
+        if (dialog == null) {
+            throw new IllegalStateException("DialogFragment " + this + " does not have a Dialog.");
+        }
+        return dialog;
     }
 
     public int getTheme() {
         return this.mTheme;
     }
 
+    public void setCancelable(boolean z) {
+        this.mCancelable = z;
+        Dialog dialog = this.mDialog;
+        if (dialog != null) {
+            dialog.setCancelable(z);
+        }
+    }
+
     public boolean isCancelable() {
         return this.mCancelable;
+    }
+
+    public void setShowsDialog(boolean z) {
+        this.mShowsDialog = z;
+    }
+
+    public boolean getShowsDialog() {
+        return this.mShowsDialog;
     }
 
     @Override // android.support.v4.app.Fragment
     public void onAttach(Context context) {
         super.onAttach(context);
-        getViewLifecycleOwnerLiveData().observeForever(this.mObserver);
-        if (this.mShownByMe) {
-            return;
+        if (!this.mShownByMe) {
+            this.mDismissed = false;
         }
-        this.mDismissed = false;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public void onCancel(DialogInterface dialogInterface) {
+    @Override // android.support.v4.app.Fragment
+    public void onDetach() {
+        super.onDetach();
+        if (!this.mShownByMe && !this.mDismissed) {
+            this.mDismissed = true;
+        }
     }
 
     @Override // android.support.v4.app.Fragment
@@ -282,95 +184,88 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
     }
 
-    public Dialog onCreateDialog(Bundle bundle) {
-        if (FragmentManager.isLoggingEnabled(3)) {
-            Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
+    @Override // android.support.v4.app.Fragment
+    public LayoutInflater onGetLayoutInflater(Bundle bundle) {
+        if (!this.mShowsDialog) {
+            return super.onGetLayoutInflater(bundle);
         }
+        Dialog onCreateDialog = onCreateDialog(bundle);
+        this.mDialog = onCreateDialog;
+        if (onCreateDialog == null) {
+            return (LayoutInflater) this.mHost.getContext().getSystemService("layout_inflater");
+        }
+        setupDialog(onCreateDialog, this.mStyle);
+        return (LayoutInflater) this.mDialog.getContext().getSystemService("layout_inflater");
+    }
+
+    public void setupDialog(Dialog dialog, int i) {
+        if (i != 1 && i != 2) {
+            if (i == 3) {
+                dialog.getWindow().addFlags(24);
+            } else {
+                return;
+            }
+        }
+        dialog.requestWindowFeature(1);
+    }
+
+    public Dialog onCreateDialog(Bundle bundle) {
         return new Dialog(requireContext(), getTheme());
     }
 
-    @Override // android.support.v4.app.Fragment
-    public void onDestroyView() {
-        super.onDestroyView();
-        Dialog dialog = this.mDialog;
-        if (dialog != null) {
-            this.mViewDestroyed = true;
-            dialog.setOnDismissListener(null);
-            this.mDialog.dismiss();
-            if (!this.mDismissed) {
-                onDismiss(this.mDialog);
-            }
-            this.mDialog = null;
-            this.mDialogCreated = false;
-        }
-    }
-
-    @Override // android.support.v4.app.Fragment
-    public void onDetach() {
-        super.onDetach();
-        if (!this.mShownByMe && !this.mDismissed) {
-            this.mDismissed = true;
-        }
-        getViewLifecycleOwnerLiveData().removeObserver(this.mObserver);
+    @Override // android.content.DialogInterface.OnCancelListener
+    public void onCancel(DialogInterface dialogInterface) {
     }
 
     @Override // android.content.DialogInterface.OnDismissListener
     public void onDismiss(DialogInterface dialogInterface) {
-        if (this.mViewDestroyed) {
-            return;
+        if (!this.mViewDestroyed) {
+            dismissInternal(true, true);
         }
-        if (FragmentManager.isLoggingEnabled(3)) {
-            Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
-        }
-        dismissInternal(true, true);
-    }
-
-    View onFindViewById(int i) {
-        Dialog dialog = this.mDialog;
-        if (dialog != null) {
-            return dialog.findViewById(i);
-        }
-        return null;
     }
 
     @Override // android.support.v4.app.Fragment
-    public LayoutInflater onGetLayoutInflater(Bundle bundle) {
-        StringBuilder sb;
-        String str;
-        LayoutInflater onGetLayoutInflater = super.onGetLayoutInflater(bundle);
-        if (this.mShowsDialog && !this.mCreatingDialog) {
-            prepareDialog(bundle);
-            if (FragmentManager.isLoggingEnabled(2)) {
-                Log.d("FragmentManager", "get layout inflater for DialogFragment " + this + " from dialog context");
-            }
-            Dialog dialog = this.mDialog;
-            return dialog != null ? onGetLayoutInflater.cloneInContext(dialog.getContext()) : onGetLayoutInflater;
+    public void onActivityCreated(Bundle bundle) {
+        Bundle bundle2;
+        super.onActivityCreated(bundle);
+        if (!this.mShowsDialog) {
+            return;
         }
-        if (FragmentManager.isLoggingEnabled(2)) {
-            String str2 = "getting layout inflater for DialogFragment " + this;
-            if (this.mShowsDialog) {
-                sb = new StringBuilder();
-                str = "mCreatingDialog = true: ";
-            } else {
-                sb = new StringBuilder();
-                str = "mShowsDialog = false: ";
+        View view = getView();
+        if (view != null) {
+            if (view.getParent() != null) {
+                throw new IllegalStateException("DialogFragment can not be attached to a container view");
             }
-            Log.d("FragmentManager", sb.append(str).append(str2).toString());
+            this.mDialog.setContentView(view);
         }
-        return onGetLayoutInflater;
+        FragmentActivity activity = getActivity();
+        if (activity != null) {
+            this.mDialog.setOwnerActivity(activity);
+        }
+        this.mDialog.setCancelable(this.mCancelable);
+        this.mDialog.setOnCancelListener(this);
+        this.mDialog.setOnDismissListener(this);
+        if (bundle != null && (bundle2 = bundle.getBundle(SAVED_DIALOG_STATE_TAG)) != null) {
+            this.mDialog.onRestoreInstanceState(bundle2);
+        }
     }
 
-    boolean onHasView() {
-        return this.mDialogCreated;
+    @Override // android.support.v4.app.Fragment
+    public void onStart() {
+        super.onStart();
+        Dialog dialog = this.mDialog;
+        if (dialog != null) {
+            this.mViewDestroyed = false;
+            dialog.show();
+        }
     }
 
     @Override // android.support.v4.app.Fragment
     public void onSaveInstanceState(Bundle bundle) {
+        Bundle onSaveInstanceState;
         super.onSaveInstanceState(bundle);
         Dialog dialog = this.mDialog;
-        if (dialog != null) {
-            Bundle onSaveInstanceState = dialog.onSaveInstanceState();
-            onSaveInstanceState.putBoolean(SAVED_INTERNAL_DIALOG_SHOWING, false);
+        if (dialog != null && (onSaveInstanceState = dialog.onSaveInstanceState()) != null) {
             bundle.putBundle(SAVED_DIALOG_STATE_TAG, onSaveInstanceState);
         }
         int i = this.mStyle;
@@ -396,16 +291,6 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
     }
 
     @Override // android.support.v4.app.Fragment
-    public void onStart() {
-        super.onStart();
-        Dialog dialog = this.mDialog;
-        if (dialog != null) {
-            this.mViewDestroyed = false;
-            dialog.show();
-        }
-    }
-
-    @Override // android.support.v4.app.Fragment
     public void onStop() {
         super.onStop();
         Dialog dialog = this.mDialog;
@@ -415,100 +300,17 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
     }
 
     @Override // android.support.v4.app.Fragment
-    public void onViewStateRestored(Bundle bundle) {
-        Bundle bundle2;
-        super.onViewStateRestored(bundle);
-        if (this.mDialog == null || bundle == null || (bundle2 = bundle.getBundle(SAVED_DIALOG_STATE_TAG)) == null) {
-            return;
-        }
-        this.mDialog.onRestoreInstanceState(bundle2);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // android.support.v4.app.Fragment
-    public void performCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        Bundle bundle2;
-        super.performCreateView(layoutInflater, viewGroup, bundle);
-        if (this.mView != null || this.mDialog == null || bundle == null || (bundle2 = bundle.getBundle(SAVED_DIALOG_STATE_TAG)) == null) {
-            return;
-        }
-        this.mDialog.onRestoreInstanceState(bundle2);
-    }
-
-    public final Dialog requireDialog() {
-        Dialog dialog = getDialog();
-        if (dialog != null) {
-            return dialog;
-        }
-        throw new IllegalStateException("DialogFragment " + this + " does not have a Dialog.");
-    }
-
-    public void setCancelable(boolean z) {
-        this.mCancelable = z;
+    public void onDestroyView() {
+        super.onDestroyView();
         Dialog dialog = this.mDialog;
         if (dialog != null) {
-            dialog.setCancelable(z);
+            this.mViewDestroyed = true;
+            dialog.setOnDismissListener(null);
+            this.mDialog.dismiss();
+            if (!this.mDismissed) {
+                onDismiss(this.mDialog);
+            }
+            this.mDialog = null;
         }
-    }
-
-    public void setShowsDialog(boolean z) {
-        this.mShowsDialog = z;
-    }
-
-    public void setStyle(int i, int i2) {
-        if (FragmentManager.isLoggingEnabled(2)) {
-            Log.d("FragmentManager", "Setting style and theme for DialogFragment " + this + " to " + i + ", " + i2);
-        }
-        this.mStyle = i;
-        if (i == 2 || i == 3) {
-            this.mTheme = 16973913;
-        }
-        if (i2 != 0) {
-            this.mTheme = i2;
-        }
-    }
-
-    public void setupDialog(Dialog dialog, int i) {
-        switch (i) {
-            case 1:
-            case 2:
-                break;
-            default:
-                return;
-            case 3:
-                Window window = dialog.getWindow();
-                if (window != null) {
-                    window.addFlags(24);
-                    break;
-                }
-                break;
-        }
-        dialog.requestWindowFeature(1);
-    }
-
-    public int show(FragmentTransaction fragmentTransaction, String str) {
-        this.mDismissed = false;
-        this.mShownByMe = true;
-        fragmentTransaction.add(this, str);
-        this.mViewDestroyed = false;
-        int commit = fragmentTransaction.commit();
-        this.mBackStackId = commit;
-        return commit;
-    }
-
-    public void show(FragmentManager fragmentManager, String str) {
-        this.mDismissed = false;
-        this.mShownByMe = true;
-        FragmentTransaction beginTransaction = fragmentManager.beginTransaction();
-        beginTransaction.add(this, str);
-        beginTransaction.commit();
-    }
-
-    public void showNow(FragmentManager fragmentManager, String str) {
-        this.mDismissed = false;
-        this.mShownByMe = true;
-        FragmentTransaction beginTransaction = fragmentManager.beginTransaction();
-        beginTransaction.add(this, str);
-        beginTransaction.commitNow();
     }
 }

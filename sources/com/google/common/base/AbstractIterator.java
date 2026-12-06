@@ -3,15 +3,32 @@ package com.google.common.base;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 abstract class AbstractIterator<T> implements Iterator<T> {
     private T next;
     private State state = State.NOT_READY;
 
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes2.dex */
+    public enum State {
+        READY,
+        NOT_READY,
+        DONE,
+        FAILED
+    }
+
+    protected abstract T computeNext();
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public final T endOfData() {
+        this.state = State.DONE;
+        return null;
+    }
+
     /* JADX INFO: Access modifiers changed from: package-private */
     /* renamed from: com.google.common.base.AbstractIterator$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public /* synthetic */ class AnonymousClass1 {
+    /* loaded from: classes2.dex */
+    public static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$base$AbstractIterator$State;
 
         static {
@@ -28,13 +45,17 @@ abstract class AbstractIterator<T> implements Iterator<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public enum State {
-        READY,
-        NOT_READY,
-        DONE,
-        FAILED
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Preconditions.checkState(this.state != State.FAILED);
+        int i = AnonymousClass1.$SwitchMap$com$google$common$base$AbstractIterator$State[this.state.ordinal()];
+        if (i != 1) {
+            if (i != 2) {
+                return tryToComputeNext();
+            }
+            return true;
+        }
+        return false;
     }
 
     private boolean tryToComputeNext() {
@@ -47,36 +68,15 @@ abstract class AbstractIterator<T> implements Iterator<T> {
         return false;
     }
 
-    protected abstract T computeNext();
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final T endOfData() {
-        this.state = State.DONE;
-        return null;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Preconditions.checkState(this.state != State.FAILED);
-        switch (AnonymousClass1.$SwitchMap$com$google$common$base$AbstractIterator$State[this.state.ordinal()]) {
-            case 1:
-                return false;
-            case 2:
-                return true;
-            default:
-                return tryToComputeNext();
-        }
-    }
-
     @Override // java.util.Iterator
     public final T next() {
-        if (hasNext()) {
-            this.state = State.NOT_READY;
-            T t = this.next;
-            this.next = null;
-            return t;
+        if (!hasNext()) {
+            throw new NoSuchElementException();
         }
-        throw new NoSuchElementException();
+        this.state = State.NOT_READY;
+        T t = this.next;
+        this.next = null;
+        return t;
     }
 
     @Override // java.util.Iterator

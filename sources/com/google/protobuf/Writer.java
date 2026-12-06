@@ -1,14 +1,15 @@
 package com.google.protobuf;
 
 import com.google.protobuf.MapEntryLite;
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface Writer {
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public enum FieldOrder {
         ASCENDING,
         DESCENDING
@@ -16,87 +17,87 @@ public interface Writer {
 
     FieldOrder fieldOrder();
 
-    void writeBool(int i, boolean z);
+    void writeBool(int fieldNumber, boolean value) throws IOException;
 
-    void writeBoolList(int i, List<Boolean> list, boolean z);
+    void writeBoolList(int fieldNumber, List<Boolean> value, boolean packed) throws IOException;
 
-    void writeBytes(int i, ByteString byteString);
+    void writeBytes(int fieldNumber, ByteString value) throws IOException;
 
-    void writeBytesList(int i, List<ByteString> list);
+    void writeBytesList(int fieldNumber, List<ByteString> value) throws IOException;
 
-    void writeDouble(int i, double d);
+    void writeDouble(int fieldNumber, double value) throws IOException;
 
-    void writeDoubleList(int i, List<Double> list, boolean z);
-
-    @Deprecated
-    void writeEndGroup(int i);
-
-    void writeEnum(int i, int i2);
-
-    void writeEnumList(int i, List<Integer> list, boolean z);
-
-    void writeFixed32(int i, int i2);
-
-    void writeFixed32List(int i, List<Integer> list, boolean z);
-
-    void writeFixed64(int i, long j);
-
-    void writeFixed64List(int i, List<Long> list, boolean z);
-
-    void writeFloat(int i, float f);
-
-    void writeFloatList(int i, List<Float> list, boolean z);
+    void writeDoubleList(int fieldNumber, List<Double> value, boolean packed) throws IOException;
 
     @Deprecated
-    void writeGroup(int i, Object obj, Schema schema);
+    void writeEndGroup(int fieldNumber) throws IOException;
+
+    void writeEnum(int fieldNumber, int value) throws IOException;
+
+    void writeEnumList(int fieldNumber, List<Integer> value, boolean packed) throws IOException;
+
+    void writeFixed32(int fieldNumber, int value) throws IOException;
+
+    void writeFixed32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException;
+
+    void writeFixed64(int fieldNumber, long value) throws IOException;
+
+    void writeFixed64List(int fieldNumber, List<Long> value, boolean packed) throws IOException;
+
+    void writeFloat(int fieldNumber, float value) throws IOException;
+
+    void writeFloatList(int fieldNumber, List<Float> value, boolean packed) throws IOException;
 
     @Deprecated
-    void writeGroupList(int i, List<?> list, Schema schema);
-
-    void writeInt32(int i, int i2);
-
-    void writeInt32List(int i, List<Integer> list, boolean z);
-
-    void writeInt64(int i, long j);
-
-    void writeInt64List(int i, List<Long> list, boolean z);
-
-    <K, V> void writeMap(int i, MapEntryLite.Metadata<K, V> metadata, Map<K, V> map);
-
-    void writeMessage(int i, Object obj, Schema schema);
-
-    void writeMessageList(int i, List<?> list, Schema schema);
-
-    void writeMessageSetItem(int i, Object obj);
-
-    void writeSFixed32(int i, int i2);
-
-    void writeSFixed32List(int i, List<Integer> list, boolean z);
-
-    void writeSFixed64(int i, long j);
-
-    void writeSFixed64List(int i, List<Long> list, boolean z);
-
-    void writeSInt32(int i, int i2);
-
-    void writeSInt32List(int i, List<Integer> list, boolean z);
-
-    void writeSInt64(int i, long j);
-
-    void writeSInt64List(int i, List<Long> list, boolean z);
+    void writeGroup(int fieldNumber, Object value, Schema schema) throws IOException;
 
     @Deprecated
-    void writeStartGroup(int i);
+    void writeGroupList(int fieldNumber, List<?> value, Schema schema) throws IOException;
 
-    void writeString(int i, String str);
+    void writeInt32(int fieldNumber, int value) throws IOException;
 
-    void writeStringList(int i, List<String> list);
+    void writeInt32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException;
 
-    void writeUInt32(int i, int i2);
+    void writeInt64(int fieldNumber, long value) throws IOException;
 
-    void writeUInt32List(int i, List<Integer> list, boolean z);
+    void writeInt64List(int fieldNumber, List<Long> value, boolean packed) throws IOException;
 
-    void writeUInt64(int i, long j);
+    <K, V> void writeMap(int fieldNumber, MapEntryLite.Metadata<K, V> metadata, Map<K, V> map) throws IOException;
 
-    void writeUInt64List(int i, List<Long> list, boolean z);
+    void writeMessage(int fieldNumber, Object value, Schema schema) throws IOException;
+
+    void writeMessageList(int fieldNumber, List<?> value, Schema schema) throws IOException;
+
+    void writeMessageSetItem(int fieldNumber, Object value) throws IOException;
+
+    void writeSFixed32(int fieldNumber, int value) throws IOException;
+
+    void writeSFixed32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException;
+
+    void writeSFixed64(int fieldNumber, long value) throws IOException;
+
+    void writeSFixed64List(int fieldNumber, List<Long> value, boolean packed) throws IOException;
+
+    void writeSInt32(int fieldNumber, int value) throws IOException;
+
+    void writeSInt32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException;
+
+    void writeSInt64(int fieldNumber, long value) throws IOException;
+
+    void writeSInt64List(int fieldNumber, List<Long> value, boolean packed) throws IOException;
+
+    @Deprecated
+    void writeStartGroup(int fieldNumber) throws IOException;
+
+    void writeString(int fieldNumber, String value) throws IOException;
+
+    void writeStringList(int fieldNumber, List<String> value) throws IOException;
+
+    void writeUInt32(int fieldNumber, int value) throws IOException;
+
+    void writeUInt32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException;
+
+    void writeUInt64(int fieldNumber, long value) throws IOException;
+
+    void writeUInt64List(int fieldNumber, List<Long> value, boolean packed) throws IOException;
 }

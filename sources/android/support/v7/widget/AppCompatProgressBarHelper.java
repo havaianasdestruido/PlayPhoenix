@@ -26,8 +26,18 @@ class AppCompatProgressBarHelper {
         this.mView = progressBar;
     }
 
-    private Shape getDrawableShape() {
-        return new RoundRectShape(new float[]{5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f}, null, null);
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void loadFromAttributes(AttributeSet attributeSet, int i) {
+        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(this.mView.getContext(), attributeSet, TINT_ATTRS, i, 0);
+        Drawable drawableIfKnown = obtainStyledAttributes.getDrawableIfKnown(0);
+        if (drawableIfKnown != null) {
+            this.mView.setIndeterminateDrawable(tileifyIndeterminate(drawableIfKnown));
+        }
+        Drawable drawableIfKnown2 = obtainStyledAttributes.getDrawableIfKnown(1);
+        if (drawableIfKnown2 != null) {
+            this.mView.setProgressDrawable(tileify(drawableIfKnown2, false));
+        }
+        obtainStyledAttributes.recycle();
     }
 
     private Drawable tileify(Drawable drawable, boolean z) {
@@ -81,22 +91,12 @@ class AppCompatProgressBarHelper {
         return drawable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Bitmap getSampleTile() {
-        return this.mSampleTile;
+    private Shape getDrawableShape() {
+        return new RoundRectShape(new float[]{5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f, 5.0f}, null, null);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void loadFromAttributes(AttributeSet attributeSet, int i) {
-        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(this.mView.getContext(), attributeSet, TINT_ATTRS, i, 0);
-        Drawable drawableIfKnown = obtainStyledAttributes.getDrawableIfKnown(0);
-        if (drawableIfKnown != null) {
-            this.mView.setIndeterminateDrawable(tileifyIndeterminate(drawableIfKnown));
-        }
-        Drawable drawableIfKnown2 = obtainStyledAttributes.getDrawableIfKnown(1);
-        if (drawableIfKnown2 != null) {
-            this.mView.setProgressDrawable(tileify(drawableIfKnown2, false));
-        }
-        obtainStyledAttributes.recycle();
+    public Bitmap getSampleTile() {
+        return this.mSampleTile;
     }
 }

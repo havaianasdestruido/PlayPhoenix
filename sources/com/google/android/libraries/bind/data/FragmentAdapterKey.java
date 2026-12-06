@@ -10,33 +10,28 @@ public class FragmentAdapterKey implements Parcelable {
     public static final Parcelable.Creator<FragmentAdapterKey> CREATOR = new Parcelable.Creator<FragmentAdapterKey>() { // from class: com.google.android.libraries.bind.data.FragmentAdapterKey.1
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // android.os.Parcelable.Creator
-        public FragmentAdapterKey createFromParcel(Parcel parcel) {
-            return new FragmentAdapterKey(ParcelUtil.readObjectFromParcel(parcel, FragmentAdapterKey.class.getClassLoader()));
+        public FragmentAdapterKey createFromParcel(Parcel source) {
+            return new FragmentAdapterKey(ParcelUtil.readObjectFromParcel(source, FragmentAdapterKey.class.getClassLoader()));
         }
 
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // android.os.Parcelable.Creator
-        public FragmentAdapterKey[] newArray(int i) {
-            return new FragmentAdapterKey[i];
+        public FragmentAdapterKey[] newArray(int size) {
+            return new FragmentAdapterKey[size];
         }
     };
     public final Object key;
 
-    public FragmentAdapterKey(Object obj) {
-        this.key = obj;
+    public FragmentAdapterKey(Object key) {
+        this.key = key;
     }
 
-    @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object other) {
+        if (this == other) {
             return true;
         }
-        if (obj instanceof FragmentAdapterKey) {
-            return Util.objectsEqual(this.key, ((FragmentAdapterKey) obj).key);
+        if (other instanceof FragmentAdapterKey) {
+            return Util.objectsEqual(this.key, ((FragmentAdapterKey) other).key);
         }
         return false;
     }
@@ -45,12 +40,17 @@ public class FragmentAdapterKey implements Parcelable {
         return this.key.hashCode();
     }
 
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
     public String toString() {
         return String.format("key: %s", this.key);
     }
 
     @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i) {
-        ParcelUtil.writeObjectToParcel(this.key, parcel, i);
+    public void writeToParcel(Parcel dest, int flags) {
+        ParcelUtil.writeObjectToParcel(this.key, dest, flags);
     }
 }

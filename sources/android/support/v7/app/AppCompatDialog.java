@@ -4,7 +4,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.view.KeyEventDispatcher;
-import android.support.v7.appcompat.R$attr;
+import android.support.v7.appcompat.R;
 import android.support.v7.view.ActionMode;
 import android.util.TypedValue;
 import android.view.KeyEvent;
@@ -29,73 +29,12 @@ public class AppCompatDialog extends Dialog implements AppCompatCallback {
         delegate.onCreate(null);
     }
 
-    private static int getThemeResId(Context context, int i) {
-        if (i == 0) {
-            TypedValue typedValue = new TypedValue();
-            context.getTheme().resolveAttribute(R$attr.dialogTheme, typedValue, true);
-            return typedValue.resourceId;
-        }
-        return i;
-    }
-
-    @Override // android.app.Dialog
-    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        getDelegate().addContentView(view, layoutParams);
-    }
-
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public void dismiss() {
-        super.dismiss();
-        getDelegate().onDestroy();
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return KeyEventDispatcher.dispatchKeyEvent(this.mKeyDispatcher, getWindow().getDecorView(), this, keyEvent);
-    }
-
-    @Override // android.app.Dialog
-    public <T extends View> T findViewById(int i) {
-        return (T) getDelegate().findViewById(i);
-    }
-
-    public AppCompatDelegate getDelegate() {
-        if (this.mDelegate == null) {
-            this.mDelegate = AppCompatDelegate.create(this, this);
-        }
-        return this.mDelegate;
-    }
-
-    @Override // android.app.Dialog
-    public void invalidateOptionsMenu() {
-        getDelegate().invalidateOptionsMenu();
-    }
-
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // android.app.Dialog
     public void onCreate(Bundle bundle) {
         getDelegate().installViewFactory();
         super.onCreate(bundle);
         getDelegate().onCreate(bundle);
-    }
-
-    @Override // android.app.Dialog
-    protected void onStop() {
-        super.onStop();
-        getDelegate().onStop();
-    }
-
-    @Override // android.support.v7.app.AppCompatCallback
-    public void onSupportActionModeFinished(ActionMode actionMode) {
-    }
-
-    @Override // android.support.v7.app.AppCompatCallback
-    public void onSupportActionModeStarted(ActionMode actionMode) {
-    }
-
-    @Override // android.support.v7.app.AppCompatCallback
-    public ActionMode onWindowStartingSupportActionMode(ActionMode.Callback callback) {
-        return null;
     }
 
     @Override // android.app.Dialog
@@ -114,9 +53,8 @@ public class AppCompatDialog extends Dialog implements AppCompatCallback {
     }
 
     @Override // android.app.Dialog
-    public void setTitle(int i) {
-        super.setTitle(i);
-        getDelegate().setTitle(getContext().getString(i));
+    public <T extends View> T findViewById(int i) {
+        return (T) getDelegate().findViewById(i);
     }
 
     @Override // android.app.Dialog
@@ -125,11 +63,67 @@ public class AppCompatDialog extends Dialog implements AppCompatCallback {
         getDelegate().setTitle(charSequence);
     }
 
-    boolean superDispatchKeyEvent(KeyEvent keyEvent) {
-        return super.dispatchKeyEvent(keyEvent);
+    @Override // android.app.Dialog
+    public void setTitle(int i) {
+        super.setTitle(i);
+        getDelegate().setTitle(getContext().getString(i));
+    }
+
+    @Override // android.app.Dialog
+    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        getDelegate().addContentView(view, layoutParams);
+    }
+
+    @Override // android.app.Dialog
+    protected void onStop() {
+        super.onStop();
+        getDelegate().onStop();
     }
 
     public boolean supportRequestWindowFeature(int i) {
         return getDelegate().requestWindowFeature(i);
+    }
+
+    @Override // android.app.Dialog
+    public void invalidateOptionsMenu() {
+        getDelegate().invalidateOptionsMenu();
+    }
+
+    public AppCompatDelegate getDelegate() {
+        if (this.mDelegate == null) {
+            this.mDelegate = AppCompatDelegate.create(this, this);
+        }
+        return this.mDelegate;
+    }
+
+    private static int getThemeResId(Context context, int i) {
+        if (i == 0) {
+            TypedValue typedValue = new TypedValue();
+            context.getTheme().resolveAttribute(R.attr.dialogTheme, typedValue, true);
+            return typedValue.resourceId;
+        }
+        return i;
+    }
+
+    @Override // android.support.v7.app.AppCompatCallback
+    public void onSupportActionModeStarted(ActionMode actionMode) {
+    }
+
+    @Override // android.support.v7.app.AppCompatCallback
+    public void onSupportActionModeFinished(ActionMode actionMode) {
+    }
+
+    @Override // android.support.v7.app.AppCompatCallback
+    public ActionMode onWindowStartingSupportActionMode(ActionMode.Callback callback) {
+        return null;
+    }
+
+    boolean superDispatchKeyEvent(KeyEvent keyEvent) {
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        return KeyEventDispatcher.dispatchKeyEvent(this.mKeyDispatcher, getWindow().getDecorView(), this, keyEvent);
     }
 }

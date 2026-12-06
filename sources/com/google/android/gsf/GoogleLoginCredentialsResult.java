@@ -29,10 +29,6 @@ public class GoogleLoginCredentialsResult implements Parcelable {
         this.mAccount = null;
     }
 
-    private GoogleLoginCredentialsResult(Parcel parcel) {
-        readFromParcel(parcel);
-    }
-
     @Override // android.os.Parcelable
     public int describeContents() {
         Intent intent = this.mCredentialsIntent;
@@ -40,6 +36,22 @@ public class GoogleLoginCredentialsResult implements Parcelable {
             return intent.describeContents();
         }
         return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.mAccount);
+        parcel.writeString(this.mCredentialsString);
+        if (this.mCredentialsIntent != null) {
+            parcel.writeInt(1);
+            this.mCredentialsIntent.writeToParcel(parcel, 0);
+            return;
+        }
+        parcel.writeInt(0);
+    }
+
+    private GoogleLoginCredentialsResult(Parcel parcel) {
+        readFromParcel(parcel);
     }
 
     public void readFromParcel(Parcel parcel) {
@@ -53,17 +65,5 @@ public class GoogleLoginCredentialsResult implements Parcelable {
             intent.readFromParcel(parcel);
             this.mCredentialsIntent.setExtrasClassLoader(getClass().getClassLoader());
         }
-    }
-
-    @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.mAccount);
-        parcel.writeString(this.mCredentialsString);
-        if (this.mCredentialsIntent == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        this.mCredentialsIntent.writeToParcel(parcel, 0);
     }
 }

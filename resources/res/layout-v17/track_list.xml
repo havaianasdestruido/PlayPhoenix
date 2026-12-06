@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:dslv="http://schemas.android.com/apk/res-auto" android:layout_gravity="center" android:orientation="vertical" android:paddingLeft="@dimen/content_padding_lr" android:paddingRight="@dimen/content_padding_lr" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/content_padding_lr" android:paddingEnd="@dimen/content_padding_lr">
+    <com.google.android.music.ui.BaseTrackListView android:id="@+id/fragment_list" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="@dimen/default_padding" android:drawSelectorOnTop="true" android:divider="@null" android:layout_marginStart="@dimen/default_padding" dslv:float_alpha="0.7"/>
+</FrameLayout>

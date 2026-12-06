@@ -11,6 +11,9 @@ import android.util.Property;
 class ObjectAnimatorUtils {
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <T> ObjectAnimator ofPointF(T t, Property<T, PointF> property, Path path) {
-        return Build.VERSION.SDK_INT >= 21 ? ObjectAnimator.ofObject(t, property, (TypeConverter) null, path) : ObjectAnimator.ofFloat(t, new PathProperty(property, path), 0.0f, 1.0f);
+        if (Build.VERSION.SDK_INT >= 21) {
+            return ObjectAnimator.ofObject(t, property, (TypeConverter) null, path);
+        }
+        return ObjectAnimator.ofFloat(t, new PathProperty(property, path), 0.0f, 1.0f);
     }
 }

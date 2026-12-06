@@ -3,58 +3,107 @@ package com.google.protobuf;
 import com.google.protobuf.Internal;
 import java.lang.reflect.Field;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 final class FieldInfo implements Comparable<FieldInfo> {
-    @Override // java.lang.Comparable
-    public /* bridge */ /* synthetic */ int compareTo(FieldInfo fieldInfo) {
-        throw null;
-    }
+    private final Field cachedSizeField;
+    private final boolean enforceUtf8;
+    private final Internal.EnumVerifier enumVerifier;
+    private final Field field;
+    private final int fieldNumber;
+    private final Object mapDefaultEntry;
+    private final Class<?> messageClass;
+    private final OneofInfo oneof;
+    private final Class<?> oneofStoredType;
+    private final Field presenceField;
+    private final int presenceMask;
+    private final boolean required;
+    private final FieldType type;
 
-    public Field getCachedSizeField() {
-        throw null;
-    }
-
-    public Internal.EnumVerifier getEnumVerifier() {
-        throw null;
+    public int getFieldNumber() {
+        return this.fieldNumber;
     }
 
     public Field getField() {
-        throw null;
-    }
-
-    public int getFieldNumber() {
-        throw null;
-    }
-
-    public Object getMapDefaultEntry() {
-        throw null;
-    }
-
-    public Class<?> getMessageFieldClass() {
-        throw null;
-    }
-
-    public OneofInfo getOneof() {
-        throw null;
-    }
-
-    public Field getPresenceField() {
-        throw null;
-    }
-
-    public int getPresenceMask() {
-        throw null;
+        return this.field;
     }
 
     public FieldType getType() {
-        throw null;
+        return this.type;
     }
 
-    public boolean isEnforceUtf8() {
-        throw null;
+    public OneofInfo getOneof() {
+        return this.oneof;
+    }
+
+    public Internal.EnumVerifier getEnumVerifier() {
+        return this.enumVerifier;
+    }
+
+    @Override // java.lang.Comparable
+    public int compareTo(FieldInfo o) {
+        return this.fieldNumber - o.fieldNumber;
+    }
+
+    public Field getPresenceField() {
+        return this.presenceField;
+    }
+
+    public Object getMapDefaultEntry() {
+        return this.mapDefaultEntry;
+    }
+
+    public int getPresenceMask() {
+        return this.presenceMask;
     }
 
     public boolean isRequired() {
-        throw null;
+        return this.required;
+    }
+
+    public boolean isEnforceUtf8() {
+        return this.enforceUtf8;
+    }
+
+    public Field getCachedSizeField() {
+        return this.cachedSizeField;
+    }
+
+    /* renamed from: com.google.protobuf.FieldInfo$1  reason: invalid class name */
+    /* loaded from: classes2.dex */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$FieldType;
+
+        static {
+            int[] iArr = new int[FieldType.values().length];
+            $SwitchMap$com$google$protobuf$FieldType = iArr;
+            try {
+                iArr[FieldType.MESSAGE.ordinal()] = 1;
+            } catch (NoSuchFieldError e) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$FieldType[FieldType.GROUP.ordinal()] = 2;
+            } catch (NoSuchFieldError e2) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$FieldType[FieldType.MESSAGE_LIST.ordinal()] = 3;
+            } catch (NoSuchFieldError e3) {
+            }
+            try {
+                $SwitchMap$com$google$protobuf$FieldType[FieldType.GROUP_LIST.ordinal()] = 4;
+            } catch (NoSuchFieldError e4) {
+            }
+        }
+    }
+
+    public Class<?> getMessageFieldClass() {
+        int i = AnonymousClass1.$SwitchMap$com$google$protobuf$FieldType[this.type.ordinal()];
+        if (i == 1 || i == 2) {
+            Field field = this.field;
+            return field != null ? field.getType() : this.oneofStoredType;
+        } else if (i == 3 || i == 4) {
+            return this.messageClass;
+        } else {
+            return null;
+        }
     }
 }

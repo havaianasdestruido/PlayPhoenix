@@ -6,7 +6,7 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.support.v4.graphics.drawable.DrawableCompat;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R$styleable;
+import android.support.v7.appcompat.R;
 import android.util.AttributeSet;
 import android.widget.SeekBar;
 
@@ -29,11 +29,49 @@ class AppCompatSeekBarHelper extends AppCompatProgressBarHelper {
         this.mView = seekBar;
     }
 
-    private void applyTickMarkTint() {
-        Drawable drawable = this.mTickMark;
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // android.support.v7.widget.AppCompatProgressBarHelper
+    public void loadFromAttributes(AttributeSet attributeSet, int i) {
+        super.loadFromAttributes(attributeSet, i);
+        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(this.mView.getContext(), attributeSet, R.styleable.AppCompatSeekBar, i, 0);
+        Drawable drawableIfKnown = obtainStyledAttributes.getDrawableIfKnown(R.styleable.AppCompatSeekBar_android_thumb);
+        if (drawableIfKnown != null) {
+            this.mView.setThumb(drawableIfKnown);
+        }
+        setTickMark(obtainStyledAttributes.getDrawable(R.styleable.AppCompatSeekBar_tickMark));
+        if (obtainStyledAttributes.hasValue(R.styleable.AppCompatSeekBar_tickMarkTintMode)) {
+            this.mTickMarkTintMode = DrawableUtils.parseTintMode(obtainStyledAttributes.getInt(R.styleable.AppCompatSeekBar_tickMarkTintMode, -1), this.mTickMarkTintMode);
+            this.mHasTickMarkTintMode = true;
+        }
+        if (obtainStyledAttributes.hasValue(R.styleable.AppCompatSeekBar_tickMarkTint)) {
+            this.mTickMarkTintList = obtainStyledAttributes.getColorStateList(R.styleable.AppCompatSeekBar_tickMarkTint);
+            this.mHasTickMarkTint = true;
+        }
+        obtainStyledAttributes.recycle();
+        applyTickMarkTint();
+    }
+
+    void setTickMark(Drawable drawable) {
+        Drawable drawable2 = this.mTickMark;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.mTickMark = drawable;
         if (drawable != null) {
+            drawable.setCallback(this.mView);
+            DrawableCompat.setLayoutDirection(drawable, ViewCompat.getLayoutDirection(this.mView));
+            if (drawable.isStateful()) {
+                drawable.setState(this.mView.getDrawableState());
+            }
+            applyTickMarkTint();
+        }
+        this.mView.invalidate();
+    }
+
+    private void applyTickMarkTint() {
+        if (this.mTickMark != null) {
             if (this.mHasTickMarkTint || this.mHasTickMarkTintMode) {
-                Drawable wrap = DrawableCompat.wrap(drawable.mutate());
+                Drawable wrap = DrawableCompat.wrap(this.mTickMark.mutate());
                 this.mTickMark = wrap;
                 if (this.mHasTickMarkTint) {
                     DrawableCompat.setTintList(wrap, this.mTickMarkTintList);
@@ -45,6 +83,22 @@ class AppCompatSeekBarHelper extends AppCompatProgressBarHelper {
                     this.mTickMark.setState(this.mView.getDrawableState());
                 }
             }
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void jumpDrawablesToCurrentState() {
+        Drawable drawable = this.mTickMark;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void drawableStateChanged() {
+        Drawable drawable = this.mTickMark;
+        if (drawable != null && drawable.isStateful() && drawable.setState(this.mView.getDrawableState())) {
+            this.mView.invalidateDrawable(drawable);
         }
     }
 
@@ -68,62 +122,5 @@ class AppCompatSeekBarHelper extends AppCompatProgressBarHelper {
                 canvas.restoreToCount(save);
             }
         }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void drawableStateChanged() {
-        Drawable drawable = this.mTickMark;
-        if (drawable != null && drawable.isStateful() && drawable.setState(this.mView.getDrawableState())) {
-            this.mView.invalidateDrawable(drawable);
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void jumpDrawablesToCurrentState() {
-        Drawable drawable = this.mTickMark;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // android.support.v7.widget.AppCompatProgressBarHelper
-    public void loadFromAttributes(AttributeSet attributeSet, int i) {
-        super.loadFromAttributes(attributeSet, i);
-        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(this.mView.getContext(), attributeSet, R$styleable.AppCompatSeekBar, i, 0);
-        SeekBar seekBar = this.mView;
-        ViewCompat.saveAttributeDataForStyleable(seekBar, seekBar.getContext(), R$styleable.AppCompatSeekBar, attributeSet, obtainStyledAttributes.getWrappedTypeArray(), i, 0);
-        Drawable drawableIfKnown = obtainStyledAttributes.getDrawableIfKnown(R$styleable.AppCompatSeekBar_android_thumb);
-        if (drawableIfKnown != null) {
-            this.mView.setThumb(drawableIfKnown);
-        }
-        setTickMark(obtainStyledAttributes.getDrawable(R$styleable.AppCompatSeekBar_tickMark));
-        if (obtainStyledAttributes.hasValue(R$styleable.AppCompatSeekBar_tickMarkTintMode)) {
-            this.mTickMarkTintMode = DrawableUtils.parseTintMode(obtainStyledAttributes.getInt(R$styleable.AppCompatSeekBar_tickMarkTintMode, -1), this.mTickMarkTintMode);
-            this.mHasTickMarkTintMode = true;
-        }
-        if (obtainStyledAttributes.hasValue(R$styleable.AppCompatSeekBar_tickMarkTint)) {
-            this.mTickMarkTintList = obtainStyledAttributes.getColorStateList(R$styleable.AppCompatSeekBar_tickMarkTint);
-            this.mHasTickMarkTint = true;
-        }
-        obtainStyledAttributes.recycle();
-        applyTickMarkTint();
-    }
-
-    void setTickMark(Drawable drawable) {
-        Drawable drawable2 = this.mTickMark;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.mTickMark = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this.mView);
-            DrawableCompat.setLayoutDirection(drawable, ViewCompat.getLayoutDirection(this.mView));
-            if (drawable.isStateful()) {
-                drawable.setState(this.mView.getDrawableState());
-            }
-            applyTickMarkTint();
-        }
-        this.mView.invalidate();
     }
 }

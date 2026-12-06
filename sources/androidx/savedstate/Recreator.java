@@ -1,46 +1,42 @@
 package androidx.savedstate;
 
+import android.arch.lifecycle.GenericLifecycleObserver;
 import android.arch.lifecycle.Lifecycle;
-import android.arch.lifecycle.LifecycleEventObserver;
 import android.arch.lifecycle.LifecycleOwner;
 import android.os.Bundle;
 import androidx.savedstate.SavedStateRegistry;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.Iterator;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-public final class Recreator implements LifecycleEventObserver {
+public final class Recreator implements GenericLifecycleObserver {
     private final SavedStateRegistryOwner mOwner;
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public final class SavedStateProvider implements SavedStateRegistry.SavedStateProvider {
-        final Set<String> mClasses = new HashSet();
-
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SavedStateProvider(SavedStateRegistry savedStateRegistry) {
-            savedStateRegistry.registerSavedStateProvider("androidx.savedstate.Restarter", this);
-        }
-
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void add(String str) {
-            this.mClasses.add(str);
-        }
-
-        @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
-        public Bundle saveState() {
-            Bundle bundle = new Bundle();
-            bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.mClasses));
-            return bundle;
-        }
-    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public Recreator(SavedStateRegistryOwner savedStateRegistryOwner) {
         this.mOwner = savedStateRegistryOwner;
+    }
+
+    @Override // android.arch.lifecycle.LifecycleEventObserver
+    public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
+        if (event != Lifecycle.Event.ON_CREATE) {
+            throw new AssertionError("Next event must be ON_CREATE");
+        }
+        lifecycleOwner.getLifecycle().removeObserver(this);
+        Bundle consumeRestoredStateForKey = this.mOwner.getSavedStateRegistry().consumeRestoredStateForKey("androidx.savedstate.Restarter");
+        if (consumeRestoredStateForKey == null) {
+            return;
+        }
+        ArrayList<String> stringArrayList = consumeRestoredStateForKey.getStringArrayList("classes_to_restore");
+        if (stringArrayList == null) {
+            throw new IllegalStateException("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+        }
+        Iterator<String> it = stringArrayList.iterator();
+        while (it.hasNext()) {
+            reflectiveNew(it.next());
+        }
     }
 
     private void reflectiveNew(String str) {
@@ -59,26 +55,6 @@ public final class Recreator implements LifecycleEventObserver {
             }
         } catch (ClassNotFoundException e3) {
             throw new RuntimeException("Class " + str + " wasn't found", e3);
-        }
-    }
-
-    @Override // android.arch.lifecycle.LifecycleEventObserver
-    public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
-        if (event != Lifecycle.Event.ON_CREATE) {
-            throw new AssertionError("Next event must be ON_CREATE");
-        }
-        lifecycleOwner.getLifecycle().removeObserver(this);
-        Bundle consumeRestoredStateForKey = this.mOwner.getSavedStateRegistry().consumeRestoredStateForKey("androidx.savedstate.Restarter");
-        if (consumeRestoredStateForKey == null) {
-            return;
-        }
-        ArrayList<String> stringArrayList = consumeRestoredStateForKey.getStringArrayList("classes_to_restore");
-        if (stringArrayList == null) {
-            throw new IllegalStateException("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
-        }
-        int size = stringArrayList.size();
-        for (int i = 0; i < size; i++) {
-            reflectiveNew(stringArrayList.get(i));
         }
     }
 }

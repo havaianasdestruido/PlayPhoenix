@@ -12,29 +12,24 @@ public class DataViewHelper extends DataObserver {
     private boolean temporarilyDetached;
     private final DataView view;
 
-    public DataViewHelper(DataView dataView) {
-        this.view = dataView;
+    public DataViewHelper(DataView view) {
+        this.view = view;
     }
 
-    private void register() {
-        this.dataRow.registerDataObserver(this);
-        this.registered = true;
-    }
-
-    private void unregister() {
-        this.dataRow.unregisterDataObserver(this);
-        this.registered = false;
-    }
-
-    private void updateRegistrationIfNeeded() {
-        if (!((this.attached && !this.temporarilyDetached) || !this.clearDataOnDetach)) {
-            if (this.registered) {
-                unregister();
-            }
-        } else if (this.registered || this.dataRow == null) {
-        } else {
-            register();
+    public void setDataRow(DataList dataRow) {
+        if (dataRow == this.dataRow) {
+            return;
         }
+        if (this.registered) {
+            unregister();
+        }
+        this.dataRow = dataRow;
+        updateRegistrationIfNeeded();
+        onDataChanged(DataChange.INVALIDATION);
+    }
+
+    public DataList getDataRow() {
+        return this.dataRow;
     }
 
     public Data getData() {
@@ -42,69 +37,6 @@ public class DataViewHelper extends DataObserver {
             return this.dataRow.getData(0);
         }
         return null;
-    }
-
-    public DataList getDataRow() {
-        return this.dataRow;
-    }
-
-    public boolean isReady() {
-        DataList dataList = this.dataRow;
-        return (dataList == null || dataList.isEmpty()) ? false : true;
-    }
-
-    public boolean isTemporarilyDetached() {
-        return this.temporarilyDetached;
-    }
-
-    public void onAttachedToWindow() {
-        this.attached = true;
-        this.temporarilyDetached = false;
-        updateRegistrationIfNeeded();
-    }
-
-    public void onDataChanged(DataChange dataChange) {
-        DataList dataList = this.dataRow;
-        boolean z = true;
-        if (dataList != null && dataList.getCount() > 1) {
-            z = false;
-        }
-        Util.checkPrecondition(z, "Passed DataList with more than one row.");
-        this.view.onDataUpdated(getData());
-    }
-
-    public void onDetachedFromWindow() {
-        this.attached = false;
-        this.temporarilyDetached = false;
-        updateRegistrationIfNeeded();
-    }
-
-    public void onFinishTemporaryDetach() {
-        this.temporarilyDetached = false;
-        updateRegistrationIfNeeded();
-    }
-
-    public void onMeasure(int i, int i2) {
-        if (isTemporarilyDetached()) {
-            onFinishTemporaryDetach();
-        }
-    }
-
-    public void onStartTemporaryDetach() {
-        this.temporarilyDetached = true;
-        updateRegistrationIfNeeded();
-    }
-
-    public void setDataRow(DataList dataList) {
-        if (dataList == this.dataRow) {
-            return;
-        }
-        if (this.registered) {
-            unregister();
-        }
-        this.dataRow = dataList;
-        updateRegistrationIfNeeded();
-        onDataChanged(DataChange.INVALIDATION);
     }
 
     public String toString() {
@@ -117,5 +49,73 @@ public class DataViewHelper extends DataObserver {
         objArr[4] = Boolean.valueOf(this.temporarilyDetached);
         objArr[5] = Boolean.valueOf(this.clearDataOnDetach);
         return String.format(locale, "View type: %s, hasData: %b, registered: %b, attached: %b,temporarilyDetached: %b, clearDataOnDetach: %b", objArr);
+    }
+
+    @Override // com.google.android.libraries.bind.data.DataObserver
+    public void onDataChanged(DataChange change) {
+        DataList dataList = this.dataRow;
+        boolean z = true;
+        if (dataList != null && dataList.getCount() > 1) {
+            z = false;
+        }
+        Util.checkPrecondition(z, "Passed DataList with more than one row.");
+        this.view.onDataUpdated(getData());
+    }
+
+    public void onAttachedToWindow() {
+        this.attached = true;
+        this.temporarilyDetached = false;
+        updateRegistrationIfNeeded();
+    }
+
+    public void onDetachedFromWindow() {
+        this.attached = false;
+        this.temporarilyDetached = false;
+        updateRegistrationIfNeeded();
+    }
+
+    public void onStartTemporaryDetach() {
+        this.temporarilyDetached = true;
+        updateRegistrationIfNeeded();
+    }
+
+    public void onFinishTemporaryDetach() {
+        this.temporarilyDetached = false;
+        updateRegistrationIfNeeded();
+    }
+
+    public boolean isTemporarilyDetached() {
+        return this.temporarilyDetached;
+    }
+
+    public void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        if (isTemporarilyDetached()) {
+            onFinishTemporaryDetach();
+        }
+    }
+
+    private void updateRegistrationIfNeeded() {
+        if ((this.attached && !this.temporarilyDetached) || !this.clearDataOnDetach) {
+            if (!this.registered && this.dataRow != null) {
+                register();
+            }
+        } else if (this.registered) {
+            unregister();
+        }
+    }
+
+    private void register() {
+        this.dataRow.registerDataObserver(this);
+        this.registered = true;
+    }
+
+    private void unregister() {
+        this.dataRow.unregisterDataObserver(this);
+        this.registered = false;
+    }
+
+    public boolean isReady() {
+        DataList dataList = this.dataRow;
+        return (dataList == null || dataList.isEmpty()) ? false : true;
     }
 }

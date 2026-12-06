@@ -13,14 +13,64 @@ import android.widget.PopupWindow;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-public abstract class MenuPopup implements ShowableListMenu, MenuPresenter, AdapterView.OnItemClickListener {
+public abstract class MenuPopup implements MenuPresenter, ShowableListMenu, AdapterView.OnItemClickListener {
     private Rect mEpicenterBounds;
+
+    public abstract void addMenu(MenuBuilder menuBuilder);
+
+    public abstract void setAnchorView(View view);
+
+    public abstract void setForceShowIcon(boolean z);
+
+    public abstract void setGravity(int i);
+
+    public abstract void setHorizontalOffset(int i);
+
+    public abstract void setOnDismissListener(PopupWindow.OnDismissListener onDismissListener);
+
+    public abstract void setShowTitle(boolean z);
+
+    public abstract void setVerticalOffset(int i);
+
+    public void setEpicenterBounds(Rect rect) {
+        this.mEpicenterBounds = rect;
+    }
+
+    public Rect getEpicenterBounds() {
+        return this.mEpicenterBounds;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void initForMenu(Context context, MenuBuilder menuBuilder) {
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public boolean expandItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
+        return false;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public boolean collapseItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
+        return false;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public int getId() {
+        return 0;
+    }
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
+        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
+        toMenuAdapter(listAdapter).mAdapterMenu.performItemAction((MenuItem) listAdapter.getItem(i), this, closeMenuOnSubMenuOpened() ? 0 : 4);
+    }
 
     /* JADX INFO: Access modifiers changed from: protected */
     public static int measureIndividualMenuWidth(ListAdapter listAdapter, ViewGroup viewGroup, Context context, int i) {
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(0, 0);
         int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(0, 0);
         int count = listAdapter.getCount();
+        ViewGroup viewGroup2 = viewGroup;
         View view = null;
         int i2 = 0;
         int i3 = 0;
@@ -30,10 +80,10 @@ public abstract class MenuPopup implements ShowableListMenu, MenuPresenter, Adap
                 view = null;
                 i3 = itemViewType;
             }
-            if (viewGroup == null) {
-                viewGroup = new FrameLayout(context);
+            if (viewGroup2 == null) {
+                viewGroup2 = new FrameLayout(context);
             }
-            view = listAdapter.getView(i4, view, viewGroup);
+            view = listAdapter.getView(i4, view, viewGroup2);
             view.measure(makeMeasureSpec, makeMeasureSpec2);
             int measuredWidth = view.getMeasuredWidth();
             if (measuredWidth >= i) {
@@ -44,6 +94,14 @@ public abstract class MenuPopup implements ShowableListMenu, MenuPresenter, Adap
             }
         }
         return i2;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public static MenuAdapter toMenuAdapter(ListAdapter listAdapter) {
+        if (listAdapter instanceof HeaderViewListAdapter) {
+            return (MenuAdapter) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter();
+        }
+        return (MenuAdapter) listAdapter;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -58,56 +116,7 @@ public abstract class MenuPopup implements ShowableListMenu, MenuPresenter, Adap
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static MenuAdapter toMenuAdapter(ListAdapter listAdapter) {
-        return listAdapter instanceof HeaderViewListAdapter ? (MenuAdapter) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (MenuAdapter) listAdapter;
-    }
-
-    public abstract void addMenu(MenuBuilder menuBuilder);
-
     protected boolean closeMenuOnSubMenuOpened() {
         return true;
     }
-
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public boolean collapseItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
-        return false;
-    }
-
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public boolean expandItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
-        return false;
-    }
-
-    public Rect getEpicenterBounds() {
-        return this.mEpicenterBounds;
-    }
-
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public void initForMenu(Context context, MenuBuilder menuBuilder) {
-    }
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        toMenuAdapter(listAdapter).mAdapterMenu.performItemAction((MenuItem) listAdapter.getItem(i), this, closeMenuOnSubMenuOpened() ? 0 : 4);
-    }
-
-    public abstract void setAnchorView(View view);
-
-    public void setEpicenterBounds(Rect rect) {
-        this.mEpicenterBounds = rect;
-    }
-
-    public abstract void setForceShowIcon(boolean z);
-
-    public abstract void setGravity(int i);
-
-    public abstract void setHorizontalOffset(int i);
-
-    public abstract void setOnDismissListener(PopupWindow.OnDismissListener onDismissListener);
-
-    public abstract void setShowTitle(boolean z);
-
-    public abstract void setVerticalOffset(int i);
 }

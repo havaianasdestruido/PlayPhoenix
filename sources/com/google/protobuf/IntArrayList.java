@@ -6,8 +6,8 @@ import java.util.Collection;
 import java.util.RandomAccess;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public final class IntArrayList extends AbstractProtobufList<Integer> implements Internal.IntList, RandomAccess, PrimitiveNonBoxingCollection {
+/* loaded from: classes2.dex */
+public final class IntArrayList extends AbstractProtobufList<Integer> implements Internal.IntList, PrimitiveNonBoxingCollection, RandomAccess {
     private static final IntArrayList EMPTY_LIST;
     private int[] array;
     private int size;
@@ -18,137 +18,51 @@ public final class IntArrayList extends AbstractProtobufList<Integer> implements
         intArrayList.makeImmutable();
     }
 
+    public static IntArrayList emptyList() {
+        return EMPTY_LIST;
+    }
+
     /* JADX INFO: Access modifiers changed from: package-private */
     public IntArrayList() {
         this(new int[10], 0);
     }
 
-    private IntArrayList(int[] iArr, int i) {
-        this.array = iArr;
-        this.size = i;
+    private IntArrayList(int[] other, int size) {
+        this.array = other;
+        this.size = size;
     }
 
-    private void addInt(int i, int i2) {
-        int i3;
+    @Override // java.util.AbstractList
+    protected void removeRange(int fromIndex, int toIndex) {
         ensureIsMutable();
-        if (i < 0 || i > (i3 = this.size)) {
-            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(i));
+        if (toIndex < fromIndex) {
+            throw new IndexOutOfBoundsException("toIndex < fromIndex");
         }
         int[] iArr = this.array;
-        if (i3 < iArr.length) {
-            System.arraycopy(iArr, i, iArr, i + 1, i3 - i);
-        } else {
-            int[] iArr2 = new int[((i3 * 3) / 2) + 1];
-            System.arraycopy(iArr, 0, iArr2, 0, i);
-            System.arraycopy(this.array, i, iArr2, i + 1, this.size - i);
-            this.array = iArr2;
-        }
-        this.array[i] = i2;
-        this.size++;
+        System.arraycopy(iArr, toIndex, iArr, fromIndex, this.size - toIndex);
+        this.size -= toIndex - fromIndex;
         this.modCount++;
     }
 
-    public static IntArrayList emptyList() {
-        return EMPTY_LIST;
-    }
-
-    private void ensureIndexInRange(int i) {
-        if (i < 0 || i >= this.size) {
-            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(i));
-        }
-    }
-
-    private String makeOutOfBoundsExceptionMessage(int i) {
-        return new StringBuilder(35).append("Index:").append(i).append(", Size:").append(this.size).toString();
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public void add(int i, Integer num) {
-        addInt(i, num.intValue());
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(Integer num) {
-        addInt(num.intValue());
-        return true;
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection<? extends Integer> collection) {
-        ensureIsMutable();
-        Internal.checkNotNull(collection);
-        if (collection instanceof IntArrayList) {
-            IntArrayList intArrayList = (IntArrayList) collection;
-            int i = intArrayList.size;
-            if (i == 0) {
-                return false;
-            }
-            int i2 = this.size;
-            if (Integer.MAX_VALUE - i2 >= i) {
-                int i3 = i2 + i;
-                int[] iArr = this.array;
-                if (i3 > iArr.length) {
-                    this.array = Arrays.copyOf(iArr, i3);
-                }
-                System.arraycopy(intArrayList.array, 0, this.array, this.size, intArrayList.size);
-                this.size = i3;
-                this.modCount++;
-                return true;
-            }
-            throw new OutOfMemoryError();
-        }
-        return super.addAll(collection);
-    }
-
-    public void addInt(int i) {
-        ensureIsMutable();
-        int i2 = this.size;
-        int[] iArr = this.array;
-        if (i2 == iArr.length) {
-            int[] iArr2 = new int[((i2 * 3) / 2) + 1];
-            System.arraycopy(iArr, 0, iArr2, 0, i2);
-            this.array = iArr2;
-        }
-        int[] iArr3 = this.array;
-        int i3 = this.size;
-        this.size = i3 + 1;
-        iArr3[i3] = i;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (obj instanceof IntArrayList) {
-            IntArrayList intArrayList = (IntArrayList) obj;
-            if (this.size != intArrayList.size) {
+        if (!(o instanceof IntArrayList)) {
+            return super.equals(o);
+        }
+        IntArrayList intArrayList = (IntArrayList) o;
+        if (this.size != intArrayList.size) {
+            return false;
+        }
+        int[] iArr = intArrayList.array;
+        for (int i = 0; i < this.size; i++) {
+            if (this.array[i] != iArr[i]) {
                 return false;
             }
-            int[] iArr = intArrayList.array;
-            for (int i = 0; i < this.size; i++) {
-                if (this.array[i] != iArr[i]) {
-                    return false;
-                }
-            }
-            return true;
         }
-        return super.equals(obj);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public Integer get(int i) {
-        return Integer.valueOf(getInt(i));
-    }
-
-    public int getInt(int i) {
-        ensureIndexInRange(i);
-        return this.array[i];
+        return true;
     }
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
@@ -160,73 +74,161 @@ public final class IntArrayList extends AbstractProtobufList<Integer> implements
         return i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public int indexOf(Object obj) {
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int size = size();
-            for (int i = 0; i < size; i++) {
-                if (this.array[i] == intValue) {
-                    return i;
-                }
-            }
-            return -1;
-        }
-        return -1;
-    }
-
     @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Integer> mutableCopyWithCapacity2(int i) {
-        if (i >= this.size) {
-            return new IntArrayList(Arrays.copyOf(this.array, i), this.size);
+    public Internal.ProtobufList<Integer> mutableCopyWithCapacity2(int capacity) {
+        if (capacity < this.size) {
+            throw new IllegalArgumentException();
         }
-        throw new IllegalArgumentException();
+        return new IntArrayList(Arrays.copyOf(this.array, capacity), this.size);
     }
 
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public Integer remove(int i) {
-        int i2;
-        ensureIsMutable();
-        ensureIndexInRange(i);
-        int[] iArr = this.array;
-        int i3 = iArr[i];
-        if (i < this.size - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (i2 - i) - 1);
-        }
-        this.size--;
-        this.modCount++;
-        return Integer.valueOf(i3);
+    @Override // java.util.AbstractList, java.util.List
+    public Integer get(int index) {
+        return Integer.valueOf(getInt(index));
     }
 
-    @Override // java.util.AbstractList
-    protected void removeRange(int i, int i2) {
-        ensureIsMutable();
-        if (i2 < i) {
-            throw new IndexOutOfBoundsException("toIndex < fromIndex");
-        }
-        int[] iArr = this.array;
-        System.arraycopy(iArr, i2, iArr, i, this.size - i2);
-        this.size -= i2 - i;
-        this.modCount++;
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public Integer set(int i, Integer num) {
-        return Integer.valueOf(setInt(i, num.intValue()));
-    }
-
-    public int setInt(int i, int i2) {
-        ensureIsMutable();
-        ensureIndexInRange(i);
-        int[] iArr = this.array;
-        int i3 = iArr[i];
-        iArr[i] = i2;
-        return i3;
+    public int getInt(int index) {
+        ensureIndexInRange(index);
+        return this.array[index];
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public int size() {
         return this.size;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    public Integer set(int index, Integer element) {
+        return Integer.valueOf(setInt(index, element.intValue()));
+    }
+
+    public int setInt(int index, int element) {
+        ensureIsMutable();
+        ensureIndexInRange(index);
+        int[] iArr = this.array;
+        int i = iArr[index];
+        iArr[index] = element;
+        return i;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean add(Integer element) {
+        addInt(element.intValue());
+        return true;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    public void add(int index, Integer element) {
+        addInt(index, element.intValue());
+    }
+
+    @Override // com.google.protobuf.Internal.IntList
+    public void addInt(int element) {
+        ensureIsMutable();
+        int i = this.size;
+        int[] iArr = this.array;
+        if (i == iArr.length) {
+            int[] iArr2 = new int[((i * 3) / 2) + 1];
+            System.arraycopy(iArr, 0, iArr2, 0, i);
+            this.array = iArr2;
+        }
+        int[] iArr3 = this.array;
+        int i2 = this.size;
+        this.size = i2 + 1;
+        iArr3[i2] = element;
+    }
+
+    private void addInt(int index, int element) {
+        int i;
+        ensureIsMutable();
+        if (index < 0 || index > (i = this.size)) {
+            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(index));
+        }
+        int[] iArr = this.array;
+        if (i < iArr.length) {
+            System.arraycopy(iArr, index, iArr, index + 1, i - index);
+        } else {
+            int[] iArr2 = new int[((i * 3) / 2) + 1];
+            System.arraycopy(iArr, 0, iArr2, 0, index);
+            System.arraycopy(this.array, index, iArr2, index + 1, this.size - index);
+            this.array = iArr2;
+        }
+        this.array[index] = element;
+        this.size++;
+        this.modCount++;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection<? extends Integer> collection) {
+        ensureIsMutable();
+        Internal.checkNotNull(collection);
+        if (!(collection instanceof IntArrayList)) {
+            return super.addAll(collection);
+        }
+        IntArrayList intArrayList = (IntArrayList) collection;
+        int i = intArrayList.size;
+        if (i == 0) {
+            return false;
+        }
+        int i2 = this.size;
+        if (Integer.MAX_VALUE - i2 < i) {
+            throw new OutOfMemoryError();
+        }
+        int i3 = i2 + i;
+        int[] iArr = this.array;
+        if (i3 > iArr.length) {
+            this.array = Arrays.copyOf(iArr, i3);
+        }
+        System.arraycopy(intArrayList.array, 0, this.array, this.size, intArrayList.size);
+        this.size = i3;
+        this.modCount++;
+        return true;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean remove(Object o) {
+        ensureIsMutable();
+        for (int i = 0; i < this.size; i++) {
+            if (o.equals(Integer.valueOf(this.array[i]))) {
+                int[] iArr = this.array;
+                System.arraycopy(iArr, i + 1, iArr, i, (this.size - i) - 1);
+                this.size--;
+                this.modCount++;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    public Integer remove(int index) {
+        int i;
+        ensureIsMutable();
+        ensureIndexInRange(index);
+        int[] iArr = this.array;
+        int i2 = iArr[index];
+        if (index < this.size - 1) {
+            System.arraycopy(iArr, index + 1, iArr, index, (i - index) - 1);
+        }
+        this.size--;
+        this.modCount++;
+        return Integer.valueOf(i2);
+    }
+
+    private void ensureIndexInRange(int index) {
+        if (index < 0 || index >= this.size) {
+            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(index));
+        }
+    }
+
+    private String makeOutOfBoundsExceptionMessage(int index) {
+        int i = this.size;
+        StringBuilder sb = new StringBuilder(35);
+        sb.append("Index:");
+        sb.append(index);
+        sb.append(", Size:");
+        sb.append(i);
+        return sb.toString();
     }
 }

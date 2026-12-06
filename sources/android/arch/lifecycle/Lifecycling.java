@@ -1,6 +1,5 @@
 package android.arch.lifecycle;
 
-import androidx.lifecycle.LifecycleObserver;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -13,6 +12,34 @@ import java.util.Map;
 public class Lifecycling {
     private static Map<Class<?>, Integer> sCallbackCache = new HashMap();
     private static Map<Class<?>, List<Constructor<? extends GeneratedAdapter>>> sClassToAdapters = new HashMap();
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static LifecycleEventObserver lifecycleEventObserver(Object obj) {
+        boolean z = obj instanceof LifecycleEventObserver;
+        boolean z2 = obj instanceof FullLifecycleObserver;
+        if (z && z2) {
+            return new FullLifecycleObserverAdapter((FullLifecycleObserver) obj, (LifecycleEventObserver) obj);
+        }
+        if (z2) {
+            return new FullLifecycleObserverAdapter((FullLifecycleObserver) obj, null);
+        }
+        if (z) {
+            return (LifecycleEventObserver) obj;
+        }
+        Class<?> cls = obj.getClass();
+        if (getObserverConstructorType(cls) == 2) {
+            List<Constructor<? extends GeneratedAdapter>> list = sClassToAdapters.get(cls);
+            if (list.size() == 1) {
+                return new SingleGeneratedAdapterObserver(createGeneratedAdapter(list.get(0), obj));
+            }
+            GeneratedAdapter[] generatedAdapterArr = new GeneratedAdapter[list.size()];
+            for (int i = 0; i < list.size(); i++) {
+                generatedAdapterArr[i] = createGeneratedAdapter(list.get(i), obj);
+            }
+            return new CompositeGeneratedAdaptersObserver(generatedAdapterArr);
+        }
+        return new ReflectiveGenericLifecycleObserver(obj);
+    }
 
     private static GeneratedAdapter createGeneratedAdapter(Constructor<? extends GeneratedAdapter> constructor, Object obj) {
         try {
@@ -50,10 +77,6 @@ public class Lifecycling {
         }
     }
 
-    public static String getAdapterName(String str) {
-        return str.replace(".", "_") + "_LifecycleAdapter";
-    }
-
     private static int getObserverConstructorType(Class<?> cls) {
         Integer num = sCallbackCache.get(cls);
         if (num != null) {
@@ -64,40 +87,7 @@ public class Lifecycling {
         return resolveObserverCallbackType;
     }
 
-    private static boolean isLifecycleParent(Class<?> cls) {
-        return cls != null && LifecycleObserver.class.isAssignableFrom(cls);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static LifecycleEventObserver lifecycleEventObserver(Object obj) {
-        boolean z = obj instanceof LifecycleEventObserver;
-        boolean z2 = obj instanceof FullLifecycleObserver;
-        if (z && z2) {
-            return new FullLifecycleObserverAdapter((FullLifecycleObserver) obj, (LifecycleEventObserver) obj);
-        }
-        if (z2) {
-            return new FullLifecycleObserverAdapter((FullLifecycleObserver) obj, null);
-        }
-        if (z) {
-            return (LifecycleEventObserver) obj;
-        }
-        Class<?> cls = obj.getClass();
-        if (getObserverConstructorType(cls) == 2) {
-            List<Constructor<? extends GeneratedAdapter>> list = sClassToAdapters.get(cls);
-            if (list.size() == 1) {
-                return new SingleGeneratedAdapterObserver(createGeneratedAdapter(list.get(0), obj));
-            }
-            GeneratedAdapter[] generatedAdapterArr = new GeneratedAdapter[list.size()];
-            for (int i = 0; i < list.size(); i++) {
-                generatedAdapterArr[i] = createGeneratedAdapter(list.get(i), obj);
-            }
-            return new CompositeGeneratedAdaptersObserver(generatedAdapterArr);
-        }
-        return new ReflectiveGenericLifecycleObserver(obj);
-    }
-
     private static int resolveObserverCallbackType(Class<?> cls) {
-        ArrayList arrayList;
         Class<?>[] interfaces;
         if (cls.getCanonicalName() == null) {
             return 1;
@@ -110,11 +100,11 @@ public class Lifecycling {
             return 1;
         } else {
             Class<? super Object> superclass = cls.getSuperclass();
-            if (!isLifecycleParent(superclass)) {
-                arrayList = null;
-            } else if (getObserverConstructorType(superclass) == 1) {
-                return 1;
-            } else {
+            ArrayList arrayList = null;
+            if (isLifecycleParent(superclass)) {
+                if (getObserverConstructorType(superclass) == 1) {
+                    return 1;
+                }
                 arrayList = new ArrayList(sClassToAdapters.get(superclass));
             }
             for (Class<?> cls2 : cls.getInterfaces()) {
@@ -134,5 +124,13 @@ public class Lifecycling {
             }
             return 1;
         }
+    }
+
+    private static boolean isLifecycleParent(Class<?> cls) {
+        return cls != null && LifecycleObserver.class.isAssignableFrom(cls);
+    }
+
+    public static String getAdapterName(String str) {
+        return str.replace(".", "_") + "_LifecycleAdapter";
     }
 }

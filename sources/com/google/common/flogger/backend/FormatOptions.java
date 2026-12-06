@@ -2,7 +2,7 @@ package com.google.common.flogger.backend;
 
 import com.google.common.flogger.parser.ParseException;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class FormatOptions {
     private static final FormatOptions DEFAULT;
     private static final long ENCODED_FLAG_INDICES;
@@ -19,105 +19,92 @@ public final class FormatOptions {
         DEFAULT = new FormatOptions(0, -1, -1);
     }
 
-    private FormatOptions(int i, int i2, int i3) {
-        this.flags = i;
-        this.width = i2;
-        this.precision = i3;
-    }
-
-    static boolean checkFlagConsistency(int i, boolean z) {
-        int i2;
-        if ((i & 9) == 9 || (i2 = i & 96) == 96) {
-            return false;
-        }
-        return i2 == 0 || z;
+    private static int indexOfFlagCharacter(char c) {
+        return ((int) ((ENCODED_FLAG_INDICES >>> ((c - ' ') * 3)) & 7)) - 1;
     }
 
     public static FormatOptions getDefault() {
         return DEFAULT;
     }
 
-    private static int indexOfFlagCharacter(char c) {
-        return ((int) ((ENCODED_FLAG_INDICES >>> ((c - ' ') * 3)) & 7)) - 1;
-    }
-
-    public static FormatOptions parse(String str, int i, int i2, boolean z) {
-        if (i != i2 || z) {
-            int i3 = z ? 128 : 0;
-            while (i != i2) {
-                int i4 = i + 1;
-                char charAt = str.charAt(i);
-                if (charAt < ' ' || charAt > '0') {
-                    int i5 = i4 - 1;
-                    if (charAt <= '9') {
-                        int i6 = charAt - '0';
-                        while (i4 != i2) {
-                            int i7 = i4 + 1;
-                            char charAt2 = str.charAt(i4);
-                            if (charAt2 == '.') {
-                                return new FormatOptions(i3, i6, parsePrecision(str, i7, i2));
-                            }
-                            char c = (char) (charAt2 - '0');
-                            if (c >= '\n') {
-                                throw ParseException.atPosition("invalid width character", str, i7 - 1);
-                            }
-                            i6 = (i6 * 10) + c;
-                            if (i6 > 999999) {
-                                throw ParseException.withBounds("width too large", str, i5, i2);
-                            }
-                            i4 = i7;
-                        }
-                        return new FormatOptions(i3, i6, -1);
-                    }
-                    throw ParseException.atPosition("invalid flag", str, i5);
-                }
+    public static FormatOptions parse(String message, int pos, int end, boolean isUpperCase) throws ParseException {
+        if (pos == end && !isUpperCase) {
+            return DEFAULT;
+        }
+        int i = isUpperCase ? 128 : 0;
+        while (pos != end) {
+            int i2 = pos + 1;
+            char charAt = message.charAt(pos);
+            if (charAt >= ' ' && charAt <= '0') {
                 int indexOfFlagCharacter = indexOfFlagCharacter(charAt);
                 if (indexOfFlagCharacter < 0) {
                     if (charAt == '.') {
-                        return new FormatOptions(i3, -1, parsePrecision(str, i4, i2));
+                        return new FormatOptions(i, -1, parsePrecision(message, i2, end));
                     }
-                    throw ParseException.atPosition("invalid flag", str, i4 - 1);
+                    throw ParseException.atPosition("invalid flag", message, i2 - 1);
                 }
-                int i8 = 1 << indexOfFlagCharacter;
-                if ((i3 & i8) != 0) {
-                    throw ParseException.atPosition("repeated flag", str, i4 - 1);
+                int i3 = 1 << indexOfFlagCharacter;
+                if ((i & i3) != 0) {
+                    throw ParseException.atPosition("repeated flag", message, i2 - 1);
                 }
-                i3 |= i8;
-                i = i4;
+                i |= i3;
+                pos = i2;
+            } else {
+                int i4 = i2 - 1;
+                if (charAt > '9') {
+                    throw ParseException.atPosition("invalid flag", message, i4);
+                }
+                int i5 = charAt - '0';
+                while (i2 != end) {
+                    int i6 = i2 + 1;
+                    char charAt2 = message.charAt(i2);
+                    if (charAt2 == '.') {
+                        return new FormatOptions(i, i5, parsePrecision(message, i6, end));
+                    }
+                    char c = (char) (charAt2 - '0');
+                    if (c >= '\n') {
+                        throw ParseException.atPosition("invalid width character", message, i6 - 1);
+                    }
+                    i5 = (i5 * 10) + c;
+                    if (i5 > 999999) {
+                        throw ParseException.withBounds("width too large", message, i4, end);
+                    }
+                    i2 = i6;
+                }
+                return new FormatOptions(i, i5, -1);
             }
-            return new FormatOptions(i3, -1, -1);
         }
-        return DEFAULT;
+        return new FormatOptions(i, -1, -1);
     }
 
-    private static int parsePrecision(String str, int i, int i2) {
-        if (i != i2) {
-            int i3 = 0;
-            for (int i4 = i; i4 < i2; i4++) {
-                char charAt = (char) (str.charAt(i4) - '0');
-                if (charAt >= '\n') {
-                    throw ParseException.atPosition("invalid precision character", str, i4);
-                }
-                i3 = (i3 * 10) + charAt;
-                if (i3 > 999999) {
-                    throw ParseException.withBounds("precision too large", str, i, i2);
-                }
-            }
-            if (i3 != 0 || i2 == i + 1) {
-                return i3;
-            }
-            throw ParseException.withBounds("invalid precision", str, i, i2);
+    private static int parsePrecision(String message, int start, int end) throws ParseException {
+        if (start == end) {
+            throw ParseException.atPosition("missing precision", message, start - 1);
         }
-        throw ParseException.atPosition("missing precision", str, i - 1);
+        int i = 0;
+        for (int i2 = start; i2 < end; i2++) {
+            char charAt = (char) (message.charAt(i2) - '0');
+            if (charAt >= '\n') {
+                throw ParseException.atPosition("invalid precision character", message, i2);
+            }
+            i = (i * 10) + charAt;
+            if (i > 999999) {
+                throw ParseException.withBounds("precision too large", message, start, end);
+            }
+        }
+        if (i == 0 && end != start + 1) {
+            throw ParseException.withBounds("invalid precision", message, start, end);
+        }
+        return i;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int parseValidFlags(String str, boolean z) {
-        int i = z ? 128 : 0;
-        for (int i2 = 0; i2 < str.length(); i2++) {
-            int indexOfFlagCharacter = indexOfFlagCharacter(str.charAt(i2));
+    public static int parseValidFlags(String flagChars, boolean hasUpperVariant) {
+        int i = hasUpperVariant ? 128 : 0;
+        for (int i2 = 0; i2 < flagChars.length(); i2++) {
+            int indexOfFlagCharacter = indexOfFlagCharacter(flagChars.charAt(i2));
             if (indexOfFlagCharacter < 0) {
-                String valueOf = String.valueOf(str);
+                String valueOf = String.valueOf(flagChars);
                 throw new IllegalArgumentException(valueOf.length() != 0 ? "invalid flags: ".concat(valueOf) : new String("invalid flags: "));
             }
             i |= 1 << indexOfFlagCharacter;
@@ -125,7 +112,74 @@ public final class FormatOptions {
         return i;
     }
 
-    public StringBuilder appendPrintfOptions(StringBuilder sb) {
+    private FormatOptions(int flags, int width, int precision) {
+        this.flags = flags;
+        this.width = width;
+        this.precision = precision;
+    }
+
+    public FormatOptions filter(int allowedFlags, boolean allowWidth, boolean allowPrecision) {
+        if (isDefault()) {
+            return this;
+        }
+        int i = allowedFlags & this.flags;
+        int i2 = allowWidth ? this.width : -1;
+        int i3 = allowPrecision ? this.precision : -1;
+        if (i == 0 && i2 == -1 && i3 == -1) {
+            return DEFAULT;
+        }
+        if (i == this.flags && i2 == this.width && i3 == this.precision) {
+            return this;
+        }
+        return new FormatOptions(i, i2, i3);
+    }
+
+    public boolean isDefault() {
+        return this == getDefault();
+    }
+
+    public int getWidth() {
+        return this.width;
+    }
+
+    public int getPrecision() {
+        return this.precision;
+    }
+
+    public boolean validate(int allowedFlags, boolean allowPrecision) {
+        if (isDefault()) {
+            return true;
+        }
+        if (((allowedFlags ^ (-1)) & this.flags) != 0) {
+            return false;
+        }
+        if (allowPrecision || this.precision == -1) {
+            return checkFlagConsistency(this.flags, getWidth() != -1);
+        }
+        return false;
+    }
+
+    static boolean checkFlagConsistency(int flags, boolean hasWidth) {
+        int i;
+        if ((flags & 9) == 9 || (i = flags & 96) == 96) {
+            return false;
+        }
+        return i == 0 || hasWidth;
+    }
+
+    public boolean areValidFor(FormatChar formatChar) {
+        return validate(formatChar.getAllowedFlags(), formatChar.getType().supportsPrecision());
+    }
+
+    public int getFlags() {
+        return this.flags;
+    }
+
+    public boolean shouldUpperCase() {
+        return (this.flags & 128) != 0;
+    }
+
+    public StringBuilder appendPrintfOptions(StringBuilder out) {
         if (!isDefault()) {
             int i = this.flags & (-129);
             int i2 = 0;
@@ -135,82 +189,34 @@ public final class FormatOptions {
                     break;
                 }
                 if ((i3 & i) != 0) {
-                    sb.append(" #(+,-0".charAt(i2));
+                    out.append(" #(+,-0".charAt(i2));
                 }
                 i2++;
             }
             int i4 = this.width;
             if (i4 != -1) {
-                sb.append(i4);
+                out.append(i4);
             }
             if (this.precision != -1) {
-                sb.append('.').append(this.precision);
+                out.append('.');
+                out.append(this.precision);
             }
         }
-        return sb;
+        return out;
     }
 
-    public boolean areValidFor(FormatChar formatChar) {
-        return validate(formatChar.getAllowedFlags(), formatChar.getType().supportsPrecision());
-    }
-
-    public boolean equals(Object obj) {
-        if (obj == this) {
+    public boolean equals(Object o) {
+        if (o == this) {
             return true;
         }
-        if (obj instanceof FormatOptions) {
-            FormatOptions formatOptions = (FormatOptions) obj;
+        if (o instanceof FormatOptions) {
+            FormatOptions formatOptions = (FormatOptions) o;
             return formatOptions.flags == this.flags && formatOptions.width == this.width && formatOptions.precision == this.precision;
         }
         return false;
     }
 
-    public FormatOptions filter(int i, boolean z, boolean z2) {
-        if (isDefault()) {
-            return this;
-        }
-        int i2 = this.flags;
-        int i3 = i & i2;
-        int i4 = z ? this.width : -1;
-        int i5 = z2 ? this.precision : -1;
-        return (i3 == 0 && i4 == -1 && i5 == -1) ? DEFAULT : (i3 == i2 && i4 == this.width && i5 == this.precision) ? this : new FormatOptions(i3, i4, i5);
-    }
-
-    public int getFlags() {
-        return this.flags;
-    }
-
-    public int getPrecision() {
-        return this.precision;
-    }
-
-    public int getWidth() {
-        return this.width;
-    }
-
     public int hashCode() {
         return (((this.flags * 31) + this.width) * 31) + this.precision;
-    }
-
-    public boolean isDefault() {
-        return this == getDefault();
-    }
-
-    public boolean shouldUpperCase() {
-        return (this.flags & 128) != 0;
-    }
-
-    public boolean validate(int i, boolean z) {
-        if (isDefault()) {
-            return true;
-        }
-        int i2 = this.flags;
-        if (((i ^ (-1)) & i2) != 0) {
-            return false;
-        }
-        if (z || this.precision == -1) {
-            return checkFlagConsistency(i2, getWidth() != -1);
-        }
-        return false;
     }
 }

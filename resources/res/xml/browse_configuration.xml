@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clients>
+    <client applicable="concierge|nautilus" includeArt="true" includeTracks="false" pkg="com.google.android.projection.gearhead">
+        <item id="root">
+            <item contentStyle="GRID" display="@string/situation_driving" id="driving_situation">
+                <content type="DRIVING_SITUATION"/>
+            </item>
+            <item contentStyle="GRID" display="@string/recents_title" id="recents">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RECENT"/>
+            </item>
+            <item display="@string/recents_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/mbs_podcasts_title" id="podcast_series">
+                <content max="20" type="PODCAST_SERIES"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.projection.gearhead">
+        <item contentStyle="GRID" id="root">
+            <item contentStyle="GRID" display="@string/top_menu_radio" id="radio">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RECENTRADIOSTATIONS"/>
+            </item>
+            <item contentStyle="GRID" display="@string/recents_title" id="listen_now">
+                <content type="IFLRADIO"/>
+                <content max="10" type="RECENT"/>
+                <content max="10" type="MAINSTAGE"/>
+            </item>
+            <item display="@string/recents_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/mbs_podcasts_title" id="podcast_series">
+                <content max="20" type="PODCAST_SERIES"/>
+            </item>
+        </item>
+    </client>
+    <client applicable="concierge|nautilus" includeArt="true" includeTracks="false" pkg="com.android.car.media">
+        <item id="root">
+            <item contentStyle="GRID" display="@string/situation_driving" id="driving_situation">
+                <content type="DRIVING_SITUATION"/>
+            </item>
+            <item contentStyle="GRID" display="@string/recents_title" id="recents">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RECENT"/>
+            </item>
+            <item display="@string/recents_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/mbs_podcasts_title" id="podcast_series">
+                <content max="20" type="PODCAST_SERIES"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.android.car.media">
+        <item contentStyle="GRID" id="root">
+            <item contentStyle="GRID" display="@string/top_menu_radio" id="radio">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RECENTRADIOSTATIONS"/>
+            </item>
+            <item contentStyle="GRID" display="@string/recents_title" id="listen_now">
+                <content type="IFLRADIO"/>
+                <content max="10" type="RECENT"/>
+                <content max="10" type="MAINSTAGE"/>
+            </item>
+            <item display="@string/recents_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/mbs_podcasts_title" id="podcast_series">
+                <content max="20" type="PODCAST_SERIES"/>
+            </item>
+        </item>
+    </client>
+    <client applicable="concierge|nautilus" includeArt="true" includeTracks="false" pkg="com.google.android.mediasimulator">
+        <item id="root">
+            <item display="@string/recents_title" id="recents">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RECENT"/>
+            </item>
+            <item display="@string/recents_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/top_menu_radio" id="radio">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RADIOSTATIONS"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.mediasimulator">
+        <item id="root">
+            <item display="@string/top_menu_radio" id="radio">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RADIOSTATIONS"/>
+            </item>
+            <item display="@string/recents_title" id="listen_now">
+                <content type="IFLRADIO"/>
+                <content max="10" type="RECENT"/>
+                <content max="10" type="MAINSTAGE"/>
+            </item>
+            <item display="@string/recents_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.wearable.app">
+        <item id="root">
+            <item display="@string/top_menu_mainstage" id="listen_now">
+                <content type="IFLRADIO"/>
+                <content max="10" type="RECENT"/>
+                <content max="10" type="MAINSTAGE"/>
+            </item>
+            <item display="@string/recent_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/top_menu_radio" id="radio">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RADIOSTATIONS"/>
+            </item>
+            <item display="@string/mbs_podcasts_title" id="podcast_series">
+                <content max="20" type="PODCAST_SERIES"/>
+            </item>
+        </item>
+    </client>
+    <client canPlayFolders="true" includeArt="true" includeTracks="true" pkg="com.google.android.deskclock">
+        <item id="root">
+            <item display="@string/mbs_albums_title" id="albums">
+                <content max="100" type="linear"/>
+            </item>
+            <item display="@string/mbs_artists_title" id="artists">
+                <content max="100" type="sweep"/>
+            </item>
+            <item display="@string/mbs_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="100" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/top_menu_radio" id="radio">
+                <content max="100" type="RADIOSTATIONS"/>
+            </item>
+            <item display="@string/mbs_all_songs_title" id="allsongs">
+                <content max="100" type="radial"/>
+            </item>
+        </item>
+    </client>
+    <client canPlayFolders="true" includeArt="true" pkg="com.google.android.music.experimental.mediasessiondemo">
+        <item id="root">
+            <item display="@string/container_title_my_library" id="my_library">
+                <item display="@string/mbs_playlists_title" id="playlist">
+                    <content type="AUTOPLAYLIST"/>
+                    <content max="15" type="PLAYLISTS"/>
+                </item>
+                <item display="@string/top_menu_radio" id="radio">
+                    <content max="15" type="RADIOSTATIONS"/>
+                </item>
+                <item display="@string/mbs_artists_title" id="artists">
+                    <content max="15" type="sweep"/>
+                </item>
+                <item display="@string/mbs_albums_title" id="albums">
+                    <content max="15" type="linear"/>
+                </item>
+                <item display="@string/mbs_all_songs_title" id="allsongs">
+                    <content max="10" type="radial"/>
+                </item>
+            </item>
+            <item display="@string/top_menu_mainstage" id="listen_now">
+                <content type="IFLRADIO"/>
+                <content max="5" type="MAINSTAGE"/>
+            </item>
+            <item display="@string/recents_title" id="recents">
+                <content max="10" type="RECENT"/>
+            </item>
+            <item display="@string/situation_working_out" id="working_out_situation">
+                <content max="5" type="WORKING_OUT_SITUATION"/>
+            </item>
+            <item display="@string/top_menu_radio" id="radio">
+                <content type="IFLRADIO"/>
+                <content max="20" type="RADIOSTATIONS"/>
+            </item>
+            <item display="@string/mbs_podcasts_title" id="podcast_series">
+                <content max="20" type="PODCAST_SERIES"/>
+            </item>
+            <item display="@string/mbs_albums_title" id="albums">
+                <content max="20" type="linear"/>
+            </item>
+            <item display="@string/mbs_artists_title" id="artists">
+                <content max="20" type="sweep"/>
+            </item>
+            <item display="@string/mbs_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/mbs_all_songs_title" id="allsongs">
+                <content max="20" type="radial"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="false" pkg="com.google.android.music.generic">
+        <item id="root">
+            <item display="@string/mbs_albums_title" id="albums">
+                <content type="linear"/>
+            </item>
+            <item display="@string/mbs_artists_title" id="artists">
+                <content type="sweep"/>
+            </item>
+            <item display="@string/mbs_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content type="PLAYLISTS"/>
+            </item>
+            <item display="@string/mbs_all_songs_title" id="allsongs">
+                <content type="radial"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.music.recents">
+        <item id="root">
+            <item display="@string/recents_title" id="recents">
+                <content max="10" type="RECENT"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.music.listennow">
+        <item id="root">
+            <item display="@string/top_menu_mainstage" id="listen_now">
+                <content type="IFLRADIO"/>
+                <content max="5" type="RECENT"/>
+                <content max="5" type="MAINSTAGE"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.music.suggested.watch">
+        <item id="root">
+            <content max="5" type="RECENT"/>
+            <content max="5" type="MAINSTAGE"/>
+        </item>
+    </client>
+    <client canPlayFolders="true" hideEmptyFolders="true" includeArt="false" includeTracks="false" pkg="com.google.android.music.uimodetype.watch">
+        <item id="root">
+            <item display="@string/explore_recommended_title" id="listen_now">
+                <content type="IFLRADIO"/>
+                <content max="10" type="MAINSTAGE"/>
+            </item>
+            <item display="@string/recents_title" id="recents">
+                <content max="10" type="RECENT"/>
+            </item>
+            <item display="@string/situation_working_out" id="working_out_situation">
+                <content max="5" type="WORKING_OUT_SITUATION"/>
+            </item>
+            <item display="@string/container_title_my_library" id="my_library">
+                <item display="@string/mbs_playlists_title" id="playlist">
+                    <content type="AUTOPLAYLIST"/>
+                    <content max="100" type="PLAYLISTS"/>
+                </item>
+                <item display="@string/top_menu_radio" id="radio">
+                    <content max="100" type="RADIOSTATIONS"/>
+                </item>
+                <item display="@string/mbs_artists_title" id="artists">
+                    <content max="100" type="sweep"/>
+                </item>
+                <item display="@string/mbs_albums_title" id="albums">
+                    <content max="100" type="linear"/>
+                </item>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.music.uimodetype.car">
+        <item contentStyle="GRID" id="root">
+            <item contentStyle="GRID" display="@string/situation_driving" id="driving_situation">
+                <content type="DRIVING_SITUATION"/>
+            </item>
+            <item contentStyle="GRID" display="@string/top_menu_mainstage" id="listen_now">
+                <content type="IFLRADIO"/>
+                <content max="10" type="RECENT"/>
+                <content max="10" type="MAINSTAGE"/>
+            </item>
+            <item display="@string/mbs_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/mbs_podcasts_title" id="podcast_series">
+                <content max="20" type="PODCAST_SERIES"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.music.fitnessmode.original">
+        <item id="root">
+            <item display="@string/situation_working_out" id="working_out_situation">
+                <content type="WORKING_OUT_SITUATION"/>
+            </item>
+            <item display="@string/mbs_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/recents_title" id="recents">
+                <content max="20" type="RECENT"/>
+            </item>
+        </item>
+    </client>
+    <client includeArt="true" includeTracks="false" pkg="com.google.android.music.fitnessmode">
+        <item id="root">
+            <item display="@string/situation_working_out" id="working_out_situation">
+                <content type="WORKING_OUT_SITUATION"/>
+            </item>
+            <item display="@string/mbs_playlists_title" id="playlist">
+                <content type="AUTOPLAYLIST"/>
+                <content max="20" type="PLAYLISTS"/>
+            </item>
+            <item display="@string/recents_title" id="recents">
+                <content max="20" type="RECENT"/>
+            </item>
+        </item>
+    </client>
+    <client canPlayFolders="true" hideEmptyFolders="false" includeArt="false" includeTracks="true" pkg="com.google.android.music.uimodetype.tv">
+        <item id="root">
+            <item display="@string/top_menu_home" id="home" remote="true"/>
+            <item display="@string/recents_title" id="recents">
+                <content max="100" type="RECENT"/>
+            </item>
+            <item display="@string/container_title_my_library" id="my_library">
+                <item display="@string/mbs_playlists_title" id="playlist">
+                    <content type="AUTOPLAYLIST"/>
+                    <content type="PLAYLISTS"/>
+                </item>
+                <item display="@string/top_menu_radio" id="radio">
+                    <content type="RADIOSTATIONS"/>
+                </item>
+                <item display="@string/mbs_artists_title" id="artists">
+                    <content type="sweep"/>
+                </item>
+                <item display="@string/mbs_albums_title" id="albums">
+                    <content type="linear"/>
+                </item>
+                <item display="@string/mbs_all_songs_title" id="allsongs">
+                    <content type="radial"/>
+                </item>
+            </item>
+        </item>
+    </client>
+    <client includeArt="false" includeTracks="false" pkg="com.google.android.apps.gmm*">
+        <item id="root">
+            <content max="5" type="RECENT"/>
+            <content type="AUTOPLAYLIST"/>
+            <content max="5" type="PLAYLISTS"/>
+        </item>
+    </client>
+</clients>

@@ -14,6 +14,18 @@ class PathProperty<T> extends Property<T, Float> {
     private final float[] mPosition;
     private final Property<T, PointF> mProperty;
 
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.util.Property
+    public /* bridge */ /* synthetic */ Float get(Object obj) {
+        return get((PathProperty<T>) obj);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.util.Property
+    public /* bridge */ /* synthetic */ void set(Object obj, Float f) {
+        set2((PathProperty<T>) obj, f);
+    }
+
     /* JADX INFO: Access modifiers changed from: package-private */
     public PathProperty(Property<T, PointF> property, Path path) {
         super(Float.class, property.getName());
@@ -31,12 +43,6 @@ class PathProperty<T> extends Property<T, Float> {
         return Float.valueOf(this.mCurrentFraction);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.util.Property
-    public /* bridge */ /* synthetic */ Float get(Object obj) {
-        return get((PathProperty<T>) obj);
-    }
-
     /* renamed from: set  reason: avoid collision after fix types in other method */
     public void set2(T t, Float f) {
         this.mCurrentFraction = f.floatValue();
@@ -44,11 +50,5 @@ class PathProperty<T> extends Property<T, Float> {
         this.mPointF.x = this.mPosition[0];
         this.mPointF.y = this.mPosition[1];
         this.mProperty.set(t, this.mPointF);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.util.Property
-    public /* bridge */ /* synthetic */ void set(Object obj, Float f) {
-        set2((PathProperty<T>) obj, f);
     }
 }

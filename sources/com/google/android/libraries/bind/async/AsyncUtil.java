@@ -10,11 +10,10 @@ public class AsyncUtil {
     private static final ExecutorService immediateExecutor;
     private static Thread mainThread;
     private static final ExecutorService mainThreadExecutor;
-    private static final Handler mainThreadHandler;
+    private static final Handler mainThreadHandler = new Handler(Looper.getMainLooper());
 
     static {
-        Handler handler = new Handler(Looper.getMainLooper());
-        mainThreadHandler = handler;
+        Handler handler = mainThreadHandler;
         handler.getClass();
         mainThreadExecutor = new DelegatingExecutorService(AsyncUtil$$Lambda$0.get$Lambda(handler));
         mainThread = Looper.getMainLooper().getThread();
@@ -31,5 +30,14 @@ public class AsyncUtil {
 
     public static Handler mainThreadHandler() {
         return mainThreadHandler;
+    }
+
+    public static ExecutorService mainThreadExecutor() {
+        return mainThreadExecutor;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static ExecutorService immediateExecutor() {
+        return immediateExecutor;
     }
 }

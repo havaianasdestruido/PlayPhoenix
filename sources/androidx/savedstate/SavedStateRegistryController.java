@@ -12,10 +12,6 @@ public final class SavedStateRegistryController {
         this.mOwner = savedStateRegistryOwner;
     }
 
-    public static SavedStateRegistryController create(SavedStateRegistryOwner savedStateRegistryOwner) {
-        return new SavedStateRegistryController(savedStateRegistryOwner);
-    }
-
     public SavedStateRegistry getSavedStateRegistry() {
         return this.mRegistry;
     }
@@ -31,5 +27,9 @@ public final class SavedStateRegistryController {
 
     public void performSave(Bundle bundle) {
         this.mRegistry.performSave(bundle);
+    }
+
+    public static SavedStateRegistryController create(SavedStateRegistryOwner savedStateRegistryOwner) {
+        return new SavedStateRegistryController(savedStateRegistryOwner);
     }
 }

@@ -11,6 +11,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /* loaded from: classes.dex */
 public class FrameMetricsAggregator {
@@ -36,8 +37,70 @@ public class FrameMetricsAggregator {
     public static final int TOTAL_INDEX = 0;
     private FrameMetricsBaseImpl mInstance;
 
+    @Retention(RetentionPolicy.SOURCE)
     /* loaded from: classes.dex */
-    class FrameMetricsApi24Impl extends FrameMetricsBaseImpl {
+    public @interface MetricType {
+    }
+
+    public FrameMetricsAggregator() {
+        this(1);
+    }
+
+    public FrameMetricsAggregator(int i) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            this.mInstance = new FrameMetricsApi24Impl(i);
+        } else {
+            this.mInstance = new FrameMetricsBaseImpl();
+        }
+    }
+
+    public void add(Activity activity) {
+        this.mInstance.add(activity);
+    }
+
+    public SparseIntArray[] remove(Activity activity) {
+        return this.mInstance.remove(activity);
+    }
+
+    public SparseIntArray[] stop() {
+        return this.mInstance.stop();
+    }
+
+    public SparseIntArray[] reset() {
+        return this.mInstance.reset();
+    }
+
+    public SparseIntArray[] getMetrics() {
+        return this.mInstance.getMetrics();
+    }
+
+    /* loaded from: classes.dex */
+    private static class FrameMetricsBaseImpl {
+        FrameMetricsBaseImpl() {
+        }
+
+        public void add(Activity activity) {
+        }
+
+        public SparseIntArray[] remove(Activity activity) {
+            return null;
+        }
+
+        public SparseIntArray[] stop() {
+            return null;
+        }
+
+        public SparseIntArray[] getMetrics() {
+            return null;
+        }
+
+        public SparseIntArray[] reset() {
+            return null;
+        }
+    }
+
+    /* loaded from: classes.dex */
+    private static class FrameMetricsApi24Impl extends FrameMetricsBaseImpl {
         private static final int NANOS_PER_MS = 1000000;
         private static final int NANOS_ROUNDING_VALUE = 500000;
         int mTrackingFlags;
@@ -91,6 +154,15 @@ public class FrameMetricsAggregator {
             this.mTrackingFlags = i;
         }
 
+        void addDurationItem(SparseIntArray sparseIntArray, long j) {
+            if (sparseIntArray != null) {
+                int i = (int) ((500000 + j) / 1000000);
+                if (j >= 0) {
+                    sparseIntArray.put(i, sparseIntArray.get(i) + 1);
+                }
+            }
+        }
+
         @Override // android.support.v4.app.FrameMetricsAggregator.FrameMetricsBaseImpl
         public void add(Activity activity) {
             if (sHandlerThread == null) {
@@ -109,37 +181,38 @@ public class FrameMetricsAggregator {
             this.mActivities.add(new WeakReference<>(activity));
         }
 
-        void addDurationItem(SparseIntArray sparseIntArray, long j) {
-            if (sparseIntArray != null) {
-                int i = (int) ((500000 + j) / 1000000);
-                if (j >= 0) {
-                    sparseIntArray.put(i, sparseIntArray.get(i) + 1);
-                }
-            }
-        }
-
-        @Override // android.support.v4.app.FrameMetricsAggregator.FrameMetricsBaseImpl
-        public SparseIntArray[] getMetrics() {
-            return this.mMetrics;
-        }
-
         @Override // android.support.v4.app.FrameMetricsAggregator.FrameMetricsBaseImpl
         public SparseIntArray[] remove(Activity activity) {
-            ArrayList<WeakReference<Activity>> arrayList = this.mActivities;
-            int size = arrayList.size();
-            int i = 0;
+            Iterator<WeakReference<Activity>> it = this.mActivities.iterator();
             while (true) {
-                if (i >= size) {
+                if (!it.hasNext()) {
                     break;
                 }
-                WeakReference<Activity> weakReference = arrayList.get(i);
-                i++;
-                if (weakReference.get() == activity) {
-                    this.mActivities.remove(weakReference);
+                WeakReference<Activity> next = it.next();
+                if (next.get() == activity) {
+                    this.mActivities.remove(next);
                     break;
                 }
             }
             activity.getWindow().removeOnFrameMetricsAvailableListener(this.mListener);
+            return this.mMetrics;
+        }
+
+        @Override // android.support.v4.app.FrameMetricsAggregator.FrameMetricsBaseImpl
+        public SparseIntArray[] stop() {
+            for (int size = this.mActivities.size() - 1; size >= 0; size--) {
+                WeakReference<Activity> weakReference = this.mActivities.get(size);
+                Activity activity = weakReference.get();
+                if (weakReference.get() != null) {
+                    activity.getWindow().removeOnFrameMetricsAvailableListener(this.mListener);
+                    this.mActivities.remove(size);
+                }
+            }
+            return this.mMetrics;
+        }
+
+        @Override // android.support.v4.app.FrameMetricsAggregator.FrameMetricsBaseImpl
+        public SparseIntArray[] getMetrics() {
             return this.mMetrics;
         }
 
@@ -149,84 +222,5 @@ public class FrameMetricsAggregator {
             this.mMetrics = new SparseIntArray[9];
             return sparseIntArrayArr;
         }
-
-        @Override // android.support.v4.app.FrameMetricsAggregator.FrameMetricsBaseImpl
-        public SparseIntArray[] stop() {
-            int size = this.mActivities.size();
-            while (true) {
-                size--;
-                if (size < 0) {
-                    return this.mMetrics;
-                }
-                WeakReference<Activity> weakReference = this.mActivities.get(size);
-                Activity activity = weakReference.get();
-                if (weakReference.get() != null) {
-                    activity.getWindow().removeOnFrameMetricsAvailableListener(this.mListener);
-                    this.mActivities.remove(size);
-                }
-            }
-        }
-    }
-
-    /* loaded from: classes.dex */
-    class FrameMetricsBaseImpl {
-        FrameMetricsBaseImpl() {
-        }
-
-        public void add(Activity activity) {
-        }
-
-        public SparseIntArray[] getMetrics() {
-            return null;
-        }
-
-        public SparseIntArray[] remove(Activity activity) {
-            return null;
-        }
-
-        public SparseIntArray[] reset() {
-            return null;
-        }
-
-        public SparseIntArray[] stop() {
-            return null;
-        }
-    }
-
-    @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
-    public @interface MetricType {
-    }
-
-    public FrameMetricsAggregator() {
-        this(1);
-    }
-
-    public FrameMetricsAggregator(int i) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            this.mInstance = new FrameMetricsApi24Impl(i);
-        } else {
-            this.mInstance = new FrameMetricsBaseImpl();
-        }
-    }
-
-    public void add(Activity activity) {
-        this.mInstance.add(activity);
-    }
-
-    public SparseIntArray[] getMetrics() {
-        return this.mInstance.getMetrics();
-    }
-
-    public SparseIntArray[] remove(Activity activity) {
-        return this.mInstance.remove(activity);
-    }
-
-    public SparseIntArray[] reset() {
-        return this.mInstance.reset();
-    }
-
-    public SparseIntArray[] stop() {
-        return this.mInstance.stop();
     }
 }

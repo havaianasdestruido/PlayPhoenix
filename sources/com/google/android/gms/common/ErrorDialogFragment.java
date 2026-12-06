@@ -1,34 +1,32 @@
 package com.google.android.gms.common;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.DialogFragment;
 import android.app.FragmentManager;
 import android.content.DialogInterface;
 import android.os.Bundle;
-import com.google.android.gms.common.internal.Preconditions;
+import com.google.android.gms.common.internal.zzac;
 
 /* loaded from: classes.dex */
 public class ErrorDialogFragment extends DialogFragment {
-    private DialogInterface.OnCancelListener mCancelListener;
-    private Dialog mDialog;
-    private Dialog mEmptyDialog;
+    private Dialog mDialog = null;
+    private DialogInterface.OnCancelListener zzaJQ = null;
 
     public static ErrorDialogFragment newInstance(Dialog dialog, DialogInterface.OnCancelListener onCancelListener) {
         ErrorDialogFragment errorDialogFragment = new ErrorDialogFragment();
-        Dialog dialog2 = (Dialog) Preconditions.checkNotNull(dialog, "Cannot display null dialog");
+        Dialog dialog2 = (Dialog) zzac.zzb(dialog, "Cannot display null dialog");
         dialog2.setOnCancelListener(null);
         dialog2.setOnDismissListener(null);
         errorDialogFragment.mDialog = dialog2;
         if (onCancelListener != null) {
-            errorDialogFragment.mCancelListener = onCancelListener;
+            errorDialogFragment.zzaJQ = onCancelListener;
         }
         return errorDialogFragment;
     }
 
     @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
     public void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.mCancelListener;
+        DialogInterface.OnCancelListener onCancelListener = this.zzaJQ;
         if (onCancelListener != null) {
             onCancelListener.onCancel(dialogInterface);
         }
@@ -36,15 +34,10 @@ public class ErrorDialogFragment extends DialogFragment {
 
     @Override // android.app.DialogFragment
     public Dialog onCreateDialog(Bundle bundle) {
-        Dialog dialog = this.mDialog;
-        if (dialog == null) {
+        if (this.mDialog == null) {
             setShowsDialog(false);
-            if (this.mEmptyDialog == null) {
-                this.mEmptyDialog = new AlertDialog.Builder(getActivity()).create();
-            }
-            return this.mEmptyDialog;
         }
-        return dialog;
+        return this.mDialog;
     }
 
     @Override // android.app.DialogFragment

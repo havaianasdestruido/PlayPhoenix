@@ -22,7 +22,10 @@ public class TransitionValues {
     public boolean equals(Object obj) {
         if (obj instanceof TransitionValues) {
             TransitionValues transitionValues = (TransitionValues) obj;
-            return this.view == transitionValues.view && this.values.equals(transitionValues.values);
+            if (this.view == transitionValues.view && this.values.equals(transitionValues.values)) {
+                return true;
+            }
+            return false;
         }
         return false;
     }

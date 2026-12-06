@@ -1,6 +1,8 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+import java.io.IOException;
+
+/* loaded from: classes2.dex */
 public abstract class ByteOutput {
-    public abstract void writeLazy(byte[] bArr, int i, int i2);
+    public abstract void writeLazy(byte[] value, int offset, int length) throws IOException;
 }

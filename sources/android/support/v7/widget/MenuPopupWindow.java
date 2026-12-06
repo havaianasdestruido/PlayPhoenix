@@ -24,24 +24,82 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
     private static Method sSetTouchModalMethod;
     private MenuItemHoverListener mHoverListener;
 
+    static {
+        try {
+            if (Build.VERSION.SDK_INT <= 28) {
+                sSetTouchModalMethod = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
+            }
+        } catch (NoSuchMethodException e) {
+            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
+        }
+    }
+
+    public MenuPopupWindow(Context context, AttributeSet attributeSet, int i, int i2) {
+        super(context, attributeSet, i, i2);
+    }
+
+    @Override // android.support.v7.widget.ListPopupWindow
+    DropDownListView createDropDownListView(Context context, boolean z) {
+        MenuDropDownListView menuDropDownListView = new MenuDropDownListView(context, z);
+        menuDropDownListView.setHoverListener(this);
+        return menuDropDownListView;
+    }
+
+    public void setEnterTransition(Object obj) {
+        if (Build.VERSION.SDK_INT >= 23) {
+            this.mPopup.setEnterTransition((Transition) obj);
+        }
+    }
+
+    public void setExitTransition(Object obj) {
+        if (Build.VERSION.SDK_INT >= 23) {
+            this.mPopup.setExitTransition((Transition) obj);
+        }
+    }
+
+    public void setHoverListener(MenuItemHoverListener menuItemHoverListener) {
+        this.mHoverListener = menuItemHoverListener;
+    }
+
+    public void setTouchModal(boolean z) {
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method = sSetTouchModalMethod;
+            if (method != null) {
+                try {
+                    method.invoke(this.mPopup, Boolean.valueOf(z));
+                    return;
+                } catch (Exception e) {
+                    Log.i("MenuPopupWindow", "Could not invoke setTouchModal() on PopupWindow. Oh well.");
+                    return;
+                }
+            }
+            return;
+        }
+        this.mPopup.setTouchModal(z);
+    }
+
+    @Override // android.support.v7.widget.MenuItemHoverListener
+    public void onItemHoverEnter(MenuBuilder menuBuilder, MenuItem menuItem) {
+        MenuItemHoverListener menuItemHoverListener = this.mHoverListener;
+        if (menuItemHoverListener != null) {
+            menuItemHoverListener.onItemHoverEnter(menuBuilder, menuItem);
+        }
+    }
+
+    @Override // android.support.v7.widget.MenuItemHoverListener
+    public void onItemHoverExit(MenuBuilder menuBuilder, MenuItem menuItem) {
+        MenuItemHoverListener menuItemHoverListener = this.mHoverListener;
+        if (menuItemHoverListener != null) {
+            menuItemHoverListener.onItemHoverExit(menuBuilder, menuItem);
+        }
+    }
+
     /* loaded from: classes.dex */
-    public class MenuDropDownListView extends DropDownListView {
+    public static class MenuDropDownListView extends DropDownListView {
         final int mAdvanceKey;
         private MenuItemHoverListener mHoverListener;
         private MenuItem mHoveredMenuItem;
         final int mRetreatKey;
-
-        public MenuDropDownListView(Context context, boolean z) {
-            super(context, z);
-            Configuration configuration = context.getResources().getConfiguration();
-            if (Build.VERSION.SDK_INT < 17 || configuration.getLayoutDirection() != 1) {
-                this.mAdvanceKey = 22;
-                this.mRetreatKey = 21;
-                return;
-            }
-            this.mAdvanceKey = 21;
-            this.mRetreatKey = 22;
-        }
 
         @Override // android.support.v7.widget.DropDownListView, android.view.ViewGroup, android.view.View
         public /* bridge */ /* synthetic */ boolean hasFocus() {
@@ -73,10 +131,53 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
             return super.onForwardedEvent(motionEvent, i);
         }
 
+        @Override // android.support.v7.widget.DropDownListView, android.widget.AbsListView, android.view.View
+        public /* bridge */ /* synthetic */ boolean onTouchEvent(MotionEvent motionEvent) {
+            return super.onTouchEvent(motionEvent);
+        }
+
+        @Override // android.support.v7.widget.DropDownListView, android.widget.AbsListView
+        public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
+            super.setSelector(drawable);
+        }
+
+        public MenuDropDownListView(Context context, boolean z) {
+            super(context, z);
+            Configuration configuration = context.getResources().getConfiguration();
+            if (Build.VERSION.SDK_INT >= 17 && 1 == configuration.getLayoutDirection()) {
+                this.mAdvanceKey = 21;
+                this.mRetreatKey = 22;
+                return;
+            }
+            this.mAdvanceKey = 22;
+            this.mRetreatKey = 21;
+        }
+
+        public void setHoverListener(MenuItemHoverListener menuItemHoverListener) {
+            this.mHoverListener = menuItemHoverListener;
+        }
+
+        @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
+        public boolean onKeyDown(int i, KeyEvent keyEvent) {
+            ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
+            if (listMenuItemView != null && i == this.mAdvanceKey) {
+                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
+                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
+                }
+                return true;
+            } else if (listMenuItemView != null && i == this.mRetreatKey) {
+                setSelection(-1);
+                ((MenuAdapter) getAdapter()).getAdapterMenu().close(false);
+                return true;
+            } else {
+                return super.onKeyDown(i, keyEvent);
+            }
+        }
+
         @Override // android.support.v7.widget.DropDownListView, android.view.View
         public boolean onHoverEvent(MotionEvent motionEvent) {
-            MenuAdapter menuAdapter;
             int i;
+            MenuAdapter menuAdapter;
             int pointToPosition;
             int i2;
             if (this.mHoverListener != null) {
@@ -86,8 +187,8 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
                     i = headerViewListAdapter.getHeadersCount();
                     menuAdapter = (MenuAdapter) headerViewListAdapter.getWrappedAdapter();
                 } else {
-                    menuAdapter = (MenuAdapter) adapter;
                     i = 0;
+                    menuAdapter = (MenuAdapter) adapter;
                 }
                 MenuItemImpl menuItemImpl = null;
                 if (motionEvent.getAction() != 10 && (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) != -1 && (i2 = pointToPosition - i) >= 0 && i2 < menuAdapter.getCount()) {
@@ -106,105 +207,6 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
                 }
             }
             return super.onHoverEvent(motionEvent);
-        }
-
-        @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
-        public boolean onKeyDown(int i, KeyEvent keyEvent) {
-            ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
-            if (listMenuItemView != null && i == this.mAdvanceKey) {
-                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
-                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
-                }
-                return true;
-            } else if (listMenuItemView == null || i != this.mRetreatKey) {
-                return super.onKeyDown(i, keyEvent);
-            } else {
-                setSelection(-1);
-                ((MenuAdapter) getAdapter()).getAdapterMenu().close(false);
-                return true;
-            }
-        }
-
-        @Override // android.support.v7.widget.DropDownListView, android.widget.AbsListView, android.view.View
-        public /* bridge */ /* synthetic */ boolean onTouchEvent(MotionEvent motionEvent) {
-            return super.onTouchEvent(motionEvent);
-        }
-
-        public void setHoverListener(MenuItemHoverListener menuItemHoverListener) {
-            this.mHoverListener = menuItemHoverListener;
-        }
-
-        @Override // android.support.v7.widget.DropDownListView, android.widget.AbsListView
-        public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
-            super.setSelector(drawable);
-        }
-    }
-
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                sSetTouchModalMethod = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
-            }
-        } catch (NoSuchMethodException e) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
-        }
-    }
-
-    public MenuPopupWindow(Context context, AttributeSet attributeSet, int i, int i2) {
-        super(context, attributeSet, i, i2);
-    }
-
-    @Override // android.support.v7.widget.ListPopupWindow
-    DropDownListView createDropDownListView(Context context, boolean z) {
-        MenuDropDownListView menuDropDownListView = new MenuDropDownListView(context, z);
-        menuDropDownListView.setHoverListener(this);
-        return menuDropDownListView;
-    }
-
-    @Override // android.support.v7.widget.MenuItemHoverListener
-    public void onItemHoverEnter(MenuBuilder menuBuilder, MenuItem menuItem) {
-        MenuItemHoverListener menuItemHoverListener = this.mHoverListener;
-        if (menuItemHoverListener != null) {
-            menuItemHoverListener.onItemHoverEnter(menuBuilder, menuItem);
-        }
-    }
-
-    @Override // android.support.v7.widget.MenuItemHoverListener
-    public void onItemHoverExit(MenuBuilder menuBuilder, MenuItem menuItem) {
-        MenuItemHoverListener menuItemHoverListener = this.mHoverListener;
-        if (menuItemHoverListener != null) {
-            menuItemHoverListener.onItemHoverExit(menuBuilder, menuItem);
-        }
-    }
-
-    public void setEnterTransition(Object obj) {
-        if (Build.VERSION.SDK_INT >= 23) {
-            this.mPopup.setEnterTransition((Transition) obj);
-        }
-    }
-
-    public void setExitTransition(Object obj) {
-        if (Build.VERSION.SDK_INT >= 23) {
-            this.mPopup.setExitTransition((Transition) obj);
-        }
-    }
-
-    public void setHoverListener(MenuItemHoverListener menuItemHoverListener) {
-        this.mHoverListener = menuItemHoverListener;
-    }
-
-    public void setTouchModal(boolean z) {
-        if (Build.VERSION.SDK_INT > 28) {
-            this.mPopup.setTouchModal(z);
-            return;
-        }
-        Method method = sSetTouchModalMethod;
-        if (method != null) {
-            try {
-                method.invoke(this.mPopup, Boolean.valueOf(z));
-            } catch (Exception e) {
-                Log.i("MenuPopupWindow", "Could not invoke setTouchModal() on PopupWindow. Oh well.");
-            }
         }
     }
 }

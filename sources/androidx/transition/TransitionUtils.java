@@ -3,7 +3,9 @@ package androidx.transition;
 import android.animation.Animator;
 import android.animation.AnimatorSet;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Matrix;
+import android.graphics.Picture;
 import android.graphics.RectF;
 import android.os.Build;
 import android.view.View;
@@ -45,97 +47,57 @@ class TransitionUtils {
         return imageView;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0071  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0088  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    private static android.graphics.Bitmap createViewBitmap(android.view.View r9, android.graphics.Matrix r10, android.graphics.RectF r11, android.view.ViewGroup r12) {
-        /*
-            boolean r0 = androidx.transition.TransitionUtils.HAS_IS_ATTACHED_TO_WINDOW
-            r1 = 0
-            if (r0 == 0) goto L13
-            boolean r0 = r9.isAttachedToWindow()
-            r0 = r0 ^ 1
-            if (r12 != 0) goto Le
-            goto L14
-        Le:
-            boolean r2 = r12.isAttachedToWindow()
-            goto L15
-        L13:
-            r0 = 0
-        L14:
-            r2 = 0
-        L15:
-            boolean r3 = androidx.transition.TransitionUtils.HAS_OVERLAY
-            r4 = 0
-            if (r3 == 0) goto L31
-            if (r0 == 0) goto L31
-            if (r2 != 0) goto L1f
-            return r4
-        L1f:
-            android.view.ViewParent r1 = r9.getParent()
-            android.view.ViewGroup r1 = (android.view.ViewGroup) r1
-            int r2 = r1.indexOfChild(r9)
-            android.view.ViewGroupOverlay r5 = r12.getOverlay()
-            r5.add(r9)
-            goto L33
-        L31:
-            r1 = r4
-            r2 = 0
-        L33:
-            float r5 = r11.width()
-            int r5 = java.lang.Math.round(r5)
-            float r6 = r11.height()
-            int r6 = java.lang.Math.round(r6)
-            if (r5 <= 0) goto L99
-            if (r6 <= 0) goto L99
-            r4 = 1065353216(0x3f800000, float:1.0)
-            r7 = 1233125376(0x49800000, float:1048576.0)
-            int r8 = r5 * r6
-            float r8 = (float) r8
-            float r7 = r7 / r8
-            float r4 = java.lang.Math.min(r4, r7)
-            float r5 = (float) r5
-            float r5 = r5 * r4
-            int r5 = java.lang.Math.round(r5)
-            float r6 = (float) r6
-            float r6 = r6 * r4
-            int r6 = java.lang.Math.round(r6)
-            float r7 = r11.left
-            float r7 = -r7
-            float r11 = r11.top
-            float r11 = -r11
-            r10.postTranslate(r7, r11)
-            r10.postScale(r4, r4)
-            boolean r11 = androidx.transition.TransitionUtils.HAS_PICTURE_BITMAP
-            if (r11 == 0) goto L88
-            android.graphics.Picture r11 = new android.graphics.Picture
-            r11.<init>()
-            android.graphics.Canvas r4 = r11.beginRecording(r5, r6)
-            r4.concat(r10)
-            r9.draw(r4)
-            r11.endRecording()
-            android.graphics.Bitmap r4 = android.graphics.Bitmap.createBitmap(r11)
-            goto L99
-        L88:
-            android.graphics.Bitmap$Config r11 = android.graphics.Bitmap.Config.ARGB_8888
-            android.graphics.Bitmap r4 = android.graphics.Bitmap.createBitmap(r5, r6, r11)
-            android.graphics.Canvas r11 = new android.graphics.Canvas
-            r11.<init>(r4)
-            r11.concat(r10)
-            r9.draw(r11)
-        L99:
-            if (r3 == 0) goto La7
-            if (r0 == 0) goto La7
-            android.view.ViewGroupOverlay r10 = r12.getOverlay()
-            r10.remove(r9)
-            r1.addView(r9, r2)
-        La7:
-            return r4
-        */
-        throw new UnsupportedOperationException("Method not decompiled: androidx.transition.TransitionUtils.createViewBitmap(android.view.View, android.graphics.Matrix, android.graphics.RectF, android.view.ViewGroup):android.graphics.Bitmap");
+    private static Bitmap createViewBitmap(View view, Matrix matrix, RectF rectF, ViewGroup viewGroup) {
+        boolean z;
+        boolean z2;
+        ViewGroup viewGroup2;
+        int i;
+        if (HAS_IS_ATTACHED_TO_WINDOW) {
+            z = !view.isAttachedToWindow();
+            z2 = viewGroup == null ? false : viewGroup.isAttachedToWindow();
+        } else {
+            z = false;
+            z2 = false;
+        }
+        Bitmap bitmap = null;
+        if (HAS_OVERLAY && z) {
+            if (!z2) {
+                return null;
+            }
+            viewGroup2 = (ViewGroup) view.getParent();
+            i = viewGroup2.indexOfChild(view);
+            viewGroup.getOverlay().add(view);
+        } else {
+            viewGroup2 = null;
+            i = 0;
+        }
+        int round = Math.round(rectF.width());
+        int round2 = Math.round(rectF.height());
+        if (round > 0 && round2 > 0) {
+            float min = Math.min(1.0f, 1048576.0f / (round * round2));
+            int round3 = Math.round(round * min);
+            int round4 = Math.round(round2 * min);
+            matrix.postTranslate(-rectF.left, -rectF.top);
+            matrix.postScale(min, min);
+            if (HAS_PICTURE_BITMAP) {
+                Picture picture = new Picture();
+                Canvas beginRecording = picture.beginRecording(round3, round4);
+                beginRecording.concat(matrix);
+                view.draw(beginRecording);
+                picture.endRecording();
+                bitmap = Bitmap.createBitmap(picture);
+            } else {
+                bitmap = Bitmap.createBitmap(round3, round4, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(bitmap);
+                canvas.concat(matrix);
+                view.draw(canvas);
+            }
+        }
+        if (HAS_OVERLAY && z) {
+            viewGroup.getOverlay().remove(view);
+            viewGroup2.addView(view, i);
+        }
+        return bitmap;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

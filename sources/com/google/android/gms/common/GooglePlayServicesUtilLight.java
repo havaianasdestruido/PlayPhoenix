@@ -1,6 +1,8 @@
 package com.google.android.gms.common;
 
+import android.app.NotificationManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
@@ -10,105 +12,34 @@ import android.os.Bundle;
 import android.os.UserManager;
 import android.support.v4.app.FragmentTransaction;
 import android.util.Log;
-import com.google.android.gms.common.GmsSignatureVerifier;
-import com.google.android.gms.common.GoogleSourceStampsResult;
-import com.google.android.gms.common.internal.BuildConstants;
-import com.google.android.gms.common.internal.MetadataValueReader;
-import com.google.android.gms.common.internal.Preconditions;
-import com.google.android.gms.common.util.ClientLibraryUtils;
-import com.google.android.gms.common.util.DeviceProperties;
-import com.google.android.gms.common.util.GmsVersionParser;
-import com.google.android.gms.common.util.PlatformVersion;
+import com.google.android.gms.R;
+import com.google.android.gms.common.internal.zzz;
+import com.google.android.gms.common.util.zzi;
+import com.google.android.gms.common.util.zzl;
+import com.google.android.gms.common.util.zzt;
+import com.google.android.gms.common.util.zzy;
+import com.google.android.gms.common.zze;
+import com.google.android.gms.internal.zzaca;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /* loaded from: classes.dex */
 public class GooglePlayServicesUtilLight {
     @Deprecated
-    public static final int GOOGLE_PLAY_SERVICES_VERSION_CODE = getGooglePlayServicesVersionCode();
-    public static boolean sIsTestMode = false;
-    public static boolean sTestIsUserBuild = false;
-    private static boolean sIsTestKeys = false;
-    static boolean sCachedFieldsPopulated = false;
-    static final AtomicBoolean sCanceledAvailabilityNotification = new AtomicBoolean();
-    private static final AtomicBoolean sUsingApkIndependentContext = new AtomicBoolean();
-    private static boolean explicitlyVerifySourceStamp = false;
+    public static final int GOOGLE_PLAY_SERVICES_VERSION_CODE = 10298000;
+    public static boolean zzaKc = false;
+    public static boolean zzaKd = false;
+    static boolean zzaKe = false;
+    private static boolean zzaKf = false;
+    static final AtomicBoolean zzaKg = new AtomicBoolean();
+    private static final AtomicBoolean zzaKh = new AtomicBoolean();
 
-    static int checkPackages(Context context, boolean z, int i) {
-        return checkPackages(context, z, i, null);
-    }
-
-    static int checkPackages(Context context, boolean z, int i, GmsSignatureVerifier gmsSignatureVerifier) {
-        PackageInfo packageInfo;
-        String concat;
-        String valueOf;
-        String str;
-        Preconditions.checkArgument(i >= 0);
-        String packageName = context.getPackageName();
-        PackageManager packageManager = context.getPackageManager();
-        if (z) {
-            try {
-                packageInfo = packageManager.getPackageInfo("com.android.vending", 8256);
-            } catch (PackageManager.NameNotFoundException e) {
-                concat = String.valueOf(packageName).concat(" requires the Google Play Store, but it is missing.");
-            }
-        } else {
-            packageInfo = null;
-        }
+    @Deprecated
+    public static int getApkVersion(Context context) {
         try {
-            PackageInfo packageInfo2 = packageManager.getPackageInfo("com.google.android.gms", 64);
-            if (gmsSignatureVerifier == null) {
-                GoogleSignatureVerifier googleSignatureVerifier = GoogleSignatureVerifier.getInstance(context);
-                if (!googleSignatureVerifier.isGooglePublicSignedPackage(packageInfo2, true)) {
-                    valueOf = String.valueOf(packageName);
-                    str = " requires Google Play services, but their signature is invalid.";
-                } else if (z && !googleSignatureVerifier.isGooglePublicSignedPackage((PackageInfo) Preconditions.checkNotNull(packageInfo), true)) {
-                    valueOf = String.valueOf(packageName);
-                    str = " requires Google Play Store, but its signature is invalid.";
-                }
-                concat = valueOf.concat(str);
-                Log.w("GooglePlayServicesUtil", concat);
-                return 9;
-            }
-            try {
-                GmsSignatureVerifier.Result isGmsSignedAndStamped = gmsSignatureVerifier.isGmsSignedAndStamped(true);
-                if (!isGmsSignedAndStamped.isAllowed()) {
-                    logErrorMessage(packageName, "com.google.android.gms", isGmsSignedAndStamped);
-                    return 9;
-                } else if (z) {
-                    GmsSignatureVerifier.Result isPlayStoreSignedAndStamped = gmsSignatureVerifier.isPlayStoreSignedAndStamped(true);
-                    if (!isPlayStoreSignedAndStamped.isAllowed()) {
-                        logErrorMessage(packageName, "com.android.vending", isPlayStoreSignedAndStamped);
-                        return 9;
-                    }
-                }
-            } catch (PackageManager.NameNotFoundException e2) {
-                Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but they are missing."));
-                return 1;
-            }
-            if (z && packageInfo != null && !packageInfo.signatures[0].equals(packageInfo2.signatures[0])) {
-                valueOf = String.valueOf(packageName);
-                str = " requires Google Play Store, but its signature doesn't match that of Google Play services.";
-                concat = valueOf.concat(str);
-                Log.w("GooglePlayServicesUtil", concat);
-                return 9;
-            } else if (GmsVersionParser.parseBuildVersion(packageInfo2.versionCode) < GmsVersionParser.parseBuildVersion(i)) {
-                Log.w("GooglePlayServicesUtil", new StringBuilder(String.valueOf(packageName).length() + 82).append("Google Play services out of date for ").append(packageName).append(".  Requires ").append(i).append(" but found ").append(packageInfo2.versionCode).toString());
-                return 2;
-            } else {
-                ApplicationInfo applicationInfo = packageInfo2.applicationInfo;
-                if (applicationInfo == null) {
-                    try {
-                        applicationInfo = packageManager.getApplicationInfo("com.google.android.gms", 0);
-                    } catch (PackageManager.NameNotFoundException e3) {
-                        Log.wtf("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but they're missing when getting application info."), e3);
-                        return 1;
-                    }
-                }
-                return !applicationInfo.enabled ? 3 : 0;
-            }
-        } catch (PackageManager.NameNotFoundException e4) {
-            Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play services, but they are missing."));
-            return 1;
+            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
+            return 0;
         }
     }
 
@@ -117,8 +48,12 @@ public class GooglePlayServicesUtilLight {
         return ConnectionResult.getStatusString(i);
     }
 
-    private static int getGooglePlayServicesVersionCode() {
-        return 210790000;
+    public static Context getRemoteContext(Context context) {
+        try {
+            return context.createPackageContext("com.google.android.gms", 3);
+        } catch (PackageManager.NameNotFoundException e) {
+            return null;
+        }
     }
 
     public static Resources getRemoteResource(Context context) {
@@ -129,24 +64,73 @@ public class GooglePlayServicesUtilLight {
         }
     }
 
+    public static boolean honorsDebugCertificates(Context context) {
+        return zzaQ(context) || !zzwP();
+    }
+
     @Deprecated
-    public static int isGooglePlayServicesAvailable(Context context, int i) {
-        boolean z = false;
-        if (BuildConstants.IS_PACKAGE_SIDE) {
-            return 0;
-        }
+    public static int isGooglePlayServicesAvailable(Context context) {
+        String str;
+        PackageManager packageManager = context.getPackageManager();
         try {
-            context.getResources().getString(R$string.common_google_play_services_unknown_issue);
+            context.getResources().getString(R.string.common_google_play_services_unknown_issue);
         } catch (Throwable th) {
             Log.e("GooglePlayServicesUtil", "The Google Play services resources were not found. Check your project configuration to ensure that the resources are included.");
         }
         if (!"com.google.android.gms".equals(context.getPackageName())) {
-            verifyVersionDeclaredInAppMetadata(context);
+            zzaP(context);
         }
-        if (!DeviceProperties.isWearableWithoutPlayStore(context) && !DeviceProperties.isIoT(context)) {
-            z = true;
+        boolean z = (zzi.zzbh(context) || zzi.zzbj(context)) ? false : true;
+        PackageInfo packageInfo = null;
+        if (z) {
+            try {
+                packageInfo = packageManager.getPackageInfo("com.android.vending", 8256);
+            } catch (PackageManager.NameNotFoundException e) {
+                str = "Google Play Store is missing.";
+            }
         }
-        return verifySourceStamp() ? checkPackages(context, z, i, new GmsSignatureVerifier(context)) : checkPackages(context, z, i);
+        try {
+            PackageInfo packageInfo2 = packageManager.getPackageInfo("com.google.android.gms", 64);
+            GoogleSignatureVerifier googleSignatureVerifier = GoogleSignatureVerifier.getInstance(context);
+            if (z) {
+                zze.zza zza = googleSignatureVerifier.zza(packageInfo, zze.zzd.zzaKb);
+                if (zza == null) {
+                    str = "Google Play Store signature invalid.";
+                    Log.w("GooglePlayServicesUtil", str);
+                    return 9;
+                } else if (googleSignatureVerifier.zza(packageInfo2, zza) == null) {
+                    Log.w("GooglePlayServicesUtil", "Google Play services signature invalid.");
+                    return 9;
+                }
+            } else if (googleSignatureVerifier.zza(packageInfo2, zze.zzd.zzaKb) == null) {
+                Log.w("GooglePlayServicesUtil", "Google Play services signature invalid.");
+                return 9;
+            }
+            if (zzl.zzgw(packageInfo2.versionCode) >= zzl.zzgw(GOOGLE_PLAY_SERVICES_VERSION_CODE)) {
+                ApplicationInfo applicationInfo = packageInfo2.applicationInfo;
+                if (applicationInfo == null) {
+                    try {
+                        applicationInfo = packageManager.getApplicationInfo("com.google.android.gms", 0);
+                    } catch (PackageManager.NameNotFoundException e2) {
+                        Log.wtf("GooglePlayServicesUtil", "Google Play services missing when getting application info.", e2);
+                        return 1;
+                    }
+                }
+                return !applicationInfo.enabled ? 3 : 0;
+            }
+            int i = GOOGLE_PLAY_SERVICES_VERSION_CODE;
+            int i2 = packageInfo2.versionCode;
+            StringBuilder sb = new StringBuilder(77);
+            sb.append("Google Play services out of date.  Requires ");
+            sb.append(i);
+            sb.append(" but found ");
+            sb.append(i2);
+            Log.w("GooglePlayServicesUtil", sb.toString());
+            return 2;
+        } catch (PackageManager.NameNotFoundException e3) {
+            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
+            return 1;
+        }
     }
 
     @Deprecated
@@ -155,83 +139,137 @@ public class GooglePlayServicesUtilLight {
             return true;
         }
         if (i == 1) {
-            return isUninstalledAppPossiblyUpdating(context, "com.google.android.gms");
+            return zzB(context, "com.google.android.gms");
         }
         return false;
     }
 
-    public static boolean isRestrictedUserProfile(Context context) {
-        Bundle applicationRestrictions;
-        return PlatformVersion.isAtLeastJellyBeanMR2() && (applicationRestrictions = ((UserManager) Preconditions.checkNotNull(context.getSystemService("user"))).getApplicationRestrictions(context.getPackageName())) != null && "true".equals(applicationRestrictions.getString("restricted_profile"));
+    @Deprecated
+    public static boolean isPlayStorePossiblyUpdating(Context context, int i) {
+        if (i == 9) {
+            return zzB(context, "com.android.vending");
+        }
+        return false;
     }
 
-    static boolean isUninstalledAppPossiblyUpdating(Context context, String str) {
+    @Deprecated
+    public static boolean isUserRecoverableError(int i) {
+        return i == 1 || i == 2 || i == 3 || i == 9;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static boolean zzB(Context context, String str) {
         boolean equals = str.equals("com.google.android.gms");
-        if (equals && ClientLibraryUtils.isPackageSide()) {
-            return false;
-        }
-        if (PlatformVersion.isAtLeastLollipop()) {
-            try {
-                for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
-                    if (str.equals(sessionInfo.getAppPackageName())) {
-                        return true;
-                    }
+        if (zzt.zzAZ()) {
+            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
+                if (str.equals(sessionInfo.getAppPackageName())) {
+                    return true;
                 }
-            } catch (Exception e) {
-                return false;
             }
         }
         try {
             ApplicationInfo applicationInfo = context.getPackageManager().getApplicationInfo(str, FragmentTransaction.TRANSIT_EXIT_MASK);
-            return equals ? applicationInfo.enabled : applicationInfo.enabled && !isRestrictedUserProfile(context);
-        } catch (PackageManager.NameNotFoundException e2) {
+            return equals ? applicationInfo.enabled : applicationInfo.enabled && !zzaR(context);
+        } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
     }
 
     @Deprecated
-    public static boolean isUserRecoverableError(int i) {
-        switch (i) {
-            case 1:
-            case 2:
-            case 3:
-            case 9:
-                return true;
-            default:
-                return false;
-        }
-    }
-
-    private static void logErrorMessage(String str, String str2, GmsSignatureVerifier.Result result) {
-        StringBuilder append;
-        String str3;
-        if (result.getSignatureStatus() == GmsSignatureVerifier.SignatureStatus.NOT_RECOGNIZED) {
-            append = new StringBuilder(String.valueOf(str).length() + 41 + String.valueOf(str2).length()).append(str).append(" requires ").append(str2);
-            str3 = ", but its signature is invalid.";
-        } else if (result.getStampStatus() == GoogleSourceStampsResult.Status.NO_STAMP || result.getStampStatus() == GoogleSourceStampsResult.Status.UNKNOWN_STAMP) {
-            append = new StringBuilder(String.valueOf(str).length() + 44 + String.valueOf(str2).length()).append(str).append(" requires ").append(str2);
-            str3 = ", but its source stamp is invalid.";
-        } else {
-            append = new StringBuilder(String.valueOf(str).length() + 63 + String.valueOf(str2).length()).append(str).append(" requires ").append(str2);
-            str3 = ", but there is a problem with its signature or stamp.";
-        }
-        Log.w("GooglePlayServicesUtil", append.append(str3).toString());
-    }
-
-    private static boolean verifySourceStamp() {
-        return explicitlyVerifySourceStamp;
-    }
-
-    private static void verifyVersionDeclaredInAppMetadata(Context context) {
-        if (sUsingApkIndependentContext.get()) {
+    public static void zzaO(Context context) {
+        if (zzaKg.getAndSet(true)) {
             return;
         }
-        int googlePlayServicesVersion = MetadataValueReader.getGooglePlayServicesVersion(context);
-        if (googlePlayServicesVersion == 0) {
-            throw new GooglePlayServicesMissingManifestValueException();
+        try {
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
+            if (notificationManager != null) {
+                notificationManager.cancel(10436);
+            }
+        } catch (SecurityException e) {
         }
-        if (googlePlayServicesVersion != GOOGLE_PLAY_SERVICES_VERSION_CODE) {
-            throw new GooglePlayServicesIncorrectManifestValueException(googlePlayServicesVersion);
+    }
+
+    private static void zzaP(Context context) {
+        if (zzaKh.get()) {
+            return;
         }
+        int zzbd = zzz.zzbd(context);
+        if (zzbd == 0) {
+            throw new IllegalStateException("A required meta-data tag in your app's AndroidManifest.xml does not exist.  You must have the following declaration within the <application> element:     <meta-data android:name=\"com.google.android.gms.version\" android:value=\"@integer/google_play_services_version\" />");
+        }
+        if (zzbd == GOOGLE_PLAY_SERVICES_VERSION_CODE) {
+            return;
+        }
+        int i = GOOGLE_PLAY_SERVICES_VERSION_CODE;
+        String valueOf = String.valueOf("com.google.android.gms.version");
+        StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 290);
+        sb.append("The meta-data tag in your app's AndroidManifest.xml does not have the right value.  Expected ");
+        sb.append(i);
+        sb.append(" but found ");
+        sb.append(zzbd);
+        sb.append(".  You must have the following declaration within the <application> element:     <meta-data android:name=\"");
+        sb.append(valueOf);
+        sb.append("\" android:value=\"@integer/google_play_services_version\" />");
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static boolean zzaQ(Context context) {
+        zzaS(context);
+        return zzaKe;
+    }
+
+    public static boolean zzaR(Context context) {
+        Bundle applicationRestrictions;
+        return zzt.zzAV() && (applicationRestrictions = ((UserManager) context.getSystemService("user")).getApplicationRestrictions(context.getPackageName())) != null && "true".equals(applicationRestrictions.getString("restricted_profile"));
+    }
+
+    private static void zzaS(Context context) {
+        if (zzaKf) {
+            return;
+        }
+        zzaT(context);
+    }
+
+    private static void zzaT(Context context) {
+        try {
+            try {
+                PackageInfo packageInfo = zzaca.zzbp(context).getPackageInfo("com.google.android.gms", 64);
+                if (packageInfo == null || GoogleSignatureVerifier.getInstance(context).zza(packageInfo, zze.zzd.zzaKb[1]) == null) {
+                    zzaKe = false;
+                } else {
+                    zzaKe = true;
+                }
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e);
+            }
+        } finally {
+            zzaKf = true;
+        }
+    }
+
+    @Deprecated
+    public static void zzau(Context context) throws GooglePlayServicesRepairableException, GooglePlayServicesNotAvailableException {
+        int isGooglePlayServicesAvailable = GoogleApiAvailabilityLight.getInstance().isGooglePlayServicesAvailable(context);
+        if (isGooglePlayServicesAvailable != 0) {
+            Intent errorResolutionIntent = GoogleApiAvailabilityLight.getInstance().getErrorResolutionIntent(context, isGooglePlayServicesAvailable, "e");
+            StringBuilder sb = new StringBuilder(57);
+            sb.append("GooglePlayServices not available due to error ");
+            sb.append(isGooglePlayServicesAvailable);
+            Log.e("GooglePlayServicesUtil", sb.toString());
+            if (errorResolutionIntent != null) {
+                throw new GooglePlayServicesRepairableException(isGooglePlayServicesAvailable, "Google Play Services not available", errorResolutionIntent);
+            }
+            throw new GooglePlayServicesNotAvailableException(isGooglePlayServicesAvailable);
+        }
+    }
+
+    @Deprecated
+    public static boolean zzf(Context context, int i) {
+        return zzy.zzf(context, i);
+    }
+
+    @Deprecated
+    public static boolean zzwP() {
+        return zzi.zzAN();
     }
 }

@@ -24,7 +24,6 @@ public final class BackStackState implements Parcelable {
             return new BackStackState[i];
         }
     };
-    private static final String TAG = "FragmentManager";
     final int mBreadCrumbShortTitleRes;
     final CharSequence mBreadCrumbShortTitleText;
     final int mBreadCrumbTitleRes;
@@ -39,27 +38,11 @@ public final class BackStackState implements Parcelable {
     final ArrayList<String> mSharedElementSourceNames;
     final ArrayList<String> mSharedElementTargetNames;
     final int mTransition;
-
-    public BackStackState(Parcel parcel) {
-        this.mOps = parcel.createIntArray();
-        this.mFragmentWhos = parcel.createStringArrayList();
-        this.mOldMaxLifecycleStates = parcel.createIntArray();
-        this.mCurrentMaxLifecycleStates = parcel.createIntArray();
-        this.mTransition = parcel.readInt();
-        this.mName = parcel.readString();
-        this.mIndex = parcel.readInt();
-        this.mBreadCrumbTitleRes = parcel.readInt();
-        this.mBreadCrumbTitleText = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        this.mBreadCrumbShortTitleRes = parcel.readInt();
-        this.mBreadCrumbShortTitleText = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        this.mSharedElementSourceNames = parcel.createStringArrayList();
-        this.mSharedElementTargetNames = parcel.createStringArrayList();
-        this.mReorderingAllowed = parcel.readInt() != 0;
-    }
+    final int mTransitionStyle;
 
     public BackStackState(BackStackRecord backStackRecord) {
         int size = backStackRecord.mOps.size();
-        this.mOps = new int[size * 6];
+        this.mOps = new int[size * 5];
         if (!backStackRecord.mAddToBackStack) {
             throw new IllegalStateException("Not on back stack");
         }
@@ -74,20 +57,19 @@ public final class BackStackState implements Parcelable {
             this.mOps[i2] = op.mCmd;
             this.mFragmentWhos.add(op.mFragment != null ? op.mFragment.mWho : null);
             int i4 = i3 + 1;
-            this.mOps[i3] = op.mTopmostFragment ? 1 : 0;
+            this.mOps[i3] = op.mEnterAnim;
             int i5 = i4 + 1;
-            this.mOps[i4] = op.mEnterAnim;
+            this.mOps[i4] = op.mExitAnim;
             int i6 = i5 + 1;
-            this.mOps[i5] = op.mExitAnim;
-            int i7 = i6 + 1;
-            this.mOps[i6] = op.mPopEnterAnim;
-            this.mOps[i7] = op.mPopExitAnim;
+            this.mOps[i5] = op.mPopEnterAnim;
+            this.mOps[i6] = op.mPopExitAnim;
             this.mOldMaxLifecycleStates[i] = op.mOldMaxState.ordinal();
             this.mCurrentMaxLifecycleStates[i] = op.mCurrentMaxState.ordinal();
             i++;
-            i2 = i7 + 1;
+            i2 = i6 + 1;
         }
         this.mTransition = backStackRecord.mTransition;
+        this.mTransitionStyle = backStackRecord.mTransitionStyle;
         this.mName = backStackRecord.mName;
         this.mIndex = backStackRecord.mIndex;
         this.mBreadCrumbTitleRes = backStackRecord.mBreadCrumbTitleRes;
@@ -99,62 +81,77 @@ public final class BackStackState implements Parcelable {
         this.mReorderingAllowed = backStackRecord.mReorderingAllowed;
     }
 
-    @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
+    public BackStackState(Parcel parcel) {
+        this.mOps = parcel.createIntArray();
+        this.mFragmentWhos = parcel.createStringArrayList();
+        this.mOldMaxLifecycleStates = parcel.createIntArray();
+        this.mCurrentMaxLifecycleStates = parcel.createIntArray();
+        this.mTransition = parcel.readInt();
+        this.mTransitionStyle = parcel.readInt();
+        this.mName = parcel.readString();
+        this.mIndex = parcel.readInt();
+        this.mBreadCrumbTitleRes = parcel.readInt();
+        this.mBreadCrumbTitleText = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        this.mBreadCrumbShortTitleRes = parcel.readInt();
+        this.mBreadCrumbShortTitleText = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        this.mSharedElementSourceNames = parcel.createStringArrayList();
+        this.mSharedElementTargetNames = parcel.createStringArrayList();
+        this.mReorderingAllowed = parcel.readInt() != 0;
     }
 
-    public BackStackRecord instantiate(FragmentManager fragmentManager) {
-        BackStackRecord backStackRecord = new BackStackRecord(fragmentManager);
+    public BackStackRecord instantiate(FragmentManagerImpl fragmentManagerImpl) {
+        BackStackRecord backStackRecord = new BackStackRecord(fragmentManagerImpl);
         int i = 0;
         int i2 = 0;
-        while (true) {
-            boolean z = true;
-            if (i >= this.mOps.length) {
-                backStackRecord.mTransition = this.mTransition;
-                backStackRecord.mName = this.mName;
-                backStackRecord.mIndex = this.mIndex;
-                backStackRecord.mAddToBackStack = true;
-                backStackRecord.mBreadCrumbTitleRes = this.mBreadCrumbTitleRes;
-                backStackRecord.mBreadCrumbTitleText = this.mBreadCrumbTitleText;
-                backStackRecord.mBreadCrumbShortTitleRes = this.mBreadCrumbShortTitleRes;
-                backStackRecord.mBreadCrumbShortTitleText = this.mBreadCrumbShortTitleText;
-                backStackRecord.mSharedElementSourceNames = this.mSharedElementSourceNames;
-                backStackRecord.mSharedElementTargetNames = this.mSharedElementTargetNames;
-                backStackRecord.mReorderingAllowed = this.mReorderingAllowed;
-                backStackRecord.bumpBackStackNesting(1);
-                return backStackRecord;
-            }
+        while (i < this.mOps.length) {
             FragmentTransaction.Op op = new FragmentTransaction.Op();
             int i3 = i + 1;
             op.mCmd = this.mOps[i];
-            if (FragmentManager.isLoggingEnabled(2)) {
-                Log.v(TAG, "Instantiate " + backStackRecord + " op #" + i2 + " base fragment #" + this.mOps[i3]);
+            if (FragmentManagerImpl.DEBUG) {
+                Log.v("FragmentManager", "Instantiate " + backStackRecord + " op #" + i2 + " base fragment #" + this.mOps[i3]);
             }
             String str = this.mFragmentWhos.get(i2);
-            op.mFragment = str != null ? fragmentManager.findActiveFragment(str) : null;
+            if (str != null) {
+                op.mFragment = fragmentManagerImpl.mActive.get(str);
+            } else {
+                op.mFragment = null;
+            }
             op.mOldMaxState = Lifecycle.State.values()[this.mOldMaxLifecycleStates[i2]];
             op.mCurrentMaxState = Lifecycle.State.values()[this.mCurrentMaxLifecycleStates[i2]];
             int i4 = i3 + 1;
-            if (this.mOps[i3] == 0) {
-                z = false;
-            }
-            op.mTopmostFragment = z;
+            op.mEnterAnim = this.mOps[i3];
             int i5 = i4 + 1;
-            op.mEnterAnim = this.mOps[i4];
+            op.mExitAnim = this.mOps[i4];
             int i6 = i5 + 1;
-            op.mExitAnim = this.mOps[i5];
-            int i7 = i6 + 1;
-            op.mPopEnterAnim = this.mOps[i6];
-            i = i7 + 1;
-            op.mPopExitAnim = this.mOps[i7];
+            op.mPopEnterAnim = this.mOps[i5];
+            op.mPopExitAnim = this.mOps[i6];
             backStackRecord.mEnterAnim = op.mEnterAnim;
             backStackRecord.mExitAnim = op.mExitAnim;
             backStackRecord.mPopEnterAnim = op.mPopEnterAnim;
             backStackRecord.mPopExitAnim = op.mPopExitAnim;
             backStackRecord.addOp(op);
             i2++;
+            i = i6 + 1;
         }
+        backStackRecord.mTransition = this.mTransition;
+        backStackRecord.mTransitionStyle = this.mTransitionStyle;
+        backStackRecord.mName = this.mName;
+        backStackRecord.mIndex = this.mIndex;
+        backStackRecord.mAddToBackStack = true;
+        backStackRecord.mBreadCrumbTitleRes = this.mBreadCrumbTitleRes;
+        backStackRecord.mBreadCrumbTitleText = this.mBreadCrumbTitleText;
+        backStackRecord.mBreadCrumbShortTitleRes = this.mBreadCrumbShortTitleRes;
+        backStackRecord.mBreadCrumbShortTitleText = this.mBreadCrumbShortTitleText;
+        backStackRecord.mSharedElementSourceNames = this.mSharedElementSourceNames;
+        backStackRecord.mSharedElementTargetNames = this.mSharedElementTargetNames;
+        backStackRecord.mReorderingAllowed = this.mReorderingAllowed;
+        backStackRecord.bumpBackStackNesting(1);
+        return backStackRecord;
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
     }
 
     @Override // android.os.Parcelable
@@ -164,6 +161,7 @@ public final class BackStackState implements Parcelable {
         parcel.writeIntArray(this.mOldMaxLifecycleStates);
         parcel.writeIntArray(this.mCurrentMaxLifecycleStates);
         parcel.writeInt(this.mTransition);
+        parcel.writeInt(this.mTransitionStyle);
         parcel.writeString(this.mName);
         parcel.writeInt(this.mIndex);
         parcel.writeInt(this.mBreadCrumbTitleRes);

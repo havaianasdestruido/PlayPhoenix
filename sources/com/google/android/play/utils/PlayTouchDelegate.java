@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityManager;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PlayTouchDelegate extends TouchDelegate {
     private final AccessibilityManager mAccessibilityManager;
     private final Rect mPlayBounds;
@@ -17,67 +17,62 @@ public class PlayTouchDelegate extends TouchDelegate {
     private final int mPlaySlop;
     private final Rect mPlaySlopBounds;
 
-    public PlayTouchDelegate(Rect rect, View view) {
-        super(rect, view);
-        this.mPlayBounds = rect;
-        int scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        this.mPlaySlop = scaledTouchSlop;
-        Rect rect2 = new Rect(rect);
-        this.mPlaySlopBounds = rect2;
-        rect2.inset(-scaledTouchSlop, -scaledTouchSlop);
-        this.mPlayDelegateView = view;
-        this.mAccessibilityManager = (AccessibilityManager) view.getContext().getSystemService("accessibility");
+    public PlayTouchDelegate(Rect bounds, View delegateView) {
+        super(bounds, delegateView);
+        this.mPlayBounds = bounds;
+        this.mPlaySlop = ViewConfiguration.get(delegateView.getContext()).getScaledTouchSlop();
+        Rect rect = new Rect(bounds);
+        this.mPlaySlopBounds = rect;
+        int i = this.mPlaySlop;
+        rect.inset(-i, -i);
+        this.mPlayDelegateView = delegateView;
+        this.mAccessibilityManager = (AccessibilityManager) delegateView.getContext().getSystemService("accessibility");
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     @Override // android.view.TouchDelegate
-    public boolean onTouchEvent(MotionEvent motionEvent) {
+    public boolean onTouchEvent(MotionEvent event) {
         boolean z;
+        boolean z2;
         AccessibilityManager accessibilityManager = this.mAccessibilityManager;
         if (accessibilityManager == null || !AccessibilityManagerCompat.isTouchExplorationEnabled(accessibilityManager)) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            boolean z2 = true;
-            switch (motionEvent.getAction()) {
-                case 0:
-                    if (this.mPlayBounds.contains(x, y)) {
-                        this.mPlayDelegateTargeted = true;
-                        z = true;
-                        break;
-                    }
+            int x = (int) event.getX();
+            int y = (int) event.getY();
+            int action = event.getAction();
+            boolean z3 = true;
+            if (action == 0) {
+                if (this.mPlayBounds.contains(x, y)) {
+                    this.mPlayDelegateTargeted = true;
                     z = true;
-                    z2 = false;
-                    break;
-                case 1:
-                case 2:
-                    boolean z3 = this.mPlayDelegateTargeted;
-                    z = !z3 || this.mPlaySlopBounds.contains(x, y);
-                    if (motionEvent.getAction() == 1) {
-                        this.mPlayDelegateTargeted = false;
-                    }
-                    z2 = z3;
-                    break;
-                case 3:
-                    boolean z4 = this.mPlayDelegateTargeted;
-                    this.mPlayDelegateTargeted = false;
-                    z2 = z4;
-                    z = true;
-                    break;
-                default:
-                    z = true;
-                    z2 = false;
-                    break;
-            }
-            if (z2) {
-                View view = this.mPlayDelegateView;
-                if (z) {
-                    motionEvent.setLocation(view.getWidth() / 2, view.getHeight() / 2);
-                } else {
-                    int i = this.mPlaySlop;
-                    float f = -(i + i);
-                    motionEvent.setLocation(f, f);
                 }
-                return view.dispatchTouchEvent(motionEvent);
+                z = false;
+            } else if (action == 1 || action == 2) {
+                boolean z4 = this.mPlayDelegateTargeted;
+                if (z4 && !this.mPlaySlopBounds.contains(x, y)) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                if (event.getAction() == 1) {
+                    this.mPlayDelegateTargeted = false;
+                }
+                z3 = z2;
+                z = z4;
+            } else {
+                if (action == 3) {
+                    z = this.mPlayDelegateTargeted;
+                    this.mPlayDelegateTargeted = false;
+                }
+                z = false;
+            }
+            if (z) {
+                View view = this.mPlayDelegateView;
+                if (z3) {
+                    event.setLocation(view.getWidth() / 2, view.getHeight() / 2);
+                } else {
+                    float f = -(this.mPlaySlop * 2);
+                    event.setLocation(f, f);
+                }
+                return view.dispatchTouchEvent(event);
             }
             return false;
         }

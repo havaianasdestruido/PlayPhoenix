@@ -15,16 +15,19 @@ final class AppCompatTextClassifierHelper {
         this.mTextView = (TextView) Preconditions.checkNotNull(textView);
     }
 
+    public void setTextClassifier(TextClassifier textClassifier) {
+        this.mTextClassifier = textClassifier;
+    }
+
     public TextClassifier getTextClassifier() {
         TextClassifier textClassifier = this.mTextClassifier;
         if (textClassifier == null) {
             TextClassificationManager textClassificationManager = (TextClassificationManager) this.mTextView.getContext().getSystemService(TextClassificationManager.class);
-            return textClassificationManager != null ? textClassificationManager.getTextClassifier() : TextClassifier.NO_OP;
+            if (textClassificationManager != null) {
+                return textClassificationManager.getTextClassifier();
+            }
+            return TextClassifier.NO_OP;
         }
         return textClassifier;
-    }
-
-    public void setTextClassifier(TextClassifier textClassifier) {
-        this.mTextClassifier = textClassifier;
     }
 }

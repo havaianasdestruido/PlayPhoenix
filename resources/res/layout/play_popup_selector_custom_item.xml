@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="horizontal" android:id="@android:id/content" android:background="@drawable/neutral_highlight" android:paddingLeft="12dp" android:paddingRight="12dp" android:layout_width="wrap_content" android:layout_height="@dimen/play_context_menu_height">
+        <TextView android:textAppearance="?android:attr/textAppearanceMedium" android:textColor="@color/popup_menu_text" android:layout_gravity="start|center_vertical" android:id="@android:id/text1" android:paddingTop="8dp" android:paddingRight="12dp" android:paddingBottom="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true"/>
+    </LinearLayout>
+</FrameLayout>

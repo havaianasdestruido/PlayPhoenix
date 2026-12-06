@@ -4,7 +4,7 @@ import android.support.v7.widget.RecyclerView;
 import com.google.android.play.image.BitmapLoader;
 import java.util.List;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface PlaySearchAdapter {
     RecyclerView.Adapter getRecyclerViewAdapter();
 
@@ -12,5 +12,5 @@ public interface PlaySearchAdapter {
 
     void setPlaySearchController(PlaySearchController playSearchController);
 
-    void updateData(List<? extends PlaySearchSuggestionModel> list);
+    void updateData(List<? extends PlaySearchSuggestionModel> suggestionModels);
 }

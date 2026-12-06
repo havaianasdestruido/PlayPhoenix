@@ -13,6 +13,32 @@ public final class CompoundButtonCompat {
     private static Field sButtonDrawableField;
     private static boolean sButtonDrawableFieldFetched;
 
+    public static void setButtonTintList(CompoundButton compoundButton, ColorStateList colorStateList) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            compoundButton.setButtonTintList(colorStateList);
+        } else if (compoundButton instanceof TintableCompoundButton) {
+            ((TintableCompoundButton) compoundButton).setSupportButtonTintList(colorStateList);
+        }
+    }
+
+    public static ColorStateList getButtonTintList(CompoundButton compoundButton) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            return compoundButton.getButtonTintList();
+        }
+        if (compoundButton instanceof TintableCompoundButton) {
+            return ((TintableCompoundButton) compoundButton).getSupportButtonTintList();
+        }
+        return null;
+    }
+
+    public static void setButtonTintMode(CompoundButton compoundButton, PorterDuff.Mode mode) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            compoundButton.setButtonTintMode(mode);
+        } else if (compoundButton instanceof TintableCompoundButton) {
+            ((TintableCompoundButton) compoundButton).setSupportButtonTintMode(mode);
+        }
+    }
+
     public static Drawable getButtonDrawable(CompoundButton compoundButton) {
         if (Build.VERSION.SDK_INT >= 23) {
             return compoundButton.getButtonDrawable();
@@ -37,21 +63,5 @@ public final class CompoundButtonCompat {
             }
         }
         return null;
-    }
-
-    public static void setButtonTintList(CompoundButton compoundButton, ColorStateList colorStateList) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            compoundButton.setButtonTintList(colorStateList);
-        } else if (compoundButton instanceof TintableCompoundButton) {
-            ((TintableCompoundButton) compoundButton).setSupportButtonTintList(colorStateList);
-        }
-    }
-
-    public static void setButtonTintMode(CompoundButton compoundButton, PorterDuff.Mode mode) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            compoundButton.setButtonTintMode(mode);
-        } else if (compoundButton instanceof TintableCompoundButton) {
-            ((TintableCompoundButton) compoundButton).setSupportButtonTintMode(mode);
-        }
     }
 }

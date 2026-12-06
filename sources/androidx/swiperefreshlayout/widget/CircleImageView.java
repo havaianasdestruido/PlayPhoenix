@@ -12,7 +12,7 @@ import android.os.Build;
 import android.support.v4.view.ViewCompat;
 import android.view.animation.Animation;
 import android.widget.ImageView;
-import androidx.swiperefreshlayout.R$styleable;
+import androidx.swiperefreshlayout.R;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
@@ -20,39 +20,6 @@ public class CircleImageView extends ImageView {
     private int mBackgroundColor;
     private Animation.AnimationListener mListener;
     private int mShadowRadius;
-
-    /* loaded from: classes.dex */
-    class OvalShadow extends OvalShape {
-        private CircleImageView mCircleImageView;
-        private Paint mShadowPaint = new Paint();
-        private int mShadowRadius;
-
-        OvalShadow(CircleImageView circleImageView, int i) {
-            this.mCircleImageView = circleImageView;
-            this.mShadowRadius = i;
-            updateRadialGradient((int) rect().width());
-        }
-
-        private void updateRadialGradient(int i) {
-            float f = i / 2;
-            this.mShadowPaint.setShader(new RadialGradient(f, f, this.mShadowRadius, new int[]{1023410176, 0}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-
-        @Override // android.graphics.drawable.shapes.OvalShape, android.graphics.drawable.shapes.RectShape, android.graphics.drawable.shapes.Shape
-        public void draw(Canvas canvas, Paint paint) {
-            int width;
-            float width2 = this.mCircleImageView.getWidth() / 2;
-            float height = this.mCircleImageView.getHeight() / 2;
-            canvas.drawCircle(width2, height, width2, this.mShadowPaint);
-            canvas.drawCircle(width2, height, width - this.mShadowRadius, paint);
-        }
-
-        @Override // android.graphics.drawable.shapes.RectShape, android.graphics.drawable.shapes.Shape
-        protected void onResize(float f, float f2) {
-            super.onResize(f, f2);
-            updateRadialGradient((int) f);
-        }
-    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public CircleImageView(Context context) {
@@ -62,19 +29,19 @@ public class CircleImageView extends ImageView {
         int i = (int) (1.75f * f);
         int i2 = (int) (0.0f * f);
         this.mShadowRadius = (int) (3.5f * f);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(R$styleable.SwipeRefreshLayout);
-        this.mBackgroundColor = obtainStyledAttributes.getColor(R$styleable.SwipeRefreshLayout_swipeRefreshLayoutProgressSpinnerBackgroundColor, -328966);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(R.styleable.SwipeRefreshLayout);
+        this.mBackgroundColor = obtainStyledAttributes.getColor(R.styleable.SwipeRefreshLayout_swipeRefreshLayoutProgressSpinnerBackgroundColor, -328966);
         obtainStyledAttributes.recycle();
         if (elevationSupported()) {
-            shapeDrawable = new ShapeDrawable(new OvalShape());
+            ShapeDrawable shapeDrawable2 = new ShapeDrawable(new OvalShape());
             ViewCompat.setElevation(this, f * 4.0f);
+            shapeDrawable = shapeDrawable2;
         } else {
-            ShapeDrawable shapeDrawable2 = new ShapeDrawable(new OvalShadow(this, this.mShadowRadius));
-            setLayerType(1, shapeDrawable2.getPaint());
-            shapeDrawable2.getPaint().setShadowLayer(this.mShadowRadius, i2, i, 503316480);
+            shapeDrawable = new ShapeDrawable(new OvalShadow(this, this.mShadowRadius));
+            setLayerType(1, shapeDrawable.getPaint());
+            shapeDrawable.getPaint().setShadowLayer(this.mShadowRadius, i2, i, 503316480);
             int i3 = this.mShadowRadius;
             setPadding(i3, i3, i3, i3);
-            shapeDrawable = shapeDrawable2;
         }
         shapeDrawable.getPaint().setColor(this.mBackgroundColor);
         ViewCompat.setBackground(this, shapeDrawable);
@@ -82,6 +49,27 @@ public class CircleImageView extends ImageView {
 
     private boolean elevationSupported() {
         return Build.VERSION.SDK_INT >= 21;
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    protected void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (!elevationSupported()) {
+            setMeasuredDimension(getMeasuredWidth() + (this.mShadowRadius * 2), getMeasuredHeight() + (this.mShadowRadius * 2));
+        }
+    }
+
+    public void setAnimationListener(Animation.AnimationListener animationListener) {
+        this.mListener = animationListener;
+    }
+
+    @Override // android.view.View
+    public void onAnimationStart() {
+        super.onAnimationStart();
+        Animation.AnimationListener animationListener = this.mListener;
+        if (animationListener != null) {
+            animationListener.onAnimationStart(getAnimation());
+        }
     }
 
     @Override // android.view.View
@@ -94,36 +82,43 @@ public class CircleImageView extends ImageView {
     }
 
     @Override // android.view.View
-    public void onAnimationStart() {
-        super.onAnimationStart();
-        Animation.AnimationListener animationListener = this.mListener;
-        if (animationListener != null) {
-            animationListener.onAnimationStart(getAnimation());
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    protected void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (elevationSupported()) {
-            return;
-        }
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.mShadowRadius;
-        int measuredHeight = getMeasuredHeight();
-        int i4 = this.mShadowRadius;
-        setMeasuredDimension(measuredWidth + i3 + i3, measuredHeight + i4 + i4);
-    }
-
-    public void setAnimationListener(Animation.AnimationListener animationListener) {
-        this.mListener = animationListener;
-    }
-
-    @Override // android.view.View
     public void setBackgroundColor(int i) {
         if (getBackground() instanceof ShapeDrawable) {
             ((ShapeDrawable) getBackground()).getPaint().setColor(i);
             this.mBackgroundColor = i;
+        }
+    }
+
+    /* loaded from: classes.dex */
+    private static class OvalShadow extends OvalShape {
+        private CircleImageView mCircleImageView;
+        private Paint mShadowPaint = new Paint();
+        private int mShadowRadius;
+
+        OvalShadow(CircleImageView circleImageView, int i) {
+            this.mCircleImageView = circleImageView;
+            this.mShadowRadius = i;
+            updateRadialGradient((int) rect().width());
+        }
+
+        @Override // android.graphics.drawable.shapes.RectShape, android.graphics.drawable.shapes.Shape
+        protected void onResize(float f, float f2) {
+            super.onResize(f, f2);
+            updateRadialGradient((int) f);
+        }
+
+        @Override // android.graphics.drawable.shapes.OvalShape, android.graphics.drawable.shapes.RectShape, android.graphics.drawable.shapes.Shape
+        public void draw(Canvas canvas, Paint paint) {
+            int width;
+            float width2 = this.mCircleImageView.getWidth() / 2;
+            float height = this.mCircleImageView.getHeight() / 2;
+            canvas.drawCircle(width2, height, width2, this.mShadowPaint);
+            canvas.drawCircle(width2, height, width - this.mShadowRadius, paint);
+        }
+
+        private void updateRadialGradient(int i) {
+            float f = i / 2;
+            this.mShadowPaint.setShader(new RadialGradient(f, f, this.mShadowRadius, new int[]{1023410176, 0}, (float[]) null, Shader.TileMode.CLAMP));
         }
     }
 }

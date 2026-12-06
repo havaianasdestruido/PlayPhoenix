@@ -1,0 +1,23 @@
+package com.google.android.play.utils;
+
+import java.io.File;
+import java.util.Comparator;
+
+/* loaded from: classes2.dex */
+public class FileModifiedDateComparator implements Comparator<File> {
+    public static final FileModifiedDateComparator INSTANCE = new FileModifiedDateComparator();
+
+    private FileModifiedDateComparator() {
+    }
+
+    @Override // java.util.Comparator
+    public int compare(File lhs, File rhs) {
+        if (lhs.lastModified() == rhs.lastModified()) {
+            return 0;
+        }
+        if (lhs.lastModified() < rhs.lastModified()) {
+            return -1;
+        }
+        return 1;
+    }
+}

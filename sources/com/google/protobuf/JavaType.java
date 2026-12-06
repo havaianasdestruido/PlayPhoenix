@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public enum JavaType {
     VOID(Void.class, Void.class, null),
     INT(Integer.TYPE, Integer.class, 0),
@@ -17,10 +17,10 @@ public enum JavaType {
     private final Object defaultDefault;
     private final Class<?> type;
 
-    JavaType(Class cls, Class cls2, Object obj) {
-        this.type = cls;
-        this.boxedType = cls2;
-        this.defaultDefault = obj;
+    JavaType(Class type, Class boxedType, Object defaultDefault) {
+        this.type = type;
+        this.boxedType = boxedType;
+        this.defaultDefault = defaultDefault;
     }
 
     public Class<?> getBoxedType() {

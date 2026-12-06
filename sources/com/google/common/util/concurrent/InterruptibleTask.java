@@ -3,14 +3,22 @@ package com.google.common.util.concurrent;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 abstract class InterruptibleTask<T> extends AtomicReference<Runnable> implements Runnable {
     private static final Runnable DONE = new DoNothingRunnable();
     private static final Runnable INTERRUPTING = new DoNothingRunnable();
     private static final Runnable PARKED = new DoNothingRunnable();
 
-    /* loaded from: classes.dex */
-    final class DoNothingRunnable implements Runnable {
+    abstract void afterRanInterruptibly(T result, Throwable error);
+
+    abstract boolean isDone();
+
+    abstract T runInterruptibly() throws Exception;
+
+    abstract String toPendingString();
+
+    /* loaded from: classes2.dex */
+    private static final class DoNothingRunnable implements Runnable {
         private DoNothingRunnable() {
         }
 
@@ -19,7 +27,81 @@ abstract class InterruptibleTask<T> extends AtomicReference<Runnable> implements
         }
     }
 
-    abstract void afterRanInterruptibly(T t, Throwable th);
+    @Override // java.lang.Runnable
+    public final void run() {
+        T runInterruptibly;
+        Thread currentThread = Thread.currentThread();
+        if (!compareAndSet(null, currentThread)) {
+            return;
+        }
+        boolean z = !isDone();
+        if (!z) {
+            runInterruptibly = null;
+        } else {
+            try {
+                runInterruptibly = runInterruptibly();
+            } catch (Throwable th) {
+                if (!compareAndSet(currentThread, DONE)) {
+                    Runnable runnable = get();
+                    boolean z2 = false;
+                    int i = 0;
+                    while (true) {
+                        if (runnable != INTERRUPTING && runnable != PARKED) {
+                            break;
+                        }
+                        i++;
+                        if (i > 1000) {
+                            Runnable runnable2 = PARKED;
+                            if (runnable == runnable2 || compareAndSet(INTERRUPTING, runnable2)) {
+                                boolean z3 = Thread.interrupted() || z2;
+                                LockSupport.park(this);
+                                z2 = z3;
+                            }
+                        } else {
+                            Thread.yield();
+                        }
+                        runnable = get();
+                    }
+                    if (z2) {
+                        currentThread.interrupt();
+                    }
+                }
+                if (z) {
+                    afterRanInterruptibly(null, th);
+                    return;
+                }
+                return;
+            }
+        }
+        if (!compareAndSet(currentThread, DONE)) {
+            Runnable runnable3 = get();
+            boolean z4 = false;
+            int i2 = 0;
+            while (true) {
+                if (runnable3 != INTERRUPTING && runnable3 != PARKED) {
+                    break;
+                }
+                i2++;
+                if (i2 > 1000) {
+                    Runnable runnable4 = PARKED;
+                    if (runnable3 == runnable4 || compareAndSet(INTERRUPTING, runnable4)) {
+                        boolean z5 = Thread.interrupted() || z4;
+                        LockSupport.park(this);
+                        z4 = z5;
+                    }
+                } else {
+                    Thread.yield();
+                }
+                runnable3 = get();
+            }
+            if (z4) {
+                currentThread.interrupt();
+            }
+        }
+        if (z) {
+            afterRanInterruptibly(runInterruptibly, null);
+        }
+    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public final void interruptTask() {
@@ -27,98 +109,13 @@ abstract class InterruptibleTask<T> extends AtomicReference<Runnable> implements
         if ((runnable instanceof Thread) && compareAndSet(runnable, INTERRUPTING)) {
             try {
                 ((Thread) runnable).interrupt();
+            } finally {
                 if (getAndSet(DONE) == PARKED) {
                     LockSupport.unpark((Thread) runnable);
                 }
-            } catch (Throwable th) {
-                if (getAndSet(DONE) == PARKED) {
-                    LockSupport.unpark((Thread) runnable);
-                }
-                throw th;
             }
         }
     }
-
-    abstract boolean isDone();
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        T runInterruptibly;
-        Thread currentThread = Thread.currentThread();
-        if (compareAndSet(null, currentThread)) {
-            boolean z = !isDone();
-            if (z) {
-                try {
-                    runInterruptibly = runInterruptibly();
-                } catch (Throwable th) {
-                    if (!compareAndSet(currentThread, DONE)) {
-                        Runnable runnable = get();
-                        boolean z2 = false;
-                        int i = 0;
-                        while (true) {
-                            Runnable runnable2 = INTERRUPTING;
-                            if (runnable != runnable2 && runnable != PARKED) {
-                                break;
-                            }
-                            i++;
-                            if (i > 1000) {
-                                Runnable runnable3 = PARKED;
-                                if (runnable == runnable3 || compareAndSet(runnable2, runnable3)) {
-                                    z2 = Thread.interrupted() || z2;
-                                    LockSupport.park(this);
-                                }
-                            } else {
-                                Thread.yield();
-                            }
-                            runnable = get();
-                        }
-                        if (z2) {
-                            currentThread.interrupt();
-                        }
-                    }
-                    if (z) {
-                        afterRanInterruptibly(null, th);
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                runInterruptibly = null;
-            }
-            if (!compareAndSet(currentThread, DONE)) {
-                Runnable runnable4 = get();
-                boolean z3 = false;
-                int i2 = 0;
-                while (true) {
-                    Runnable runnable5 = INTERRUPTING;
-                    if (runnable4 != runnable5 && runnable4 != PARKED) {
-                        break;
-                    }
-                    i2++;
-                    if (i2 > 1000) {
-                        Runnable runnable6 = PARKED;
-                        if (runnable4 == runnable6 || compareAndSet(runnable5, runnable6)) {
-                            z3 = Thread.interrupted() || z3;
-                            LockSupport.park(this);
-                        }
-                    } else {
-                        Thread.yield();
-                    }
-                    runnable4 = get();
-                }
-                if (z3) {
-                    currentThread.interrupt();
-                }
-            }
-            if (z) {
-                afterRanInterruptibly(runInterruptibly, null);
-            }
-        }
-    }
-
-    abstract T runInterruptibly();
-
-    abstract String toPendingString();
 
     @Override // java.util.concurrent.atomic.AtomicReference
     public final String toString() {
@@ -130,11 +127,19 @@ abstract class InterruptibleTask<T> extends AtomicReference<Runnable> implements
             str = "running=[INTERRUPTED]";
         } else if (runnable instanceof Thread) {
             String name = ((Thread) runnable).getName();
-            str = new StringBuilder(String.valueOf(name).length() + 21).append("running=[RUNNING ON ").append(name).append("]").toString();
+            StringBuilder sb = new StringBuilder(String.valueOf(name).length() + 21);
+            sb.append("running=[RUNNING ON ");
+            sb.append(name);
+            sb.append("]");
+            str = sb.toString();
         } else {
             str = "running=[NOT STARTED YET]";
         }
         String pendingString = toPendingString();
-        return new StringBuilder(String.valueOf(str).length() + 2 + String.valueOf(pendingString).length()).append(str).append(", ").append(pendingString).toString();
+        StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2 + String.valueOf(pendingString).length());
+        sb2.append(str);
+        sb2.append(", ");
+        sb2.append(pendingString);
+        return sb2.toString();
     }
 }

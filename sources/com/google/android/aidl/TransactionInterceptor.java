@@ -1,8 +1,9 @@
 package com.google.android.aidl;
 
 import android.os.Parcel;
+import android.os.RemoteException;
 
 /* loaded from: classes.dex */
 public interface TransactionInterceptor {
-    boolean interceptTransaction(BaseStub baseStub, int i, Parcel parcel, Parcel parcel2, int i2);
+    boolean interceptTransaction(BaseStub stub, int code, Parcel data, Parcel reply, int flags) throws RemoteException;
 }

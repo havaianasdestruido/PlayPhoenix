@@ -1,9 +1,7 @@
 package android.support.v4.app;
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.support.v4.app.FragmentManager;
 import java.util.ArrayList;
 
 /* JADX INFO: Access modifiers changed from: package-private */
@@ -25,30 +23,20 @@ public final class FragmentManagerState implements Parcelable {
     ArrayList<FragmentState> mActive;
     ArrayList<String> mAdded;
     BackStackState[] mBackStack;
-    int mBackStackIndex;
-    ArrayList<FragmentManager.LaunchedFragmentInfo> mLaunchedFragments;
+    int mNextFragmentIndex;
     String mPrimaryNavActiveWho;
-    ArrayList<String> mResultKeys;
-    ArrayList<Bundle> mResults;
 
     public FragmentManagerState() {
         this.mPrimaryNavActiveWho = null;
-        this.mResultKeys = new ArrayList<>();
-        this.mResults = new ArrayList<>();
     }
 
     public FragmentManagerState(Parcel parcel) {
         this.mPrimaryNavActiveWho = null;
-        this.mResultKeys = new ArrayList<>();
-        this.mResults = new ArrayList<>();
         this.mActive = parcel.createTypedArrayList(FragmentState.CREATOR);
         this.mAdded = parcel.createStringArrayList();
         this.mBackStack = (BackStackState[]) parcel.createTypedArray(BackStackState.CREATOR);
-        this.mBackStackIndex = parcel.readInt();
         this.mPrimaryNavActiveWho = parcel.readString();
-        this.mResultKeys = parcel.createStringArrayList();
-        this.mResults = parcel.createTypedArrayList(Bundle.CREATOR);
-        this.mLaunchedFragments = parcel.createTypedArrayList(FragmentManager.LaunchedFragmentInfo.CREATOR);
+        this.mNextFragmentIndex = parcel.readInt();
     }
 
     @Override // android.os.Parcelable
@@ -61,10 +49,7 @@ public final class FragmentManagerState implements Parcelable {
         parcel.writeTypedList(this.mActive);
         parcel.writeStringList(this.mAdded);
         parcel.writeTypedArray(this.mBackStack, i);
-        parcel.writeInt(this.mBackStackIndex);
         parcel.writeString(this.mPrimaryNavActiveWho);
-        parcel.writeStringList(this.mResultKeys);
-        parcel.writeTypedList(this.mResults);
-        parcel.writeTypedList(this.mLaunchedFragments);
+        parcel.writeInt(this.mNextFragmentIndex);
     }
 }

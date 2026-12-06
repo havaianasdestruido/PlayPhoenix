@@ -2,25 +2,21 @@ package com.google.android.gms.tasks;
 
 /* loaded from: classes.dex */
 public class TaskCompletionSource<TResult> {
-    private final TaskImpl<TResult> mTask = new TaskImpl<>();
+    private final zzh<TResult> zzcED = new zzh<>();
 
     public Task<TResult> getTask() {
-        return this.mTask;
+        return this.zzcED;
     }
 
     public void setException(Exception exc) {
-        this.mTask.setException(exc);
+        this.zzcED.setException(exc);
     }
 
     public void setResult(TResult tresult) {
-        this.mTask.setResult(tresult);
+        this.zzcED.setResult(tresult);
     }
 
     public boolean trySetException(Exception exc) {
-        return this.mTask.trySetException(exc);
-    }
-
-    public boolean trySetResult(TResult tresult) {
-        return this.mTask.trySetResult(tresult);
+        return this.zzcED.trySetException(exc);
     }
 }

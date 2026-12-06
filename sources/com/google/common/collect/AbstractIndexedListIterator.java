@@ -3,38 +3,33 @@ package com.google.common.collect;
 import com.google.common.base.Preconditions;
 import java.util.NoSuchElementException;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 abstract class AbstractIndexedListIterator<E> extends UnmodifiableListIterator<E> {
     private int position;
     private final int size;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AbstractIndexedListIterator(int i, int i2) {
-        Preconditions.checkPositionIndex(i2, i);
-        this.size = i;
-        this.position = i2;
-    }
+    protected abstract E get(int index);
 
-    protected abstract E get(int i);
+    /* JADX INFO: Access modifiers changed from: protected */
+    public AbstractIndexedListIterator(int size, int position) {
+        Preconditions.checkPositionIndex(position, size);
+        this.size = size;
+        this.position = position;
+    }
 
     @Override // java.util.Iterator, java.util.ListIterator
     public final boolean hasNext() {
         return this.position < this.size;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.position > 0;
-    }
-
     @Override // java.util.Iterator, java.util.ListIterator
     public final E next() {
-        if (hasNext()) {
-            int i = this.position;
-            this.position = i + 1;
-            return get(i);
+        if (!hasNext()) {
+            throw new NoSuchElementException();
         }
-        throw new NoSuchElementException();
+        int i = this.position;
+        this.position = i + 1;
+        return get(i);
     }
 
     @Override // java.util.ListIterator
@@ -43,13 +38,18 @@ abstract class AbstractIndexedListIterator<E> extends UnmodifiableListIterator<E
     }
 
     @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.position > 0;
+    }
+
+    @Override // java.util.ListIterator
     public final E previous() {
-        if (hasPrevious()) {
-            int i = this.position - 1;
-            this.position = i;
-            return get(i);
+        if (!hasPrevious()) {
+            throw new NoSuchElementException();
         }
-        throw new NoSuchElementException();
+        int i = this.position - 1;
+        this.position = i;
+        return get(i);
     }
 
     @Override // java.util.ListIterator

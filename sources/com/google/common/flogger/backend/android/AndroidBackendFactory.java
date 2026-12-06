@@ -2,7 +2,7 @@ package com.google.common.flogger.backend.android;
 
 import com.google.common.flogger.backend.LoggerBackend;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface AndroidBackendFactory {
-    LoggerBackend create(String str);
+    LoggerBackend create(String loggingClassName);
 }

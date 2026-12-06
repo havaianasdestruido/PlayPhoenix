@@ -34,20 +34,19 @@ class CursorFilter extends Filter {
         Filter.FilterResults filterResults = new Filter.FilterResults();
         if (runQueryOnBackgroundThread != null) {
             filterResults.count = runQueryOnBackgroundThread.getCount();
+            filterResults.values = runQueryOnBackgroundThread;
         } else {
             filterResults.count = 0;
-            runQueryOnBackgroundThread = null;
+            filterResults.values = null;
         }
-        filterResults.values = runQueryOnBackgroundThread;
         return filterResults;
     }
 
     @Override // android.widget.Filter
     protected void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
         Cursor cursor = this.mClient.getCursor();
-        if (filterResults.values == null || filterResults.values == cursor) {
-            return;
+        if (filterResults.values != null && filterResults.values != cursor) {
+            this.mClient.changeCursor((Cursor) filterResults.values);
         }
-        this.mClient.changeCursor((Cursor) filterResults.values);
     }
 }

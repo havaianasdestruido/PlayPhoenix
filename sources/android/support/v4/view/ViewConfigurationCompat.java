@@ -22,6 +22,20 @@ public final class ViewConfigurationCompat {
         }
     }
 
+    public static float getScaledHorizontalScrollFactor(ViewConfiguration viewConfiguration, Context context) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return viewConfiguration.getScaledHorizontalScrollFactor();
+        }
+        return getLegacyScrollFactor(viewConfiguration, context);
+    }
+
+    public static float getScaledVerticalScrollFactor(ViewConfiguration viewConfiguration, Context context) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return viewConfiguration.getScaledVerticalScrollFactor();
+        }
+        return getLegacyScrollFactor(viewConfiguration, context);
+    }
+
     private static float getLegacyScrollFactor(ViewConfiguration viewConfiguration, Context context) {
         Method method;
         if (Build.VERSION.SDK_INT >= 25 && (method = sGetScaledScrollFactorMethod) != null) {
@@ -38,16 +52,11 @@ public final class ViewConfigurationCompat {
         return 0.0f;
     }
 
-    public static float getScaledHorizontalScrollFactor(ViewConfiguration viewConfiguration, Context context) {
-        return Build.VERSION.SDK_INT >= 26 ? viewConfiguration.getScaledHorizontalScrollFactor() : getLegacyScrollFactor(viewConfiguration, context);
-    }
-
     public static int getScaledHoverSlop(ViewConfiguration viewConfiguration) {
-        return Build.VERSION.SDK_INT >= 28 ? viewConfiguration.getScaledHoverSlop() : viewConfiguration.getScaledTouchSlop() / 2;
-    }
-
-    public static float getScaledVerticalScrollFactor(ViewConfiguration viewConfiguration, Context context) {
-        return Build.VERSION.SDK_INT >= 26 ? viewConfiguration.getScaledVerticalScrollFactor() : getLegacyScrollFactor(viewConfiguration, context);
+        if (Build.VERSION.SDK_INT >= 28) {
+            return viewConfiguration.getScaledHoverSlop();
+        }
+        return viewConfiguration.getScaledTouchSlop() / 2;
     }
 
     public static boolean shouldShowMenuShortcutsWhenKeyboardPresent(ViewConfiguration viewConfiguration, Context context) {

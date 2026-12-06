@@ -5,4 +5,6 @@ public interface DataView {
     Data getData();
 
     void onDataUpdated(Data data);
+
+    void setData(Data data);
 }

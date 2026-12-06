@@ -2,11 +2,17 @@ package com.google.protobuf;
 
 import java.io.InputStream;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface Parser<MessageType> {
-    MessageType parseFrom(ByteString byteString, ExtensionRegistryLite extensionRegistryLite);
+    MessageType parseDelimitedFrom(InputStream input) throws InvalidProtocolBufferException;
 
-    MessageType parseFrom(InputStream inputStream, ExtensionRegistryLite extensionRegistryLite);
+    MessageType parseFrom(ByteString data, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException;
 
-    MessageType parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite);
+    MessageType parseFrom(InputStream input) throws InvalidProtocolBufferException;
+
+    MessageType parseFrom(byte[] data) throws InvalidProtocolBufferException;
+
+    MessageType parseFrom(byte[] data, int off, int len) throws InvalidProtocolBufferException;
+
+    MessageType parsePartialFrom(CodedInputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException;
 }

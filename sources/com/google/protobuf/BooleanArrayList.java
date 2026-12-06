@@ -6,8 +6,8 @@ import java.util.Collection;
 import java.util.RandomAccess;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public final class BooleanArrayList extends AbstractProtobufList<Boolean> implements Internal.BooleanList, RandomAccess, PrimitiveNonBoxingCollection {
+/* loaded from: classes2.dex */
+public final class BooleanArrayList extends AbstractProtobufList<Boolean> implements Internal.BooleanList, PrimitiveNonBoxingCollection, RandomAccess {
     private static final BooleanArrayList EMPTY_LIST;
     private boolean[] array;
     private int size;
@@ -23,128 +23,42 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         this(new boolean[10], 0);
     }
 
-    private BooleanArrayList(boolean[] zArr, int i) {
-        this.array = zArr;
-        this.size = i;
+    private BooleanArrayList(boolean[] other, int size) {
+        this.array = other;
+        this.size = size;
     }
 
-    private void addBoolean(int i, boolean z) {
-        int i2;
+    @Override // java.util.AbstractList
+    protected void removeRange(int fromIndex, int toIndex) {
         ensureIsMutable();
-        if (i < 0 || i > (i2 = this.size)) {
-            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(i));
+        if (toIndex < fromIndex) {
+            throw new IndexOutOfBoundsException("toIndex < fromIndex");
         }
         boolean[] zArr = this.array;
-        if (i2 < zArr.length) {
-            System.arraycopy(zArr, i, zArr, i + 1, i2 - i);
-        } else {
-            boolean[] zArr2 = new boolean[((i2 * 3) / 2) + 1];
-            System.arraycopy(zArr, 0, zArr2, 0, i);
-            System.arraycopy(this.array, i, zArr2, i + 1, this.size - i);
-            this.array = zArr2;
-        }
-        this.array[i] = z;
-        this.size++;
+        System.arraycopy(zArr, toIndex, zArr, fromIndex, this.size - toIndex);
+        this.size -= toIndex - fromIndex;
         this.modCount++;
     }
 
-    private void ensureIndexInRange(int i) {
-        if (i < 0 || i >= this.size) {
-            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(i));
-        }
-    }
-
-    private String makeOutOfBoundsExceptionMessage(int i) {
-        return new StringBuilder(35).append("Index:").append(i).append(", Size:").append(this.size).toString();
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public void add(int i, Boolean bool) {
-        addBoolean(i, bool.booleanValue());
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(Boolean bool) {
-        addBoolean(bool.booleanValue());
-        return true;
-    }
-
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection<? extends Boolean> collection) {
-        ensureIsMutable();
-        Internal.checkNotNull(collection);
-        if (collection instanceof BooleanArrayList) {
-            BooleanArrayList booleanArrayList = (BooleanArrayList) collection;
-            int i = booleanArrayList.size;
-            if (i == 0) {
-                return false;
-            }
-            int i2 = this.size;
-            if (Integer.MAX_VALUE - i2 >= i) {
-                int i3 = i2 + i;
-                boolean[] zArr = this.array;
-                if (i3 > zArr.length) {
-                    this.array = Arrays.copyOf(zArr, i3);
-                }
-                System.arraycopy(booleanArrayList.array, 0, this.array, this.size, booleanArrayList.size);
-                this.size = i3;
-                this.modCount++;
-                return true;
-            }
-            throw new OutOfMemoryError();
-        }
-        return super.addAll(collection);
-    }
-
-    public void addBoolean(boolean z) {
-        ensureIsMutable();
-        int i = this.size;
-        boolean[] zArr = this.array;
-        if (i == zArr.length) {
-            boolean[] zArr2 = new boolean[((i * 3) / 2) + 1];
-            System.arraycopy(zArr, 0, zArr2, 0, i);
-            this.array = zArr2;
-        }
-        boolean[] zArr3 = this.array;
-        int i2 = this.size;
-        this.size = i2 + 1;
-        zArr3[i2] = z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (obj instanceof BooleanArrayList) {
-            BooleanArrayList booleanArrayList = (BooleanArrayList) obj;
-            if (this.size != booleanArrayList.size) {
+        if (!(o instanceof BooleanArrayList)) {
+            return super.equals(o);
+        }
+        BooleanArrayList booleanArrayList = (BooleanArrayList) o;
+        if (this.size != booleanArrayList.size) {
+            return false;
+        }
+        boolean[] zArr = booleanArrayList.array;
+        for (int i = 0; i < this.size; i++) {
+            if (this.array[i] != zArr[i]) {
                 return false;
             }
-            boolean[] zArr = booleanArrayList.array;
-            for (int i = 0; i < this.size; i++) {
-                if (this.array[i] != zArr[i]) {
-                    return false;
-                }
-            }
-            return true;
         }
-        return super.equals(obj);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public Boolean get(int i) {
-        return Boolean.valueOf(getBoolean(i));
-    }
-
-    public boolean getBoolean(int i) {
-        ensureIndexInRange(i);
-        return this.array[i];
+        return true;
     }
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
@@ -156,73 +70,160 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public int indexOf(Object obj) {
-        if (obj instanceof Boolean) {
-            boolean booleanValue = ((Boolean) obj).booleanValue();
-            int size = size();
-            for (int i = 0; i < size; i++) {
-                if (this.array[i] == booleanValue) {
-                    return i;
-                }
-            }
-            return -1;
-        }
-        return -1;
-    }
-
     @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Boolean> mutableCopyWithCapacity2(int i) {
-        if (i >= this.size) {
-            return new BooleanArrayList(Arrays.copyOf(this.array, i), this.size);
+    public Internal.ProtobufList<Boolean> mutableCopyWithCapacity2(int capacity) {
+        if (capacity < this.size) {
+            throw new IllegalArgumentException();
         }
-        throw new IllegalArgumentException();
+        return new BooleanArrayList(Arrays.copyOf(this.array, capacity), this.size);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public Boolean get(int index) {
+        return Boolean.valueOf(getBoolean(index));
+    }
+
+    public boolean getBoolean(int index) {
+        ensureIndexInRange(index);
+        return this.array[index];
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public int size() {
+        return this.size;
     }
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public Boolean remove(int i) {
-        int i2;
+    public Boolean set(int index, Boolean element) {
+        return Boolean.valueOf(setBoolean(index, element.booleanValue()));
+    }
+
+    public boolean setBoolean(int index, boolean element) {
         ensureIsMutable();
-        ensureIndexInRange(i);
+        ensureIndexInRange(index);
         boolean[] zArr = this.array;
-        boolean z = zArr[i];
-        if (i < this.size - 1) {
-            System.arraycopy(zArr, i + 1, zArr, i, (i2 - i) - 1);
+        boolean z = zArr[index];
+        zArr[index] = element;
+        return z;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean add(Boolean element) {
+        addBoolean(element.booleanValue());
+        return true;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    public void add(int index, Boolean element) {
+        addBoolean(index, element.booleanValue());
+    }
+
+    public void addBoolean(boolean element) {
+        ensureIsMutable();
+        int i = this.size;
+        boolean[] zArr = this.array;
+        if (i == zArr.length) {
+            boolean[] zArr2 = new boolean[((i * 3) / 2) + 1];
+            System.arraycopy(zArr, 0, zArr2, 0, i);
+            this.array = zArr2;
+        }
+        boolean[] zArr3 = this.array;
+        int i2 = this.size;
+        this.size = i2 + 1;
+        zArr3[i2] = element;
+    }
+
+    private void addBoolean(int index, boolean element) {
+        int i;
+        ensureIsMutable();
+        if (index < 0 || index > (i = this.size)) {
+            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(index));
+        }
+        boolean[] zArr = this.array;
+        if (i < zArr.length) {
+            System.arraycopy(zArr, index, zArr, index + 1, i - index);
+        } else {
+            boolean[] zArr2 = new boolean[((i * 3) / 2) + 1];
+            System.arraycopy(zArr, 0, zArr2, 0, index);
+            System.arraycopy(this.array, index, zArr2, index + 1, this.size - index);
+            this.array = zArr2;
+        }
+        this.array[index] = element;
+        this.size++;
+        this.modCount++;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection<? extends Boolean> collection) {
+        ensureIsMutable();
+        Internal.checkNotNull(collection);
+        if (!(collection instanceof BooleanArrayList)) {
+            return super.addAll(collection);
+        }
+        BooleanArrayList booleanArrayList = (BooleanArrayList) collection;
+        int i = booleanArrayList.size;
+        if (i == 0) {
+            return false;
+        }
+        int i2 = this.size;
+        if (Integer.MAX_VALUE - i2 < i) {
+            throw new OutOfMemoryError();
+        }
+        int i3 = i2 + i;
+        boolean[] zArr = this.array;
+        if (i3 > zArr.length) {
+            this.array = Arrays.copyOf(zArr, i3);
+        }
+        System.arraycopy(booleanArrayList.array, 0, this.array, this.size, booleanArrayList.size);
+        this.size = i3;
+        this.modCount++;
+        return true;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean remove(Object o) {
+        ensureIsMutable();
+        for (int i = 0; i < this.size; i++) {
+            if (o.equals(Boolean.valueOf(this.array[i]))) {
+                boolean[] zArr = this.array;
+                System.arraycopy(zArr, i + 1, zArr, i, (this.size - i) - 1);
+                this.size--;
+                this.modCount++;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    public Boolean remove(int index) {
+        int i;
+        ensureIsMutable();
+        ensureIndexInRange(index);
+        boolean[] zArr = this.array;
+        boolean z = zArr[index];
+        if (index < this.size - 1) {
+            System.arraycopy(zArr, index + 1, zArr, index, (i - index) - 1);
         }
         this.size--;
         this.modCount++;
         return Boolean.valueOf(z);
     }
 
-    @Override // java.util.AbstractList
-    protected void removeRange(int i, int i2) {
-        ensureIsMutable();
-        if (i2 < i) {
-            throw new IndexOutOfBoundsException("toIndex < fromIndex");
+    private void ensureIndexInRange(int index) {
+        if (index < 0 || index >= this.size) {
+            throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(index));
         }
-        boolean[] zArr = this.array;
-        System.arraycopy(zArr, i2, zArr, i, this.size - i2);
-        this.size -= i2 - i;
-        this.modCount++;
     }
 
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
-    public Boolean set(int i, Boolean bool) {
-        return Boolean.valueOf(setBoolean(i, bool.booleanValue()));
-    }
-
-    public boolean setBoolean(int i, boolean z) {
-        ensureIsMutable();
-        ensureIndexInRange(i);
-        boolean[] zArr = this.array;
-        boolean z2 = zArr[i];
-        zArr[i] = z;
-        return z2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public int size() {
-        return this.size;
+    private String makeOutOfBoundsExceptionMessage(int index) {
+        int i = this.size;
+        StringBuilder sb = new StringBuilder(35);
+        sb.append("Index:");
+        sb.append(index);
+        sb.append(", Size:");
+        sb.append(i);
+        return sb.toString();
     }
 }

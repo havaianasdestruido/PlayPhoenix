@@ -2,46 +2,45 @@ package com.google.common.flogger.backend;
 
 import com.google.common.flogger.MetadataKey;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class Metadata {
+    public abstract <T> T findValue(MetadataKey<T> key);
 
-    /* loaded from: classes.dex */
-    final class Empty extends Metadata {
+    public abstract MetadataKey<?> getKey(int n);
+
+    public abstract Object getValue(int n);
+
+    public abstract int size();
+
+    public static Metadata empty() {
+        return Empty.INSTANCE;
+    }
+
+    /* loaded from: classes2.dex */
+    private static final class Empty extends Metadata {
         static final Empty INSTANCE = new Empty();
 
         private Empty() {
         }
 
         @Override // com.google.common.flogger.backend.Metadata
-        public <T> T findValue(MetadataKey<T> metadataKey) {
-            return null;
-        }
-
-        @Override // com.google.common.flogger.backend.Metadata
-        public MetadataKey<?> getKey(int i) {
-            throw new IndexOutOfBoundsException("cannot read from empty metadata");
-        }
-
-        @Override // com.google.common.flogger.backend.Metadata
-        public Object getValue(int i) {
-            throw new IndexOutOfBoundsException("cannot read from empty metadata");
-        }
-
-        @Override // com.google.common.flogger.backend.Metadata
         public int size() {
             return 0;
         }
+
+        @Override // com.google.common.flogger.backend.Metadata
+        public MetadataKey<?> getKey(int n) {
+            throw new IndexOutOfBoundsException("cannot read from empty metadata");
+        }
+
+        @Override // com.google.common.flogger.backend.Metadata
+        public Object getValue(int n) {
+            throw new IndexOutOfBoundsException("cannot read from empty metadata");
+        }
+
+        @Override // com.google.common.flogger.backend.Metadata
+        public <T> T findValue(MetadataKey<T> key) {
+            return null;
+        }
     }
-
-    public static Metadata empty() {
-        return Empty.INSTANCE;
-    }
-
-    public abstract <T> T findValue(MetadataKey<T> metadataKey);
-
-    public abstract MetadataKey<?> getKey(int i);
-
-    public abstract Object getValue(int i);
-
-    public abstract int size();
 }

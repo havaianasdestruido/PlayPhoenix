@@ -1,7 +1,7 @@
 package androidx.versionedparcelable;
 
 import android.os.Parcelable;
-import androidx.collection.SimpleArrayMap;
+import android.support.v4.util.SimpleArrayMap;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
@@ -11,6 +11,30 @@ public abstract class VersionedParcel {
     final SimpleArrayMap<String, Method> mReadCache;
     final SimpleArrayMap<String, Method> mWriteCache;
 
+    protected abstract void closeField();
+
+    protected abstract VersionedParcel createSubParcel();
+
+    protected abstract boolean readBoolean();
+
+    protected abstract CharSequence readCharSequence();
+
+    protected abstract boolean readField(int i);
+
+    protected abstract <T extends Parcelable> T readParcelable();
+
+    protected abstract String readString();
+
+    protected abstract void setOutputField(int i);
+
+    protected abstract void writeBoolean(boolean z);
+
+    protected abstract void writeCharSequence(CharSequence charSequence);
+
+    protected abstract void writeParcelable(Parcelable parcelable);
+
+    protected abstract void writeString(String str);
+
     /* JADX INFO: Access modifiers changed from: package-private */
     public VersionedParcel(SimpleArrayMap<String, Method> simpleArrayMap, SimpleArrayMap<String, Method> simpleArrayMap2, SimpleArrayMap<String, Class<?>> simpleArrayMap3) {
         this.mReadCache = simpleArrayMap;
@@ -18,34 +42,60 @@ public abstract class VersionedParcel {
         this.mParcelizerCache = simpleArrayMap3;
     }
 
-    private Class<?> findParcelClass(Class<?> cls) {
-        Class<?> cls2 = this.mParcelizerCache.get(cls.getName());
-        if (cls2 == null) {
-            Class<?> cls3 = Class.forName(String.format("%s.%sParcelizer", cls.getPackage().getName(), cls.getSimpleName()), false, cls.getClassLoader());
-            this.mParcelizerCache.put(cls.getName(), cls3);
-            return cls3;
-        }
-        return cls2;
+    public void setSerializationFlags(boolean z, boolean z2) {
     }
 
-    private Method getReadMethod(String str) {
-        Method method = this.mReadCache.get(str);
-        if (method == null) {
-            Method declaredMethod = Class.forName(str, true, VersionedParcel.class.getClassLoader()).getDeclaredMethod("read", VersionedParcel.class);
-            this.mReadCache.put(str, declaredMethod);
-            return declaredMethod;
-        }
-        return method;
+    public void writeBoolean(boolean z, int i) {
+        setOutputField(i);
+        writeBoolean(z);
     }
 
-    private Method getWriteMethod(Class<?> cls) {
-        Method method = this.mWriteCache.get(cls.getName());
-        if (method == null) {
-            Method declaredMethod = findParcelClass(cls).getDeclaredMethod("write", cls, VersionedParcel.class);
-            this.mWriteCache.put(cls.getName(), declaredMethod);
-            return declaredMethod;
+    public void writeCharSequence(CharSequence charSequence, int i) {
+        setOutputField(i);
+        writeCharSequence(charSequence);
+    }
+
+    public void writeParcelable(Parcelable parcelable, int i) {
+        setOutputField(i);
+        writeParcelable(parcelable);
+    }
+
+    public boolean readBoolean(boolean z, int i) {
+        if (!readField(i)) {
+            return z;
         }
-        return method;
+        return readBoolean();
+    }
+
+    public <T extends Parcelable> T readParcelable(T t, int i) {
+        if (!readField(i)) {
+            return t;
+        }
+        return (T) readParcelable();
+    }
+
+    public CharSequence readCharSequence(CharSequence charSequence, int i) {
+        if (!readField(i)) {
+            return charSequence;
+        }
+        return readCharSequence();
+    }
+
+    public void writeVersionedParcelable(VersionedParcelable versionedParcelable, int i) {
+        setOutputField(i);
+        writeVersionedParcelable(versionedParcelable);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void writeVersionedParcelable(VersionedParcelable versionedParcelable) {
+        if (versionedParcelable == null) {
+            writeString(null);
+            return;
+        }
+        writeVersionedParcelableCreator(versionedParcelable);
+        VersionedParcel createSubParcel = createSubParcel();
+        writeToParcel(versionedParcelable, createSubParcel);
+        createSubParcel.closeField();
     }
 
     private void writeVersionedParcelableCreator(VersionedParcelable versionedParcelable) {
@@ -56,33 +106,21 @@ public abstract class VersionedParcel {
         }
     }
 
-    protected abstract void closeField();
-
-    protected abstract VersionedParcel createSubParcel();
-
-    public boolean isStream() {
-        return false;
+    public <T extends VersionedParcelable> T readVersionedParcelable(T t, int i) {
+        if (!readField(i)) {
+            return t;
+        }
+        return (T) readVersionedParcelable();
     }
 
-    protected abstract boolean readBoolean();
-
-    public boolean readBoolean(boolean z, int i) {
-        return !readField(i) ? z : readBoolean();
+    /* JADX INFO: Access modifiers changed from: protected */
+    public <T extends VersionedParcelable> T readVersionedParcelable() {
+        String readString = readString();
+        if (readString == null) {
+            return null;
+        }
+        return (T) readFromParcel(readString, createSubParcel());
     }
-
-    protected abstract byte[] readByteArray();
-
-    public byte[] readByteArray(byte[] bArr, int i) {
-        return !readField(i) ? bArr : readByteArray();
-    }
-
-    protected abstract CharSequence readCharSequence();
-
-    public CharSequence readCharSequence(CharSequence charSequence, int i) {
-        return !readField(i) ? charSequence : readCharSequence();
-    }
-
-    protected abstract boolean readField(int i);
 
     protected <T extends VersionedParcelable> T readFromParcel(String str, VersionedParcel versionedParcel) {
         try {
@@ -105,84 +143,6 @@ public abstract class VersionedParcel {
         }
     }
 
-    protected abstract int readInt();
-
-    public int readInt(int i, int i2) {
-        return !readField(i2) ? i : readInt();
-    }
-
-    protected abstract <T extends Parcelable> T readParcelable();
-
-    public <T extends Parcelable> T readParcelable(T t, int i) {
-        return !readField(i) ? t : (T) readParcelable();
-    }
-
-    protected abstract String readString();
-
-    public String readString(String str, int i) {
-        return !readField(i) ? str : readString();
-    }
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    public <T extends VersionedParcelable> T readVersionedParcelable() {
-        String readString = readString();
-        if (readString == null) {
-            return null;
-        }
-        return (T) readFromParcel(readString, createSubParcel());
-    }
-
-    public <T extends VersionedParcelable> T readVersionedParcelable(T t, int i) {
-        return !readField(i) ? t : (T) readVersionedParcelable();
-    }
-
-    protected abstract void setOutputField(int i);
-
-    public void setSerializationFlags(boolean z, boolean z2) {
-    }
-
-    protected abstract void writeBoolean(boolean z);
-
-    public void writeBoolean(boolean z, int i) {
-        setOutputField(i);
-        writeBoolean(z);
-    }
-
-    protected abstract void writeByteArray(byte[] bArr);
-
-    public void writeByteArray(byte[] bArr, int i) {
-        setOutputField(i);
-        writeByteArray(bArr);
-    }
-
-    protected abstract void writeCharSequence(CharSequence charSequence);
-
-    public void writeCharSequence(CharSequence charSequence, int i) {
-        setOutputField(i);
-        writeCharSequence(charSequence);
-    }
-
-    protected abstract void writeInt(int i);
-
-    public void writeInt(int i, int i2) {
-        setOutputField(i2);
-        writeInt(i);
-    }
-
-    protected abstract void writeParcelable(Parcelable parcelable);
-
-    public void writeParcelable(Parcelable parcelable, int i) {
-        setOutputField(i);
-        writeParcelable(parcelable);
-    }
-
-    protected abstract void writeString(String str);
-
-    public void writeString(String str, int i) {
-        setOutputField(i);
-        writeString(str);
-    }
-
     protected <T extends VersionedParcelable> void writeToParcel(T t, VersionedParcel versionedParcel) {
         try {
             getWriteMethod(t.getClass()).invoke(null, t, versionedParcel);
@@ -197,27 +157,40 @@ public abstract class VersionedParcel {
             if (cause instanceof RuntimeException) {
                 throw ((RuntimeException) cause);
             }
-            if (!(cause instanceof Error)) {
-                throw new RuntimeException(e4);
+            if (cause instanceof Error) {
+                throw ((Error) cause);
             }
-            throw ((Error) cause);
+            throw new RuntimeException(e4);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void writeVersionedParcelable(VersionedParcelable versionedParcelable) {
-        if (versionedParcelable == null) {
-            writeString(null);
-            return;
+    private Method getReadMethod(String str) throws IllegalAccessException, NoSuchMethodException, ClassNotFoundException {
+        Method method = this.mReadCache.get(str);
+        if (method == null) {
+            Method declaredMethod = Class.forName(str, true, VersionedParcel.class.getClassLoader()).getDeclaredMethod("read", VersionedParcel.class);
+            this.mReadCache.put(str, declaredMethod);
+            return declaredMethod;
         }
-        writeVersionedParcelableCreator(versionedParcelable);
-        VersionedParcel createSubParcel = createSubParcel();
-        writeToParcel(versionedParcelable, createSubParcel);
-        createSubParcel.closeField();
+        return method;
     }
 
-    public void writeVersionedParcelable(VersionedParcelable versionedParcelable, int i) {
-        setOutputField(i);
-        writeVersionedParcelable(versionedParcelable);
+    private Method getWriteMethod(Class<?> cls) throws IllegalAccessException, NoSuchMethodException, ClassNotFoundException {
+        Method method = this.mWriteCache.get(cls.getName());
+        if (method == null) {
+            Method declaredMethod = findParcelClass(cls).getDeclaredMethod("write", cls, VersionedParcel.class);
+            this.mWriteCache.put(cls.getName(), declaredMethod);
+            return declaredMethod;
+        }
+        return method;
+    }
+
+    private Class<?> findParcelClass(Class<?> cls) throws ClassNotFoundException {
+        Class<?> cls2 = this.mParcelizerCache.get(cls.getName());
+        if (cls2 == null) {
+            Class<?> cls3 = Class.forName(String.format("%s.%sParcelizer", cls.getPackage().getName(), cls.getSimpleName()), false, cls.getClassLoader());
+            this.mParcelizerCache.put(cls.getName(), cls3);
+            return cls3;
+        }
+        return cls2;
     }
 }

@@ -1,45 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Base.V7.Widget.AppCompat.Toolbar" parent="@android:style/Widget">
-        <item name="android:paddingLeft">@dimen/abc_action_bar_default_padding_start_material</item>
-        <item name="android:paddingRight">@dimen/abc_action_bar_default_padding_end_material</item>
-        <item name="android:minHeight">?attr/actionBarSize</item>
-        <item name="android:paddingStart">@dimen/abc_action_bar_default_padding_start_material</item>
-        <item name="android:paddingEnd">@dimen/abc_action_bar_default_padding_end_material</item>
-        <item name="buttonGravity">top</item>
-        <item name="collapseContentDescription">@string/abc_toolbar_collapse_description</item>
-        <item name="collapseIcon">?attr/homeAsUpIndicator</item>
-        <item name="contentInsetStart">16dp</item>
-        <item name="contentInsetStartWithNavigation">@dimen/abc_action_bar_content_inset_with_nav</item>
-        <item name="maxButtonHeight">@dimen/abc_action_bar_default_height_material</item>
-        <item name="subtitleTextAppearance">@style/TextAppearance.Widget.AppCompat.Toolbar.Subtitle</item>
-        <item name="titleMargin">4dp</item>
-        <item name="titleTextAppearance">@style/TextAppearance.Widget.AppCompat.Toolbar.Title</item>
+    <style name="AdaptiveHomeReloadButton" parent="@style/Widget.AppCompat.Button.Borderless">
+        <item name="android:textSize">@dimen/adaptive_home_reload_button_text_size</item>
+        <item name="android:textColor">@color/adaptive_home_reload_button_text_color</item>
+        <item name="android:background">@drawable/adaptive_home_reload_button_background</item>
+        <item name="android:paddingLeft">@dimen/adaptive_home_reload_button_start_padding</item>
+        <item name="android:paddingRight">@dimen/adaptive_home_reload_button_end_padding</item>
+        <item name="android:minWidth">@dimen/adaptive_home_reload_button_size</item>
+        <item name="android:minHeight">@dimen/adaptive_home_reload_button_size</item>
+        <item name="android:drawablePadding">@dimen/adaptive_home_reload_button_drawable_padding</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingStart">@dimen/adaptive_home_reload_button_start_padding</item>
+        <item name="android:paddingEnd">@dimen/adaptive_home_reload_button_end_padding</item>
     </style>
-    <style name="Base.Widget.AppCompat.ActionMode" parent="">
-        <item name="android:paddingLeft">@dimen/abc_action_bar_default_padding_start_material</item>
-        <item name="android:paddingRight">@dimen/abc_action_bar_default_padding_end_material</item>
-        <item name="android:minHeight">?attr/actionBarSize</item>
-        <item name="android:paddingStart">@dimen/abc_action_bar_default_padding_start_material</item>
-        <item name="android:paddingEnd">@dimen/abc_action_bar_default_padding_end_material</item>
-        <item name="background">?attr/actionModeBackground</item>
-        <item name="backgroundSplit">?attr/actionModeSplitBackground</item>
-        <item name="buttonGravity">top</item>
-        <item name="closeItemLayout">@layout/abc_action_mode_close_item_material</item>
-        <item name="contentInsetStart">16dp</item>
-        <item name="contentInsetStartWithNavigation">@dimen/abc_action_bar_content_inset_with_nav</item>
-        <item name="height">?attr/actionBarSize</item>
-        <item name="maxButtonHeight">@dimen/abc_action_bar_default_height_material</item>
-        <item name="subtitleTextStyle">@style/TextAppearance.AppCompat.Widget.ActionMode.Subtitle</item>
-        <item name="titleMargin">4dp</item>
-        <item name="titleTextStyle">@style/TextAppearance.AppCompat.Widget.ActionMode.Title</item>
+    <style name="AudioPreviewSeekBar" parent="@style/TrackSeekBar">
+        <item name="android:paddingLeft">@dimen/audio_preview_seek_bar_padding_sides</item>
+        <item name="android:paddingRight">@dimen/audio_preview_seek_bar_padding_sides</item>
+        <item name="android:layout_marginLeft">@dimen/audio_preview_seek_bar_margin_left</item>
+        <item name="android:layout_marginRight">@dimen/audio_preview_seek_bar_margin_right</item>
+        <item name="android:layout_marginBottom">@dimen/audio_preview_seek_bar_margin_bottom</item>
+        <item name="android:paddingStart">@dimen/audio_preview_seek_bar_padding_sides</item>
+        <item name="android:paddingEnd">@dimen/audio_preview_seek_bar_padding_sides</item>
+        <item name="android:layout_marginStart">@dimen/audio_preview_seek_bar_margin_left</item>
+        <item name="android:layout_marginEnd">@dimen/audio_preview_seek_bar_margin_right</item>
     </style>
-    <style name="FsiContainerStyle" parent="">
-        <item name="android:gravity">bottom</item>
-        <item name="android:paddingTop">@dimen/fsi_screen_margin_top</item>
-        <item name="android:paddingBottom">@dimen/fsi_screen_margin_bottom</item>
-        <item name="android:paddingStart">@dimen/fsi_screen_margin_side</item>
-        <item name="android:paddingEnd">@dimen/fsi_screen_margin_side</item>
+    <style name="Base.V14.ThemeOverlay.MaterialComponents.MaterialAlertDialog" parent="@style/ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:backgroundDimAmount">0.32</item>
+        <item name="android:checkedTextViewStyle">@style/Widget.MaterialComponents.CheckedTextView</item>
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.MaterialComponents</item>
+        <item name="buttonBarButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog.Flush</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.MaterialComponents.Body.Text</item>
+    </style>
+    <style name="Base.Widget.MaterialComponents.AutoCompleteTextView" parent="@style/Widget.AppCompat.AutoCompleteTextView">
+        <item name="android:textAppearance">?attr/textAppearanceSubtitle1</item>
+        <item name="android:background">@null</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:dropDownVerticalOffset">@dimen/mtrl_exposed_dropdown_menu_popup_vertical_offset</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+    <style name="Base.Widget.MaterialComponents.TextInputEditText" parent="@style/Widget.AppCompat.EditText">
+        <item name="android:textAppearance">?attr/textAppearanceSubtitle1</item>
+        <item name="android:background">@null</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+    <style name="BaseFabPlay" parent="">
+        <item name="android:layout_marginRight">@dimen/material_container_info_padding</item>
+        <item name="android:layout_alignParentRight">true</item>
+        <item name="android:layout_marginEnd">@dimen/material_container_info_padding</item>
+        <item name="android:layout_alignParentEnd">true</item>
+    </style>
+    <style name="EmptyScreenButton" parent="">
+        <item name="android:textSize">@dimen/empty_screen_button_text_size</item>
+        <item name="android:textColor">@color/play_fg_secondary</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/tutorial_white_button_bg</item>
+        <item name="android:paddingLeft">@dimen/default_padding_large_plus</item>
+        <item name="android:paddingRight">@dimen/default_padding_large_plus</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">@dimen/default_padding_large_plus</item>
+        <item name="android:paddingEnd">@dimen/default_padding_large_plus</item>
+    </style>
+    <style name="Gifting.Message" parent="@style/Tutorial.TextView.WarmWelcomeSummary">
+        <item name="android:paddingLeft">32dp</item>
+        <item name="android:paddingRight">32dp</item>
+        <item name="android:paddingStart">32dp</item>
+        <item name="android:paddingEnd">32dp</item>
+    </style>
+    <style name="HeaderActionButton" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">@dimen/material_container_action_button_spacing</item>
+        <item name="android:paddingTop">@dimen/material_container_info_padding</item>
+        <item name="android:paddingRight">@dimen/material_container_action_button_spacing</item>
+        <item name="android:paddingBottom">@dimen/material_container_info_padding</item>
+        <item name="android:foreground">@drawable/play_highlight_round_overlay_light</item>
+        <item name="android:paddingStart">@dimen/material_container_action_button_spacing</item>
+        <item name="android:paddingEnd">@dimen/material_container_action_button_spacing</item>
+    </style>
+    <style name="HeaderActionButton.Text" parent="@style/PlayDetailDescription">
+        <item name="android:gravity">center</item>
+        <item name="android:background">@null</item>
+        <item name="android:layout_marginLeft">@dimen/default_padding_small</item>
+        <item name="android:layout_marginStart">@dimen/default_padding_small</item>
+    </style>
+    <style name="MaterialAlertDialog.MaterialComponents.Title.Icon" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Icon">
+        <item name="android:layout_gravity">start|center_vertical</item>
+        <item name="android:layout_marginRight">8dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+    </style>
+    <style name="MaterialAlertDialog.MaterialComponents.Title.Text" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Text">
+        <item name="android:layout_gravity">start|center_vertical</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+    <style name="MaterialAlertDialog.MaterialComponents.Title.Text.CenterStacked" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Text">
+        <item name="android:layout_gravity">center</item>
+        <item name="android:textAlignment">center</item>
+    </style>
+    <style name="MusicPlayCardPlayButton" parent="">
+        <item name="android:layout_width">@dimen/material_card_play_button_size</item>
+        <item name="android:layout_height">@dimen/material_card_play_button_size</item>
+        <item name="android:layout_marginRight">@dimen/default_padding</item>
+        <item name="android:layout_marginBottom">@dimen/default_padding</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:layout_marginEnd">@dimen/default_padding</item>
+    </style>
+    <style name="MusicToolbarFilterDropDownItem" parent="@style/Widget.AppCompat.DropDownItem.Spinner">
+        <item name="android:paddingLeft">@dimen/toolbar_filter_item_padding_left_right</item>
+        <item name="android:paddingRight">@dimen/toolbar_filter_item_padding_left_right</item>
+        <item name="android:paddingStart">@dimen/toolbar_filter_item_padding_left_right</item>
+        <item name="android:paddingEnd">@dimen/toolbar_filter_item_padding_left_right</item>
+    </style>
+    <style name="MusicToolbarFilterTitle" parent="@style/PlayToolbarTextAppearance">
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">?android:attr/listPreferredItemPaddingLeft</item>
+        <item name="android:paddingRight">?android:attr/listPreferredItemPaddingRight</item>
+        <item name="android:minHeight">?android:attr/listPreferredItemHeightSmall</item>
+        <item name="android:paddingStart">?android:attr/listPreferredItemPaddingStart</item>
+        <item name="android:paddingEnd">?android:attr/listPreferredItemPaddingEnd</item>
+    </style>
+    <style name="Platform.AppCompat" parent="@android:style/Theme.Holo">
+        <item name="android:colorForeground">@color/foreground_material_dark</item>
+        <item name="android:colorBackground">@color/background_material_dark</item>
+        <item name="android:backgroundDimAmount">0.6</item>
+        <item name="android:disabledAlpha">@dimen/abc_disabled_alpha_material_dark</item>
+        <item name="android:textAppearance">@style/TextAppearance.AppCompat</item>
+        <item name="android:textAppearanceInverse">@style/TextAppearance.AppCompat.Inverse</item>
+        <item name="android:textColorPrimary">@color/abc_primary_text_material_dark</item>
+        <item name="android:textColorPrimaryDisableOnly">@color/abc_primary_text_disable_only_material_dark</item>
+        <item name="android:textColorSecondary">@color/abc_secondary_text_material_dark</item>
+        <item name="android:textColorPrimaryInverse">@color/abc_primary_text_material_light</item>
+        <item name="android:textColorSecondaryInverse">@color/abc_secondary_text_material_light</item>
+        <item name="android:textColorHintInverse">@color/abc_hint_foreground_material_light</item>
+        <item name="android:textAppearanceLarge">@style/TextAppearance.AppCompat.Large</item>
+        <item name="android:textAppearanceMedium">@style/TextAppearance.AppCompat.Medium</item>
+        <item name="android:textAppearanceSmall">@style/TextAppearance.AppCompat.Small</item>
+        <item name="android:textAppearanceLargeInverse">@style/TextAppearance.AppCompat.Large.Inverse</item>
+        <item name="android:textAppearanceMediumInverse">@style/TextAppearance.AppCompat.Medium.Inverse</item>
+        <item name="android:textAppearanceSmallInverse">@style/TextAppearance.AppCompat.Small.Inverse</item>
+        <item name="android:listPreferredItemHeight">@dimen/abc_list_item_height_material</item>
+        <item name="android:windowBackground">@color/background_material_dark</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:textColorHighlight">@color/highlighted_text_material_dark</item>
+        <item name="android:textColorHint">@color/abc_hint_foreground_material_dark</item>
+        <item name="android:textColorLink">?attr/colorAccent</item>
+        <item name="android:colorForegroundInverse">@color/foreground_material_light</item>
+        <item name="android:textColorTertiary">@color/abc_secondary_text_material_dark</item>
+        <item name="android:textColorTertiaryInverse">@color/abc_secondary_text_material_light</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/abc_btn_radio_material</item>
+        <item name="android:listChoiceIndicatorMultiple">@drawable/abc_btn_check_material</item>
+        <item name="android:colorBackgroundCacheHint">@color/abc_background_cache_hint_selector_material_dark</item>
+        <item name="android:textSelectHandleLeft">@drawable/abc_text_select_handle_left_mtrl_dark</item>
+        <item name="android:textSelectHandleRight">@drawable/abc_text_select_handle_right_mtrl_dark</item>
+        <item name="android:textSelectHandle">@drawable/abc_text_select_handle_middle_mtrl_dark</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:textColorAlertDialogListItem">@color/abc_primary_text_material_dark</item>
+        <item name="android:actionModeCutDrawable">?attr/actionModeCutDrawable</item>
+        <item name="android:actionModeCopyDrawable">?attr/actionModeCopyDrawable</item>
+        <item name="android:actionModePasteDrawable">?attr/actionModePasteDrawable</item>
+        <item name="android:borderlessButtonStyle">?attr/borderlessButtonStyle</item>
+        <item name="android:buttonBarStyle">?attr/buttonBarStyle</item>
+        <item name="android:buttonBarButtonStyle">?attr/buttonBarButtonStyle</item>
+        <item name="android:textColorHighlightInverse">@color/highlighted_text_material_light</item>
+        <item name="android:textColorLinkInverse">?attr/colorAccent</item>
+        <item name="android:actionModeSelectAllDrawable">?attr/actionModeSelectAllDrawable</item>
+        <item name="android:listPreferredItemHeightLarge">@dimen/abc_list_item_height_large_material</item>
+        <item name="android:listPreferredItemHeightSmall">@dimen/abc_list_item_height_small_material</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.AppCompat.Subhead</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.AppCompat.Subhead</item>
+        <item name="android:listPreferredItemPaddingLeft">@dimen/abc_list_item_padding_horizontal_material</item>
+        <item name="android:listPreferredItemPaddingRight">@dimen/abc_list_item_padding_horizontal_material</item>
+        <item name="android:listPreferredItemPaddingStart">@dimen/abc_list_item_padding_horizontal_material</item>
+        <item name="android:listPreferredItemPaddingEnd">@dimen/abc_list_item_padding_horizontal_material</item>
+        <item name="listChoiceIndicatorMultipleAnimated">@drawable/abc_btn_check_material_anim</item>
+        <item name="listChoiceIndicatorSingleAnimated">@drawable/abc_btn_radio_material_anim</item>
     </style>
     <style name="Platform.AppCompat.Light" parent="@android:style/Theme.Holo.Light">
         <item name="android:colorForeground">@color/foreground_material_light</item>
@@ -73,9 +217,9 @@
         <item name="android:listChoiceIndicatorMultiple">@drawable/abc_btn_check_material</item>
         <item name="android:textColorPrimaryInverseDisableOnly">@color/abc_primary_text_disable_only_material_dark</item>
         <item name="android:colorBackgroundCacheHint">@color/abc_background_cache_hint_selector_material_light</item>
-        <item name="android:textSelectHandleLeft">@drawable/abc_text_select_handle_left_mtrl</item>
-        <item name="android:textSelectHandleRight">@drawable/abc_text_select_handle_right_mtrl</item>
-        <item name="android:textSelectHandle">@drawable/abc_text_select_handle_middle_mtrl</item>
+        <item name="android:textSelectHandleLeft">@drawable/abc_text_select_handle_left_mtrl_light</item>
+        <item name="android:textSelectHandleRight">@drawable/abc_text_select_handle_right_mtrl_light</item>
+        <item name="android:textSelectHandle">@drawable/abc_text_select_handle_middle_mtrl_light</item>
         <item name="android:windowActionBar">false</item>
         <item name="android:textColorAlertDialogListItem">@color/abc_primary_text_material_light</item>
         <item name="android:actionModeCutDrawable">?attr/actionModeCutDrawable</item>
@@ -98,12 +242,86 @@
         <item name="listChoiceIndicatorMultipleAnimated">@drawable/abc_btn_check_material_anim</item>
         <item name="listChoiceIndicatorSingleAnimated">@drawable/abc_btn_radio_material_anim</item>
     </style>
+    <style name="PlayCardClusterHeader" parent="">
+        <item name="android:background">@color/transparent</item>
+        <item name="android:paddingLeft">@dimen/default_padding</item>
+        <item name="android:paddingTop">@dimen/cluster_header_top_padding</item>
+        <item name="android:paddingRight">@dimen/default_padding</item>
+        <item name="android:paddingBottom">@dimen/cluster_header_bottom_padding</item>
+        <item name="android:foreground">@drawable/play_highlight_round_overlay_light</item>
+        <item name="android:paddingStart">@dimen/default_padding</item>
+        <item name="android:paddingEnd">@dimen/default_padding</item>
+    </style>
+    <style name="PlayHeaderListTabScrollview" parent="">
+        <item name="android:layoutDirection">ltr</item>
+    </style>
+    <style name="PlayOnboardV2TutorialPageBody" parent="@style/PlayOnboardV2TutorialPageBodyParent">
+        <item name="android:textAlignment">center</item>
+    </style>
+    <style name="PlayOnboardV2TutorialPageTitle" parent="@style/PlayOnboardV2TutorialPageTitleParent">
+        <item name="android:textAlignment">center</item>
+    </style>
+    <style name="PlaybackControl.Play.Light.Fab" parent="@style/PlaybackControl.Play.Light">
+        <item name="android:background">@drawable/bg_fab</item>
+        <item name="android:layout_width">@dimen/nowplaying_button_size</item>
+        <item name="android:layout_height">@dimen/nowplaying_button_size</item>
+        <item name="android:layout_marginLeft">@dimen/nowplaying_fab_button_side_margin</item>
+        <item name="android:layout_marginRight">@dimen/nowplaying_fab_button_side_margin</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:contentDescription">@string/accessibility_pause</item>
+        <item name="android:layout_marginStart">@dimen/nowplaying_fab_button_side_margin</item>
+        <item name="android:layout_marginEnd">@dimen/nowplaying_fab_button_side_margin</item>
+        <item name="pauseImage">@drawable/ic_fab_pause</item>
+        <item name="playImage">@drawable/ic_fab_play</item>
+        <item name="stopImage">@drawable/ic_fab_pause</item>
+    </style>
+    <style name="PodcastSubscribeDialog" parent="">
+        <item name="android:paddingLeft">25dp</item>
+        <item name="android:paddingTop">15dp</item>
+        <item name="android:paddingRight">25dp</item>
+        <item name="android:paddingBottom">15dp</item>
+        <item name="android:paddingStart">25dp</item>
+        <item name="android:paddingEnd">25dp</item>
+    </style>
+    <style name="PodcastSubscribeDialogSwitch" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_alignParentTop">true</item>
+        <item name="android:layout_alignParentRight">true</item>
+        <item name="android:layout_alignParentEnd">true</item>
+    </style>
+    <style name="PodcastSubscribeDialogTextLarge" parent="@android:style/TextAppearance.Medium">
+        <item name="android:paddingLeft">@dimen/default_padding</item>
+        <item name="android:paddingRight">@dimen/default_padding</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_alignParentLeft">true</item>
+        <item name="android:layout_alignParentTop">true</item>
+        <item name="android:paddingStart">@dimen/default_padding</item>
+        <item name="android:paddingEnd">@dimen/default_padding</item>
+        <item name="android:layout_alignParentStart">true</item>
+    </style>
+    <style name="PodcastSubscribeDialogTextSmall" parent="@android:style/TextAppearance.Small">
+        <item name="android:paddingLeft">@dimen/default_padding</item>
+        <item name="android:paddingRight">@dimen/default_padding</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_alignParentLeft">true</item>
+        <item name="android:paddingStart">@dimen/default_padding</item>
+        <item name="android:paddingEnd">@dimen/default_padding</item>
+        <item name="android:layout_alignParentStart">true</item>
+    </style>
     <style name="RtlOverlay.DialogWindowTitle.AppCompat" parent="@style/Base.DialogWindowTitle.AppCompat">
         <item name="android:textAlignment">viewStart</item>
     </style>
     <style name="RtlOverlay.Widget.AppCompat.ActionBar.TitleItem" parent="@android:style/Widget">
         <item name="android:layout_gravity">start|center_vertical</item>
         <item name="android:paddingEnd">8dp</item>
+    </style>
+    <style name="RtlOverlay.Widget.AppCompat.DialogTitle.Icon" parent="@android:style/Widget">
+        <item name="android:layout_marginEnd">8dp</item>
     </style>
     <style name="RtlOverlay.Widget.AppCompat.PopupMenuItem" parent="@android:style/Widget">
         <item name="android:paddingEnd">16dp</item>
@@ -153,5 +371,132 @@
     <style name="RtlUnderlay.Widget.AppCompat.ActionButton.Overflow" parent="@style/Base.Widget.AppCompat.ActionButton">
         <item name="android:paddingStart">@dimen/abc_action_bar_overflow_padding_start_material</item>
         <item name="android:paddingEnd">@dimen/abc_action_bar_overflow_padding_end_material</item>
+    </style>
+    <style name="SoundSearchButton" parent="@style/PlayMediumBoldText">
+        <item name="android:textSize">@dimen/sound_search_button_text_size</item>
+        <item name="android:textColor">@color/app_color</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/play_highlight_round_overlay_light</item>
+        <item name="android:paddingLeft">@dimen/sound_search_button_padding</item>
+        <item name="android:paddingRight">@dimen/sound_search_button_padding</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/sound_search_button_height</item>
+        <item name="android:paddingStart">@dimen/sound_search_button_padding</item>
+        <item name="android:paddingEnd">@dimen/sound_search_button_padding</item>
+    </style>
+    <style name="SubscriptionUpsellButton" parent="">
+        <item name="android:textSize">@dimen/upsell_search_text_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/play_white</item>
+        <item name="android:background">@drawable/play_highlight_round_overlay_light</item>
+        <item name="android:paddingLeft">@dimen/upsell_search_padding</item>
+        <item name="android:paddingTop">@dimen/upsell_search_padding</item>
+        <item name="android:paddingRight">@dimen/upsell_search_padding</item>
+        <item name="android:paddingBottom">@dimen/upsell_search_padding</item>
+        <item name="android:paddingStart">@dimen/upsell_search_padding</item>
+        <item name="android:paddingEnd">@dimen/upsell_search_padding</item>
+    </style>
+    <style name="SubscriptionUpsellText" parent="">
+        <item name="android:textSize">@dimen/upsell_search_text_size</item>
+        <item name="android:textColor">@color/play_white</item>
+        <item name="android:paddingLeft">@dimen/upsell_search_padding</item>
+        <item name="android:paddingTop">@dimen/upsell_search_padding</item>
+        <item name="android:paddingRight">@dimen/upsell_search_padding</item>
+        <item name="android:paddingStart">@dimen/upsell_search_padding</item>
+        <item name="android:paddingEnd">@dimen/upsell_search_padding</item>
+    </style>
+    <style name="Tutorial.Button" parent="@style/Tutorial">
+        <item name="android:textSize">@dimen/sign_up_button_text_size</item>
+        <item name="android:paddingLeft">@dimen/default_padding</item>
+        <item name="android:paddingRight">@dimen/default_padding</item>
+        <item name="android:paddingStart">@dimen/default_padding</item>
+        <item name="android:paddingEnd">@dimen/default_padding</item>
+    </style>
+    <style name="UhqTag" parent="">
+        <item name="android:layout_marginLeft">@dimen/uhq_icon_margin_start</item>
+        <item name="android:layout_marginRight">@dimen/uhq_icon_margin_end</item>
+        <item name="android:layout_marginStart">@dimen/uhq_icon_margin_start</item>
+        <item name="android:layout_marginEnd">@dimen/uhq_icon_margin_end</item>
+    </style>
+    <style name="UndoToast" parent="">
+        <item name="android:background">@drawable/undobar_rounded</item>
+        <item name="android:paddingLeft">5dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingRight">5dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:paddingStart">5dp</item>
+        <item name="android:paddingEnd">5dp</item>
+    </style>
+    <style name="Upsell.Button.Companion" parent="@style/Upsell.Button">
+        <item name="android:textSize">@dimen/companion_upsell_button_text_size</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:background">@drawable/companion_upsell_blue_button_bg</item>
+        <item name="android:paddingLeft">@dimen/companion_upsell_button_padding</item>
+        <item name="android:paddingRight">@dimen/companion_upsell_button_padding</item>
+        <item name="android:paddingStart">@dimen/companion_upsell_button_padding</item>
+        <item name="android:paddingEnd">@dimen/companion_upsell_button_padding</item>
+    </style>
+    <style name="Upsell.Button.Preroll" parent="@style/Upsell.Button">
+        <item name="android:textSize">@dimen/upsell_preroll_button_text_size</item>
+        <item name="android:textColor">@color/upsell_preroll_button_color</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:background">@color/black</item>
+        <item name="android:paddingLeft">@dimen/upsell_preroll_button_padding</item>
+        <item name="android:paddingRight">@dimen/upsell_preroll_button_padding</item>
+        <item name="android:paddingStart">@dimen/upsell_preroll_button_padding</item>
+        <item name="android:paddingEnd">@dimen/upsell_preroll_button_padding</item>
+    </style>
+    <style name="Widget.MaterialComponents.Button.TextButton.Dialog" parent="@style/Widget.MaterialComponents.Button.TextButton">
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_marginLeft">@dimen/mtrl_btn_text_btn_padding_left</item>
+        <item name="android:minWidth">@dimen/mtrl_btn_dialog_btn_min_width</item>
+        <item name="android:lines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:layout_marginStart">@dimen/mtrl_btn_text_btn_padding_left</item>
+    </style>
+    <style name="Widget.MaterialComponents.Button.TextButton.Dialog.Flush" parent="@style/Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:layout_marginLeft">0dp</item>
+        <item name="android:layout_marginStart">0dp</item>
+    </style>
+    <style name="Widget.MaterialComponents.ExtendedFloatingActionButton" parent="@style/Widget.MaterialComponents.Button">
+        <item name="android:textColor">@color/mtrl_extended_fab_text_color_selector</item>
+        <item name="android:paddingLeft">@dimen/mtrl_extended_fab_start_padding</item>
+        <item name="android:paddingTop">@dimen/mtrl_extended_fab_top_padding</item>
+        <item name="android:paddingRight">@dimen/mtrl_extended_fab_end_padding</item>
+        <item name="android:paddingBottom">@dimen/mtrl_extended_fab_bottom_padding</item>
+        <item name="android:minWidth">@dimen/mtrl_extended_fab_min_width</item>
+        <item name="android:minHeight">@dimen/mtrl_extended_fab_min_height</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/mtrl_extended_fab_start_padding</item>
+        <item name="android:paddingEnd">@dimen/mtrl_extended_fab_end_padding</item>
+        <item name="backgroundTint">@color/mtrl_extended_fab_bg_color_selector</item>
+        <item name="elevation">@dimen/mtrl_extended_fab_elevation</item>
+        <item name="iconPadding">@dimen/mtrl_extended_fab_icon_text_spacing</item>
+        <item name="iconSize">@dimen/mtrl_extended_fab_icon_size</item>
+        <item name="iconTint">@color/mtrl_extended_fab_text_color_selector</item>
+        <item name="rippleColor">@color/mtrl_extended_fab_ripple_color</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.MaterialComponents.FloatingActionButton</item>
+    </style>
+    <style name="Widget.MaterialComponents.ExtendedFloatingActionButton.Icon" parent="@style/Widget.MaterialComponents.ExtendedFloatingActionButton">
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingLeft">@dimen/mtrl_extended_fab_start_padding_icon</item>
+        <item name="android:paddingRight">@dimen/mtrl_extended_fab_end_padding_icon</item>
+        <item name="android:paddingStart">@dimen/mtrl_extended_fab_start_padding_icon</item>
+        <item name="android:paddingEnd">@dimen/mtrl_extended_fab_end_padding_icon</item>
+    </style>
+    <style name="Widget.MaterialComponents.Snackbar.TextView" parent="@style/Widget.AppCompat.TextView">
+        <item name="android:textAppearance">?attr/textAppearanceBody2</item>
+        <item name="android:textColor">?attr/colorSurface</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingLeft">@dimen/design_snackbar_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/design_snackbar_padding_vertical</item>
+        <item name="android:paddingRight">@dimen/design_snackbar_padding_horizontal</item>
+        <item name="android:paddingBottom">@dimen/design_snackbar_padding_vertical</item>
+        <item name="android:maxLines">@integer/design_snackbar_text_max_lines</item>
+        <item name="android:alpha">@dimen/material_emphasis_high_type</item>
+        <item name="android:textAlignment">viewStart</item>
     </style>
 </resources>

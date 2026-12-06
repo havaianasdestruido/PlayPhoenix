@@ -1,7 +1,8 @@
 package com.google.protobuf;
 
-import com.google.protobuf.java_com_google_android_apps_play_music_app__music_app_tombstone_3a5e2321GeneratedExtensionRegistryLite;
+import com.google.protobuf.java_com_google_android_apps_play_music_app__music_app_a8a294bGeneratedExtensionRegistryLite;
 
-/* loaded from: classes.dex */
-final class BlazeGeneratedExtensionRegistryLiteLoader extends java_com_google_android_apps_play_music_app__music_app_tombstone_3a5e2321GeneratedExtensionRegistryLite.Loader {
+/* compiled from: java_com_google_android_apps_play_music_app__music_app_a8a294bGeneratedExtensionRegistryLite.java */
+/* loaded from: classes2.dex */
+final class BlazeGeneratedExtensionRegistryLiteLoader extends java_com_google_android_apps_play_music_app__music_app_a8a294bGeneratedExtensionRegistryLite.Loader {
 }

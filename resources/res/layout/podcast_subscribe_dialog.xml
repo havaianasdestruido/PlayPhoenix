@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/PodcastSubscribeDialog">
+        <TextView android:id="@+id/subscribe_title" android:paddingLeft="@dimen/default_padding" android:paddingTop="6dp" android:paddingRight="@dimen/default_padding" android:paddingBottom="6dp" android:layout_width="match_parent" android:layout_height="wrap_content" style="@android:style/TextAppearance.Large"/>
+        <RelativeLayout android:paddingTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:id="@+id/autodl_text" android:text="@string/subdlg_autodownload" style="@style/PodcastSubscribeDialogTextLarge"/>
+            <TextView android:text="@string/subdlg_autodownload_subtitle_latest_3" android:layout_below="@+id/autodl_text" style="@style/PodcastSubscribeDialogTextSmall"/>
+            <android.support.v7.widget.SwitchCompat android:id="@+id/autodownload_switch" style="@style/PodcastSubscribeDialogSwitch"/>
+        </RelativeLayout>
+        <RelativeLayout android:paddingTop="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:id="@+id/notif_text" android:text="@string/subdlg_notifications" style="@style/PodcastSubscribeDialogTextLarge"/>
+            <TextView android:text="@string/subdlg_notifyme" android:layout_below="@+id/notif_text" style="@style/PodcastSubscribeDialogTextSmall"/>
+            <android.support.v7.widget.SwitchCompat android:id="@+id/notify_switch" style="@style/PodcastSubscribeDialogSwitch"/>
+        </RelativeLayout>
+        <RelativeLayout android:id="@+id/playback_order_button" android:paddingTop="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:id="@+id/playbackorder_text" android:text="@string/subdlg_playbackorder" style="@style/PodcastSubscribeDialogTextLarge"/>
+            <TextView android:id="@+id/subtitle_order" android:layout_below="@+id/playbackorder_text" style="@style/PodcastSubscribeDialogTextSmall"/>
+        </RelativeLayout>
+    </LinearLayout>
+</ScrollView>

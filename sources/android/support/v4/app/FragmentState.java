@@ -1,8 +1,10 @@
 package android.support.v4.app;
 
+import android.arch.lifecycle.Lifecycle;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.util.Log;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
@@ -27,28 +29,13 @@ public final class FragmentState implements Parcelable {
     final int mFragmentId;
     final boolean mFromLayout;
     final boolean mHidden;
+    Fragment mInstance;
     final int mMaxLifecycleState;
     final boolean mRemoving;
     final boolean mRetainInstance;
     Bundle mSavedFragmentState;
     final String mTag;
     final String mWho;
-
-    FragmentState(Parcel parcel) {
-        this.mClassName = parcel.readString();
-        this.mWho = parcel.readString();
-        this.mFromLayout = parcel.readInt() != 0;
-        this.mFragmentId = parcel.readInt();
-        this.mContainerId = parcel.readInt();
-        this.mTag = parcel.readString();
-        this.mRetainInstance = parcel.readInt() != 0;
-        this.mRemoving = parcel.readInt() != 0;
-        this.mDetached = parcel.readInt() != 0;
-        this.mArguments = parcel.readBundle();
-        this.mHidden = parcel.readInt() != 0;
-        this.mSavedFragmentState = parcel.readBundle();
-        this.mMaxLifecycleState = parcel.readInt();
-    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public FragmentState(Fragment fragment) {
@@ -66,9 +53,54 @@ public final class FragmentState implements Parcelable {
         this.mMaxLifecycleState = fragment.mMaxState.ordinal();
     }
 
-    @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
+    FragmentState(Parcel parcel) {
+        this.mClassName = parcel.readString();
+        this.mWho = parcel.readString();
+        this.mFromLayout = parcel.readInt() != 0;
+        this.mFragmentId = parcel.readInt();
+        this.mContainerId = parcel.readInt();
+        this.mTag = parcel.readString();
+        this.mRetainInstance = parcel.readInt() != 0;
+        this.mRemoving = parcel.readInt() != 0;
+        this.mDetached = parcel.readInt() != 0;
+        this.mArguments = parcel.readBundle();
+        this.mHidden = parcel.readInt() != 0;
+        this.mSavedFragmentState = parcel.readBundle();
+        this.mMaxLifecycleState = parcel.readInt();
+    }
+
+    public Fragment instantiate(ClassLoader classLoader, FragmentFactory fragmentFactory) {
+        if (this.mInstance == null) {
+            Bundle bundle = this.mArguments;
+            if (bundle != null) {
+                bundle.setClassLoader(classLoader);
+            }
+            Fragment instantiate = fragmentFactory.instantiate(classLoader, this.mClassName);
+            this.mInstance = instantiate;
+            instantiate.setArguments(this.mArguments);
+            Bundle bundle2 = this.mSavedFragmentState;
+            if (bundle2 != null) {
+                bundle2.setClassLoader(classLoader);
+                this.mInstance.mSavedFragmentState = this.mSavedFragmentState;
+            } else {
+                this.mInstance.mSavedFragmentState = new Bundle();
+            }
+            this.mInstance.mWho = this.mWho;
+            this.mInstance.mFromLayout = this.mFromLayout;
+            this.mInstance.mRestored = true;
+            this.mInstance.mFragmentId = this.mFragmentId;
+            this.mInstance.mContainerId = this.mContainerId;
+            this.mInstance.mTag = this.mTag;
+            this.mInstance.mRetainInstance = this.mRetainInstance;
+            this.mInstance.mRemoving = this.mRemoving;
+            this.mInstance.mDetached = this.mDetached;
+            this.mInstance.mHidden = this.mHidden;
+            this.mInstance.mMaxState = Lifecycle.State.values()[this.mMaxLifecycleState];
+            if (FragmentManagerImpl.DEBUG) {
+                Log.v("FragmentManager", "Instantiated fragment " + this.mInstance);
+            }
+        }
+        return this.mInstance;
     }
 
     public String toString() {
@@ -103,6 +135,11 @@ public final class FragmentState implements Parcelable {
             sb.append(" hidden");
         }
         return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
     }
 
     @Override // android.os.Parcelable

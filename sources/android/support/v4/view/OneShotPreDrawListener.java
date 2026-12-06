@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 
 /* loaded from: classes.dex */
-public final class OneShotPreDrawListener implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+public final class OneShotPreDrawListener implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
     private final Runnable mRunnable;
     private final View mView;
     private ViewTreeObserver mViewTreeObserver;
@@ -16,16 +16,16 @@ public final class OneShotPreDrawListener implements ViewTreeObserver.OnPreDrawL
     }
 
     public static OneShotPreDrawListener add(View view, Runnable runnable) {
-        if (view != null) {
-            if (runnable != null) {
-                OneShotPreDrawListener oneShotPreDrawListener = new OneShotPreDrawListener(view, runnable);
-                view.getViewTreeObserver().addOnPreDrawListener(oneShotPreDrawListener);
-                view.addOnAttachStateChangeListener(oneShotPreDrawListener);
-                return oneShotPreDrawListener;
-            }
+        if (view == null) {
+            throw new NullPointerException("view == null");
+        }
+        if (runnable == null) {
             throw new NullPointerException("runnable == null");
         }
-        throw new NullPointerException("view == null");
+        OneShotPreDrawListener oneShotPreDrawListener = new OneShotPreDrawListener(view, runnable);
+        view.getViewTreeObserver().addOnPreDrawListener(oneShotPreDrawListener);
+        view.addOnAttachStateChangeListener(oneShotPreDrawListener);
+        return oneShotPreDrawListener;
     }
 
     @Override // android.view.ViewTreeObserver.OnPreDrawListener
@@ -33,6 +33,15 @@ public final class OneShotPreDrawListener implements ViewTreeObserver.OnPreDrawL
         removeListener();
         this.mRunnable.run();
         return true;
+    }
+
+    public void removeListener() {
+        if (this.mViewTreeObserver.isAlive()) {
+            this.mViewTreeObserver.removeOnPreDrawListener(this);
+        } else {
+            this.mView.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+        this.mView.removeOnAttachStateChangeListener(this);
     }
 
     @Override // android.view.View.OnAttachStateChangeListener
@@ -43,10 +52,5 @@ public final class OneShotPreDrawListener implements ViewTreeObserver.OnPreDrawL
     @Override // android.view.View.OnAttachStateChangeListener
     public void onViewDetachedFromWindow(View view) {
         removeListener();
-    }
-
-    public void removeListener() {
-        (this.mViewTreeObserver.isAlive() ? this.mViewTreeObserver : this.mView.getViewTreeObserver()).removeOnPreDrawListener(this);
-        this.mView.removeOnAttachStateChangeListener(this);
     }
 }

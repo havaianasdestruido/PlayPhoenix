@@ -1,120 +1,150 @@
 package com.google.android.gms.common.api;
 
-import android.accounts.Account;
 import android.content.Context;
+import android.content.Intent;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.api.Api.ApiOptions;
 import com.google.android.gms.common.api.GoogleApiClient;
-import com.google.android.gms.common.api.internal.ConnectionCallbacks;
-import com.google.android.gms.common.api.internal.OnConnectionFailedListener;
-import com.google.android.gms.common.internal.BaseGmsClient;
-import com.google.android.gms.common.internal.ClientSettings;
-import com.google.android.gms.common.internal.IAccountAccessor;
-import com.google.android.gms.common.internal.Preconditions;
+import com.google.android.gms.common.internal.zzac;
+import com.google.android.gms.common.internal.zzf;
+import com.google.android.gms.common.internal.zzr;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Collections;
+import java.util.List;
 import java.util.Set;
 
 /* loaded from: classes.dex */
 public final class Api<O extends ApiOptions> {
-    private final AbstractClientBuilder<?, O> mClientBuilder;
-    private final ClientKey<?> mClientKey;
     private final String mName;
-
-    /* loaded from: classes.dex */
-    public abstract class AbstractClientBuilder<T extends Client, O> extends BaseClientBuilder<T, O> {
-        @Deprecated
-        public T buildClient(Context context, Looper looper, ClientSettings clientSettings, O o, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
-            return buildClient(context, looper, clientSettings, (ClientSettings) o, (ConnectionCallbacks) connectionCallbacks, (OnConnectionFailedListener) onConnectionFailedListener);
-        }
-
-        public T buildClient(Context context, Looper looper, ClientSettings clientSettings, O o, ConnectionCallbacks connectionCallbacks, OnConnectionFailedListener onConnectionFailedListener) {
-            throw new UnsupportedOperationException("buildClient must be implemented");
-        }
-    }
-
-    /* loaded from: classes.dex */
-    public interface AnyClient {
-    }
-
-    /* loaded from: classes.dex */
-    public class AnyClientKey<C extends AnyClient> {
-    }
+    private final zza<?, O> zzaKm;
+    private final zzh<?, O> zzaKn;
+    private final zzf<?> zzaKo;
+    private final zzi<?> zzaKp;
 
     /* loaded from: classes.dex */
     public interface ApiOptions {
-        public static final NoOptions NO_OPTIONS = new NoOptions();
 
         /* loaded from: classes.dex */
-        public interface HasAccountOptions extends ApiOptions {
-            Account getAccount();
+        public interface HasOptions extends ApiOptions {
         }
 
         /* loaded from: classes.dex */
-        public interface HasGoogleSignInAccountOptions extends ApiOptions {
-            GoogleSignInAccount getGoogleSignInAccount();
-        }
-
-        /* loaded from: classes.dex */
-        public final class NoOptions implements ApiOptions {
+        public static final class NoOptions implements NotRequiredOptions {
             private NoOptions() {
             }
         }
+
+        /* loaded from: classes.dex */
+        public interface NotRequiredOptions extends ApiOptions {
+        }
+
+        /* loaded from: classes.dex */
+        public interface Optional extends HasOptions, NotRequiredOptions {
+        }
     }
 
     /* loaded from: classes.dex */
-    public abstract class BaseClientBuilder<T extends AnyClient, O> {
+    public static abstract class zza<T extends zze, O> extends zzd<T, O> {
+        public abstract T zza(Context context, Looper looper, com.google.android.gms.common.internal.zzg zzgVar, O o, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener);
     }
 
     /* loaded from: classes.dex */
-    public interface Client extends AnyClient {
-        void connect(BaseGmsClient.ConnectionProgressReportCallbacks connectionProgressReportCallbacks);
+    public interface zzb {
+    }
 
+    /* loaded from: classes.dex */
+    public static class zzc<C extends zzb> {
+    }
+
+    /* loaded from: classes.dex */
+    public static abstract class zzd<T extends zzb, O> {
+        public int getPriority() {
+            return Integer.MAX_VALUE;
+        }
+
+        public List<Scope> zzs(O o) {
+            return Collections.emptyList();
+        }
+    }
+
+    /* loaded from: classes.dex */
+    public interface zze extends zzb {
         void disconnect();
 
-        void disconnect(String str);
-
-        Feature[] getAvailableFeatures();
-
-        String getEndpointPackageName();
-
-        String getLastDisconnectMessage();
-
-        int getMinApkVersion();
-
-        void getRemoteService(IAccountAccessor iAccountAccessor, Set<Scope> set);
-
-        Set<Scope> getScopesForConnectionlessNonSignIn();
+        void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
 
         boolean isConnected();
 
         boolean isConnecting();
 
-        void onUserSignOut(BaseGmsClient.SignOutCallbacks signOutCallbacks);
+        void zza(zzf.InterfaceC0020zzf interfaceC0020zzf);
 
-        boolean requiresGooglePlayServices();
+        void zza(zzr zzrVar, Set<Scope> set);
 
-        boolean requiresSignIn();
+        boolean zzqB();
+
+        boolean zzqP();
+
+        Intent zzqQ();
+
+        boolean zzwT();
+
+        IBinder zzwU();
     }
 
     /* loaded from: classes.dex */
-    public final class ClientKey<C extends Client> extends AnyClientKey<C> {
+    public static final class zzf<C extends zze> extends zzc<C> {
+    }
+
+    /* loaded from: classes.dex */
+    public interface zzg<T extends IInterface> extends zzb {
+        String zzeJ();
+
+        String zzeK();
+
+        T zzh(IBinder iBinder);
+    }
+
+    /* loaded from: classes.dex */
+    public static abstract class zzh<T extends zzg, O> extends zzd<T, O> {
+    }
+
+    /* loaded from: classes.dex */
+    public static final class zzi<C extends zzg> extends zzc<C> {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public <C extends Client> Api(String str, AbstractClientBuilder<C, O> abstractClientBuilder, ClientKey<C> clientKey) {
-        Preconditions.checkNotNull(abstractClientBuilder, "Cannot construct an Api with a null ClientBuilder");
-        Preconditions.checkNotNull(clientKey, "Cannot construct an Api with a null ClientKey");
+    public <C extends zze> Api(String str, zza<C, O> zzaVar, zzf<C> zzfVar) {
+        zzac.zzb(zzaVar, "Cannot construct an Api with a null ClientBuilder");
+        zzac.zzb(zzfVar, "Cannot construct an Api with a null ClientKey");
         this.mName = str;
-        this.mClientBuilder = abstractClientBuilder;
-        this.mClientKey = clientKey;
-    }
-
-    public AbstractClientBuilder<?, O> getClientBuilder() {
-        return this.mClientBuilder;
+        this.zzaKm = zzaVar;
+        this.zzaKn = null;
+        this.zzaKo = zzfVar;
+        this.zzaKp = null;
     }
 
     public String getName() {
         return this.mName;
+    }
+
+    public zzd<?, O> zzwQ() {
+        return this.zzaKm;
+    }
+
+    public zza<?, O> zzwR() {
+        zzac.zza(this.zzaKm != null, "This API was constructed with a SimpleClientBuilder. Use getSimpleClientBuilder");
+        return this.zzaKm;
+    }
+
+    public zzc<?> zzwS() {
+        zzf<?> zzfVar = this.zzaKo;
+        if (zzfVar != null) {
+            return zzfVar;
+        }
+        throw new IllegalStateException("This API was constructed with null client keys. This should not be possible.");
     }
 }

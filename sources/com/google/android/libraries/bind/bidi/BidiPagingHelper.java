@@ -4,15 +4,21 @@ import androidx.viewpager.widget.PagerAdapter;
 
 /* loaded from: classes.dex */
 public class BidiPagingHelper {
-    public static int getLogicalPosition(PagerAdapter pagerAdapter, int i) {
-        return ((pagerAdapter instanceof BidiAwarePagerAdapter) && ((BidiAwarePagerAdapter) pagerAdapter).isRtl()) ? swapPosition(pagerAdapter, i) : i;
+    protected static int swapPosition(PagerAdapter pagerAdapter, int initialPosition) {
+        return initialPosition < 0 ? initialPosition : (pagerAdapter.getCount() - 1) - initialPosition;
     }
 
-    public static int getVisualPosition(PagerAdapter pagerAdapter, int i) {
-        return ((pagerAdapter instanceof BidiAwarePagerAdapter) && ((BidiAwarePagerAdapter) pagerAdapter).isRtl()) ? swapPosition(pagerAdapter, i) : i;
+    public static int getLogicalPosition(PagerAdapter pagerAdapter, int visualPosition) {
+        if ((pagerAdapter instanceof BidiAwarePagerAdapter) && ((BidiAwarePagerAdapter) pagerAdapter).isRtl()) {
+            return swapPosition(pagerAdapter, visualPosition);
+        }
+        return visualPosition;
     }
 
-    protected static int swapPosition(PagerAdapter pagerAdapter, int i) {
-        return i < 0 ? i : (pagerAdapter.getCount() - 1) - i;
+    public static int getVisualPosition(PagerAdapter pagerAdapter, int logicalPosition) {
+        if ((pagerAdapter instanceof BidiAwarePagerAdapter) && ((BidiAwarePagerAdapter) pagerAdapter).isRtl()) {
+            return swapPosition(pagerAdapter, logicalPosition);
+        }
+        return logicalPosition;
     }
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ij_renderer_stackable_entity_button_height">38sp</dimen>
+    <dimen name="ij_renderer_stackable_entity_button_text_size">16sp</dimen>
+    <dimen name="nowplaying_button_margin">16dp</dimen>
+    <dimen name="nowplaying_fab_button_side_margin">8dp</dimen>
+    <dimen name="sectioned_page_content_margin_bottom">84dp</dimen>
+    <dimen name="sectioned_page_content_side_margin">36dp</dimen>
+    <dimen name="sectioned_page_content_text_size">14sp</dimen>
+    <dimen name="sectioned_page_header_subtitle_text">16sp</dimen>
+    <dimen name="sectioned_page_header_title_text">28sp</dimen>
+    <dimen name="sign_up_button_height">36dp</dimen>
+    <dimen name="sign_up_try_nautilus_margin_bottom">216dp</dimen>
+    <dimen name="sign_up_warm_welcome_subtitle_size">16sp</dimen>
+    <dimen name="sign_up_warm_welcome_summary_size">14sp</dimen>
+    <dimen name="sign_up_warm_welcome_title_size">24sp</dimen>
+    <dimen name="signup_page_indicator_container_height">56dp</dimen>
+    <dimen name="upsell_element_spacing">24dp</dimen>
+    <dimen name="upsell_headphones_icon_size">96dp</dimen>
+    <dimen name="upsell_legalese_text_size">11sp</dimen>
+    <dimen name="upsell_offer_summary_margin">16dp</dimen>
+</resources>

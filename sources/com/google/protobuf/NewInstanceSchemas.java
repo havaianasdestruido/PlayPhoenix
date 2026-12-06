@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 final class NewInstanceSchemas {
     private static final NewInstanceSchema FULL_SCHEMA = loadSchemaForFullRuntime();
     private static final NewInstanceSchema LITE_SCHEMA = new NewInstanceSchemaLite();

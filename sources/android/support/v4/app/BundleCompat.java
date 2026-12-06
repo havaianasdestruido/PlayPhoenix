@@ -11,7 +11,7 @@ import java.lang.reflect.Method;
 public final class BundleCompat {
 
     /* loaded from: classes.dex */
-    class BundleCompatBaseImpl {
+    static class BundleCompatBaseImpl {
         private static final String TAG = "BundleCompatBaseImpl";
         private static Method sGetIBinderMethod;
         private static boolean sGetIBinderMethodFetched;
@@ -71,7 +71,10 @@ public final class BundleCompat {
     }
 
     public static IBinder getBinder(Bundle bundle, String str) {
-        return Build.VERSION.SDK_INT >= 18 ? bundle.getBinder(str) : BundleCompatBaseImpl.getBinder(bundle, str);
+        if (Build.VERSION.SDK_INT >= 18) {
+            return bundle.getBinder(str);
+        }
+        return BundleCompatBaseImpl.getBinder(bundle, str);
     }
 
     public static void putBinder(Bundle bundle, String str, IBinder iBinder) {

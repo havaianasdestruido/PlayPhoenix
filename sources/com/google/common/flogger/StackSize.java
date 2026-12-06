@@ -1,6 +1,6 @@
 package com.google.common.flogger;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public enum StackSize {
     SMALL(10),
     MEDIUM(20),
@@ -10,8 +10,8 @@ public enum StackSize {
     
     private final int maxDepth;
 
-    StackSize(int i) {
-        this.maxDepth = i;
+    StackSize(int value) {
+        this.maxDepth = value;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

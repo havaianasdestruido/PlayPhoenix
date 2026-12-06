@@ -7,102 +7,40 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.RunnableFuture;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class TrustedListenableFutureTask<V> extends FluentFuture.TrustedFuture<V> implements RunnableFuture<V> {
     private volatile InterruptibleTask<?> task;
 
-    /* loaded from: classes.dex */
-    final class TrustedFutureInterruptibleAsyncTask extends InterruptibleTask<ListenableFuture<V>> {
-        private final AsyncCallable<V> callable;
-
-        TrustedFutureInterruptibleAsyncTask(AsyncCallable<V> asyncCallable) {
-            this.callable = (AsyncCallable) Preconditions.checkNotNull(asyncCallable);
-        }
-
-        void afterRanInterruptibly(ListenableFuture<V> listenableFuture, Throwable th) {
-            if (th == null) {
-                TrustedListenableFutureTask.this.setFuture(listenableFuture);
-            } else {
-                TrustedListenableFutureTask.this.setException(th);
-            }
-        }
-
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        /* bridge */ /* synthetic */ void afterRanInterruptibly(Object obj, Throwable th) {
-            afterRanInterruptibly((ListenableFuture) ((ListenableFuture) obj), th);
-        }
-
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        final boolean isDone() {
-            return TrustedListenableFutureTask.this.isDone();
-        }
-
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        public ListenableFuture<V> runInterruptibly() {
-            return (ListenableFuture) Preconditions.checkNotNull(this.callable.call(), "AsyncCallable.call returned null instead of a Future. Did you mean to return immediateFuture(null)? %s", this.callable);
-        }
-
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        String toPendingString() {
-            return this.callable.toString();
-        }
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static <V> TrustedListenableFutureTask<V> create(AsyncCallable<V> callable) {
+        return new TrustedListenableFutureTask<>(callable);
     }
 
-    /* loaded from: classes.dex */
-    final class TrustedFutureInterruptibleTask extends InterruptibleTask<V> {
-        private final Callable<V> callable;
-
-        TrustedFutureInterruptibleTask(Callable<V> callable) {
-            this.callable = (Callable) Preconditions.checkNotNull(callable);
-        }
-
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        void afterRanInterruptibly(V v, Throwable th) {
-            if (th == null) {
-                TrustedListenableFutureTask.this.set(v);
-            } else {
-                TrustedListenableFutureTask.this.setException(th);
-            }
-        }
-
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        final boolean isDone() {
-            return TrustedListenableFutureTask.this.isDone();
-        }
-
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        V runInterruptibly() {
-            return this.callable.call();
-        }
-
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        String toPendingString() {
-            return this.callable.toString();
-        }
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static <V> TrustedListenableFutureTask<V> create(Callable<V> callable) {
+        return new TrustedListenableFutureTask<>(callable);
     }
 
-    TrustedListenableFutureTask(AsyncCallable<V> asyncCallable) {
-        this.task = new TrustedFutureInterruptibleAsyncTask(asyncCallable);
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static <V> TrustedListenableFutureTask<V> create(Runnable runnable, V result) {
+        return new TrustedListenableFutureTask<>(Executors.callable(runnable, result));
     }
 
     TrustedListenableFutureTask(Callable<V> callable) {
         this.task = new TrustedFutureInterruptibleTask(callable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <V> TrustedListenableFutureTask<V> create(AsyncCallable<V> asyncCallable) {
-        return new TrustedListenableFutureTask<>(asyncCallable);
+    TrustedListenableFutureTask(AsyncCallable<V> callable) {
+        this.task = new TrustedFutureInterruptibleAsyncTask(callable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <V> TrustedListenableFutureTask<V> create(Runnable runnable, V v) {
-        return new TrustedListenableFutureTask<>(Executors.callable(runnable, v));
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <V> TrustedListenableFutureTask<V> create(Callable<V> callable) {
-        return new TrustedListenableFutureTask<>(callable);
+    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
+    public void run() {
+        InterruptibleTask<?> interruptibleTask = this.task;
+        if (interruptibleTask != null) {
+            interruptibleTask.run();
+        }
+        this.task = null;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -122,17 +60,83 @@ public class TrustedListenableFutureTask<V> extends FluentFuture.TrustedFuture<V
         InterruptibleTask<?> interruptibleTask = this.task;
         if (interruptibleTask != null) {
             String valueOf = String.valueOf(interruptibleTask);
-            return new StringBuilder(String.valueOf(valueOf).length() + 7).append("task=[").append(valueOf).append("]").toString();
+            StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 7);
+            sb.append("task=[");
+            sb.append(valueOf);
+            sb.append("]");
+            return sb.toString();
         }
         return super.pendingToString();
     }
 
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public void run() {
-        InterruptibleTask<?> interruptibleTask = this.task;
-        if (interruptibleTask != null) {
-            interruptibleTask.run();
+    /* loaded from: classes2.dex */
+    private final class TrustedFutureInterruptibleTask extends InterruptibleTask<V> {
+        private final Callable<V> callable;
+
+        TrustedFutureInterruptibleTask(Callable<V> callable) {
+            this.callable = (Callable) Preconditions.checkNotNull(callable);
         }
-        this.task = null;
+
+        @Override // com.google.common.util.concurrent.InterruptibleTask
+        final boolean isDone() {
+            return TrustedListenableFutureTask.this.isDone();
+        }
+
+        @Override // com.google.common.util.concurrent.InterruptibleTask
+        V runInterruptibly() throws Exception {
+            return this.callable.call();
+        }
+
+        @Override // com.google.common.util.concurrent.InterruptibleTask
+        void afterRanInterruptibly(V result, Throwable error) {
+            if (error == null) {
+                TrustedListenableFutureTask.this.set(result);
+            } else {
+                TrustedListenableFutureTask.this.setException(error);
+            }
+        }
+
+        @Override // com.google.common.util.concurrent.InterruptibleTask
+        String toPendingString() {
+            return this.callable.toString();
+        }
+    }
+
+    /* loaded from: classes2.dex */
+    private final class TrustedFutureInterruptibleAsyncTask extends InterruptibleTask<ListenableFuture<V>> {
+        private final AsyncCallable<V> callable;
+
+        @Override // com.google.common.util.concurrent.InterruptibleTask
+        /* bridge */ /* synthetic */ void afterRanInterruptibly(Object result, Throwable error) {
+            afterRanInterruptibly((ListenableFuture) ((ListenableFuture) result), error);
+        }
+
+        TrustedFutureInterruptibleAsyncTask(AsyncCallable<V> callable) {
+            this.callable = (AsyncCallable) Preconditions.checkNotNull(callable);
+        }
+
+        @Override // com.google.common.util.concurrent.InterruptibleTask
+        final boolean isDone() {
+            return TrustedListenableFutureTask.this.isDone();
+        }
+
+        /* JADX INFO: Access modifiers changed from: package-private */
+        @Override // com.google.common.util.concurrent.InterruptibleTask
+        public ListenableFuture<V> runInterruptibly() throws Exception {
+            return (ListenableFuture) Preconditions.checkNotNull(this.callable.call(), "AsyncCallable.call returned null instead of a Future. Did you mean to return immediateFuture(null)? %s", this.callable);
+        }
+
+        void afterRanInterruptibly(ListenableFuture<V> result, Throwable error) {
+            if (error == null) {
+                TrustedListenableFutureTask.this.setFuture(result);
+            } else {
+                TrustedListenableFutureTask.this.setException(error);
+            }
+        }
+
+        @Override // com.google.common.util.concurrent.InterruptibleTask
+        String toPendingString() {
+            return this.callable.toString();
+        }
     }
 }

@@ -11,36 +11,40 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class GeneratedExtensionRegistryLoader<T extends ExtensionRegistryLite> {
     private static final Logger logger = Logger.getLogger(CodedOutputStream.class.getName());
     private static String LITE_CLASS_NAME = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
 
+    protected abstract T getInstance();
+
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T extends ExtensionRegistryLite> T load(Class<T> cls) {
+    public static <T extends ExtensionRegistryLite> T load(Class<T> extensionRegistryClass) {
         String format;
         ClassLoader classLoader = GeneratedExtensionRegistryLoader.class.getClassLoader();
-        if (cls.equals(ExtensionRegistryLite.class)) {
+        if (extensionRegistryClass.equals(ExtensionRegistryLite.class)) {
             format = LITE_CLASS_NAME;
-        } else if (!cls.getPackage().equals(GeneratedExtensionRegistryLoader.class.getPackage())) {
-            throw new IllegalArgumentException(cls.getName());
+        } else if (!extensionRegistryClass.getPackage().equals(GeneratedExtensionRegistryLoader.class.getPackage())) {
+            throw new IllegalArgumentException(extensionRegistryClass.getName());
         } else {
-            format = String.format("%s.BlazeGenerated%sLoader", cls.getPackage().getName(), cls.getSimpleName());
+            format = String.format("%s.BlazeGenerated%sLoader", extensionRegistryClass.getPackage().getName(), extensionRegistryClass.getSimpleName());
         }
         try {
             try {
                 try {
                     try {
-                        return cls.cast(((GeneratedExtensionRegistryLoader) Class.forName(format, true, classLoader).getConstructor(new Class[0]).newInstance(new Object[0])).getInstance());
-                    } catch (InstantiationException e) {
-                        throw new IllegalStateException(e);
-                    } catch (NoSuchMethodException e2) {
+                        try {
+                            return extensionRegistryClass.cast(((GeneratedExtensionRegistryLoader) Class.forName(format, true, classLoader).getConstructor(new Class[0]).newInstance(new Object[0])).getInstance());
+                        } catch (InvocationTargetException e) {
+                            throw new IllegalStateException(e);
+                        }
+                    } catch (InstantiationException e2) {
                         throw new IllegalStateException(e2);
                     }
-                } catch (InvocationTargetException e3) {
+                } catch (IllegalAccessException e3) {
                     throw new IllegalStateException(e3);
                 }
-            } catch (IllegalAccessException e4) {
+            } catch (NoSuchMethodException e4) {
                 throw new IllegalStateException(e4);
             }
         } catch (ClassNotFoundException e5) {
@@ -48,11 +52,11 @@ public abstract class GeneratedExtensionRegistryLoader<T extends ExtensionRegist
             ArrayList arrayList = new ArrayList();
             while (it.hasNext()) {
                 try {
-                    arrayList.add(cls.cast(((GeneratedExtensionRegistryLoader) it.next()).getInstance()));
+                    arrayList.add(extensionRegistryClass.cast(((GeneratedExtensionRegistryLoader) it.next()).getInstance()));
                 } catch (ServiceConfigurationError e6) {
                     Logger logger2 = logger;
                     Level level = Level.SEVERE;
-                    String valueOf = String.valueOf(cls.getSimpleName());
+                    String valueOf = String.valueOf(extensionRegistryClass.getSimpleName());
                     logger2.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", valueOf.length() != 0 ? "Unable to load ".concat(valueOf) : new String("Unable to load "), (Throwable) e6);
                 }
             }
@@ -63,7 +67,7 @@ public abstract class GeneratedExtensionRegistryLoader<T extends ExtensionRegist
                 return null;
             }
             try {
-                return (T) cls.getMethod("combine", Collection.class).invoke(null, arrayList);
+                return (T) extensionRegistryClass.getMethod("combine", Collection.class).invoke(null, arrayList);
             } catch (IllegalAccessException e7) {
                 throw new IllegalStateException(e7);
             } catch (NoSuchMethodException e8) {
@@ -73,6 +77,4 @@ public abstract class GeneratedExtensionRegistryLoader<T extends ExtensionRegist
             }
         }
     }
-
-    protected abstract T getInstance();
 }

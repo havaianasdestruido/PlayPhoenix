@@ -9,8 +9,19 @@ import java.util.List;
 public class BindViewHolder extends RecyclerView.ViewHolder {
     private List<Runnable> runOnRecycleRunnables;
 
-    public BindViewHolder(View view) {
-        super(view);
+    public BindViewHolder(View itemView) {
+        super(itemView);
+    }
+
+    @Override // android.support.v7.widget.RecyclerView.ViewHolder
+    public String toString() {
+        String viewHolder = super.toString();
+        String resourceName = Util.getResourceName(this.mItemViewType);
+        StringBuilder sb = new StringBuilder(String.valueOf(viewHolder).length() + 12 + String.valueOf(resourceName).length());
+        sb.append(viewHolder);
+        sb.append(" ViewResId: ");
+        sb.append(resourceName);
+        return sb.toString();
     }
 
     public void onRecycled() {
@@ -21,12 +32,5 @@ public class BindViewHolder extends RecyclerView.ViewHolder {
             }
             this.runOnRecycleRunnables.clear();
         }
-    }
-
-    @Override // android.support.v7.widget.RecyclerView.ViewHolder
-    public String toString() {
-        String viewHolder = super.toString();
-        String resourceName = Util.getResourceName(this.mItemViewType);
-        return new StringBuilder(String.valueOf(viewHolder).length() + 12 + String.valueOf(resourceName).length()).append(viewHolder).append(" ViewResId: ").append(resourceName).toString();
     }
 }

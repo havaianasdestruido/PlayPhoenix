@@ -1,7 +1,7 @@
 package com.google.protobuf;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface SchemaFactory {
-    <T> Schema<T> createSchema(Class<T> cls);
+    <T> Schema<T> createSchema(Class<T> messageType);
 }

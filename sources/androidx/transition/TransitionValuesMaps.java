@@ -1,9 +1,9 @@
 package androidx.transition;
 
+import android.support.v4.util.ArrayMap;
+import android.support.v4.util.LongSparseArray;
 import android.util.SparseArray;
 import android.view.View;
-import androidx.collection.ArrayMap;
-import androidx.collection.LongSparseArray;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */

@@ -4,13 +4,17 @@ import android.content.Context;
 import android.net.NetworkInfo;
 import com.google.android.play.utils.config.PlayG;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class NetworkInfoUtil {
     private static volatile NetworkInfoCache sNetworkInfoCacheInstance;
 
-    /* loaded from: classes.dex */
+    /* loaded from: classes2.dex */
     public interface NetworkInfoCache {
         NetworkInfo getNetworkInfo(Context context);
+    }
+
+    public static void setNetworkInfoCacheInstance(NetworkInfoCache networkInfoCache) {
+        sNetworkInfoCacheInstance = networkInfoCache;
     }
 
     public static NetworkInfo getNetworkInfo(Context context) {
@@ -22,7 +26,14 @@ public class NetworkInfoUtil {
     }
 
     public static int getNetworkType(Context context) {
-        return PlayG.enableForceNetworkType.get().booleanValue() ? getNetworkTypeOverriden() : getNetworkTypeFromNetworkInfo(getNetworkInfo(context));
+        if (PlayG.enableForceNetworkType.get().booleanValue()) {
+            return getNetworkTypeOverriden();
+        }
+        return getNetworkTypeFromNetworkInfo(getNetworkInfo(context));
+    }
+
+    private static int getNetworkTypeOverriden() {
+        return PlayG.overriddenNetworkType.get().intValue();
     }
 
     public static int getNetworkTypeFromNetworkInfo(NetworkInfo networkInfo) {
@@ -56,12 +67,8 @@ public class NetworkInfoUtil {
                     case 13:
                         return 3;
                     case 16:
-                    case 18:
-                    case 19:
                     default:
                         return 5;
-                    case 20:
-                        return 9;
                 }
             case 1:
                 return 4;
@@ -75,9 +82,5 @@ public class NetworkInfoUtil {
             case 9:
                 return 6;
         }
-    }
-
-    private static int getNetworkTypeOverriden() {
-        return PlayG.overriddenNetworkType.get().intValue();
     }
 }

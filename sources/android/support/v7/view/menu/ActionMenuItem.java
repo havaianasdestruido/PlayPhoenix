@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.support.v4.content.ContextCompat;
 import android.support.v4.graphics.drawable.DrawableCompat;
 import android.support.v4.internal.view.SupportMenuItem;
 import android.view.ActionProvider;
@@ -13,10 +14,10 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-import androidx.core.content.ContextCompat;
 
 /* loaded from: classes.dex */
 public class ActionMenuItem implements SupportMenuItem {
+    private final int mCategoryOrder;
     private MenuItem.OnMenuItemClickListener mClickListener;
     private CharSequence mContentDescription;
     private Context mContext;
@@ -32,6 +33,7 @@ public class ActionMenuItem implements SupportMenuItem {
     private CharSequence mTooltipText;
     private int mShortcutNumericModifiers = 4096;
     private int mShortcutAlphabeticModifiers = 4096;
+    private int mIconResId = 0;
     private ColorStateList mIconTintList = null;
     private PorterDuff.Mode mIconTintMode = null;
     private boolean mHasIconTint = false;
@@ -42,51 +44,9 @@ public class ActionMenuItem implements SupportMenuItem {
         this.mContext = context;
         this.mId = i2;
         this.mGroup = i;
+        this.mCategoryOrder = i3;
         this.mOrdering = i4;
         this.mTitle = charSequence;
-    }
-
-    private void applyIconTint() {
-        Drawable drawable = this.mIconDrawable;
-        if (drawable != null) {
-            if (this.mHasIconTint || this.mHasIconTintMode) {
-                Drawable wrap = DrawableCompat.wrap(drawable);
-                this.mIconDrawable = wrap;
-                Drawable mutate = wrap.mutate();
-                this.mIconDrawable = mutate;
-                if (this.mHasIconTint) {
-                    DrawableCompat.setTintList(mutate, this.mIconTintList);
-                }
-                if (this.mHasIconTintMode) {
-                    DrawableCompat.setTintMode(this.mIconDrawable, this.mIconTintMode);
-                }
-            }
-        }
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public boolean collapseActionView() {
-        return false;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public boolean expandActionView() {
-        return false;
-    }
-
-    @Override // android.view.MenuItem
-    public ActionProvider getActionProvider() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public View getActionView() {
-        return null;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public int getAlphabeticModifiers() {
-        return this.mShortcutAlphabeticModifiers;
     }
 
     @Override // android.view.MenuItem
@@ -95,8 +55,8 @@ public class ActionMenuItem implements SupportMenuItem {
     }
 
     @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public CharSequence getContentDescription() {
-        return this.mContentDescription;
+    public int getAlphabeticModifiers() {
+        return this.mShortcutAlphabeticModifiers;
     }
 
     @Override // android.view.MenuItem
@@ -107,16 +67,6 @@ public class ActionMenuItem implements SupportMenuItem {
     @Override // android.view.MenuItem
     public Drawable getIcon() {
         return this.mIconDrawable;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public ColorStateList getIconTintList() {
-        return this.mIconTintList;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public PorterDuff.Mode getIconTintMode() {
-        return this.mIconTintMode;
     }
 
     @Override // android.view.MenuItem
@@ -134,14 +84,14 @@ public class ActionMenuItem implements SupportMenuItem {
         return null;
     }
 
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public int getNumericModifiers() {
-        return this.mShortcutNumericModifiers;
-    }
-
     @Override // android.view.MenuItem
     public char getNumericShortcut() {
         return this.mShortcutNumericChar;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public int getNumericModifiers() {
+        return this.mShortcutNumericModifiers;
     }
 
     @Override // android.view.MenuItem
@@ -151,11 +101,6 @@ public class ActionMenuItem implements SupportMenuItem {
 
     @Override // android.view.MenuItem
     public SubMenu getSubMenu() {
-        return null;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem
-    public android.support.v4.view.ActionProvider getSupportActionProvider() {
         return null;
     }
 
@@ -170,18 +115,8 @@ public class ActionMenuItem implements SupportMenuItem {
         return charSequence != null ? charSequence : this.mTitle;
     }
 
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public CharSequence getTooltipText() {
-        return this.mTooltipText;
-    }
-
     @Override // android.view.MenuItem
     public boolean hasSubMenu() {
-        return false;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public boolean isActionViewExpanded() {
         return false;
     }
 
@@ -203,21 +138,6 @@ public class ActionMenuItem implements SupportMenuItem {
     @Override // android.view.MenuItem
     public boolean isVisible() {
         return (this.mFlags & 8) == 0;
-    }
-
-    @Override // android.view.MenuItem
-    public MenuItem setActionProvider(ActionProvider actionProvider) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public SupportMenuItem setActionView(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public SupportMenuItem setActionView(View view) {
-        throw new UnsupportedOperationException();
     }
 
     @Override // android.view.MenuItem
@@ -246,43 +166,23 @@ public class ActionMenuItem implements SupportMenuItem {
     }
 
     @Override // android.view.MenuItem
-    public SupportMenuItem setContentDescription(CharSequence charSequence) {
-        this.mContentDescription = charSequence;
-        return this;
-    }
-
-    @Override // android.view.MenuItem
     public MenuItem setEnabled(boolean z) {
         this.mFlags = (z ? 16 : 0) | (this.mFlags & (-17));
         return this;
     }
 
     @Override // android.view.MenuItem
-    public MenuItem setIcon(int i) {
-        this.mIconDrawable = ContextCompat.getDrawable(this.mContext, i);
+    public MenuItem setIcon(Drawable drawable) {
+        this.mIconDrawable = drawable;
+        this.mIconResId = 0;
         applyIconTint();
         return this;
     }
 
     @Override // android.view.MenuItem
-    public MenuItem setIcon(Drawable drawable) {
-        this.mIconDrawable = drawable;
-        applyIconTint();
-        return this;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public MenuItem setIconTintList(ColorStateList colorStateList) {
-        this.mIconTintList = colorStateList;
-        this.mHasIconTint = true;
-        applyIconTint();
-        return this;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public MenuItem setIconTintMode(PorterDuff.Mode mode) {
-        this.mIconTintMode = mode;
-        this.mHasIconTintMode = true;
+    public MenuItem setIcon(int i) {
+        this.mIconResId = i;
+        this.mIconDrawable = ContextCompat.getDrawable(this.mContext, i);
         applyIconTint();
         return this;
     }
@@ -307,11 +207,6 @@ public class ActionMenuItem implements SupportMenuItem {
     }
 
     @Override // android.view.MenuItem
-    public MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // android.view.MenuItem
     public MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
         this.mClickListener = onMenuItemClickListener;
         return this;
@@ -333,30 +228,15 @@ public class ActionMenuItem implements SupportMenuItem {
         return this;
     }
 
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public void setShowAsAction(int i) {
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
-    public SupportMenuItem setShowAsActionFlags(int i) {
-        setShowAsAction(i);
+    @Override // android.view.MenuItem
+    public MenuItem setTitle(CharSequence charSequence) {
+        this.mTitle = charSequence;
         return this;
-    }
-
-    @Override // android.support.v4.internal.view.SupportMenuItem
-    public SupportMenuItem setSupportActionProvider(android.support.v4.view.ActionProvider actionProvider) {
-        throw new UnsupportedOperationException();
     }
 
     @Override // android.view.MenuItem
     public MenuItem setTitle(int i) {
         this.mTitle = this.mContext.getResources().getString(i);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public MenuItem setTitle(CharSequence charSequence) {
-        this.mTitle = charSequence;
         return this;
     }
 
@@ -367,14 +247,138 @@ public class ActionMenuItem implements SupportMenuItem {
     }
 
     @Override // android.view.MenuItem
+    public MenuItem setVisible(boolean z) {
+        this.mFlags = (this.mFlags & 8) | (z ? 0 : 8);
+        return this;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public void setShowAsAction(int i) {
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public SupportMenuItem setActionView(View view) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public View getActionView() {
+        return null;
+    }
+
+    @Override // android.view.MenuItem
+    public MenuItem setActionProvider(ActionProvider actionProvider) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.view.MenuItem
+    public ActionProvider getActionProvider() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public SupportMenuItem setActionView(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem
+    public android.support.v4.view.ActionProvider getSupportActionProvider() {
+        return null;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem
+    public SupportMenuItem setSupportActionProvider(android.support.v4.view.ActionProvider actionProvider) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public SupportMenuItem setShowAsActionFlags(int i) {
+        setShowAsAction(i);
+        return this;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public boolean expandActionView() {
+        return false;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public boolean collapseActionView() {
+        return false;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public boolean isActionViewExpanded() {
+        return false;
+    }
+
+    @Override // android.view.MenuItem
+    public MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.view.MenuItem
+    public SupportMenuItem setContentDescription(CharSequence charSequence) {
+        this.mContentDescription = charSequence;
+        return this;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public CharSequence getContentDescription() {
+        return this.mContentDescription;
+    }
+
+    @Override // android.view.MenuItem
     public SupportMenuItem setTooltipText(CharSequence charSequence) {
         this.mTooltipText = charSequence;
         return this;
     }
 
-    @Override // android.view.MenuItem
-    public MenuItem setVisible(boolean z) {
-        this.mFlags = (this.mFlags & 8) | (z ? 0 : 8);
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public CharSequence getTooltipText() {
+        return this.mTooltipText;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public MenuItem setIconTintList(ColorStateList colorStateList) {
+        this.mIconTintList = colorStateList;
+        this.mHasIconTint = true;
+        applyIconTint();
         return this;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public ColorStateList getIconTintList() {
+        return this.mIconTintList;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public MenuItem setIconTintMode(PorterDuff.Mode mode) {
+        this.mIconTintMode = mode;
+        this.mHasIconTintMode = true;
+        applyIconTint();
+        return this;
+    }
+
+    @Override // android.support.v4.internal.view.SupportMenuItem, android.view.MenuItem
+    public PorterDuff.Mode getIconTintMode() {
+        return this.mIconTintMode;
+    }
+
+    private void applyIconTint() {
+        if (this.mIconDrawable != null) {
+            if (this.mHasIconTint || this.mHasIconTintMode) {
+                Drawable wrap = DrawableCompat.wrap(this.mIconDrawable);
+                this.mIconDrawable = wrap;
+                Drawable mutate = wrap.mutate();
+                this.mIconDrawable = mutate;
+                if (this.mHasIconTint) {
+                    DrawableCompat.setTintList(mutate, this.mIconTintList);
+                }
+                if (this.mHasIconTintMode) {
+                    DrawableCompat.setTintMode(this.mIconDrawable, this.mIconTintMode);
+                }
+            }
+        }
     }
 }

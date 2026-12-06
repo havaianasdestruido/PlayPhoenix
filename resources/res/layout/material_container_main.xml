@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.music.ui.ContainerPlayHeaderListLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/play_header_list" android:background="@color/app_background" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"/>

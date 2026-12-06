@@ -5,11 +5,17 @@ import android.view.ViewGroup;
 
 /* loaded from: classes.dex */
 public final class MarginLayoutParamsCompat {
-    public static int getMarginEnd(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        return Build.VERSION.SDK_INT >= 17 ? marginLayoutParams.getMarginEnd() : marginLayoutParams.rightMargin;
+    public static int getMarginStart(ViewGroup.MarginLayoutParams marginLayoutParams) {
+        if (Build.VERSION.SDK_INT >= 17) {
+            return marginLayoutParams.getMarginStart();
+        }
+        return marginLayoutParams.leftMargin;
     }
 
-    public static int getMarginStart(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        return Build.VERSION.SDK_INT >= 17 ? marginLayoutParams.getMarginStart() : marginLayoutParams.leftMargin;
+    public static int getMarginEnd(ViewGroup.MarginLayoutParams marginLayoutParams) {
+        if (Build.VERSION.SDK_INT >= 17) {
+            return marginLayoutParams.getMarginEnd();
+        }
+        return marginLayoutParams.rightMargin;
     }
 }

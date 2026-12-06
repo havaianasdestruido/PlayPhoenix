@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.support.v4.view.GravityCompat;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R$id;
+import android.support.v7.appcompat.R;
 import android.support.v7.widget.LinearLayoutCompat;
 import android.util.AttributeSet;
 import android.view.View;
@@ -18,6 +18,105 @@ public class AlertDialogLayout extends LinearLayoutCompat {
 
     public AlertDialogLayout(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // android.support.v7.widget.LinearLayoutCompat, android.view.View
+    public void onMeasure(int i, int i2) {
+        if (!tryOnMeasure(i, i2)) {
+            super.onMeasure(i, i2);
+        }
+    }
+
+    private boolean tryOnMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int makeMeasureSpec;
+        int childCount = getChildCount();
+        View view = null;
+        View view2 = null;
+        View view3 = null;
+        for (int i7 = 0; i7 < childCount; i7++) {
+            View childAt = getChildAt(i7);
+            if (childAt.getVisibility() != 8) {
+                int id = childAt.getId();
+                if (id == R.id.topPanel) {
+                    view = childAt;
+                } else if (id == R.id.buttonPanel) {
+                    view2 = childAt;
+                } else if ((id != R.id.contentPanel && id != R.id.customPanel) || view3 != null) {
+                    return false;
+                } else {
+                    view3 = childAt;
+                }
+            }
+        }
+        int mode = View.MeasureSpec.getMode(i2);
+        int size = View.MeasureSpec.getSize(i2);
+        int mode2 = View.MeasureSpec.getMode(i);
+        int paddingTop = getPaddingTop() + getPaddingBottom();
+        if (view == null) {
+            i3 = 0;
+        } else {
+            view.measure(i, 0);
+            paddingTop += view.getMeasuredHeight();
+            i3 = View.combineMeasuredStates(0, view.getMeasuredState());
+        }
+        if (view2 == null) {
+            i4 = 0;
+            i5 = 0;
+        } else {
+            view2.measure(i, 0);
+            i4 = resolveMinimumHeight(view2);
+            i5 = view2.getMeasuredHeight() - i4;
+            paddingTop += i4;
+            i3 = View.combineMeasuredStates(i3, view2.getMeasuredState());
+        }
+        if (view3 == null) {
+            i6 = 0;
+        } else {
+            if (mode == 0) {
+                makeMeasureSpec = 0;
+            } else {
+                makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - paddingTop), mode);
+            }
+            view3.measure(i, makeMeasureSpec);
+            i6 = view3.getMeasuredHeight();
+            paddingTop += i6;
+            i3 = View.combineMeasuredStates(i3, view3.getMeasuredState());
+        }
+        int i8 = size - paddingTop;
+        if (view2 != null) {
+            int i9 = paddingTop - i4;
+            int min = Math.min(i8, i5);
+            if (min > 0) {
+                i8 -= min;
+                i4 += min;
+            }
+            view2.measure(i, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
+            paddingTop = i9 + view2.getMeasuredHeight();
+            i3 = View.combineMeasuredStates(i3, view2.getMeasuredState());
+        }
+        if (view3 != null && i8 > 0) {
+            view3.measure(i, View.MeasureSpec.makeMeasureSpec(i6 + i8, mode));
+            paddingTop = (paddingTop - i6) + view3.getMeasuredHeight();
+            i3 = View.combineMeasuredStates(i3, view3.getMeasuredState());
+        }
+        int i10 = 0;
+        for (int i11 = 0; i11 < childCount; i11++) {
+            View childAt2 = getChildAt(i11);
+            if (childAt2.getVisibility() != 8) {
+                i10 = Math.max(i10, childAt2.getMeasuredWidth());
+            }
+        }
+        setMeasuredDimension(View.resolveSizeAndState(i10 + getPaddingLeft() + getPaddingRight(), i, i3), View.resolveSizeAndState(paddingTop, i2, 0));
+        if (mode2 != 1073741824) {
+            forceUniformWidth(childCount, i2);
+            return true;
+        }
+        return true;
     }
 
     private void forceUniformWidth(int i, int i2) {
@@ -50,119 +149,26 @@ public class AlertDialogLayout extends LinearLayoutCompat {
         return 0;
     }
 
-    private void setChildFrame(View view, int i, int i2, int i3, int i4) {
-        view.layout(i, i2, i3 + i, i4 + i2);
-    }
-
-    private boolean tryOnMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int childCount = getChildCount();
-        View view = null;
-        View view2 = null;
-        View view3 = null;
-        for (int i7 = 0; i7 < childCount; i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt.getVisibility() != 8) {
-                int id = childAt.getId();
-                if (id == R$id.topPanel) {
-                    view = childAt;
-                } else if (id == R$id.buttonPanel) {
-                    view2 = childAt;
-                } else if ((id != R$id.contentPanel && id != R$id.customPanel) || view3 != null) {
-                    return false;
-                } else {
-                    view3 = childAt;
-                }
-            }
-        }
-        int mode = View.MeasureSpec.getMode(i2);
-        int size = View.MeasureSpec.getSize(i2);
-        int mode2 = View.MeasureSpec.getMode(i);
-        int paddingTop = getPaddingTop() + getPaddingBottom();
-        if (view != null) {
-            view.measure(i, 0);
-            paddingTop += view.getMeasuredHeight();
-            i3 = View.combineMeasuredStates(0, view.getMeasuredState());
-        } else {
-            i3 = 0;
-        }
-        if (view2 != null) {
-            view2.measure(i, 0);
-            i4 = resolveMinimumHeight(view2);
-            i5 = view2.getMeasuredHeight() - i4;
-            paddingTop += i4;
-            i3 = View.combineMeasuredStates(i3, view2.getMeasuredState());
-        } else {
-            i4 = 0;
-            i5 = 0;
-        }
-        if (view3 != null) {
-            view3.measure(i, mode == 0 ? 0 : View.MeasureSpec.makeMeasureSpec(Math.max(0, size - paddingTop), mode));
-            i6 = view3.getMeasuredHeight();
-            paddingTop += i6;
-            i3 = View.combineMeasuredStates(i3, view3.getMeasuredState());
-        } else {
-            i6 = 0;
-        }
-        int i8 = size - paddingTop;
-        if (view2 != null) {
-            int i9 = paddingTop - i4;
-            int min = Math.min(i8, i5);
-            if (min > 0) {
-                i8 -= min;
-                i4 += min;
-            }
-            view2.measure(i, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
-            paddingTop = i9 + view2.getMeasuredHeight();
-            i3 = View.combineMeasuredStates(i3, view2.getMeasuredState());
-        }
-        if (view3 != null && i8 > 0) {
-            view3.measure(i, View.MeasureSpec.makeMeasureSpec(i8 + i6, mode));
-            paddingTop = (paddingTop - i6) + view3.getMeasuredHeight();
-            i3 = View.combineMeasuredStates(i3, view3.getMeasuredState());
-        }
-        int i10 = 0;
-        for (int i11 = 0; i11 < childCount; i11++) {
-            View childAt2 = getChildAt(i11);
-            if (childAt2.getVisibility() != 8) {
-                i10 = Math.max(i10, childAt2.getMeasuredWidth());
-            }
-        }
-        setMeasuredDimension(View.resolveSizeAndState(i10 + getPaddingLeft() + getPaddingRight(), i, i3), View.resolveSizeAndState(paddingTop, i2, 0));
-        if (mode2 != 1073741824) {
-            forceUniformWidth(childCount, i2);
-            return true;
-        }
-        return true;
-    }
-
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // android.support.v7.widget.LinearLayoutCompat, android.view.ViewGroup, android.view.View
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int paddingTop;
         int i5;
-        int i6;
         int paddingLeft = getPaddingLeft();
-        int i7 = i3 - i;
-        int paddingRight = i7 - getPaddingRight();
-        int paddingRight2 = (i7 - paddingLeft) - getPaddingRight();
+        int i6 = i3 - i;
+        int paddingRight = i6 - getPaddingRight();
+        int paddingRight2 = (i6 - paddingLeft) - getPaddingRight();
         int measuredHeight = getMeasuredHeight();
         int childCount = getChildCount();
         int gravity = getGravity();
+        int i7 = gravity & 112;
         int i8 = gravity & 8388615;
-        switch (gravity & 112) {
-            case 16:
-                paddingTop = getPaddingTop() + (((i4 - i2) - measuredHeight) / 2);
-                break;
-            case 80:
-                paddingTop = ((getPaddingTop() + i4) - i2) - measuredHeight;
-                break;
-            default:
-                paddingTop = getPaddingTop();
-                break;
+        if (i7 == 16) {
+            paddingTop = getPaddingTop() + (((i4 - i2) - measuredHeight) / 2);
+        } else if (i7 == 80) {
+            paddingTop = ((getPaddingTop() + i4) - i2) - measuredHeight;
+        } else {
+            paddingTop = getPaddingTop();
         }
         Drawable dividerDrawable = getDividerDrawable();
         int intrinsicHeight = dividerDrawable == null ? 0 : dividerDrawable.getIntrinsicHeight();
@@ -176,36 +182,25 @@ public class AlertDialogLayout extends LinearLayoutCompat {
                 if (i10 < 0) {
                     i10 = i8;
                 }
-                switch (GravityCompat.getAbsoluteGravity(i10, ViewCompat.getLayoutDirection(this)) & 7) {
-                    case 1:
-                        i5 = ((paddingRight2 - measuredWidth) / 2) + paddingLeft + layoutParams.leftMargin;
-                        i6 = i5 - layoutParams.rightMargin;
-                        break;
-                    case 5:
-                        i5 = paddingRight - measuredWidth;
-                        i6 = i5 - layoutParams.rightMargin;
-                        break;
-                    default:
-                        i6 = layoutParams.leftMargin + paddingLeft;
-                        break;
+                int absoluteGravity = GravityCompat.getAbsoluteGravity(i10, ViewCompat.getLayoutDirection(this)) & 7;
+                if (absoluteGravity == 1) {
+                    i5 = ((((paddingRight2 - measuredWidth) / 2) + paddingLeft) + layoutParams.leftMargin) - layoutParams.rightMargin;
+                } else if (absoluteGravity == 5) {
+                    i5 = (paddingRight - measuredWidth) - layoutParams.rightMargin;
+                } else {
+                    i5 = layoutParams.leftMargin + paddingLeft;
                 }
-                int i11 = i6;
                 if (hasDividerBeforeChildAt(i9)) {
                     paddingTop += intrinsicHeight;
                 }
-                int i12 = paddingTop + layoutParams.topMargin;
-                setChildFrame(childAt, i11, i12, measuredWidth, measuredHeight2);
-                paddingTop = i12 + measuredHeight2 + layoutParams.bottomMargin;
+                int i11 = paddingTop + layoutParams.topMargin;
+                setChildFrame(childAt, i5, i11, measuredWidth, measuredHeight2);
+                paddingTop = i11 + measuredHeight2 + layoutParams.bottomMargin;
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.support.v7.widget.LinearLayoutCompat, android.view.View
-    public void onMeasure(int i, int i2) {
-        if (tryOnMeasure(i, i2)) {
-            return;
-        }
-        super.onMeasure(i, i2);
+    private void setChildFrame(View view, int i, int i2, int i3, int i4) {
+        view.layout(i, i2, i3 + i, i4 + i2);
     }
 }

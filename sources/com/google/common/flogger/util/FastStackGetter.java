@@ -3,17 +3,11 @@ package com.google.common.flogger.util;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 final class FastStackGetter {
     private final Method getDepthMethod;
     private final Method getElementMethod;
     private final Object javaLangAccess;
-
-    private FastStackGetter(Object obj, Method method, Method method2) {
-        this.javaLangAccess = obj;
-        this.getElementMethod = method;
-        this.getDepthMethod = method2;
-    }
 
     public static FastStackGetter createIfSupported() {
         try {
@@ -30,9 +24,15 @@ final class FastStackGetter {
         }
     }
 
-    public int getStackTraceDepth(Throwable th) {
+    private FastStackGetter(Object javaLangAccess, Method getElementMethod, Method getDepthMethod) {
+        this.javaLangAccess = javaLangAccess;
+        this.getElementMethod = getElementMethod;
+        this.getDepthMethod = getDepthMethod;
+    }
+
+    public StackTraceElement getStackTraceElement(Throwable throwable, int n) {
         try {
-            return ((Integer) this.getDepthMethod.invoke(this.javaLangAccess, th)).intValue();
+            return (StackTraceElement) this.getElementMethod.invoke(this.javaLangAccess, throwable, Integer.valueOf(n));
         } catch (IllegalAccessException e) {
             throw new AssertionError(e);
         } catch (InvocationTargetException e2) {
@@ -46,9 +46,9 @@ final class FastStackGetter {
         }
     }
 
-    public StackTraceElement getStackTraceElement(Throwable th, int i) {
+    public int getStackTraceDepth(Throwable throwable) {
         try {
-            return (StackTraceElement) this.getElementMethod.invoke(this.javaLangAccess, th, Integer.valueOf(i));
+            return ((Integer) this.getDepthMethod.invoke(this.javaLangAccess, throwable)).intValue();
         } catch (IllegalAccessException e) {
             throw new AssertionError(e);
         } catch (InvocationTargetException e2) {

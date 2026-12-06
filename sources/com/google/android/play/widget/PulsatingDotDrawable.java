@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PulsatingDotDrawable extends Drawable implements Animatable {
     protected boolean mIsAnimating;
     protected final float mMinRadius;
@@ -16,25 +16,16 @@ public class PulsatingDotDrawable extends Drawable implements Animatable {
     protected final float mRadiusSpan;
     protected long mStartMs;
 
-    public PulsatingDotDrawable(int i, long j, long j2, float f, float f2) {
-        this.mPeriodMs = j;
-        this.mOffsetMs = j2;
-        this.mMinRadius = Math.max(0.0f, f);
-        this.mRadiusSpan = Math.min(f2, 1.0f) - f;
+    public PulsatingDotDrawable(int color, long periodMs, long offsetMs, float minRadius, float maxRadius) {
+        this.mPeriodMs = periodMs;
+        this.mOffsetMs = offsetMs;
+        this.mMinRadius = Math.max(0.0f, minRadius);
+        this.mRadiusSpan = Math.min(maxRadius, 1.0f) - minRadius;
         Paint paint = new Paint();
         this.mPaint = paint;
         paint.setAntiAlias(true);
-        paint.setColor(i);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-    }
-
-    protected float calculateRadiusFraction() {
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = this.mOffsetMs;
-        long j2 = this.mPeriodMs;
-        double d = ((float) ((currentTimeMillis + j) % j2)) / ((float) j2);
-        Double.isNaN(d);
-        return this.mMinRadius + (((((float) Math.sin(d * 6.283185307179586d)) * 0.5f) + 0.5f) * this.mRadiusSpan);
+        this.mPaint.setColor(color);
+        this.mPaint.setStyle(Paint.Style.FILL_AND_STROKE);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -56,33 +47,40 @@ public class PulsatingDotDrawable extends Drawable implements Animatable {
         return -3;
     }
 
+    @Override // android.graphics.drawable.Drawable
+    public void setAlpha(int alpha) {
+        this.mPaint.setAlpha(alpha);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter cf) {
+        this.mPaint.setColorFilter(cf);
+    }
+
     @Override // android.graphics.drawable.Animatable
     public boolean isRunning() {
         return this.mIsAnimating;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public void setAlpha(int i) {
-        this.mPaint.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
-        this.mPaint.setColorFilter(colorFilter);
-    }
-
     @Override // android.graphics.drawable.Animatable
     public void start() {
-        if (isRunning()) {
-            return;
+        if (!isRunning()) {
+            this.mStartMs = System.currentTimeMillis();
+            this.mIsAnimating = true;
+            invalidateSelf();
         }
-        this.mStartMs = System.currentTimeMillis();
-        this.mIsAnimating = true;
-        invalidateSelf();
     }
 
     @Override // android.graphics.drawable.Animatable
     public void stop() {
         this.mIsAnimating = false;
+    }
+
+    protected float calculateRadiusFraction() {
+        long currentTimeMillis = System.currentTimeMillis() + this.mOffsetMs;
+        long j = this.mPeriodMs;
+        double d = ((float) (currentTimeMillis % j)) / ((float) j);
+        Double.isNaN(d);
+        return this.mMinRadius + (((((float) Math.sin(d * 6.283185307179586d)) * 0.5f) + 0.5f) * this.mRadiusSpan);
     }
 }

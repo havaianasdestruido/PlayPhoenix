@@ -15,8 +15,13 @@ public final class ViewPropertyAnimatorCompat {
     Runnable mEndAction = null;
     int mOldLayerType = -1;
 
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public ViewPropertyAnimatorCompat(View view) {
+        this.mView = new WeakReference<>(view);
+    }
+
     /* loaded from: classes.dex */
-    class ViewPropertyAnimatorListenerApi14 implements ViewPropertyAnimatorListener {
+    static class ViewPropertyAnimatorListenerApi14 implements ViewPropertyAnimatorListener {
         boolean mAnimEndCalled;
         ViewPropertyAnimatorCompat mVpa;
 
@@ -25,17 +30,26 @@ public final class ViewPropertyAnimatorCompat {
         }
 
         @Override // android.support.v4.view.ViewPropertyAnimatorListener
-        public void onAnimationCancel(View view) {
+        public void onAnimationStart(View view) {
+            this.mAnimEndCalled = false;
+            if (this.mVpa.mOldLayerType > -1) {
+                view.setLayerType(2, null);
+            }
+            if (this.mVpa.mStartAction != null) {
+                Runnable runnable = this.mVpa.mStartAction;
+                this.mVpa.mStartAction = null;
+                runnable.run();
+            }
             Object tag = view.getTag(2113929216);
             ViewPropertyAnimatorListener viewPropertyAnimatorListener = tag instanceof ViewPropertyAnimatorListener ? (ViewPropertyAnimatorListener) tag : null;
             if (viewPropertyAnimatorListener != null) {
-                viewPropertyAnimatorListener.onAnimationCancel(view);
+                viewPropertyAnimatorListener.onAnimationStart(view);
             }
         }
 
         @Override // android.support.v4.view.ViewPropertyAnimatorListener
         public void onAnimationEnd(View view) {
-            if (this.mVpa.mOldLayerType >= 0) {
+            if (this.mVpa.mOldLayerType > -1) {
                 view.setLayerType(this.mVpa.mOldLayerType, null);
                 this.mVpa.mOldLayerType = -1;
             }
@@ -55,27 +69,93 @@ public final class ViewPropertyAnimatorCompat {
         }
 
         @Override // android.support.v4.view.ViewPropertyAnimatorListener
-        public void onAnimationStart(View view) {
-            this.mAnimEndCalled = false;
-            if (this.mVpa.mOldLayerType >= 0) {
-                view.setLayerType(2, null);
-            }
-            if (this.mVpa.mStartAction != null) {
-                Runnable runnable = this.mVpa.mStartAction;
-                this.mVpa.mStartAction = null;
-                runnable.run();
-            }
+        public void onAnimationCancel(View view) {
+            ViewPropertyAnimatorListener viewPropertyAnimatorListener;
             Object tag = view.getTag(2113929216);
-            ViewPropertyAnimatorListener viewPropertyAnimatorListener = tag instanceof ViewPropertyAnimatorListener ? (ViewPropertyAnimatorListener) tag : null;
+            if (!(tag instanceof ViewPropertyAnimatorListener)) {
+                viewPropertyAnimatorListener = null;
+            } else {
+                viewPropertyAnimatorListener = (ViewPropertyAnimatorListener) tag;
+            }
             if (viewPropertyAnimatorListener != null) {
-                viewPropertyAnimatorListener.onAnimationStart(view);
+                viewPropertyAnimatorListener.onAnimationCancel(view);
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ViewPropertyAnimatorCompat(View view) {
-        this.mView = new WeakReference<>(view);
+    public ViewPropertyAnimatorCompat setDuration(long j) {
+        View view = this.mView.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+        return this;
+    }
+
+    public ViewPropertyAnimatorCompat alpha(float f) {
+        View view = this.mView.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+        return this;
+    }
+
+    public ViewPropertyAnimatorCompat translationY(float f) {
+        View view = this.mView.get();
+        if (view != null) {
+            view.animate().translationY(f);
+        }
+        return this;
+    }
+
+    public long getDuration() {
+        View view = this.mView.get();
+        if (view != null) {
+            return view.animate().getDuration();
+        }
+        return 0L;
+    }
+
+    public ViewPropertyAnimatorCompat setInterpolator(Interpolator interpolator) {
+        View view = this.mView.get();
+        if (view != null) {
+            view.animate().setInterpolator(interpolator);
+        }
+        return this;
+    }
+
+    public ViewPropertyAnimatorCompat setStartDelay(long j) {
+        View view = this.mView.get();
+        if (view != null) {
+            view.animate().setStartDelay(j);
+        }
+        return this;
+    }
+
+    public void cancel() {
+        View view = this.mView.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public void start() {
+        View view = this.mView.get();
+        if (view != null) {
+            view.animate().start();
+        }
+    }
+
+    public ViewPropertyAnimatorCompat setListener(ViewPropertyAnimatorListener viewPropertyAnimatorListener) {
+        View view = this.mView.get();
+        if (view != null) {
+            if (Build.VERSION.SDK_INT >= 16) {
+                setListenerInternal(view, viewPropertyAnimatorListener);
+            } else {
+                view.setTag(2113929216, viewPropertyAnimatorListener);
+                setListenerInternal(view, new ViewPropertyAnimatorListenerApi14(this));
+            }
+        }
+        return this;
     }
 
     private void setListenerInternal(final View view, final ViewPropertyAnimatorListener viewPropertyAnimatorListener) {
@@ -101,89 +181,19 @@ public final class ViewPropertyAnimatorCompat {
         }
     }
 
-    public ViewPropertyAnimatorCompat alpha(float f) {
-        View view = this.mView.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
-        return this;
-    }
-
-    public void cancel() {
-        View view = this.mView.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public long getDuration() {
-        View view = this.mView.get();
-        if (view != null) {
-            return view.animate().getDuration();
-        }
-        return 0L;
-    }
-
-    public ViewPropertyAnimatorCompat setDuration(long j) {
-        View view = this.mView.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-        return this;
-    }
-
-    public ViewPropertyAnimatorCompat setInterpolator(Interpolator interpolator) {
-        View view = this.mView.get();
-        if (view != null) {
-            view.animate().setInterpolator(interpolator);
-        }
-        return this;
-    }
-
-    public ViewPropertyAnimatorCompat setListener(ViewPropertyAnimatorListener viewPropertyAnimatorListener) {
-        View view = this.mView.get();
-        if (view != null) {
-            if (Build.VERSION.SDK_INT < 16) {
-                view.setTag(2113929216, viewPropertyAnimatorListener);
-                viewPropertyAnimatorListener = new ViewPropertyAnimatorListenerApi14(this);
-            }
-            setListenerInternal(view, viewPropertyAnimatorListener);
-        }
-        return this;
-    }
-
-    public ViewPropertyAnimatorCompat setStartDelay(long j) {
-        View view = this.mView.get();
-        if (view != null) {
-            view.animate().setStartDelay(j);
-        }
-        return this;
-    }
-
     public ViewPropertyAnimatorCompat setUpdateListener(final ViewPropertyAnimatorUpdateListener viewPropertyAnimatorUpdateListener) {
         final View view = this.mView.get();
         if (view != null && Build.VERSION.SDK_INT >= 19) {
-            view.animate().setUpdateListener(viewPropertyAnimatorUpdateListener != null ? new ValueAnimator.AnimatorUpdateListener() { // from class: android.support.v4.view.ViewPropertyAnimatorCompat.2
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    viewPropertyAnimatorUpdateListener.onAnimationUpdate(view);
-                }
-            } : null);
-        }
-        return this;
-    }
-
-    public void start() {
-        View view = this.mView.get();
-        if (view != null) {
-            view.animate().start();
-        }
-    }
-
-    public ViewPropertyAnimatorCompat translationY(float f) {
-        View view = this.mView.get();
-        if (view != null) {
-            view.animate().translationY(f);
+            ValueAnimator.AnimatorUpdateListener animatorUpdateListener = null;
+            if (viewPropertyAnimatorUpdateListener != null) {
+                animatorUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: android.support.v4.view.ViewPropertyAnimatorCompat.2
+                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                    public void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        viewPropertyAnimatorUpdateListener.onAnimationUpdate(view);
+                    }
+                };
+            }
+            view.animate().setUpdateListener(animatorUpdateListener);
         }
         return this;
     }

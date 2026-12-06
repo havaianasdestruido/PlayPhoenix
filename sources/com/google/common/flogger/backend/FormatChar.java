@@ -1,16 +1,16 @@
 package com.google.common.flogger.backend;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public enum FormatChar {
     STRING('s', FormatType.GENERAL, "-#", true),
     BOOLEAN('b', FormatType.BOOLEAN, "-", true),
     CHAR('c', FormatType.CHARACTER, "-", true),
-    DECIMAL('d', FormatType.INTEGRAL, "-0+ ,(", false),
-    OCTAL('o', FormatType.INTEGRAL, "-#0(", false),
-    HEX('x', FormatType.INTEGRAL, "-#0(", true),
-    FLOAT('f', FormatType.FLOAT, "-#0+ ,(", false),
-    EXPONENT('e', FormatType.FLOAT, "-#0+ (", true),
-    GENERAL('g', FormatType.FLOAT, "-0+ ,(", true),
+    DECIMAL('d', FormatType.INTEGRAL, "-0+ ,", false),
+    OCTAL('o', FormatType.INTEGRAL, "-#0", false),
+    HEX('x', FormatType.INTEGRAL, "-#0", true),
+    FLOAT('f', FormatType.FLOAT, "-#0+ ,", false),
+    EXPONENT('e', FormatType.FLOAT, "-#0+ ", true),
+    GENERAL('g', FormatType.FLOAT, "-0+ ,", true),
     EXPONENT_HEX('a', FormatType.FLOAT, "-#0+ ", true);
     
     private static final FormatChar[] MAP = new FormatChar[26];
@@ -26,23 +26,12 @@ public enum FormatChar {
         }
     }
 
-    FormatChar(char c, FormatType formatType, String str, boolean z) {
-        this.formatChar = c;
-        this.type = formatType;
-        this.allowedFlags = FormatOptions.parseValidFlags(str, z);
-        this.defaultFormatString = new StringBuilder(2).append("%").append(c).toString();
+    private static int indexOf(char letter) {
+        return (letter | ' ') - 97;
     }
 
-    private boolean hasUpperCaseVariant() {
-        return (this.allowedFlags & 128) != 0;
-    }
-
-    private static int indexOf(char c) {
-        return (c | ' ') - 97;
-    }
-
-    private static boolean isLowerCase(char c) {
-        return (c & ' ') != 0;
+    private static boolean isLowerCase(char letter) {
+        return (letter & ' ') != 0;
     }
 
     public static FormatChar of(char c) {
@@ -56,20 +45,34 @@ public enum FormatChar {
         return formatChar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAllowedFlags() {
-        return this.allowedFlags;
+    FormatChar(char c, FormatType type, String allowedFlagChars, boolean hasUpperCaseVariant) {
+        this.formatChar = c;
+        this.type = type;
+        this.allowedFlags = FormatOptions.parseValidFlags(allowedFlagChars, hasUpperCaseVariant);
+        StringBuilder sb = new StringBuilder(2);
+        sb.append("%");
+        sb.append(c);
+        this.defaultFormatString = sb.toString();
     }
 
     public char getChar() {
         return this.formatChar;
     }
 
-    public String getDefaultFormatString() {
-        return this.defaultFormatString;
-    }
-
     public FormatType getType() {
         return this.type;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public int getAllowedFlags() {
+        return this.allowedFlags;
+    }
+
+    private boolean hasUpperCaseVariant() {
+        return (this.allowedFlags & 128) != 0;
+    }
+
+    public String getDefaultFormatString() {
+        return this.defaultFormatString;
     }
 }

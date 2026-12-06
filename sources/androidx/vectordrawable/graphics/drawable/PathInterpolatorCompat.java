@@ -27,6 +27,43 @@ public class PathInterpolatorCompat implements Interpolator {
         obtainAttributes.recycle();
     }
 
+    private void parseInterpolatorFromTypeArray(TypedArray typedArray, XmlPullParser xmlPullParser) {
+        if (TypedArrayUtils.hasAttribute(xmlPullParser, "pathData")) {
+            String namedString = TypedArrayUtils.getNamedString(typedArray, xmlPullParser, "pathData", 4);
+            Path createPathFromPathData = PathParser.createPathFromPathData(namedString);
+            if (createPathFromPathData == null) {
+                throw new InflateException("The path is null, which is created from " + namedString);
+            }
+            initPath(createPathFromPathData);
+        } else if (!TypedArrayUtils.hasAttribute(xmlPullParser, "controlX1")) {
+            throw new InflateException("pathInterpolator requires the controlX1 attribute");
+        } else {
+            if (TypedArrayUtils.hasAttribute(xmlPullParser, "controlY1")) {
+                float namedFloat = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "controlX1", 0, 0.0f);
+                float namedFloat2 = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "controlY1", 1, 0.0f);
+                boolean hasAttribute = TypedArrayUtils.hasAttribute(xmlPullParser, "controlX2");
+                if (hasAttribute != TypedArrayUtils.hasAttribute(xmlPullParser, "controlY2")) {
+                    throw new InflateException("pathInterpolator requires both controlX2 and controlY2 for cubic Beziers.");
+                }
+                if (!hasAttribute) {
+                    initQuad(namedFloat, namedFloat2);
+                    return;
+                } else {
+                    initCubic(namedFloat, namedFloat2, TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "controlX2", 2, 0.0f), TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "controlY2", 3, 0.0f));
+                    return;
+                }
+            }
+            throw new InflateException("pathInterpolator requires the controlY1 attribute");
+        }
+    }
+
+    private void initQuad(float f, float f2) {
+        Path path = new Path();
+        path.moveTo(0.0f, 0.0f);
+        path.quadTo(f, f2, 1.0f, 1.0f);
+        initPath(path);
+    }
+
     private void initCubic(float f, float f2, float f3, float f4) {
         Path path = new Path();
         path.moveTo(0.0f, 0.0f);
@@ -53,11 +90,11 @@ public class PathInterpolatorCompat implements Interpolator {
         if (Math.abs(this.mX[0]) <= 1.0E-5d && Math.abs(this.mY[0]) <= 1.0E-5d) {
             int i3 = min - 1;
             if (Math.abs(this.mX[i3] - 1.0f) <= 1.0E-5d && Math.abs(this.mY[i3] - 1.0f) <= 1.0E-5d) {
-                float f = 0.0f;
                 int i4 = 0;
+                float f = 0.0f;
                 while (i < min) {
-                    int i5 = i4 + 1;
                     float[] fArr2 = this.mX;
+                    int i5 = i4 + 1;
                     float f2 = fArr2[i4];
                     if (f2 < f) {
                         throw new IllegalArgumentException("The Path cannot loop back on itself, x :" + f2);
@@ -73,43 +110,17 @@ public class PathInterpolatorCompat implements Interpolator {
                 return;
             }
         }
+        StringBuilder sb = new StringBuilder();
+        sb.append("The Path must start at (0,0) and end at (1,1) start: ");
+        sb.append(this.mX[0]);
+        sb.append(",");
+        sb.append(this.mY[0]);
+        sb.append(" end:");
         int i6 = min - 1;
-        throw new IllegalArgumentException("The Path must start at (0,0) and end at (1,1) start: " + this.mX[0] + "," + this.mY[0] + " end:" + this.mX[i6] + "," + this.mY[i6]);
-    }
-
-    private void initQuad(float f, float f2) {
-        Path path = new Path();
-        path.moveTo(0.0f, 0.0f);
-        path.quadTo(f, f2, 1.0f, 1.0f);
-        initPath(path);
-    }
-
-    private void parseInterpolatorFromTypeArray(TypedArray typedArray, XmlPullParser xmlPullParser) {
-        if (TypedArrayUtils.hasAttribute(xmlPullParser, "pathData")) {
-            String namedString = TypedArrayUtils.getNamedString(typedArray, xmlPullParser, "pathData", 4);
-            Path createPathFromPathData = PathParser.createPathFromPathData(namedString);
-            if (createPathFromPathData == null) {
-                throw new InflateException("The path is null, which is created from " + namedString);
-            }
-            initPath(createPathFromPathData);
-        } else if (!TypedArrayUtils.hasAttribute(xmlPullParser, "controlX1")) {
-            throw new InflateException("pathInterpolator requires the controlX1 attribute");
-        } else {
-            if (!TypedArrayUtils.hasAttribute(xmlPullParser, "controlY1")) {
-                throw new InflateException("pathInterpolator requires the controlY1 attribute");
-            }
-            float namedFloat = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "controlX1", 0, 0.0f);
-            float namedFloat2 = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "controlY1", 1, 0.0f);
-            boolean hasAttribute = TypedArrayUtils.hasAttribute(xmlPullParser, "controlX2");
-            if (hasAttribute != TypedArrayUtils.hasAttribute(xmlPullParser, "controlY2")) {
-                throw new InflateException("pathInterpolator requires both controlX2 and controlY2 for cubic Beziers.");
-            }
-            if (hasAttribute) {
-                initCubic(namedFloat, namedFloat2, TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "controlX2", 2, 0.0f), TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "controlY2", 3, 0.0f));
-            } else {
-                initQuad(namedFloat, namedFloat2);
-            }
-        }
+        sb.append(this.mX[i6]);
+        sb.append(",");
+        sb.append(this.mY[i6]);
+        throw new IllegalArgumentException(sb.toString());
     }
 
     @Override // android.animation.TimeInterpolator
@@ -120,14 +131,14 @@ public class PathInterpolatorCompat implements Interpolator {
         if (f >= 1.0f) {
             return 1.0f;
         }
-        int length = this.mX.length - 1;
         int i = 0;
+        int length = this.mX.length - 1;
         while (length - i > 1) {
             int i2 = (i + length) / 2;
-            if (f >= this.mX[i2]) {
-                i = i2;
-            } else {
+            if (f < this.mX[i2]) {
                 length = i2;
+            } else {
+                i = i2;
             }
         }
         float[] fArr = this.mX;
@@ -135,9 +146,8 @@ public class PathInterpolatorCompat implements Interpolator {
         if (f2 == 0.0f) {
             return this.mY[i];
         }
-        float f3 = fArr[i];
         float[] fArr2 = this.mY;
-        float f4 = fArr2[i];
-        return f4 + (((f - f3) / f2) * (fArr2[length] - f4));
+        float f3 = fArr2[i];
+        return f3 + (((f - fArr[i]) / f2) * (fArr2[length] - f3));
     }
 }

@@ -1,6 +1,6 @@
 package com.google.android.play.utils.config;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PlayG {
     public static final GservicesValue<Long> androidId;
     public static final GservicesValue<String> authTokenType;
@@ -17,12 +17,17 @@ public class PlayG {
     public static final GservicesValue<String> ipCountryOverride;
     public static final GservicesValue<String> loggingId;
     public static GservicesValue<Integer> mainCacheSizeMb;
+    public static final GservicesValue<String> mccMncOverride;
     public static final GservicesValue<Integer> minImageSizeLimitInLRUCacheBytes;
     public static GservicesValue<Integer> overriddenNetworkType;
     public static GservicesValue<Integer> overriddenPredictedNetworkLatencyMicroseconds2G;
     public static GservicesValue<Integer> overriddenPredictedNetworkLatencyMicroseconds3G;
     public static GservicesValue<Integer> overriddenPredictedNetworkLatencyMicroseconds4G;
     public static GservicesValue<Integer> overriddenPredictedNetworkLatencyMicrosecondsWIFI;
+    public static final GservicesValue<Float> percentOfImageSize2G;
+    public static final GservicesValue<Float> percentOfImageSize3G;
+    public static final GservicesValue<Float> percentOfImageSize4G;
+    public static final GservicesValue<Float> percentOfImageSizeWifi;
     public static final GservicesValue<String> playLogServerUrlFormatKey;
     public static final GservicesValue<String> playLogServerUrlFormatValue;
     public static final GservicesValue<String> playLogServerUrlProtoV2Key;
@@ -41,12 +46,13 @@ public class PlayG {
     public static final GservicesValue<Integer> volleyBufferPoolSizeKb;
     public static final GservicesValue<Boolean> webpFifeImagesEnabled;
     public static final String[] GSERVICES_KEY_PREFIXES = {"playcommon"};
-    public static final GservicesValue<String> mccMncOverride = GservicesValue.value("playcommon.mcc_mnc_override", (String) null);
     public static final GservicesValue<String> protoLogUrlRegexp = GservicesValue.value("playcommon.proto_log_url_regexp", ".*");
     public static final GservicesValue<Integer> dfeRequestTimeoutMs = GservicesValue.value("playcommon.dfe_request_timeout_ms", (Integer) 2500);
     public static final GservicesValue<Integer> dfeMaxRetries = GservicesValue.value("playcommon.dfe_max_retries", (Integer) 1);
 
     static {
+        String str = null;
+        mccMncOverride = GservicesValue.value("playcommon.mcc_mnc_override", str);
         Float valueOf = Float.valueOf(1.0f);
         dfeBackoffMultipler = GservicesValue.value("playcommon.dfe_backoff_multiplier", valueOf);
         plusProfileBgTimeoutMs = GservicesValue.value("playcommon.plus_profile_bg_timeout_ms", (Integer) 8000);
@@ -55,7 +61,7 @@ public class PlayG {
         userProfileBgTimeoutMs = GservicesValue.value("playcommon.user_profile_bg_timeout_ms", (Integer) 8000);
         userProfileBgMaxRetries = GservicesValue.value("playcommon.user_profile_bg_max_retries", (Integer) 0);
         userProfileBgBackoffMult = GservicesValue.value("playcommon.user_profile_bg_backoff_mult", valueOf);
-        ipCountryOverride = GservicesValue.value("playcommon.ip_country_override", (String) null);
+        ipCountryOverride = GservicesValue.value("playcommon.ip_country_override", str);
         androidId = GservicesValue.value("android_id", (Long) 0L);
         authTokenType = GservicesValue.value("playcommon.auth_token_type", "androidmarket");
         authTokenTypeOAuth2 = GservicesValue.value("playcommon.auth_token_type_oauth2", "oauth2:https://www.googleapis.com/auth/googleplay");
@@ -76,11 +82,15 @@ public class PlayG {
         overriddenPredictedNetworkLatencyMicroseconds4G = GservicesValue.value("playcommon.overridden_predicted_latency_4g", (Integer) 330427);
         overriddenPredictedNetworkLatencyMicrosecondsWIFI = GservicesValue.value("playcommon.overridden_predicted_latency_wifi", (Integer) 38818);
         webpFifeImagesEnabled = GservicesValue.value("playcommon.webp_fife_images_enabled", (Boolean) true);
+        percentOfImageSizeWifi = GservicesValue.value("playcommon.percent_of_image_size_wifi", valueOf);
+        percentOfImageSize4G = GservicesValue.value("playcommon.percent_of_image_size_4g", Float.valueOf(0.9f));
+        percentOfImageSize3G = GservicesValue.value("playcommon.percent_of_image_size_3g", Float.valueOf(0.75f));
+        percentOfImageSize2G = GservicesValue.value("playcommon.percent_of_image_size_2g", Float.valueOf(0.45f));
         mainCacheSizeMb = GservicesValue.value("playcommon.main_cache_size_mb", (Integer) 1);
         imageCacheSizeMb = GservicesValue.value("playcommon.image_cache_size_mb", (Integer) 4);
         volleyBufferPoolSizeKb = GservicesValue.value("playcommon.volley_buffer_pool_size_kb", (Integer) 256);
-        forceEnabledExperimentIds = GservicesValue.value("playcommon.force_enabled_experiment_ids", (String) null);
-        forceDisabledExperimentIds = GservicesValue.value("playcommon.force_disabled_experiment_ids", (String) null);
+        forceEnabledExperimentIds = GservicesValue.value("playcommon.force_enabled_experiment_ids", str);
+        forceDisabledExperimentIds = GservicesValue.value("playcommon.force_disabled_experiment_ids", str);
         playLogServerUrlFormatKey = GservicesValue.value("playcommon.play_log_server_url_format_key", "format");
         playLogServerUrlFormatValue = GservicesValue.value("playcommon.play_log_server_url_format_value", "raw");
         playLogServerUrlProtoV2Key = GservicesValue.value("playcommon.play_log_server_url_proto_v2_key", "proto_v2");

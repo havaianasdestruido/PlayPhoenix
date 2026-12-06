@@ -3,17 +3,16 @@ package com.google.android.gms.common;
 import android.app.PendingIntent;
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.common.internal.Objects;
-import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
+import com.google.android.gms.common.internal.zzaa;
 
 /* loaded from: classes.dex */
-public final class ConnectionResult extends AbstractSafeParcelable {
+public final class ConnectionResult extends com.google.android.gms.common.internal.safeparcel.zza {
     private final PendingIntent mPendingIntent;
-    private final int mStatusCode;
-    private final String mStatusMessage;
     final int mVersionCode;
-    public static final ConnectionResult RESULT_SUCCESS = new ConnectionResult(0);
-    public static final Parcelable.Creator<ConnectionResult> CREATOR = new ConnectionResultCreator();
+    private final int zzaGj;
+    private final String zzaJP;
+    public static final ConnectionResult zzaJO = new ConnectionResult(0);
+    public static final Parcelable.Creator<ConnectionResult> CREATOR = new zzb();
 
     public ConnectionResult(int i) {
         this(i, null, null);
@@ -22,9 +21,9 @@ public final class ConnectionResult extends AbstractSafeParcelable {
     /* JADX INFO: Access modifiers changed from: package-private */
     public ConnectionResult(int i, int i2, PendingIntent pendingIntent, String str) {
         this.mVersionCode = i;
-        this.mStatusCode = i2;
+        this.zzaGj = i2;
         this.mPendingIntent = pendingIntent;
-        this.mStatusMessage = str;
+        this.zzaJP = str;
     }
 
     public ConnectionResult(int i, PendingIntent pendingIntent) {
@@ -37,64 +36,67 @@ public final class ConnectionResult extends AbstractSafeParcelable {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static String getStatusString(int i) {
-        switch (i) {
-            case -1:
-                return "UNKNOWN";
-            case 0:
-                return "SUCCESS";
-            case 1:
-                return "SERVICE_MISSING";
-            case 2:
-                return "SERVICE_VERSION_UPDATE_REQUIRED";
-            case 3:
-                return "SERVICE_DISABLED";
-            case 4:
-                return "SIGN_IN_REQUIRED";
-            case 5:
-                return "INVALID_ACCOUNT";
-            case 6:
-                return "RESOLUTION_REQUIRED";
-            case 7:
-                return "NETWORK_ERROR";
-            case 8:
-                return "INTERNAL_ERROR";
-            case 9:
-                return "SERVICE_INVALID";
-            case 10:
-                return "DEVELOPER_ERROR";
-            case 11:
-                return "LICENSE_CHECK_FAILED";
-            case 13:
-                return "CANCELED";
-            case 14:
-                return "TIMEOUT";
-            case 15:
-                return "INTERRUPTED";
-            case 16:
-                return "API_UNAVAILABLE";
-            case 17:
-                return "SIGN_IN_FAILED";
-            case 18:
-                return "SERVICE_UPDATING";
-            case 19:
-                return "SERVICE_MISSING_PERMISSION";
-            case 20:
-                return "RESTRICTED_PROFILE";
-            case 21:
-                return "API_VERSION_UPDATE_REQUIRED";
-            case 22:
-                return "RESOLUTION_ACTIVITY_NOT_FOUND";
-            case 23:
-                return "API_DISABLED";
-            case 24:
-                return "API_DISABLED_FOR_CONNECTION";
-            case 99:
-                return "UNFINISHED";
-            case 1500:
-                return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
-            default:
-                return new StringBuilder(31).append("UNKNOWN_ERROR_CODE(").append(i).append(")").toString();
+        if (i != 99) {
+            if (i != 1500) {
+                switch (i) {
+                    case -1:
+                        return "UNKNOWN";
+                    case 0:
+                        return "SUCCESS";
+                    case 1:
+                        return "SERVICE_MISSING";
+                    case 2:
+                        return "SERVICE_VERSION_UPDATE_REQUIRED";
+                    case 3:
+                        return "SERVICE_DISABLED";
+                    case 4:
+                        return "SIGN_IN_REQUIRED";
+                    case 5:
+                        return "INVALID_ACCOUNT";
+                    case 6:
+                        return "RESOLUTION_REQUIRED";
+                    case 7:
+                        return "NETWORK_ERROR";
+                    case 8:
+                        return "INTERNAL_ERROR";
+                    case 9:
+                        return "SERVICE_INVALID";
+                    case 10:
+                        return "DEVELOPER_ERROR";
+                    case 11:
+                        return "LICENSE_CHECK_FAILED";
+                    default:
+                        switch (i) {
+                            case 13:
+                                return "CANCELED";
+                            case 14:
+                                return "TIMEOUT";
+                            case 15:
+                                return "INTERRUPTED";
+                            case 16:
+                                return "API_UNAVAILABLE";
+                            case 17:
+                                return "SIGN_IN_FAILED";
+                            case 18:
+                                return "SERVICE_UPDATING";
+                            case 19:
+                                return "SERVICE_MISSING_PERMISSION";
+                            case 20:
+                                return "RESTRICTED_PROFILE";
+                            case 21:
+                                return "API_VERSION_UPDATE_REQUIRED";
+                            default:
+                                StringBuilder sb = new StringBuilder(31);
+                                sb.append("UNKNOWN_ERROR_CODE(");
+                                sb.append(i);
+                                sb.append(")");
+                                return sb.toString();
+                        }
+                }
+            }
+            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
         }
+        return "UNFINISHED";
     }
 
     public boolean equals(Object obj) {
@@ -103,17 +105,17 @@ public final class ConnectionResult extends AbstractSafeParcelable {
         }
         if (obj instanceof ConnectionResult) {
             ConnectionResult connectionResult = (ConnectionResult) obj;
-            return this.mStatusCode == connectionResult.mStatusCode && Objects.equal(this.mPendingIntent, connectionResult.mPendingIntent) && Objects.equal(this.mStatusMessage, connectionResult.mStatusMessage);
+            return this.zzaGj == connectionResult.zzaGj && zzaa.equal(this.mPendingIntent, connectionResult.mPendingIntent) && zzaa.equal(this.zzaJP, connectionResult.zzaJP);
         }
         return false;
     }
 
     public int getErrorCode() {
-        return this.mStatusCode;
+        return this.zzaGj;
     }
 
     public String getErrorMessage() {
-        return this.mStatusMessage;
+        return this.zzaJP;
     }
 
     public PendingIntent getResolution() {
@@ -121,23 +123,23 @@ public final class ConnectionResult extends AbstractSafeParcelable {
     }
 
     public boolean hasResolution() {
-        return (this.mStatusCode == 0 || this.mPendingIntent == null) ? false : true;
+        return (this.zzaGj == 0 || this.mPendingIntent == null) ? false : true;
     }
 
     public int hashCode() {
-        return Objects.hashCode(Integer.valueOf(this.mStatusCode), this.mPendingIntent, this.mStatusMessage);
+        return zzaa.hashCode(Integer.valueOf(this.zzaGj), this.mPendingIntent, this.zzaJP);
     }
 
     public boolean isSuccess() {
-        return this.mStatusCode == 0;
+        return this.zzaGj == 0;
     }
 
     public String toString() {
-        return Objects.toStringHelper(this).add("statusCode", getStatusString(this.mStatusCode)).add("resolution", this.mPendingIntent).add("message", this.mStatusMessage).toString();
+        return zzaa.zzB(this).zzh("statusCode", getStatusString(this.zzaGj)).zzh("resolution", this.mPendingIntent).zzh("message", this.zzaJP).toString();
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        ConnectionResultCreator.writeToParcel(this, parcel, i);
+        zzb.zza(this, parcel, i);
     }
 }

@@ -15,35 +15,63 @@ class ViewUtilsBase {
     private static Field sViewFlagsField;
     private static boolean sViewFlagsFieldFetched;
 
-    private void fetchSetFrame() {
-        if (sSetFrameFetched) {
-            return;
-        }
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("setFrame", Integer.TYPE, Integer.TYPE, Integer.TYPE, Integer.TYPE);
-            sSetFrameMethod = declaredMethod;
-            declaredMethod.setAccessible(true);
-        } catch (NoSuchMethodException e) {
-            Log.i("ViewUtilsBase", "Failed to retrieve setFrame method", e);
-        }
-        sSetFrameFetched = true;
-    }
-
-    public void clearNonTransitionAlpha(View view) {
-        if (view.getVisibility() == 0) {
-            view.setTag(R$id.save_non_transition_alpha, null);
+    public void setTransitionAlpha(View view, float f) {
+        Float f2 = (Float) view.getTag(R.id.save_non_transition_alpha);
+        if (f2 != null) {
+            view.setAlpha(f2.floatValue() * f);
+        } else {
+            view.setAlpha(f);
         }
     }
 
     public float getTransitionAlpha(View view) {
-        Float f = (Float) view.getTag(R$id.save_non_transition_alpha);
-        float alpha = view.getAlpha();
-        return f != null ? alpha / f.floatValue() : alpha;
+        Float f = (Float) view.getTag(R.id.save_non_transition_alpha);
+        if (f != null) {
+            return view.getAlpha() / f.floatValue();
+        }
+        return view.getAlpha();
     }
 
     public void saveNonTransitionAlpha(View view) {
-        if (view.getTag(R$id.save_non_transition_alpha) == null) {
-            view.setTag(R$id.save_non_transition_alpha, Float.valueOf(view.getAlpha()));
+        if (view.getTag(R.id.save_non_transition_alpha) == null) {
+            view.setTag(R.id.save_non_transition_alpha, Float.valueOf(view.getAlpha()));
+        }
+    }
+
+    public void clearNonTransitionAlpha(View view) {
+        if (view.getVisibility() == 0) {
+            view.setTag(R.id.save_non_transition_alpha, null);
+        }
+    }
+
+    public void transformMatrixToGlobal(View view, Matrix matrix) {
+        ViewParent parent = view.getParent();
+        if (parent instanceof View) {
+            View view2 = (View) parent;
+            transformMatrixToGlobal(view2, matrix);
+            matrix.preTranslate(-view2.getScrollX(), -view2.getScrollY());
+        }
+        matrix.preTranslate(view.getLeft(), view.getTop());
+        Matrix matrix2 = view.getMatrix();
+        if (!matrix2.isIdentity()) {
+            matrix.preConcat(matrix2);
+        }
+    }
+
+    public void transformMatrixToLocal(View view, Matrix matrix) {
+        ViewParent parent = view.getParent();
+        if (parent instanceof View) {
+            View view2 = (View) parent;
+            transformMatrixToLocal(view2, matrix);
+            matrix.postTranslate(view2.getScrollX(), view2.getScrollY());
+        }
+        matrix.postTranslate(-view.getLeft(), -view.getTop());
+        Matrix matrix2 = view.getMatrix();
+        if (!matrix2.isIdentity()) {
+            Matrix matrix3 = new Matrix();
+            if (matrix2.invert(matrix3)) {
+                matrix.postConcat(matrix3);
+            }
         }
     }
 
@@ -57,15 +85,6 @@ class ViewUtilsBase {
             } catch (InvocationTargetException e2) {
                 throw new RuntimeException(e2.getCause());
             }
-        }
-    }
-
-    public void setTransitionAlpha(View view, float f) {
-        Float f2 = (Float) view.getTag(R$id.save_non_transition_alpha);
-        if (f2 != null) {
-            view.setAlpha(f2.floatValue() * f);
-        } else {
-            view.setAlpha(f);
         }
     }
 
@@ -89,36 +108,16 @@ class ViewUtilsBase {
         }
     }
 
-    public void transformMatrixToGlobal(View view, Matrix matrix) {
-        ViewParent parent = view.getParent();
-        if (parent instanceof View) {
-            View view2 = (View) parent;
-            transformMatrixToGlobal(view2, matrix);
-            matrix.preTranslate(-view2.getScrollX(), -view2.getScrollY());
-        }
-        matrix.preTranslate(view.getLeft(), view.getTop());
-        Matrix matrix2 = view.getMatrix();
-        if (matrix2.isIdentity()) {
-            return;
-        }
-        matrix.preConcat(matrix2);
-    }
-
-    public void transformMatrixToLocal(View view, Matrix matrix) {
-        ViewParent parent = view.getParent();
-        if (parent instanceof View) {
-            View view2 = (View) parent;
-            transformMatrixToLocal(view2, matrix);
-            matrix.postTranslate(view2.getScrollX(), view2.getScrollY());
-        }
-        matrix.postTranslate(-view.getLeft(), -view.getTop());
-        Matrix matrix2 = view.getMatrix();
-        if (matrix2.isIdentity()) {
-            return;
-        }
-        Matrix matrix3 = new Matrix();
-        if (matrix2.invert(matrix3)) {
-            matrix.postConcat(matrix3);
+    private void fetchSetFrame() {
+        if (!sSetFrameFetched) {
+            try {
+                Method declaredMethod = View.class.getDeclaredMethod("setFrame", Integer.TYPE, Integer.TYPE, Integer.TYPE, Integer.TYPE);
+                sSetFrameMethod = declaredMethod;
+                declaredMethod.setAccessible(true);
+            } catch (NoSuchMethodException e) {
+                Log.i("ViewUtilsBase", "Failed to retrieve setFrame method", e);
+            }
+            sSetFrameFetched = true;
         }
     }
 }

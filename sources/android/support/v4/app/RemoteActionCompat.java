@@ -16,6 +16,15 @@ public final class RemoteActionCompat implements VersionedParcelable {
     public boolean mShouldShowIcon;
     public CharSequence mTitle;
 
+    public RemoteActionCompat(IconCompat iconCompat, CharSequence charSequence, CharSequence charSequence2, PendingIntent pendingIntent) {
+        this.mIcon = (IconCompat) Preconditions.checkNotNull(iconCompat);
+        this.mTitle = (CharSequence) Preconditions.checkNotNull(charSequence);
+        this.mContentDescription = (CharSequence) Preconditions.checkNotNull(charSequence2);
+        this.mActionIntent = (PendingIntent) Preconditions.checkNotNull(pendingIntent);
+        this.mEnabled = true;
+        this.mShouldShowIcon = true;
+    }
+
     public RemoteActionCompat() {
     }
 
@@ -29,15 +38,6 @@ public final class RemoteActionCompat implements VersionedParcelable {
         this.mShouldShowIcon = remoteActionCompat.mShouldShowIcon;
     }
 
-    public RemoteActionCompat(IconCompat iconCompat, CharSequence charSequence, CharSequence charSequence2, PendingIntent pendingIntent) {
-        this.mIcon = (IconCompat) Preconditions.checkNotNull(iconCompat);
-        this.mTitle = (CharSequence) Preconditions.checkNotNull(charSequence);
-        this.mContentDescription = (CharSequence) Preconditions.checkNotNull(charSequence2);
-        this.mActionIntent = (PendingIntent) Preconditions.checkNotNull(pendingIntent);
-        this.mEnabled = true;
-        this.mShouldShowIcon = true;
-    }
-
     public static RemoteActionCompat createFromRemoteAction(RemoteAction remoteAction) {
         Preconditions.checkNotNull(remoteAction);
         RemoteActionCompat remoteActionCompat = new RemoteActionCompat(IconCompat.createFromIcon(remoteAction.getIcon()), remoteAction.getTitle(), remoteAction.getContentDescription(), remoteAction.getActionIntent());
@@ -48,12 +48,20 @@ public final class RemoteActionCompat implements VersionedParcelable {
         return remoteActionCompat;
     }
 
-    public PendingIntent getActionIntent() {
-        return this.mActionIntent;
+    public void setEnabled(boolean z) {
+        this.mEnabled = z;
     }
 
-    public CharSequence getContentDescription() {
-        return this.mContentDescription;
+    public boolean isEnabled() {
+        return this.mEnabled;
+    }
+
+    public void setShouldShowIcon(boolean z) {
+        this.mShouldShowIcon = z;
+    }
+
+    public boolean shouldShowIcon() {
+        return this.mShouldShowIcon;
     }
 
     public IconCompat getIcon() {
@@ -64,20 +72,12 @@ public final class RemoteActionCompat implements VersionedParcelable {
         return this.mTitle;
     }
 
-    public boolean isEnabled() {
-        return this.mEnabled;
+    public CharSequence getContentDescription() {
+        return this.mContentDescription;
     }
 
-    public void setEnabled(boolean z) {
-        this.mEnabled = z;
-    }
-
-    public void setShouldShowIcon(boolean z) {
-        this.mShouldShowIcon = z;
-    }
-
-    public boolean shouldShowIcon() {
-        return this.mShouldShowIcon;
+    public PendingIntent getActionIntent() {
+        return this.mActionIntent;
     }
 
     public RemoteAction toRemoteAction() {

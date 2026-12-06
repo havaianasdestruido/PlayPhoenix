@@ -18,6 +18,11 @@ public class FitWindowsLinearLayout extends LinearLayout implements FitWindowsVi
         super(context, attributeSet);
     }
 
+    @Override // android.support.v7.widget.FitWindowsViewGroup
+    public void setOnFitSystemWindowsListener(FitWindowsViewGroup.OnFitSystemWindowsListener onFitSystemWindowsListener) {
+        this.mListener = onFitSystemWindowsListener;
+    }
+
     @Override // android.view.View
     protected boolean fitSystemWindows(Rect rect) {
         FitWindowsViewGroup.OnFitSystemWindowsListener onFitSystemWindowsListener = this.mListener;
@@ -25,10 +30,5 @@ public class FitWindowsLinearLayout extends LinearLayout implements FitWindowsVi
             onFitSystemWindowsListener.onFitSystemWindows(rect);
         }
         return super.fitSystemWindows(rect);
-    }
-
-    @Override // android.support.v7.widget.FitWindowsViewGroup
-    public void setOnFitSystemWindowsListener(FitWindowsViewGroup.OnFitSystemWindowsListener onFitSystemWindowsListener) {
-        this.mListener = onFitSystemWindowsListener;
     }
 }

@@ -6,11 +6,10 @@ import android.graphics.PorterDuffColorFilter;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
-import com.google.android.play.R$color;
-import com.google.android.play.R$string;
+import com.google.android.play.R;
 import com.google.android.play.drawer.PlayDrawerArrowDrawable;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PlaySearchNavigationButton extends ImageView implements PlaySearchListener {
     private PlayDrawerArrowDrawable mArrowOrBurgerDrawable;
     private int mBurgerMenuOpenDescriptionResId;
@@ -23,40 +22,20 @@ public class PlaySearchNavigationButton extends ImageView implements PlaySearchL
         this(context, null);
     }
 
-    public PlaySearchNavigationButton(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
+    public PlaySearchNavigationButton(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
     }
 
-    public PlaySearchNavigationButton(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
+    public PlaySearchNavigationButton(Context context, AttributeSet attrs, int defStyle) {
+        super(context, attrs, defStyle);
         this.mIdleModeDrawerIconState = 0;
         PlayDrawerArrowDrawable playDrawerArrowDrawable = new PlayDrawerArrowDrawable(context);
         this.mArrowOrBurgerDrawable = playDrawerArrowDrawable;
         setArrowOrBurgerDrawableColorFilter(playDrawerArrowDrawable);
     }
 
-    private void setMode(int i) {
-        if (this.mCurrentMode == i) {
-            if (this.mIdleModeDrawerIconState == 1) {
-                updateContentDescription(i, false);
-                return;
-            }
-            return;
-        }
-        this.mArrowOrBurgerDrawable.setState(i, 2);
-        updateContentDescription(i, false);
-        this.mCurrentMode = i;
-    }
-
-    private void updateContentDescription(int i, boolean z) {
-        int i2;
-        if (i == 0) {
-            i2 = z ? R$string.play_drawer_close : this.mBurgerMenuOpenDescriptionResId;
-        } else {
-            PlaySearchController playSearchController = this.mController;
-            i2 = (playSearchController == null || playSearchController.getMode() != 1) ? R$string.play_accessibility_search_plate_back_button : R$string.play_accessibility_search_plate_navigate_up_button;
-        }
-        setContentDescription(getContext().getText(i2));
+    protected void setArrowOrBurgerDrawableColorFilter(PlayDrawerArrowDrawable arrowOrBurgerDrawable) {
+        arrowOrBurgerDrawable.setColorFilter(new PorterDuffColorFilter(getResources().getColor(R.color.play_search_plate_navigation_button_color), PorterDuff.Mode.SRC_IN));
     }
 
     @Override // android.view.View
@@ -64,7 +43,7 @@ public class PlaySearchNavigationButton extends ImageView implements PlaySearchL
         super.onFinishInflate();
         setImageDrawable(this.mArrowOrBurgerDrawable);
         this.mArrowOrBurgerDrawable.setState(0, 0);
-        this.mBurgerMenuOpenDescriptionResId = R$string.play_drawer_open;
+        this.mBurgerMenuOpenDescriptionResId = R.string.play_drawer_open;
         setOnClickListener(new View.OnClickListener() { // from class: com.google.android.play.search.PlaySearchNavigationButton.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
@@ -80,46 +59,6 @@ public class PlaySearchNavigationButton extends ImageView implements PlaySearchL
         updateContentDescription(0, false);
     }
 
-    @Override // com.google.android.play.search.PlaySearchListener
-    public void onModeChanged(int i) {
-        if (i == 1) {
-            setMode(this.mIdleModeDrawerIconState);
-        } else if (i == 3 || i == 2) {
-            setMode(1);
-        }
-    }
-
-    @Override // com.google.android.play.search.PlaySearchListener
-    public void onQueryChanged(String str, boolean z) {
-    }
-
-    @Override // com.google.android.play.search.PlaySearchListener
-    public void onSearch(String str) {
-    }
-
-    @Override // com.google.android.play.search.PlaySearchListener
-    public void onSuggestionClicked(PlaySearchSuggestionModel playSearchSuggestionModel) {
-    }
-
-    @Override // com.google.android.play.search.PlaySearchListener
-    public boolean onSuggestionLongClicked(PlaySearchSuggestionModel playSearchSuggestionModel) {
-        return false;
-    }
-
-    protected void setArrowOrBurgerDrawableColorFilter(PlayDrawerArrowDrawable playDrawerArrowDrawable) {
-        playDrawerArrowDrawable.setColorFilter(new PorterDuffColorFilter(getResources().getColor(R$color.play_search_plate_navigation_button_color), PorterDuff.Mode.SRC_IN));
-    }
-
-    public void setBurgerMenuOpenDescription(int i) {
-        this.mBurgerMenuOpenDescriptionResId = i;
-        updateContentDescription(this.mCurrentMode, this.mNavDrawerOpen);
-    }
-
-    public void setIdleModeDrawerIconState(int i) {
-        this.mIdleModeDrawerIconState = i;
-        setMode(i);
-    }
-
     public void setPlaySearchController(PlaySearchController playSearchController) {
         PlaySearchController playSearchController2 = this.mController;
         if (playSearchController2 != null) {
@@ -127,5 +66,73 @@ public class PlaySearchNavigationButton extends ImageView implements PlaySearchL
         }
         this.mController = playSearchController;
         playSearchController.addPlaySearchListener(this);
+    }
+
+    public void setIdleModeDrawerIconState(int idleState) {
+        this.mIdleModeDrawerIconState = idleState;
+        setMode(idleState);
+    }
+
+    @Override // com.google.android.play.search.PlaySearchListener
+    public void onModeChanged(int searchMode) {
+        if (searchMode == 1) {
+            setMode(this.mIdleModeDrawerIconState);
+        } else if (searchMode == 3 || searchMode == 2) {
+            setMode(1);
+        }
+    }
+
+    public void setBurgerMenuOpenDescription(int descriptionResId) {
+        this.mBurgerMenuOpenDescriptionResId = descriptionResId;
+        updateContentDescription(this.mCurrentMode, this.mNavDrawerOpen);
+    }
+
+    private void updateContentDescription(int mode, boolean navDrawerOpen) {
+        int i;
+        if (mode == 0) {
+            if (navDrawerOpen) {
+                i = R.string.play_drawer_close;
+            } else {
+                i = this.mBurgerMenuOpenDescriptionResId;
+            }
+        } else {
+            PlaySearchController playSearchController = this.mController;
+            if (playSearchController != null && playSearchController.getMode() == 1) {
+                i = R.string.play_accessibility_search_plate_navigate_up_button;
+            } else {
+                i = R.string.play_accessibility_search_plate_back_button;
+            }
+        }
+        setContentDescription(getContext().getText(i));
+    }
+
+    @Override // com.google.android.play.search.PlaySearchListener
+    public void onQueryChanged(String query, boolean canUpdateSuggestions) {
+    }
+
+    @Override // com.google.android.play.search.PlaySearchListener
+    public void onSuggestionClicked(PlaySearchSuggestionModel model) {
+    }
+
+    @Override // com.google.android.play.search.PlaySearchListener
+    public boolean onSuggestionLongClicked(PlaySearchSuggestionModel model) {
+        return false;
+    }
+
+    @Override // com.google.android.play.search.PlaySearchListener
+    public void onSearch(String query) {
+    }
+
+    private void setMode(int mode) {
+        if (this.mCurrentMode == mode) {
+            if (this.mIdleModeDrawerIconState == 1) {
+                updateContentDescription(mode, false);
+                return;
+            }
+            return;
+        }
+        this.mArrowOrBurgerDrawable.setState(mode, 2);
+        updateContentDescription(mode, false);
+        this.mCurrentMode = mode;
     }
 }

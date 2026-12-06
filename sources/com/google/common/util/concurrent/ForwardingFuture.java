@@ -1,32 +1,20 @@
 package com.google.common.util.concurrent;
 
 import com.google.common.collect.ForwardingObject;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class ForwardingFuture<V> extends ForwardingObject implements Future<V> {
-    @Override // java.util.concurrent.Future
-    public boolean cancel(boolean z) {
-        return delegate().cancel(z);
-    }
-
+    /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.common.collect.ForwardingObject
-    protected /* bridge */ /* synthetic */ Object delegate() {
-        throw null;
-    }
-
-    @Override // com.google.common.collect.ForwardingObject
-    protected abstract Future<? extends V> delegate();
+    public abstract Future<? extends V> delegate();
 
     @Override // java.util.concurrent.Future
-    public V get() {
-        return delegate().get();
-    }
-
-    @Override // java.util.concurrent.Future
-    public V get(long j, TimeUnit timeUnit) {
-        return delegate().get(j, timeUnit);
+    public boolean cancel(boolean mayInterruptIfRunning) {
+        return delegate().cancel(mayInterruptIfRunning);
     }
 
     @Override // java.util.concurrent.Future
@@ -37,5 +25,15 @@ public abstract class ForwardingFuture<V> extends ForwardingObject implements Fu
     @Override // java.util.concurrent.Future
     public boolean isDone() {
         return delegate().isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public V get() throws InterruptedException, ExecutionException {
+        return delegate().get();
+    }
+
+    @Override // java.util.concurrent.Future
+    public V get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
+        return delegate().get(timeout, unit);
     }
 }

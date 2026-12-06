@@ -13,7 +13,10 @@ public class CommonStatusCodes {
             case 11:
             case 12:
             default:
-                return new StringBuilder(32).append("unknown status code: ").append(i).toString();
+                StringBuilder sb = new StringBuilder(32);
+                sb.append("unknown status code: ");
+                sb.append(i);
+                return sb.toString();
             case 2:
                 return "SERVICE_VERSION_UPDATE_REQUIRED";
             case 3:
@@ -42,14 +45,6 @@ public class CommonStatusCodes {
                 return "API_NOT_CONNECTED";
             case 18:
                 return "DEAD_CLIENT";
-            case 19:
-                return "REMOTE_EXCEPTION";
-            case 20:
-                return "CONNECTION_SUSPENDED_DURING_CALL";
-            case 21:
-                return "RECONNECTION_TIMED_OUT_DURING_UPDATE";
-            case 22:
-                return "RECONNECTION_TIMED_OUT";
         }
     }
 }

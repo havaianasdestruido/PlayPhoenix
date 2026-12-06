@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class ExtensionRegistryLite {
     private static volatile ExtensionRegistryLite emptyRegistry;
     private static volatile ExtensionRegistryLite generatedRegistry;
@@ -14,45 +14,17 @@ public class ExtensionRegistryLite {
     private static boolean doFullRuntimeInheritanceCheck = true;
     static final ExtensionRegistryLite EMPTY_REGISTRY_LITE = new ExtensionRegistryLite(true);
 
-    /* loaded from: classes.dex */
-    final class ObjectIntPair {
-        private final int number;
-        private final Object object;
-
-        ObjectIntPair(Object obj, int i) {
-            this.object = obj;
-            this.number = i;
-        }
-
-        public boolean equals(Object obj) {
-            if (obj instanceof ObjectIntPair) {
-                ObjectIntPair objectIntPair = (ObjectIntPair) obj;
-                return this.object == objectIntPair.object && this.number == objectIntPair.number;
-            }
-            return false;
-        }
-
-        public int hashCode() {
-            return (System.identityHashCode(this.object) * 65535) + this.number;
-        }
-    }
-
-    ExtensionRegistryLite() {
-        this.extensionsByNumber = new HashMap();
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ExtensionRegistryLite(boolean z) {
-        this.extensionsByNumber = Collections.emptyMap();
-    }
-
     public static ExtensionRegistryLite getEmptyRegistry() {
         ExtensionRegistryLite extensionRegistryLite = emptyRegistry;
         if (extensionRegistryLite == null) {
             synchronized (ExtensionRegistryLite.class) {
                 extensionRegistryLite = emptyRegistry;
                 if (extensionRegistryLite == null) {
-                    extensionRegistryLite = doFullRuntimeInheritanceCheck ? ExtensionRegistryFactory.createEmpty() : EMPTY_REGISTRY_LITE;
+                    if (doFullRuntimeInheritanceCheck) {
+                        extensionRegistryLite = ExtensionRegistryFactory.createEmpty();
+                    } else {
+                        extensionRegistryLite = EMPTY_REGISTRY_LITE;
+                    }
                     emptyRegistry = extensionRegistryLite;
                 }
             }
@@ -62,18 +34,20 @@ public class ExtensionRegistryLite {
 
     public static ExtensionRegistryLite getGeneratedRegistry() {
         ExtensionRegistryLite extensionRegistryLite = generatedRegistry;
-        if (extensionRegistryLite != null) {
-            return extensionRegistryLite;
-        }
-        synchronized (ExtensionRegistryLite.class) {
-            ExtensionRegistryLite extensionRegistryLite2 = generatedRegistry;
-            if (extensionRegistryLite2 != null) {
-                return extensionRegistryLite2;
+        if (extensionRegistryLite == null) {
+            synchronized (ExtensionRegistryLite.class) {
+                extensionRegistryLite = generatedRegistry;
+                if (extensionRegistryLite == null) {
+                    if (doFullRuntimeInheritanceCheck) {
+                        extensionRegistryLite = ExtensionRegistryFactory.loadGeneratedRegistry();
+                    } else {
+                        extensionRegistryLite = loadGeneratedRegistry();
+                    }
+                    generatedRegistry = extensionRegistryLite;
+                }
             }
-            ExtensionRegistryLite loadGeneratedRegistry = doFullRuntimeInheritanceCheck ? ExtensionRegistryFactory.loadGeneratedRegistry() : loadGeneratedRegistry();
-            generatedRegistry = loadGeneratedRegistry;
-            return loadGeneratedRegistry;
         }
+        return extensionRegistryLite;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -81,7 +55,39 @@ public class ExtensionRegistryLite {
         return GeneratedExtensionRegistryLoader.load(ExtensionRegistryLite.class);
     }
 
-    public <ContainingType extends MessageLite> GeneratedMessageLite.GeneratedExtension<ContainingType, ?> findLiteExtensionByNumber(ContainingType containingtype, int i) {
-        return (GeneratedMessageLite.GeneratedExtension<ContainingType, ?>) this.extensionsByNumber.get(new ObjectIntPair(containingtype, i));
+    public <ContainingType extends MessageLite> GeneratedMessageLite.GeneratedExtension<ContainingType, ?> findLiteExtensionByNumber(final ContainingType containingTypeDefaultInstance, final int fieldNumber) {
+        return (GeneratedMessageLite.GeneratedExtension<ContainingType, ?>) this.extensionsByNumber.get(new ObjectIntPair(containingTypeDefaultInstance, fieldNumber));
+    }
+
+    ExtensionRegistryLite() {
+        this.extensionsByNumber = new HashMap();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public ExtensionRegistryLite(boolean empty) {
+        this.extensionsByNumber = Collections.emptyMap();
+    }
+
+    /* loaded from: classes2.dex */
+    private static final class ObjectIntPair {
+        private final int number;
+        private final Object object;
+
+        ObjectIntPair(final Object object, final int number) {
+            this.object = object;
+            this.number = number;
+        }
+
+        public int hashCode() {
+            return (System.identityHashCode(this.object) * 65535) + this.number;
+        }
+
+        public boolean equals(final Object obj) {
+            if (obj instanceof ObjectIntPair) {
+                ObjectIntPair objectIntPair = (ObjectIntPair) obj;
+                return this.object == objectIntPair.object && this.number == objectIntPair.number;
+            }
+            return false;
+        }
     }
 }

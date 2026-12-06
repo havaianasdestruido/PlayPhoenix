@@ -7,7 +7,7 @@ import android.os.Build;
 import android.support.v7.graphics.drawable.DrawerArrowDrawable;
 import com.google.android.play.utils.BakedBezierInterpolator;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PlayDrawerArrowDrawable extends DrawerArrowDrawable {
     protected static final boolean SUPPORTS_ANIMATIONS;
     private ValueAnimator mDrawerArrowAnimator;
@@ -20,61 +20,57 @@ public class PlayDrawerArrowDrawable extends DrawerArrowDrawable {
         super(context);
     }
 
-    @Override // android.support.v7.graphics.drawable.DrawerArrowDrawable, android.graphics.drawable.Drawable
-    public void setAlpha(int i) {
-        super.setAlpha(i);
-        invalidateSelf();
-    }
-
-    public void setPosition(float f) {
-        boolean z;
-        if (f != 1.0f) {
-            z = f == 0.0f ? false : false;
-            setProgress(f);
-        }
-        z = true;
-        setVerticalMirror(z);
-        setProgress(f);
-    }
-
-    public void setState(int i, int i2) {
+    public void setState(int state, int switchType) {
+        long j;
         if (!SUPPORTS_ANIMATIONS) {
-            setPosition(i != 0 ? 1.0f : 0.0f);
-            return;
-        }
-        switch (i2) {
-            case 0:
-                setPosition(i != 0 ? 1.0f : 0.0f);
-                return;
-            case 1:
-                setPosition(i != 0 ? 1.0f : 0.0f);
-                ObjectAnimator duration = ObjectAnimator.ofInt(this, "alpha", 0, 255).setDuration(400L);
-                duration.setInterpolator(BakedBezierInterpolator.INSTANCE);
-                duration.start();
-                return;
-            case 2:
-                ValueAnimator valueAnimator = this.mDrawerArrowAnimator;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
+            setPosition(state != 0 ? 1.0f : 0.0f);
+        } else if (switchType == 0) {
+            setPosition(state != 0 ? 1.0f : 0.0f);
+        } else if (switchType == 1) {
+            setPosition(state != 0 ? 1.0f : 0.0f);
+            ObjectAnimator duration = ObjectAnimator.ofInt(this, "alpha", 0, 255).setDuration(400L);
+            duration.setInterpolator(BakedBezierInterpolator.INSTANCE);
+            duration.start();
+        } else if (switchType == 2) {
+            ValueAnimator valueAnimator = this.mDrawerArrowAnimator;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            float progress = getProgress();
+            float[] fArr = new float[2];
+            fArr[0] = progress;
+            fArr[1] = state != 0 ? 1.0f : 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
+            this.mDrawerArrowAnimator = ofFloat;
+            if (state != 0) {
+                j = (1.0f - progress) * 350.0f;
+            } else {
+                j = progress * 350.0f;
+            }
+            ofFloat.setDuration(j);
+            this.mDrawerArrowAnimator.setInterpolator(BakedBezierInterpolator.INSTANCE);
+            this.mDrawerArrowAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.play.drawer.PlayDrawerArrowDrawable.1
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public void onAnimationUpdate(ValueAnimator animation) {
+                    PlayDrawerArrowDrawable.this.setPosition(((Float) animation.getAnimatedValue()).floatValue());
                 }
-                float progress = getProgress();
-                float[] fArr = new float[2];
-                fArr[0] = progress;
-                fArr[1] = i != 0 ? 1.0f : 0.0f;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
-                this.mDrawerArrowAnimator = ofFloat;
-                ofFloat.setDuration(i == 0 ? progress * 350.0f : (1.0f - progress) * 350.0f);
-                this.mDrawerArrowAnimator.setInterpolator(BakedBezierInterpolator.INSTANCE);
-                this.mDrawerArrowAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.play.drawer.PlayDrawerArrowDrawable.1
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                    public void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                        PlayDrawerArrowDrawable.this.setPosition(((Float) valueAnimator2.getAnimatedValue()).floatValue());
-                    }
-                });
-                this.mDrawerArrowAnimator.start();
-                return;
-            default:
-                return;
+            });
+            this.mDrawerArrowAnimator.start();
         }
+    }
+
+    public void setPosition(float position) {
+        if (position == 1.0f) {
+            setVerticalMirror(true);
+        } else if (position == 0.0f) {
+            setVerticalMirror(false);
+        }
+        setProgress(position);
+    }
+
+    @Override // android.support.v7.graphics.drawable.DrawerArrowDrawable, android.graphics.drawable.Drawable
+    public void setAlpha(int alpha) {
+        super.setAlpha(alpha);
+        invalidateSelf();
     }
 }

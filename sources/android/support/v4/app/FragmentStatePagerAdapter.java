@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import androidx.viewpager.widget.PagerAdapter;
 import java.util.ArrayList;
 
-@Deprecated
 /* loaded from: classes.dex */
 public abstract class FragmentStatePagerAdapter extends PagerAdapter {
     public static final int BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT = 1;
@@ -21,10 +20,11 @@ public abstract class FragmentStatePagerAdapter extends PagerAdapter {
     private final int mBehavior;
     private FragmentTransaction mCurTransaction;
     private Fragment mCurrentPrimaryItem;
-    private boolean mExecutingFinishUpdate;
     private final FragmentManager mFragmentManager;
     private ArrayList<Fragment> mFragments;
     private ArrayList<Fragment.SavedState> mSavedState;
+
+    public abstract Fragment getItem(int i);
 
     @Deprecated
     public FragmentStatePagerAdapter(FragmentManager fragmentManager) {
@@ -41,6 +41,42 @@ public abstract class FragmentStatePagerAdapter extends PagerAdapter {
     }
 
     @Override // androidx.viewpager.widget.PagerAdapter
+    public void startUpdate(ViewGroup viewGroup) {
+        if (viewGroup.getId() == -1) {
+            throw new IllegalStateException("ViewPager with adapter " + this + " requires a view id");
+        }
+    }
+
+    @Override // androidx.viewpager.widget.PagerAdapter
+    public Object instantiateItem(ViewGroup viewGroup, int i) {
+        Fragment.SavedState savedState;
+        Fragment fragment;
+        if (this.mFragments.size() > i && (fragment = this.mFragments.get(i)) != null) {
+            return fragment;
+        }
+        if (this.mCurTransaction == null) {
+            this.mCurTransaction = this.mFragmentManager.beginTransaction();
+        }
+        Fragment item = getItem(i);
+        if (this.mSavedState.size() > i && (savedState = this.mSavedState.get(i)) != null) {
+            item.setInitialSavedState(savedState);
+        }
+        while (this.mFragments.size() <= i) {
+            this.mFragments.add(null);
+        }
+        item.setMenuVisibility(DEBUG);
+        if (this.mBehavior == 0) {
+            item.setUserVisibleHint(DEBUG);
+        }
+        this.mFragments.set(i, item);
+        this.mCurTransaction.add(viewGroup.getId(), item);
+        if (this.mBehavior == 1) {
+            this.mCurTransaction.setMaxLifecycle(item, Lifecycle.State.STARTED);
+        }
+        return item;
+    }
+
+    @Override // androidx.viewpager.widget.PagerAdapter
     public void destroyItem(ViewGroup viewGroup, int i, Object obj) {
         Fragment fragment = (Fragment) obj;
         if (this.mCurTransaction == null) {
@@ -52,8 +88,34 @@ public abstract class FragmentStatePagerAdapter extends PagerAdapter {
         this.mSavedState.set(i, fragment.isAdded() ? this.mFragmentManager.saveFragmentInstanceState(fragment) : null);
         this.mFragments.set(i, null);
         this.mCurTransaction.remove(fragment);
-        if (fragment.equals(this.mCurrentPrimaryItem)) {
-            this.mCurrentPrimaryItem = null;
+    }
+
+    @Override // androidx.viewpager.widget.PagerAdapter
+    public void setPrimaryItem(ViewGroup viewGroup, int i, Object obj) {
+        Fragment fragment = (Fragment) obj;
+        Fragment fragment2 = this.mCurrentPrimaryItem;
+        if (fragment != fragment2) {
+            if (fragment2 != null) {
+                fragment2.setMenuVisibility(DEBUG);
+                if (this.mBehavior != 1) {
+                    this.mCurrentPrimaryItem.setUserVisibleHint(DEBUG);
+                } else {
+                    if (this.mCurTransaction == null) {
+                        this.mCurTransaction = this.mFragmentManager.beginTransaction();
+                    }
+                    this.mCurTransaction.setMaxLifecycle(this.mCurrentPrimaryItem, Lifecycle.State.STARTED);
+                }
+            }
+            fragment.setMenuVisibility(true);
+            if (this.mBehavior == 1) {
+                if (this.mCurTransaction == null) {
+                    this.mCurTransaction = this.mFragmentManager.beginTransaction();
+                }
+                this.mCurTransaction.setMaxLifecycle(fragment, Lifecycle.State.RESUMED);
+            } else {
+                fragment.setUserVisibleHint(true);
+            }
+            this.mCurrentPrimaryItem = fragment;
         }
     }
 
@@ -61,47 +123,9 @@ public abstract class FragmentStatePagerAdapter extends PagerAdapter {
     public void finishUpdate(ViewGroup viewGroup) {
         FragmentTransaction fragmentTransaction = this.mCurTransaction;
         if (fragmentTransaction != null) {
-            if (!this.mExecutingFinishUpdate) {
-                try {
-                    this.mExecutingFinishUpdate = true;
-                    fragmentTransaction.commitNowAllowingStateLoss();
-                } finally {
-                    this.mExecutingFinishUpdate = DEBUG;
-                }
-            }
+            fragmentTransaction.commitNowAllowingStateLoss();
             this.mCurTransaction = null;
         }
-    }
-
-    public abstract Fragment getItem(int i);
-
-    @Override // androidx.viewpager.widget.PagerAdapter
-    public Object instantiateItem(ViewGroup viewGroup, int i) {
-        Fragment.SavedState savedState;
-        Fragment fragment;
-        if (this.mFragments.size() <= i || (fragment = this.mFragments.get(i)) == null) {
-            if (this.mCurTransaction == null) {
-                this.mCurTransaction = this.mFragmentManager.beginTransaction();
-            }
-            Fragment item = getItem(i);
-            if (this.mSavedState.size() > i && (savedState = this.mSavedState.get(i)) != null) {
-                item.setInitialSavedState(savedState);
-            }
-            while (this.mFragments.size() <= i) {
-                this.mFragments.add(null);
-            }
-            item.setMenuVisibility(DEBUG);
-            if (this.mBehavior == 0) {
-                item.setUserVisibleHint(DEBUG);
-            }
-            this.mFragments.set(i, item);
-            this.mCurTransaction.add(viewGroup.getId(), item);
-            if (this.mBehavior == 1) {
-                this.mCurTransaction.setMaxLifecycle(item, Lifecycle.State.STARTED);
-            }
-            return item;
-        }
-        return fragment;
     }
 
     @Override // androidx.viewpager.widget.PagerAdapter
@@ -110,6 +134,29 @@ public abstract class FragmentStatePagerAdapter extends PagerAdapter {
             return true;
         }
         return DEBUG;
+    }
+
+    @Override // androidx.viewpager.widget.PagerAdapter
+    public Parcelable saveState() {
+        Bundle bundle;
+        if (this.mSavedState.size() <= 0) {
+            bundle = null;
+        } else {
+            bundle = new Bundle();
+            Fragment.SavedState[] savedStateArr = new Fragment.SavedState[this.mSavedState.size()];
+            this.mSavedState.toArray(savedStateArr);
+            bundle.putParcelableArray("states", savedStateArr);
+        }
+        for (int i = 0; i < this.mFragments.size(); i++) {
+            Fragment fragment = this.mFragments.get(i);
+            if (fragment != null && fragment.isAdded()) {
+                if (bundle == null) {
+                    bundle = new Bundle();
+                }
+                this.mFragmentManager.putFragment(bundle, "f" + i, fragment);
+            }
+        }
+        return bundle;
     }
 
     @Override // androidx.viewpager.widget.PagerAdapter
@@ -140,65 +187,6 @@ public abstract class FragmentStatePagerAdapter extends PagerAdapter {
                     }
                 }
             }
-        }
-    }
-
-    @Override // androidx.viewpager.widget.PagerAdapter
-    public Parcelable saveState() {
-        Bundle bundle;
-        if (this.mSavedState.size() > 0) {
-            bundle = new Bundle();
-            Fragment.SavedState[] savedStateArr = new Fragment.SavedState[this.mSavedState.size()];
-            this.mSavedState.toArray(savedStateArr);
-            bundle.putParcelableArray("states", savedStateArr);
-        } else {
-            bundle = null;
-        }
-        for (int i = 0; i < this.mFragments.size(); i++) {
-            Fragment fragment = this.mFragments.get(i);
-            if (fragment != null && fragment.isAdded()) {
-                if (bundle == null) {
-                    bundle = new Bundle();
-                }
-                this.mFragmentManager.putFragment(bundle, "f" + i, fragment);
-            }
-        }
-        return bundle;
-    }
-
-    @Override // androidx.viewpager.widget.PagerAdapter
-    public void setPrimaryItem(ViewGroup viewGroup, int i, Object obj) {
-        Fragment fragment = (Fragment) obj;
-        Fragment fragment2 = this.mCurrentPrimaryItem;
-        if (fragment != fragment2) {
-            if (fragment2 != null) {
-                fragment2.setMenuVisibility(DEBUG);
-                if (this.mBehavior == 1) {
-                    if (this.mCurTransaction == null) {
-                        this.mCurTransaction = this.mFragmentManager.beginTransaction();
-                    }
-                    this.mCurTransaction.setMaxLifecycle(this.mCurrentPrimaryItem, Lifecycle.State.STARTED);
-                } else {
-                    this.mCurrentPrimaryItem.setUserVisibleHint(DEBUG);
-                }
-            }
-            fragment.setMenuVisibility(true);
-            if (this.mBehavior == 1) {
-                if (this.mCurTransaction == null) {
-                    this.mCurTransaction = this.mFragmentManager.beginTransaction();
-                }
-                this.mCurTransaction.setMaxLifecycle(fragment, Lifecycle.State.RESUMED);
-            } else {
-                fragment.setUserVisibleHint(true);
-            }
-            this.mCurrentPrimaryItem = fragment;
-        }
-    }
-
-    @Override // androidx.viewpager.widget.PagerAdapter
-    public void startUpdate(ViewGroup viewGroup) {
-        if (viewGroup.getId() == -1) {
-            throw new IllegalStateException("ViewPager with adapter " + this + " requires a view id");
         }
     }
 }

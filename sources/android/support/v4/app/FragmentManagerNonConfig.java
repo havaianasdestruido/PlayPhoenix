@@ -18,9 +18,12 @@ public class FragmentManagerNonConfig {
         this.mViewModelStores = map2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Map<String, FragmentManagerNonConfig> getChildNonConfigs() {
-        return this.mChildNonConfigs;
+    boolean isRetaining(Fragment fragment) {
+        Collection<Fragment> collection = this.mFragments;
+        if (collection == null) {
+            return false;
+        }
+        return collection.contains(fragment);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -29,15 +32,12 @@ public class FragmentManagerNonConfig {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public Map<String, ViewModelStore> getViewModelStores() {
-        return this.mViewModelStores;
+    public Map<String, FragmentManagerNonConfig> getChildNonConfigs() {
+        return this.mChildNonConfigs;
     }
 
-    boolean isRetaining(Fragment fragment) {
-        Collection<Fragment> collection = this.mFragments;
-        if (collection == null) {
-            return false;
-        }
-        return collection.contains(fragment);
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public Map<String, ViewModelStore> getViewModelStores() {
+        return this.mViewModelStores;
     }
 }

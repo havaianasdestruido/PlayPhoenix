@@ -6,56 +6,20 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import java.util.ArrayList;
+import java.util.Iterator;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class PlaySearchVoiceController extends BroadcastReceiver {
     private static final Intent sVoiceIntent = new Intent("android.speech.action.RECOGNIZE_SPEECH");
     private final PlaySearchController mController;
     private boolean mRegistered;
 
-    public PlaySearchVoiceController(PlaySearchController playSearchController) {
-        this.mController = playSearchController;
-    }
-
     public static boolean canPerformVoiceSearch(Context context) {
         return context.getPackageManager().queryIntentActivities(sVoiceIntent, 0).size() > 0;
     }
 
-    private void register(Context context) {
-        if (this.mRegistered) {
-            return;
-        }
-        context.registerReceiver(this, new IntentFilter("com.google.android.play.search.VOICE_SEARCH_RESULT"));
-        this.mRegistered = true;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void cancelPendingVoiceSearch(Context context) {
-        if (this.mRegistered) {
-            context.unregisterReceiver(this);
-            this.mRegistered = false;
-        }
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public void onReceive(Context context, Intent intent) {
-        ArrayList<String> stringArrayListExtra = intent.getStringArrayListExtra("android.speech.extra.RESULTS");
-        if (stringArrayListExtra != null) {
-            int size = stringArrayListExtra.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    break;
-                }
-                String str = stringArrayListExtra.get(i);
-                i++;
-                if (str != null) {
-                    this.mController.setQuery(str);
-                    break;
-                }
-            }
-        }
-        cancelPendingVoiceSearch(context);
+    public PlaySearchVoiceController(PlaySearchController controller) {
+        this.mController = controller;
     }
 
     public void requestVoiceSearch(Context context) {
@@ -67,5 +31,39 @@ public final class PlaySearchVoiceController extends BroadcastReceiver {
         intent2.putExtra("android.speech.extra.RESULTS_PENDINGINTENT", broadcast);
         register(context);
         context.startActivity(intent2);
+    }
+
+    private void register(Context context) {
+        if (!this.mRegistered) {
+            context.registerReceiver(this, new IntentFilter("com.google.android.play.search.VOICE_SEARCH_RESULT"));
+            this.mRegistered = true;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void cancelPendingVoiceSearch(Context context) {
+        if (this.mRegistered) {
+            context.unregisterReceiver(this);
+            this.mRegistered = false;
+        }
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public void onReceive(Context context, Intent data) {
+        ArrayList<String> stringArrayListExtra = data.getStringArrayListExtra("android.speech.extra.RESULTS");
+        if (stringArrayListExtra != null) {
+            Iterator<String> it = stringArrayListExtra.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                }
+                String next = it.next();
+                if (next != null) {
+                    this.mController.setQuery(next);
+                    break;
+                }
+            }
+        }
+        cancelPendingVoiceSearch(context);
     }
 }

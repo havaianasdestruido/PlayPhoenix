@@ -15,7 +15,7 @@ class TintResources extends ResourcesWrapper {
     }
 
     @Override // android.support.v7.widget.ResourcesWrapper, android.content.res.Resources
-    public Drawable getDrawable(int i) {
+    public Drawable getDrawable(int i) throws Resources.NotFoundException {
         Drawable drawable = super.getDrawable(i);
         Context context = this.mContextRef.get();
         if (drawable != null && context != null) {

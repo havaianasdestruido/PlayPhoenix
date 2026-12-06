@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="subsCancellationReasons">
+        <item>Je veux économiser de l&apos;argent</item>
+        <item>Je n&apos;arrive pas à trouver de la musique qui me plaît</item>
+        <item>Je ne trouve pas les fonctionnalités que je recherche</item>
+        <item>J&apos;éprouve des problèmes techniques</item>
+        <item>La version gratuite est suffisante</item>
+        <item>Je fais partie d&apos;un abonnement familial</item>
+        <item>Je préfère utiliser une autre application de musique</item>
+        <item>J&apos;ai acheté l&apos;abonnement par erreur</item>
+        <item>Autre</item>
+    </array>
+</resources>

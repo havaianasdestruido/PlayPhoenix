@@ -2,18 +2,28 @@ package com.google.common.util.concurrent;
 
 import com.google.common.base.Preconditions;
 import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class ForwardingListenableFuture<V> extends ForwardingFuture<V> implements ListenableFuture<V> {
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.google.common.util.concurrent.ForwardingFuture, com.google.common.collect.ForwardingObject
+    public abstract ListenableFuture<? extends V> delegate();
 
-    /* loaded from: classes.dex */
-    public abstract class SimpleForwardingListenableFuture<V> extends ForwardingListenableFuture<V> {
+    protected ForwardingListenableFuture() {
+    }
+
+    @Override // com.google.common.util.concurrent.ListenableFuture
+    public void addListener(Runnable listener, Executor exec) {
+        delegate().addListener(listener, exec);
+    }
+
+    /* loaded from: classes2.dex */
+    public static abstract class SimpleForwardingListenableFuture<V> extends ForwardingListenableFuture<V> {
         private final ListenableFuture<V> delegate;
 
         /* JADX INFO: Access modifiers changed from: protected */
-        public SimpleForwardingListenableFuture(ListenableFuture<V> listenableFuture) {
-            this.delegate = (ListenableFuture) Preconditions.checkNotNull(listenableFuture);
+        public SimpleForwardingListenableFuture(ListenableFuture<V> delegate) {
+            this.delegate = (ListenableFuture) Preconditions.checkNotNull(delegate);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
@@ -21,21 +31,5 @@ public abstract class ForwardingListenableFuture<V> extends ForwardingFuture<V> 
         public final ListenableFuture<V> delegate() {
             return this.delegate;
         }
-    }
-
-    protected ForwardingListenableFuture() {
-    }
-
-    @Override // com.google.common.util.concurrent.ListenableFuture
-    public void addListener(Runnable runnable, Executor executor) {
-        delegate().addListener(runnable, executor);
-    }
-
-    @Override // com.google.common.util.concurrent.ForwardingFuture, com.google.common.collect.ForwardingObject
-    protected abstract ListenableFuture<? extends V> delegate();
-
-    @Override // com.google.common.util.concurrent.ForwardingFuture, com.google.common.collect.ForwardingObject
-    protected /* bridge */ /* synthetic */ Future delegate() {
-        throw null;
     }
 }

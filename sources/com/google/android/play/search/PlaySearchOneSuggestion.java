@@ -9,13 +9,11 @@ import android.util.AttributeSet;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import com.google.android.play.R$drawable;
-import com.google.android.play.R$id;
-import com.google.android.play.R$style;
+import com.google.android.play.R;
 import com.google.android.play.image.BitmapLoader;
 import com.google.android.play.image.FifeImageView;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PlaySearchOneSuggestion extends RelativeLayout {
     private Drawable mDefaultIconDrawable;
     private FifeImageView mIcon;
@@ -27,61 +25,65 @@ public class PlaySearchOneSuggestion extends RelativeLayout {
         this(context, null);
     }
 
-    public PlaySearchOneSuggestion(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
+    public PlaySearchOneSuggestion(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
     }
 
-    public PlaySearchOneSuggestion(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
+    public PlaySearchOneSuggestion(Context context, AttributeSet attrs, int defStyle) {
+        super(context, attrs, defStyle);
         this.mSuggestionFormatter = new LevenshteinSuggestionFormatter(context);
-    }
-
-    protected void bindIcon(final PlaySearchSuggestionModel playSearchSuggestionModel, BitmapLoader bitmapLoader, final FifeImageView fifeImageView, Drawable drawable) {
-        if (playSearchSuggestionModel.defaultIconDrawable != null) {
-            drawable = playSearchSuggestionModel.defaultIconDrawable;
-        }
-        fifeImageView.clearImage();
-        fifeImageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        fifeImageView.setBackgroundDrawable(null);
-        fifeImageView.setDefaultDrawable(drawable);
-        if (playSearchSuggestionModel.iconUrl != null) {
-            Uri parse = Uri.parse(playSearchSuggestionModel.iconUrl);
-            if ("android.resource".equals(parse.getScheme())) {
-                fifeImageView.setImageURI(parse);
-                return;
-            } else if (bitmapLoader != null) {
-                fifeImageView.setOnLoadedListener(new FifeImageView.OnLoadedListener(this) { // from class: com.google.android.play.search.PlaySearchOneSuggestion.1
-                    @Override // com.google.android.play.image.FifeImageView.OnLoadedListener
-                    public void onLoaded(FifeImageView fifeImageView2, Bitmap bitmap) {
-                        fifeImageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                        fifeImageView.setBackgroundDrawable(playSearchSuggestionModel.iconBackgroundDrawable);
-                    }
-                });
-                fifeImageView.setImage(playSearchSuggestionModel.iconUrl, playSearchSuggestionModel.iconUrlSupportsFifeOptions, bitmapLoader);
-                return;
-            }
-        }
-        fifeImageView.setOnLoadedListener(null);
-        fifeImageView.setImageDrawable(drawable);
-    }
-
-    public void bindSuggestion(PlaySearchSuggestionModel playSearchSuggestionModel, BitmapLoader bitmapLoader, String str) {
-        this.mSuggestText.setText(this.mSuggestionFormatter.formatSuggestion(str, playSearchSuggestionModel.displayText, R$style.PlaySearchSuggestionText_Query, R$style.PlaySearchSuggestionText_Suggested));
-        if (TextUtils.isEmpty(playSearchSuggestionModel.subText)) {
-            this.mSuggestSubText.setVisibility(8);
-        } else {
-            this.mSuggestSubText.setVisibility(0);
-            this.mSuggestSubText.setText(playSearchSuggestionModel.subText);
-        }
-        bindIcon(playSearchSuggestionModel, bitmapLoader, this.mIcon, this.mDefaultIconDrawable);
     }
 
     @Override // android.view.View
     public void onFinishInflate() {
         super.onFinishInflate();
-        this.mIcon = (FifeImageView) findViewById(R$id.icon);
-        this.mSuggestText = (TextView) findViewById(R$id.suggest_text);
-        this.mSuggestSubText = (TextView) findViewById(R$id.suggest_subtext);
-        this.mDefaultIconDrawable = getContext().getResources().getDrawable(R$drawable.ic_search);
+        this.mIcon = (FifeImageView) findViewById(R.id.icon);
+        this.mSuggestText = (TextView) findViewById(R.id.suggest_text);
+        this.mSuggestSubText = (TextView) findViewById(R.id.suggest_subtext);
+        this.mDefaultIconDrawable = getContext().getResources().getDrawable(R.drawable.ic_search);
+    }
+
+    public void bindSuggestion(final PlaySearchSuggestionModel model, BitmapLoader bitmapLoader, String query) {
+        this.mSuggestText.setText(this.mSuggestionFormatter.formatSuggestion(query, model.displayText, R.style.PlaySearchSuggestionText_Query, R.style.PlaySearchSuggestionText_Suggested));
+        if (TextUtils.isEmpty(model.subText)) {
+            this.mSuggestSubText.setVisibility(8);
+        } else {
+            this.mSuggestSubText.setVisibility(0);
+            this.mSuggestSubText.setText(model.subText);
+        }
+        bindIcon(model, bitmapLoader, this.mIcon, this.mDefaultIconDrawable);
+    }
+
+    protected void bindIcon(final PlaySearchSuggestionModel model, BitmapLoader bitmapLoader, final FifeImageView icon, Drawable fallbackDefaultIconDrawable) {
+        if (model.defaultIconDrawable != null) {
+            fallbackDefaultIconDrawable = model.defaultIconDrawable;
+        }
+        icon.clearImage();
+        icon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        icon.setBackgroundDrawable(null);
+        icon.setDefaultDrawable(fallbackDefaultIconDrawable);
+        if (model.iconUrl != null) {
+            Uri parse = Uri.parse(model.iconUrl);
+            if ("android.resource".equals(parse.getScheme())) {
+                icon.setImageURI(parse);
+                return;
+            } else if (bitmapLoader != null) {
+                icon.setOnLoadedListener(new FifeImageView.OnLoadedListener(this) { // from class: com.google.android.play.search.PlaySearchOneSuggestion.1
+                    @Override // com.google.android.play.image.FifeImageView.OnLoadedListener
+                    public void onLoaded(FifeImageView imageView, Bitmap bitmap) {
+                        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        icon.setBackgroundDrawable(model.iconBackgroundDrawable);
+                    }
+
+                    @Override // com.google.android.play.image.FifeImageView.OnLoadedListener
+                    public void onLoadedAndFadedIn(FifeImageView imageView) {
+                    }
+                });
+                icon.setImage(model.iconUrl, model.iconUrlSupportsFifeOptions, bitmapLoader);
+                return;
+            }
+        }
+        icon.setOnLoadedListener(null);
+        icon.setImageDrawable(fallbackDefaultIconDrawable);
     }
 }

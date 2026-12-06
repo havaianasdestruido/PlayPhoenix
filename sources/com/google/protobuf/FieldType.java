@@ -2,7 +2,7 @@ package com.google.protobuf;
 
 import java.lang.reflect.Type;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public enum FieldType {
     DOUBLE(0, Collection.SCALAR, JavaType.DOUBLE),
     FLOAT(1, Collection.SCALAR, JavaType.FLOAT),
@@ -64,9 +64,37 @@ public enum FieldType {
     private final JavaType javaType;
     private final boolean primitiveScalar;
 
+    static {
+        FieldType[] values = values();
+        VALUES = new FieldType[values.length];
+        for (FieldType fieldType : values) {
+            VALUES[fieldType.id] = fieldType;
+        }
+    }
+
+    FieldType(int id, Collection collection, JavaType javaType) {
+        int i;
+        this.id = id;
+        this.collection = collection;
+        this.javaType = javaType;
+        int i2 = AnonymousClass1.$SwitchMap$com$google$protobuf$FieldType$Collection[collection.ordinal()];
+        if (i2 == 1) {
+            this.elementType = javaType.getBoxedType();
+        } else if (i2 == 2) {
+            this.elementType = javaType.getBoxedType();
+        } else {
+            this.elementType = null;
+        }
+        boolean z = false;
+        if (collection == Collection.SCALAR && (i = AnonymousClass1.$SwitchMap$com$google$protobuf$JavaType[javaType.ordinal()]) != 1 && i != 2 && i != 3) {
+            z = true;
+        }
+        this.primitiveScalar = z;
+    }
+
     /* renamed from: com.google.protobuf.FieldType$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    /* synthetic */ class AnonymousClass1 {
+    /* loaded from: classes2.dex */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$FieldType$Collection;
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$JavaType;
 
@@ -102,62 +130,6 @@ public enum FieldType {
         }
     }
 
-    /* loaded from: classes.dex */
-    enum Collection {
-        SCALAR(false),
-        VECTOR(true),
-        PACKED_VECTOR(true),
-        MAP(false);
-        
-        private final boolean isList;
-
-        Collection(boolean z) {
-            this.isList = z;
-        }
-
-        public boolean isList() {
-            return this.isList;
-        }
-    }
-
-    static {
-        FieldType[] values = values();
-        VALUES = new FieldType[values.length];
-        for (FieldType fieldType : values) {
-            VALUES[fieldType.id] = fieldType;
-        }
-    }
-
-    FieldType(int i, Collection collection, JavaType javaType) {
-        Class<?> boxedType;
-        this.id = i;
-        this.collection = collection;
-        this.javaType = javaType;
-        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$FieldType$Collection[collection.ordinal()]) {
-            case 1:
-            case 2:
-                boxedType = javaType.getBoxedType();
-                break;
-            default:
-                boxedType = null;
-                break;
-        }
-        this.elementType = boxedType;
-        boolean z = false;
-        if (collection == Collection.SCALAR) {
-            switch (AnonymousClass1.$SwitchMap$com$google$protobuf$JavaType[javaType.ordinal()]) {
-                case 1:
-                case 2:
-                case 3:
-                    break;
-                default:
-                    z = true;
-                    break;
-            }
-        }
-        this.primitiveScalar = z;
-    }
-
     public int id() {
         return this.id;
     }
@@ -168,5 +140,23 @@ public enum FieldType {
 
     public boolean isMap() {
         return this.collection == Collection.MAP;
+    }
+
+    /* loaded from: classes2.dex */
+    enum Collection {
+        SCALAR(false),
+        VECTOR(true),
+        PACKED_VECTOR(true),
+        MAP(false);
+        
+        private final boolean isList;
+
+        Collection(boolean isList) {
+            this.isList = isList;
+        }
+
+        public boolean isList() {
+            return this.isList;
+        }
     }
 }

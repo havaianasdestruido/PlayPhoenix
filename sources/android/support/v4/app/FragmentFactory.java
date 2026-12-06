@@ -1,12 +1,22 @@
 package android.support.v4.app;
 
 import android.support.v4.app.Fragment;
-import androidx.collection.SimpleArrayMap;
+import android.support.v4.util.SimpleArrayMap;
 import java.lang.reflect.InvocationTargetException;
 
 /* loaded from: classes.dex */
 public class FragmentFactory {
-    private static final SimpleArrayMap<ClassLoader, SimpleArrayMap<String, Class<?>>> sClassCacheMap = new SimpleArrayMap<>();
+    private static final SimpleArrayMap<String, Class<?>> sClassMap = new SimpleArrayMap<>();
+
+    private static Class<?> loadClass(ClassLoader classLoader, String str) throws ClassNotFoundException {
+        Class<?> cls = sClassMap.get(str);
+        if (cls == null) {
+            Class<?> cls2 = Class.forName(str, false, classLoader);
+            sClassMap.put(str, cls2);
+            return cls2;
+        }
+        return cls;
+    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static boolean isFragmentClass(ClassLoader classLoader, String str) {
@@ -15,22 +25,6 @@ public class FragmentFactory {
         } catch (ClassNotFoundException e) {
             return false;
         }
-    }
-
-    private static Class<?> loadClass(ClassLoader classLoader, String str) {
-        SimpleArrayMap<ClassLoader, SimpleArrayMap<String, Class<?>>> simpleArrayMap = sClassCacheMap;
-        SimpleArrayMap<String, Class<?>> simpleArrayMap2 = simpleArrayMap.get(classLoader);
-        if (simpleArrayMap2 == null) {
-            simpleArrayMap2 = new SimpleArrayMap<>();
-            simpleArrayMap.put(classLoader, simpleArrayMap2);
-        }
-        Class<?> cls = simpleArrayMap2.get(str);
-        if (cls == null) {
-            Class<?> cls2 = Class.forName(str, false, classLoader);
-            simpleArrayMap2.put(str, cls2);
-            return cls2;
-        }
-        return cls;
     }
 
     public static Class<? extends Fragment> loadFragmentClass(ClassLoader classLoader, String str) {

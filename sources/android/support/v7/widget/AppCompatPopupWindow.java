@@ -3,7 +3,7 @@ package android.support.v7.widget;
 import android.content.Context;
 import android.os.Build;
 import android.support.v4.widget.PopupWindowCompat;
-import android.support.v7.appcompat.R$styleable;
+import android.support.v7.appcompat.R;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.PopupWindow;
@@ -23,20 +23,12 @@ class AppCompatPopupWindow extends PopupWindow {
     }
 
     private void init(Context context, AttributeSet attributeSet, int i, int i2) {
-        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(context, attributeSet, R$styleable.PopupWindow, i, i2);
-        if (obtainStyledAttributes.hasValue(R$styleable.PopupWindow_overlapAnchor)) {
-            setSupportOverlapAnchor(obtainStyledAttributes.getBoolean(R$styleable.PopupWindow_overlapAnchor, false));
+        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(context, attributeSet, R.styleable.PopupWindow, i, i2);
+        if (obtainStyledAttributes.hasValue(R.styleable.PopupWindow_overlapAnchor)) {
+            setSupportOverlapAnchor(obtainStyledAttributes.getBoolean(R.styleable.PopupWindow_overlapAnchor, false));
         }
-        setBackgroundDrawable(obtainStyledAttributes.getDrawable(R$styleable.PopupWindow_android_popupBackground));
+        setBackgroundDrawable(obtainStyledAttributes.getDrawable(R.styleable.PopupWindow_android_popupBackground));
         obtainStyledAttributes.recycle();
-    }
-
-    private void setSupportOverlapAnchor(boolean z) {
-        if (COMPAT_OVERLAP_ANCHOR) {
-            this.mOverlapAnchor = z;
-        } else {
-            PopupWindowCompat.setOverlapAnchor(this, z);
-        }
     }
 
     @Override // android.widget.PopupWindow
@@ -57,9 +49,20 @@ class AppCompatPopupWindow extends PopupWindow {
 
     @Override // android.widget.PopupWindow
     public void update(View view, int i, int i2, int i3, int i4) {
+        int i5;
         if (COMPAT_OVERLAP_ANCHOR && this.mOverlapAnchor) {
-            i2 -= view.getHeight();
+            i5 = i2 - view.getHeight();
+        } else {
+            i5 = i2;
         }
-        super.update(view, i, i2, i3, i4);
+        super.update(view, i, i5, i3, i4);
+    }
+
+    private void setSupportOverlapAnchor(boolean z) {
+        if (COMPAT_OVERLAP_ANCHOR) {
+            this.mOverlapAnchor = z;
+        } else {
+            PopupWindowCompat.setOverlapAnchor(this, z);
+        }
     }
 }

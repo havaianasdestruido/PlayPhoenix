@@ -2,45 +2,28 @@ package com.google.protobuf;
 
 import java.io.IOException;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class InvalidProtocolBufferException extends IOException {
     private MessageLite unfinishedMessage;
 
-    /* loaded from: classes.dex */
-    public class InvalidWireTypeException extends InvalidProtocolBufferException {
-        public InvalidWireTypeException(String str) {
-            super(str);
-        }
-    }
-
-    public InvalidProtocolBufferException(String str) {
-        super(str);
+    public InvalidProtocolBufferException(final String description) {
+        super(description);
         this.unfinishedMessage = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static InvalidProtocolBufferException invalidEndTag() {
-        return new InvalidProtocolBufferException("Protocol message end-group tag did not match expected tag.");
+    public InvalidProtocolBufferException(IOException e) {
+        super(e.getMessage(), e);
+        this.unfinishedMessage = null;
+    }
+
+    public InvalidProtocolBufferException setUnfinishedMessage(MessageLite unfinishedMessage) {
+        this.unfinishedMessage = unfinishedMessage;
+        return this;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static InvalidProtocolBufferException invalidTag() {
-        return new InvalidProtocolBufferException("Protocol message contained an invalid tag (zero).");
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static InvalidProtocolBufferException invalidUtf8() {
-        return new InvalidProtocolBufferException("Protocol message had invalid UTF-8.");
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static InvalidWireTypeException invalidWireType() {
-        return new InvalidWireTypeException("Protocol message tag had invalid wire type.");
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static InvalidProtocolBufferException malformedVarint() {
-        return new InvalidProtocolBufferException("CodedInputStream encountered a malformed varint.");
+    public static InvalidProtocolBufferException truncatedMessage() {
+        return new InvalidProtocolBufferException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -49,8 +32,30 @@ public class InvalidProtocolBufferException extends IOException {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static InvalidProtocolBufferException parseFailure() {
-        return new InvalidProtocolBufferException("Failed to parse the message.");
+    public static InvalidProtocolBufferException malformedVarint() {
+        return new InvalidProtocolBufferException("CodedInputStream encountered a malformed varint.");
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static InvalidProtocolBufferException invalidTag() {
+        return new InvalidProtocolBufferException("Protocol message contained an invalid tag (zero).");
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static InvalidProtocolBufferException invalidEndTag() {
+        return new InvalidProtocolBufferException("Protocol message end-group tag did not match expected tag.");
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static InvalidWireTypeException invalidWireType() {
+        return new InvalidWireTypeException("Protocol message tag had invalid wire type.");
+    }
+
+    /* loaded from: classes2.dex */
+    public static class InvalidWireTypeException extends InvalidProtocolBufferException {
+        public InvalidWireTypeException(String description) {
+            super(description);
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -64,12 +69,12 @@ public class InvalidProtocolBufferException extends IOException {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static InvalidProtocolBufferException truncatedMessage() {
-        return new InvalidProtocolBufferException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    public static InvalidProtocolBufferException parseFailure() {
+        return new InvalidProtocolBufferException("Failed to parse the message.");
     }
 
-    public InvalidProtocolBufferException setUnfinishedMessage(MessageLite messageLite) {
-        this.unfinishedMessage = messageLite;
-        return this;
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static InvalidProtocolBufferException invalidUtf8() {
+        return new InvalidProtocolBufferException("Protocol message had invalid UTF-8.");
     }
 }

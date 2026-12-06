@@ -6,6 +6,7 @@ import android.support.v4.view.ViewPropertyAnimatorListenerAdapter;
 import android.view.View;
 import android.view.animation.Interpolator;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /* loaded from: classes.dex */
 public class ViewPropertyAnimatorCompatSet {
@@ -16,18 +17,6 @@ public class ViewPropertyAnimatorCompatSet {
     private final ViewPropertyAnimatorListenerAdapter mProxyListener = new ViewPropertyAnimatorListenerAdapter() { // from class: android.support.v7.view.ViewPropertyAnimatorCompatSet.1
         private boolean mProxyStarted = false;
         private int mProxyEndCount = 0;
-
-        @Override // android.support.v4.view.ViewPropertyAnimatorListenerAdapter, android.support.v4.view.ViewPropertyAnimatorListener
-        public void onAnimationEnd(View view) {
-            int i = this.mProxyEndCount + 1;
-            this.mProxyEndCount = i;
-            if (i == ViewPropertyAnimatorCompatSet.this.mAnimators.size()) {
-                if (ViewPropertyAnimatorCompatSet.this.mListener != null) {
-                    ViewPropertyAnimatorCompatSet.this.mListener.onAnimationEnd(null);
-                }
-                onEnd();
-            }
-        }
 
         @Override // android.support.v4.view.ViewPropertyAnimatorListenerAdapter, android.support.v4.view.ViewPropertyAnimatorListener
         public void onAnimationStart(View view) {
@@ -45,23 +34,20 @@ public class ViewPropertyAnimatorCompatSet {
             this.mProxyStarted = false;
             ViewPropertyAnimatorCompatSet.this.onAnimationsEnded();
         }
+
+        @Override // android.support.v4.view.ViewPropertyAnimatorListenerAdapter, android.support.v4.view.ViewPropertyAnimatorListener
+        public void onAnimationEnd(View view) {
+            int i = this.mProxyEndCount + 1;
+            this.mProxyEndCount = i;
+            if (i == ViewPropertyAnimatorCompatSet.this.mAnimators.size()) {
+                if (ViewPropertyAnimatorCompatSet.this.mListener != null) {
+                    ViewPropertyAnimatorCompatSet.this.mListener.onAnimationEnd(null);
+                }
+                onEnd();
+            }
+        }
     };
     final ArrayList<ViewPropertyAnimatorCompat> mAnimators = new ArrayList<>();
-
-    public void cancel() {
-        if (this.mIsStarted) {
-            ArrayList<ViewPropertyAnimatorCompat> arrayList = this.mAnimators;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                arrayList.get(i).cancel();
-            }
-            this.mIsStarted = false;
-        }
-    }
-
-    void onAnimationsEnded() {
-        this.mIsStarted = false;
-    }
 
     public ViewPropertyAnimatorCompatSet play(ViewPropertyAnimatorCompat viewPropertyAnimatorCompat) {
         if (!this.mIsStarted) {
@@ -75,6 +61,44 @@ public class ViewPropertyAnimatorCompatSet {
         viewPropertyAnimatorCompat2.setStartDelay(viewPropertyAnimatorCompat.getDuration());
         this.mAnimators.add(viewPropertyAnimatorCompat2);
         return this;
+    }
+
+    public void start() {
+        if (this.mIsStarted) {
+            return;
+        }
+        Iterator<ViewPropertyAnimatorCompat> it = this.mAnimators.iterator();
+        while (it.hasNext()) {
+            ViewPropertyAnimatorCompat next = it.next();
+            long j = this.mDuration;
+            if (j >= 0) {
+                next.setDuration(j);
+            }
+            Interpolator interpolator = this.mInterpolator;
+            if (interpolator != null) {
+                next.setInterpolator(interpolator);
+            }
+            if (this.mListener != null) {
+                next.setListener(this.mProxyListener);
+            }
+            next.start();
+        }
+        this.mIsStarted = true;
+    }
+
+    void onAnimationsEnded() {
+        this.mIsStarted = false;
+    }
+
+    public void cancel() {
+        if (!this.mIsStarted) {
+            return;
+        }
+        Iterator<ViewPropertyAnimatorCompat> it = this.mAnimators.iterator();
+        while (it.hasNext()) {
+            it.next().cancel();
+        }
+        this.mIsStarted = false;
     }
 
     public ViewPropertyAnimatorCompatSet setDuration(long j) {
@@ -96,29 +120,5 @@ public class ViewPropertyAnimatorCompatSet {
             this.mListener = viewPropertyAnimatorListener;
         }
         return this;
-    }
-
-    public void start() {
-        if (this.mIsStarted) {
-            return;
-        }
-        ArrayList<ViewPropertyAnimatorCompat> arrayList = this.mAnimators;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ViewPropertyAnimatorCompat viewPropertyAnimatorCompat = arrayList.get(i);
-            long j = this.mDuration;
-            if (j >= 0) {
-                viewPropertyAnimatorCompat.setDuration(j);
-            }
-            Interpolator interpolator = this.mInterpolator;
-            if (interpolator != null) {
-                viewPropertyAnimatorCompat.setInterpolator(interpolator);
-            }
-            if (this.mListener != null) {
-                viewPropertyAnimatorCompat.setListener(this.mProxyListener);
-            }
-            viewPropertyAnimatorCompat.start();
-        }
-        this.mIsStarted = true;
     }
 }

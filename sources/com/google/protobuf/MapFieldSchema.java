@@ -3,21 +3,21 @@ package com.google.protobuf;
 import com.google.protobuf.MapEntryLite;
 import java.util.Map;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 interface MapFieldSchema {
-    Map<?, ?> forMapData(Object obj);
+    Map<?, ?> forMapData(Object mapField);
 
-    MapEntryLite.Metadata<?, ?> forMapMetadata(Object obj);
+    MapEntryLite.Metadata<?, ?> forMapMetadata(Object mapDefaultEntry);
 
-    Map<?, ?> forMutableMapData(Object obj);
+    Map<?, ?> forMutableMapData(Object mapField);
 
-    int getSerializedSize(int i, Object obj, Object obj2);
+    int getSerializedSize(int fieldNumber, Object mapField, Object mapDefaultEntry);
 
-    boolean isImmutable(Object obj);
+    boolean isImmutable(Object mapField);
 
-    Object mergeFrom(Object obj, Object obj2);
+    Object mergeFrom(Object destMapField, Object srcMapField);
 
-    Object newMapField(Object obj);
+    Object newMapField(Object mapDefaultEntry);
 
-    Object toImmutable(Object obj);
+    Object toImmutable(Object mapField);
 }

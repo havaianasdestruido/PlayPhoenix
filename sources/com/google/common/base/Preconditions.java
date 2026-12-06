@@ -1,119 +1,158 @@
 package com.google.common.base;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class Preconditions {
-    private static String badElementIndex(int i, int i2, String str) {
-        if (i < 0) {
-            return Strings.lenientFormat("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return Strings.lenientFormat("%s (%s) must be less than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        throw new IllegalArgumentException(new StringBuilder(26).append("negative size: ").append(i2).toString());
-    }
-
-    private static String badPositionIndex(int i, int i2, String str) {
-        if (i < 0) {
-            return Strings.lenientFormat("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return Strings.lenientFormat("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        throw new IllegalArgumentException(new StringBuilder(26).append("negative size: ").append(i2).toString());
-    }
-
-    private static String badPositionIndexes(int i, int i2, int i3) {
-        return (i < 0 || i > i3) ? badPositionIndex(i, i3, "start index") : (i2 < 0 || i2 > i3) ? badPositionIndex(i2, i3, "end index") : Strings.lenientFormat("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-    }
-
-    public static void checkArgument(boolean z) {
-        if (!z) {
+    public static void checkArgument(boolean expression) {
+        if (!expression) {
             throw new IllegalArgumentException();
         }
     }
 
-    public static void checkArgument(boolean z, Object obj) {
-        if (!z) {
-            throw new IllegalArgumentException(String.valueOf(obj));
+    public static void checkArgument(boolean expression, Object errorMessage) {
+        if (!expression) {
+            throw new IllegalArgumentException(String.valueOf(errorMessage));
         }
     }
 
-    public static void checkArgument(boolean z, String str, Object obj) {
-        if (!z) {
-            throw new IllegalArgumentException(Strings.lenientFormat(str, obj));
+    public static void checkArgument(boolean b, String errorMessageTemplate, int p1) {
+        if (!b) {
+            throw new IllegalArgumentException(Strings.lenientFormat(errorMessageTemplate, Integer.valueOf(p1)));
         }
     }
 
-    public static int checkElementIndex(int i, int i2) {
-        return checkElementIndex(i, i2, "index");
-    }
-
-    public static int checkElementIndex(int i, int i2, String str) {
-        if (i < 0 || i >= i2) {
-            throw new IndexOutOfBoundsException(badElementIndex(i, i2, str));
-        }
-        return i;
-    }
-
-    public static <T> T checkNotNull(T t) {
-        if (t != null) {
-            return t;
-        }
-        throw new NullPointerException();
-    }
-
-    public static <T> T checkNotNull(T t, Object obj) {
-        if (t != null) {
-            return t;
-        }
-        throw new NullPointerException(String.valueOf(obj));
-    }
-
-    public static <T> T checkNotNull(T t, String str, Object obj) {
-        if (t != null) {
-            return t;
-        }
-        throw new NullPointerException(Strings.lenientFormat(str, obj));
-    }
-
-    public static int checkPositionIndex(int i, int i2) {
-        return checkPositionIndex(i, i2, "index");
-    }
-
-    public static int checkPositionIndex(int i, int i2, String str) {
-        if (i < 0 || i > i2) {
-            throw new IndexOutOfBoundsException(badPositionIndex(i, i2, str));
-        }
-        return i;
-    }
-
-    public static void checkPositionIndexes(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException(badPositionIndexes(i, i2, i3));
+    public static void checkArgument(boolean b, String errorMessageTemplate, long p1) {
+        if (!b) {
+            throw new IllegalArgumentException(Strings.lenientFormat(errorMessageTemplate, Long.valueOf(p1)));
         }
     }
 
-    public static void checkState(boolean z) {
-        if (!z) {
+    public static void checkArgument(boolean b, String errorMessageTemplate, Object p1) {
+        if (!b) {
+            throw new IllegalArgumentException(Strings.lenientFormat(errorMessageTemplate, p1));
+        }
+    }
+
+    public static void checkArgument(boolean b, String errorMessageTemplate, int p1, int p2) {
+        if (!b) {
+            throw new IllegalArgumentException(Strings.lenientFormat(errorMessageTemplate, Integer.valueOf(p1), Integer.valueOf(p2)));
+        }
+    }
+
+    public static void checkArgument(boolean b, String errorMessageTemplate, Object p1, Object p2) {
+        if (!b) {
+            throw new IllegalArgumentException(Strings.lenientFormat(errorMessageTemplate, p1, p2));
+        }
+    }
+
+    public static void checkState(boolean expression) {
+        if (!expression) {
             throw new IllegalStateException();
         }
     }
 
-    public static void checkState(boolean z, Object obj) {
-        if (!z) {
-            throw new IllegalStateException(String.valueOf(obj));
+    public static void checkState(boolean expression, Object errorMessage) {
+        if (!expression) {
+            throw new IllegalStateException(String.valueOf(errorMessage));
         }
     }
 
-    public static void checkState(boolean z, String str, Object obj) {
-        if (!z) {
-            throw new IllegalStateException(Strings.lenientFormat(str, obj));
+    public static void checkState(boolean b, String errorMessageTemplate, int p1) {
+        if (!b) {
+            throw new IllegalStateException(Strings.lenientFormat(errorMessageTemplate, Integer.valueOf(p1)));
         }
     }
 
-    public static void checkState(boolean z, String str, Object obj, Object obj2) {
-        if (!z) {
-            throw new IllegalStateException(Strings.lenientFormat(str, obj, obj2));
+    public static void checkState(boolean b, String errorMessageTemplate, Object p1) {
+        if (!b) {
+            throw new IllegalStateException(Strings.lenientFormat(errorMessageTemplate, p1));
         }
+    }
+
+    public static void checkState(boolean b, String errorMessageTemplate, Object p1, Object p2) {
+        if (!b) {
+            throw new IllegalStateException(Strings.lenientFormat(errorMessageTemplate, p1, p2));
+        }
+    }
+
+    public static <T> T checkNotNull(T reference) {
+        if (reference == null) {
+            throw null;
+        }
+        return reference;
+    }
+
+    public static <T> T checkNotNull(T reference, Object errorMessage) {
+        if (reference == null) {
+            throw new NullPointerException(String.valueOf(errorMessage));
+        }
+        return reference;
+    }
+
+    public static <T> T checkNotNull(T obj, String errorMessageTemplate, Object p1) {
+        if (obj == null) {
+            throw new NullPointerException(Strings.lenientFormat(errorMessageTemplate, p1));
+        }
+        return obj;
+    }
+
+    public static int checkElementIndex(int index, int size) {
+        return checkElementIndex(index, size, "index");
+    }
+
+    public static int checkElementIndex(int index, int size, String desc) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException(badElementIndex(index, size, desc));
+        }
+        return index;
+    }
+
+    private static String badElementIndex(int index, int size, String desc) {
+        if (index < 0) {
+            return Strings.lenientFormat("%s (%s) must not be negative", desc, Integer.valueOf(index));
+        }
+        if (size >= 0) {
+            return Strings.lenientFormat("%s (%s) must be less than size (%s)", desc, Integer.valueOf(index), Integer.valueOf(size));
+        }
+        StringBuilder sb = new StringBuilder(26);
+        sb.append("negative size: ");
+        sb.append(size);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static int checkPositionIndex(int index, int size) {
+        return checkPositionIndex(index, size, "index");
+    }
+
+    public static int checkPositionIndex(int index, int size, String desc) {
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException(badPositionIndex(index, size, desc));
+        }
+        return index;
+    }
+
+    private static String badPositionIndex(int index, int size, String desc) {
+        if (index < 0) {
+            return Strings.lenientFormat("%s (%s) must not be negative", desc, Integer.valueOf(index));
+        }
+        if (size >= 0) {
+            return Strings.lenientFormat("%s (%s) must not be greater than size (%s)", desc, Integer.valueOf(index), Integer.valueOf(size));
+        }
+        StringBuilder sb = new StringBuilder(26);
+        sb.append("negative size: ");
+        sb.append(size);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void checkPositionIndexes(int start, int end, int size) {
+        if (start < 0 || end < start || end > size) {
+            throw new IndexOutOfBoundsException(badPositionIndexes(start, end, size));
+        }
+    }
+
+    private static String badPositionIndexes(int start, int end, int size) {
+        if (start < 0 || start > size) {
+            return badPositionIndex(start, size, "start index");
+        }
+        return (end < 0 || end > size) ? badPositionIndex(end, size, "end index") : Strings.lenientFormat("end index (%s) must not be less than start index (%s)", Integer.valueOf(end), Integer.valueOf(start));
     }
 }

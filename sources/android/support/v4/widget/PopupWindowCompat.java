@@ -16,6 +16,17 @@ public final class PopupWindowCompat {
     private static Method sSetWindowLayoutTypeMethod;
     private static boolean sSetWindowLayoutTypeMethodAttempted;
 
+    public static void showAsDropDown(PopupWindow popupWindow, View view, int i, int i2, int i3) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            popupWindow.showAsDropDown(view, i, i2, i3);
+            return;
+        }
+        if ((GravityCompat.getAbsoluteGravity(i3, ViewCompat.getLayoutDirection(view)) & 7) == 5) {
+            i -= popupWindow.getWidth() - view.getWidth();
+        }
+        popupWindow.showAsDropDown(view, i, i2);
+    }
+
     public static void setOverlapAnchor(PopupWindow popupWindow, boolean z) {
         if (Build.VERSION.SDK_INT >= 23) {
             popupWindow.setOverlapAnchor(z);
@@ -62,16 +73,5 @@ public final class PopupWindowCompat {
             } catch (Exception e2) {
             }
         }
-    }
-
-    public static void showAsDropDown(PopupWindow popupWindow, View view, int i, int i2, int i3) {
-        if (Build.VERSION.SDK_INT >= 19) {
-            popupWindow.showAsDropDown(view, i, i2, i3);
-            return;
-        }
-        if ((GravityCompat.getAbsoluteGravity(i3, ViewCompat.getLayoutDirection(view)) & 7) == 5) {
-            i -= popupWindow.getWidth() - view.getWidth();
-        }
-        popupWindow.showAsDropDown(view, i, i2);
     }
 }

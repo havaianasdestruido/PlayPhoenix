@@ -1,27 +1,28 @@
 package com.google.protobuf;
 
 import com.google.protobuf.ArrayDecoders;
+import java.io.IOException;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface Schema<T> {
-    boolean equals(T t, T t2);
+    boolean equals(T message, T other);
 
-    int getSerializedSize(T t);
+    int getSerializedSize(T message);
 
-    int hashCode(T t);
+    int hashCode(T message);
 
-    boolean isInitialized(T t);
+    boolean isInitialized(T message);
 
-    void makeImmutable(T t);
+    void makeImmutable(T message);
 
-    void mergeFrom(T t, Reader reader, ExtensionRegistryLite extensionRegistryLite);
+    void mergeFrom(T message, Reader reader, ExtensionRegistryLite extensionRegistry) throws IOException;
 
-    void mergeFrom(T t, T t2);
+    void mergeFrom(T message, T other);
 
-    void mergeFrom(T t, byte[] bArr, int i, int i2, ArrayDecoders.Registers registers);
+    void mergeFrom(T message, byte[] data, int position, int limit, ArrayDecoders.Registers registers) throws IOException;
 
     T newInstance();
 
-    void writeTo(T t, Writer writer);
+    void writeTo(T message, Writer writer) throws IOException;
 }

@@ -15,57 +15,25 @@ public class TintContextWrapper extends ContextWrapper {
     private final Resources mResources;
     private final Resources.Theme mTheme;
 
-    private TintContextWrapper(Context context) {
-        super(context);
-        if (!VectorEnabledTintResources.shouldBeUsed()) {
-            this.mResources = new TintResources(this, context.getResources());
-            this.mTheme = null;
-            return;
-        }
-        VectorEnabledTintResources vectorEnabledTintResources = new VectorEnabledTintResources(this, context.getResources());
-        this.mResources = vectorEnabledTintResources;
-        Resources.Theme newTheme = vectorEnabledTintResources.newTheme();
-        this.mTheme = newTheme;
-        newTheme.setTo(context.getTheme());
-    }
-
-    private static boolean shouldWrap(Context context) {
-        if ((context instanceof TintContextWrapper) || (context.getResources() instanceof TintResources) || (context.getResources() instanceof VectorEnabledTintResources)) {
-            return false;
-        }
-        return Build.VERSION.SDK_INT < 21 || VectorEnabledTintResources.shouldBeUsed();
-    }
-
     public static Context wrap(Context context) {
         if (shouldWrap(context)) {
             synchronized (CACHE_LOCK) {
-                ArrayList<WeakReference<TintContextWrapper>> arrayList = sCache;
-                if (arrayList != null) {
-                    int size = arrayList.size();
-                    while (true) {
-                        size--;
-                        if (size < 0) {
-                            break;
-                        }
+                if (sCache == null) {
+                    sCache = new ArrayList<>();
+                } else {
+                    for (int size = sCache.size() - 1; size >= 0; size--) {
                         WeakReference<TintContextWrapper> weakReference = sCache.get(size);
                         if (weakReference == null || weakReference.get() == null) {
                             sCache.remove(size);
                         }
                     }
-                    int size2 = sCache.size();
-                    while (true) {
-                        size2--;
-                        if (size2 < 0) {
-                            break;
-                        }
+                    for (int size2 = sCache.size() - 1; size2 >= 0; size2--) {
                         WeakReference<TintContextWrapper> weakReference2 = sCache.get(size2);
                         TintContextWrapper tintContextWrapper = weakReference2 != null ? weakReference2.get() : null;
                         if (tintContextWrapper != null && tintContextWrapper.getBaseContext() == context) {
                             return tintContextWrapper;
                         }
                     }
-                } else {
-                    sCache = new ArrayList<>();
                 }
                 TintContextWrapper tintContextWrapper2 = new TintContextWrapper(context);
                 sCache.add(new WeakReference<>(tintContextWrapper2));
@@ -75,14 +43,25 @@ public class TintContextWrapper extends ContextWrapper {
         return context;
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
-    public AssetManager getAssets() {
-        return this.mResources.getAssets();
+    private static boolean shouldWrap(Context context) {
+        if ((context instanceof TintContextWrapper) || (context.getResources() instanceof TintResources) || (context.getResources() instanceof VectorEnabledTintResources)) {
+            return false;
+        }
+        return Build.VERSION.SDK_INT < 21 || VectorEnabledTintResources.shouldBeUsed();
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
-    public Resources getResources() {
-        return this.mResources;
+    private TintContextWrapper(Context context) {
+        super(context);
+        if (VectorEnabledTintResources.shouldBeUsed()) {
+            VectorEnabledTintResources vectorEnabledTintResources = new VectorEnabledTintResources(this, context.getResources());
+            this.mResources = vectorEnabledTintResources;
+            Resources.Theme newTheme = vectorEnabledTintResources.newTheme();
+            this.mTheme = newTheme;
+            newTheme.setTo(context.getTheme());
+            return;
+        }
+        this.mResources = new TintResources(this, context.getResources());
+        this.mTheme = null;
     }
 
     @Override // android.content.ContextWrapper, android.content.Context
@@ -99,5 +78,15 @@ public class TintContextWrapper extends ContextWrapper {
         } else {
             theme.applyStyle(i, true);
         }
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public Resources getResources() {
+        return this.mResources;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public AssetManager getAssets() {
+        return this.mResources.getAssets();
     }
 }

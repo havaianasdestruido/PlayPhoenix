@@ -3,54 +3,54 @@ package com.google.common.flogger.backend;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public enum FormatType {
     GENERAL(false, true) { // from class: com.google.common.flogger.backend.FormatType.1
         @Override // com.google.common.flogger.backend.FormatType
-        public boolean canFormat(Object obj) {
+        public boolean canFormat(Object arg) {
             return true;
         }
     },
     BOOLEAN(false, false) { // from class: com.google.common.flogger.backend.FormatType.2
         @Override // com.google.common.flogger.backend.FormatType
-        public boolean canFormat(Object obj) {
-            return obj instanceof Boolean;
+        public boolean canFormat(Object arg) {
+            return arg instanceof Boolean;
         }
     },
     CHARACTER(false, false) { // from class: com.google.common.flogger.backend.FormatType.3
         @Override // com.google.common.flogger.backend.FormatType
-        public boolean canFormat(Object obj) {
-            if (obj instanceof Character) {
+        public boolean canFormat(Object arg) {
+            if (arg instanceof Character) {
                 return true;
             }
-            if ((obj instanceof Integer) || (obj instanceof Byte) || (obj instanceof Short)) {
-                return Character.isValidCodePoint(((Number) obj).intValue());
+            if ((arg instanceof Integer) || (arg instanceof Byte) || (arg instanceof Short)) {
+                return Character.isValidCodePoint(((Number) arg).intValue());
             }
             return false;
         }
     },
     INTEGRAL(true, false) { // from class: com.google.common.flogger.backend.FormatType.4
         @Override // com.google.common.flogger.backend.FormatType
-        public boolean canFormat(Object obj) {
-            return (obj instanceof Integer) || (obj instanceof Long) || (obj instanceof Byte) || (obj instanceof Short) || (obj instanceof BigInteger);
+        public boolean canFormat(Object arg) {
+            return (arg instanceof Integer) || (arg instanceof Long) || (arg instanceof Byte) || (arg instanceof Short) || (arg instanceof BigInteger);
         }
     },
     FLOAT(true, true) { // from class: com.google.common.flogger.backend.FormatType.5
         @Override // com.google.common.flogger.backend.FormatType
-        public boolean canFormat(Object obj) {
-            return (obj instanceof Double) || (obj instanceof Float) || (obj instanceof BigDecimal);
+        public boolean canFormat(Object arg) {
+            return (arg instanceof Double) || (arg instanceof Float) || (arg instanceof BigDecimal);
         }
     };
     
     private final boolean isNumeric;
     private final boolean supportsPrecision;
 
-    FormatType(boolean z, boolean z2) {
-        this.isNumeric = z;
-        this.supportsPrecision = z2;
-    }
+    public abstract boolean canFormat(Object arg);
 
-    public abstract boolean canFormat(Object obj);
+    FormatType(boolean isNumeric, boolean supportsPrecision) {
+        this.isNumeric = isNumeric;
+        this.supportsPrecision = supportsPrecision;
+    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public boolean supportsPrecision() {

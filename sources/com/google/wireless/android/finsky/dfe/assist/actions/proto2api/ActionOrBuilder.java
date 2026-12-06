@@ -1,0 +1,7 @@
+package com.google.wireless.android.finsky.dfe.assist.actions.proto2api;
+
+import com.google.protobuf.MessageLiteOrBuilder;
+
+/* loaded from: classes2.dex */
+public interface ActionOrBuilder extends MessageLiteOrBuilder {
+}

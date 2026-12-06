@@ -1,9 +1,10 @@
 package com.google.protobuf;
 
 import com.google.protobuf.Writer;
+import java.io.IOException;
 import java.util.Arrays;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class UnknownFieldSetLite {
     private static final UnknownFieldSetLite DEFAULT_INSTANCE = new UnknownFieldSetLite(0, new int[0], new Object[0], false);
     private int count;
@@ -12,56 +13,8 @@ public final class UnknownFieldSetLite {
     private Object[] objects;
     private int[] tags;
 
-    private UnknownFieldSetLite() {
-        this(0, new int[8], new Object[8], true);
-    }
-
-    private UnknownFieldSetLite(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.memoizedSerializedSize = -1;
-        this.count = i;
-        this.tags = iArr;
-        this.objects = objArr;
-        this.isMutable = z;
-    }
-
-    private void ensureCapacity() {
-        int i = this.count;
-        int[] iArr = this.tags;
-        if (i == iArr.length) {
-            int i2 = i + (i < 4 ? 8 : i >> 1);
-            this.tags = Arrays.copyOf(iArr, i2);
-            this.objects = Arrays.copyOf(this.objects, i2);
-        }
-    }
-
     public static UnknownFieldSetLite getDefaultInstance() {
         return DEFAULT_INSTANCE;
-    }
-
-    private static int hashCode(int[] iArr, int i) {
-        int i2 = 17;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 = (i2 * 31) + iArr[i3];
-        }
-        return i2;
-    }
-
-    private static int hashCode(Object[] objArr, int i) {
-        int i2 = 17;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 = (i2 * 31) + objArr[i3].hashCode();
-        }
-        return i2;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static UnknownFieldSetLite mutableCopyOf(UnknownFieldSetLite unknownFieldSetLite, UnknownFieldSetLite unknownFieldSetLite2) {
-        int i = unknownFieldSetLite.count + unknownFieldSetLite2.count;
-        int[] copyOf = Arrays.copyOf(unknownFieldSetLite.tags, i);
-        System.arraycopy(unknownFieldSetLite2.tags, 0, copyOf, unknownFieldSetLite.count, unknownFieldSetLite2.count);
-        Object[] copyOf2 = Arrays.copyOf(unknownFieldSetLite.objects, i);
-        System.arraycopy(unknownFieldSetLite2.objects, 0, copyOf2, unknownFieldSetLite.count, unknownFieldSetLite2.count);
-        return new UnknownFieldSetLite(i, copyOf, copyOf2, true);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -69,54 +22,30 @@ public final class UnknownFieldSetLite {
         return new UnknownFieldSetLite();
     }
 
-    private static boolean objectsEquals(Object[] objArr, Object[] objArr2, int i) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (!objArr[i2].equals(objArr2[i2])) {
-                return false;
-            }
-        }
-        return true;
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static UnknownFieldSetLite mutableCopyOf(UnknownFieldSetLite first, UnknownFieldSetLite second) {
+        int i = first.count + second.count;
+        int[] copyOf = Arrays.copyOf(first.tags, i);
+        System.arraycopy(second.tags, 0, copyOf, first.count, second.count);
+        Object[] copyOf2 = Arrays.copyOf(first.objects, i);
+        System.arraycopy(second.objects, 0, copyOf2, first.count, second.count);
+        return new UnknownFieldSetLite(i, copyOf, copyOf2, true);
     }
 
-    private static boolean tagsEquals(int[] iArr, int[] iArr2, int i) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (iArr[i2] != iArr2[i2]) {
-                return false;
-            }
-        }
-        return true;
+    private UnknownFieldSetLite() {
+        this(0, new int[8], new Object[8], true);
     }
 
-    private static void writeField(int i, Object obj, Writer writer) {
-        int tagFieldNumber = WireFormat.getTagFieldNumber(i);
-        switch (WireFormat.getTagWireType(i)) {
-            case 0:
-                writer.writeInt64(tagFieldNumber, ((Long) obj).longValue());
-                return;
-            case 1:
-                writer.writeFixed64(tagFieldNumber, ((Long) obj).longValue());
-                return;
-            case 2:
-                writer.writeBytes(tagFieldNumber, (ByteString) obj);
-                return;
-            case 3:
-                if (writer.fieldOrder() == Writer.FieldOrder.ASCENDING) {
-                    writer.writeStartGroup(tagFieldNumber);
-                    ((UnknownFieldSetLite) obj).writeTo(writer);
-                    writer.writeEndGroup(tagFieldNumber);
-                    return;
-                }
-                writer.writeEndGroup(tagFieldNumber);
-                ((UnknownFieldSetLite) obj).writeTo(writer);
-                writer.writeStartGroup(tagFieldNumber);
-                return;
-            case 4:
-            default:
-                throw new RuntimeException(InvalidProtocolBufferException.invalidWireType());
-            case 5:
-                writer.writeFixed32(tagFieldNumber, ((Integer) obj).intValue());
-                return;
-        }
+    private UnknownFieldSetLite(int count, int[] tags, Object[] objects, boolean isMutable) {
+        this.memoizedSerializedSize = -1;
+        this.count = count;
+        this.tags = tags;
+        this.objects = objects;
+        this.isMutable = isMutable;
+    }
+
+    public void makeImmutable() {
+        this.isMutable = false;
     }
 
     void checkMutable() {
@@ -125,53 +54,58 @@ public final class UnknownFieldSetLite {
         }
     }
 
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public void writeAsMessageSetTo(Writer writer) throws IOException {
+        if (writer.fieldOrder() == Writer.FieldOrder.DESCENDING) {
+            for (int i = this.count - 1; i >= 0; i--) {
+                writer.writeMessageSetItem(WireFormat.getTagFieldNumber(this.tags[i]), this.objects[i]);
+            }
+            return;
         }
-        if (obj != null && (obj instanceof UnknownFieldSetLite)) {
-            UnknownFieldSetLite unknownFieldSetLite = (UnknownFieldSetLite) obj;
-            int i = this.count;
-            return i == unknownFieldSetLite.count && tagsEquals(this.tags, unknownFieldSetLite.tags, i) && objectsEquals(this.objects, unknownFieldSetLite.objects, this.count);
+        for (int i2 = 0; i2 < this.count; i2++) {
+            writer.writeMessageSetItem(WireFormat.getTagFieldNumber(this.tags[i2]), this.objects[i2]);
         }
-        return false;
     }
 
-    public int getSerializedSize() {
-        int computeUInt64Size;
-        int i = this.memoizedSerializedSize;
-        if (i != -1) {
-            return i;
+    public void writeTo(Writer writer) throws IOException {
+        if (this.count == 0) {
+            return;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.count; i3++) {
-            int i4 = this.tags[i3];
-            int tagFieldNumber = WireFormat.getTagFieldNumber(i4);
-            switch (WireFormat.getTagWireType(i4)) {
-                case 0:
-                    computeUInt64Size = CodedOutputStream.computeUInt64Size(tagFieldNumber, ((Long) this.objects[i3]).longValue());
-                    break;
-                case 1:
-                    computeUInt64Size = CodedOutputStream.computeFixed64Size(tagFieldNumber, ((Long) this.objects[i3]).longValue());
-                    break;
-                case 2:
-                    computeUInt64Size = CodedOutputStream.computeBytesSize(tagFieldNumber, (ByteString) this.objects[i3]);
-                    break;
-                case 3:
-                    int computeTagSize = CodedOutputStream.computeTagSize(tagFieldNumber);
-                    computeUInt64Size = computeTagSize + computeTagSize + ((UnknownFieldSetLite) this.objects[i3]).getSerializedSize();
-                    break;
-                case 4:
-                default:
-                    throw new IllegalStateException(InvalidProtocolBufferException.invalidWireType());
-                case 5:
-                    computeUInt64Size = CodedOutputStream.computeFixed32Size(tagFieldNumber, ((Integer) this.objects[i3]).intValue());
-                    break;
+        if (writer.fieldOrder() == Writer.FieldOrder.ASCENDING) {
+            for (int i = 0; i < this.count; i++) {
+                writeField(this.tags[i], this.objects[i], writer);
             }
-            i2 += computeUInt64Size;
+            return;
         }
-        this.memoizedSerializedSize = i2;
-        return i2;
+        for (int i2 = this.count - 1; i2 >= 0; i2--) {
+            writeField(this.tags[i2], this.objects[i2], writer);
+        }
+    }
+
+    private static void writeField(int tag, Object object, Writer writer) throws IOException {
+        int tagFieldNumber = WireFormat.getTagFieldNumber(tag);
+        int tagWireType = WireFormat.getTagWireType(tag);
+        if (tagWireType == 0) {
+            writer.writeInt64(tagFieldNumber, ((Long) object).longValue());
+        } else if (tagWireType == 1) {
+            writer.writeFixed64(tagFieldNumber, ((Long) object).longValue());
+        } else if (tagWireType == 2) {
+            writer.writeBytes(tagFieldNumber, (ByteString) object);
+        } else if (tagWireType != 3) {
+            if (tagWireType == 5) {
+                writer.writeFixed32(tagFieldNumber, ((Integer) object).intValue());
+                return;
+            }
+            throw new RuntimeException(InvalidProtocolBufferException.invalidWireType());
+        } else if (writer.fieldOrder() == Writer.FieldOrder.ASCENDING) {
+            writer.writeStartGroup(tagFieldNumber);
+            ((UnknownFieldSetLite) object).writeTo(writer);
+            writer.writeEndGroup(tagFieldNumber);
+        } else {
+            writer.writeEndGroup(tagFieldNumber);
+            ((UnknownFieldSetLite) object).writeTo(writer);
+            writer.writeStartGroup(tagFieldNumber);
+        }
     }
 
     public int getSerializedSizeAsMessageSet() {
@@ -187,68 +121,114 @@ public final class UnknownFieldSetLite {
         return i2;
     }
 
-    public int hashCode() {
-        int i = this.count;
-        return ((((i + 527) * 31) + hashCode(this.tags, i)) * 31) + hashCode(this.objects, this.count);
+    public int getSerializedSize() {
+        int computeUInt64Size;
+        int i = this.memoizedSerializedSize;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.count; i3++) {
+            int i4 = this.tags[i3];
+            int tagFieldNumber = WireFormat.getTagFieldNumber(i4);
+            int tagWireType = WireFormat.getTagWireType(i4);
+            if (tagWireType == 0) {
+                computeUInt64Size = CodedOutputStream.computeUInt64Size(tagFieldNumber, ((Long) this.objects[i3]).longValue());
+            } else if (tagWireType == 1) {
+                computeUInt64Size = CodedOutputStream.computeFixed64Size(tagFieldNumber, ((Long) this.objects[i3]).longValue());
+            } else if (tagWireType == 2) {
+                computeUInt64Size = CodedOutputStream.computeBytesSize(tagFieldNumber, (ByteString) this.objects[i3]);
+            } else if (tagWireType == 3) {
+                computeUInt64Size = (CodedOutputStream.computeTagSize(tagFieldNumber) * 2) + ((UnknownFieldSetLite) this.objects[i3]).getSerializedSize();
+            } else if (tagWireType == 5) {
+                computeUInt64Size = CodedOutputStream.computeFixed32Size(tagFieldNumber, ((Integer) this.objects[i3]).intValue());
+            } else {
+                throw new IllegalStateException(InvalidProtocolBufferException.invalidWireType());
+            }
+            i2 += computeUInt64Size;
+        }
+        this.memoizedSerializedSize = i2;
+        return i2;
     }
 
-    public void makeImmutable() {
-        this.isMutable = false;
+    private static boolean equals(int[] tags1, int[] tags2, int count) {
+        for (int i = 0; i < count; i++) {
+            if (tags1[i] != tags2[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean equals(Object[] objects1, Object[] objects2, int count) {
+        for (int i = 0; i < count; i++) {
+            if (!objects1[i].equals(objects2[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof UnknownFieldSetLite)) {
+            return false;
+        }
+        UnknownFieldSetLite unknownFieldSetLite = (UnknownFieldSetLite) obj;
+        int i = this.count;
+        if (i == unknownFieldSetLite.count && equals(this.tags, unknownFieldSetLite.tags, i) && equals(this.objects, unknownFieldSetLite.objects, this.count)) {
+            return true;
+        }
+        return false;
+    }
+
+    private static int hashCode(int[] tags, int count) {
+        int i = 17;
+        for (int i2 = 0; i2 < count; i2++) {
+            i = (i * 31) + tags[i2];
+        }
+        return i;
+    }
+
+    private static int hashCode(Object[] objects, int count) {
+        int i = 17;
+        for (int i2 = 0; i2 < count; i2++) {
+            i = (i * 31) + objects[i2].hashCode();
+        }
+        return i;
+    }
+
+    public int hashCode() {
+        int i = this.count;
+        return ((((527 + i) * 31) + hashCode(this.tags, i)) * 31) + hashCode(this.objects, this.count);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public final void printWithIndent(StringBuilder sb, int i) {
-        for (int i2 = 0; i2 < this.count; i2++) {
-            MessageLiteToString.printField(sb, i, String.valueOf(WireFormat.getTagFieldNumber(this.tags[i2])), this.objects[i2]);
+    public final void printWithIndent(StringBuilder buffer, int indent) {
+        for (int i = 0; i < this.count; i++) {
+            MessageLiteToString.printField(buffer, indent, String.valueOf(WireFormat.getTagFieldNumber(this.tags[i])), this.objects[i]);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void storeField(int i, Object obj) {
+    public void storeField(int tag, Object value) {
         checkMutable();
         ensureCapacity();
         int[] iArr = this.tags;
-        int i2 = this.count;
-        iArr[i2] = i;
-        this.objects[i2] = obj;
-        this.count = i2 + 1;
+        int i = this.count;
+        iArr[i] = tag;
+        this.objects[i] = value;
+        this.count = i + 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeAsMessageSetTo(Writer writer) {
-        if (writer.fieldOrder() != Writer.FieldOrder.DESCENDING) {
-            for (int i = 0; i < this.count; i++) {
-                writer.writeMessageSetItem(WireFormat.getTagFieldNumber(this.tags[i]), this.objects[i]);
-            }
-            return;
-        }
-        int i2 = this.count;
-        while (true) {
-            i2--;
-            if (i2 < 0) {
-                return;
-            }
-            writer.writeMessageSetItem(WireFormat.getTagFieldNumber(this.tags[i2]), this.objects[i2]);
-        }
-    }
-
-    public void writeTo(Writer writer) {
-        if (this.count == 0) {
-            return;
-        }
-        if (writer.fieldOrder() == Writer.FieldOrder.ASCENDING) {
-            for (int i = 0; i < this.count; i++) {
-                writeField(this.tags[i], this.objects[i], writer);
-            }
-            return;
-        }
-        int i2 = this.count;
-        while (true) {
-            i2--;
-            if (i2 < 0) {
-                return;
-            }
-            writeField(this.tags[i2], this.objects[i2], writer);
+    private void ensureCapacity() {
+        int i = this.count;
+        if (i == this.tags.length) {
+            int i2 = this.count + (i < 4 ? 8 : i >> 1);
+            this.tags = Arrays.copyOf(this.tags, i2);
+            this.objects = Arrays.copyOf(this.objects, i2);
         }
     }
 }

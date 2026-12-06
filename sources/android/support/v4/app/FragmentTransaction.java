@@ -1,10 +1,8 @@
 package android.support.v4.app;
 
 import android.arch.lifecycle.Lifecycle;
-import android.os.Bundle;
 import android.support.v4.view.ViewCompat;
 import android.view.View;
-import android.view.ViewGroup;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 
@@ -29,28 +27,35 @@ public abstract class FragmentTransaction {
     public static final int TRANSIT_NONE = 0;
     public static final int TRANSIT_UNSET = -1;
     boolean mAddToBackStack;
-    boolean mAllowAddToBackStack;
     int mBreadCrumbShortTitleRes;
     CharSequence mBreadCrumbShortTitleText;
     int mBreadCrumbTitleRes;
     CharSequence mBreadCrumbTitleText;
-    private final ClassLoader mClassLoader;
     ArrayList<Runnable> mCommitRunnables;
     int mEnterAnim;
     int mExitAnim;
-    private final FragmentFactory mFragmentFactory;
     String mName;
-    ArrayList<Op> mOps;
     int mPopEnterAnim;
     int mPopExitAnim;
-    boolean mReorderingAllowed;
     ArrayList<String> mSharedElementSourceNames;
     ArrayList<String> mSharedElementTargetNames;
     int mTransition;
+    int mTransitionStyle;
+    ArrayList<Op> mOps = new ArrayList<>();
+    boolean mAllowAddToBackStack = true;
+    boolean mReorderingAllowed = false;
+
+    public abstract int commit();
+
+    public abstract int commitAllowingStateLoss();
+
+    public abstract void commitNow();
+
+    public abstract void commitNowAllowingStateLoss();
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
-    public final class Op {
+    public static final class Op {
         int mCmd;
         Lifecycle.State mCurrentMaxState;
         int mEnterAnim;
@@ -59,7 +64,6 @@ public abstract class FragmentTransaction {
         Lifecycle.State mOldMaxState;
         int mPopEnterAnim;
         int mPopExitAnim;
-        boolean mTopmostFragment;
 
         /* JADX INFO: Access modifiers changed from: package-private */
         public Op() {
@@ -69,7 +73,6 @@ public abstract class FragmentTransaction {
         public Op(int i, Fragment fragment) {
             this.mCmd = i;
             this.mFragment = fragment;
-            this.mTopmostFragment = false;
             this.mOldMaxState = Lifecycle.State.RESUMED;
             this.mCurrentMaxState = Lifecycle.State.RESUMED;
         }
@@ -77,86 +80,9 @@ public abstract class FragmentTransaction {
         Op(int i, Fragment fragment, Lifecycle.State state) {
             this.mCmd = i;
             this.mFragment = fragment;
-            this.mTopmostFragment = false;
             this.mOldMaxState = fragment.mMaxState;
             this.mCurrentMaxState = state;
         }
-
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Op(int i, Fragment fragment, boolean z) {
-            this.mCmd = i;
-            this.mFragment = fragment;
-            this.mTopmostFragment = z;
-            this.mOldMaxState = Lifecycle.State.RESUMED;
-            this.mCurrentMaxState = Lifecycle.State.RESUMED;
-        }
-    }
-
-    @Deprecated
-    public FragmentTransaction() {
-        this.mOps = new ArrayList<>();
-        this.mAllowAddToBackStack = true;
-        this.mReorderingAllowed = false;
-        this.mFragmentFactory = null;
-        this.mClassLoader = null;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentTransaction(FragmentFactory fragmentFactory, ClassLoader classLoader) {
-        this.mOps = new ArrayList<>();
-        this.mAllowAddToBackStack = true;
-        this.mReorderingAllowed = false;
-        this.mFragmentFactory = fragmentFactory;
-        this.mClassLoader = classLoader;
-    }
-
-    private Fragment createFragment(Class<? extends Fragment> cls, Bundle bundle) {
-        FragmentFactory fragmentFactory = this.mFragmentFactory;
-        if (fragmentFactory != null) {
-            ClassLoader classLoader = this.mClassLoader;
-            if (classLoader != null) {
-                Fragment instantiate = fragmentFactory.instantiate(classLoader, cls.getName());
-                if (bundle != null) {
-                    instantiate.setArguments(bundle);
-                }
-                return instantiate;
-            }
-            throw new IllegalStateException("The FragmentManager must be attached to itshost to create a Fragment");
-        }
-        throw new IllegalStateException("Creating a Fragment requires that this FragmentTransaction was built with FragmentManager.beginTransaction()");
-    }
-
-    public FragmentTransaction add(int i, Fragment fragment) {
-        doAddOp(i, fragment, null, 1);
-        return this;
-    }
-
-    public FragmentTransaction add(int i, Fragment fragment, String str) {
-        doAddOp(i, fragment, str, 1);
-        return this;
-    }
-
-    public final FragmentTransaction add(int i, Class<? extends Fragment> cls, Bundle bundle) {
-        return add(i, createFragment(cls, bundle));
-    }
-
-    public final FragmentTransaction add(int i, Class<? extends Fragment> cls, Bundle bundle, String str) {
-        return add(i, createFragment(cls, bundle), str);
-    }
-
-    public FragmentTransaction add(Fragment fragment, String str) {
-        doAddOp(0, fragment, str, 1);
-        return this;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentTransaction add(ViewGroup viewGroup, Fragment fragment, String str) {
-        fragment.mContainer = viewGroup;
-        return add(viewGroup.getId(), fragment, str);
-    }
-
-    public final FragmentTransaction add(Class<? extends Fragment> cls, Bundle bundle, String str) {
-        return add(createFragment(cls, bundle), str);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -168,60 +94,18 @@ public abstract class FragmentTransaction {
         op.mPopExitAnim = this.mPopExitAnim;
     }
 
-    public FragmentTransaction addSharedElement(View view, String str) {
-        if (FragmentTransition.supportsTransition()) {
-            String transitionName = ViewCompat.getTransitionName(view);
-            if (transitionName == null) {
-                throw new IllegalArgumentException("Unique transitionNames are required for all sharedElements");
-            }
-            if (this.mSharedElementSourceNames == null) {
-                this.mSharedElementSourceNames = new ArrayList<>();
-                this.mSharedElementTargetNames = new ArrayList<>();
-            } else if (this.mSharedElementTargetNames.contains(str)) {
-                throw new IllegalArgumentException("A shared element with the target name '" + str + "' has already been added to the transaction.");
-            } else {
-                if (this.mSharedElementSourceNames.contains(transitionName)) {
-                    throw new IllegalArgumentException("A shared element with the source name '" + transitionName + "' has already been added to the transaction.");
-                }
-            }
-            this.mSharedElementSourceNames.add(transitionName);
-            this.mSharedElementTargetNames.add(str);
-        }
+    public FragmentTransaction add(Fragment fragment, String str) {
+        doAddOp(0, fragment, str, 1);
         return this;
     }
 
-    public FragmentTransaction addToBackStack(String str) {
-        if (this.mAllowAddToBackStack) {
-            this.mAddToBackStack = true;
-            this.mName = str;
-            return this;
-        }
-        throw new IllegalStateException("This FragmentTransaction is not allowed to be added to the back stack.");
-    }
-
-    public FragmentTransaction attach(Fragment fragment) {
-        addOp(new Op(7, fragment));
+    public FragmentTransaction add(int i, Fragment fragment) {
+        doAddOp(i, fragment, null, 1);
         return this;
     }
 
-    public abstract int commit();
-
-    public abstract int commitAllowingStateLoss();
-
-    public abstract void commitNow();
-
-    public abstract void commitNowAllowingStateLoss();
-
-    public FragmentTransaction detach(Fragment fragment) {
-        addOp(new Op(6, fragment));
-        return this;
-    }
-
-    public FragmentTransaction disallowAddToBackStack() {
-        if (this.mAddToBackStack) {
-            throw new IllegalStateException("This transaction is already being added to the back stack");
-        }
-        this.mAllowAddToBackStack = false;
+    public FragmentTransaction add(int i, Fragment fragment, String str) {
+        doAddOp(i, fragment, str, 1);
         return this;
     }
 
@@ -241,27 +125,26 @@ public abstract class FragmentTransaction {
         if (i != 0) {
             if (i == -1) {
                 throw new IllegalArgumentException("Can't add fragment " + fragment + " with tag " + str + " to container view with no id");
-            }
-            if (fragment.mFragmentId != 0 && fragment.mFragmentId != i) {
+            } else if (fragment.mFragmentId != 0 && fragment.mFragmentId != i) {
                 throw new IllegalStateException("Can't change container ID of fragment " + fragment + ": was " + fragment.mFragmentId + " now " + i);
+            } else {
+                fragment.mFragmentId = i;
+                fragment.mContainerId = i;
             }
-            fragment.mFragmentId = i;
-            fragment.mContainerId = i;
         }
         addOp(new Op(i2, fragment));
     }
 
-    public FragmentTransaction hide(Fragment fragment) {
-        addOp(new Op(4, fragment));
+    public FragmentTransaction replace(int i, Fragment fragment) {
+        return replace(i, fragment, null);
+    }
+
+    public FragmentTransaction replace(int i, Fragment fragment, String str) {
+        if (i == 0) {
+            throw new IllegalArgumentException("Must use non-zero containerViewId");
+        }
+        doAddOp(i, fragment, str, 2);
         return this;
-    }
-
-    public boolean isAddToBackStackAllowed() {
-        return this.mAllowAddToBackStack;
-    }
-
-    public boolean isEmpty() {
-        return this.mOps.isEmpty();
     }
 
     public FragmentTransaction remove(Fragment fragment) {
@@ -269,66 +152,38 @@ public abstract class FragmentTransaction {
         return this;
     }
 
-    public FragmentTransaction replace(int i, Fragment fragment) {
-        return replace(i, fragment, (String) null);
-    }
-
-    public FragmentTransaction replace(int i, Fragment fragment, String str) {
-        if (i != 0) {
-            doAddOp(i, fragment, str, 2);
-            return this;
-        }
-        throw new IllegalArgumentException("Must use non-zero containerViewId");
-    }
-
-    public final FragmentTransaction replace(int i, Class<? extends Fragment> cls, Bundle bundle) {
-        return replace(i, cls, bundle, null);
-    }
-
-    public final FragmentTransaction replace(int i, Class<? extends Fragment> cls, Bundle bundle, String str) {
-        return replace(i, createFragment(cls, bundle), str);
-    }
-
-    public FragmentTransaction runOnCommit(Runnable runnable) {
-        disallowAddToBackStack();
-        if (this.mCommitRunnables == null) {
-            this.mCommitRunnables = new ArrayList<>();
-        }
-        this.mCommitRunnables.add(runnable);
+    public FragmentTransaction hide(Fragment fragment) {
+        addOp(new Op(4, fragment));
         return this;
     }
 
-    @Deprecated
-    public FragmentTransaction setAllowOptimization(boolean z) {
-        return setReorderingAllowed(z);
-    }
-
-    @Deprecated
-    public FragmentTransaction setBreadCrumbShortTitle(int i) {
-        this.mBreadCrumbShortTitleRes = i;
-        this.mBreadCrumbShortTitleText = null;
+    public FragmentTransaction show(Fragment fragment) {
+        addOp(new Op(5, fragment));
         return this;
     }
 
-    @Deprecated
-    public FragmentTransaction setBreadCrumbShortTitle(CharSequence charSequence) {
-        this.mBreadCrumbShortTitleRes = 0;
-        this.mBreadCrumbShortTitleText = charSequence;
+    public FragmentTransaction detach(Fragment fragment) {
+        addOp(new Op(6, fragment));
         return this;
     }
 
-    @Deprecated
-    public FragmentTransaction setBreadCrumbTitle(int i) {
-        this.mBreadCrumbTitleRes = i;
-        this.mBreadCrumbTitleText = null;
+    public FragmentTransaction attach(Fragment fragment) {
+        addOp(new Op(7, fragment));
         return this;
     }
 
-    @Deprecated
-    public FragmentTransaction setBreadCrumbTitle(CharSequence charSequence) {
-        this.mBreadCrumbTitleRes = 0;
-        this.mBreadCrumbTitleText = charSequence;
+    public FragmentTransaction setPrimaryNavigationFragment(Fragment fragment) {
+        addOp(new Op(8, fragment));
         return this;
+    }
+
+    public FragmentTransaction setMaxLifecycle(Fragment fragment, Lifecycle.State state) {
+        addOp(new Op(10, fragment, state));
+        return this;
+    }
+
+    public boolean isEmpty() {
+        return this.mOps.isEmpty();
     }
 
     public FragmentTransaction setCustomAnimations(int i, int i2) {
@@ -343,18 +198,23 @@ public abstract class FragmentTransaction {
         return this;
     }
 
-    public FragmentTransaction setMaxLifecycle(Fragment fragment, Lifecycle.State state) {
-        addOp(new Op(10, fragment, state));
-        return this;
-    }
-
-    public FragmentTransaction setPrimaryNavigationFragment(Fragment fragment) {
-        addOp(new Op(8, fragment));
-        return this;
-    }
-
-    public FragmentTransaction setReorderingAllowed(boolean z) {
-        this.mReorderingAllowed = z;
+    public FragmentTransaction addSharedElement(View view, String str) {
+        if (FragmentTransition.supportsTransition()) {
+            String transitionName = ViewCompat.getTransitionName(view);
+            if (transitionName == null) {
+                throw new IllegalArgumentException("Unique transitionNames are required for all sharedElements");
+            }
+            if (this.mSharedElementSourceNames == null) {
+                this.mSharedElementSourceNames = new ArrayList<>();
+                this.mSharedElementTargetNames = new ArrayList<>();
+            } else if (this.mSharedElementTargetNames.contains(str)) {
+                throw new IllegalArgumentException("A shared element with the target name '" + str + "' has already been added to the transaction.");
+            } else if (this.mSharedElementSourceNames.contains(transitionName)) {
+                throw new IllegalArgumentException("A shared element with the source name '" + transitionName + "' has already been added to the transaction.");
+            }
+            this.mSharedElementSourceNames.add(transitionName);
+            this.mSharedElementTargetNames.add(str);
+        }
         return this;
     }
 
@@ -363,13 +223,72 @@ public abstract class FragmentTransaction {
         return this;
     }
 
-    @Deprecated
     public FragmentTransaction setTransitionStyle(int i) {
+        this.mTransitionStyle = i;
         return this;
     }
 
-    public FragmentTransaction show(Fragment fragment) {
-        addOp(new Op(5, fragment));
+    public FragmentTransaction addToBackStack(String str) {
+        if (!this.mAllowAddToBackStack) {
+            throw new IllegalStateException("This FragmentTransaction is not allowed to be added to the back stack.");
+        }
+        this.mAddToBackStack = true;
+        this.mName = str;
+        return this;
+    }
+
+    public boolean isAddToBackStackAllowed() {
+        return this.mAllowAddToBackStack;
+    }
+
+    public FragmentTransaction disallowAddToBackStack() {
+        if (this.mAddToBackStack) {
+            throw new IllegalStateException("This transaction is already being added to the back stack");
+        }
+        this.mAllowAddToBackStack = false;
+        return this;
+    }
+
+    public FragmentTransaction setBreadCrumbTitle(int i) {
+        this.mBreadCrumbTitleRes = i;
+        this.mBreadCrumbTitleText = null;
+        return this;
+    }
+
+    public FragmentTransaction setBreadCrumbTitle(CharSequence charSequence) {
+        this.mBreadCrumbTitleRes = 0;
+        this.mBreadCrumbTitleText = charSequence;
+        return this;
+    }
+
+    public FragmentTransaction setBreadCrumbShortTitle(int i) {
+        this.mBreadCrumbShortTitleRes = i;
+        this.mBreadCrumbShortTitleText = null;
+        return this;
+    }
+
+    public FragmentTransaction setBreadCrumbShortTitle(CharSequence charSequence) {
+        this.mBreadCrumbShortTitleRes = 0;
+        this.mBreadCrumbShortTitleText = charSequence;
+        return this;
+    }
+
+    public FragmentTransaction setReorderingAllowed(boolean z) {
+        this.mReorderingAllowed = z;
+        return this;
+    }
+
+    @Deprecated
+    public FragmentTransaction setAllowOptimization(boolean z) {
+        return setReorderingAllowed(z);
+    }
+
+    public FragmentTransaction runOnCommit(Runnable runnable) {
+        disallowAddToBackStack();
+        if (this.mCommitRunnables == null) {
+            this.mCommitRunnables = new ArrayList<>();
+        }
+        this.mCommitRunnables.add(runnable);
         return this;
     }
 }

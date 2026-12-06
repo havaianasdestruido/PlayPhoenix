@@ -14,33 +14,10 @@ class ViewGroupUtilsApi14 {
     private static Field sLayoutSuppressedField;
     private static boolean sLayoutSuppressedFieldFetched;
 
-    private static void cancelLayoutTransition(LayoutTransition layoutTransition) {
-        if (!sCancelMethodFetched) {
-            try {
-                Method declaredMethod = LayoutTransition.class.getDeclaredMethod("cancel", new Class[0]);
-                sCancelMethod = declaredMethod;
-                declaredMethod.setAccessible(true);
-            } catch (NoSuchMethodException e) {
-                Log.i("ViewGroupUtilsApi14", "Failed to access cancel method by reflection");
-            }
-            sCancelMethodFetched = true;
-        }
-        Method method = sCancelMethod;
-        if (method != null) {
-            try {
-                method.invoke(layoutTransition, new Object[0]);
-            } catch (IllegalAccessException e2) {
-                Log.i("ViewGroupUtilsApi14", "Failed to access cancel method by reflection");
-            } catch (InvocationTargetException e3) {
-                Log.i("ViewGroupUtilsApi14", "Failed to invoke cancel method by reflection");
-            }
-        }
-    }
-
     /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0091  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0097 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0085  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0092  */
+    /* JADX WARN: Removed duplicated region for block: B:46:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct code enable 'Show inconsistent code' option in preferences
@@ -77,13 +54,12 @@ class ViewGroupUtilsApi14 {
         L39:
             android.animation.LayoutTransition r0 = androidx.transition.ViewGroupUtilsApi14.sEmptyLayoutTransition
             if (r6 == r0) goto L42
-            int r0 = androidx.transition.R$id.transition_layout_save
+            int r0 = androidx.transition.R.id.transition_layout_save
             r5.setTag(r0, r6)
         L42:
             android.animation.LayoutTransition r6 = androidx.transition.ViewGroupUtilsApi14.sEmptyLayoutTransition
-        L44:
             r5.setLayoutTransition(r6)
-            return
+            goto L9a
         L48:
             r5.setLayoutTransition(r3)
             boolean r6 = androidx.transition.ViewGroupUtilsApi14.sLayoutSuppressedFieldFetched
@@ -103,38 +79,61 @@ class ViewGroupUtilsApi14 {
             androidx.transition.ViewGroupUtilsApi14.sLayoutSuppressedFieldFetched = r1
         L67:
             java.lang.reflect.Field r6 = androidx.transition.ViewGroupUtilsApi14.sLayoutSuppressedField
-            if (r6 == 0) goto L82
-            boolean r6 = r6.getBoolean(r5)     // Catch: java.lang.IllegalAccessException -> L7c
-            if (r6 == 0) goto L7a
-            java.lang.reflect.Field r1 = androidx.transition.ViewGroupUtilsApi14.sLayoutSuppressedField     // Catch: java.lang.IllegalAccessException -> L77
-            r1.setBoolean(r5, r2)     // Catch: java.lang.IllegalAccessException -> L77
-            goto L7a
-        L77:
+            if (r6 == 0) goto L83
+            boolean r6 = r6.getBoolean(r5)     // Catch: java.lang.IllegalAccessException -> L7d
+            if (r6 == 0) goto L7b
+            java.lang.reflect.Field r1 = androidx.transition.ViewGroupUtilsApi14.sLayoutSuppressedField     // Catch: java.lang.IllegalAccessException -> L78
+            r1.setBoolean(r5, r2)     // Catch: java.lang.IllegalAccessException -> L78
+            goto L7b
+        L78:
             r1 = move-exception
             r2 = r6
-            goto L7d
-        L7a:
+            goto L7e
+        L7b:
             r2 = r6
-            goto L82
-        L7c:
-            r6 = move-exception
+            goto L83
         L7d:
+            r6 = move-exception
+        L7e:
             java.lang.String r6 = "Failed to get mLayoutSuppressed field by reflection"
             android.util.Log.i(r0, r6)
-        L82:
-            if (r2 == 0) goto L87
+        L83:
+            if (r2 == 0) goto L88
             r5.requestLayout()
-        L87:
-            int r6 = androidx.transition.R$id.transition_layout_save
+        L88:
+            int r6 = androidx.transition.R.id.transition_layout_save
             java.lang.Object r6 = r5.getTag(r6)
             android.animation.LayoutTransition r6 = (android.animation.LayoutTransition) r6
-            if (r6 == 0) goto L97
-            int r0 = androidx.transition.R$id.transition_layout_save
+            if (r6 == 0) goto L9a
+            int r0 = androidx.transition.R.id.transition_layout_save
             r5.setTag(r0, r3)
-            goto L44
-        L97:
+            r5.setLayoutTransition(r6)
+        L9a:
             return
         */
         throw new UnsupportedOperationException("Method not decompiled: androidx.transition.ViewGroupUtilsApi14.suppressLayout(android.view.ViewGroup, boolean):void");
+    }
+
+    private static void cancelLayoutTransition(LayoutTransition layoutTransition) {
+        if (!sCancelMethodFetched) {
+            try {
+                Method declaredMethod = LayoutTransition.class.getDeclaredMethod("cancel", new Class[0]);
+                sCancelMethod = declaredMethod;
+                declaredMethod.setAccessible(true);
+            } catch (NoSuchMethodException e) {
+                Log.i("ViewGroupUtilsApi14", "Failed to access cancel method by reflection");
+            }
+            sCancelMethodFetched = true;
+        }
+        Method method = sCancelMethod;
+        if (method != null) {
+            try {
+                method.invoke(layoutTransition, new Object[0]);
+            } catch (IllegalAccessException e2) {
+                Log.i("ViewGroupUtilsApi14", "Failed to access cancel method by reflection");
+            } catch (InvocationTargetException e3) {
+                Log.i("ViewGroupUtilsApi14", "Failed to invoke cancel method by reflection");
+            }
+        }
     }
 }

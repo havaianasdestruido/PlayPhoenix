@@ -1,7 +1,5 @@
 package android.arch.lifecycle;
 
-import androidx.lifecycle.LifecycleObserver;
-
 /* loaded from: classes.dex */
 interface FullLifecycleObserver extends LifecycleObserver {
     void onCreate(LifecycleOwner lifecycleOwner);

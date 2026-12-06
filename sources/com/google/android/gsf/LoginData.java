@@ -68,6 +68,40 @@ public class LoginData implements Parcelable {
         this.mOAuthAccessToken = null;
     }
 
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.mUsername);
+        parcel.writeString(this.mEncryptedPassword);
+        parcel.writeString(this.mPassword);
+        parcel.writeString(this.mService);
+        parcel.writeString(this.mCaptchaToken);
+        byte[] bArr = this.mCaptchaData;
+        if (bArr == null) {
+            parcel.writeInt(-1);
+        } else {
+            parcel.writeInt(bArr.length);
+            parcel.writeByteArray(this.mCaptchaData);
+        }
+        parcel.writeString(this.mCaptchaMimeType);
+        parcel.writeString(this.mCaptchaAnswer);
+        parcel.writeInt(this.mFlags);
+        Status status = this.mStatus;
+        if (status == null) {
+            parcel.writeString(null);
+        } else {
+            parcel.writeString(status.name());
+        }
+        parcel.writeString(this.mJsonString);
+        parcel.writeString(this.mSid);
+        parcel.writeString(this.mAuthtoken);
+        parcel.writeString(this.mOAuthAccessToken);
+    }
+
     private LoginData(Parcel parcel) {
         this.mUsername = null;
         this.mEncryptedPassword = null;
@@ -84,11 +118,6 @@ public class LoginData implements Parcelable {
         this.mAuthtoken = null;
         this.mOAuthAccessToken = null;
         readFromParcel(parcel);
-    }
-
-    @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
     }
 
     public void readFromParcel(Parcel parcel) {
@@ -118,30 +147,5 @@ public class LoginData implements Parcelable {
         this.mSid = parcel.readString();
         this.mAuthtoken = parcel.readString();
         this.mOAuthAccessToken = parcel.readString();
-    }
-
-    @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.mUsername);
-        parcel.writeString(this.mEncryptedPassword);
-        parcel.writeString(this.mPassword);
-        parcel.writeString(this.mService);
-        parcel.writeString(this.mCaptchaToken);
-        byte[] bArr = this.mCaptchaData;
-        if (bArr == null) {
-            parcel.writeInt(-1);
-        } else {
-            parcel.writeInt(bArr.length);
-            parcel.writeByteArray(this.mCaptchaData);
-        }
-        parcel.writeString(this.mCaptchaMimeType);
-        parcel.writeString(this.mCaptchaAnswer);
-        parcel.writeInt(this.mFlags);
-        Status status = this.mStatus;
-        parcel.writeString(status == null ? null : status.name());
-        parcel.writeString(this.mJsonString);
-        parcel.writeString(this.mSid);
-        parcel.writeString(this.mAuthtoken);
-        parcel.writeString(this.mOAuthAccessToken);
     }
 }

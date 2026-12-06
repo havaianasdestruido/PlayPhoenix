@@ -2,13 +2,13 @@ package com.google.common.flogger.backend;
 
 import java.util.logging.Level;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class LoggerBackend {
     public abstract String getLoggerName();
 
-    public abstract void handleError(RuntimeException runtimeException, LogData logData);
+    public abstract void handleError(RuntimeException error, LogData badData);
 
-    public abstract boolean isLoggable(Level level);
+    public abstract boolean isLoggable(Level lvl);
 
-    public abstract void log(LogData logData);
+    public abstract void log(LogData data);
 }

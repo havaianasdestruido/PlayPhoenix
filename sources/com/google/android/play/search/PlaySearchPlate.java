@@ -5,9 +5,9 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.FrameLayout;
-import com.google.android.play.R$id;
+import com.google.android.play.R;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public class PlaySearchPlate extends FrameLayout {
     private PlaySearchActionButtonsContainer mActionsContainer;
     private PlaySearchNavigationButton mNavButton;
@@ -17,48 +17,20 @@ public class PlaySearchPlate extends FrameLayout {
         this(context, null);
     }
 
-    public PlaySearchPlate(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
+    public PlaySearchPlate(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
     }
 
-    public PlaySearchPlate(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-    }
-
-    public void configureFocus(View.OnFocusChangeListener onFocusChangeListener, int i) {
-        this.mSearchPlateTextContainer.configureFocus(onFocusChangeListener, i);
-    }
-
-    public int getFocusViewId() {
-        return R$id.search_box_text_input;
+    public PlaySearchPlate(Context context, AttributeSet attrs, int defStyle) {
+        super(context, attrs, defStyle);
     }
 
     @Override // android.view.View
     protected void onFinishInflate() {
         super.onFinishInflate();
-        this.mNavButton = (PlaySearchNavigationButton) findViewById(R$id.navigation_button);
-        this.mSearchPlateTextContainer = (PlaySearchPlateTextContainer) findViewById(R$id.text_container);
-        this.mActionsContainer = (PlaySearchActionButtonsContainer) findViewById(R$id.search_plate_actions_container);
-    }
-
-    public void setBurgerMenuOpenDescription(int i) {
-        this.mNavButton.setBurgerMenuOpenDescription(i);
-    }
-
-    public void setHint(CharSequence charSequence) {
-        this.mSearchPlateTextContainer.setHint(charSequence);
-    }
-
-    public void setIdleBackgroundDrawable(Drawable drawable) {
-        this.mSearchPlateTextContainer.setIdleBackgroundDrawable(drawable);
-    }
-
-    public void setIdleContentDescription(CharSequence charSequence) {
-        this.mSearchPlateTextContainer.setIdleContentDescription(charSequence);
-    }
-
-    public void setIdleModeDrawerIconState(int i) {
-        this.mNavButton.setIdleModeDrawerIconState(i);
+        this.mNavButton = (PlaySearchNavigationButton) findViewById(R.id.navigation_button);
+        this.mSearchPlateTextContainer = (PlaySearchPlateTextContainer) findViewById(R.id.text_container);
+        this.mActionsContainer = (PlaySearchActionButtonsContainer) findViewById(R.id.search_plate_actions_container);
     }
 
     public void setPlaySearchController(PlaySearchController playSearchController, PlaySearchVoiceController playSearchVoiceController) {
@@ -67,7 +39,39 @@ public class PlaySearchPlate extends FrameLayout {
         this.mActionsContainer.setPlaySearchController(playSearchController);
     }
 
-    public void setUseHintOnIdle(boolean z) {
-        this.mSearchPlateTextContainer.setUseHintOnIdle(z);
+    public void setHint(CharSequence hint) {
+        this.mSearchPlateTextContainer.setHint(hint);
+    }
+
+    public void configureFocus(View.OnFocusChangeListener listener, int nextFocusDownId) {
+        this.mSearchPlateTextContainer.configureFocus(listener, nextFocusDownId);
+    }
+
+    public int getFocusViewId() {
+        return R.id.search_box_text_input;
+    }
+
+    public void setIdleModeDrawerIconState(int idleState) {
+        this.mNavButton.setIdleModeDrawerIconState(idleState);
+    }
+
+    public void setBurgerMenuOpenDescription(int descriptionResId) {
+        this.mNavButton.setBurgerMenuOpenDescription(descriptionResId);
+    }
+
+    public void setIdleBackgroundDrawable(Drawable idleBackground) {
+        this.mSearchPlateTextContainer.setIdleBackgroundDrawable(idleBackground);
+    }
+
+    public void setIdleContentDescription(CharSequence idleContentDescription) {
+        this.mSearchPlateTextContainer.setIdleContentDescription(idleContentDescription);
+    }
+
+    public void addActionItem(View itemView) {
+        this.mActionsContainer.addActionItem(itemView);
+    }
+
+    public void setUseHintOnIdle(boolean useHintOnIdle) {
+        this.mSearchPlateTextContainer.setUseHintOnIdle(useHintOnIdle);
     }
 }

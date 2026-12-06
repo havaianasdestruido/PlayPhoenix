@@ -11,48 +11,46 @@ public final class OnBackPressedDispatcher {
     private final Runnable mFallbackOnBackPressed;
     final ArrayDeque<OnBackPressedCallback> mOnBackPressedCallbacks;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public class LifecycleOnBackPressedCancellable implements LifecycleEventObserver, Cancellable {
-        private Cancellable mCurrentCancellable;
-        private final Lifecycle mLifecycle;
-        private final OnBackPressedCallback mOnBackPressedCallback;
+    public OnBackPressedDispatcher() {
+        this(null);
+    }
 
-        LifecycleOnBackPressedCancellable(Lifecycle lifecycle, OnBackPressedCallback onBackPressedCallback) {
-            this.mLifecycle = lifecycle;
-            this.mOnBackPressedCallback = onBackPressedCallback;
-            lifecycle.addObserver(this);
+    public OnBackPressedDispatcher(Runnable runnable) {
+        this.mOnBackPressedCallbacks = new ArrayDeque<>();
+        this.mFallbackOnBackPressed = runnable;
+    }
+
+    Cancellable addCancellableCallback(OnBackPressedCallback onBackPressedCallback) {
+        this.mOnBackPressedCallbacks.add(onBackPressedCallback);
+        OnBackPressedCancellable onBackPressedCancellable = new OnBackPressedCancellable(onBackPressedCallback);
+        onBackPressedCallback.addCancellable(onBackPressedCancellable);
+        return onBackPressedCancellable;
+    }
+
+    public void addCallback(LifecycleOwner lifecycleOwner, OnBackPressedCallback onBackPressedCallback) {
+        Lifecycle lifecycle = lifecycleOwner.getLifecycle();
+        if (lifecycle.getCurrentState() == Lifecycle.State.DESTROYED) {
+            return;
         }
+        onBackPressedCallback.addCancellable(new LifecycleOnBackPressedCancellable(lifecycle, onBackPressedCallback));
+    }
 
-        @Override // androidx.activity.Cancellable
-        public void cancel() {
-            this.mLifecycle.removeObserver(this);
-            this.mOnBackPressedCallback.removeCancellable(this);
-            Cancellable cancellable = this.mCurrentCancellable;
-            if (cancellable != null) {
-                cancellable.cancel();
-                this.mCurrentCancellable = null;
+    public void onBackPressed() {
+        Iterator<OnBackPressedCallback> descendingIterator = this.mOnBackPressedCallbacks.descendingIterator();
+        while (descendingIterator.hasNext()) {
+            OnBackPressedCallback next = descendingIterator.next();
+            if (next.isEnabled()) {
+                next.handleOnBackPressed();
+                return;
             }
         }
-
-        @Override // android.arch.lifecycle.LifecycleEventObserver
-        public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
-            if (event == Lifecycle.Event.ON_START) {
-                this.mCurrentCancellable = OnBackPressedDispatcher.this.addCancellableCallback(this.mOnBackPressedCallback);
-            } else if (event != Lifecycle.Event.ON_STOP) {
-                if (event == Lifecycle.Event.ON_DESTROY) {
-                    cancel();
-                }
-            } else {
-                Cancellable cancellable = this.mCurrentCancellable;
-                if (cancellable != null) {
-                    cancellable.cancel();
-                }
-            }
+        Runnable runnable = this.mFallbackOnBackPressed;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
+    /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public class OnBackPressedCancellable implements Cancellable {
         private final OnBackPressedCallback mOnBackPressedCallback;
@@ -68,42 +66,41 @@ public final class OnBackPressedDispatcher {
         }
     }
 
-    public OnBackPressedDispatcher() {
-        this(null);
-    }
+    /* loaded from: classes.dex */
+    private class LifecycleOnBackPressedCancellable implements LifecycleEventObserver, Cancellable {
+        private Cancellable mCurrentCancellable;
+        private final Lifecycle mLifecycle;
+        private final OnBackPressedCallback mOnBackPressedCallback;
 
-    public OnBackPressedDispatcher(Runnable runnable) {
-        this.mOnBackPressedCallbacks = new ArrayDeque<>();
-        this.mFallbackOnBackPressed = runnable;
-    }
-
-    public void addCallback(LifecycleOwner lifecycleOwner, OnBackPressedCallback onBackPressedCallback) {
-        Lifecycle lifecycle = lifecycleOwner.getLifecycle();
-        if (lifecycle.getCurrentState() == Lifecycle.State.DESTROYED) {
-            return;
+        LifecycleOnBackPressedCancellable(Lifecycle lifecycle, OnBackPressedCallback onBackPressedCallback) {
+            this.mLifecycle = lifecycle;
+            this.mOnBackPressedCallback = onBackPressedCallback;
+            lifecycle.addObserver(this);
         }
-        onBackPressedCallback.addCancellable(new LifecycleOnBackPressedCancellable(lifecycle, onBackPressedCallback));
-    }
 
-    Cancellable addCancellableCallback(OnBackPressedCallback onBackPressedCallback) {
-        this.mOnBackPressedCallbacks.add(onBackPressedCallback);
-        OnBackPressedCancellable onBackPressedCancellable = new OnBackPressedCancellable(onBackPressedCallback);
-        onBackPressedCallback.addCancellable(onBackPressedCancellable);
-        return onBackPressedCancellable;
-    }
-
-    public void onBackPressed() {
-        Iterator<OnBackPressedCallback> descendingIterator = this.mOnBackPressedCallbacks.descendingIterator();
-        while (descendingIterator.hasNext()) {
-            OnBackPressedCallback next = descendingIterator.next();
-            if (next.isEnabled()) {
-                next.handleOnBackPressed();
-                return;
+        @Override // android.arch.lifecycle.LifecycleEventObserver
+        public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
+            if (event == Lifecycle.Event.ON_START) {
+                this.mCurrentCancellable = OnBackPressedDispatcher.this.addCancellableCallback(this.mOnBackPressedCallback);
+            } else if (event == Lifecycle.Event.ON_STOP) {
+                Cancellable cancellable = this.mCurrentCancellable;
+                if (cancellable != null) {
+                    cancellable.cancel();
+                }
+            } else if (event == Lifecycle.Event.ON_DESTROY) {
+                cancel();
             }
         }
-        Runnable runnable = this.mFallbackOnBackPressed;
-        if (runnable != null) {
-            runnable.run();
+
+        @Override // androidx.activity.Cancellable
+        public void cancel() {
+            this.mLifecycle.removeObserver(this);
+            this.mOnBackPressedCallback.removeCancellable(this);
+            Cancellable cancellable = this.mCurrentCancellable;
+            if (cancellable != null) {
+                cancellable.cancel();
+                this.mCurrentCancellable = null;
+            }
         }
     }
 }

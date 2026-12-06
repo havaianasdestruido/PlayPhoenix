@@ -1,5 +1,6 @@
 package android.support.v7.widget;
 
+import android.graphics.Insets;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
@@ -9,8 +10,11 @@ import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.ScaleDrawable;
 import android.os.Build;
+import android.support.v4.graphics.drawable.DrawableCompat;
 import android.support.v4.graphics.drawable.WrappedDrawable;
 import android.support.v7.graphics.drawable.DrawableWrapper;
+import android.util.Log;
+import java.lang.reflect.Field;
 
 /* loaded from: classes.dex */
 public class DrawableUtils {
@@ -28,27 +32,99 @@ public class DrawableUtils {
         }
     }
 
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static Rect getOpticalBounds(Drawable drawable) {
+        Field[] fields;
+        if (Build.VERSION.SDK_INT >= 29) {
+            Insets opticalInsets = drawable.getOpticalInsets();
+            Rect rect = new Rect();
+            rect.left = opticalInsets.left;
+            rect.right = opticalInsets.right;
+            rect.top = opticalInsets.top;
+            rect.bottom = opticalInsets.bottom;
+            return rect;
+        }
+        if (sInsetsClazz != null) {
+            try {
+                Drawable unwrap = DrawableCompat.unwrap(drawable);
+                Object invoke = unwrap.getClass().getMethod("getOpticalInsets", new Class[0]).invoke(unwrap, new Object[0]);
+                if (invoke != null) {
+                    Rect rect2 = new Rect();
+                    for (Field field : sInsetsClazz.getFields()) {
+                        String name = field.getName();
+                        char c = 65535;
+                        switch (name.hashCode()) {
+                            case -1383228885:
+                                if (name.equals("bottom")) {
+                                    c = 3;
+                                    break;
+                                }
+                                break;
+                            case 115029:
+                                if (name.equals("top")) {
+                                    c = 1;
+                                    break;
+                                }
+                                break;
+                            case 3317767:
+                                if (name.equals("left")) {
+                                    c = 0;
+                                    break;
+                                }
+                                break;
+                            case 108511772:
+                                if (name.equals("right")) {
+                                    c = 2;
+                                    break;
+                                }
+                                break;
+                        }
+                        if (c == 0) {
+                            rect2.left = field.getInt(invoke);
+                        } else if (c == 1) {
+                            rect2.top = field.getInt(invoke);
+                        } else if (c == 2) {
+                            rect2.right = field.getInt(invoke);
+                        } else if (c == 3) {
+                            rect2.bottom = field.getInt(invoke);
+                        }
+                    }
+                    return rect2;
+                }
+            } catch (Exception e) {
+                Log.e("DrawableUtils", "Couldn't obtain the optical insets. Ignoring.");
+            }
+        }
+        return INSETS_NONE;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static void fixDrawable(Drawable drawable) {
+        if (Build.VERSION.SDK_INT == 21 && "android.graphics.drawable.VectorDrawable".equals(drawable.getClass().getName())) {
+            fixVectorDrawableTinting(drawable);
+        }
+    }
+
     public static boolean canSafelyMutateDrawable(Drawable drawable) {
-        Drawable drawable2;
         if (Build.VERSION.SDK_INT >= 15 || !(drawable instanceof InsetDrawable)) {
             if (Build.VERSION.SDK_INT >= 15 || !(drawable instanceof GradientDrawable)) {
                 if (Build.VERSION.SDK_INT >= 17 || !(drawable instanceof LayerDrawable)) {
                     if (!(drawable instanceof DrawableContainer)) {
                         if (drawable instanceof WrappedDrawable) {
-                            drawable2 = ((WrappedDrawable) drawable).getWrappedDrawable();
-                        } else if (drawable instanceof DrawableWrapper) {
-                            drawable2 = ((DrawableWrapper) drawable).getWrappedDrawable();
-                        } else if (!(drawable instanceof ScaleDrawable)) {
-                            return true;
-                        } else {
-                            drawable2 = ((ScaleDrawable) drawable).getDrawable();
+                            return canSafelyMutateDrawable(((WrappedDrawable) drawable).getWrappedDrawable());
                         }
-                        return canSafelyMutateDrawable(drawable2);
+                        if (drawable instanceof DrawableWrapper) {
+                            return canSafelyMutateDrawable(((DrawableWrapper) drawable).getWrappedDrawable());
+                        }
+                        if (drawable instanceof ScaleDrawable) {
+                            return canSafelyMutateDrawable(((ScaleDrawable) drawable).getDrawable());
+                        }
+                        return true;
                     }
                     Drawable.ConstantState constantState = drawable.getConstantState();
                     if (constantState instanceof DrawableContainer.DrawableContainerState) {
-                        for (Drawable drawable3 : ((DrawableContainer.DrawableContainerState) constantState).getChildren()) {
-                            if (!canSafelyMutateDrawable(drawable3)) {
+                        for (Drawable drawable2 : ((DrawableContainer.DrawableContainerState) constantState).getChildren()) {
+                            if (!canSafelyMutateDrawable(drawable2)) {
                                 return false;
                             }
                         }
@@ -63,13 +139,6 @@ public class DrawableUtils {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void fixDrawable(Drawable drawable) {
-        if (Build.VERSION.SDK_INT == 21 && "android.graphics.drawable.VectorDrawable".equals(drawable.getClass().getName())) {
-            fixVectorDrawableTinting(drawable);
-        }
-    }
-
     private static void fixVectorDrawableTinting(Drawable drawable) {
         int[] state = drawable.getState();
         if (state == null || state.length == 0) {
@@ -81,21 +150,24 @@ public class DrawableUtils {
     }
 
     public static PorterDuff.Mode parseTintMode(int i, PorterDuff.Mode mode) {
-        switch (i) {
-            case 3:
-                return PorterDuff.Mode.SRC_OVER;
-            case 5:
-                return PorterDuff.Mode.SRC_IN;
-            case 9:
-                return PorterDuff.Mode.SRC_ATOP;
-            case 14:
-                return PorterDuff.Mode.MULTIPLY;
-            case 15:
-                return PorterDuff.Mode.SCREEN;
-            case 16:
-                return PorterDuff.Mode.ADD;
-            default:
-                return mode;
+        if (i != 3) {
+            if (i != 5) {
+                if (i == 9) {
+                    return PorterDuff.Mode.SRC_ATOP;
+                }
+                switch (i) {
+                    case 14:
+                        return PorterDuff.Mode.MULTIPLY;
+                    case 15:
+                        return PorterDuff.Mode.SCREEN;
+                    case 16:
+                        return PorterDuff.Mode.ADD;
+                    default:
+                        return mode;
+                }
+            }
+            return PorterDuff.Mode.SRC_IN;
         }
+        return PorterDuff.Mode.SRC_OVER;
     }
 }

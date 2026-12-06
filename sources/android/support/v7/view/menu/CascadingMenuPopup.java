@@ -5,11 +5,11 @@ import android.content.res.Resources;
 import android.graphics.Rect;
 import android.os.Build;
 import android.os.Handler;
+import android.os.Parcelable;
 import android.os.SystemClock;
 import android.support.v4.view.GravityCompat;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R$dimen;
-import android.support.v7.appcompat.R$layout;
+import android.support.v7.appcompat.R;
 import android.support.v7.view.menu.MenuPresenter;
 import android.support.v7.widget.MenuItemHoverListener;
 import android.support.v7.widget.MenuPopupWindow;
@@ -28,10 +28,9 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.OnKeyListener, PopupWindow.OnDismissListener {
-    private static final int ITEM_LAYOUT = R$layout.abc_cascading_menu_item_layout;
+final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.OnKeyListener, PopupWindow.OnDismissListener {
+    private static final int ITEM_LAYOUT = R.layout.abc_cascading_menu_item_layout;
     private View mAnchorView;
     private final Context mContext;
     private boolean mHasXOffset;
@@ -54,16 +53,15 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
     final ViewTreeObserver.OnGlobalLayoutListener mGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: android.support.v7.view.menu.CascadingMenuPopup.1
         @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
         public void onGlobalLayout() {
-            if (!CascadingMenuPopup.this.isShowing() || CascadingMenuPopup.this.mShowingMenus.size() <= 0 || CascadingMenuPopup.this.mShowingMenus.get(0).window.isModal()) {
-                return;
-            }
-            View view = CascadingMenuPopup.this.mShownAnchorView;
-            if (view == null || !view.isShown()) {
-                CascadingMenuPopup.this.dismiss();
-                return;
-            }
-            for (CascadingMenuInfo cascadingMenuInfo : CascadingMenuPopup.this.mShowingMenus) {
-                cascadingMenuInfo.window.show();
+            if (CascadingMenuPopup.this.isShowing() && CascadingMenuPopup.this.mShowingMenus.size() > 0 && !CascadingMenuPopup.this.mShowingMenus.get(0).window.isModal()) {
+                View view = CascadingMenuPopup.this.mShownAnchorView;
+                if (view == null || !view.isShown()) {
+                    CascadingMenuPopup.this.dismiss();
+                    return;
+                }
+                for (CascadingMenuInfo cascadingMenuInfo : CascadingMenuPopup.this.mShowingMenus) {
+                    cascadingMenuInfo.window.show();
+                }
             }
         }
     };
@@ -84,6 +82,11 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
         }
     };
     private final MenuItemHoverListener mMenuItemHoverListener = new MenuItemHoverListener() { // from class: android.support.v7.view.menu.CascadingMenuPopup.3
+        @Override // android.support.v7.widget.MenuItemHoverListener
+        public void onItemHoverExit(MenuBuilder menuBuilder, MenuItem menuItem) {
+            CascadingMenuPopup.this.mSubMenuHoverHandler.removeCallbacksAndMessages(menuBuilder);
+        }
+
         @Override // android.support.v7.widget.MenuItemHoverListener
         public void onItemHoverEnter(final MenuBuilder menuBuilder, final MenuItem menuItem) {
             CascadingMenuPopup.this.mSubMenuHoverHandler.removeCallbacksAndMessages(null);
@@ -118,34 +121,11 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
                 }
             }, menuBuilder, SystemClock.uptimeMillis() + 200);
         }
-
-        @Override // android.support.v7.widget.MenuItemHoverListener
-        public void onItemHoverExit(MenuBuilder menuBuilder, MenuItem menuItem) {
-            CascadingMenuPopup.this.mSubMenuHoverHandler.removeCallbacksAndMessages(menuBuilder);
-        }
     };
     private int mRawDropDownGravity = 0;
     private int mDropDownGravity = 0;
     private boolean mForceShowIcon = false;
     private int mLastPosition = getInitialMenuPosition();
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public class CascadingMenuInfo {
-        public final MenuBuilder menu;
-        public final int position;
-        public final MenuPopupWindow window;
-
-        public CascadingMenuInfo(MenuPopupWindow menuPopupWindow, MenuBuilder menuBuilder, int i) {
-            this.window = menuPopupWindow;
-            this.menu = menuBuilder;
-            this.position = i;
-        }
-
-        public ListView getListView() {
-            return this.window.getListView();
-        }
-    }
 
     public CascadingMenuPopup(Context context, View view, int i, int i2, boolean z) {
         this.mContext = context;
@@ -154,8 +134,13 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
         this.mPopupStyleRes = i2;
         this.mOverflowOnly = z;
         Resources resources = context.getResources();
-        this.mMenuMaxWidth = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R$dimen.abc_config_prefDialogWidth));
+        this.mMenuMaxWidth = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
         this.mSubMenuHoverHandler = new Handler();
+    }
+
+    @Override // android.support.v7.view.menu.MenuPopup
+    public void setForceShowIcon(boolean z) {
+        this.mForceShowIcon = z;
     }
 
     private MenuPopupWindow createPopupWindow() {
@@ -170,14 +155,157 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
         return menuPopupWindow;
     }
 
-    private int findIndexOfAddedMenu(MenuBuilder menuBuilder) {
+    @Override // android.support.v7.view.menu.ShowableListMenu
+    public void show() {
+        if (isShowing()) {
+            return;
+        }
+        for (MenuBuilder menuBuilder : this.mPendingMenus) {
+            showMenu(menuBuilder);
+        }
+        this.mPendingMenus.clear();
+        View view = this.mAnchorView;
+        this.mShownAnchorView = view;
+        if (view != null) {
+            boolean z = this.mTreeObserver == null;
+            ViewTreeObserver viewTreeObserver = this.mShownAnchorView.getViewTreeObserver();
+            this.mTreeObserver = viewTreeObserver;
+            if (z) {
+                viewTreeObserver.addOnGlobalLayoutListener(this.mGlobalLayoutListener);
+            }
+            this.mShownAnchorView.addOnAttachStateChangeListener(this.mAttachStateChangeListener);
+        }
+    }
+
+    @Override // android.support.v7.view.menu.ShowableListMenu
+    public void dismiss() {
         int size = this.mShowingMenus.size();
-        for (int i = 0; i < size; i++) {
-            if (menuBuilder == this.mShowingMenus.get(i).menu) {
-                return i;
+        if (size > 0) {
+            CascadingMenuInfo[] cascadingMenuInfoArr = (CascadingMenuInfo[]) this.mShowingMenus.toArray(new CascadingMenuInfo[size]);
+            for (int i = size - 1; i >= 0; i--) {
+                CascadingMenuInfo cascadingMenuInfo = cascadingMenuInfoArr[i];
+                if (cascadingMenuInfo.window.isShowing()) {
+                    cascadingMenuInfo.window.dismiss();
+                }
             }
         }
-        return -1;
+    }
+
+    @Override // android.view.View.OnKeyListener
+    public boolean onKey(View view, int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() == 1 && i == 82) {
+            dismiss();
+            return true;
+        }
+        return false;
+    }
+
+    private int getInitialMenuPosition() {
+        return ViewCompat.getLayoutDirection(this.mAnchorView) == 1 ? 0 : 1;
+    }
+
+    private int getNextMenuPosition(int i) {
+        List<CascadingMenuInfo> list = this.mShowingMenus;
+        ListView listView = list.get(list.size() - 1).getListView();
+        int[] iArr = new int[2];
+        listView.getLocationOnScreen(iArr);
+        Rect rect = new Rect();
+        this.mShownAnchorView.getWindowVisibleDisplayFrame(rect);
+        return this.mLastPosition == 1 ? (iArr[0] + listView.getWidth()) + i > rect.right ? 0 : 1 : iArr[0] - i < 0 ? 1 : 0;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPopup
+    public void addMenu(MenuBuilder menuBuilder) {
+        menuBuilder.addMenuPresenter(this, this.mContext);
+        if (isShowing()) {
+            showMenu(menuBuilder);
+        } else {
+            this.mPendingMenus.add(menuBuilder);
+        }
+    }
+
+    private void showMenu(MenuBuilder menuBuilder) {
+        CascadingMenuInfo cascadingMenuInfo;
+        View view;
+        int i;
+        int i2;
+        int i3;
+        LayoutInflater from = LayoutInflater.from(this.mContext);
+        MenuAdapter menuAdapter = new MenuAdapter(menuBuilder, from, this.mOverflowOnly, ITEM_LAYOUT);
+        if (!isShowing() && this.mForceShowIcon) {
+            menuAdapter.setForceShowIcon(true);
+        } else if (isShowing()) {
+            menuAdapter.setForceShowIcon(MenuPopup.shouldPreserveIconSpacing(menuBuilder));
+        }
+        int measureIndividualMenuWidth = measureIndividualMenuWidth(menuAdapter, null, this.mContext, this.mMenuMaxWidth);
+        MenuPopupWindow createPopupWindow = createPopupWindow();
+        createPopupWindow.setAdapter(menuAdapter);
+        createPopupWindow.setContentWidth(measureIndividualMenuWidth);
+        createPopupWindow.setDropDownGravity(this.mDropDownGravity);
+        if (this.mShowingMenus.size() > 0) {
+            List<CascadingMenuInfo> list = this.mShowingMenus;
+            cascadingMenuInfo = list.get(list.size() - 1);
+            view = findParentViewForSubmenu(cascadingMenuInfo, menuBuilder);
+        } else {
+            cascadingMenuInfo = null;
+            view = null;
+        }
+        if (view != null) {
+            createPopupWindow.setTouchModal(false);
+            createPopupWindow.setEnterTransition(null);
+            int nextMenuPosition = getNextMenuPosition(measureIndividualMenuWidth);
+            boolean z = nextMenuPosition == 1;
+            this.mLastPosition = nextMenuPosition;
+            if (Build.VERSION.SDK_INT >= 26) {
+                createPopupWindow.setAnchorView(view);
+                i2 = 0;
+                i = 0;
+            } else {
+                int[] iArr = new int[2];
+                this.mAnchorView.getLocationOnScreen(iArr);
+                int[] iArr2 = new int[2];
+                view.getLocationOnScreen(iArr2);
+                if ((this.mDropDownGravity & 7) == 5) {
+                    iArr[0] = iArr[0] + this.mAnchorView.getWidth();
+                    iArr2[0] = iArr2[0] + view.getWidth();
+                }
+                i = iArr2[0] - iArr[0];
+                i2 = iArr2[1] - iArr[1];
+            }
+            if ((this.mDropDownGravity & 5) == 5) {
+                if (z) {
+                    i3 = i + measureIndividualMenuWidth;
+                } else {
+                    i3 = i - view.getWidth();
+                }
+            } else if (z) {
+                i3 = i + view.getWidth();
+            } else {
+                i3 = i - measureIndividualMenuWidth;
+            }
+            createPopupWindow.setHorizontalOffset(i3);
+            createPopupWindow.setOverlapAnchor(true);
+            createPopupWindow.setVerticalOffset(i2);
+        } else {
+            if (this.mHasXOffset) {
+                createPopupWindow.setHorizontalOffset(this.mXOffset);
+            }
+            if (this.mHasYOffset) {
+                createPopupWindow.setVerticalOffset(this.mYOffset);
+            }
+            createPopupWindow.setEpicenterBounds(getEpicenterBounds());
+        }
+        this.mShowingMenus.add(new CascadingMenuInfo(createPopupWindow, menuBuilder, this.mLastPosition));
+        createPopupWindow.show();
+        ListView listView = createPopupWindow.getListView();
+        listView.setOnKeyListener(this);
+        if (cascadingMenuInfo == null && this.mShowTitle && menuBuilder.getHeaderTitle() != null) {
+            FrameLayout frameLayout = (FrameLayout) from.inflate(R.layout.abc_popup_menu_header_item_layout, (ViewGroup) listView, false);
+            frameLayout.setEnabled(false);
+            ((TextView) frameLayout.findViewById(16908310)).setText(menuBuilder.getHeaderTitle());
+            listView.addHeaderView(frameLayout, null, false);
+            createPopupWindow.show();
+        }
     }
 
     private MenuItem findMenuItemForSubmenu(MenuBuilder menuBuilder, MenuBuilder menuBuilder2) {
@@ -221,205 +349,15 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
                 i2++;
             }
         }
-        if (i2 != -1 && (firstVisiblePosition = (i2 + i) - listView.getFirstVisiblePosition()) >= 0 && firstVisiblePosition < listView.getChildCount()) {
-            return listView.getChildAt(firstVisiblePosition);
-        }
-        return null;
-    }
-
-    private int getInitialMenuPosition() {
-        return ViewCompat.getLayoutDirection(this.mAnchorView) == 1 ? 0 : 1;
-    }
-
-    private int getNextMenuPosition(int i) {
-        List<CascadingMenuInfo> list = this.mShowingMenus;
-        ListView listView = list.get(list.size() - 1).getListView();
-        int[] iArr = new int[2];
-        listView.getLocationOnScreen(iArr);
-        Rect rect = new Rect();
-        this.mShownAnchorView.getWindowVisibleDisplayFrame(rect);
-        return this.mLastPosition == 1 ? (iArr[0] + listView.getWidth()) + i > rect.right ? 0 : 1 : iArr[0] - i < 0 ? 1 : 0;
-    }
-
-    private void showMenu(MenuBuilder menuBuilder) {
-        CascadingMenuInfo cascadingMenuInfo;
-        View view;
-        int i;
-        int i2;
-        int i3;
-        List<CascadingMenuInfo> list;
-        LayoutInflater from = LayoutInflater.from(this.mContext);
-        MenuAdapter menuAdapter = new MenuAdapter(menuBuilder, from, this.mOverflowOnly, ITEM_LAYOUT);
-        if (!isShowing() && this.mForceShowIcon) {
-            menuAdapter.setForceShowIcon(true);
-        } else if (isShowing()) {
-            menuAdapter.setForceShowIcon(MenuPopup.shouldPreserveIconSpacing(menuBuilder));
-        }
-        int measureIndividualMenuWidth = measureIndividualMenuWidth(menuAdapter, null, this.mContext, this.mMenuMaxWidth);
-        MenuPopupWindow createPopupWindow = createPopupWindow();
-        createPopupWindow.setAdapter(menuAdapter);
-        createPopupWindow.setContentWidth(measureIndividualMenuWidth);
-        createPopupWindow.setDropDownGravity(this.mDropDownGravity);
-        if (this.mShowingMenus.size() > 0) {
-            cascadingMenuInfo = this.mShowingMenus.get(list.size() - 1);
-            view = findParentViewForSubmenu(cascadingMenuInfo, menuBuilder);
-        } else {
-            cascadingMenuInfo = null;
-            view = null;
-        }
-        if (view != null) {
-            createPopupWindow.setTouchModal(false);
-            createPopupWindow.setEnterTransition(null);
-            int nextMenuPosition = getNextMenuPosition(measureIndividualMenuWidth);
-            boolean z = nextMenuPosition == 1;
-            this.mLastPosition = nextMenuPosition;
-            if (Build.VERSION.SDK_INT >= 26) {
-                createPopupWindow.setAnchorView(view);
-                i2 = 0;
-                i = 0;
-            } else {
-                int[] iArr = new int[2];
-                this.mAnchorView.getLocationOnScreen(iArr);
-                int[] iArr2 = new int[2];
-                view.getLocationOnScreen(iArr2);
-                if ((this.mDropDownGravity & 7) == 5) {
-                    iArr[0] = iArr[0] + this.mAnchorView.getWidth();
-                    iArr2[0] = iArr2[0] + view.getWidth();
-                }
-                i = iArr2[0] - iArr[0];
-                i2 = iArr2[1] - iArr[1];
-            }
-            if ((this.mDropDownGravity & 5) == 5) {
-                if (!z) {
-                    measureIndividualMenuWidth = view.getWidth();
-                    i3 = i - measureIndividualMenuWidth;
-                }
-                i3 = i + measureIndividualMenuWidth;
-            } else {
-                if (z) {
-                    measureIndividualMenuWidth = view.getWidth();
-                    i3 = i + measureIndividualMenuWidth;
-                }
-                i3 = i - measureIndividualMenuWidth;
-            }
-            createPopupWindow.setHorizontalOffset(i3);
-            createPopupWindow.setOverlapAnchor(true);
-            createPopupWindow.setVerticalOffset(i2);
-        } else {
-            if (this.mHasXOffset) {
-                createPopupWindow.setHorizontalOffset(this.mXOffset);
-            }
-            if (this.mHasYOffset) {
-                createPopupWindow.setVerticalOffset(this.mYOffset);
-            }
-            createPopupWindow.setEpicenterBounds(getEpicenterBounds());
-        }
-        this.mShowingMenus.add(new CascadingMenuInfo(createPopupWindow, menuBuilder, this.mLastPosition));
-        createPopupWindow.show();
-        ListView listView = createPopupWindow.getListView();
-        listView.setOnKeyListener(this);
-        if (cascadingMenuInfo == null && this.mShowTitle && menuBuilder.getHeaderTitle() != null) {
-            FrameLayout frameLayout = (FrameLayout) from.inflate(R$layout.abc_popup_menu_header_item_layout, (ViewGroup) listView, false);
-            frameLayout.setEnabled(false);
-            ((TextView) frameLayout.findViewById(16908310)).setText(menuBuilder.getHeaderTitle());
-            listView.addHeaderView(frameLayout, null, false);
-            createPopupWindow.show();
-        }
-    }
-
-    @Override // android.support.v7.view.menu.MenuPopup
-    public void addMenu(MenuBuilder menuBuilder) {
-        menuBuilder.addMenuPresenter(this, this.mContext);
-        if (isShowing()) {
-            showMenu(menuBuilder);
-        } else {
-            this.mPendingMenus.add(menuBuilder);
-        }
-    }
-
-    @Override // android.support.v7.view.menu.MenuPopup
-    protected boolean closeMenuOnSubMenuOpened() {
-        return false;
-    }
-
-    @Override // android.support.v7.view.menu.ShowableListMenu
-    public void dismiss() {
-        int size = this.mShowingMenus.size();
-        if (size <= 0) {
-            return;
-        }
-        CascadingMenuInfo[] cascadingMenuInfoArr = (CascadingMenuInfo[]) this.mShowingMenus.toArray(new CascadingMenuInfo[size]);
-        while (true) {
-            size--;
-            if (size < 0) {
-                return;
-            }
-            CascadingMenuInfo cascadingMenuInfo = cascadingMenuInfoArr[size];
-            if (cascadingMenuInfo.window.isShowing()) {
-                cascadingMenuInfo.window.dismiss();
-            }
-        }
-    }
-
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public boolean flagActionItems() {
-        return false;
-    }
-
-    @Override // android.support.v7.view.menu.ShowableListMenu
-    public ListView getListView() {
-        if (this.mShowingMenus.isEmpty()) {
+        if (i2 == -1 || (firstVisiblePosition = (i2 + i) - listView.getFirstVisiblePosition()) < 0 || firstVisiblePosition >= listView.getChildCount()) {
             return null;
         }
-        List<CascadingMenuInfo> list = this.mShowingMenus;
-        return list.get(list.size() - 1).getListView();
+        return listView.getChildAt(firstVisiblePosition);
     }
 
     @Override // android.support.v7.view.menu.ShowableListMenu
     public boolean isShowing() {
         return this.mShowingMenus.size() > 0 && this.mShowingMenus.get(0).window.isShowing();
-    }
-
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
-        int findIndexOfAddedMenu = findIndexOfAddedMenu(menuBuilder);
-        if (findIndexOfAddedMenu < 0) {
-            return;
-        }
-        int i = findIndexOfAddedMenu + 1;
-        if (i < this.mShowingMenus.size()) {
-            this.mShowingMenus.get(i).menu.close(false);
-        }
-        CascadingMenuInfo remove = this.mShowingMenus.remove(findIndexOfAddedMenu);
-        remove.menu.removeMenuPresenter(this);
-        if (this.mShouldCloseImmediately) {
-            remove.window.setExitTransition(null);
-            remove.window.setAnimationStyle(0);
-        }
-        remove.window.dismiss();
-        int size = this.mShowingMenus.size();
-        this.mLastPosition = size > 0 ? this.mShowingMenus.get(size - 1).position : getInitialMenuPosition();
-        if (size != 0) {
-            if (z) {
-                this.mShowingMenus.get(0).menu.close(false);
-                return;
-            }
-            return;
-        }
-        dismiss();
-        MenuPresenter.Callback callback = this.mPresenterCallback;
-        if (callback != null) {
-            callback.onCloseMenu(menuBuilder, true);
-        }
-        ViewTreeObserver viewTreeObserver = this.mTreeObserver;
-        if (viewTreeObserver != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.mTreeObserver.removeGlobalOnLayoutListener(this.mGlobalLayoutListener);
-            }
-            this.mTreeObserver = null;
-        }
-        this.mShownAnchorView.removeOnAttachStateChangeListener(this.mAttachStateChangeListener);
-        this.mOnDismissListener.onDismiss();
     }
 
     @Override // android.widget.PopupWindow.OnDismissListener
@@ -443,13 +381,16 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
         }
     }
 
-    @Override // android.view.View.OnKeyListener
-    public boolean onKey(View view, int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 1 && i == 82) {
-            dismiss();
-            return true;
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void updateMenuView(boolean z) {
+        for (CascadingMenuInfo cascadingMenuInfo : this.mShowingMenus) {
+            toMenuAdapter(cascadingMenuInfo.getListView().getAdapter()).notifyDataSetChanged();
         }
-        return false;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void setCallback(MenuPresenter.Callback callback) {
+        this.mPresenterCallback = callback;
     }
 
     @Override // android.support.v7.view.menu.MenuPresenter
@@ -471,22 +412,71 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
         return false;
     }
 
-    @Override // android.support.v7.view.menu.MenuPopup
-    public void setAnchorView(View view) {
-        if (this.mAnchorView != view) {
-            this.mAnchorView = view;
-            this.mDropDownGravity = GravityCompat.getAbsoluteGravity(this.mRawDropDownGravity, ViewCompat.getLayoutDirection(view));
+    private int findIndexOfAddedMenu(MenuBuilder menuBuilder) {
+        int size = this.mShowingMenus.size();
+        for (int i = 0; i < size; i++) {
+            if (menuBuilder == this.mShowingMenus.get(i).menu) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
+        int findIndexOfAddedMenu = findIndexOfAddedMenu(menuBuilder);
+        if (findIndexOfAddedMenu < 0) {
+            return;
+        }
+        int i = findIndexOfAddedMenu + 1;
+        if (i < this.mShowingMenus.size()) {
+            this.mShowingMenus.get(i).menu.close(false);
+        }
+        CascadingMenuInfo remove = this.mShowingMenus.remove(findIndexOfAddedMenu);
+        remove.menu.removeMenuPresenter(this);
+        if (this.mShouldCloseImmediately) {
+            remove.window.setExitTransition(null);
+            remove.window.setAnimationStyle(0);
+        }
+        remove.window.dismiss();
+        int size = this.mShowingMenus.size();
+        if (size > 0) {
+            this.mLastPosition = this.mShowingMenus.get(size - 1).position;
+        } else {
+            this.mLastPosition = getInitialMenuPosition();
+        }
+        if (size == 0) {
+            dismiss();
+            MenuPresenter.Callback callback = this.mPresenterCallback;
+            if (callback != null) {
+                callback.onCloseMenu(menuBuilder, true);
+            }
+            ViewTreeObserver viewTreeObserver = this.mTreeObserver;
+            if (viewTreeObserver != null) {
+                if (viewTreeObserver.isAlive()) {
+                    this.mTreeObserver.removeGlobalOnLayoutListener(this.mGlobalLayoutListener);
+                }
+                this.mTreeObserver = null;
+            }
+            this.mShownAnchorView.removeOnAttachStateChangeListener(this.mAttachStateChangeListener);
+            this.mOnDismissListener.onDismiss();
+        } else if (z) {
+            this.mShowingMenus.get(0).menu.close(false);
         }
     }
 
     @Override // android.support.v7.view.menu.MenuPresenter
-    public void setCallback(MenuPresenter.Callback callback) {
-        this.mPresenterCallback = callback;
+    public boolean flagActionItems() {
+        return false;
     }
 
-    @Override // android.support.v7.view.menu.MenuPopup
-    public void setForceShowIcon(boolean z) {
-        this.mForceShowIcon = z;
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public Parcelable onSaveInstanceState() {
+        return null;
+    }
+
+    @Override // android.support.v7.view.menu.MenuPresenter
+    public void onRestoreInstanceState(Parcelable parcelable) {
     }
 
     @Override // android.support.v7.view.menu.MenuPopup
@@ -498,9 +488,11 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
     }
 
     @Override // android.support.v7.view.menu.MenuPopup
-    public void setHorizontalOffset(int i) {
-        this.mHasXOffset = true;
-        this.mXOffset = i;
+    public void setAnchorView(View view) {
+        if (this.mAnchorView != view) {
+            this.mAnchorView = view;
+            this.mDropDownGravity = GravityCompat.getAbsoluteGravity(this.mRawDropDownGravity, ViewCompat.getLayoutDirection(view));
+        }
     }
 
     @Override // android.support.v7.view.menu.MenuPopup
@@ -508,9 +500,19 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
         this.mOnDismissListener = onDismissListener;
     }
 
+    @Override // android.support.v7.view.menu.ShowableListMenu
+    public ListView getListView() {
+        if (this.mShowingMenus.isEmpty()) {
+            return null;
+        }
+        List<CascadingMenuInfo> list = this.mShowingMenus;
+        return list.get(list.size() - 1).getListView();
+    }
+
     @Override // android.support.v7.view.menu.MenuPopup
-    public void setShowTitle(boolean z) {
-        this.mShowTitle = z;
+    public void setHorizontalOffset(int i) {
+        this.mHasXOffset = true;
+        this.mXOffset = i;
     }
 
     @Override // android.support.v7.view.menu.MenuPopup
@@ -519,32 +521,31 @@ public final class CascadingMenuPopup extends MenuPopup implements MenuPresenter
         this.mYOffset = i;
     }
 
-    @Override // android.support.v7.view.menu.ShowableListMenu
-    public void show() {
-        if (isShowing()) {
-            return;
-        }
-        for (MenuBuilder menuBuilder : this.mPendingMenus) {
-            showMenu(menuBuilder);
-        }
-        this.mPendingMenus.clear();
-        View view = this.mAnchorView;
-        this.mShownAnchorView = view;
-        if (view != null) {
-            boolean z = this.mTreeObserver == null;
-            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-            this.mTreeObserver = viewTreeObserver;
-            if (z) {
-                viewTreeObserver.addOnGlobalLayoutListener(this.mGlobalLayoutListener);
-            }
-            this.mShownAnchorView.addOnAttachStateChangeListener(this.mAttachStateChangeListener);
-        }
+    @Override // android.support.v7.view.menu.MenuPopup
+    public void setShowTitle(boolean z) {
+        this.mShowTitle = z;
     }
 
-    @Override // android.support.v7.view.menu.MenuPresenter
-    public void updateMenuView(boolean z) {
-        for (CascadingMenuInfo cascadingMenuInfo : this.mShowingMenus) {
-            toMenuAdapter(cascadingMenuInfo.getListView().getAdapter()).notifyDataSetChanged();
+    @Override // android.support.v7.view.menu.MenuPopup
+    protected boolean closeMenuOnSubMenuOpened() {
+        return false;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes.dex */
+    public static class CascadingMenuInfo {
+        public final MenuBuilder menu;
+        public final int position;
+        public final MenuPopupWindow window;
+
+        public CascadingMenuInfo(MenuPopupWindow menuPopupWindow, MenuBuilder menuBuilder, int i) {
+            this.window = menuPopupWindow;
+            this.menu = menuBuilder;
+            this.position = i;
+        }
+
+        public ListView getListView() {
+            return this.window.getListView();
         }
     }
 }

@@ -5,11 +5,15 @@ import android.content.res.Resources;
 import android.graphics.ColorFilter;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableContainer;
+import android.graphics.drawable.InsetDrawable;
 import android.os.Build;
 import android.util.AttributeSet;
 import android.util.Log;
+import java.io.IOException;
 import java.lang.reflect.Method;
 import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
 
 /* loaded from: classes.dex */
 public final class DrawableCompat {
@@ -17,6 +21,67 @@ public final class DrawableCompat {
     private static boolean sGetLayoutDirectionMethodFetched;
     private static Method sSetLayoutDirectionMethod;
     private static boolean sSetLayoutDirectionMethodFetched;
+
+    @Deprecated
+    public static void jumpToCurrentState(Drawable drawable) {
+        drawable.jumpToCurrentState();
+    }
+
+    public static void setAutoMirrored(Drawable drawable, boolean z) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            drawable.setAutoMirrored(z);
+        }
+    }
+
+    public static boolean isAutoMirrored(Drawable drawable) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            return drawable.isAutoMirrored();
+        }
+        return false;
+    }
+
+    public static void setHotspot(Drawable drawable, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            drawable.setHotspot(f, f2);
+        }
+    }
+
+    public static void setHotspotBounds(Drawable drawable, int i, int i2, int i3, int i4) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            drawable.setHotspotBounds(i, i2, i3, i4);
+        }
+    }
+
+    public static void setTint(Drawable drawable, int i) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            drawable.setTint(i);
+        } else if (drawable instanceof TintAwareDrawable) {
+            ((TintAwareDrawable) drawable).setTint(i);
+        }
+    }
+
+    public static void setTintList(Drawable drawable, ColorStateList colorStateList) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            drawable.setTintList(colorStateList);
+        } else if (drawable instanceof TintAwareDrawable) {
+            ((TintAwareDrawable) drawable).setTintList(colorStateList);
+        }
+    }
+
+    public static void setTintMode(Drawable drawable, PorterDuff.Mode mode) {
+        if (Build.VERSION.SDK_INT >= 21) {
+            drawable.setTintMode(mode);
+        } else if (drawable instanceof TintAwareDrawable) {
+            ((TintAwareDrawable) drawable).setTintMode(mode);
+        }
+    }
+
+    public static int getAlpha(Drawable drawable) {
+        if (Build.VERSION.SDK_INT >= 19) {
+            return drawable.getAlpha();
+        }
+        return 0;
+    }
 
     public static void applyTheme(Drawable drawable, Resources.Theme theme) {
         if (Build.VERSION.SDK_INT >= 21) {
@@ -31,13 +96,6 @@ public final class DrawableCompat {
         return false;
     }
 
-    public static int getAlpha(Drawable drawable) {
-        if (Build.VERSION.SDK_INT >= 19) {
-            return drawable.getAlpha();
-        }
-        return 0;
-    }
-
     public static ColorFilter getColorFilter(Drawable drawable) {
         if (Build.VERSION.SDK_INT >= 21) {
             return drawable.getColorFilter();
@@ -45,35 +103,31 @@ public final class DrawableCompat {
         return null;
     }
 
-    public static int getLayoutDirection(Drawable drawable) {
+    public static void clearColorFilter(Drawable drawable) {
+        DrawableContainer.DrawableContainerState drawableContainerState;
         if (Build.VERSION.SDK_INT >= 23) {
-            return drawable.getLayoutDirection();
-        }
-        if (Build.VERSION.SDK_INT >= 17) {
-            if (!sGetLayoutDirectionMethodFetched) {
-                try {
-                    Method declaredMethod = Drawable.class.getDeclaredMethod("getLayoutDirection", new Class[0]);
-                    sGetLayoutDirectionMethod = declaredMethod;
-                    declaredMethod.setAccessible(true);
-                } catch (NoSuchMethodException e) {
-                    Log.i("DrawableCompat", "Failed to retrieve getLayoutDirection() method", e);
-                }
-                sGetLayoutDirectionMethodFetched = true;
-            }
-            Method method = sGetLayoutDirectionMethod;
-            if (method != null) {
-                try {
-                    return ((Integer) method.invoke(drawable, new Object[0])).intValue();
-                } catch (Exception e2) {
-                    Log.i("DrawableCompat", "Failed to invoke getLayoutDirection() via reflection", e2);
-                    sGetLayoutDirectionMethod = null;
+            drawable.clearColorFilter();
+        } else if (Build.VERSION.SDK_INT >= 21) {
+            drawable.clearColorFilter();
+            if (drawable instanceof InsetDrawable) {
+                clearColorFilter(((InsetDrawable) drawable).getDrawable());
+            } else if (drawable instanceof WrappedDrawable) {
+                clearColorFilter(((WrappedDrawable) drawable).getWrappedDrawable());
+            } else if ((drawable instanceof DrawableContainer) && (drawableContainerState = (DrawableContainer.DrawableContainerState) ((DrawableContainer) drawable).getConstantState()) != null) {
+                int childCount = drawableContainerState.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    Drawable child = drawableContainerState.getChild(i);
+                    if (child != null) {
+                        clearColorFilter(child);
+                    }
                 }
             }
+        } else {
+            drawable.clearColorFilter();
         }
-        return 0;
     }
 
-    public static void inflate(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+    public static void inflate(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
         if (Build.VERSION.SDK_INT >= 21) {
             drawable.inflate(resources, xmlPullParser, attributeSet, theme);
         } else {
@@ -81,34 +135,28 @@ public final class DrawableCompat {
         }
     }
 
-    public static boolean isAutoMirrored(Drawable drawable) {
-        if (Build.VERSION.SDK_INT >= 19) {
-            return drawable.isAutoMirrored();
+    public static Drawable wrap(Drawable drawable) {
+        if (Build.VERSION.SDK_INT >= 23) {
+            return drawable;
         }
-        return false;
-    }
-
-    @Deprecated
-    public static void jumpToCurrentState(Drawable drawable) {
-        drawable.jumpToCurrentState();
-    }
-
-    public static void setAutoMirrored(Drawable drawable, boolean z) {
-        if (Build.VERSION.SDK_INT >= 19) {
-            drawable.setAutoMirrored(z);
-        }
-    }
-
-    public static void setHotspot(Drawable drawable, float f, float f2) {
         if (Build.VERSION.SDK_INT >= 21) {
-            drawable.setHotspot(f, f2);
+            if (!(drawable instanceof TintAwareDrawable)) {
+                return new WrappedDrawableApi21(drawable);
+            }
+            return drawable;
+        } else if (!(drawable instanceof TintAwareDrawable)) {
+            return new WrappedDrawableApi14(drawable);
+        } else {
+            return drawable;
         }
     }
 
-    public static void setHotspotBounds(Drawable drawable, int i, int i2, int i3, int i4) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            drawable.setHotspotBounds(i, i2, i3, i4);
+    /* JADX WARN: Multi-variable type inference failed */
+    public static <T extends Drawable> T unwrap(Drawable drawable) {
+        if (drawable instanceof WrappedDrawable) {
+            return (T) ((WrappedDrawable) drawable).getWrappedDrawable();
         }
+        return drawable;
     }
 
     public static boolean setLayoutDirection(Drawable drawable, int i) {
@@ -136,35 +184,37 @@ public final class DrawableCompat {
                     sSetLayoutDirectionMethod = null;
                 }
             }
+            return false;
         }
         return false;
     }
 
-    public static void setTint(Drawable drawable, int i) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            drawable.setTint(i);
-        } else if (drawable instanceof TintAwareDrawable) {
-            ((TintAwareDrawable) drawable).setTint(i);
+    public static int getLayoutDirection(Drawable drawable) {
+        if (Build.VERSION.SDK_INT >= 23) {
+            return drawable.getLayoutDirection();
         }
-    }
-
-    public static void setTintList(Drawable drawable, ColorStateList colorStateList) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            drawable.setTintList(colorStateList);
-        } else if (drawable instanceof TintAwareDrawable) {
-            ((TintAwareDrawable) drawable).setTintList(colorStateList);
+        if (Build.VERSION.SDK_INT >= 17) {
+            if (!sGetLayoutDirectionMethodFetched) {
+                try {
+                    Method declaredMethod = Drawable.class.getDeclaredMethod("getLayoutDirection", new Class[0]);
+                    sGetLayoutDirectionMethod = declaredMethod;
+                    declaredMethod.setAccessible(true);
+                } catch (NoSuchMethodException e) {
+                    Log.i("DrawableCompat", "Failed to retrieve getLayoutDirection() method", e);
+                }
+                sGetLayoutDirectionMethodFetched = true;
+            }
+            Method method = sGetLayoutDirectionMethod;
+            if (method != null) {
+                try {
+                    return ((Integer) method.invoke(drawable, new Object[0])).intValue();
+                } catch (Exception e2) {
+                    Log.i("DrawableCompat", "Failed to invoke getLayoutDirection() via reflection", e2);
+                    sGetLayoutDirectionMethod = null;
+                }
+            }
+            return 0;
         }
-    }
-
-    public static void setTintMode(Drawable drawable, PorterDuff.Mode mode) {
-        if (Build.VERSION.SDK_INT >= 21) {
-            drawable.setTintMode(mode);
-        } else if (drawable instanceof TintAwareDrawable) {
-            ((TintAwareDrawable) drawable).setTintMode(mode);
-        }
-    }
-
-    public static Drawable wrap(Drawable drawable) {
-        return Build.VERSION.SDK_INT >= 23 ? drawable : Build.VERSION.SDK_INT >= 21 ? !(drawable instanceof TintAwareDrawable) ? new WrappedDrawableApi21(drawable) : drawable : !(drawable instanceof TintAwareDrawable) ? new WrappedDrawableApi14(drawable) : drawable;
+        return 0;
     }
 }

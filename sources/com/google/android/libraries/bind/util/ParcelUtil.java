@@ -6,17 +6,20 @@ import java.io.Serializable;
 
 /* loaded from: classes.dex */
 public class ParcelUtil {
-    public static Object readObjectFromParcel(Parcel parcel, ClassLoader classLoader) {
-        return parcel.readByte() == 1 ? parcel.readParcelable(classLoader) : parcel.readSerializable();
+    public static void writeObjectToParcel(Object object, Parcel out, int flags) {
+        boolean z = object instanceof Parcelable;
+        out.writeByte(z ? (byte) 1 : (byte) 0);
+        if (z) {
+            out.writeParcelable((Parcelable) object, flags);
+        } else {
+            out.writeSerializable((Serializable) object);
+        }
     }
 
-    public static void writeObjectToParcel(Object obj, Parcel parcel, int i) {
-        boolean z = obj instanceof Parcelable;
-        parcel.writeByte(z ? (byte) 1 : (byte) 0);
-        if (z) {
-            parcel.writeParcelable((Parcelable) obj, i);
-        } else {
-            parcel.writeSerializable((Serializable) obj);
+    public static Object readObjectFromParcel(Parcel in, ClassLoader loader) {
+        if (in.readByte() == 1) {
+            return in.readParcelable(loader);
         }
+        return in.readSerializable();
     }
 }

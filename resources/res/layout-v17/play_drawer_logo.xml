@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:paddingLeft="@dimen/play_drawer_item_left_padding" android:paddingTop="@dimen/play_drawer_spacing" android:paddingRight="@dimen/play_drawer_item_right_padding" android:paddingBottom="@dimen/play_drawer_spacing" android:focusable="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/play_drawer_item_left_padding" android:paddingEnd="@dimen/play_drawer_item_right_padding">
+    <ImageView android:id="@+id/play_logo" android:focusable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_googleplay"/>
+</FrameLayout>

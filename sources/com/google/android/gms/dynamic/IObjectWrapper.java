@@ -1,33 +1,56 @@
 package com.google.android.gms.dynamic;
 
+import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
-import com.google.android.aidl.BaseProxy;
-import com.google.android.aidl.BaseStub;
+import android.os.Parcel;
+import android.os.RemoteException;
 
 /* loaded from: classes.dex */
 public interface IObjectWrapper extends IInterface {
 
     /* loaded from: classes.dex */
-    public abstract class Stub extends BaseStub implements IObjectWrapper {
+    public static abstract class zza extends Binder implements IObjectWrapper {
 
+        /* renamed from: com.google.android.gms.dynamic.IObjectWrapper$zza$zza  reason: collision with other inner class name */
         /* loaded from: classes.dex */
-        public class Proxy extends BaseProxy implements IObjectWrapper {
-            Proxy(IBinder iBinder) {
-                super(iBinder, "com.google.android.gms.dynamic.IObjectWrapper");
+        private static class C0026zza implements IObjectWrapper {
+            private IBinder zzrj;
+
+            C0026zza(IBinder iBinder) {
+                this.zzrj = iBinder;
+            }
+
+            @Override // android.os.IInterface
+            public IBinder asBinder() {
+                return this.zzrj;
             }
         }
 
-        public Stub() {
-            super("com.google.android.gms.dynamic.IObjectWrapper");
+        public zza() {
+            attachInterface(this, "com.google.android.gms.dynamic.IObjectWrapper");
         }
 
-        public static IObjectWrapper asInterface(IBinder iBinder) {
+        public static IObjectWrapper zzdZ(IBinder iBinder) {
             if (iBinder == null) {
                 return null;
             }
             IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
-            return queryLocalInterface instanceof IObjectWrapper ? (IObjectWrapper) queryLocalInterface : new Proxy(iBinder);
+            return (queryLocalInterface == null || !(queryLocalInterface instanceof IObjectWrapper)) ? new C0026zza(iBinder) : (IObjectWrapper) queryLocalInterface;
+        }
+
+        @Override // android.os.IInterface
+        public IBinder asBinder() {
+            return this;
+        }
+
+        @Override // android.os.Binder
+        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
+            if (i != 1598968902) {
+                return super.onTransact(i, parcel, parcel2, i2);
+            }
+            parcel2.writeString("com.google.android.gms.dynamic.IObjectWrapper");
+            return true;
         }
     }
 }

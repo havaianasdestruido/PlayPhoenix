@@ -20,8 +20,16 @@ public class ParcelImpl implements Parcelable {
     };
     private final VersionedParcelable mParcel;
 
+    public ParcelImpl(VersionedParcelable versionedParcelable) {
+        this.mParcel = versionedParcelable;
+    }
+
     protected ParcelImpl(Parcel parcel) {
         this.mParcel = new VersionedParcelParcel(parcel).readVersionedParcelable();
+    }
+
+    public <T extends VersionedParcelable> T getVersionedParcel() {
+        return (T) this.mParcel;
     }
 
     @Override // android.os.Parcelable

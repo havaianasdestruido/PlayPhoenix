@@ -15,25 +15,6 @@ class TwilightManager {
     private final TwilightState mTwilightState = new TwilightState();
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public class TwilightState {
-        boolean isNight;
-        long nextUpdate;
-        long todaySunrise;
-        long todaySunset;
-        long tomorrowSunrise;
-        long yesterdaySunset;
-
-        TwilightState() {
-        }
-    }
-
-    TwilightManager(Context context, LocationManager locationManager) {
-        this.mContext = context;
-        this.mLocationManager = locationManager;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
     public static TwilightManager getInstance(Context context) {
         if (sInstance == null) {
             Context applicationContext = context.getApplicationContext();
@@ -42,10 +23,39 @@ class TwilightManager {
         return sInstance;
     }
 
+    TwilightManager(Context context, LocationManager locationManager) {
+        this.mContext = context;
+        this.mLocationManager = locationManager;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public boolean isNight() {
+        TwilightState twilightState = this.mTwilightState;
+        if (isStateValid()) {
+            return twilightState.isNight;
+        }
+        Location lastKnownLocation = getLastKnownLocation();
+        if (lastKnownLocation != null) {
+            updateState(lastKnownLocation);
+            return twilightState.isNight;
+        }
+        Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
+        int i = Calendar.getInstance().get(11);
+        return i < 6 || i >= 22;
+    }
+
     private Location getLastKnownLocation() {
-        Location lastKnownLocationForProvider = PermissionChecker.checkSelfPermission(this.mContext, "android.permission.ACCESS_COARSE_LOCATION") == 0 ? getLastKnownLocationForProvider("network") : null;
-        Location lastKnownLocationForProvider2 = PermissionChecker.checkSelfPermission(this.mContext, "android.permission.ACCESS_FINE_LOCATION") == 0 ? getLastKnownLocationForProvider("gps") : null;
-        return (lastKnownLocationForProvider2 == null || lastKnownLocationForProvider == null) ? lastKnownLocationForProvider2 != null ? lastKnownLocationForProvider2 : lastKnownLocationForProvider : lastKnownLocationForProvider2.getTime() > lastKnownLocationForProvider.getTime() ? lastKnownLocationForProvider2 : lastKnownLocationForProvider;
+        Location location;
+        Location location2 = null;
+        if (PermissionChecker.checkSelfPermission(this.mContext, "android.permission.ACCESS_COARSE_LOCATION") != 0) {
+            location = null;
+        } else {
+            location = getLastKnownLocationForProvider("network");
+        }
+        if (PermissionChecker.checkSelfPermission(this.mContext, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+            location2 = getLastKnownLocationForProvider("gps");
+        }
+        return (location2 == null || location == null) ? location2 != null ? location2 : location : location2.getTime() > location.getTime() ? location2 : location;
     }
 
     private Location getLastKnownLocationForProvider(String str) {
@@ -66,43 +76,50 @@ class TwilightManager {
 
     private void updateState(Location location) {
         long j;
+        long j2;
         TwilightState twilightState = this.mTwilightState;
         long currentTimeMillis = System.currentTimeMillis();
         TwilightCalculator twilightCalculator = TwilightCalculator.getInstance();
         twilightCalculator.calculateTwilight(currentTimeMillis - 86400000, location.getLatitude(), location.getLongitude());
-        long j2 = twilightCalculator.sunset;
+        long j3 = twilightCalculator.sunset;
         twilightCalculator.calculateTwilight(currentTimeMillis, location.getLatitude(), location.getLongitude());
         boolean z = twilightCalculator.state == 1;
-        long j3 = twilightCalculator.sunrise;
-        long j4 = twilightCalculator.sunset;
-        twilightCalculator.calculateTwilight(currentTimeMillis + 86400000, location.getLatitude(), location.getLongitude());
-        long j5 = twilightCalculator.sunrise;
-        if (j3 == -1 || j4 == -1) {
+        long j4 = twilightCalculator.sunrise;
+        long j5 = twilightCalculator.sunset;
+        boolean z2 = z;
+        twilightCalculator.calculateTwilight(86400000 + currentTimeMillis, location.getLatitude(), location.getLongitude());
+        long j6 = twilightCalculator.sunrise;
+        if (j4 == -1 || j5 == -1) {
             j = 43200000 + currentTimeMillis;
         } else {
-            j = (currentTimeMillis > j4 ? j5 : currentTimeMillis > j3 ? j4 : j3) + 60000;
+            if (currentTimeMillis > j5) {
+                j2 = 0 + j6;
+            } else if (currentTimeMillis > j4) {
+                j2 = 0 + j5;
+            } else {
+                j2 = 0 + j4;
+            }
+            j = j2 + 60000;
         }
-        twilightState.isNight = z;
-        twilightState.yesterdaySunset = j2;
-        twilightState.todaySunrise = j3;
-        twilightState.todaySunset = j4;
-        twilightState.tomorrowSunrise = j5;
+        twilightState.isNight = z2;
+        twilightState.yesterdaySunset = j3;
+        twilightState.todaySunrise = j4;
+        twilightState.todaySunset = j5;
+        twilightState.tomorrowSunrise = j6;
         twilightState.nextUpdate = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isNight() {
-        TwilightState twilightState = this.mTwilightState;
-        if (isStateValid()) {
-            return twilightState.isNight;
+    /* JADX INFO: Access modifiers changed from: private */
+    /* loaded from: classes.dex */
+    public static class TwilightState {
+        boolean isNight;
+        long nextUpdate;
+        long todaySunrise;
+        long todaySunset;
+        long tomorrowSunrise;
+        long yesterdaySunset;
+
+        TwilightState() {
         }
-        Location lastKnownLocation = getLastKnownLocation();
-        if (lastKnownLocation != null) {
-            updateState(lastKnownLocation);
-            return twilightState.isNight;
-        }
-        Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
-        int i = Calendar.getInstance().get(11);
-        return i < 6 || i >= 22;
     }
 }

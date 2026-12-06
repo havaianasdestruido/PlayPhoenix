@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#c9c9c9">
+    <item android:drawable="@drawable/adaptive_home_reload_button_background_shape"/>
+</ripple>

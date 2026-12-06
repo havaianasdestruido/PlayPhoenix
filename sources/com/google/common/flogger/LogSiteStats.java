@@ -2,77 +2,102 @@ package com.google.common.flogger;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class LogSiteStats {
     private static final StatsMap map = new StatsMap();
     private final AtomicLong invocationCount = new AtomicLong();
     private final AtomicLong lastTimestampNanos = new AtomicLong();
     private final AtomicInteger skippedLogStatements = new AtomicInteger();
 
-    /* loaded from: classes.dex */
-    final class RateLimitPeriod {
-        /* JADX INFO: Access modifiers changed from: private */
-        public void setSkipCount(int i) {
-            throw null;
-        }
+    LogSiteStats() {
+    }
+
+    /* loaded from: classes2.dex */
+    static final class RateLimitPeriod {
+        private final int n;
+        private int skipCount;
+        private final TimeUnit unit;
 
         /* JADX INFO: Access modifiers changed from: private */
         public long toNanos() {
-            throw null;
+            return this.unit.toNanos(this.n);
         }
 
-        public boolean equals(Object obj) {
-            throw null;
-        }
-
-        public int hashCode() {
-            throw null;
+        /* JADX INFO: Access modifiers changed from: private */
+        public void setSkipCount(int skipCount) {
+            this.skipCount = skipCount;
         }
 
         public String toString() {
-            throw null;
+            StringBuilder sb = new StringBuilder();
+            sb.append(this.n);
+            sb.append(' ');
+            sb.append(this.unit);
+            if (this.skipCount > 0) {
+                sb.append(" [skipped: ");
+                sb.append(this.skipCount);
+                sb.append(']');
+            }
+            return sb.toString();
+        }
+
+        public int hashCode() {
+            return (this.n * 37) ^ this.unit.hashCode();
+        }
+
+        public boolean equals(Object obj) {
+            if (obj instanceof RateLimitPeriod) {
+                RateLimitPeriod rateLimitPeriod = (RateLimitPeriod) obj;
+                return this.n == rateLimitPeriod.n && this.unit == rateLimitPeriod.unit;
+            }
+            return false;
         }
     }
 
-    /* loaded from: classes.dex */
-    final class StatsMap {
+    /* loaded from: classes2.dex */
+    static final class StatsMap {
         private final ConcurrentMap<Object, LogSiteStats> statsMap = new ConcurrentHashMap();
 
         StatsMap() {
         }
 
-        LogSiteStats getStatsForKey(Object obj) {
-            LogSiteStats putIfAbsent;
-            LogSiteStats logSiteStats = this.statsMap.get(obj);
-            return (logSiteStats != null || (putIfAbsent = this.statsMap.putIfAbsent(obj, (logSiteStats = new LogSiteStats()))) == null) ? logSiteStats : putIfAbsent;
+        LogSiteStats getStatsForKey(Object logSiteKey) {
+            LogSiteStats logSiteStats = this.statsMap.get(logSiteKey);
+            if (logSiteStats == null) {
+                LogSiteStats logSiteStats2 = new LogSiteStats();
+                LogSiteStats putIfAbsent = this.statsMap.putIfAbsent(logSiteKey, logSiteStats2);
+                if (putIfAbsent != null) {
+                    return putIfAbsent;
+                }
+                return logSiteStats2;
+            }
+            return logSiteStats;
         }
     }
 
-    LogSiteStats() {
-    }
-
-    public static LogSiteStats getStatsForKey(Object obj) {
-        return map.getStatsForKey(obj);
+    public static LogSiteStats getStatsForKey(Object logSiteKey) {
+        return map.getStatsForKey(logSiteKey);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean checkLastTimestamp(long j, RateLimitPeriod rateLimitPeriod) {
-        long j2 = this.lastTimestampNanos.get();
-        long nanos = rateLimitPeriod.toNanos() + j2;
-        if (nanos < 0 || ((j < nanos && j2 != 0) || !this.lastTimestampNanos.compareAndSet(j2, j))) {
-            this.skippedLogStatements.incrementAndGet();
-            return false;
+    public boolean incrementAndCheckInvocationCount(int rateLimitCount) {
+        return this.invocationCount.getAndIncrement() % ((long) rateLimitCount) == 0;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public boolean checkLastTimestamp(long timestampNanos, RateLimitPeriod period) {
+        long j = this.lastTimestampNanos.get();
+        long nanos = period.toNanos() + j;
+        if (nanos >= 0 && ((timestampNanos >= nanos || j == 0) && this.lastTimestampNanos.compareAndSet(j, timestampNanos))) {
+            period.setSkipCount(this.skippedLogStatements.getAndSet(0));
+            return true;
         }
-        rateLimitPeriod.setSkipCount(this.skippedLogStatements.getAndSet(0));
-        return true;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean incrementAndCheckInvocationCount(int i) {
-        return this.invocationCount.getAndIncrement() % ((long) i) == 0;
+        this.skippedLogStatements.incrementAndGet();
+        return false;
     }
 }

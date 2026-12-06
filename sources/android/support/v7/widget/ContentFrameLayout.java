@@ -42,18 +42,51 @@ public class ContentFrameLayout extends FrameLayout {
         fitSystemWindows(rect);
     }
 
-    public TypedValue getFixedHeightMajor() {
-        if (this.mFixedHeightMajor == null) {
-            this.mFixedHeightMajor = new TypedValue();
-        }
-        return this.mFixedHeightMajor;
+    public void setAttachListener(OnAttachListener onAttachListener) {
+        this.mAttachListener = onAttachListener;
     }
 
-    public TypedValue getFixedHeightMinor() {
-        if (this.mFixedHeightMinor == null) {
-            this.mFixedHeightMinor = new TypedValue();
+    public void setDecorPadding(int i, int i2, int i3, int i4) {
+        this.mDecorPadding.set(i, i2, i3, i4);
+        if (ViewCompat.isLaidOut(this)) {
+            requestLayout();
         }
-        return this.mFixedHeightMinor;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:25:0x006f  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00c3  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00c6  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x00d3  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00d9  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x00ec  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0100  */
+    /* JADX WARN: Removed duplicated region for block: B:64:? A[RETURN, SYNTHETIC] */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    protected void onMeasure(int r14, int r15) {
+        /*
+            Method dump skipped, instructions count: 260
+            To view this dump change 'Code comments level' option to 'DEBUG'
+        */
+        throw new UnsupportedOperationException("Method not decompiled: android.support.v7.widget.ContentFrameLayout.onMeasure(int, int):void");
+    }
+
+    public TypedValue getMinWidthMajor() {
+        if (this.mMinWidthMajor == null) {
+            this.mMinWidthMajor = new TypedValue();
+        }
+        return this.mMinWidthMajor;
+    }
+
+    public TypedValue getMinWidthMinor() {
+        if (this.mMinWidthMinor == null) {
+            this.mMinWidthMinor = new TypedValue();
+        }
+        return this.mMinWidthMinor;
     }
 
     public TypedValue getFixedWidthMajor() {
@@ -70,18 +103,18 @@ public class ContentFrameLayout extends FrameLayout {
         return this.mFixedWidthMinor;
     }
 
-    public TypedValue getMinWidthMajor() {
-        if (this.mMinWidthMajor == null) {
-            this.mMinWidthMajor = new TypedValue();
+    public TypedValue getFixedHeightMajor() {
+        if (this.mFixedHeightMajor == null) {
+            this.mFixedHeightMajor = new TypedValue();
         }
-        return this.mMinWidthMajor;
+        return this.mFixedHeightMajor;
     }
 
-    public TypedValue getMinWidthMinor() {
-        if (this.mMinWidthMinor == null) {
-            this.mMinWidthMinor = new TypedValue();
+    public TypedValue getFixedHeightMinor() {
+        if (this.mFixedHeightMinor == null) {
+            this.mFixedHeightMinor = new TypedValue();
         }
-        return this.mMinWidthMinor;
+        return this.mFixedHeightMinor;
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -99,41 +132,6 @@ public class ContentFrameLayout extends FrameLayout {
         OnAttachListener onAttachListener = this.mAttachListener;
         if (onAttachListener != null) {
             onAttachListener.onDetachedFromWindow();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0050  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0094  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00bb  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00be  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00e2  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00ee  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00f6  */
-    /* JADX WARN: Removed duplicated region for block: B:67:? A[RETURN, SYNTHETIC] */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct code enable 'Show inconsistent code' option in preferences
-    */
-    protected void onMeasure(int r14, int r15) {
-        /*
-            Method dump skipped, instructions count: 250
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: android.support.v7.widget.ContentFrameLayout.onMeasure(int, int):void");
-    }
-
-    public void setAttachListener(OnAttachListener onAttachListener) {
-        this.mAttachListener = onAttachListener;
-    }
-
-    public void setDecorPadding(int i, int i2, int i3, int i4) {
-        this.mDecorPadding.set(i, i2, i3, i4);
-        if (ViewCompat.isLaidOut(this)) {
-            requestLayout();
         }
     }
 }

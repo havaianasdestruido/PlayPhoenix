@@ -8,7 +8,6 @@ import android.os.ParcelFileDescriptor;
 import android.os.Process;
 import android.os.StrictMode;
 import android.util.Log;
-import com.google.devtools.build.android.desugar.runtime.ThrowableExtension;
 import java.io.Closeable;
 import java.io.File;
 import java.io.FileInputStream;
@@ -21,12 +20,52 @@ import java.nio.channels.FileChannel;
 
 /* loaded from: classes.dex */
 public class TypefaceCompatUtil {
-    public static void closeQuietly(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException e) {
+    public static File getTempFile(Context context) {
+        File cacheDir = context.getCacheDir();
+        if (cacheDir == null) {
+            return null;
+        }
+        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
+        for (int i = 0; i < 100; i++) {
+            File file = new File(cacheDir, str + i);
+            if (file.createNewFile()) {
+                return file;
             }
+        }
+        return null;
+    }
+
+    private static ByteBuffer mmap(File file) {
+        try {
+            FileInputStream fileInputStream = new FileInputStream(file);
+            FileChannel channel = fileInputStream.getChannel();
+            MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+            fileInputStream.close();
+            return map;
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    public static ByteBuffer mmap(Context context, CancellationSignal cancellationSignal, Uri uri) {
+        try {
+            ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", cancellationSignal);
+            if (openFileDescriptor != null) {
+                FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                FileChannel channel = fileInputStream.getChannel();
+                MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+                fileInputStream.close();
+                if (openFileDescriptor != null) {
+                    openFileDescriptor.close();
+                }
+                return map;
+            }
+            if (openFileDescriptor != null) {
+                openFileDescriptor.close();
+            }
+            return null;
+        } catch (IOException e) {
+            return null;
         }
     }
 
@@ -36,31 +75,12 @@ public class TypefaceCompatUtil {
             return null;
         }
         try {
-            if (copyToFile(tempFile, resources, i)) {
-                return mmap(tempFile);
+            if (!copyToFile(tempFile, resources, i)) {
+                return null;
             }
-            return null;
+            return mmap(tempFile);
         } finally {
             tempFile.delete();
-        }
-    }
-
-    public static boolean copyToFile(File file, Resources resources, int i) {
-        InputStream inputStream;
-        try {
-            inputStream = resources.openRawResource(i);
-        } catch (Throwable th) {
-            th = th;
-            inputStream = null;
-        }
-        try {
-            boolean copyToFile = copyToFile(file, inputStream);
-            closeQuietly(inputStream);
-            return copyToFile;
-        } catch (Throwable th2) {
-            th = th2;
-            closeQuietly(inputStream);
-            throw th;
         }
     }
 
@@ -95,69 +115,39 @@ public class TypefaceCompatUtil {
                     StrictMode.setThreadPolicy(allowThreadDiskWrites);
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (IOException e2) {
+                e = e2;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 
-    public static File getTempFile(Context context) {
-        File cacheDir = context.getCacheDir();
-        if (cacheDir == null) {
-            return null;
-        }
-        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
-        for (int i = 0; i < 100; i++) {
-            File file = new File(cacheDir, str + i);
-            if (file.createNewFile()) {
-                return file;
-            }
-        }
-        return null;
-    }
-
-    public static ByteBuffer mmap(Context context, CancellationSignal cancellationSignal, Uri uri) {
+    public static boolean copyToFile(File file, Resources resources, int i) {
+        InputStream inputStream;
         try {
-            ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", cancellationSignal);
-            if (openFileDescriptor == null) {
-                if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
-                }
-                return null;
-            }
-            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+            inputStream = resources.openRawResource(i);
+        } catch (Throwable th) {
+            th = th;
+            inputStream = null;
+        }
+        try {
+            boolean copyToFile = copyToFile(file, inputStream);
+            closeQuietly(inputStream);
+            return copyToFile;
+        } catch (Throwable th2) {
+            th = th2;
+            closeQuietly(inputStream);
+            throw th;
+        }
+    }
+
+    public static void closeQuietly(Closeable closeable) {
+        if (closeable != null) {
             try {
-                FileChannel channel = fileInputStream.getChannel();
-                MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                fileInputStream.close();
-                if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
-                }
-                return map;
-            } catch (Throwable th) {
-                try {
-                    fileInputStream.close();
-                } catch (Throwable th2) {
-                    ThrowableExtension.addSuppressed(th, th2);
-                }
-                throw th;
+                closeable.close();
+            } catch (IOException e) {
             }
-        } catch (IOException e) {
-            return null;
-        }
-    }
-
-    private static ByteBuffer mmap(File file) {
-        try {
-            FileInputStream fileInputStream = new FileInputStream(file);
-            FileChannel channel = fileInputStream.getChannel();
-            MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-            fileInputStream.close();
-            return map;
-        } catch (IOException e) {
-            return null;
         }
     }
 }

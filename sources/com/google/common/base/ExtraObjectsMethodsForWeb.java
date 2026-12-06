@@ -1,5 +1,5 @@
 package com.google.common.base;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 abstract class ExtraObjectsMethodsForWeb {
 }

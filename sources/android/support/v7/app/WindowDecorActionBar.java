@@ -5,15 +5,16 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.support.v4.app.FragmentActivity;
+import android.support.v4.app.FragmentTransaction;
 import android.support.v4.view.ViewCompat;
 import android.support.v4.view.ViewPropertyAnimatorCompat;
 import android.support.v4.view.ViewPropertyAnimatorListener;
 import android.support.v4.view.ViewPropertyAnimatorListenerAdapter;
 import android.support.v4.view.ViewPropertyAnimatorUpdateListener;
 import android.support.v7.app.ActionBar;
-import android.support.v7.appcompat.R$attr;
-import android.support.v7.appcompat.R$id;
-import android.support.v7.appcompat.R$styleable;
+import android.support.v7.appcompat.R;
 import android.support.v7.view.ActionBarPolicy;
 import android.support.v7.view.ActionMode;
 import android.support.v7.view.SupportMenuInflater;
@@ -36,11 +37,13 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.Interpolator;
+import android.widget.SpinnerAdapter;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 
 /* loaded from: classes.dex */
 public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayLayout.ActionBarVisibilityCallback {
+    static final /* synthetic */ boolean $assertionsDisabled = false;
     private static final Interpolator sHideInterpolator = new AccelerateInterpolator();
     private static final Interpolator sShowInterpolator = new DecelerateInterpolator();
     ActionModeImpl mActionMode;
@@ -53,6 +56,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
     DecorToolbar mDecorToolbar;
     ActionMode mDeferredDestroyActionMode;
     ActionMode.Callback mDeferredModeDestroyCallback;
+    private Dialog mDialog;
     private boolean mDisplayHomeAsUpSet;
     private boolean mHasEmbeddedTabs;
     boolean mHiddenByApp;
@@ -60,11 +64,12 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
     boolean mHideOnContentScroll;
     private boolean mLastMenuVisibility;
     ActionBarOverlayLayout mOverlayLayout;
+    private TabImpl mSelectedTab;
     private boolean mShowHideAnimationEnabled;
     private boolean mShowingForMode;
     ScrollingTabContainerView mTabScrollView;
     private Context mThemedContext;
-    private ArrayList mTabs = new ArrayList();
+    private ArrayList<TabImpl> mTabs = new ArrayList<>();
     private int mSavedTabPosition = -1;
     private ArrayList<ActionBar.OnMenuVisibilityListener> mMenuVisibilityListeners = new ArrayList<>();
     private int mCurWindowVisibility = 0;
@@ -100,198 +105,29 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     };
 
-    /* loaded from: classes.dex */
-    public class ActionModeImpl extends ActionMode implements MenuBuilder.Callback {
-        private final Context mActionModeContext;
-        private ActionMode.Callback mCallback;
-        private WeakReference<View> mCustomView;
-        private final MenuBuilder mMenu;
-
-        public ActionModeImpl(Context context, ActionMode.Callback callback) {
-            this.mActionModeContext = context;
-            this.mCallback = callback;
-            MenuBuilder defaultShowAsAction = new MenuBuilder(context).setDefaultShowAsAction(1);
-            this.mMenu = defaultShowAsAction;
-            defaultShowAsAction.setCallback(this);
-        }
-
-        public boolean dispatchOnCreate() {
-            this.mMenu.stopDispatchingItemsChanged();
-            try {
-                return this.mCallback.onCreateActionMode(this, this.mMenu);
-            } finally {
-                this.mMenu.startDispatchingItemsChanged();
-            }
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public void finish() {
-            if (WindowDecorActionBar.this.mActionMode != this) {
-                return;
-            }
-            if (WindowDecorActionBar.checkShowingFlags(WindowDecorActionBar.this.mHiddenByApp, WindowDecorActionBar.this.mHiddenBySystem, false)) {
-                this.mCallback.onDestroyActionMode(this);
-            } else {
-                WindowDecorActionBar.this.mDeferredDestroyActionMode = this;
-                WindowDecorActionBar.this.mDeferredModeDestroyCallback = this.mCallback;
-            }
-            this.mCallback = null;
-            WindowDecorActionBar.this.animateToMode(false);
-            WindowDecorActionBar.this.mContextView.closeMode();
-            WindowDecorActionBar.this.mDecorToolbar.getViewGroup().sendAccessibilityEvent(32);
-            WindowDecorActionBar.this.mOverlayLayout.setHideOnContentScrollEnabled(WindowDecorActionBar.this.mHideOnContentScroll);
-            WindowDecorActionBar.this.mActionMode = null;
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public View getCustomView() {
-            WeakReference<View> weakReference = this.mCustomView;
-            if (weakReference != null) {
-                return weakReference.get();
-            }
-            return null;
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public Menu getMenu() {
-            return this.mMenu;
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public MenuInflater getMenuInflater() {
-            return new SupportMenuInflater(this.mActionModeContext);
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public CharSequence getSubtitle() {
-            return WindowDecorActionBar.this.mContextView.getSubtitle();
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public CharSequence getTitle() {
-            return WindowDecorActionBar.this.mContextView.getTitle();
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public void invalidate() {
-            if (WindowDecorActionBar.this.mActionMode != this) {
-                return;
-            }
-            this.mMenu.stopDispatchingItemsChanged();
-            try {
-                this.mCallback.onPrepareActionMode(this, this.mMenu);
-            } finally {
-                this.mMenu.startDispatchingItemsChanged();
-            }
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public boolean isTitleOptional() {
-            return WindowDecorActionBar.this.mContextView.isTitleOptional();
-        }
-
-        @Override // android.support.v7.view.menu.MenuBuilder.Callback
-        public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
-            ActionMode.Callback callback = this.mCallback;
-            if (callback != null) {
-                return callback.onActionItemClicked(this, menuItem);
-            }
-            return false;
-        }
-
-        @Override // android.support.v7.view.menu.MenuBuilder.Callback
-        public void onMenuModeChange(MenuBuilder menuBuilder) {
-            if (this.mCallback == null) {
-                return;
-            }
-            invalidate();
-            WindowDecorActionBar.this.mContextView.showOverflowMenu();
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public void setCustomView(View view) {
-            WindowDecorActionBar.this.mContextView.setCustomView(view);
-            this.mCustomView = new WeakReference<>(view);
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public void setSubtitle(int i) {
-            setSubtitle(WindowDecorActionBar.this.mContext.getResources().getString(i));
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public void setSubtitle(CharSequence charSequence) {
-            WindowDecorActionBar.this.mContextView.setSubtitle(charSequence);
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public void setTitle(int i) {
-            setTitle(WindowDecorActionBar.this.mContext.getResources().getString(i));
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public void setTitle(CharSequence charSequence) {
-            WindowDecorActionBar.this.mContextView.setTitle(charSequence);
-        }
-
-        @Override // android.support.v7.view.ActionMode
-        public void setTitleOptionalHint(boolean z) {
-            super.setTitleOptionalHint(z);
-            WindowDecorActionBar.this.mContextView.setTitleOptional(z);
-        }
-    }
-
     public WindowDecorActionBar(Activity activity, boolean z) {
         this.mActivity = activity;
         View decorView = activity.getWindow().getDecorView();
         init(decorView);
-        if (z) {
-            return;
+        if (!z) {
+            this.mContentView = decorView.findViewById(16908290);
         }
-        this.mContentView = decorView.findViewById(16908290);
     }
 
     public WindowDecorActionBar(Dialog dialog) {
+        this.mDialog = dialog;
         init(dialog.getWindow().getDecorView());
     }
 
-    static boolean checkShowingFlags(boolean z, boolean z2, boolean z3) {
-        if (z3) {
-            return true;
-        }
-        return (z || z2) ? false : true;
-    }
-
-    private DecorToolbar getDecorToolbar(View view) {
-        if (view instanceof DecorToolbar) {
-            return (DecorToolbar) view;
-        }
-        if (view instanceof Toolbar) {
-            return ((Toolbar) view).getWrapper();
-        }
-        throw new IllegalStateException("Can't make a decor toolbar out of " + (view != null ? view.getClass().getSimpleName() : "null"));
-    }
-
-    private void hideForActionMode() {
-        if (this.mShowingForMode) {
-            this.mShowingForMode = false;
-            ActionBarOverlayLayout actionBarOverlayLayout = this.mOverlayLayout;
-            if (actionBarOverlayLayout != null) {
-                actionBarOverlayLayout.setShowingForActionMode(false);
-            }
-            updateVisibility(false);
-        }
-    }
-
     private void init(View view) {
-        ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) view.findViewById(R$id.decor_content_parent);
+        ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) view.findViewById(R.id.decor_content_parent);
         this.mOverlayLayout = actionBarOverlayLayout;
         if (actionBarOverlayLayout != null) {
             actionBarOverlayLayout.setActionBarVisibilityCallback(this);
         }
-        this.mDecorToolbar = getDecorToolbar(view.findViewById(R$id.action_bar));
-        this.mContextView = (ActionBarContextView) view.findViewById(R$id.action_context_bar);
-        ActionBarContainer actionBarContainer = (ActionBarContainer) view.findViewById(R$id.action_bar_container);
+        this.mDecorToolbar = getDecorToolbar(view.findViewById(R.id.action_bar));
+        this.mContextView = (ActionBarContextView) view.findViewById(R.id.action_context_bar);
+        ActionBarContainer actionBarContainer = (ActionBarContainer) view.findViewById(R.id.action_bar_container);
         this.mContainerView = actionBarContainer;
         DecorToolbar decorToolbar = this.mDecorToolbar;
         if (decorToolbar == null || this.mContextView == null || actionBarContainer == null) {
@@ -305,25 +141,48 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         ActionBarPolicy actionBarPolicy = ActionBarPolicy.get(this.mContext);
         setHomeButtonEnabled(actionBarPolicy.enableHomeButtonByDefault() || z);
         setHasEmbeddedTabs(actionBarPolicy.hasEmbeddedTabs());
-        TypedArray obtainStyledAttributes = this.mContext.obtainStyledAttributes(null, R$styleable.ActionBar, R$attr.actionBarStyle, 0);
-        if (obtainStyledAttributes.getBoolean(R$styleable.ActionBar_hideOnContentScroll, false)) {
+        TypedArray obtainStyledAttributes = this.mContext.obtainStyledAttributes(null, R.styleable.ActionBar, R.attr.actionBarStyle, 0);
+        if (obtainStyledAttributes.getBoolean(R.styleable.ActionBar_hideOnContentScroll, false)) {
             setHideOnContentScrollEnabled(true);
         }
-        int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(R$styleable.ActionBar_elevation, 0);
+        int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.ActionBar_elevation, 0);
         if (dimensionPixelSize != 0) {
             setElevation(dimensionPixelSize);
         }
         obtainStyledAttributes.recycle();
     }
 
+    private DecorToolbar getDecorToolbar(View view) {
+        if (view instanceof DecorToolbar) {
+            return (DecorToolbar) view;
+        }
+        if (view instanceof Toolbar) {
+            return ((Toolbar) view).getWrapper();
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("Can't make a decor toolbar out of ");
+        sb.append(view != null ? view.getClass().getSimpleName() : "null");
+        throw new IllegalStateException(sb.toString());
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setElevation(float f) {
+        ViewCompat.setElevation(this.mContainerView, f);
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void onConfigurationChanged(Configuration configuration) {
+        setHasEmbeddedTabs(ActionBarPolicy.get(this.mContext).hasEmbeddedTabs());
+    }
+
     private void setHasEmbeddedTabs(boolean z) {
         this.mHasEmbeddedTabs = z;
-        if (z) {
-            this.mContainerView.setTabContainer(null);
-            this.mDecorToolbar.setEmbeddedTabView(this.mTabScrollView);
-        } else {
+        if (!z) {
             this.mDecorToolbar.setEmbeddedTabView(null);
             this.mContainerView.setTabContainer(this.mTabScrollView);
+        } else {
+            this.mContainerView.setTabContainer(null);
+            this.mDecorToolbar.setEmbeddedTabView(this.mTabScrollView);
         }
         boolean z2 = true;
         boolean z3 = getNavigationMode() == 2;
@@ -343,73 +202,27 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         this.mOverlayLayout.setHasNonEmbeddedTabs((this.mHasEmbeddedTabs || !z3) ? false : false);
     }
 
-    private boolean shouldAnimateContextView() {
-        return ViewCompat.isLaidOut(this.mContainerView);
-    }
-
-    private void showForActionMode() {
-        if (this.mShowingForMode) {
+    private void ensureTabsExist() {
+        if (this.mTabScrollView != null) {
             return;
         }
-        this.mShowingForMode = true;
-        ActionBarOverlayLayout actionBarOverlayLayout = this.mOverlayLayout;
-        if (actionBarOverlayLayout != null) {
-            actionBarOverlayLayout.setShowingForActionMode(true);
-        }
-        updateVisibility(false);
-    }
-
-    private void updateVisibility(boolean z) {
-        if (checkShowingFlags(this.mHiddenByApp, this.mHiddenBySystem, this.mShowingForMode)) {
-            if (this.mNowShowing) {
-                return;
-            }
-            this.mNowShowing = true;
-            doShow(z);
-        } else if (this.mNowShowing) {
-            this.mNowShowing = false;
-            doHide(z);
-        }
-    }
-
-    public void animateToMode(boolean z) {
-        ViewPropertyAnimatorCompat viewPropertyAnimatorCompat;
-        ViewPropertyAnimatorCompat viewPropertyAnimatorCompat2;
-        if (z) {
-            showForActionMode();
+        ScrollingTabContainerView scrollingTabContainerView = new ScrollingTabContainerView(this.mContext);
+        if (this.mHasEmbeddedTabs) {
+            scrollingTabContainerView.setVisibility(0);
+            this.mDecorToolbar.setEmbeddedTabView(scrollingTabContainerView);
         } else {
-            hideForActionMode();
-        }
-        if (!shouldAnimateContextView()) {
-            if (z) {
-                this.mDecorToolbar.setVisibility(4);
-                this.mContextView.setVisibility(0);
-                return;
+            if (getNavigationMode() == 2) {
+                scrollingTabContainerView.setVisibility(0);
+                ActionBarOverlayLayout actionBarOverlayLayout = this.mOverlayLayout;
+                if (actionBarOverlayLayout != null) {
+                    ViewCompat.requestApplyInsets(actionBarOverlayLayout);
+                }
+            } else {
+                scrollingTabContainerView.setVisibility(8);
             }
-            this.mDecorToolbar.setVisibility(0);
-            this.mContextView.setVisibility(8);
-            return;
+            this.mContainerView.setTabContainer(scrollingTabContainerView);
         }
-        if (z) {
-            viewPropertyAnimatorCompat2 = this.mDecorToolbar.setupAnimatorToVisibility(4, 100L);
-            viewPropertyAnimatorCompat = this.mContextView.setupAnimatorToVisibility(0, 200L);
-        } else {
-            viewPropertyAnimatorCompat = this.mDecorToolbar.setupAnimatorToVisibility(0, 200L);
-            viewPropertyAnimatorCompat2 = this.mContextView.setupAnimatorToVisibility(8, 100L);
-        }
-        ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet = new ViewPropertyAnimatorCompatSet();
-        viewPropertyAnimatorCompatSet.playSequentially(viewPropertyAnimatorCompat2, viewPropertyAnimatorCompat);
-        viewPropertyAnimatorCompatSet.start();
-    }
-
-    @Override // android.support.v7.app.ActionBar
-    public boolean collapseActionView() {
-        DecorToolbar decorToolbar = this.mDecorToolbar;
-        if (decorToolbar == null || !decorToolbar.hasExpandedActionView()) {
-            return false;
-        }
-        this.mDecorToolbar.collapseActionView();
-        return true;
+        this.mTabScrollView = scrollingTabContainerView;
     }
 
     void completeDeferredDestroyActionMode() {
@@ -418,6 +231,20 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             callback.onDestroyActionMode(this.mDeferredDestroyActionMode);
             this.mDeferredDestroyActionMode = null;
             this.mDeferredModeDestroyCallback = null;
+        }
+    }
+
+    @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    public void onWindowVisibilityChanged(int i) {
+        this.mCurWindowVisibility = i;
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setShowHideAnimationEnabled(boolean z) {
+        ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet;
+        this.mShowHideAnimationEnabled = z;
+        if (!z && (viewPropertyAnimatorCompatSet = this.mCurrentShowAnim) != null) {
+            viewPropertyAnimatorCompatSet.cancel();
         }
     }
 
@@ -433,36 +260,186 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    public void doHide(boolean z) {
-        View view;
-        int[] iArr;
-        ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet = this.mCurrentShowAnim;
-        if (viewPropertyAnimatorCompatSet != null) {
-            viewPropertyAnimatorCompatSet.cancel();
+    @Override // android.support.v7.app.ActionBar
+    public void setDisplayShowHomeEnabled(boolean z) {
+        setDisplayOptions(z ? 2 : 0, 2);
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setDisplayHomeAsUpEnabled(boolean z) {
+        setDisplayOptions(z ? 4 : 0, 4);
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setDisplayShowTitleEnabled(boolean z) {
+        setDisplayOptions(z ? 8 : 0, 8);
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setHomeButtonEnabled(boolean z) {
+        this.mDecorToolbar.setHomeButtonEnabled(z);
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setSelectedNavigationItem(int i) {
+        int navigationMode = this.mDecorToolbar.getNavigationMode();
+        if (navigationMode == 1) {
+            this.mDecorToolbar.setDropdownSelectedPosition(i);
+        } else if (navigationMode == 2) {
+            selectTab(this.mTabs.get(i));
+        } else {
+            throw new IllegalStateException("setSelectedNavigationIndex not valid for current navigation mode");
         }
-        if (this.mCurWindowVisibility != 0 || (!this.mShowHideAnimationEnabled && !z)) {
-            this.mHideListener.onAnimationEnd(null);
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setWindowTitle(CharSequence charSequence) {
+        this.mDecorToolbar.setWindowTitle(charSequence);
+    }
+
+    public void setDisplayOptions(int i, int i2) {
+        int displayOptions = this.mDecorToolbar.getDisplayOptions();
+        if ((i2 & 4) != 0) {
+            this.mDisplayHomeAsUpSet = true;
+        }
+        this.mDecorToolbar.setDisplayOptions((i & i2) | ((i2 ^ (-1)) & displayOptions));
+    }
+
+    public int getNavigationMode() {
+        return this.mDecorToolbar.getNavigationMode();
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public int getDisplayOptions() {
+        return this.mDecorToolbar.getDisplayOptions();
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public ActionMode startActionMode(ActionMode.Callback callback) {
+        ActionModeImpl actionModeImpl = this.mActionMode;
+        if (actionModeImpl != null) {
+            actionModeImpl.finish();
+        }
+        this.mOverlayLayout.setHideOnContentScrollEnabled(false);
+        this.mContextView.killMode();
+        ActionModeImpl actionModeImpl2 = new ActionModeImpl(this.mContextView.getContext(), callback);
+        if (actionModeImpl2.dispatchOnCreate()) {
+            this.mActionMode = actionModeImpl2;
+            actionModeImpl2.invalidate();
+            this.mContextView.initForMode(actionModeImpl2);
+            animateToMode(true);
+            this.mContextView.sendAccessibilityEvent(32);
+            return actionModeImpl2;
+        }
+        return null;
+    }
+
+    public void selectTab(ActionBar.Tab tab) {
+        FragmentTransaction fragmentTransaction;
+        if (getNavigationMode() != 2) {
+            this.mSavedTabPosition = tab != null ? tab.getPosition() : -1;
             return;
         }
-        this.mContainerView.setAlpha(1.0f);
-        this.mContainerView.setTransitioning(true);
-        ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet2 = new ViewPropertyAnimatorCompatSet();
-        float f = -this.mContainerView.getHeight();
-        if (z) {
-            this.mContainerView.getLocationInWindow(new int[]{0, 0});
-            f -= iArr[1];
+        if ((this.mActivity instanceof FragmentActivity) && !this.mDecorToolbar.getViewGroup().isInEditMode()) {
+            fragmentTransaction = ((FragmentActivity) this.mActivity).getSupportFragmentManager().beginTransaction().disallowAddToBackStack();
+        } else {
+            fragmentTransaction = null;
         }
-        ViewPropertyAnimatorCompat translationY = ViewCompat.animate(this.mContainerView).translationY(f);
-        translationY.setUpdateListener(this.mUpdateListener);
-        viewPropertyAnimatorCompatSet2.play(translationY);
-        if (this.mContentAnimations && (view = this.mContentView) != null) {
-            viewPropertyAnimatorCompatSet2.play(ViewCompat.animate(view).translationY(f));
+        TabImpl tabImpl = this.mSelectedTab;
+        if (tabImpl == tab) {
+            if (tabImpl != null) {
+                tabImpl.getCallback().onTabReselected(this.mSelectedTab, fragmentTransaction);
+                this.mTabScrollView.animateToTab(tab.getPosition());
+            }
+        } else {
+            this.mTabScrollView.setTabSelected(tab != null ? tab.getPosition() : -1);
+            TabImpl tabImpl2 = this.mSelectedTab;
+            if (tabImpl2 != null) {
+                tabImpl2.getCallback().onTabUnselected(this.mSelectedTab, fragmentTransaction);
+            }
+            TabImpl tabImpl3 = (TabImpl) tab;
+            this.mSelectedTab = tabImpl3;
+            if (tabImpl3 != null) {
+                tabImpl3.getCallback().onTabSelected(this.mSelectedTab, fragmentTransaction);
+            }
         }
-        viewPropertyAnimatorCompatSet2.setInterpolator(sHideInterpolator);
-        viewPropertyAnimatorCompatSet2.setDuration(250L);
-        viewPropertyAnimatorCompatSet2.setListener(this.mHideListener);
-        this.mCurrentShowAnim = viewPropertyAnimatorCompatSet2;
-        viewPropertyAnimatorCompatSet2.start();
+        if (fragmentTransaction != null && !fragmentTransaction.isEmpty()) {
+            fragmentTransaction.commit();
+        }
+    }
+
+    @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    public void enableContentAnimations(boolean z) {
+        this.mContentAnimations = z;
+    }
+
+    private void showForActionMode() {
+        if (!this.mShowingForMode) {
+            this.mShowingForMode = true;
+            ActionBarOverlayLayout actionBarOverlayLayout = this.mOverlayLayout;
+            if (actionBarOverlayLayout != null) {
+                actionBarOverlayLayout.setShowingForActionMode(true);
+            }
+            updateVisibility(false);
+        }
+    }
+
+    @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    public void showForSystem() {
+        if (this.mHiddenBySystem) {
+            this.mHiddenBySystem = false;
+            updateVisibility(true);
+        }
+    }
+
+    private void hideForActionMode() {
+        if (this.mShowingForMode) {
+            this.mShowingForMode = false;
+            ActionBarOverlayLayout actionBarOverlayLayout = this.mOverlayLayout;
+            if (actionBarOverlayLayout != null) {
+                actionBarOverlayLayout.setShowingForActionMode(false);
+            }
+            updateVisibility(false);
+        }
+    }
+
+    @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    public void hideForSystem() {
+        if (!this.mHiddenBySystem) {
+            this.mHiddenBySystem = true;
+            updateVisibility(true);
+        }
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setHideOnContentScrollEnabled(boolean z) {
+        if (z && !this.mOverlayLayout.isInOverlayMode()) {
+            throw new IllegalStateException("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
+        }
+        this.mHideOnContentScroll = z;
+        this.mOverlayLayout.setHideOnContentScrollEnabled(z);
+    }
+
+    static boolean checkShowingFlags(boolean z, boolean z2, boolean z3) {
+        if (z3) {
+            return true;
+        }
+        if (!z && !z2) {
+            return true;
+        }
+        return false;
+    }
+
+    private void updateVisibility(boolean z) {
+        if (checkShowingFlags(this.mHiddenByApp, this.mHiddenBySystem, this.mShowingForMode)) {
+            if (!this.mNowShowing) {
+                this.mNowShowing = true;
+                doShow(z);
+            }
+        } else if (this.mNowShowing) {
+            this.mNowShowing = false;
+            doHide(z);
+        }
     }
 
     public void doShow(boolean z) {
@@ -509,25 +486,75 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
-    public void enableContentAnimations(boolean z) {
-        this.mContentAnimations = z;
+    public void doHide(boolean z) {
+        View view;
+        int[] iArr;
+        ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet = this.mCurrentShowAnim;
+        if (viewPropertyAnimatorCompatSet != null) {
+            viewPropertyAnimatorCompatSet.cancel();
+        }
+        if (this.mCurWindowVisibility == 0 && (this.mShowHideAnimationEnabled || z)) {
+            this.mContainerView.setAlpha(1.0f);
+            this.mContainerView.setTransitioning(true);
+            ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet2 = new ViewPropertyAnimatorCompatSet();
+            float f = -this.mContainerView.getHeight();
+            if (z) {
+                this.mContainerView.getLocationInWindow(new int[]{0, 0});
+                f -= iArr[1];
+            }
+            ViewPropertyAnimatorCompat translationY = ViewCompat.animate(this.mContainerView).translationY(f);
+            translationY.setUpdateListener(this.mUpdateListener);
+            viewPropertyAnimatorCompatSet2.play(translationY);
+            if (this.mContentAnimations && (view = this.mContentView) != null) {
+                viewPropertyAnimatorCompatSet2.play(ViewCompat.animate(view).translationY(f));
+            }
+            viewPropertyAnimatorCompatSet2.setInterpolator(sHideInterpolator);
+            viewPropertyAnimatorCompatSet2.setDuration(250L);
+            viewPropertyAnimatorCompatSet2.setListener(this.mHideListener);
+            this.mCurrentShowAnim = viewPropertyAnimatorCompatSet2;
+            viewPropertyAnimatorCompatSet2.start();
+            return;
+        }
+        this.mHideListener.onAnimationEnd(null);
     }
 
-    @Override // android.support.v7.app.ActionBar
-    public int getDisplayOptions() {
-        return this.mDecorToolbar.getDisplayOptions();
+    public void animateToMode(boolean z) {
+        ViewPropertyAnimatorCompat viewPropertyAnimatorCompat;
+        ViewPropertyAnimatorCompat viewPropertyAnimatorCompat2;
+        if (z) {
+            showForActionMode();
+        } else {
+            hideForActionMode();
+        }
+        if (shouldAnimateContextView()) {
+            if (z) {
+                viewPropertyAnimatorCompat2 = this.mDecorToolbar.setupAnimatorToVisibility(4, 100L);
+                viewPropertyAnimatorCompat = this.mContextView.setupAnimatorToVisibility(0, 200L);
+            } else {
+                viewPropertyAnimatorCompat = this.mDecorToolbar.setupAnimatorToVisibility(0, 200L);
+                viewPropertyAnimatorCompat2 = this.mContextView.setupAnimatorToVisibility(8, 100L);
+            }
+            ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet = new ViewPropertyAnimatorCompatSet();
+            viewPropertyAnimatorCompatSet.playSequentially(viewPropertyAnimatorCompat2, viewPropertyAnimatorCompat);
+            viewPropertyAnimatorCompatSet.start();
+        } else if (z) {
+            this.mDecorToolbar.setVisibility(4);
+            this.mContextView.setVisibility(0);
+        } else {
+            this.mDecorToolbar.setVisibility(0);
+            this.mContextView.setVisibility(8);
+        }
     }
 
-    public int getNavigationMode() {
-        return this.mDecorToolbar.getNavigationMode();
+    private boolean shouldAnimateContextView() {
+        return ViewCompat.isLaidOut(this.mContainerView);
     }
 
     @Override // android.support.v7.app.ActionBar
     public Context getThemedContext() {
         if (this.mThemedContext == null) {
             TypedValue typedValue = new TypedValue();
-            this.mContext.getTheme().resolveAttribute(R$attr.actionBarWidgetTheme, typedValue, true);
+            this.mContext.getTheme().resolveAttribute(R.attr.actionBarWidgetTheme, typedValue, true);
             int i = typedValue.resourceId;
             if (i != 0) {
                 this.mThemedContext = new ContextThemeWrapper(this.mContext, i);
@@ -538,18 +565,14 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return this.mThemedContext;
     }
 
-    @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
-    public void hideForSystem() {
-        if (this.mHiddenBySystem) {
-            return;
-        }
-        this.mHiddenBySystem = true;
-        updateVisibility(true);
+    @Override // android.support.v7.app.ActionBar
+    public void setHomeAsUpIndicator(Drawable drawable) {
+        this.mDecorToolbar.setNavigationIcon(drawable);
     }
 
     @Override // android.support.v7.app.ActionBar
-    public void onConfigurationChanged(Configuration configuration) {
-        setHasEmbeddedTabs(ActionBarPolicy.get(this.mContext).hasEmbeddedTabs());
+    public void setHomeActionContentDescription(int i) {
+        this.mDecorToolbar.setNavigationContentDescription(i);
     }
 
     @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
@@ -566,6 +589,257 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
     }
 
     @Override // android.support.v7.app.ActionBar
+    public boolean collapseActionView() {
+        DecorToolbar decorToolbar = this.mDecorToolbar;
+        if (decorToolbar != null && decorToolbar.hasExpandedActionView()) {
+            this.mDecorToolbar.collapseActionView();
+            return true;
+        }
+        return false;
+    }
+
+    /* loaded from: classes.dex */
+    public class ActionModeImpl extends ActionMode implements MenuBuilder.Callback {
+        private final Context mActionModeContext;
+        private ActionMode.Callback mCallback;
+        private WeakReference<View> mCustomView;
+        private final MenuBuilder mMenu;
+
+        public ActionModeImpl(Context context, ActionMode.Callback callback) {
+            this.mActionModeContext = context;
+            this.mCallback = callback;
+            MenuBuilder defaultShowAsAction = new MenuBuilder(context).setDefaultShowAsAction(1);
+            this.mMenu = defaultShowAsAction;
+            defaultShowAsAction.setCallback(this);
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public MenuInflater getMenuInflater() {
+            return new SupportMenuInflater(this.mActionModeContext);
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public Menu getMenu() {
+            return this.mMenu;
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public void finish() {
+            if (WindowDecorActionBar.this.mActionMode != this) {
+                return;
+            }
+            if (!WindowDecorActionBar.checkShowingFlags(WindowDecorActionBar.this.mHiddenByApp, WindowDecorActionBar.this.mHiddenBySystem, false)) {
+                WindowDecorActionBar.this.mDeferredDestroyActionMode = this;
+                WindowDecorActionBar.this.mDeferredModeDestroyCallback = this.mCallback;
+            } else {
+                this.mCallback.onDestroyActionMode(this);
+            }
+            this.mCallback = null;
+            WindowDecorActionBar.this.animateToMode(false);
+            WindowDecorActionBar.this.mContextView.closeMode();
+            WindowDecorActionBar.this.mDecorToolbar.getViewGroup().sendAccessibilityEvent(32);
+            WindowDecorActionBar.this.mOverlayLayout.setHideOnContentScrollEnabled(WindowDecorActionBar.this.mHideOnContentScroll);
+            WindowDecorActionBar.this.mActionMode = null;
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public void invalidate() {
+            if (WindowDecorActionBar.this.mActionMode != this) {
+                return;
+            }
+            this.mMenu.stopDispatchingItemsChanged();
+            try {
+                this.mCallback.onPrepareActionMode(this, this.mMenu);
+            } finally {
+                this.mMenu.startDispatchingItemsChanged();
+            }
+        }
+
+        public boolean dispatchOnCreate() {
+            this.mMenu.stopDispatchingItemsChanged();
+            try {
+                return this.mCallback.onCreateActionMode(this, this.mMenu);
+            } finally {
+                this.mMenu.startDispatchingItemsChanged();
+            }
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public void setCustomView(View view) {
+            WindowDecorActionBar.this.mContextView.setCustomView(view);
+            this.mCustomView = new WeakReference<>(view);
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public void setSubtitle(CharSequence charSequence) {
+            WindowDecorActionBar.this.mContextView.setSubtitle(charSequence);
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public void setTitle(CharSequence charSequence) {
+            WindowDecorActionBar.this.mContextView.setTitle(charSequence);
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public void setTitle(int i) {
+            setTitle(WindowDecorActionBar.this.mContext.getResources().getString(i));
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public void setSubtitle(int i) {
+            setSubtitle(WindowDecorActionBar.this.mContext.getResources().getString(i));
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public CharSequence getTitle() {
+            return WindowDecorActionBar.this.mContextView.getTitle();
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public CharSequence getSubtitle() {
+            return WindowDecorActionBar.this.mContextView.getSubtitle();
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public void setTitleOptionalHint(boolean z) {
+            super.setTitleOptionalHint(z);
+            WindowDecorActionBar.this.mContextView.setTitleOptional(z);
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public boolean isTitleOptional() {
+            return WindowDecorActionBar.this.mContextView.isTitleOptional();
+        }
+
+        @Override // android.support.v7.view.ActionMode
+        public View getCustomView() {
+            WeakReference<View> weakReference = this.mCustomView;
+            if (weakReference != null) {
+                return weakReference.get();
+            }
+            return null;
+        }
+
+        @Override // android.support.v7.view.menu.MenuBuilder.Callback
+        public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
+            ActionMode.Callback callback = this.mCallback;
+            if (callback != null) {
+                return callback.onActionItemClicked(this, menuItem);
+            }
+            return false;
+        }
+
+        @Override // android.support.v7.view.menu.MenuBuilder.Callback
+        public void onMenuModeChange(MenuBuilder menuBuilder) {
+            if (this.mCallback == null) {
+                return;
+            }
+            invalidate();
+            WindowDecorActionBar.this.mContextView.showOverflowMenu();
+        }
+    }
+
+    /* loaded from: classes.dex */
+    public class TabImpl extends ActionBar.Tab {
+        private ActionBar.TabListener mCallback;
+        private CharSequence mContentDesc;
+        private View mCustomView;
+        private Drawable mIcon;
+        private int mPosition;
+        private CharSequence mText;
+        final /* synthetic */ WindowDecorActionBar this$0;
+
+        public ActionBar.TabListener getCallback() {
+            return this.mCallback;
+        }
+
+        @Override // android.support.v7.app.ActionBar.Tab
+        public View getCustomView() {
+            return this.mCustomView;
+        }
+
+        @Override // android.support.v7.app.ActionBar.Tab
+        public Drawable getIcon() {
+            return this.mIcon;
+        }
+
+        @Override // android.support.v7.app.ActionBar.Tab
+        public int getPosition() {
+            return this.mPosition;
+        }
+
+        @Override // android.support.v7.app.ActionBar.Tab
+        public CharSequence getText() {
+            return this.mText;
+        }
+
+        @Override // android.support.v7.app.ActionBar.Tab
+        public void select() {
+            this.this$0.selectTab(this);
+        }
+
+        @Override // android.support.v7.app.ActionBar.Tab
+        public CharSequence getContentDescription() {
+            return this.mContentDesc;
+        }
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setListNavigationCallbacks(SpinnerAdapter spinnerAdapter, ActionBar.OnNavigationListener onNavigationListener) {
+        this.mDecorToolbar.setDropdownParams(spinnerAdapter, new NavItemSelectedListener(onNavigationListener));
+    }
+
+    public int getSelectedNavigationIndex() {
+        TabImpl tabImpl;
+        int navigationMode = this.mDecorToolbar.getNavigationMode();
+        if (navigationMode != 1) {
+            if (navigationMode == 2 && (tabImpl = this.mSelectedTab) != null) {
+                return tabImpl.getPosition();
+            }
+            return -1;
+        }
+        return this.mDecorToolbar.getDropdownSelectedPosition();
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setNavigationMode(int i) {
+        ActionBarOverlayLayout actionBarOverlayLayout;
+        int navigationMode = this.mDecorToolbar.getNavigationMode();
+        if (navigationMode == 2) {
+            this.mSavedTabPosition = getSelectedNavigationIndex();
+            selectTab(null);
+            this.mTabScrollView.setVisibility(8);
+        }
+        if (navigationMode != i && !this.mHasEmbeddedTabs && (actionBarOverlayLayout = this.mOverlayLayout) != null) {
+            ViewCompat.requestApplyInsets(actionBarOverlayLayout);
+        }
+        this.mDecorToolbar.setNavigationMode(i);
+        boolean z = false;
+        if (i == 2) {
+            ensureTabsExist();
+            this.mTabScrollView.setVisibility(0);
+            int i2 = this.mSavedTabPosition;
+            if (i2 != -1) {
+                setSelectedNavigationItem(i2);
+                this.mSavedTabPosition = -1;
+            }
+        }
+        this.mDecorToolbar.setCollapsible(i == 2 && !this.mHasEmbeddedTabs);
+        ActionBarOverlayLayout actionBarOverlayLayout2 = this.mOverlayLayout;
+        if (i == 2 && !this.mHasEmbeddedTabs) {
+            z = true;
+        }
+        actionBarOverlayLayout2.setHasNonEmbeddedTabs(z);
+    }
+
+    @Override // android.support.v7.app.ActionBar
+    public void setDefaultDisplayHomeAsUpEnabled(boolean z) {
+        if (!this.mDisplayHomeAsUpSet) {
+            setDisplayHomeAsUpEnabled(z);
+        }
+    }
+
+    @Override // android.support.v7.app.ActionBar
     public boolean onKeyShortcut(int i, KeyEvent keyEvent) {
         Menu menu;
         ActionModeImpl actionModeImpl = this.mActionMode;
@@ -574,89 +848,5 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
         menu.setQwertyMode(KeyCharacterMap.load(keyEvent != null ? keyEvent.getDeviceId() : -1).getKeyboardType() != 1);
         return menu.performShortcut(i, keyEvent, 0);
-    }
-
-    @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
-    public void onWindowVisibilityChanged(int i) {
-        this.mCurWindowVisibility = i;
-    }
-
-    @Override // android.support.v7.app.ActionBar
-    public void setDefaultDisplayHomeAsUpEnabled(boolean z) {
-        if (this.mDisplayHomeAsUpSet) {
-            return;
-        }
-        setDisplayHomeAsUpEnabled(z);
-    }
-
-    public void setDisplayHomeAsUpEnabled(boolean z) {
-        setDisplayOptions(z ? 4 : 0, 4);
-    }
-
-    public void setDisplayOptions(int i, int i2) {
-        int displayOptions = this.mDecorToolbar.getDisplayOptions();
-        if ((i2 & 4) != 0) {
-            this.mDisplayHomeAsUpSet = true;
-        }
-        this.mDecorToolbar.setDisplayOptions((i & i2) | ((i2 ^ (-1)) & displayOptions));
-    }
-
-    public void setElevation(float f) {
-        ViewCompat.setElevation(this.mContainerView, f);
-    }
-
-    public void setHideOnContentScrollEnabled(boolean z) {
-        if (z && !this.mOverlayLayout.isInOverlayMode()) {
-            throw new IllegalStateException("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
-        }
-        this.mHideOnContentScroll = z;
-        this.mOverlayLayout.setHideOnContentScrollEnabled(z);
-    }
-
-    public void setHomeButtonEnabled(boolean z) {
-        this.mDecorToolbar.setHomeButtonEnabled(z);
-    }
-
-    @Override // android.support.v7.app.ActionBar
-    public void setShowHideAnimationEnabled(boolean z) {
-        ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet;
-        this.mShowHideAnimationEnabled = z;
-        if (z || (viewPropertyAnimatorCompatSet = this.mCurrentShowAnim) == null) {
-            return;
-        }
-        viewPropertyAnimatorCompatSet.cancel();
-    }
-
-    @Override // android.support.v7.app.ActionBar
-    public void setWindowTitle(CharSequence charSequence) {
-        this.mDecorToolbar.setWindowTitle(charSequence);
-    }
-
-    @Override // android.support.v7.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
-    public void showForSystem() {
-        if (this.mHiddenBySystem) {
-            this.mHiddenBySystem = false;
-            updateVisibility(true);
-        }
-    }
-
-    @Override // android.support.v7.app.ActionBar
-    public ActionMode startActionMode(ActionMode.Callback callback) {
-        ActionModeImpl actionModeImpl = this.mActionMode;
-        if (actionModeImpl != null) {
-            actionModeImpl.finish();
-        }
-        this.mOverlayLayout.setHideOnContentScrollEnabled(false);
-        this.mContextView.killMode();
-        ActionModeImpl actionModeImpl2 = new ActionModeImpl(this.mContextView.getContext(), callback);
-        if (actionModeImpl2.dispatchOnCreate()) {
-            this.mActionMode = actionModeImpl2;
-            actionModeImpl2.invalidate();
-            this.mContextView.initForMode(actionModeImpl2);
-            animateToMode(true);
-            this.mContextView.sendAccessibilityEvent(32);
-            return actionModeImpl2;
-        }
-        return null;
     }
 }

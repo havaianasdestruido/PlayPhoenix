@@ -17,14 +17,17 @@ public class ViewUtils {
             try {
                 Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
                 sComputeFitSystemWindowsMethod = declaredMethod;
-                if (declaredMethod.isAccessible()) {
-                    return;
+                if (!declaredMethod.isAccessible()) {
+                    sComputeFitSystemWindowsMethod.setAccessible(true);
                 }
-                sComputeFitSystemWindowsMethod.setAccessible(true);
             } catch (NoSuchMethodException e) {
                 Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
             }
         }
+    }
+
+    public static boolean isLayoutRtl(View view) {
+        return ViewCompat.getLayoutDirection(view) == 1;
     }
 
     public static void computeFitSystemWindows(View view, Rect rect, Rect rect2) {
@@ -36,10 +39,6 @@ public class ViewUtils {
                 Log.d("ViewUtils", "Could not invoke computeFitSystemWindows", e);
             }
         }
-    }
-
-    public static boolean isLayoutRtl(View view) {
-        return ViewCompat.getLayoutDirection(view) == 1;
     }
 
     public static void makeOptionalFitsSystemWindows(View view) {

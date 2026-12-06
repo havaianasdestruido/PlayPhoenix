@@ -5,4 +5,25 @@
         <item>music_phone_app</item>
         <item>com_google_android_wearable_datatransfer_server</item>
     </array>
+    <array name="nus_artist_colors">
+        <item>#ef3a01</item>
+        <item>#fbb03b</item>
+        <item>#f7790f</item>
+        <item>#e91f1c</item>
+        <item>#c61801</item>
+        <item>#f35403</item>
+        <item>#dc1e38</item>
+        <item>#dd1c00</item>
+    </array>
+    <array name="subsCancellationReasons">
+        <item>I want to save money</item>
+        <item>I can&apos;t find music I like</item>
+        <item>I can&apos;t find features I want</item>
+        <item>I experience technical issues</item>
+        <item>The free version is enough</item>
+        <item>I&apos;m part of a family subscription</item>
+        <item>I&apos;m switching to another music app</item>
+        <item>I purchased it by mistake</item>
+        <item>Other</item>
+    </array>
 </resources>

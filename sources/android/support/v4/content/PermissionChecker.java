@@ -2,7 +2,7 @@ package android.support.v4.content;
 
 import android.content.Context;
 import android.os.Process;
-import androidx.core.app.AppOpsManagerCompat;
+import android.support.v4.app.AppOpsManagerCompat;
 
 /* loaded from: classes.dex */
 public final class PermissionChecker {
@@ -21,7 +21,10 @@ public final class PermissionChecker {
             }
             str2 = packagesForUid[0];
         }
-        return AppOpsManagerCompat.noteProxyOpNoThrow(context, permissionToOp, str2) != 0 ? -2 : 0;
+        if (AppOpsManagerCompat.noteProxyOpNoThrow(context, permissionToOp, str2) == 0) {
+            return 0;
+        }
+        return -2;
     }
 
     public static int checkSelfPermission(Context context, String str) {

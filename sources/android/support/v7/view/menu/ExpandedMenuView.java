@@ -31,18 +31,9 @@ public final class ExpandedMenuView extends ListView implements MenuBuilder.Item
         obtainStyledAttributes.recycle();
     }
 
-    public int getWindowAnimations() {
-        return this.mAnimations;
-    }
-
     @Override // android.support.v7.view.menu.MenuView
     public void initialize(MenuBuilder menuBuilder) {
         this.mMenu = menuBuilder;
-    }
-
-    @Override // android.support.v7.view.menu.MenuBuilder.ItemInvoker
-    public boolean invokeItem(MenuItemImpl menuItemImpl) {
-        return this.mMenu.performItemAction(menuItemImpl, 0);
     }
 
     @Override // android.widget.ListView, android.widget.AbsListView, android.widget.AdapterView, android.view.ViewGroup, android.view.View
@@ -51,8 +42,17 @@ public final class ExpandedMenuView extends ListView implements MenuBuilder.Item
         setChildrenDrawingCacheEnabled(false);
     }
 
+    @Override // android.support.v7.view.menu.MenuBuilder.ItemInvoker
+    public boolean invokeItem(MenuItemImpl menuItemImpl) {
+        return this.mMenu.performItemAction(menuItemImpl, 0);
+    }
+
     @Override // android.widget.AdapterView.OnItemClickListener
     public void onItemClick(AdapterView adapterView, View view, int i, long j) {
         invokeItem((MenuItemImpl) getAdapter().getItem(i));
+    }
+
+    public int getWindowAnimations() {
+        return this.mAnimations;
     }
 }

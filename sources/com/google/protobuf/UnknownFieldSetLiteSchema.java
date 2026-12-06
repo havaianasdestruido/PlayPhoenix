@@ -1,79 +1,13 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+import java.io.IOException;
+
+/* loaded from: classes2.dex */
 class UnknownFieldSetLiteSchema extends UnknownFieldSchema<UnknownFieldSetLite, UnknownFieldSetLite> {
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.protobuf.UnknownFieldSchema
-    public void addFixed32(UnknownFieldSetLite unknownFieldSetLite, int i, int i2) {
-        unknownFieldSetLite.storeField(WireFormat.makeTag(i, 5), Integer.valueOf(i2));
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public void addFixed64(UnknownFieldSetLite unknownFieldSetLite, int i, long j) {
-        unknownFieldSetLite.storeField(WireFormat.makeTag(i, 1), Long.valueOf(j));
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public void addGroup(UnknownFieldSetLite unknownFieldSetLite, int i, UnknownFieldSetLite unknownFieldSetLite2) {
-        unknownFieldSetLite.storeField(WireFormat.makeTag(i, 3), unknownFieldSetLite2);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public void addLengthDelimited(UnknownFieldSetLite unknownFieldSetLite, int i, ByteString byteString) {
-        unknownFieldSetLite.storeField(WireFormat.makeTag(i, 2), byteString);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public void addVarint(UnknownFieldSetLite unknownFieldSetLite, int i, long j) {
-        unknownFieldSetLite.storeField(WireFormat.makeTag(i, 0), Long.valueOf(j));
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public UnknownFieldSetLite getBuilderFromMessage(Object obj) {
-        UnknownFieldSetLite fromMessage = getFromMessage(obj);
-        if (fromMessage == UnknownFieldSetLite.getDefaultInstance()) {
-            UnknownFieldSetLite newInstance = UnknownFieldSetLite.newInstance();
-            setToMessage(obj, newInstance);
-            return newInstance;
-        }
-        return fromMessage;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public UnknownFieldSetLite getFromMessage(Object obj) {
-        return ((GeneratedMessageLite) obj).unknownFields;
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public int getSerializedSize(UnknownFieldSetLite unknownFieldSetLite) {
-        return unknownFieldSetLite.getSerializedSize();
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public int getSerializedSizeAsMessageSet(UnknownFieldSetLite unknownFieldSetLite) {
-        return unknownFieldSetLite.getSerializedSizeAsMessageSet();
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public void makeImmutable(Object obj) {
-        getFromMessage(obj).makeImmutable();
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.protobuf.UnknownFieldSchema
-    public UnknownFieldSetLite merge(UnknownFieldSetLite unknownFieldSetLite, UnknownFieldSetLite unknownFieldSetLite2) {
-        return unknownFieldSetLite2.equals(UnknownFieldSetLite.getDefaultInstance()) ? unknownFieldSetLite : UnknownFieldSetLite.mutableCopyOf(unknownFieldSetLite, unknownFieldSetLite2);
+    public boolean shouldDiscardUnknownFields(Reader reader) {
+        return false;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -85,38 +19,109 @@ class UnknownFieldSetLiteSchema extends UnknownFieldSchema<UnknownFieldSetLite, 
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.protobuf.UnknownFieldSchema
-    public void setBuilderToMessage(Object obj, UnknownFieldSetLite unknownFieldSetLite) {
-        setToMessage(obj, unknownFieldSetLite);
+    public void addVarint(UnknownFieldSetLite fields, int number, long value) {
+        fields.storeField(WireFormat.makeTag(number, 0), Long.valueOf(value));
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.protobuf.UnknownFieldSchema
-    public void setToMessage(Object obj, UnknownFieldSetLite unknownFieldSetLite) {
-        ((GeneratedMessageLite) obj).unknownFields = unknownFieldSetLite;
+    public void addFixed32(UnknownFieldSetLite fields, int number, int value) {
+        fields.storeField(WireFormat.makeTag(number, 5), Integer.valueOf(value));
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.protobuf.UnknownFieldSchema
-    public boolean shouldDiscardUnknownFields(Reader reader) {
-        return false;
+    public void addFixed64(UnknownFieldSetLite fields, int number, long value) {
+        fields.storeField(WireFormat.makeTag(number, 1), Long.valueOf(value));
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.protobuf.UnknownFieldSchema
-    public UnknownFieldSetLite toImmutable(UnknownFieldSetLite unknownFieldSetLite) {
-        unknownFieldSetLite.makeImmutable();
-        return unknownFieldSetLite;
+    public void addLengthDelimited(UnknownFieldSetLite fields, int number, ByteString value) {
+        fields.storeField(WireFormat.makeTag(number, 2), value);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.protobuf.UnknownFieldSchema
-    public void writeAsMessageSetTo(UnknownFieldSetLite unknownFieldSetLite, Writer writer) {
-        unknownFieldSetLite.writeAsMessageSetTo(writer);
+    public void addGroup(UnknownFieldSetLite fields, int number, UnknownFieldSetLite subFieldSet) {
+        fields.storeField(WireFormat.makeTag(number, 3), subFieldSet);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.protobuf.UnknownFieldSchema
-    public void writeTo(UnknownFieldSetLite unknownFieldSetLite, Writer writer) {
-        unknownFieldSetLite.writeTo(writer);
+    public UnknownFieldSetLite toImmutable(UnknownFieldSetLite fields) {
+        fields.makeImmutable();
+        return fields;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public void setToMessage(Object message, UnknownFieldSetLite fields) {
+        ((GeneratedMessageLite) message).unknownFields = fields;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public UnknownFieldSetLite getFromMessage(Object message) {
+        return ((GeneratedMessageLite) message).unknownFields;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public UnknownFieldSetLite getBuilderFromMessage(Object message) {
+        UnknownFieldSetLite fromMessage = getFromMessage(message);
+        if (fromMessage == UnknownFieldSetLite.getDefaultInstance()) {
+            UnknownFieldSetLite newInstance = UnknownFieldSetLite.newInstance();
+            setToMessage(message, newInstance);
+            return newInstance;
+        }
+        return fromMessage;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public void setBuilderToMessage(Object message, UnknownFieldSetLite fields) {
+        setToMessage(message, fields);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public void makeImmutable(Object message) {
+        getFromMessage(message).makeImmutable();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public void writeTo(UnknownFieldSetLite fields, Writer writer) throws IOException {
+        fields.writeTo(writer);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public void writeAsMessageSetTo(UnknownFieldSetLite fields, Writer writer) throws IOException {
+        fields.writeAsMessageSetTo(writer);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public UnknownFieldSetLite merge(UnknownFieldSetLite message, UnknownFieldSetLite other) {
+        if (other.equals(UnknownFieldSetLite.getDefaultInstance())) {
+            return message;
+        }
+        return UnknownFieldSetLite.mutableCopyOf(message, other);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public int getSerializedSize(UnknownFieldSetLite unknowns) {
+        return unknowns.getSerializedSize();
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // com.google.protobuf.UnknownFieldSchema
+    public int getSerializedSizeAsMessageSet(UnknownFieldSetLite unknowns) {
+        return unknowns.getSerializedSizeAsMessageSet();
     }
 }

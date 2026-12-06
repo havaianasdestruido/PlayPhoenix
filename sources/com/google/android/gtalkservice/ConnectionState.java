@@ -24,32 +24,33 @@ public final class ConnectionState implements Parcelable {
         this.mState = parcel.readInt();
     }
 
-    public static final String toString(int i) {
-        switch (i) {
-            case 1:
-                return "RECONNECTION_SCHEDULED";
-            case 2:
-                return "CONNECTING";
-            case 3:
-                return "AUTHENTICATED";
-            case 4:
-                return "ONLINE";
-            default:
-                return "IDLE";
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
-    }
-
     public final String toString() {
         return toString(this.mState);
+    }
+
+    public static final String toString(int i) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i == 4) {
+                        return "ONLINE";
+                    }
+                    return "IDLE";
+                }
+                return "AUTHENTICATED";
+            }
+            return "CONNECTING";
+        }
+        return "RECONNECTION_SCHEDULED";
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeInt(this.mState);
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
     }
 }

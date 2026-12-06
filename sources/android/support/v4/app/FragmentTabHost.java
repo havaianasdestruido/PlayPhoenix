@@ -25,8 +25,23 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
     private FrameLayout mRealTabContent;
     private final ArrayList<TabInfo> mTabs;
 
+    /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
-    class DummyTabFactory implements TabHost.TabContentFactory {
+    public static final class TabInfo {
+        final Bundle args;
+        final Class<?> clss;
+        Fragment fragment;
+        final String tag;
+
+        TabInfo(String str, Class<?> cls, Bundle bundle) {
+            this.tag = str;
+            this.clss = cls;
+            this.args = bundle;
+        }
+    }
+
+    /* loaded from: classes.dex */
+    static class DummyTabFactory implements TabHost.TabContentFactory {
         private final Context mContext;
 
         public DummyTabFactory(Context context) {
@@ -44,7 +59,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
-    public class SavedState extends View.BaseSavedState {
+    public static class SavedState extends View.BaseSavedState {
         public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: android.support.v4.app.FragmentTabHost.SavedState.1
             /* JADX WARN: Can't rename method to resolve collision */
             @Override // android.os.Parcelable.Creator
@@ -60,17 +75,13 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         };
         String curTab;
 
-        SavedState(Parcel parcel) {
-            super(parcel);
-            this.curTab = parcel.readString();
-        }
-
         SavedState(Parcelable parcelable) {
             super(parcelable);
         }
 
-        public String toString() {
-            return "FragmentTabHost.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " curTab=" + this.curTab + "}";
+        SavedState(Parcel parcel) {
+            super(parcel);
+            this.curTab = parcel.readString();
         }
 
         @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
@@ -78,20 +89,9 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
             super.writeToParcel(parcel, i);
             parcel.writeString(this.curTab);
         }
-    }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public final class TabInfo {
-        final Bundle args;
-        final Class<?> clss;
-        Fragment fragment;
-        final String tag;
-
-        TabInfo(String str, Class<?> cls, Bundle bundle) {
-            this.tag = str;
-            this.clss = cls;
-            this.args = bundle;
+        public String toString() {
+            return "FragmentTabHost.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " curTab=" + this.curTab + "}";
         }
     }
 
@@ -109,38 +109,11 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         initFragmentTabHost(context, attributeSet);
     }
 
-    private FragmentTransaction doTabChanged(String str, FragmentTransaction fragmentTransaction) {
-        TabInfo tabInfoForTag = getTabInfoForTag(str);
-        if (this.mLastTab != tabInfoForTag) {
-            if (fragmentTransaction == null) {
-                fragmentTransaction = this.mFragmentManager.beginTransaction();
-            }
-            TabInfo tabInfo = this.mLastTab;
-            if (tabInfo != null && tabInfo.fragment != null) {
-                fragmentTransaction.detach(this.mLastTab.fragment);
-            }
-            if (tabInfoForTag != null) {
-                if (tabInfoForTag.fragment == null) {
-                    tabInfoForTag.fragment = this.mFragmentManager.getFragmentFactory().instantiate(this.mContext.getClassLoader(), tabInfoForTag.clss.getName());
-                    tabInfoForTag.fragment.setArguments(tabInfoForTag.args);
-                    fragmentTransaction.add(this.mContainerId, tabInfoForTag.fragment, tabInfoForTag.tag);
-                } else {
-                    fragmentTransaction.attach(tabInfoForTag.fragment);
-                }
-            }
-            this.mLastTab = tabInfoForTag;
-        }
-        return fragmentTransaction;
-    }
-
-    private void ensureContent() {
-        if (this.mRealTabContent == null) {
-            FrameLayout frameLayout = (FrameLayout) findViewById(this.mContainerId);
-            this.mRealTabContent = frameLayout;
-            if (frameLayout == null) {
-                throw new IllegalStateException("No tab content FrameLayout found for id " + this.mContainerId);
-            }
-        }
+    private void initFragmentTabHost(Context context, AttributeSet attributeSet) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, new int[]{16842995}, 0, 0);
+        this.mContainerId = obtainStyledAttributes.getResourceId(0, 0);
+        obtainStyledAttributes.recycle();
+        super.setOnTabChangedListener(this);
     }
 
     private void ensureHierarchy(Context context) {
@@ -162,22 +135,49 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         }
     }
 
-    private TabInfo getTabInfoForTag(String str) {
-        int size = this.mTabs.size();
-        for (int i = 0; i < size; i++) {
-            TabInfo tabInfo = this.mTabs.get(i);
-            if (tabInfo.tag.equals(str)) {
-                return tabInfo;
-            }
-        }
-        return null;
+    @Override // android.widget.TabHost
+    @Deprecated
+    public void setup() {
+        throw new IllegalStateException("Must call setup() that takes a Context and FragmentManager");
     }
 
-    private void initFragmentTabHost(Context context, AttributeSet attributeSet) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, new int[]{16842995}, 0, 0);
-        this.mContainerId = obtainStyledAttributes.getResourceId(0, 0);
-        obtainStyledAttributes.recycle();
-        super.setOnTabChangedListener(this);
+    @Deprecated
+    public void setup(Context context, FragmentManager fragmentManager) {
+        ensureHierarchy(context);
+        super.setup();
+        this.mContext = context;
+        this.mFragmentManager = fragmentManager;
+        ensureContent();
+    }
+
+    @Deprecated
+    public void setup(Context context, FragmentManager fragmentManager, int i) {
+        ensureHierarchy(context);
+        super.setup();
+        this.mContext = context;
+        this.mFragmentManager = fragmentManager;
+        this.mContainerId = i;
+        ensureContent();
+        this.mRealTabContent.setId(i);
+        if (getId() == -1) {
+            setId(16908306);
+        }
+    }
+
+    private void ensureContent() {
+        if (this.mRealTabContent == null) {
+            FrameLayout frameLayout = (FrameLayout) findViewById(this.mContainerId);
+            this.mRealTabContent = frameLayout;
+            if (frameLayout == null) {
+                throw new IllegalStateException("No tab content FrameLayout found for id " + this.mContainerId);
+            }
+        }
+    }
+
+    @Override // android.widget.TabHost
+    @Deprecated
+    public void setOnTabChangedListener(TabHost.OnTabChangeListener onTabChangeListener) {
+        this.mOnTabChangeListener = onTabChangeListener;
     }
 
     @Deprecated
@@ -235,6 +235,14 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
 
     @Override // android.view.View
     @Deprecated
+    protected Parcelable onSaveInstanceState() {
+        SavedState savedState = new SavedState(super.onSaveInstanceState());
+        savedState.curTab = getCurrentTabTag();
+        return savedState;
+    }
+
+    @Override // android.view.View
+    @Deprecated
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -243,14 +251,6 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         SavedState savedState = (SavedState) parcelable;
         super.onRestoreInstanceState(savedState.getSuperState());
         setCurrentTabByTag(savedState.curTab);
-    }
-
-    @Override // android.view.View
-    @Deprecated
-    protected Parcelable onSaveInstanceState() {
-        SavedState savedState = new SavedState(super.onSaveInstanceState());
-        savedState.curTab = getCurrentTabTag();
-        return savedState;
     }
 
     @Override // android.widget.TabHost.OnTabChangeListener
@@ -266,38 +266,38 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         }
     }
 
-    @Override // android.widget.TabHost
-    @Deprecated
-    public void setOnTabChangedListener(TabHost.OnTabChangeListener onTabChangeListener) {
-        this.mOnTabChangeListener = onTabChangeListener;
-    }
-
-    @Override // android.widget.TabHost
-    @Deprecated
-    public void setup() {
-        throw new IllegalStateException("Must call setup() that takes a Context and FragmentManager");
-    }
-
-    @Deprecated
-    public void setup(Context context, FragmentManager fragmentManager) {
-        ensureHierarchy(context);
-        super.setup();
-        this.mContext = context;
-        this.mFragmentManager = fragmentManager;
-        ensureContent();
-    }
-
-    @Deprecated
-    public void setup(Context context, FragmentManager fragmentManager, int i) {
-        ensureHierarchy(context);
-        super.setup();
-        this.mContext = context;
-        this.mFragmentManager = fragmentManager;
-        this.mContainerId = i;
-        ensureContent();
-        this.mRealTabContent.setId(i);
-        if (getId() == -1) {
-            setId(16908306);
+    private FragmentTransaction doTabChanged(String str, FragmentTransaction fragmentTransaction) {
+        TabInfo tabInfoForTag = getTabInfoForTag(str);
+        if (this.mLastTab != tabInfoForTag) {
+            if (fragmentTransaction == null) {
+                fragmentTransaction = this.mFragmentManager.beginTransaction();
+            }
+            TabInfo tabInfo = this.mLastTab;
+            if (tabInfo != null && tabInfo.fragment != null) {
+                fragmentTransaction.detach(this.mLastTab.fragment);
+            }
+            if (tabInfoForTag != null) {
+                if (tabInfoForTag.fragment == null) {
+                    tabInfoForTag.fragment = this.mFragmentManager.getFragmentFactory().instantiate(this.mContext.getClassLoader(), tabInfoForTag.clss.getName());
+                    tabInfoForTag.fragment.setArguments(tabInfoForTag.args);
+                    fragmentTransaction.add(this.mContainerId, tabInfoForTag.fragment, tabInfoForTag.tag);
+                } else {
+                    fragmentTransaction.attach(tabInfoForTag.fragment);
+                }
+            }
+            this.mLastTab = tabInfoForTag;
         }
+        return fragmentTransaction;
+    }
+
+    private TabInfo getTabInfoForTag(String str) {
+        int size = this.mTabs.size();
+        for (int i = 0; i < size; i++) {
+            TabInfo tabInfo = this.mTabs.get(i);
+            if (tabInfo.tag.equals(str)) {
+                return tabInfo;
+            }
+        }
+        return null;
     }
 }

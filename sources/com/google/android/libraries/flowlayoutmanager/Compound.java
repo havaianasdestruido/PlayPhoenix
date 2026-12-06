@@ -9,97 +9,124 @@ public final class Compound {
     private static final TypedValue sTypedValue = new TypedValue();
     private static final ThreadLocal<TypedValue> sThreadLocalTypedValue = new ThreadLocal<>();
 
-    public static int floatLengthToCompound(float f) {
-        if (f == 0.0f) {
+    public static boolean isCompoundInt(int compound) {
+        int i = compound & (-16777216);
+        if (i == -16777216 || i == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean isCompoundFloat(int compound) {
+        int i = compound & (-16777216);
+        if (i == Integer.MIN_VALUE || i == -16777216 || i == 0 || i == 2130706432) {
+            return false;
+        }
+        return true;
+    }
+
+    public static int floatLengthToCompound(float length) {
+        if (length == 0.0f) {
             return 0;
         }
-        int floatToIntBits = Float.floatToIntBits(f);
+        int floatToIntBits = Float.floatToIntBits(length);
         if (isCompoundFloat(floatToIntBits)) {
             return floatToIntBits;
         }
-        throw new IllegalArgumentException(new StringBuilder(48).append("Float length ").append(f).append(" out of range or NaN").toString());
+        StringBuilder sb = new StringBuilder(48);
+        sb.append("Float length ");
+        sb.append(length);
+        sb.append(" out of range or NaN");
+        throw new IllegalArgumentException(sb.toString());
     }
 
-    public static int getCompound(TypedArray typedArray, String str, int i, boolean z) {
+    public static int getCompound(TypedArray typedArray, String attrName, int index, boolean isSize) {
         TypedValue typedValue;
         if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
             typedValue = sTypedValue;
         } else {
-            ThreadLocal<TypedValue> threadLocal = sThreadLocalTypedValue;
-            TypedValue typedValue2 = threadLocal.get();
-            if (typedValue2 == null) {
-                typedValue2 = new TypedValue();
-                threadLocal.set(typedValue2);
+            typedValue = sThreadLocalTypedValue.get();
+            if (typedValue == null) {
+                typedValue = new TypedValue();
+                sThreadLocalTypedValue.set(typedValue);
             }
-            typedValue = typedValue2;
         }
-        if (!typedArray.getValue(i, typedValue)) {
+        if (!typedArray.getValue(index, typedValue)) {
             String positionDescription = typedArray.getPositionDescription();
-            throw new IllegalArgumentException(new StringBuilder(String.valueOf(positionDescription).length() + 10 + String.valueOf(str).length()).append(positionDescription).append(": missing ").append(str).toString());
+            StringBuilder sb = new StringBuilder(String.valueOf(positionDescription).length() + 10 + String.valueOf(attrName).length());
+            sb.append(positionDescription);
+            sb.append(": missing ");
+            sb.append(attrName);
+            throw new IllegalArgumentException(sb.toString());
         }
-        switch (typedValue.type) {
-            case 4:
-                float f = typedValue.getFloat();
-                if (z && f < 0.0f) {
-                    String positionDescription2 = typedArray.getPositionDescription();
-                    throw new IllegalArgumentException(new StringBuilder(String.valueOf(positionDescription2).length() + 55 + String.valueOf(str).length()).append(positionDescription2).append(": negative float length not allowed for size attribute ").append(str).toString());
-                }
-                r1 = f != 0.0f ? Float.floatToIntBits(typedValue.getFloat()) : 0;
-                if (isCompoundFloat(r1)) {
-                    return r1;
-                }
-                String positionDescription3 = typedArray.getPositionDescription();
-                throw new IllegalArgumentException(new StringBuilder(String.valueOf(positionDescription3).length() + 32 + String.valueOf(str).length()).append(positionDescription3).append(": out-of-range float length for ").append(str).toString());
-            case 5:
-                float dimension = typedValue.getDimension(typedArray.getResources().getDisplayMetrics());
-                if (!z || dimension >= 1.0f) {
-                    r1 = Math.round(dimension);
-                } else if (dimension < 0.0f) {
-                    String positionDescription4 = typedArray.getPositionDescription();
-                    throw new IllegalArgumentException(new StringBuilder(String.valueOf(positionDescription4).length() + 55 + String.valueOf(str).length()).append(positionDescription4).append(": negative dimen length not allowed for size attribute ").append(str).toString());
-                } else if (dimension != 0.0f) {
-                    r1 = 1;
-                }
-                if (r1 < -16777216 || r1 > 16777215) {
-                    String positionDescription5 = typedArray.getPositionDescription();
-                    throw new IllegalArgumentException(new StringBuilder(String.valueOf(positionDescription5).length() + 36 + String.valueOf(str).length()).append(positionDescription5).append(": out-of-range dimension length for ").append(str).toString());
-                }
-                return r1;
-            case 16:
-            case 17:
-                int i2 = typedValue.data;
-                int i3 = i2 & (-16777216);
-                if (i3 == 2130706432 || (z && i3 == -16777216)) {
-                    return i2;
-                }
-                String positionDescription6 = typedArray.getPositionDescription();
-                throw new IllegalArgumentException(new StringBuilder(String.valueOf(positionDescription6).length() + 37 + String.valueOf(str).length()).append(positionDescription6).append(": invalid enum value ").append(i2).append(" for ").append(str).toString());
-            default:
-                String positionDescription7 = typedArray.getPositionDescription();
-                String valueOf = String.valueOf(typedValue.coerceToString());
-                throw new IllegalArgumentException(new StringBuilder(String.valueOf(positionDescription7).length() + 25 + String.valueOf(str).length() + String.valueOf(valueOf).length()).append(positionDescription7).append(": unaccepted value for ").append(str).append(": ").append(valueOf).toString());
-        }
-    }
-
-    public static boolean isCompoundFloat(int i) {
-        switch (i & (-16777216)) {
-            case Integer.MIN_VALUE:
-            case -16777216:
-            case 0:
-            case 2130706432:
-                return false;
-            default:
-                return true;
-        }
-    }
-
-    public static boolean isCompoundInt(int i) {
-        switch (i & (-16777216)) {
-            case -16777216:
-            case 0:
-                return true;
-            default:
-                return false;
+        int i = typedValue.type;
+        if (i == 4) {
+            float f = typedValue.getFloat();
+            if (isSize && f < 0.0f) {
+                String positionDescription2 = typedArray.getPositionDescription();
+                StringBuilder sb2 = new StringBuilder(String.valueOf(positionDescription2).length() + 55 + String.valueOf(attrName).length());
+                sb2.append(positionDescription2);
+                sb2.append(": negative float length not allowed for size attribute ");
+                sb2.append(attrName);
+                throw new IllegalArgumentException(sb2.toString());
+            }
+            r2 = f != 0.0f ? Float.floatToIntBits(typedValue.getFloat()) : 0;
+            if (isCompoundFloat(r2)) {
+                return r2;
+            }
+            String positionDescription3 = typedArray.getPositionDescription();
+            StringBuilder sb3 = new StringBuilder(String.valueOf(positionDescription3).length() + 32 + String.valueOf(attrName).length());
+            sb3.append(positionDescription3);
+            sb3.append(": out-of-range float length for ");
+            sb3.append(attrName);
+            throw new IllegalArgumentException(sb3.toString());
+        } else if (i == 5) {
+            float dimension = typedValue.getDimension(typedArray.getResources().getDisplayMetrics());
+            if (!isSize || dimension >= 1.0f) {
+                r2 = Math.round(dimension);
+            } else if (dimension < 0.0f) {
+                String positionDescription4 = typedArray.getPositionDescription();
+                StringBuilder sb4 = new StringBuilder(String.valueOf(positionDescription4).length() + 55 + String.valueOf(attrName).length());
+                sb4.append(positionDescription4);
+                sb4.append(": negative dimen length not allowed for size attribute ");
+                sb4.append(attrName);
+                throw new IllegalArgumentException(sb4.toString());
+            } else if (dimension != 0.0f) {
+                r2 = 1;
+            }
+            if (r2 < -16777216 || r2 > 16777215) {
+                String positionDescription5 = typedArray.getPositionDescription();
+                StringBuilder sb5 = new StringBuilder(String.valueOf(positionDescription5).length() + 36 + String.valueOf(attrName).length());
+                sb5.append(positionDescription5);
+                sb5.append(": out-of-range dimension length for ");
+                sb5.append(attrName);
+                throw new IllegalArgumentException(sb5.toString());
+            }
+            return r2;
+        } else if (i == 16 || i == 17) {
+            int i2 = typedValue.data;
+            int i3 = i2 & (-16777216);
+            if (i3 == 2130706432 || (isSize && i3 == -16777216)) {
+                return i2;
+            }
+            String positionDescription6 = typedArray.getPositionDescription();
+            StringBuilder sb6 = new StringBuilder(String.valueOf(positionDescription6).length() + 37 + String.valueOf(attrName).length());
+            sb6.append(positionDescription6);
+            sb6.append(": invalid enum value ");
+            sb6.append(i2);
+            sb6.append(" for ");
+            sb6.append(attrName);
+            throw new IllegalArgumentException(sb6.toString());
+        } else {
+            String positionDescription7 = typedArray.getPositionDescription();
+            String valueOf = String.valueOf(typedValue.coerceToString());
+            StringBuilder sb7 = new StringBuilder(String.valueOf(positionDescription7).length() + 25 + String.valueOf(attrName).length() + String.valueOf(valueOf).length());
+            sb7.append(positionDescription7);
+            sb7.append(": unaccepted value for ");
+            sb7.append(attrName);
+            sb7.append(": ");
+            sb7.append(valueOf);
+            throw new IllegalArgumentException(sb7.toString());
         }
     }
 }

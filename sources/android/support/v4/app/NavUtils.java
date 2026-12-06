@@ -14,66 +14,12 @@ public final class NavUtils {
     public static final String PARENT_ACTIVITY = "android.support.PARENT_ACTIVITY";
     private static final String TAG = "NavUtils";
 
-    private NavUtils() {
-    }
-
-    public static Intent getParentActivityIntent(Activity activity) {
-        Intent parentActivityIntent;
-        if (Build.VERSION.SDK_INT < 16 || (parentActivityIntent = activity.getParentActivityIntent()) == null) {
-            String parentActivityName = getParentActivityName(activity);
-            if (parentActivityName == null) {
-                return null;
-            }
-            ComponentName componentName = new ComponentName(activity, parentActivityName);
-            try {
-                return getParentActivityName(activity, componentName) == null ? Intent.makeMainActivity(componentName) : new Intent().setComponent(componentName);
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.e(TAG, "getParentActivityIntent: bad parentActivityName '" + parentActivityName + "' in manifest");
-                return null;
-            }
+    public static boolean shouldUpRecreateTask(Activity activity, Intent intent) {
+        if (Build.VERSION.SDK_INT >= 16) {
+            return activity.shouldUpRecreateTask(intent);
         }
-        return parentActivityIntent;
-    }
-
-    public static Intent getParentActivityIntent(Context context, ComponentName componentName) {
-        String parentActivityName = getParentActivityName(context, componentName);
-        if (parentActivityName == null) {
-            return null;
-        }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), parentActivityName);
-        return getParentActivityName(context, componentName2) == null ? Intent.makeMainActivity(componentName2) : new Intent().setComponent(componentName2);
-    }
-
-    public static Intent getParentActivityIntent(Context context, Class<?> cls) {
-        String parentActivityName = getParentActivityName(context, new ComponentName(context, cls));
-        if (parentActivityName == null) {
-            return null;
-        }
-        ComponentName componentName = new ComponentName(context, parentActivityName);
-        return getParentActivityName(context, componentName) == null ? Intent.makeMainActivity(componentName) : new Intent().setComponent(componentName);
-    }
-
-    public static String getParentActivityName(Activity activity) {
-        try {
-            return getParentActivityName(activity, activity.getComponentName());
-        } catch (PackageManager.NameNotFoundException e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public static String getParentActivityName(Context context, ComponentName componentName) {
-        String string;
-        String str;
-        PackageManager packageManager = context.getPackageManager();
-        int i = Build.VERSION.SDK_INT;
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, Build.VERSION.SDK_INT >= 29 ? 269222528 : Build.VERSION.SDK_INT >= 24 ? 787072 : 640);
-        if (Build.VERSION.SDK_INT < 16 || (str = activityInfo.parentActivityName) == null) {
-            if (activityInfo.metaData == null || (string = activityInfo.metaData.getString(PARENT_ACTIVITY)) == null) {
-                return null;
-            }
-            return string.charAt(0) == '.' ? context.getPackageName() + string : string;
-        }
-        return str;
+        String action = activity.getIntent().getAction();
+        return (action == null || action.equals("android.intent.action.MAIN")) ? false : true;
     }
 
     public static void navigateUpFromSameTask(Activity activity) {
@@ -94,11 +40,78 @@ public final class NavUtils {
         activity.finish();
     }
 
-    public static boolean shouldUpRecreateTask(Activity activity, Intent intent) {
-        if (Build.VERSION.SDK_INT >= 16) {
-            return activity.shouldUpRecreateTask(intent);
+    public static Intent getParentActivityIntent(Activity activity) {
+        Intent parentActivityIntent;
+        if (Build.VERSION.SDK_INT >= 16 && (parentActivityIntent = activity.getParentActivityIntent()) != null) {
+            return parentActivityIntent;
         }
-        String action = activity.getIntent().getAction();
-        return (action == null || action.equals("android.intent.action.MAIN")) ? false : true;
+        String parentActivityName = getParentActivityName(activity);
+        if (parentActivityName == null) {
+            return null;
+        }
+        ComponentName componentName = new ComponentName(activity, parentActivityName);
+        try {
+            if (getParentActivityName(activity, componentName) == null) {
+                return Intent.makeMainActivity(componentName);
+            }
+            return new Intent().setComponent(componentName);
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.e(TAG, "getParentActivityIntent: bad parentActivityName '" + parentActivityName + "' in manifest");
+            return null;
+        }
+    }
+
+    public static Intent getParentActivityIntent(Context context, Class<?> cls) throws PackageManager.NameNotFoundException {
+        String parentActivityName = getParentActivityName(context, new ComponentName(context, cls));
+        if (parentActivityName == null) {
+            return null;
+        }
+        ComponentName componentName = new ComponentName(context, parentActivityName);
+        if (getParentActivityName(context, componentName) == null) {
+            return Intent.makeMainActivity(componentName);
+        }
+        return new Intent().setComponent(componentName);
+    }
+
+    public static Intent getParentActivityIntent(Context context, ComponentName componentName) throws PackageManager.NameNotFoundException {
+        String parentActivityName = getParentActivityName(context, componentName);
+        if (parentActivityName == null) {
+            return null;
+        }
+        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), parentActivityName);
+        if (getParentActivityName(context, componentName2) == null) {
+            return Intent.makeMainActivity(componentName2);
+        }
+        return new Intent().setComponent(componentName2);
+    }
+
+    public static String getParentActivityName(Activity activity) {
+        try {
+            return getParentActivityName(activity, activity.getComponentName());
+        } catch (PackageManager.NameNotFoundException e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public static String getParentActivityName(Context context, ComponentName componentName) throws PackageManager.NameNotFoundException {
+        String string;
+        String str;
+        PackageManager packageManager = context.getPackageManager();
+        if (Build.VERSION.SDK_INT >= 24) {
+        }
+        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, 640);
+        if (Build.VERSION.SDK_INT >= 16 && (str = activityInfo.parentActivityName) != null) {
+            return str;
+        }
+        if (activityInfo.metaData == null || (string = activityInfo.metaData.getString(PARENT_ACTIVITY)) == null) {
+            return null;
+        }
+        if (string.charAt(0) == '.') {
+            return context.getPackageName() + string;
+        }
+        return string;
+    }
+
+    private NavUtils() {
     }
 }

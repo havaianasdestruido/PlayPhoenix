@@ -10,14 +10,8 @@ public abstract class ViewModel {
     private final Map<String, Object> mBagOfTags = new HashMap();
     private volatile boolean mCleared = false;
 
-    private static void closeWithRuntimeException(Object obj) {
-        if (obj instanceof Closeable) {
-            try {
-                ((Closeable) obj).close();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void onCleared() {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -34,25 +28,7 @@ public abstract class ViewModel {
         onCleared();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <T> T getTag(String str) {
-        T t;
-        Map<String, Object> map = this.mBagOfTags;
-        if (map == null) {
-            return null;
-        }
-        synchronized (map) {
-            t = (T) this.mBagOfTags.get(str);
-        }
-        return t;
-    }
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onCleared() {
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <T> T setTagIfAbsent(String str, T t) {
+    <T> T setTagIfAbsent(String str, T t) {
         Object obj;
         synchronized (this.mBagOfTags) {
             obj = this.mBagOfTags.get(str);
@@ -67,5 +43,23 @@ public abstract class ViewModel {
             closeWithRuntimeException(t);
         }
         return t;
+    }
+
+    <T> T getTag(String str) {
+        T t;
+        synchronized (this.mBagOfTags) {
+            t = (T) this.mBagOfTags.get(str);
+        }
+        return t;
+    }
+
+    private static void closeWithRuntimeException(Object obj) {
+        if (obj instanceof Closeable) {
+            try {
+                ((Closeable) obj).close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }

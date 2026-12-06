@@ -7,6 +7,7 @@ import android.graphics.Shader;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.util.Xml;
+import java.io.IOException;
 import org.xmlpull.v1.XmlPullParserException;
 
 /* loaded from: classes.dex */
@@ -21,33 +22,12 @@ public final class ComplexColorCompat {
         this.mColor = i;
     }
 
-    private static ComplexColorCompat createFromXml(Resources resources, int i, Resources.Theme theme) {
-        int next;
-        XmlResourceParser xml = resources.getXml(i);
-        AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
-        do {
-            next = xml.next();
-            if (next == 2) {
-                break;
-            }
-        } while (next != 1);
-        if (next == 2) {
-            String name = xml.getName();
-            switch (name.hashCode()) {
-                case 89650992:
-                    if (name.equals("gradient")) {
-                        return from(GradientColorInflaterCompat.createFromXmlInner(resources, xml, asAttributeSet, theme));
-                    }
-                    break;
-                case 1191572447:
-                    if (name.equals("selector")) {
-                        return from(ColorStateListInflaterCompat.createFromXmlInner(resources, xml, asAttributeSet, theme));
-                    }
-                    break;
-            }
-            throw new XmlPullParserException(xml.getPositionDescription() + ": unsupported complex color tag " + name);
-        }
-        throw new XmlPullParserException("No start tag found");
+    static ComplexColorCompat from(Shader shader) {
+        return new ComplexColorCompat(shader, null, 0);
+    }
+
+    static ComplexColorCompat from(ColorStateList colorStateList) {
+        return new ComplexColorCompat(null, colorStateList, colorStateList.getDefaultColor());
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -55,29 +35,16 @@ public final class ComplexColorCompat {
         return new ComplexColorCompat(null, null, i);
     }
 
-    static ComplexColorCompat from(ColorStateList colorStateList) {
-        return new ComplexColorCompat(null, colorStateList, colorStateList.getDefaultColor());
-    }
-
-    static ComplexColorCompat from(Shader shader) {
-        return new ComplexColorCompat(shader, null, 0);
-    }
-
-    public static ComplexColorCompat inflate(Resources resources, int i, Resources.Theme theme) {
-        try {
-            return createFromXml(resources, i, theme);
-        } catch (Exception e) {
-            Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-            return null;
-        }
+    public Shader getShader() {
+        return this.mShader;
     }
 
     public int getColor() {
         return this.mColor;
     }
 
-    public Shader getShader() {
-        return this.mShader;
+    public void setColor(int i) {
+        this.mColor = i;
     }
 
     public boolean isGradient() {
@@ -97,16 +64,52 @@ public final class ComplexColorCompat {
                 this.mColor = colorForState;
                 return true;
             }
-            return false;
         }
         return false;
     }
 
-    public void setColor(int i) {
-        this.mColor = i;
-    }
-
     public boolean willDraw() {
         return isGradient() || this.mColor != 0;
+    }
+
+    public static ComplexColorCompat inflate(Resources resources, int i, Resources.Theme theme) {
+        try {
+            return createFromXml(resources, i, theme);
+        } catch (Exception e) {
+            Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+            return null;
+        }
+    }
+
+    private static ComplexColorCompat createFromXml(Resources resources, int i, Resources.Theme theme) throws IOException, XmlPullParserException {
+        int next;
+        XmlResourceParser xml = resources.getXml(i);
+        AttributeSet asAttributeSet = Xml.asAttributeSet(xml);
+        do {
+            next = xml.next();
+            if (next == 2) {
+                break;
+            }
+        } while (next != 1);
+        if (next != 2) {
+            throw new XmlPullParserException("No start tag found");
+        }
+        String name = xml.getName();
+        char c = 65535;
+        int hashCode = name.hashCode();
+        if (hashCode != 89650992) {
+            if (hashCode == 1191572447 && name.equals("selector")) {
+                c = 0;
+            }
+        } else if (name.equals("gradient")) {
+            c = 1;
+        }
+        if (c != 0) {
+            if (c == 1) {
+                return from(GradientColorInflaterCompat.createFromXmlInner(resources, xml, asAttributeSet, theme));
+            }
+            throw new XmlPullParserException(xml.getPositionDescription() + ": unsupported complex color tag " + name);
+        }
+        return from(ColorStateListInflaterCompat.createFromXmlInner(resources, xml, asAttributeSet, theme));
     }
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@color/app_background" android:layout_width="match_parent" android:layout_height="72dp" android:minHeight="@dimen/list_menu_item_height">
+    <FrameLayout android:background="@drawable/top_shadow" android:layout_width="match_parent" android:layout_height="4sp" android:layout_alignParentTop="true"/>
+    <ProgressBar android:id="@+id/loading_spinner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="32dp" android:maxHeight="32dp" android:minWidth="32dp" android:minHeight="32dp" android:layout_centerInParent="true" android:indeterminateTint="@color/app_color"/>
+    <TextView android:id="@+id/loading_error_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+</RelativeLayout>

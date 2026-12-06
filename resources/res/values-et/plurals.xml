@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="NNNtrackstolibrary">
+        <item quantity="one">%d lugu lisati kogusse.</item>
+        <item quantity="other">%d lugu lisati kogusse.</item>
+    </plurals>
+    <plurals name="NNNtrackstoplaylist">
+        <item quantity="one">%1$d lugu lisati loendisse %2$s.</item>
+        <item quantity="other">%1$d lugu lisati loendisse %2$s.</item>
+    </plurals>
+    <plurals name="NNsong_added">
+        <item quantity="one">Lisati ainult %1$d lugu. Järjekorra maksimaalne pikkus on %2$d lugu.</item>
+        <item quantity="other">Lisati ainult %1$d lugu. Järjekorra maksimaalne pikkus on %2$d lugu.</item>
+    </plurals>
+    <plurals name="Nadding_dupe_song_to_playlist_dialog_message">
+        <item quantity="one">See lugu on juba selles esitusloendis.</item>
+        <item quantity="other">Mõni nendest lugudest on juba selles esitusloendis.</item>
+    </plurals>
+    <plurals name="Nadding_dupe_song_to_playlist_dialog_title">
+        <item quantity="one">Kas lisada duplikaatlugu?</item>
+        <item quantity="other">Kas lisada duplikaatlood?</item>
+    </plurals>
+    <plurals name="Nnewpodcastepisodes">
+        <item quantity="one">Uus jagu</item>
+        <item quantity="other">%d uut jagu</item>
+    </plurals>
+    <plurals name="Npodcastepisodes">
+        <item quantity="one">1 jagu</item>
+        <item quantity="other">%1$d jagu</item>
+    </plurals>
+    <plurals name="Nscrubber_description_hours">
+        <item quantity="one">%d tund</item>
+        <item quantity="other">%d tundi</item>
+    </plurals>
+    <plurals name="Nscrubber_description_minutes">
+        <item quantity="one">%d minut</item>
+        <item quantity="other">%d minutit</item>
+    </plurals>
+    <plurals name="Nscrubber_description_seconds">
+        <item quantity="one">%d sekund</item>
+        <item quantity="other">%d sekundit</item>
+    </plurals>
+    <plurals name="Nsongs">
+        <item quantity="one">%d lugu</item>
+        <item quantity="other">%d lugu</item>
+    </plurals>
+    <plurals name="Nsongs_removed">
+        <item quantity="one">Lugu eemaldati.</item>
+        <item quantity="other">%d lugu eemaldati.</item>
+    </plurals>
+    <plurals name="Nupgrade_to_family_plan_summary">
+        <item quantity="one">Kuni %d liige</item>
+        <item quantity="other">Kuni %d liiget</item>
+    </plurals>
+    <plurals name="fopless_on_trial_subscribe_banner">
+        <item quantity="one">JÄÄNUD ON %1$d PÄEV. TELLIGE NÜÜD.</item>
+        <item quantity="other">JÄÄNUD ON %1$d PÄEVA. TELLIGE NÜÜD.</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d uus märguanne</item>
+        <item quantity="other">%d uut märguannet</item>
+    </plurals>
+</resources>

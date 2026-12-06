@@ -6,9 +6,9 @@ import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.CancellationSignal;
 import android.support.v4.content.res.FontResourcesParserCompat;
+import android.support.v4.provider.FontsContractCompat;
+import android.support.v4.util.SimpleArrayMap;
 import android.util.Log;
-import androidx.collection.SimpleArrayMap;
-import androidx.core.provider.FontsContractCompat;
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -46,6 +46,21 @@ class TypefaceCompatApi24Impl extends TypefaceCompatBaseImpl {
         sCreateFromFamiliesWithDefault = method;
     }
 
+    public static boolean isUsable() {
+        if (sAddFontWeightStyle == null) {
+            Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+        }
+        return sAddFontWeightStyle != null;
+    }
+
+    private static Object newFamily() {
+        try {
+            return sFontFamilyCtor.newInstance(new Object[0]);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e) {
+            return null;
+        }
+    }
+
     private static boolean addFontWeightStyle(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
         try {
             return ((Boolean) sAddFontWeightStyle.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
@@ -62,38 +77,6 @@ class TypefaceCompatApi24Impl extends TypefaceCompatBaseImpl {
         } catch (IllegalAccessException | InvocationTargetException e) {
             return null;
         }
-    }
-
-    public static boolean isUsable() {
-        Method method = sAddFontWeightStyle;
-        if (method == null) {
-            Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-        }
-        return method != null;
-    }
-
-    private static Object newFamily() {
-        try {
-            return sFontFamilyCtor.newInstance(new Object[0]);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e) {
-            return null;
-        }
-    }
-
-    @Override // android.support.v4.graphics.TypefaceCompatBaseImpl
-    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
-        FontResourcesParserCompat.FontFileResourceEntry[] entries;
-        Object newFamily = newFamily();
-        if (newFamily == null) {
-            return null;
-        }
-        for (FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry : fontFamilyFilesResourceEntry.getEntries()) {
-            ByteBuffer copyToDirectBuffer = TypefaceCompatUtil.copyToDirectBuffer(context, resources, fontFileResourceEntry.getResourceId());
-            if (copyToDirectBuffer == null || !addFontWeightStyle(newFamily, copyToDirectBuffer, fontFileResourceEntry.getTtcIndex(), fontFileResourceEntry.getWeight(), fontFileResourceEntry.isItalic())) {
-                return null;
-            }
-        }
-        return createFromFamiliesWithDefault(newFamily);
     }
 
     @Override // android.support.v4.graphics.TypefaceCompatBaseImpl
@@ -119,5 +102,21 @@ class TypefaceCompatApi24Impl extends TypefaceCompatBaseImpl {
             return null;
         }
         return Typeface.create(createFromFamiliesWithDefault, i);
+    }
+
+    @Override // android.support.v4.graphics.TypefaceCompatBaseImpl
+    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
+        FontResourcesParserCompat.FontFileResourceEntry[] entries;
+        Object newFamily = newFamily();
+        if (newFamily == null) {
+            return null;
+        }
+        for (FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry : fontFamilyFilesResourceEntry.getEntries()) {
+            ByteBuffer copyToDirectBuffer = TypefaceCompatUtil.copyToDirectBuffer(context, resources, fontFileResourceEntry.getResourceId());
+            if (copyToDirectBuffer == null || !addFontWeightStyle(newFamily, copyToDirectBuffer, fontFileResourceEntry.getTtcIndex(), fontFileResourceEntry.getWeight(), fontFileResourceEntry.isItalic())) {
+                return null;
+            }
+        }
+        return createFromFamiliesWithDefault(newFamily);
     }
 }

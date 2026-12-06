@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 final class MapFieldSchemas {
     private static final MapFieldSchema FULL_SCHEMA = loadSchemaForFullRuntime();
     private static final MapFieldSchema LITE_SCHEMA = new MapFieldSchemaLite();

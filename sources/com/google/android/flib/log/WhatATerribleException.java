@@ -5,15 +5,15 @@ public class WhatATerribleException extends RuntimeException {
     public WhatATerribleException() {
     }
 
-    public WhatATerribleException(String str) {
-        super(str);
+    public WhatATerribleException(Throwable t) {
+        super(t);
     }
 
-    public WhatATerribleException(String str, Throwable th) {
-        super(str, th);
+    public WhatATerribleException(String message, Throwable t) {
+        super(message, t);
     }
 
-    public WhatATerribleException(Throwable th) {
-        super(th);
+    public WhatATerribleException(String message) {
+        super(message);
     }
 }

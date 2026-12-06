@@ -4,12 +4,14 @@ package com.google.android.libraries.bind.data;
 public abstract class DataObserver {
     public final int detailLevel;
 
+    public abstract void onDataChanged(DataChange change);
+
     public DataObserver() {
         this.detailLevel = 0;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public DataObserver(int i) {
-        this.detailLevel = i;
+    public DataObserver(int detailLevel) {
+        this.detailLevel = detailLevel;
     }
 }

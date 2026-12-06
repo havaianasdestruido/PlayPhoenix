@@ -6,20 +6,59 @@ import android.transition.TransitionManager;
 import android.transition.TransitionSet;
 import android.view.View;
 import android.view.ViewGroup;
-import androidx.core.os.CancellationSignal;
 import java.util.ArrayList;
 import java.util.List;
 
 /* loaded from: classes.dex */
 class FragmentTransitionCompat21 extends FragmentTransitionImpl {
-    private static boolean hasSimpleTarget(Transition transition) {
-        return (isNullOrEmpty(transition.getTargetIds()) && isNullOrEmpty(transition.getTargetNames()) && isNullOrEmpty(transition.getTargetTypes())) ? false : true;
+    @Override // android.support.v4.app.FragmentTransitionImpl
+    public boolean canHandle(Object obj) {
+        return obj instanceof Transition;
     }
 
     @Override // android.support.v4.app.FragmentTransitionImpl
-    public void addTarget(Object obj, View view) {
-        if (obj != null) {
-            ((Transition) obj).addTarget(view);
+    public Object cloneTransition(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return ((Transition) obj).clone();
+    }
+
+    @Override // android.support.v4.app.FragmentTransitionImpl
+    public Object wrapTransitionInSet(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        TransitionSet transitionSet = new TransitionSet();
+        transitionSet.addTransition((Transition) obj);
+        return transitionSet;
+    }
+
+    @Override // android.support.v4.app.FragmentTransitionImpl
+    public void setSharedElementTargets(Object obj, View view, ArrayList<View> arrayList) {
+        TransitionSet transitionSet = (TransitionSet) obj;
+        List<View> targets = transitionSet.getTargets();
+        targets.clear();
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            bfsAddViewChildren(targets, arrayList.get(i));
+        }
+        targets.add(view);
+        arrayList.add(view);
+        addTargets(transitionSet, arrayList);
+    }
+
+    @Override // android.support.v4.app.FragmentTransitionImpl
+    public void setEpicenter(Object obj, View view) {
+        if (view != null) {
+            final Rect rect = new Rect();
+            getBoundsOnScreen(view, rect);
+            ((Transition) obj).setEpicenterCallback(new Transition.EpicenterCallback() { // from class: android.support.v4.app.FragmentTransitionCompat21.1
+                @Override // android.transition.Transition.EpicenterCallback
+                public Rect onGetEpicenter(Transition transition) {
+                    return rect;
+                }
+            });
         }
     }
 
@@ -37,8 +76,7 @@ class FragmentTransitionCompat21 extends FragmentTransitionImpl {
                 addTargets(transitionSet.getTransitionAt(i), arrayList);
                 i++;
             }
-        } else if (hasSimpleTarget(transition) || !isNullOrEmpty(transition.getTargets())) {
-        } else {
+        } else if (!hasSimpleTarget(transition) && isNullOrEmpty(transition.getTargets())) {
             int size = arrayList.size();
             while (i < size) {
                 transition.addTarget(arrayList.get(i));
@@ -47,43 +85,8 @@ class FragmentTransitionCompat21 extends FragmentTransitionImpl {
         }
     }
 
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public void beginDelayedTransition(ViewGroup viewGroup, Object obj) {
-        TransitionManager.beginDelayedTransition(viewGroup, (Transition) obj);
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public boolean canHandle(Object obj) {
-        return obj instanceof Transition;
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public Object cloneTransition(Object obj) {
-        if (obj != null) {
-            return ((Transition) obj).clone();
-        }
-        return null;
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public Object mergeTransitionsInSequence(Object obj, Object obj2, Object obj3) {
-        Transition transition = (Transition) obj;
-        Transition transition2 = (Transition) obj2;
-        Transition transition3 = (Transition) obj3;
-        if (transition != null && transition2 != null) {
-            transition = new TransitionSet().addTransition(transition).addTransition(transition2).setOrdering(1);
-        } else if (transition == null) {
-            transition = transition2 != null ? transition2 : null;
-        }
-        if (transition3 != null) {
-            TransitionSet transitionSet = new TransitionSet();
-            if (transition != null) {
-                transitionSet.addTransition(transition);
-            }
-            transitionSet.addTransition(transition3);
-            return transitionSet;
-        }
-        return transition;
+    private static boolean hasSimpleTarget(Transition transition) {
+        return (isNullOrEmpty(transition.getTargetIds()) && isNullOrEmpty(transition.getTargetNames()) && isNullOrEmpty(transition.getTargetTypes())) ? false : true;
     }
 
     @Override // android.support.v4.app.FragmentTransitionImpl
@@ -102,47 +105,10 @@ class FragmentTransitionCompat21 extends FragmentTransitionImpl {
     }
 
     @Override // android.support.v4.app.FragmentTransitionImpl
-    public void removeTarget(Object obj, View view) {
-        if (obj != null) {
-            ((Transition) obj).removeTarget(view);
-        }
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public void replaceTargets(Object obj, ArrayList<View> arrayList, ArrayList<View> arrayList2) {
-        List<View> targets;
-        Transition transition = (Transition) obj;
-        int i = 0;
-        if (transition instanceof TransitionSet) {
-            TransitionSet transitionSet = (TransitionSet) transition;
-            int transitionCount = transitionSet.getTransitionCount();
-            while (i < transitionCount) {
-                replaceTargets(transitionSet.getTransitionAt(i), arrayList, arrayList2);
-                i++;
-            }
-        } else if (hasSimpleTarget(transition) || (targets = transition.getTargets()) == null || targets.size() != arrayList.size() || !targets.containsAll(arrayList)) {
-        } else {
-            int size = arrayList2 == null ? 0 : arrayList2.size();
-            while (i < size) {
-                transition.addTarget(arrayList2.get(i));
-                i++;
-            }
-            int size2 = arrayList.size();
-            while (true) {
-                size2--;
-                if (size2 < 0) {
-                    return;
-                }
-                transition.removeTarget(arrayList.get(size2));
-            }
-        }
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
     public void scheduleHideFragmentView(Object obj, final View view, final ArrayList<View> arrayList) {
         ((Transition) obj).addListener(new Transition.TransitionListener() { // from class: android.support.v4.app.FragmentTransitionCompat21.2
             @Override // android.transition.Transition.TransitionListener
-            public void onTransitionCancel(Transition transition) {
+            public void onTransitionStart(Transition transition) {
             }
 
             @Override // android.transition.Transition.TransitionListener
@@ -156,41 +122,52 @@ class FragmentTransitionCompat21 extends FragmentTransitionImpl {
             }
 
             @Override // android.transition.Transition.TransitionListener
+            public void onTransitionCancel(Transition transition) {
+            }
+
+            @Override // android.transition.Transition.TransitionListener
             public void onTransitionPause(Transition transition) {
             }
 
             @Override // android.transition.Transition.TransitionListener
             public void onTransitionResume(Transition transition) {
-            }
-
-            @Override // android.transition.Transition.TransitionListener
-            public void onTransitionStart(Transition transition) {
-                transition.removeListener(this);
-                transition.addListener(this);
             }
         });
     }
 
     @Override // android.support.v4.app.FragmentTransitionImpl
+    public Object mergeTransitionsInSequence(Object obj, Object obj2, Object obj3) {
+        Transition transition = (Transition) obj;
+        Transition transition2 = (Transition) obj2;
+        Transition transition3 = (Transition) obj3;
+        if (transition != null && transition2 != null) {
+            transition = new TransitionSet().addTransition(transition).addTransition(transition2).setOrdering(1);
+        } else if (transition == null) {
+            if (transition2 == null) {
+                transition = null;
+            } else {
+                transition = transition2;
+            }
+        }
+        if (transition3 != null) {
+            TransitionSet transitionSet = new TransitionSet();
+            if (transition != null) {
+                transitionSet.addTransition(transition);
+            }
+            transitionSet.addTransition(transition3);
+            return transitionSet;
+        }
+        return transition;
+    }
+
+    @Override // android.support.v4.app.FragmentTransitionImpl
+    public void beginDelayedTransition(ViewGroup viewGroup, Object obj) {
+        TransitionManager.beginDelayedTransition(viewGroup, (Transition) obj);
+    }
+
+    @Override // android.support.v4.app.FragmentTransitionImpl
     public void scheduleRemoveTargets(Object obj, final Object obj2, final ArrayList<View> arrayList, final Object obj3, final ArrayList<View> arrayList2, final Object obj4, final ArrayList<View> arrayList3) {
         ((Transition) obj).addListener(new Transition.TransitionListener() { // from class: android.support.v4.app.FragmentTransitionCompat21.3
-            @Override // android.transition.Transition.TransitionListener
-            public void onTransitionCancel(Transition transition) {
-            }
-
-            @Override // android.transition.Transition.TransitionListener
-            public void onTransitionEnd(Transition transition) {
-                transition.removeListener(this);
-            }
-
-            @Override // android.transition.Transition.TransitionListener
-            public void onTransitionPause(Transition transition) {
-            }
-
-            @Override // android.transition.Transition.TransitionListener
-            public void onTransitionResume(Transition transition) {
-            }
-
             @Override // android.transition.Transition.TransitionListener
             public void onTransitionStart(Transition transition) {
                 Object obj5 = obj2;
@@ -206,49 +183,14 @@ class FragmentTransitionCompat21 extends FragmentTransitionImpl {
                     FragmentTransitionCompat21.this.replaceTargets(obj7, arrayList3, null);
                 }
             }
-        });
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public void setEpicenter(Object obj, final Rect rect) {
-        if (obj != null) {
-            ((Transition) obj).setEpicenterCallback(new Transition.EpicenterCallback() { // from class: android.support.v4.app.FragmentTransitionCompat21.5
-                @Override // android.transition.Transition.EpicenterCallback
-                public Rect onGetEpicenter(Transition transition) {
-                    Rect rect2 = rect;
-                    if (rect2 == null || rect2.isEmpty()) {
-                        return null;
-                    }
-                    return rect;
-                }
-            });
-        }
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public void setEpicenter(Object obj, View view) {
-        if (view != null) {
-            final Rect rect = new Rect();
-            getBoundsOnScreen(view, rect);
-            ((Transition) obj).setEpicenterCallback(new Transition.EpicenterCallback() { // from class: android.support.v4.app.FragmentTransitionCompat21.1
-                @Override // android.transition.Transition.EpicenterCallback
-                public Rect onGetEpicenter(Transition transition) {
-                    return rect;
-                }
-            });
-        }
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public void setListenerForTransitionEnd(Fragment fragment, Object obj, CancellationSignal cancellationSignal, final Runnable runnable) {
-        ((Transition) obj).addListener(new Transition.TransitionListener() { // from class: android.support.v4.app.FragmentTransitionCompat21.4
-            @Override // android.transition.Transition.TransitionListener
-            public void onTransitionCancel(Transition transition) {
-            }
 
             @Override // android.transition.Transition.TransitionListener
             public void onTransitionEnd(Transition transition) {
-                runnable.run();
+                transition.removeListener(this);
+            }
+
+            @Override // android.transition.Transition.TransitionListener
+            public void onTransitionCancel(Transition transition) {
             }
 
             @Override // android.transition.Transition.TransitionListener
@@ -258,25 +200,7 @@ class FragmentTransitionCompat21 extends FragmentTransitionImpl {
             @Override // android.transition.Transition.TransitionListener
             public void onTransitionResume(Transition transition) {
             }
-
-            @Override // android.transition.Transition.TransitionListener
-            public void onTransitionStart(Transition transition) {
-            }
         });
-    }
-
-    @Override // android.support.v4.app.FragmentTransitionImpl
-    public void setSharedElementTargets(Object obj, View view, ArrayList<View> arrayList) {
-        TransitionSet transitionSet = (TransitionSet) obj;
-        List<View> targets = transitionSet.getTargets();
-        targets.clear();
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            bfsAddViewChildren(targets, arrayList.get(i));
-        }
-        targets.add(view);
-        arrayList.add(view);
-        addTargets(transitionSet, arrayList);
     }
 
     @Override // android.support.v4.app.FragmentTransitionImpl
@@ -290,12 +214,56 @@ class FragmentTransitionCompat21 extends FragmentTransitionImpl {
     }
 
     @Override // android.support.v4.app.FragmentTransitionImpl
-    public Object wrapTransitionInSet(Object obj) {
-        if (obj == null) {
-            return null;
+    public void replaceTargets(Object obj, ArrayList<View> arrayList, ArrayList<View> arrayList2) {
+        List<View> targets;
+        Transition transition = (Transition) obj;
+        int i = 0;
+        if (transition instanceof TransitionSet) {
+            TransitionSet transitionSet = (TransitionSet) transition;
+            int transitionCount = transitionSet.getTransitionCount();
+            while (i < transitionCount) {
+                replaceTargets(transitionSet.getTransitionAt(i), arrayList, arrayList2);
+                i++;
+            }
+        } else if (!hasSimpleTarget(transition) && (targets = transition.getTargets()) != null && targets.size() == arrayList.size() && targets.containsAll(arrayList)) {
+            int size = arrayList2 == null ? 0 : arrayList2.size();
+            while (i < size) {
+                transition.addTarget(arrayList2.get(i));
+                i++;
+            }
+            for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                transition.removeTarget(arrayList.get(size2));
+            }
         }
-        TransitionSet transitionSet = new TransitionSet();
-        transitionSet.addTransition((Transition) obj);
-        return transitionSet;
+    }
+
+    @Override // android.support.v4.app.FragmentTransitionImpl
+    public void addTarget(Object obj, View view) {
+        if (obj != null) {
+            ((Transition) obj).addTarget(view);
+        }
+    }
+
+    @Override // android.support.v4.app.FragmentTransitionImpl
+    public void removeTarget(Object obj, View view) {
+        if (obj != null) {
+            ((Transition) obj).removeTarget(view);
+        }
+    }
+
+    @Override // android.support.v4.app.FragmentTransitionImpl
+    public void setEpicenter(Object obj, final Rect rect) {
+        if (obj != null) {
+            ((Transition) obj).setEpicenterCallback(new Transition.EpicenterCallback() { // from class: android.support.v4.app.FragmentTransitionCompat21.4
+                @Override // android.transition.Transition.EpicenterCallback
+                public Rect onGetEpicenter(Transition transition) {
+                    Rect rect2 = rect;
+                    if (rect2 == null || rect2.isEmpty()) {
+                        return null;
+                    }
+                    return rect;
+                }
+            });
+        }
     }
 }

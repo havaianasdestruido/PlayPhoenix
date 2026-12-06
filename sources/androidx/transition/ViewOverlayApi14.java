@@ -18,8 +18,51 @@ public class ViewOverlayApi14 implements ViewOverlayImpl {
     protected OverlayViewGroup mOverlayViewGroup;
 
     /* JADX INFO: Access modifiers changed from: package-private */
+    public ViewOverlayApi14(Context context, ViewGroup viewGroup, View view) {
+        this.mOverlayViewGroup = new OverlayViewGroup(context, viewGroup, view, this);
+    }
+
+    static ViewGroup getContentView(View view) {
+        while (view != null) {
+            if (view.getId() == 16908290 && (view instanceof ViewGroup)) {
+                return (ViewGroup) view;
+            }
+            if (view.getParent() instanceof ViewGroup) {
+                view = (ViewGroup) view.getParent();
+            }
+        }
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static ViewOverlayApi14 createFrom(View view) {
+        ViewGroup contentView = getContentView(view);
+        if (contentView != null) {
+            int childCount = contentView.getChildCount();
+            for (int i = 0; i < childCount; i++) {
+                View childAt = contentView.getChildAt(i);
+                if (childAt instanceof OverlayViewGroup) {
+                    return ((OverlayViewGroup) childAt).mViewOverlay;
+                }
+            }
+            return new ViewGroupOverlayApi14(contentView.getContext(), contentView, view);
+        }
+        return null;
+    }
+
+    @Override // androidx.transition.ViewOverlayImpl
+    public void add(Drawable drawable) {
+        this.mOverlayViewGroup.add(drawable);
+    }
+
+    @Override // androidx.transition.ViewOverlayImpl
+    public void remove(Drawable drawable) {
+        this.mOverlayViewGroup.remove(drawable);
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
-    public class OverlayViewGroup extends ViewGroup {
+    public static class OverlayViewGroup extends ViewGroup {
         static Method sInvalidateChildInParentFastMethod;
         private boolean mDisposed;
         ArrayList<Drawable> mDrawables;
@@ -45,29 +88,9 @@ public class ViewOverlayApi14 implements ViewOverlayImpl {
             this.mViewOverlay = viewOverlayApi14;
         }
 
-        private void assertNotDisposed() {
-            if (this.mDisposed) {
-                throw new IllegalStateException("This overlay was disposed already. Please use a new one via ViewGroupUtils.getOverlay()");
-            }
-        }
-
-        private void disposeIfEmpty() {
-            if (getChildCount() == 0) {
-                ArrayList<Drawable> arrayList = this.mDrawables;
-                if (arrayList == null || arrayList.size() == 0) {
-                    this.mDisposed = true;
-                    this.mHostView.removeView(this);
-                }
-            }
-        }
-
-        private void getOffset(int[] iArr) {
-            int[] iArr2 = new int[2];
-            int[] iArr3 = new int[2];
-            this.mHostView.getLocationOnScreen(iArr2);
-            this.mRequestingView.getLocationOnScreen(iArr3);
-            iArr[0] = iArr3[0] - iArr2[0];
-            iArr[1] = iArr3[1] - iArr2[1];
+        @Override // android.view.ViewGroup, android.view.View
+        public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+            return false;
         }
 
         public void add(Drawable drawable) {
@@ -75,12 +98,27 @@ public class ViewOverlayApi14 implements ViewOverlayImpl {
             if (this.mDrawables == null) {
                 this.mDrawables = new ArrayList<>();
             }
-            if (this.mDrawables.contains(drawable)) {
-                return;
+            if (!this.mDrawables.contains(drawable)) {
+                this.mDrawables.add(drawable);
+                invalidate(drawable.getBounds());
+                drawable.setCallback(this);
             }
-            this.mDrawables.add(drawable);
-            invalidate(drawable.getBounds());
-            drawable.setCallback(this);
+        }
+
+        public void remove(Drawable drawable) {
+            ArrayList<Drawable> arrayList = this.mDrawables;
+            if (arrayList != null) {
+                arrayList.remove(drawable);
+                invalidate(drawable.getBounds());
+                drawable.setCallback(null);
+                disposeIfEmpty();
+            }
+        }
+
+        @Override // android.view.View
+        protected boolean verifyDrawable(Drawable drawable) {
+            ArrayList<Drawable> arrayList;
+            return super.verifyDrawable(drawable) || ((arrayList = this.mDrawables) != null && arrayList.contains(drawable));
         }
 
         public void add(View view) {
@@ -103,6 +141,32 @@ public class ViewOverlayApi14 implements ViewOverlayImpl {
             super.addView(view);
         }
 
+        public void remove(View view) {
+            super.removeView(view);
+            disposeIfEmpty();
+        }
+
+        private void assertNotDisposed() {
+            if (this.mDisposed) {
+                throw new IllegalStateException("This overlay was disposed already. Please use a new one via ViewGroupUtils.getOverlay()");
+            }
+        }
+
+        private void disposeIfEmpty() {
+            if (getChildCount() == 0) {
+                ArrayList<Drawable> arrayList = this.mDrawables;
+                if (arrayList == null || arrayList.size() == 0) {
+                    this.mDisposed = true;
+                    this.mHostView.removeView(this);
+                }
+            }
+        }
+
+        @Override // android.view.View, android.graphics.drawable.Drawable.Callback
+        public void invalidateDrawable(Drawable drawable) {
+            invalidate(drawable.getBounds());
+        }
+
         @Override // android.view.ViewGroup, android.view.View
         protected void dispatchDraw(Canvas canvas) {
             int[] iArr = new int[2];
@@ -120,99 +184,34 @@ public class ViewOverlayApi14 implements ViewOverlayImpl {
         }
 
         @Override // android.view.ViewGroup, android.view.View
-        public boolean dispatchTouchEvent(MotionEvent motionEvent) {
-            return false;
+        protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        }
+
+        private void getOffset(int[] iArr) {
+            int[] iArr2 = new int[2];
+            int[] iArr3 = new int[2];
+            this.mHostView.getLocationOnScreen(iArr2);
+            this.mRequestingView.getLocationOnScreen(iArr3);
+            iArr[0] = iArr3[0] - iArr2[0];
+            iArr[1] = iArr3[1] - iArr2[1];
         }
 
         @Override // android.view.ViewGroup, android.view.ViewParent
         public ViewParent invalidateChildInParent(int[] iArr, Rect rect) {
             if (this.mHostView != null) {
                 rect.offset(iArr[0], iArr[1]);
-                if (this.mHostView == null) {
-                    invalidate(rect);
-                    return null;
+                if (this.mHostView instanceof ViewGroup) {
+                    iArr[0] = 0;
+                    iArr[1] = 0;
+                    int[] iArr2 = new int[2];
+                    getOffset(iArr2);
+                    rect.offset(iArr2[0], iArr2[1]);
+                    return super.invalidateChildInParent(iArr, rect);
                 }
-                iArr[0] = 0;
-                iArr[1] = 0;
-                int[] iArr2 = new int[2];
-                getOffset(iArr2);
-                rect.offset(iArr2[0], iArr2[1]);
-                return super.invalidateChildInParent(iArr, rect);
+                invalidate(rect);
+                return null;
             }
             return null;
         }
-
-        @Override // android.view.View, android.graphics.drawable.Drawable.Callback
-        public void invalidateDrawable(Drawable drawable) {
-            invalidate(drawable.getBounds());
-        }
-
-        @Override // android.view.ViewGroup, android.view.View
-        protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        }
-
-        public void remove(Drawable drawable) {
-            ArrayList<Drawable> arrayList = this.mDrawables;
-            if (arrayList != null) {
-                arrayList.remove(drawable);
-                invalidate(drawable.getBounds());
-                drawable.setCallback(null);
-                disposeIfEmpty();
-            }
-        }
-
-        public void remove(View view) {
-            super.removeView(view);
-            disposeIfEmpty();
-        }
-
-        @Override // android.view.View
-        protected boolean verifyDrawable(Drawable drawable) {
-            ArrayList<Drawable> arrayList;
-            return super.verifyDrawable(drawable) || ((arrayList = this.mDrawables) != null && arrayList.contains(drawable));
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ViewOverlayApi14(Context context, ViewGroup viewGroup, View view) {
-        this.mOverlayViewGroup = new OverlayViewGroup(context, viewGroup, view, this);
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ViewOverlayApi14 createFrom(View view) {
-        ViewGroup contentView = getContentView(view);
-        if (contentView != null) {
-            int childCount = contentView.getChildCount();
-            for (int i = 0; i < childCount; i++) {
-                View childAt = contentView.getChildAt(i);
-                if (childAt instanceof OverlayViewGroup) {
-                    return ((OverlayViewGroup) childAt).mViewOverlay;
-                }
-            }
-            return new ViewGroupOverlayApi14(contentView.getContext(), contentView, view);
-        }
-        return null;
-    }
-
-    static ViewGroup getContentView(View view) {
-        while (view != null) {
-            if (view.getId() == 16908290 && (view instanceof ViewGroup)) {
-                return (ViewGroup) view;
-            }
-            if (view.getParent() instanceof ViewGroup) {
-                view = (ViewGroup) view.getParent();
-            }
-        }
-        return null;
-    }
-
-    @Override // androidx.transition.ViewOverlayImpl
-    public void add(Drawable drawable) {
-        this.mOverlayViewGroup.add(drawable);
-    }
-
-    @Override // androidx.transition.ViewOverlayImpl
-    public void remove(Drawable drawable) {
-        this.mOverlayViewGroup.remove(drawable);
     }
 }

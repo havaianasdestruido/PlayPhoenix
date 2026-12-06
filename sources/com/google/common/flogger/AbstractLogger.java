@@ -9,23 +9,19 @@ import com.google.devtools.build.android.desugar.runtime.ThrowableExtension;
 import java.io.PrintStream;
 import java.util.logging.Level;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class AbstractLogger<API extends LoggingApi<API>> {
     private final LoggerBackend backend;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AbstractLogger(LoggerBackend loggerBackend) {
-        this.backend = (LoggerBackend) Checks.checkNotNull(loggerBackend, "backend");
-    }
-
     public abstract API at(Level level);
 
-    public final API atConfig() {
-        return at(Level.CONFIG);
+    /* JADX INFO: Access modifiers changed from: protected */
+    public AbstractLogger(LoggerBackend backend) {
+        this.backend = (LoggerBackend) Checks.checkNotNull(backend, "backend");
     }
 
-    public final API atWarning() {
-        return at(Level.WARNING);
+    public final API atSevere() {
+        return at(Level.SEVERE);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -39,13 +35,13 @@ public abstract class AbstractLogger<API extends LoggingApi<API>> {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public final void write(LogData logData) {
-        Checks.checkNotNull(logData, "data");
+    public final void write(LogData data) {
+        Checks.checkNotNull(data, "data");
         try {
-            this.backend.log(logData);
+            this.backend.log(data);
         } catch (RuntimeException e) {
             try {
-                this.backend.handleError(e, logData);
+                this.backend.handleError(e, data);
             } catch (LoggingException e2) {
                 throw e2;
             } catch (RuntimeException e3) {

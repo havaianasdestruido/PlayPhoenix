@@ -2,11 +2,11 @@ package com.google.protobuf;
 
 import java.util.List;
 
-/* loaded from: classes.dex */
-public interface LazyStringList extends List {
-    void add(ByteString byteString);
+/* loaded from: classes2.dex */
+public interface LazyStringList extends ProtocolStringList {
+    void add(ByteString element);
 
-    Object getRaw(int i);
+    Object getRaw(int index);
 
     List<?> getUnderlyingElements();
 

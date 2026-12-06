@@ -6,11 +6,11 @@ import android.graphics.Typeface;
 import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
 import android.support.v4.content.res.FontResourcesParserCompat;
+import android.support.v4.provider.FontsContractCompat;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.system.OsConstants;
 import android.util.Log;
-import androidx.core.provider.FontsContractCompat;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -26,38 +26,6 @@ class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
     private static Class<?> sFontFamily;
     private static Constructor<?> sFontFamilyCtor;
     private static boolean sHasInitBeenCalled = false;
-
-    private static boolean addFontWeightStyle(Object obj, String str, int i, boolean z) {
-        init();
-        try {
-            return ((Boolean) sAddFontWeightStyle.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private static Typeface createFromFamiliesWithDefault(Object obj) {
-        init();
-        try {
-            Object newInstance = Array.newInstance(sFontFamily, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) sCreateFromFamiliesWithDefault.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private File getFile(ParcelFileDescriptor parcelFileDescriptor) {
-        try {
-            String readlink = Os.readlink("/proc/self/fd/" + parcelFileDescriptor.getFd());
-            if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
-                return new File(readlink);
-            }
-            return null;
-        } catch (ErrnoException e) {
-            return null;
-        }
-    }
 
     private static void init() {
         Method method;
@@ -86,6 +54,18 @@ class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
         sCreateFromFamiliesWithDefault = method;
     }
 
+    private File getFile(ParcelFileDescriptor parcelFileDescriptor) {
+        try {
+            String readlink = Os.readlink("/proc/self/fd/" + parcelFileDescriptor.getFd());
+            if (!OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
+                return null;
+            }
+            return new File(readlink);
+        } catch (ErrnoException e) {
+            return null;
+        }
+    }
+
     private static Object newFamily() {
         init();
         try {
@@ -95,34 +75,29 @@ class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
         }
     }
 
-    @Override // android.support.v4.graphics.TypefaceCompatBaseImpl
-    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
-        FontResourcesParserCompat.FontFileResourceEntry[] entries;
-        Object newFamily = newFamily();
-        for (FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry : fontFamilyFilesResourceEntry.getEntries()) {
-            File tempFile = TypefaceCompatUtil.getTempFile(context);
-            if (tempFile == null) {
-                return null;
-            }
-            try {
-                if (!TypefaceCompatUtil.copyToFile(tempFile, resources, fontFileResourceEntry.getResourceId())) {
-                    return null;
-                }
-                if (!addFontWeightStyle(newFamily, tempFile.getPath(), fontFileResourceEntry.getWeight(), fontFileResourceEntry.isItalic())) {
-                    return null;
-                }
-            } catch (RuntimeException e) {
-                return null;
-            } finally {
-                tempFile.delete();
-            }
+    private static Typeface createFromFamiliesWithDefault(Object obj) {
+        init();
+        try {
+            Object newInstance = Array.newInstance(sFontFamily, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) sCreateFromFamiliesWithDefault.invoke(null, newInstance);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            throw new RuntimeException(e);
         }
-        return createFromFamiliesWithDefault(newFamily);
+    }
+
+    private static boolean addFontWeightStyle(Object obj, String str, int i, boolean z) {
+        init();
+        try {
+            return ((Boolean) sAddFontWeightStyle.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override // android.support.v4.graphics.TypefaceCompatBaseImpl
     public Typeface createFromFontInfo(Context context, CancellationSignal cancellationSignal, FontsContractCompat.FontInfo[] fontInfoArr, int i) {
-        if (fontInfoArr.length <= 0) {
+        if (fontInfoArr.length < 1) {
             return null;
         }
         FontsContractCompat.FontInfo findBestInfo = findBestInfo(fontInfoArr, i);
@@ -143,14 +118,43 @@ class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
                 return createFromFile;
             }
             FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-            Typeface createFromInputStream = super.createFromInputStream(context, fileInputStream);
-            fileInputStream.close();
-            if (openFileDescriptor != null) {
-                openFileDescriptor.close();
+            try {
+                Typeface createFromInputStream = super.createFromInputStream(context, fileInputStream);
+                fileInputStream.close();
+                if (openFileDescriptor != null) {
+                    openFileDescriptor.close();
+                }
+                return createFromInputStream;
+            } finally {
             }
-            return createFromInputStream;
         } catch (IOException e) {
             return null;
         }
+    }
+
+    @Override // android.support.v4.graphics.TypefaceCompatBaseImpl
+    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
+        FontResourcesParserCompat.FontFileResourceEntry[] entries;
+        Object newFamily = newFamily();
+        for (FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry : fontFamilyFilesResourceEntry.getEntries()) {
+            File tempFile = TypefaceCompatUtil.getTempFile(context);
+            if (tempFile == null) {
+                return null;
+            }
+            try {
+                if (!TypefaceCompatUtil.copyToFile(tempFile, resources, fontFileResourceEntry.getResourceId())) {
+                    return null;
+                }
+                if (!addFontWeightStyle(newFamily, tempFile.getPath(), fontFileResourceEntry.getWeight(), fontFileResourceEntry.isItalic())) {
+                    return null;
+                }
+                tempFile.delete();
+            } catch (RuntimeException e) {
+                return null;
+            } finally {
+                tempFile.delete();
+            }
+        }
+        return createFromFamiliesWithDefault(newFamily);
     }
 }

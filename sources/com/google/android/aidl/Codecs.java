@@ -11,6 +11,14 @@ public class Codecs {
     private Codecs() {
     }
 
+    public static boolean createBoolean(Parcel parcel) {
+        return parcel.readInt() != 0;
+    }
+
+    public static void writeBoolean(Parcel parcel, boolean value) {
+        parcel.writeInt(value ? 1 : 0);
+    }
+
     public static <T extends Parcelable> T createParcelable(Parcel parcel, Parcelable.Creator<T> creator) {
         if (parcel.readInt() == 0) {
             return null;
@@ -27,7 +35,20 @@ public class Codecs {
         parcelable.writeToParcel(parcel, 0);
     }
 
-    public static void writeStrongBinder(Parcel parcel, IInterface iInterface) {
-        parcel.writeStrongBinder(iInterface == null ? null : iInterface.asBinder());
+    public static void writeParcelableAsReturnValue(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 1);
+    }
+
+    public static void writeStrongBinder(Parcel parcel, IInterface iinterface) {
+        if (iinterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iinterface.asBinder());
+        }
     }
 }

@@ -9,8 +9,8 @@ import android.net.Uri;
 import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
 import android.support.v4.content.res.FontResourcesParserCompat;
+import android.support.v4.provider.FontsContractCompat;
 import android.util.Log;
-import androidx.core.provider.FontsContractCompat;
 import java.io.IOException;
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
@@ -64,10 +64,18 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
         this.mCreateFromFamiliesWithDefault = method;
     }
 
-    private void abortCreation(Object obj) {
+    private boolean isFontFamilyPrivateAPIAvailable() {
+        if (this.mAddFontFromAssetManager == null) {
+            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+        }
+        return this.mAddFontFromAssetManager != null;
+    }
+
+    private Object newFamily() {
         try {
-            this.mAbortCreation.invoke(obj, new Object[0]);
-        } catch (IllegalAccessException | InvocationTargetException e) {
+            return this.mFontFamilyCtor.newInstance(new Object[0]);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e) {
+            return null;
         }
     }
 
@@ -87,29 +95,6 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
         }
     }
 
-    private boolean freeze(Object obj) {
-        try {
-            return ((Boolean) this.mFreeze.invoke(obj, new Object[0])).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            return false;
-        }
-    }
-
-    private boolean isFontFamilyPrivateAPIAvailable() {
-        if (this.mAddFontFromAssetManager == null) {
-            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-        }
-        return this.mAddFontFromAssetManager != null;
-    }
-
-    private Object newFamily() {
-        try {
-            return this.mFontFamilyCtor.newInstance(new Object[0]);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e) {
-            return null;
-        }
-    }
-
     protected Typeface createFromFamiliesWithDefault(Object obj) {
         try {
             Object newInstance = Array.newInstance(this.mFontFamily, 1);
@@ -120,49 +105,65 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
         }
     }
 
+    private boolean freeze(Object obj) {
+        try {
+            return ((Boolean) this.mFreeze.invoke(obj, new Object[0])).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            return false;
+        }
+    }
+
+    private void abortCreation(Object obj) {
+        try {
+            this.mAbortCreation.invoke(obj, new Object[0]);
+        } catch (IllegalAccessException e) {
+        } catch (InvocationTargetException e2) {
+        }
+    }
+
     @Override // android.support.v4.graphics.TypefaceCompatApi21Impl, android.support.v4.graphics.TypefaceCompatBaseImpl
     public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
         FontResourcesParserCompat.FontFileResourceEntry[] entries;
-        if (isFontFamilyPrivateAPIAvailable()) {
-            Object newFamily = newFamily();
-            if (newFamily == null) {
-                return null;
-            }
-            for (FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry : fontFamilyFilesResourceEntry.getEntries()) {
-                if (!addFontFromAssetManager(context, newFamily, fontFileResourceEntry.getFileName(), fontFileResourceEntry.getTtcIndex(), fontFileResourceEntry.getWeight(), fontFileResourceEntry.isItalic() ? 1 : 0, FontVariationAxis.fromFontVariationSettings(fontFileResourceEntry.getVariationSettings()))) {
-                    abortCreation(newFamily);
-                    return null;
-                }
-            }
-            if (freeze(newFamily)) {
-                return createFromFamiliesWithDefault(newFamily);
-            }
+        if (!isFontFamilyPrivateAPIAvailable()) {
+            return super.createFromFontFamilyFilesResourceEntry(context, fontFamilyFilesResourceEntry, resources, i);
+        }
+        Object newFamily = newFamily();
+        if (newFamily == null) {
             return null;
         }
-        return super.createFromFontFamilyFilesResourceEntry(context, fontFamilyFilesResourceEntry, resources, i);
+        for (FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry : fontFamilyFilesResourceEntry.getEntries()) {
+            if (!addFontFromAssetManager(context, newFamily, fontFileResourceEntry.getFileName(), fontFileResourceEntry.getTtcIndex(), fontFileResourceEntry.getWeight(), fontFileResourceEntry.isItalic() ? 1 : 0, FontVariationAxis.fromFontVariationSettings(fontFileResourceEntry.getVariationSettings()))) {
+                abortCreation(newFamily);
+                return null;
+            }
+        }
+        if (!freeze(newFamily)) {
+            return null;
+        }
+        return createFromFamiliesWithDefault(newFamily);
     }
 
     @Override // android.support.v4.graphics.TypefaceCompatApi21Impl, android.support.v4.graphics.TypefaceCompatBaseImpl
     public Typeface createFromFontInfo(Context context, CancellationSignal cancellationSignal, FontsContractCompat.FontInfo[] fontInfoArr, int i) {
         Typeface createFromFamiliesWithDefault;
-        if (fontInfoArr.length <= 0) {
+        if (fontInfoArr.length < 1) {
             return null;
         }
         if (!isFontFamilyPrivateAPIAvailable()) {
             FontsContractCompat.FontInfo findBestInfo = findBestInfo(fontInfoArr, i);
             try {
                 ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(findBestInfo.getUri(), "r", cancellationSignal);
-                if (openFileDescriptor == null) {
+                if (openFileDescriptor != null) {
+                    Typeface build = new Typeface.Builder(openFileDescriptor.getFileDescriptor()).setWeight(findBestInfo.getWeight()).setItalic(findBestInfo.isItalic()).build();
                     if (openFileDescriptor != null) {
                         openFileDescriptor.close();
                     }
-                    return null;
+                    return build;
                 }
-                Typeface build = new Typeface.Builder(openFileDescriptor.getFileDescriptor()).setWeight(findBestInfo.getWeight()).setItalic(findBestInfo.isItalic()).build();
                 if (openFileDescriptor != null) {
                     openFileDescriptor.close();
                 }
-                return build;
+                return null;
             } catch (IOException e) {
                 return null;
             }
@@ -195,50 +196,50 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
 
     @Override // android.support.v4.graphics.TypefaceCompatBaseImpl
     public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) {
-        if (isFontFamilyPrivateAPIAvailable()) {
-            Object newFamily = newFamily();
-            if (newFamily == null) {
-                return null;
-            }
-            if (!addFontFromAssetManager(context, newFamily, str, 0, -1, -1, null)) {
-                abortCreation(newFamily);
-                return null;
-            } else if (freeze(newFamily)) {
-                return createFromFamiliesWithDefault(newFamily);
-            } else {
-                return null;
-            }
+        if (!isFontFamilyPrivateAPIAvailable()) {
+            return super.createFromResourcesFontFile(context, resources, i, str, i2);
         }
-        return super.createFromResourcesFontFile(context, resources, i, str, i2);
+        Object newFamily = newFamily();
+        if (newFamily == null) {
+            return null;
+        }
+        if (!addFontFromAssetManager(context, newFamily, str, 0, -1, -1, null)) {
+            abortCreation(newFamily);
+            return null;
+        } else if (!freeze(newFamily)) {
+            return null;
+        } else {
+            return createFromFamiliesWithDefault(newFamily);
+        }
     }
 
-    protected Method obtainAbortCreationMethod(Class<?> cls) {
-        return cls.getMethod("abortCreation", new Class[0]);
-    }
-
-    protected Method obtainAddFontFromAssetManagerMethod(Class<?> cls) {
-        return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, Integer.TYPE, Boolean.TYPE, Integer.TYPE, Integer.TYPE, Integer.TYPE, FontVariationAxis[].class);
-    }
-
-    protected Method obtainAddFontFromBufferMethod(Class<?> cls) {
-        return cls.getMethod("addFontFromBuffer", ByteBuffer.class, Integer.TYPE, FontVariationAxis[].class, Integer.TYPE, Integer.TYPE);
-    }
-
-    protected Method obtainCreateFromFamiliesWithDefaultMethod(Class<?> cls) {
-        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), Integer.TYPE, Integer.TYPE);
-        declaredMethod.setAccessible(true);
-        return declaredMethod;
-    }
-
-    protected Class<?> obtainFontFamily() {
+    protected Class<?> obtainFontFamily() throws ClassNotFoundException {
         return Class.forName("android.graphics.FontFamily");
     }
 
-    protected Constructor<?> obtainFontFamilyCtor(Class<?> cls) {
+    protected Constructor<?> obtainFontFamilyCtor(Class<?> cls) throws NoSuchMethodException {
         return cls.getConstructor(new Class[0]);
     }
 
-    protected Method obtainFreezeMethod(Class<?> cls) {
+    protected Method obtainAddFontFromAssetManagerMethod(Class<?> cls) throws NoSuchMethodException {
+        return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, Integer.TYPE, Boolean.TYPE, Integer.TYPE, Integer.TYPE, Integer.TYPE, FontVariationAxis[].class);
+    }
+
+    protected Method obtainAddFontFromBufferMethod(Class<?> cls) throws NoSuchMethodException {
+        return cls.getMethod("addFontFromBuffer", ByteBuffer.class, Integer.TYPE, FontVariationAxis[].class, Integer.TYPE, Integer.TYPE);
+    }
+
+    protected Method obtainFreezeMethod(Class<?> cls) throws NoSuchMethodException {
         return cls.getMethod("freeze", new Class[0]);
+    }
+
+    protected Method obtainAbortCreationMethod(Class<?> cls) throws NoSuchMethodException {
+        return cls.getMethod("abortCreation", new Class[0]);
+    }
+
+    protected Method obtainCreateFromFamiliesWithDefaultMethod(Class<?> cls) throws NoSuchMethodException {
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), Integer.TYPE, Integer.TYPE);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

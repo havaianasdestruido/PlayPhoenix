@@ -5,127 +5,178 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.support.v4.app.NotificationCompat;
 import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.internal.GoogleSignInOptionsExtensionParcelable;
-import com.google.android.gms.auth.api.signin.internal.HashAccumulator;
+import com.google.android.gms.auth.api.signin.internal.zzg;
+import com.google.android.gms.auth.api.signin.internal.zzh;
 import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.common.internal.ReflectedParcelable;
-import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
+import com.google.android.gms.common.internal.zzac;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /* loaded from: classes.dex */
-public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.ApiOptions, ReflectedParcelable {
-    public static final Parcelable.Creator<GoogleSignInOptions> CREATOR;
-    public static final GoogleSignInOptions DEFAULT_GAMES_SIGN_IN;
-    public static final GoogleSignInOptions DEFAULT_SIGN_IN;
-    public static final Scope SCOPE_GAMES;
-    public static final Scope SCOPE_GAMES_LITE;
-    private static Comparator<Scope> SCOPE_ORDER;
-    private Account mAccount;
-    private ArrayList<GoogleSignInOptionsExtensionParcelable> mExtensions;
-    private Map<Integer, GoogleSignInOptionsExtensionParcelable> mExtensionsMap;
-    private final boolean mForceCodeForRefreshToken;
-    private String mHostedDomain;
-    private boolean mIdTokenRequested;
-    private String mLogSessionId;
-    private final ArrayList<Scope> mScopes;
-    private final boolean mServerAuthCodeRequested;
-    private String mServerClientId;
+public class GoogleSignInOptions extends com.google.android.gms.common.internal.safeparcel.zza implements Api.ApiOptions.Optional, ReflectedParcelable {
     final int versionCode;
-    public static final Scope SCOPE_PROFILE = new Scope("profile");
-    public static final Scope SCOPE_EMAIL = new Scope(NotificationCompat.CATEGORY_EMAIL);
-    public static final Scope SCOPE_OPEN_ID = new Scope("openid");
+    private Account zzagc;
+    private boolean zzalK;
+    private String zzalL;
+    private final ArrayList<Scope> zzamB;
+    private final boolean zzamC;
+    private final boolean zzamD;
+    private String zzamE;
+    private ArrayList<zzg> zzamF;
+    private Map<Integer, zzg> zzamG;
+    public static final Scope zzamy = new Scope("profile");
+    public static final Scope zzamz = new Scope(NotificationCompat.CATEGORY_EMAIL);
+    public static final Scope zzamA = new Scope("openid");
+    public static final Scope SCOPE_GAMES = new Scope("https://www.googleapis.com/auth/games");
+    public static final GoogleSignInOptions DEFAULT_SIGN_IN = new Builder().requestId().requestProfile().build();
+    public static final GoogleSignInOptions DEFAULT_GAMES_SIGN_IN = new Builder().requestScopes(SCOPE_GAMES, new Scope[0]).build();
+    public static final Parcelable.Creator<GoogleSignInOptions> CREATOR = new zzb();
+    private static Comparator<Scope> zzamx = new Comparator<Scope>() { // from class: com.google.android.gms.auth.api.signin.GoogleSignInOptions.1
+        @Override // java.util.Comparator
+        /* renamed from: zza */
+        public int compare(Scope scope, Scope scope2) {
+            return scope.zzxg().compareTo(scope2.zzxg());
+        }
+    };
 
     /* loaded from: classes.dex */
-    public final class Builder {
-        private Account mAccount;
-        private boolean mForceCodeForRefreshToken;
-        private String mHostedDomain;
-        private boolean mIdTokenRequested;
-        private String mLogSessionId;
-        private boolean mServerAuthCodeRequested;
-        private String mServerClientId;
-        private Set<Scope> mScopes = new HashSet();
-        private Map<Integer, GoogleSignInOptionsExtensionParcelable> mExtensions = new HashMap();
+    public static final class Builder {
+        private Account zzagc;
+        private boolean zzalK;
+        private String zzalL;
+        private boolean zzamC;
+        private boolean zzamD;
+        private String zzamE;
+        private Set<Scope> zzamH;
+        private Map<Integer, zzg> zzamI;
+
+        public Builder() {
+            this.zzamH = new HashSet();
+            this.zzamI = new HashMap();
+        }
+
+        public Builder(GoogleSignInOptions googleSignInOptions) {
+            this.zzamH = new HashSet();
+            this.zzamI = new HashMap();
+            zzac.zzC(googleSignInOptions);
+            this.zzamH = new HashSet(googleSignInOptions.zzamB);
+            this.zzamC = googleSignInOptions.zzamC;
+            this.zzamD = googleSignInOptions.zzamD;
+            this.zzalK = googleSignInOptions.zzalK;
+            this.zzalL = googleSignInOptions.zzalL;
+            this.zzagc = googleSignInOptions.zzagc;
+            this.zzamE = googleSignInOptions.zzamE;
+            this.zzamI = GoogleSignInOptions.zzB(googleSignInOptions.zzamF);
+        }
 
         public GoogleSignInOptions build() {
-            if (this.mScopes.contains(GoogleSignInOptions.SCOPE_GAMES) && this.mScopes.contains(GoogleSignInOptions.SCOPE_GAMES_LITE)) {
-                this.mScopes.remove(GoogleSignInOptions.SCOPE_GAMES_LITE);
-            }
-            if (this.mIdTokenRequested && (this.mAccount == null || !this.mScopes.isEmpty())) {
+            if (this.zzalK && (this.zzagc == null || !this.zzamH.isEmpty())) {
                 requestId();
             }
-            return new GoogleSignInOptions(3, new ArrayList(this.mScopes), this.mAccount, this.mIdTokenRequested, this.mServerAuthCodeRequested, this.mForceCodeForRefreshToken, this.mServerClientId, this.mHostedDomain, this.mExtensions, this.mLogSessionId);
+            return new GoogleSignInOptions(3, new ArrayList(this.zzamH), this.zzagc, this.zzalK, this.zzamC, this.zzamD, this.zzalL, this.zzamE, this.zzamI);
         }
 
         public Builder requestId() {
-            this.mScopes.add(GoogleSignInOptions.SCOPE_OPEN_ID);
+            this.zzamH.add(GoogleSignInOptions.zzamA);
             return this;
         }
 
         public Builder requestProfile() {
-            this.mScopes.add(GoogleSignInOptions.SCOPE_PROFILE);
+            this.zzamH.add(GoogleSignInOptions.zzamy);
             return this;
         }
 
         public Builder requestScopes(Scope scope, Scope... scopeArr) {
-            this.mScopes.add(scope);
-            this.mScopes.addAll(Arrays.asList(scopeArr));
+            this.zzamH.add(scope);
+            this.zzamH.addAll(Arrays.asList(scopeArr));
             return this;
         }
     }
 
-    static {
-        Scope scope = new Scope("https://www.googleapis.com/auth/games_lite");
-        SCOPE_GAMES_LITE = scope;
-        SCOPE_GAMES = new Scope("https://www.googleapis.com/auth/games");
-        DEFAULT_SIGN_IN = new Builder().requestId().requestProfile().build();
-        DEFAULT_GAMES_SIGN_IN = new Builder().requestScopes(scope, new Scope[0]).build();
-        CREATOR = new GoogleSignInOptionsCreator();
-        SCOPE_ORDER = new Comparator<Scope>() { // from class: com.google.android.gms.auth.api.signin.GoogleSignInOptions.1
-            @Override // java.util.Comparator
-            public int compare(Scope scope2, Scope scope3) {
-                return scope2.getScopeUri().compareTo(scope3.getScopeUri());
-            }
-        };
-    }
-
     /* JADX INFO: Access modifiers changed from: package-private */
-    public GoogleSignInOptions(int i, ArrayList<Scope> arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, ArrayList<GoogleSignInOptionsExtensionParcelable> arrayList2, String str3) {
-        this(i, arrayList, account, z, z2, z3, str, str2, convertExtensionsListToMap(arrayList2), str3);
+    public GoogleSignInOptions(int i, ArrayList<Scope> arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, ArrayList<zzg> arrayList2) {
+        this(i, arrayList, account, z, z2, z3, str, str2, zzB(arrayList2));
     }
 
-    private GoogleSignInOptions(int i, ArrayList<Scope> arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, Map<Integer, GoogleSignInOptionsExtensionParcelable> map, String str3) {
+    private GoogleSignInOptions(int i, ArrayList<Scope> arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, Map<Integer, zzg> map) {
         this.versionCode = i;
-        this.mScopes = arrayList;
-        this.mAccount = account;
-        this.mIdTokenRequested = z;
-        this.mServerAuthCodeRequested = z2;
-        this.mForceCodeForRefreshToken = z3;
-        this.mServerClientId = str;
-        this.mHostedDomain = str2;
-        this.mExtensions = new ArrayList<>(map.values());
-        this.mExtensionsMap = map;
-        this.mLogSessionId = str3;
+        this.zzamB = arrayList;
+        this.zzagc = account;
+        this.zzalK = z;
+        this.zzamC = z2;
+        this.zzamD = z3;
+        this.zzalL = str;
+        this.zzamE = str2;
+        this.zzamF = new ArrayList<>(map.values());
+        this.zzamG = map;
     }
 
-    private static Map<Integer, GoogleSignInOptionsExtensionParcelable> convertExtensionsListToMap(List<GoogleSignInOptionsExtensionParcelable> list) {
+    /* JADX INFO: Access modifiers changed from: private */
+    public static Map<Integer, zzg> zzB(List<zzg> list) {
         HashMap hashMap = new HashMap();
         if (list == null) {
             return hashMap;
         }
-        for (GoogleSignInOptionsExtensionParcelable googleSignInOptionsExtensionParcelable : list) {
-            hashMap.put(Integer.valueOf(googleSignInOptionsExtensionParcelable.getType()), googleSignInOptionsExtensionParcelable);
+        for (zzg zzgVar : list) {
+            hashMap.put(Integer.valueOf(zzgVar.getType()), zzgVar);
         }
         return hashMap;
+    }
+
+    public static GoogleSignInOptions zzbZ(String str) throws JSONException {
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        JSONObject jSONObject = new JSONObject(str);
+        HashSet hashSet = new HashSet();
+        JSONArray jSONArray = jSONObject.getJSONArray("scopes");
+        int length = jSONArray.length();
+        for (int i = 0; i < length; i++) {
+            hashSet.add(new Scope(jSONArray.getString(i)));
+        }
+        String optString = jSONObject.optString("accountName", null);
+        return new GoogleSignInOptions(3, new ArrayList(hashSet), !TextUtils.isEmpty(optString) ? new Account(optString, "com.google") : null, jSONObject.getBoolean("idTokenRequested"), jSONObject.getBoolean("serverAuthRequested"), jSONObject.getBoolean("forceCodeForRefreshToken"), jSONObject.optString("serverClientId", null), jSONObject.optString("hostedDomain", null), new HashMap());
+    }
+
+    private JSONObject zzqG() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            JSONArray jSONArray = new JSONArray();
+            Collections.sort(this.zzamB, zzamx);
+            Iterator<Scope> it = this.zzamB.iterator();
+            while (it.hasNext()) {
+                jSONArray.put(it.next().zzxg());
+            }
+            jSONObject.put("scopes", jSONArray);
+            if (this.zzagc != null) {
+                jSONObject.put("accountName", this.zzagc.name);
+            }
+            jSONObject.put("idTokenRequested", this.zzalK);
+            jSONObject.put("forceCodeForRefreshToken", this.zzamD);
+            jSONObject.put("serverAuthRequested", this.zzamC);
+            if (!TextUtils.isEmpty(this.zzalL)) {
+                jSONObject.put("serverClientId", this.zzalL);
+            }
+            if (!TextUtils.isEmpty(this.zzamE)) {
+                jSONObject.put("hostedDomain", this.zzamE);
+            }
+            return jSONObject;
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public boolean equals(Object obj) {
@@ -134,24 +185,23 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
         }
         try {
             GoogleSignInOptions googleSignInOptions = (GoogleSignInOptions) obj;
-            if (this.mExtensions.size() <= 0 && googleSignInOptions.mExtensions.size() <= 0 && this.mScopes.size() == googleSignInOptions.getScopes().size() && this.mScopes.containsAll(googleSignInOptions.getScopes())) {
-                Account account = this.mAccount;
-                if (account == null) {
+            if (this.zzamF.size() <= 0 && googleSignInOptions.zzamF.size() <= 0 && this.zzamB.size() == googleSignInOptions.zzqH().size() && this.zzamB.containsAll(googleSignInOptions.zzqH())) {
+                if (this.zzagc == null) {
                     if (googleSignInOptions.getAccount() != null) {
                         return false;
                     }
-                } else if (!account.equals(googleSignInOptions.getAccount())) {
+                } else if (!this.zzagc.equals(googleSignInOptions.getAccount())) {
                     return false;
                 }
-                if (TextUtils.isEmpty(this.mServerClientId)) {
+                if (TextUtils.isEmpty(this.zzalL)) {
                     if (!TextUtils.isEmpty(googleSignInOptions.getServerClientId())) {
                         return false;
                     }
-                } else if (!this.mServerClientId.equals(googleSignInOptions.getServerClientId())) {
+                } else if (!this.zzalL.equals(googleSignInOptions.getServerClientId())) {
                     return false;
                 }
-                if (this.mForceCodeForRefreshToken == googleSignInOptions.isForceCodeForRefreshToken() && this.mIdTokenRequested == googleSignInOptions.isIdTokenRequested() && this.mServerAuthCodeRequested == googleSignInOptions.isServerAuthCodeRequested()) {
-                    return TextUtils.equals(this.mLogSessionId, googleSignInOptions.getLogSessionId());
+                if (this.zzamD == googleSignInOptions.zzqJ() && this.zzalK == googleSignInOptions.isIdTokenRequested()) {
+                    return this.zzamC == googleSignInOptions.zzqI();
                 }
                 return false;
             }
@@ -162,54 +212,53 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
     }
 
     public Account getAccount() {
-        return this.mAccount;
-    }
-
-    public ArrayList<GoogleSignInOptionsExtensionParcelable> getExtensions() {
-        return this.mExtensions;
-    }
-
-    public String getHostedDomain() {
-        return this.mHostedDomain;
-    }
-
-    public String getLogSessionId() {
-        return this.mLogSessionId;
-    }
-
-    public ArrayList<Scope> getScopes() {
-        return new ArrayList<>(this.mScopes);
+        return this.zzagc;
     }
 
     public String getServerClientId() {
-        return this.mServerClientId;
+        return this.zzalL;
     }
 
     public int hashCode() {
         ArrayList arrayList = new ArrayList();
-        ArrayList<Scope> arrayList2 = this.mScopes;
-        int size = arrayList2.size();
-        for (int i = 0; i < size; i++) {
-            arrayList.add(arrayList2.get(i).getScopeUri());
+        Iterator<Scope> it = this.zzamB.iterator();
+        while (it.hasNext()) {
+            arrayList.add(it.next().zzxg());
         }
         Collections.sort(arrayList);
-        return new HashAccumulator().addObject(arrayList).addObject(this.mAccount).addObject(this.mServerClientId).addBoolean(this.mForceCodeForRefreshToken).addBoolean(this.mIdTokenRequested).addBoolean(this.mServerAuthCodeRequested).addObject(this.mLogSessionId).hash();
-    }
-
-    public boolean isForceCodeForRefreshToken() {
-        return this.mForceCodeForRefreshToken;
+        return new zzh().zzt(arrayList).zzt(this.zzagc).zzt(this.zzalL).zzV(this.zzamD).zzV(this.zzalK).zzV(this.zzamC).zzqS();
     }
 
     public boolean isIdTokenRequested() {
-        return this.mIdTokenRequested;
-    }
-
-    public boolean isServerAuthCodeRequested() {
-        return this.mServerAuthCodeRequested;
+        return this.zzalK;
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        GoogleSignInOptionsCreator.writeToParcel(this, parcel, i);
+        zzb.zza(this, parcel, i);
+    }
+
+    public String zzqE() {
+        return zzqG().toString();
+    }
+
+    public ArrayList<Scope> zzqH() {
+        return new ArrayList<>(this.zzamB);
+    }
+
+    public boolean zzqI() {
+        return this.zzamC;
+    }
+
+    public boolean zzqJ() {
+        return this.zzamD;
+    }
+
+    public String zzqK() {
+        return this.zzamE;
+    }
+
+    public ArrayList<zzg> zzqL() {
+        return this.zzamF;
     }
 }

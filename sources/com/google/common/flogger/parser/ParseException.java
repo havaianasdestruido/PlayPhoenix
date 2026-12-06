@@ -1,44 +1,49 @@
 package com.google.common.flogger.parser;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public final class ParseException extends RuntimeException {
-    private ParseException(String str, String str2) {
-        super(str);
+    public static ParseException withBounds(String errorMessage, String logMessage, int start, int end) {
+        return new ParseException(msg(errorMessage, logMessage, start, end), logMessage);
     }
 
-    public static ParseException atPosition(String str, String str2, int i) {
-        return new ParseException(msg(str, str2, i, i + 1), str2);
+    public static ParseException atPosition(String errorMessage, String logMessage, int position) {
+        return new ParseException(msg(errorMessage, logMessage, position, position + 1), logMessage);
     }
 
-    public static ParseException generic(String str, String str2) {
-        return new ParseException(str, str2);
+    public static ParseException withStartPosition(String errorMessage, String logMessage, int start) {
+        return new ParseException(msg(errorMessage, logMessage, start, -1), logMessage);
     }
 
-    private static String msg(String str, String str2, int i, int i2) {
-        if (i2 < 0) {
-            i2 = str2.length();
+    public static ParseException generic(String errorMessage, String logMessage) {
+        return new ParseException(errorMessage, logMessage);
+    }
+
+    private ParseException(String errorMessage, String logMessage) {
+        super(errorMessage);
+    }
+
+    private static String msg(String errorMessage, String logMessage, int errorStart, int errorEnd) {
+        if (errorEnd < 0) {
+            errorEnd = logMessage.length();
         }
-        StringBuilder append = new StringBuilder(str).append(": ");
-        if (i > "...".length() + 5) {
-            append.append("...").append((CharSequence) str2, i - 5, i);
+        StringBuilder sb = new StringBuilder(errorMessage);
+        sb.append(": ");
+        if (errorStart > "...".length() + 5) {
+            sb.append("...");
+            sb.append((CharSequence) logMessage, errorStart - 5, errorStart);
         } else {
-            append.append((CharSequence) str2, 0, i);
+            sb.append((CharSequence) logMessage, 0, errorStart);
         }
-        append.append('[').append(str2.substring(i, i2)).append(']');
-        if (str2.length() - i2 > "...".length() + 5) {
-            append.append((CharSequence) str2, i2, i2 + 5).append("...");
+        sb.append('[');
+        sb.append(logMessage.substring(errorStart, errorEnd));
+        sb.append(']');
+        if (logMessage.length() - errorEnd > "...".length() + 5) {
+            sb.append((CharSequence) logMessage, errorEnd, errorEnd + 5);
+            sb.append("...");
         } else {
-            append.append((CharSequence) str2, i2, str2.length());
+            sb.append((CharSequence) logMessage, errorEnd, logMessage.length());
         }
-        return append.toString();
-    }
-
-    public static ParseException withBounds(String str, String str2, int i, int i2) {
-        return new ParseException(msg(str, str2, i, i2), str2);
-    }
-
-    public static ParseException withStartPosition(String str, String str2, int i) {
-        return new ParseException(msg(str, str2, i, -1), str2);
+        return sb.toString();
     }
 
     @Override // java.lang.Throwable

@@ -18,15 +18,12 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ImageView;
 import android.widget.TextView;
-import com.google.android.play.R$color;
-import com.google.android.play.R$dimen;
-import com.google.android.play.R$id;
-import com.google.android.play.R$styleable;
+import com.google.android.play.R;
 import com.google.android.play.cardview.CardViewGroupDelegate;
 import com.google.android.play.cardview.CardViewGroupDelegates;
 import com.google.android.play.utils.PlayTouchDelegate;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public abstract class PlayCardViewBase extends ForegroundRelativeLayout {
     protected static final boolean DISABLE_NESTED_FOCUS_TRAVERSAL;
     protected TextView mAdCreative;
@@ -61,6 +58,8 @@ public abstract class PlayCardViewBase extends ForegroundRelativeLayout {
     protected TextView mTitle;
     private boolean mToDisplayAsDisabled;
 
+    public abstract int getCardType();
+
     static {
         DISABLE_NESTED_FOCUS_TRAVERSAL = Build.VERSION.SDK_INT <= 13;
     }
@@ -69,76 +68,140 @@ public abstract class PlayCardViewBase extends ForegroundRelativeLayout {
         this(context, null, 0);
     }
 
-    public PlayCardViewBase(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
+    public PlayCardViewBase(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
     }
 
-    public PlayCardViewBase(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        this.mOverflowTouchExtend = context.getResources().getDimensionPixelSize(R$dimen.play_card_overflow_touch_extend);
+    public PlayCardViewBase(Context context, AttributeSet attrs, int defStyle) {
+        super(context, attrs, defStyle);
+        this.mOverflowTouchExtend = context.getResources().getDimensionPixelSize(R.dimen.play_card_overflow_touch_extend);
         this.mOverflowArea = new Rect();
         this.mOldOverflowArea = new Rect();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R$styleable.PlayCardBaseView);
-        this.mShowInlineCreatorBadge = obtainStyledAttributes.getBoolean(R$styleable.PlayCardBaseView_card_show_inline_creator_badge, false);
-        this.mSupportsSubtitleAndRating = obtainStyledAttributes.getBoolean(R$styleable.PlayCardBaseView_card_supports_subtitle_and_rating, false);
-        this.mTextOnlySnippetMarginLeft = obtainStyledAttributes.getDimensionPixelSize(R$styleable.PlayCardBaseView_card_text_only_snippet_margin_left, context.getResources().getDimensionPixelSize(R$dimen.play_card_snippet_text_extra_margin_left));
-        this.mAvatarSnippetMarginLeft = obtainStyledAttributes.getDimensionPixelSize(R$styleable.PlayCardBaseView_card_avatar_snippet_margin_left, 0);
-        this.mOwnershipRenderingType = obtainStyledAttributes.getInt(R$styleable.PlayCardBaseView_card_owned_status_rendering_type, 1);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attrs, R.styleable.PlayCardBaseView);
+        this.mShowInlineCreatorBadge = obtainStyledAttributes.getBoolean(R.styleable.PlayCardBaseView_card_show_inline_creator_badge, false);
+        this.mSupportsSubtitleAndRating = obtainStyledAttributes.getBoolean(R.styleable.PlayCardBaseView_card_supports_subtitle_and_rating, false);
+        this.mTextOnlySnippetMarginLeft = obtainStyledAttributes.getDimensionPixelSize(R.styleable.PlayCardBaseView_card_text_only_snippet_margin_left, context.getResources().getDimensionPixelSize(R.dimen.play_card_snippet_text_extra_margin_left));
+        this.mAvatarSnippetMarginLeft = obtainStyledAttributes.getDimensionPixelSize(R.styleable.PlayCardBaseView_card_avatar_snippet_margin_left, 0);
+        this.mOwnershipRenderingType = obtainStyledAttributes.getInt(R.styleable.PlayCardBaseView_card_owned_status_rendering_type, 1);
         obtainStyledAttributes.recycle();
-        int dimensionPixelSize = context.getResources().getDimensionPixelSize(R$dimen.play_card_default_inset);
+        int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.play_card_default_inset);
         this.mCardInset = dimensionPixelSize;
         setForegroundPadding(dimensionPixelSize, dimensionPixelSize, dimensionPixelSize, dimensionPixelSize);
-        getCardViewGroupDelegate().initialize(this, context, attributeSet, i);
+        getCardViewGroupDelegate().initialize(this, context, attrs, defStyle);
     }
 
-    @Override // android.view.View
-    public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        boolean dispatchPopulateAccessibilityEvent = super.dispatchPopulateAccessibilityEvent(accessibilityEvent);
-        if (this.mToDisplayAsDisabled && accessibilityEvent.getEventType() == 8) {
-            accessibilityEvent.setEnabled(false);
-            return true;
-        }
-        return dispatchPopulateAccessibilityEvent;
+    @Override // android.view.ViewGroup, android.view.View
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        PlayCardWindowLifecycleTracker.getInstance().cardAttachedToWindow(this);
     }
 
-    @Override // com.google.android.play.layout.ForegroundRelativeLayout, android.view.View
-    public void draw(Canvas canvas) {
-        super.draw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        if (this.mToDisplayAsDisabled) {
-            if (this.mDisabledDrawable == null) {
-                this.mDisabledDrawable = new PaintDrawable(getResources().getColor(R$color.play_dismissed_overlay));
-            }
-            this.mDisabledDrawable.setBounds(0, 0, width, height);
-            this.mDisabledDrawable.draw(canvas);
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        PlayCardWindowLifecycleTracker.getInstance().cardDetachedFromWindow(this);
     }
-
-    public TextView getAdCreative() {
-        return this.mAdCreative;
-    }
-
-    public TextView getAdLabel() {
-        return this.mAdLabel;
-    }
-
-    public int getAvatarSnippetMarginLeft() {
-        return this.mAvatarSnippetMarginLeft;
-    }
-
-    public abstract int getCardType();
 
     public CardViewGroupDelegate getCardViewGroupDelegate() {
         return CardViewGroupDelegates.IMPL;
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int color) {
+        getCardViewGroupDelegate().setBackgroundColor(this, color);
+    }
+
+    @Override // android.view.View
+    public void setBackgroundResource(int resId) {
+        getCardViewGroupDelegate().setBackgroundResource(this, resId);
     }
 
     public Object getData() {
         return this.mData;
     }
 
-    public PlayTextView getDescription() {
-        return this.mDescription;
+    public void setLoggingData(Object loggingData) {
+        this.mLoggingData = loggingData;
+    }
+
+    public Object getLoggingData() {
+        return this.mLoggingData;
+    }
+
+    public PlayCardThumbnail getThumbnail() {
+        return this.mThumbnail;
+    }
+
+    public TextView getTitle() {
+        return this.mTitle;
+    }
+
+    public void setTitleContentDescription(String contentDescription) {
+        this.mTitle.setContentDescription(contentDescription);
+    }
+
+    public void setTitleVisibility(int visibility) {
+        this.mTitle.setVisibility(visibility);
+    }
+
+    public void setTitleText(CharSequence text) {
+        this.mTitle.setText(text);
+    }
+
+    public TextView getAdLabel() {
+        return this.mAdLabel;
+    }
+
+    public void setAdLabelVisibility(int visibility) {
+        this.mAdLabel.setVisibility(visibility);
+    }
+
+    public void setAdLabelText(CharSequence text) {
+        this.mAdLabel.setText(text);
+    }
+
+    public void setAdLabelBackgroundTint(int color) {
+        DrawableCompat.setTint(this.mAdLabel.getBackground(), color);
+    }
+
+    public TextView getAdCreative() {
+        return this.mAdCreative;
+    }
+
+    public void setAdCreativeText(CharSequence text) {
+        this.mAdCreative.setText(text);
+    }
+
+    public void setAdCreativeVisibility(int visibility) {
+        this.mAdCreative.setVisibility(visibility);
+    }
+
+    public PlayTextView getSubtitle() {
+        return this.mSubtitle;
+    }
+
+    public DecoratedTextDelegate getSubtitleDelegate() {
+        return (DecoratedTextDelegate) this.mSubtitle;
+    }
+
+    public PlayTextView getSubtitle2() {
+        return this.mSubtitle2;
+    }
+
+    public void setSubtitle2Text(CharSequence text) {
+        this.mSubtitle2.setText(text);
+    }
+
+    public void setSubtitle2Visibility(int visibility) {
+        this.mSubtitle2.setVisibility(visibility);
+    }
+
+    public StarRatingBar getRatingBar() {
+        return this.mRatingBar;
+    }
+
+    public StarRatingBarDelegate getRatingBarDelegate() {
+        return this.mRatingBar;
     }
 
     public PlayTextView getItemBadge() {
@@ -157,32 +220,12 @@ public abstract class PlayCardViewBase extends ForegroundRelativeLayout {
         return this.mLabel;
     }
 
-    public View getLoadingIndicator() {
-        return this.mLoadingIndicator;
-    }
-
-    public Object getLoggingData() {
-        return this.mLoggingData;
+    public PlayTextView getDescription() {
+        return this.mDescription;
     }
 
     public ImageView getOverflow() {
         return this.mOverflow;
-    }
-
-    public int getOwnershipRenderingType() {
-        return this.mOwnershipRenderingType;
-    }
-
-    public TextView getRanking() {
-        return null;
-    }
-
-    public StarRatingBar getRatingBar() {
-        return this.mRatingBar;
-    }
-
-    public StarRatingBarDelegate getRatingBarDelegate() {
-        return this.mRatingBar;
     }
 
     public PlayCardSnippet getSnippet1() {
@@ -193,89 +236,71 @@ public abstract class PlayCardViewBase extends ForegroundRelativeLayout {
         return this.mSnippet2;
     }
 
-    public PlayTextView getSubtitle() {
-        return this.mSubtitle;
+    public View getLoadingIndicator() {
+        return this.mLoadingIndicator;
     }
 
-    public PlayTextView getSubtitle2() {
-        return this.mSubtitle2;
-    }
-
-    public DecoratedTextDelegate getSubtitleDelegate() {
-        return (DecoratedTextDelegate) this.mSubtitle;
+    public int getOwnershipRenderingType() {
+        return this.mOwnershipRenderingType;
     }
 
     public int getTextOnlySnippetMarginLeft() {
         return this.mTextOnlySnippetMarginLeft;
     }
 
-    public PlayCardThumbnail getThumbnail() {
-        return this.mThumbnail;
+    public int getAvatarSnippetMarginLeft() {
+        return this.mAvatarSnippetMarginLeft;
     }
 
-    public TextView getTitle() {
-        return this.mTitle;
+    public TextView getRanking() {
+        return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void measureThumbnailSpanningHeight(int i) {
-        int size = View.MeasureSpec.getSize(i);
-        int paddingTop = getPaddingTop();
-        int paddingBottom = getPaddingBottom();
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.mThumbnail.getLayoutParams();
-        marginLayoutParams.width = this.mThumbnail.getVisibility() != 8 ? (int) (((((size - paddingTop) - paddingBottom) - marginLayoutParams.topMargin) - marginLayoutParams.bottomMargin) / this.mThumbnailAspectRatio) : 0;
+    public void setRankingText(CharSequence ranking) {
+        throw new UnsupportedOperationException("Setting ranking text on base card is not supported. Override this method in the card where needed.");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void measureThumbnailSpanningWidth(int i) {
-        int i2;
-        int size = View.MeasureSpec.getSize(i);
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = getPaddingRight();
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.mThumbnail.getLayoutParams();
-        if (this.mThumbnail.getVisibility() != 8) {
-            int i3 = marginLayoutParams.leftMargin;
-            marginLayoutParams.height = (int) (this.mThumbnailAspectRatio * ((((size - paddingLeft) - paddingRight) - i3) - marginLayoutParams.rightMargin));
-            if (!this.mShouldRemoveExtraSpaceOnCard) {
-                return;
-            }
-            i2 = marginLayoutParams.height - this.mThumbnail.getAppThumbnailPadding();
-        } else {
-            i2 = 0;
+    public void setRankingVisibility(int visibility) {
+        throw new UnsupportedOperationException("Setting ranking text on base card is not supported. Override this method in the card where needed.");
+    }
+
+    public void setDisplayAsDisabled(boolean displayAsDisabled) {
+        int i;
+        if (this.mToDisplayAsDisabled == displayAsDisabled) {
+            return;
         }
-        marginLayoutParams.height = i2;
+        this.mToDisplayAsDisabled = displayAsDisabled;
+        if (displayAsDisabled) {
+            i = 393216;
+        } else {
+            i = 131072;
+        }
+        setDescendantFocusability(i);
+        invalidate();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        PlayCardWindowLifecycleTracker.getInstance().cardAttachedToWindow(this);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    protected void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        PlayCardWindowLifecycleTracker.getInstance().cardDetachedFromWindow(this);
+    public void setItemOwned(boolean isItemOwned) {
+        this.mIsItemOwned = isItemOwned;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // android.view.View
     public void onFinishInflate() {
         super.onFinishInflate();
-        this.mThumbnail = (PlayCardThumbnail) findViewById(R$id.li_thumbnail_frame);
-        this.mTitle = (TextView) findViewById(R$id.li_title);
-        this.mSubtitle = (PlayTextView) findViewById(R$id.li_subtitle);
-        this.mSubtitle2 = (PlayTextView) findViewById(R$id.li_subtitle_2);
-        this.mRatingBar = (StarRatingBar) findViewById(R$id.li_rating);
-        this.mItemBadge = (PlayTextView) findViewById(R$id.li_badge);
-        this.mDescription = (PlayTextView) findViewById(R$id.li_description);
-        this.mOverflow = (ImageView) findViewById(R$id.li_overflow);
-        this.mLabel = (PlayCardLabelView) findViewById(R$id.li_label);
-        this.mSnippet1 = (PlayCardSnippet) findViewById(R$id.li_snippet_1);
-        this.mSnippet2 = (PlayCardSnippet) findViewById(R$id.li_snippet_2);
-        this.mLoadingIndicator = findViewById(R$id.loading_progress_bar);
-        this.mAdLabel = (TextView) findViewById(R$id.li_ad_label);
-        this.mAdCreative = (TextView) findViewById(R$id.li_ad_creative);
+        this.mThumbnail = (PlayCardThumbnail) findViewById(R.id.li_thumbnail_frame);
+        this.mTitle = (TextView) findViewById(R.id.li_title);
+        this.mSubtitle = (PlayTextView) findViewById(R.id.li_subtitle);
+        this.mSubtitle2 = (PlayTextView) findViewById(R.id.li_subtitle_2);
+        this.mRatingBar = (StarRatingBar) findViewById(R.id.li_rating);
+        this.mItemBadge = (PlayTextView) findViewById(R.id.li_badge);
+        this.mDescription = (PlayTextView) findViewById(R.id.li_description);
+        this.mOverflow = (ImageView) findViewById(R.id.li_overflow);
+        this.mLabel = (PlayCardLabelView) findViewById(R.id.li_label);
+        this.mSnippet1 = (PlayCardSnippet) findViewById(R.id.li_snippet_1);
+        this.mSnippet2 = (PlayCardSnippet) findViewById(R.id.li_snippet_2);
+        this.mLoadingIndicator = findViewById(R.id.loading_progress_bar);
+        this.mAdLabel = (TextView) findViewById(R.id.li_ad_label);
+        this.mAdCreative = (TextView) findViewById(R.id.li_ad_creative);
         if (DISABLE_NESTED_FOCUS_TRAVERSAL) {
             setNextFocusRightId(-1);
             ImageView imageView = this.mOverflow;
@@ -286,56 +311,78 @@ public abstract class PlayCardViewBase extends ForegroundRelativeLayout {
         }
     }
 
-    @Override // android.view.View
-    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(!this.mToDisplayAsDisabled);
-    }
-
-    @Override // android.view.ViewGroup
-    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.mToDisplayAsDisabled) {
-            return true;
+    /* JADX INFO: Access modifiers changed from: protected */
+    public void measureThumbnailSpanningWidth(int widthMeasureSpec) {
+        int size = View.MeasureSpec.getSize(widthMeasureSpec);
+        int paddingLeft = getPaddingLeft();
+        int paddingRight = getPaddingRight();
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.mThumbnail.getLayoutParams();
+        if (this.mThumbnail.getVisibility() != 8) {
+            marginLayoutParams.height = (int) (this.mThumbnailAspectRatio * ((((size - paddingLeft) - paddingRight) - marginLayoutParams.leftMargin) - marginLayoutParams.rightMargin));
+            if (this.mShouldRemoveExtraSpaceOnCard) {
+                marginLayoutParams.height -= this.mThumbnail.getAppThumbnailPadding();
+                return;
+            }
+            return;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        marginLayoutParams.height = 0;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.play.layout.ForegroundRelativeLayout, android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        recomputeOverflowAreaIfNeeded();
+    public void measureThumbnailSpanningHeight(int heightMeasureSpec) {
+        int size = View.MeasureSpec.getSize(heightMeasureSpec);
+        int paddingTop = getPaddingTop();
+        int paddingBottom = getPaddingBottom();
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.mThumbnail.getLayoutParams();
+        if (this.mThumbnail.getVisibility() != 8) {
+            marginLayoutParams.width = (int) (((((size - paddingTop) - paddingBottom) - marginLayoutParams.topMargin) - marginLayoutParams.bottomMargin) / this.mThumbnailAspectRatio);
+        } else {
+            marginLayoutParams.width = 0;
+        }
+    }
+
+    public void setThumbnailAspectRatio(float aspectRatio) {
+        if (this.mThumbnailAspectRatio != aspectRatio) {
+            this.mThumbnailAspectRatio = aspectRatio;
+            requestLayout();
+        }
+    }
+
+    public void setShouldRemoveExtraSpaceOnCard(boolean shouldRemoveExtraSpaceOnCard) {
+        if (this.mShouldRemoveExtraSpaceOnCard != shouldRemoveExtraSpaceOnCard) {
+            this.mShouldRemoveExtraSpaceOnCard = shouldRemoveExtraSpaceOnCard;
+            requestLayout();
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // android.widget.RelativeLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
         PlayTextView playTextView = this.mDescription;
-        if (playTextView == null || playTextView.getVisibility() != 0 || TextUtils.isEmpty(this.mDescription.getText())) {
-            return;
-        }
-        int measuredHeight = this.mDescription.getMeasuredHeight();
-        Layout layout = this.mDescription.getLayout();
-        if (layout == null) {
-            return;
-        }
-        int i3 = 0;
-        while (i3 < layout.getLineCount()) {
-            if (layout.getLineBottom(i3) > measuredHeight) {
-                this.mDescription.setVisibility(i3 < 2 ? 4 : 0);
+        if (playTextView != null && playTextView.getVisibility() == 0 && !TextUtils.isEmpty(this.mDescription.getText())) {
+            int measuredHeight = this.mDescription.getMeasuredHeight();
+            Layout layout = this.mDescription.getLayout();
+            if (layout == null) {
                 return;
             }
-            i3++;
+            int i = 0;
+            while (i < layout.getLineCount()) {
+                if (layout.getLineBottom(i) <= measuredHeight) {
+                    i++;
+                } else {
+                    this.mDescription.setVisibility(i < 2 ? 4 : 0);
+                    return;
+                }
+            }
         }
     }
 
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.mToDisplayAsDisabled) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.google.android.play.layout.ForegroundRelativeLayout, android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean changed, int l, int t, int r, int b) {
+        super.onLayout(changed, l, t, r, b);
+        recomputeOverflowAreaIfNeeded();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -356,96 +403,53 @@ public abstract class PlayCardViewBase extends ForegroundRelativeLayout {
         this.mOldOverflowArea.set(this.mOverflowArea);
     }
 
-    public void setAdCreativeText(CharSequence charSequence) {
-        this.mAdCreative.setText(charSequence);
-    }
-
-    public void setAdCreativeVisibility(int i) {
-        this.mAdCreative.setVisibility(i);
-    }
-
-    public void setAdLabelBackgroundTint(int i) {
-        DrawableCompat.setTint(this.mAdLabel.getBackground(), i);
-    }
-
-    public void setAdLabelText(CharSequence charSequence) {
-        this.mAdLabel.setText(charSequence);
-    }
-
-    public void setAdLabelVisibility(int i) {
-        this.mAdLabel.setVisibility(i);
+    @Override // android.view.ViewGroup
+    public boolean onInterceptTouchEvent(MotionEvent ev) {
+        if (this.mToDisplayAsDisabled) {
+            return true;
+        }
+        return super.onInterceptTouchEvent(ev);
     }
 
     @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        getCardViewGroupDelegate().setBackgroundColor(this, i);
+    public boolean onTouchEvent(MotionEvent event) {
+        if (this.mToDisplayAsDisabled) {
+            return true;
+        }
+        return super.onTouchEvent(event);
+    }
+
+    @Override // com.google.android.play.layout.ForegroundRelativeLayout, android.view.View
+    public void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        if (this.mToDisplayAsDisabled) {
+            if (this.mDisabledDrawable == null) {
+                this.mDisabledDrawable = new PaintDrawable(getResources().getColor(R.color.play_dismissed_overlay));
+            }
+            this.mDisabledDrawable.setBounds(0, 0, width, height);
+            this.mDisabledDrawable.draw(canvas);
+        }
     }
 
     @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        getCardViewGroupDelegate().setBackgroundResource(this, i);
-    }
-
-    public void setDisplayAsDisabled(boolean z) {
-        if (this.mToDisplayAsDisabled == z) {
-            return;
+    public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent event) {
+        boolean dispatchPopulateAccessibilityEvent = super.dispatchPopulateAccessibilityEvent(event);
+        if (this.mToDisplayAsDisabled && event.getEventType() == 8) {
+            event.setEnabled(false);
+            return true;
         }
-        this.mToDisplayAsDisabled = z;
-        setDescendantFocusability(z ? 393216 : 131072);
-        invalidate();
+        return dispatchPopulateAccessibilityEvent;
     }
 
-    public void setIsCardWishlistButtonVisible(boolean z) {
-        this.mIsCardWishlistButtonVisible = z;
+    @Override // android.view.View
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        info.setEnabled(!this.mToDisplayAsDisabled);
     }
 
-    public void setItemOwned(boolean z) {
-        this.mIsItemOwned = z;
-    }
-
-    public void setLoggingData(Object obj) {
-        this.mLoggingData = obj;
-    }
-
-    public void setRankingText(CharSequence charSequence) {
-        throw new UnsupportedOperationException("Setting ranking text on base card is not supported. Override this method in the card where needed.");
-    }
-
-    public void setRankingVisibility(int i) {
-        throw new UnsupportedOperationException("Setting ranking text on base card is not supported. Override this method in the card where needed.");
-    }
-
-    public void setShouldRemoveExtraSpaceOnCard(boolean z) {
-        if (this.mShouldRemoveExtraSpaceOnCard != z) {
-            this.mShouldRemoveExtraSpaceOnCard = z;
-            requestLayout();
-        }
-    }
-
-    public void setSubtitle2Text(CharSequence charSequence) {
-        this.mSubtitle2.setText(charSequence);
-    }
-
-    public void setSubtitle2Visibility(int i) {
-        this.mSubtitle2.setVisibility(i);
-    }
-
-    public void setThumbnailAspectRatio(float f) {
-        if (this.mThumbnailAspectRatio != f) {
-            this.mThumbnailAspectRatio = f;
-            requestLayout();
-        }
-    }
-
-    public void setTitleContentDescription(String str) {
-        this.mTitle.setContentDescription(str);
-    }
-
-    public void setTitleText(CharSequence charSequence) {
-        this.mTitle.setText(charSequence);
-    }
-
-    public void setTitleVisibility(int i) {
-        this.mTitle.setVisibility(i);
+    public void setIsCardWishlistButtonVisible(boolean isCardWishlistButtonVisible) {
+        this.mIsCardWishlistButtonVisible = isCardWishlistButtonVisible;
     }
 }

@@ -1,27 +1,33 @@
 package com.google.protobuf;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 final class StructuralMessageInfo implements MessageInfo {
-    public int[] getCheckInitialized() {
-        throw null;
-    }
-
-    @Override // com.google.protobuf.MessageInfo
-    public MessageLite getDefaultInstance() {
-        throw null;
-    }
-
-    public FieldInfo[] getFields() {
-        throw null;
-    }
+    private final int[] checkInitialized;
+    private final MessageLite defaultInstance;
+    private final FieldInfo[] fields;
+    private final boolean messageSetWireFormat;
+    private final ProtoSyntax syntax;
 
     @Override // com.google.protobuf.MessageInfo
     public ProtoSyntax getSyntax() {
-        throw null;
+        return this.syntax;
     }
 
     @Override // com.google.protobuf.MessageInfo
     public boolean isMessageSetWireFormat() {
-        throw null;
+        return this.messageSetWireFormat;
+    }
+
+    public int[] getCheckInitialized() {
+        return this.checkInitialized;
+    }
+
+    public FieldInfo[] getFields() {
+        return this.fields;
+    }
+
+    @Override // com.google.protobuf.MessageInfo
+    public MessageLite getDefaultInstance() {
+        return this.defaultInstance;
     }
 }

@@ -1,8 +1,8 @@
 package com.google.common.util.concurrent;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface FutureCallback<V> {
-    void onFailure(Throwable th);
+    void onFailure(Throwable t);
 
-    void onSuccess(V v);
+    void onSuccess(V result);
 }

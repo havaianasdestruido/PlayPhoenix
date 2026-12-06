@@ -1,14 +1,14 @@
 package com.google.android.play.search;
 
-/* loaded from: classes.dex */
+/* loaded from: classes2.dex */
 public interface PlaySearchListener {
-    void onModeChanged(int i);
+    void onModeChanged(int searchMode);
 
-    void onQueryChanged(String str, boolean z);
+    void onQueryChanged(String query, boolean canUpdateSuggestions);
 
-    void onSearch(String str);
+    void onSearch(String query);
 
-    void onSuggestionClicked(PlaySearchSuggestionModel playSearchSuggestionModel);
+    void onSuggestionClicked(PlaySearchSuggestionModel model);
 
-    boolean onSuggestionLongClicked(PlaySearchSuggestionModel playSearchSuggestionModel);
+    boolean onSuggestionLongClicked(PlaySearchSuggestionModel model);
 }
