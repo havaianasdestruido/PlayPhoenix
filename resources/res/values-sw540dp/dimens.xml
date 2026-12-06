@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="play_card_content_horizontal_inset_plus_card_half_spacing">22dp</dimen>
+    <dimen name="play_card_default_inset">6dp</dimen>
+    <dimen name="play_header_list_tab_floating_padding">36dp</dimen>
+    <dimen name="play_header_list_tab_padding_side">24dp</dimen>
+    <dimen name="play_header_list_tab_strip_selected_triangle_base">22dp</dimen>
+    <dimen name="play_header_list_tab_strip_selected_triangle_height">10dp</dimen>
+    <dimen name="play_medium_size">14sp</dimen>
+    <dimen name="play_mini_card_content_height">78sp</dimen>
+    <dimen name="play_mini_card_content_height_tall">100sp</dimen>
+    <dimen name="play_onboard__onboard_nav_footer_button_padding">36dp</dimen>
+    <dimen name="play_search_toolbar_padding_top">4dp</dimen>
+    <dimen name="play_small_card_content_min_height">106sp</dimen>
+    <dimen name="play_small_card_content_min_height_tall">138sp</dimen>
+    <dimen name="play_snippet_large_size">18sp</dimen>
+</resources>

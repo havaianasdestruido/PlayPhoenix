@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="fsi_screen_margin_bottom">8dp</dimen>
+    <dimen name="fsi_screen_margin_side">8dp</dimen>
+    <dimen name="fsi_screen_margin_top">12dp</dimen>
+    <dimen name="fsi_title_margin_bottom">8dp</dimen>
+    <dimen name="fsi_title_text_size">35sp</dimen>
+    <dimen name="play_header_list_tab_floating_padding">48dp</dimen>
+    <dimen name="play_header_list_tab_padding_side">12dp</dimen>
+</resources>

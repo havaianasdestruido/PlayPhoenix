@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play_accessibility_search_plate_back_button">Հետ</string>
+    <string name="play_accessibility_search_plate_clear">Մաքրել</string>
+    <string name="play_accessibility_search_plate_navigate_up_button">Նավարկել վերև</string>
+    <string name="play_accessibility_search_plate_search_button">Որոնել</string>
+    <string name="play_accessibility_search_plate_voice_search_button">Ձայնային որոնում</string>
+    <string name="play_content_description_page_indicator">Էջ %1$s՝ %2$s-ից</string>
+    <string name="play_drawer_close">Թաքցնել նավարկման դարակը</string>
+    <string name="play_drawer_open">Ցույց տալ նավարկման դարակը</string>
+    <string name="play_search_box_hint">Որոնում Google Play-ում</string>
+    <string name="play_star_rating_content_description">Գնահատականը՝ %1$s</string>
+</resources>

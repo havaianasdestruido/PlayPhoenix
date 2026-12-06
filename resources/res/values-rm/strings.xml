@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Google Play Music</string>
+    <string name="browser_not_available">No browser is available.</string>
+    <string name="fsi_load_error_message">Connect to the internet to continue</string>
+    <string name="launcher_name">Play Music</string>
+</resources>

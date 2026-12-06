@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="fsi_screen_margin_bottom">@dimen/fsi_screen_margin_side</dimen>
+    <dimen name="fsi_screen_margin_side">16dp</dimen>
+    <dimen name="fsi_screen_margin_top">0dp</dimen>
+    <dimen name="fsi_title_margin_bottom">24dp</dimen>
+    <dimen name="fsi_title_text_size">40sp</dimen>
+    <dimen name="play_mini_card_content_height">68sp</dimen>
+    <dimen name="play_mini_card_content_height_tall">88sp</dimen>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="abc_dialog_min_width_major">45%</dimen>
+    <dimen name="abc_dialog_min_width_minor">72%</dimen>
+    <dimen name="play_header_list_tab_floating_padding">36dp</dimen>
+    <dimen name="play_header_list_tab_padding_side">24dp</dimen>
+    <dimen name="play_medium_size">14sp</dimen>
+    <dimen name="play_mini_card_content_height">78sp</dimen>
+    <dimen name="play_mini_card_content_height_tall">100sp</dimen>
+    <dimen name="play_small_card_content_min_height">96sp</dimen>
+    <dimen name="play_small_card_content_min_height_tall">125sp</dimen>
+    <dimen name="play_snippet_large_size">18sp</dimen>
+</resources>

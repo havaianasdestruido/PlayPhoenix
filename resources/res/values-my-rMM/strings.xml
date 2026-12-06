@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play_accessibility_search_plate_back_button">နောက်သို့</string>
+    <string name="play_accessibility_search_plate_clear">ရှင်းလင်းရန်</string>
+    <string name="play_accessibility_search_plate_navigate_up_button">အပေါ်သို့ သွားရန်</string>
+    <string name="play_accessibility_search_plate_search_button">ရှာရန်</string>
+    <string name="play_accessibility_search_plate_voice_search_button">အသံဖြင့် ရှာရန်</string>
+    <string name="play_content_description_page_indicator">စာမျက်နှာ %1$s / %2$s</string>
+    <string name="play_drawer_close">လမ်းကြောင်းပြ ဇယား ဖျောက်ထားရန်</string>
+    <string name="play_drawer_open">လမ်းကြောင်းပြ ဇယားအား ပြရန်</string>
+    <string name="play_search_box_hint">Google Play တွင်ရှာရန်</string>
+    <string name="play_star_rating_content_description">ကြယ်ပွင့်ဖြင့် အဆင့်သတ်မှတ်ခြင်း- %1$s</string>
+</resources>

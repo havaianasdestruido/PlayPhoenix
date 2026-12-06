@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="play_medium_size">16sp</dimen>
+    <dimen name="play_mini_card_content_height">88sp</dimen>
+    <dimen name="play_mini_card_content_height_tall">112sp</dimen>
+    <dimen name="play_snippet_large_size">21sp</dimen>
+</resources>

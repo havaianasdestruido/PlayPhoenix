@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="android_wear_capabilities">
+        <item>intent_starter</item>
+        <item>music_phone_app</item>
+        <item>com_google_android_wearable_datatransfer_server</item>
+    </array>
+</resources>
