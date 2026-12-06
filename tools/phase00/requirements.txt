@@ -1,0 +1,4 @@
+# Tooling for tools/phase00/phase00_report.py (PHASE 00 analysis only; not an app dependency).
+# Pinned so the generated inventory is reproducible months later.
+androguard==4.1.4
+javalang==0.13.0
