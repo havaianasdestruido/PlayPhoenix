@@ -119,7 +119,7 @@ public class zzjd {
                         }
                     }
                 }
-            }, zza.zzJO);
+            }, zzjd.zza.zzJO);
         }
     }
 
@@ -256,9 +256,9 @@ public class zzjd {
 
     /* loaded from: classes.dex */
     public static class zze extends zzql<zzje> {
-        private zzc zzJZ;
+        private zzjd.zzc zzJZ;
 
-        public zze(zzc zzcVar) {
+        public zze(zzjd.zzc zzcVar) {
             this.zzJZ = zzcVar;
         }
 

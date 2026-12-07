@@ -14,7 +14,7 @@ public final class zzd<T> extends IObjectWrapper.zza {
 
     public static <T> T zzI(IObjectWrapper iObjectWrapper) {
         if (iObjectWrapper instanceof zzd) {
-            return ((zzd) iObjectWrapper).mWrappedObject;
+            return (T) ((zzd) iObjectWrapper).mWrappedObject;
         }
         IBinder asBinder = iObjectWrapper.asBinder();
         Field[] declaredFields = asBinder.getClass().getDeclaredFields();

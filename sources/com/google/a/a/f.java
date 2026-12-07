@@ -60,20 +60,20 @@ public class f extends e {
             synchronized (f.class) {
                 try {
                     try {
-                        if (f.e == null) {
+                        if (com.google.a.a.f.e == null) {
                             AdvertisingIdClient advertisingIdClient = new AdvertisingIdClient(this.f24a);
                             advertisingIdClient.start();
-                            AdvertisingIdClient unused = f.e = advertisingIdClient;
+                            AdvertisingIdClient unused = com.google.a.a.f.e = advertisingIdClient;
                         }
-                        countDownLatch = f.f;
+                        countDownLatch = com.google.a.a.f.f;
                     } catch (GooglePlayServicesNotAvailableException e) {
-                        boolean unused2 = f.g = true;
-                        countDownLatch = f.f;
+                        boolean unused2 = com.google.a.a.f.g = true;
+                        countDownLatch = com.google.a.a.f.f;
                     } catch (IOException e2) {
-                        countDownLatch = f.f;
+                        countDownLatch = com.google.a.a.f.f;
                     }
                 } catch (GooglePlayServicesRepairableException e3) {
-                    countDownLatch = f.f;
+                    countDownLatch = com.google.a.a.f.f;
                 }
                 countDownLatch.countDown();
             }

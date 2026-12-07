@@ -100,10 +100,11 @@ public class zzcj implements ContainerHolderLoader.zzf {
             this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
             return;
         }
+        FileInputStream e = null;
         try {
             try {
                 e = new FileInputStream(zzYi());
-            } catch (FileNotFoundException e) {
+            } catch (FileNotFoundException ex) {
                 Log.d("Failed to find the resource in the disk");
                 this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
                 return;

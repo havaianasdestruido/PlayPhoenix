@@ -146,7 +146,7 @@ public final class DynamiteModule {
         public interface zza {
             int zzJ(Context context, String str);
 
-            int zzb(Context context, String str, boolean z) throws zza;
+            int zzb(Context context, String str, boolean z) throws DynamiteModule.zza;
         }
 
         /* renamed from: com.google.android.gms.dynamite.DynamiteModule$zzb$zzb  reason: collision with other inner class name */
@@ -157,7 +157,7 @@ public final class DynamiteModule {
             public int zzbiF = 0;
         }
 
-        C0027zzb zza(Context context, String str, zza zzaVar) throws zza;
+        C0027zzb zza(Context context, String str, zza zzaVar) throws DynamiteModule.zza;
     }
 
     private DynamiteModule(Context context) {

@@ -154,6 +154,7 @@ public class MediaRouteDynamicControllerDialog extends AppCompatDialog {
             r1.setMediaSession(r2)
             return
         */
+        super(r2, r3);
         throw new UnsupportedOperationException("Method not decompiled: androidx.mediarouter.app.MediaRouteDynamicControllerDialog.<init>(android.content.Context, int):void");
     }
 

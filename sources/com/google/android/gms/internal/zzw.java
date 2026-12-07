@@ -325,7 +325,7 @@ public class zzw implements com.google.android.gms.internal.zzb {
                 } catch (IOException e4) {
                 }
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
             }
         }
     }
@@ -386,7 +386,7 @@ public class zzw implements com.google.android.gms.internal.zzb {
                 return null;
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

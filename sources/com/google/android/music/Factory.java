@@ -123,7 +123,7 @@ public class Factory {
             return new ConcurrentAsyncManager();
         }
     };
-    private final LazyProvider<ApplicationVisibilityTracker> mActivityVisibilityTracker = new LazyProvider<ApplicationVisibilityTracker>(this) { // from class: com.google.android.music.Factory.1
+    private final LazyProvider<ApplicationVisibilityTracker> mActivityVisibilityTracker = new LazyProvider<ApplicationVisibilityTracker>() { // from class: com.google.android.music.Factory.1
         /* JADX INFO: Access modifiers changed from: protected */
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // com.google.android.music.LazyProvider
@@ -149,7 +149,7 @@ public class Factory {
             return new AwarenessRouter(Factory.this.mApplicationContext, MusicExecutors.newSingleThreadExecutorService(new ThreadFactoryBuilder().setNameFormat("AwarenessRouter worker thread: %d").build()), Awareness.FenceApi, new AwarenessRouter.GoogleApiClientProvider(Factory.this.mApplicationContext, Factory.getMusicPreferences(Factory.this.mApplicationContext)), new AwarenessRouter.FenceUpdateRequestBuilderProvider(), Factory.getMusicPreferences(Factory.this.mApplicationContext), Factory.getClock(), new AwarenessRouter.Config());
         }
     };
-    private final LazyProvider<ExecutorService> mConfigManagerExecutorService = new LazyProvider<ExecutorService>(this) { // from class: com.google.android.music.Factory.4
+    private final LazyProvider<ExecutorService> mConfigManagerExecutorService = new LazyProvider<ExecutorService>() { // from class: com.google.android.music.Factory.4
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.music.LazyProvider
         public ExecutorService create() {
@@ -164,7 +164,7 @@ public class Factory {
             return Factory.sRegistry.getConfigManagerFactory().newInstance(Factory.this.mApplicationContext, Factory.this.mApplicationContext.getContentResolver(), Factory.getConfigManagerExecutorService(Factory.this.mApplicationContext));
         }
     };
-    private final LazyProvider<ActionRegistry> mActionRegistry = new LazyProvider<ActionRegistry>(this) { // from class: com.google.android.music.Factory.6
+    private final LazyProvider<ActionRegistry> mActionRegistry = new LazyProvider<ActionRegistry>() { // from class: com.google.android.music.Factory.6
         /* JADX INFO: Access modifiers changed from: protected */
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // com.google.android.music.LazyProvider
@@ -271,7 +271,7 @@ public class Factory {
             return Factory.getNewMusicHttpClient(Factory.this.mApplicationContext);
         }
     };
-    private final LazyProvider<ScheduledExecutorService> mSyncScheduledExecutorService = new LazyProvider<ScheduledExecutorService>(this) { // from class: com.google.android.music.Factory.20
+    private final LazyProvider<ScheduledExecutorService> mSyncScheduledExecutorService = new LazyProvider<ScheduledExecutorService>() { // from class: com.google.android.music.Factory.20
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.music.LazyProvider
         public ScheduledExecutorService create() {

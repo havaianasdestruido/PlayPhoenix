@@ -26,7 +26,7 @@ public final class j {
                 throw new t(e3);
             }
         } catch (EOFException e4) {
-            e = e4;
+            /* JADX unused: e = e4; */
             z = true;
         }
         try {

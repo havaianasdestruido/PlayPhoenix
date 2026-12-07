@@ -147,15 +147,15 @@ public abstract class zzd<O extends Api.ApiOptions> {
     }
 
     public <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T doBestEffortWrite(T t) {
-        return (T) zza(2, (int) t);
+        return (T) zza(2, t);
     }
 
     public <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T doRead(T t) {
-        return (T) zza(0, (int) t);
+        return (T) zza(0, t);
     }
 
     public <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T doWrite(T t) {
-        return (T) zza(1, (int) t);
+        return (T) zza(1, t);
     }
 
     public <TResult, A extends Api.zzb> Task<TResult> doWrite(zzaao<A, TResult> zzaaoVar) {

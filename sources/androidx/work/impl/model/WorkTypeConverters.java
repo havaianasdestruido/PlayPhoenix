@@ -246,7 +246,7 @@ public class WorkTypeConverters {
                         throw th;
                     }
                 } catch (IOException e6) {
-                    e = e6;
+                    /* JADX unused: e = e6; */
                 }
             } catch (IOException e7) {
                 ThrowableExtension.printStackTrace(e7);
@@ -254,7 +254,7 @@ public class WorkTypeConverters {
             }
             return byteArrayOutputStream.toByteArray();
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             objectOutputStream = objectOutputStream2;
         }
     }

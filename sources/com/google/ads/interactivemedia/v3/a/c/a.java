@@ -16,14 +16,14 @@ public class a<T> {
     protected a() {
         Type a2 = a(getClass());
         this.b = a2;
-        this.f90a = (Class<? super T>) b.e(a2);
+        this.f90a = (Class<? super T>) com.google.ads.interactivemedia.v3.a.b.b.e(a2);
         this.c = this.b.hashCode();
     }
 
     a(Type type) {
-        Type d = b.d((Type) com.google.ads.interactivemedia.v3.a.b.a.a(type));
+        Type d = com.google.ads.interactivemedia.v3.a.b.b.d((Type) com.google.ads.interactivemedia.v3.a.b.a.a(type));
         this.b = d;
-        this.f90a = (Class<? super T>) b.e(d);
+        this.f90a = (Class<? super T>) com.google.ads.interactivemedia.v3.a.b.b.e(d);
         this.c = this.b.hashCode();
     }
 
@@ -32,7 +32,7 @@ public class a<T> {
         if (genericSuperclass instanceof Class) {
             throw new RuntimeException("Missing type parameter.");
         }
-        return b.d(((ParameterizedType) genericSuperclass).getActualTypeArguments()[0]);
+        return com.google.ads.interactivemedia.v3.a.b.b.d(((ParameterizedType) genericSuperclass).getActualTypeArguments()[0]);
     }
 
     public final Class<? super T> a() {
@@ -48,11 +48,11 @@ public class a<T> {
     }
 
     public final boolean equals(Object obj) {
-        return (obj instanceof a) && b.a(this.b, ((a) obj).b);
+        return (obj instanceof a) && com.google.ads.interactivemedia.v3.a.b.b.a(this.b, ((a) obj).b);
     }
 
     public final String toString() {
-        return b.f(this.b);
+        return com.google.ads.interactivemedia.v3.a.b.b.f(this.b);
     }
 
     public static a<?> a(Type type) {

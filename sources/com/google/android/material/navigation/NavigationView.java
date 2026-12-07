@@ -22,6 +22,8 @@ import com.google.android.material.shape.MaterialShapeUtils;
 
 /* loaded from: classes.dex */
 public class NavigationView extends ScrimInsetsFrameLayout {
+    public NavigationView(android.content.Context context) { super(context); }
+    public NavigationView(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private static final int[] CHECKED_STATE_SET = {16842912};
     private static final int[] DISABLED_STATE_SET = {-16842910};
     OnNavigationItemSelectedListener listener;

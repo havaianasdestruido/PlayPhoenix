@@ -9,7 +9,7 @@ class zzba<K, V> implements zzl<K, V> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public zzba(int i, final zzm.zza<K, V> zzaVar) {
-        this.zzcuR = new LruCache<K, V>(this, i) { // from class: com.google.android.gms.tagmanager.zzba.1
+        this.zzcuR = new LruCache<K, V>(i) { // from class: com.google.android.gms.tagmanager.zzba.1
             @Override // android.util.LruCache
             protected int sizeOf(K k, V v) {
                 return zzaVar.sizeOf(k, v);

@@ -118,7 +118,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
             this.j.a(str);
         } else if (i == 4) {
             this.j.a(str);
-            this.i = b.SKIPPABLE;
+            this.i = com.google.ads.interactivemedia.v3.impl.a.e.b.SKIPPABLE;
             for (a aVar : this.b) {
                 aVar.b();
             }
@@ -130,12 +130,12 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
         FrameLayout frameLayout = new FrameLayout(context);
         this.f126a = frameLayout;
         frameLayout.addView(this.j, new RelativeLayout.LayoutParams(-2, -2));
-        int a2 = c.a(this.k.r, this.c);
+        int a2 = com.google.ads.interactivemedia.v3.impl.a.c.a(this.k.r, this.c);
         this.f126a.setPadding(a2, a2, 0, a2);
         this.f126a.setOnClickListener(this);
         FrameLayout frameLayout2 = new FrameLayout(context);
         frameLayout2.addView(this.f126a, new RelativeLayout.LayoutParams(-2, -2));
-        frameLayout2.setPadding(0, 0, 0, c.a(this.k.s, this.c));
+        frameLayout2.setPadding(0, 0, 0, com.google.ads.interactivemedia.v3.impl.a.c.a(this.k.s, this.c));
         RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-2, -2);
         layoutParams.addRule(12);
         layoutParams.addRule(11);
@@ -148,7 +148,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
         RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
         layoutParams.addRule(10);
         addView(this.l, layoutParams);
-        this.l.a(new a.InterfaceC0007a() { // from class: com.google.ads.interactivemedia.v3.impl.a.e.1
+        this.l.a(new com.google.ads.interactivemedia.v3.impl.a.a.InterfaceC0007a() { // from class: com.google.ads.interactivemedia.v3.impl.a.e.1
             @Override // com.google.ads.interactivemedia.v3.impl.a.a.InterfaceC0007a
             public void c() {
                 for (a aVar : e.this.b) {
@@ -192,13 +192,13 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
             this.e.b(new w(w.b.i18n, w.c.learnMore, this.d));
         }
         if (ad.isSkippable()) {
-            this.i = b.WAITING_TO_SKIP;
+            this.i = com.google.ads.interactivemedia.v3.impl.a.e.b.WAITING_TO_SKIP;
             this.f126a.setVisibility(0);
             HashMap hashMap = new HashMap(1);
             hashMap.put("seconds", 5);
             this.e.b(new w(w.b.i18n, w.c.preSkipButton, this.d, hashMap));
         } else {
-            this.i = b.NOT_SKIPPABLE;
+            this.i = com.google.ads.interactivemedia.v3.impl.a.e.b.NOT_SKIPPABLE;
             FrameLayout frameLayout = this.f126a;
             if (frameLayout != null) {
                 frameLayout.setVisibility(4);
@@ -224,7 +224,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
             this.e.b(new w(w.b.i18n, w.c.adRemainingTime, this.d, hashMap));
         }
         this.g = duration;
-        if (this.i != b.WAITING_TO_SKIP) {
+        if (this.i != com.google.ads.interactivemedia.v3.impl.a.e.b.WAITING_TO_SKIP) {
             return;
         }
         float currentTime = 5.0f - videoProgressUpdate.getCurrentTime();
@@ -247,7 +247,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        if (view == this.f126a && this.i == b.SKIPPABLE) {
+        if (view == this.f126a && this.i == com.google.ads.interactivemedia.v3.impl.a.e.b.SKIPPABLE) {
             for (a aVar : this.b) {
                 aVar.a();
             }

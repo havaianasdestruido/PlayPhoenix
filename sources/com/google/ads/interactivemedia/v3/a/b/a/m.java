@@ -590,7 +590,7 @@ public final class m {
                     @Override // com.google.ads.interactivemedia.v3.a.w
                     /* renamed from: a */
                     public void write(com.google.ads.interactivemedia.v3.a.d.c cVar, Timestamp timestamp) throws IOException {
-                        a2.write(cVar, timestamp);
+                        ((w) a2).write(cVar, timestamp);
                     }
                 };
             }
@@ -708,7 +708,7 @@ public final class m {
                         return new q(aVar.h());
                     case 4:
                         aVar.j();
-                        return n.f104a;
+                        return com.google.ads.interactivemedia.v3.a.n.f104a;
                     case 5:
                         com.google.ads.interactivemedia.v3.a.i iVar = new com.google.ads.interactivemedia.v3.a.i();
                         aVar.a();
@@ -888,8 +888,8 @@ public final class m {
         return new x() { // from class: com.google.ads.interactivemedia.v3.a.b.a.m.20
             @Override // com.google.ads.interactivemedia.v3.a.x
             public <T> w<T> a(com.google.ads.interactivemedia.v3.a.f fVar, com.google.ads.interactivemedia.v3.a.c.a<T> aVar2) {
-                if (aVar2.equals(com.google.ads.interactivemedia.v3.a.c.a.this)) {
-                    return wVar;
+                if (aVar2.equals(aVar)) {
+                    return (w<T>) wVar;
                 }
                 return null;
             }
@@ -901,7 +901,7 @@ public final class m {
             @Override // com.google.ads.interactivemedia.v3.a.x
             public <T> w<T> a(com.google.ads.interactivemedia.v3.a.f fVar, com.google.ads.interactivemedia.v3.a.c.a<T> aVar) {
                 if (aVar.a() == cls) {
-                    return wVar;
+                    return (w<T>) wVar;
                 }
                 return null;
             }
@@ -926,7 +926,7 @@ public final class m {
             public <T> w<T> a(com.google.ads.interactivemedia.v3.a.f fVar, com.google.ads.interactivemedia.v3.a.c.a<T> aVar) {
                 Class<? super T> a2 = aVar.a();
                 if (a2 == cls || a2 == cls2) {
-                    return wVar;
+                    return (w<T>) wVar;
                 }
                 return null;
             }
@@ -954,7 +954,7 @@ public final class m {
             public <T> w<T> a(com.google.ads.interactivemedia.v3.a.f fVar, com.google.ads.interactivemedia.v3.a.c.a<T> aVar) {
                 Class<? super T> a2 = aVar.a();
                 if (a2 == cls || a2 == cls2) {
-                    return wVar;
+                    return (w<T>) wVar;
                 }
                 return null;
             }
@@ -981,7 +981,7 @@ public final class m {
             @Override // com.google.ads.interactivemedia.v3.a.x
             public <T> w<T> a(com.google.ads.interactivemedia.v3.a.f fVar, com.google.ads.interactivemedia.v3.a.c.a<T> aVar) {
                 if (cls.isAssignableFrom(aVar.a())) {
-                    return wVar;
+                    return (w<T>) wVar;
                 }
                 return null;
             }

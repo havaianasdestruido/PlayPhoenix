@@ -20,7 +20,7 @@ public final class v<T> extends u.a {
 
     public static <T> T a(u uVar) {
         if (uVar instanceof v) {
-            return ((v) uVar).f210a;
+            return (T) ((v) uVar).f210a;
         }
         IBinder asBinder = uVar.asBinder();
         Field[] declaredFields = asBinder.getClass().getDeclaredFields();

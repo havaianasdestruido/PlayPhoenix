@@ -215,7 +215,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
 
     public B setDuration(int duration) {
         this.duration = duration;
-        return this;
+        return (B) this;
     }
 
     public int getDuration() {
@@ -539,7 +539,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         List<BaseCallback<B>> list = this.callbacks;
         if (list != null) {
             for (int size = list.size() - 1; size >= 0; size--) {
-                this.callbacks.get(size).onShown(this);
+                this.callbacks.get(size).onShown((B) this);
             }
         }
     }
@@ -549,7 +549,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         List<BaseCallback<B>> list = this.callbacks;
         if (list != null) {
             for (int size = list.size() - 1; size >= 0; size--) {
-                this.callbacks.get(size).onDismissed(this, event);
+                this.callbacks.get(size).onDismissed((B) this, event);
             }
         }
         ViewParent parent = this.view.getParent();
@@ -577,8 +577,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         private final float backgroundOverlayColorAlpha;
         private ColorStateList backgroundTint;
         private PorterDuff.Mode backgroundTintMode;
-        private OnAttachStateChangeListener onAttachStateChangeListener;
-        private OnLayoutChangeListener onLayoutChangeListener;
+        private BaseTransientBottomBar.OnAttachStateChangeListener onAttachStateChangeListener;
+        private BaseTransientBottomBar.OnLayoutChangeListener onLayoutChangeListener;
 
         /* JADX INFO: Access modifiers changed from: protected */
         public SnackbarBaseLayout(Context context) {
@@ -655,7 +655,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
         protected void onLayout(boolean changed, int l, int t, int r, int b) {
             super.onLayout(changed, l, t, r, b);
-            OnLayoutChangeListener onLayoutChangeListener = this.onLayoutChangeListener;
+            BaseTransientBottomBar.OnLayoutChangeListener onLayoutChangeListener = this.onLayoutChangeListener;
             if (onLayoutChangeListener != null) {
                 onLayoutChangeListener.onLayoutChange(this, l, t, r, b);
             }
@@ -664,7 +664,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         @Override // android.view.ViewGroup, android.view.View
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
-            OnAttachStateChangeListener onAttachStateChangeListener = this.onAttachStateChangeListener;
+            BaseTransientBottomBar.OnAttachStateChangeListener onAttachStateChangeListener = this.onAttachStateChangeListener;
             if (onAttachStateChangeListener != null) {
                 onAttachStateChangeListener.onViewAttachedToWindow(this);
             }
@@ -674,17 +674,17 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         @Override // android.view.ViewGroup, android.view.View
         protected void onDetachedFromWindow() {
             super.onDetachedFromWindow();
-            OnAttachStateChangeListener onAttachStateChangeListener = this.onAttachStateChangeListener;
+            BaseTransientBottomBar.OnAttachStateChangeListener onAttachStateChangeListener = this.onAttachStateChangeListener;
             if (onAttachStateChangeListener != null) {
                 onAttachStateChangeListener.onViewDetachedFromWindow(this);
             }
         }
 
-        void setOnLayoutChangeListener(OnLayoutChangeListener onLayoutChangeListener) {
+        void setOnLayoutChangeListener(BaseTransientBottomBar.OnLayoutChangeListener onLayoutChangeListener) {
             this.onLayoutChangeListener = onLayoutChangeListener;
         }
 
-        void setOnAttachStateChangeListener(OnAttachStateChangeListener listener) {
+        void setOnAttachStateChangeListener(BaseTransientBottomBar.OnAttachStateChangeListener listener) {
             this.onAttachStateChangeListener = listener;
         }
 

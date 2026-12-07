@@ -62,7 +62,7 @@ public final class SimpleMessageFormatter extends MessageBuilder<StringBuilder> 
         if (value != 0) {
             try {
                 value = toString(value);
-                return value;
+                return (String) value;
             } catch (RuntimeException e) {
                 return getErrorString(value, e);
             }

@@ -116,10 +116,10 @@ public class TypefaceCompatUtil {
                     throw th;
                 }
             } catch (IOException e2) {
-                e = e2;
+                /* JADX unused: e = e2; */
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

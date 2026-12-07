@@ -377,7 +377,7 @@ public final class f {
             try {
                 aVar.f();
                 z = false;
-                t = a((com.google.ads.interactivemedia.v3.a.c.a) com.google.ads.interactivemedia.v3.a.c.a.a(type)).read(aVar);
+                t = (T) a((com.google.ads.interactivemedia.v3.a.c.a) com.google.ads.interactivemedia.v3.a.c.a.a(type)).read(aVar);
             } catch (EOFException e) {
                 if (z) {
                     t = null;
