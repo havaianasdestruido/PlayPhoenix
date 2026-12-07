@@ -91,26 +91,28 @@ jobs:
       - name: Assemble debug APK
         run: |
           set +e
-          ./gradlew --no-daemon :app:assembleDebug --stacktrace -PmaxJavacErrs=10000 > /tmp/build.log 2>&1
+          ./gradlew --no-daemon :app:assembleDebug -PmaxJavacErrs=10000 > /tmp/build.log 2>&1
           rc=$?
           tail -n 200 /tmp/build.log
           if [ "$rc" -ne 0 ]; then
             python3 - <<'PY'
-          import pathlib, re
+          import pathlib
           from collections import Counter
           txt = pathlib.Path("/tmp/build.log").read_text(errors="replace")
-          errs = [l for l in txt.splitlines() if ": error:" in l]
-          files = Counter(l.split(":", 1)[0].split("PlayPhoenix/", 1)[-1] for l in errs)
-          msgs = Counter(l.split(": error:", 1)[1].strip() for l in errs)
-          summary = [
-              f"TOTAL_JAVAC_ERRORS={len(errs)} UNIQUE_FILES={len(files)}",
-              "TOP_MSGS:",
-              *[f"  {c:4d} {m[:100]}" for m, c in msgs.most_common(40)],
-              "TOP_FILES:",
-              *[f"  {c:4d} {f}" for f, c in files.most_common(40)],
-              "TAIL:",
-              *txt.splitlines()[-40:],
-          ]
+          lines = txt.splitlines()
+          errs = [l for l in lines if ": error:" in l]
+          if errs:
+              files = Counter(l.split(":", 1)[0].split("PlayPhoenix/", 1)[-1] for l in errs)
+              msgs = Counter(l.split(": error:", 1)[1].strip() for l in errs)
+              summary = [
+                  f"TOTAL_JAVAC_ERRORS={len(errs)} UNIQUE_FILES={len(files)}",
+                  "TOP_MSGS:",
+                  *[f"  {c:4d} {m[:100]}" for m, c in msgs.most_common(40)],
+                  "TOP_FILES:",
+                  *[f"  {c:4d} {f}" for f, c in files.most_common(40)],
+              ]
+          else:
+              summary = [l for l in lines if l.strip()][-100:]
           blob = "\n".join(summary)
           for i in range(0, min(len(blob), 18000), 2000):
               part = blob[i:i+2000].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
