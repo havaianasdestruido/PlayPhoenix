@@ -40,7 +40,7 @@ public class zzci implements ContainerHolderLoader.zze {
         this.zzcvG = ctfeHost;
         this.mContext = context;
         this.zzcaG = str;
-        this.zzcvI = (zzbVar == null ? new zzb(this) { // from class: com.google.android.gms.tagmanager.zzci.1
+        this.zzcvI = (zzbVar == null ? new zzb() { // from class: com.google.android.gms.tagmanager.zzci.1
             @Override // com.google.android.gms.tagmanager.zzci.zzb
             public ScheduledExecutorService zzYg() {
                 return Executors.newSingleThreadScheduledExecutor();

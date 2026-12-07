@@ -70,8 +70,8 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
         Month monthsLater = this.calendarConstraints.getStart().monthsLater(position);
         viewHolder.monthTitle.setText(monthsLater.getLongName());
         final MaterialCalendarGridView materialCalendarGridView = (MaterialCalendarGridView) viewHolder.monthGrid.findViewById(R.id.month_grid);
-        if (materialCalendarGridView.getAdapter2() != null && monthsLater.equals(materialCalendarGridView.getAdapter2().month)) {
-            materialCalendarGridView.getAdapter2().notifyDataSetChanged();
+        if (materialCalendarGridView.getAdapter() != null && monthsLater.equals(materialCalendarGridView.getAdapter().month)) {
+            materialCalendarGridView.getAdapter().notifyDataSetChanged();
         } else {
             MonthAdapter monthAdapter = new MonthAdapter(monthsLater, this.dateSelector, this.calendarConstraints);
             materialCalendarGridView.setNumColumns(monthsLater.daysInWeek);
@@ -80,8 +80,8 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
         materialCalendarGridView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.google.android.material.datepicker.MonthsPagerAdapter.1
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> parent, View view, int position2, long id) {
-                if (materialCalendarGridView.getAdapter2().withinMonth(position2)) {
-                    MonthsPagerAdapter.this.onDayClickListener.onDayClick(materialCalendarGridView.getAdapter2().getItem(position2).longValue());
+                if (materialCalendarGridView.getAdapter().withinMonth(position2)) {
+                    MonthsPagerAdapter.this.onDayClickListener.onDayClick(materialCalendarGridView.getAdapter().getItem(position2).longValue());
                 }
             }
         });

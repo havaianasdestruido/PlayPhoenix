@@ -155,7 +155,7 @@ public class zzaek extends zzaem.zza {
             zzcf.zzd("ContextManagerPendingResult", "Unexpected callback to onWriteBatchResult");
             return;
         }
-        zzbVar.setResult(new zzafd(this) { // from class: com.google.android.gms.internal.zzaek.2
+        zzbVar.setResult(new zzafd() { // from class: com.google.android.gms.internal.zzaek.2
             @Override // com.google.android.gms.common.api.Result
             public Status getStatus() {
                 return status;
@@ -172,7 +172,7 @@ public class zzaek extends zzaem.zza {
             zzcf.zzd("ContextManagerPendingResult", "Unexpected callback to onSnapshotResult");
             return;
         }
-        zzbVar.setResult(new zzur(this) { // from class: com.google.android.gms.internal.zzaek.4
+        zzbVar.setResult(new zzur() { // from class: com.google.android.gms.internal.zzaek.4
             @Override // com.google.android.gms.common.api.Result
             public Status getStatus() {
                 return status;

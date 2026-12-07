@@ -463,7 +463,7 @@ public class Store extends BaseStore {
                         endRead(beginRead);
                         return pair;
                     }
-                } catch (Throwable th) {
+                } catch (Throwable thInner) {
                     IOUtils.safeClose(columnIndexableCursor);
                     endRead(beginRead);
                     throw th;
@@ -2601,7 +2601,7 @@ public class Store extends BaseStore {
                     if (columnIndexableCursor.moveToFirst() && !columnIndexableCursor.isNull(0)) {
                         str = columnIndexableCursor.getString(0);
                     }
-                } catch (Throwable th) {
+                } catch (Throwable thInner) {
                     IOUtils.safeClose(columnIndexableCursor);
                     throw th;
                 }

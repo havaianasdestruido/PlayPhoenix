@@ -91,7 +91,7 @@ public class ContentDiskCache {
                     if (fileOutputStream != null) {
                         try {
                             fileOutputStream.close();
-                        } catch (IOException e) {
+                        } catch (IOException eInner) {
                             str = "ContentDiskCache";
                             str2 = "error closing output file";
                             Log.wtf(str, str2, e);

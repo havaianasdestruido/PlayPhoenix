@@ -29,10 +29,6 @@ public final class Feedback {
             super(Feedback.API, googleApiClient);
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zza) ((Status) obj));
-        }
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */

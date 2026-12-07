@@ -58,10 +58,6 @@ public class zzb extends com.google.android.gms.common.api.zzd<Api.ApiOptions.No
             this.zzaJD = logEventParcelable;
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zzd) ((Status) obj));
-        }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzyr.zza

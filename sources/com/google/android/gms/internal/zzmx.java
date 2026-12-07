@@ -25,7 +25,7 @@ public final class zzmx extends zzmo.zza {
         this.mContext = context;
         this.zzTi = zzmwVar;
         this.zzTj = zzaVar;
-        this.zzTk = new zzjd(context.getApplicationContext() != null ? context.getApplicationContext() : context, zzqc.zzlp(), zzaVar.zzfA(), new zzpo<zzja>(this) { // from class: com.google.android.gms.internal.zzmx.4
+        this.zzTk = new zzjd(context.getApplicationContext() != null ? context.getApplicationContext() : context, zzqc.zzlp(), zzaVar.zzfA(), new zzpo<zzja>() { // from class: com.google.android.gms.internal.zzmx.4
             @Override // com.google.android.gms.internal.zzpo
             /* renamed from: zza */
             public void zze(zzja zzjaVar) {

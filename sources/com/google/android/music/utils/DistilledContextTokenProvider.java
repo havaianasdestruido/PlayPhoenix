@@ -23,7 +23,7 @@ public class DistilledContextTokenProvider {
                     if (columnIndexableCursor.moveToFirst() && !columnIndexableCursor.isNull(0)) {
                         str = columnIndexableCursor.getString(0);
                     }
-                } catch (Throwable th) {
+                } catch (Throwable thInner) {
                     IOUtils.safeClose(columnIndexableCursor);
                     throw th;
                 }

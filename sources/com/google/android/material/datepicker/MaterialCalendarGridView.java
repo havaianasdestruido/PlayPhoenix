@@ -33,7 +33,7 @@ final class MaterialCalendarGridView extends GridView {
             setNextFocusLeftId(R.id.cancel_button);
             setNextFocusRightId(R.id.confirm_button);
         }
-        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat(this) { // from class: com.google.android.material.datepicker.MaterialCalendarGridView.1
+        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendarGridView.1
             @Override // android.support.v4.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
@@ -45,13 +45,13 @@ final class MaterialCalendarGridView extends GridView {
     @Override // android.widget.AbsListView, android.view.ViewGroup, android.view.View
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        getAdapter2().notifyDataSetChanged();
+        getAdapter().notifyDataSetChanged();
     }
 
     @Override // android.widget.GridView, android.widget.AdapterView
     public void setSelection(int position) {
-        if (position < getAdapter2().firstPositionInMonth()) {
-            super.setSelection(getAdapter2().firstPositionInMonth());
+        if (position < getAdapter().firstPositionInMonth()) {
+            super.setSelection(getAdapter().firstPositionInMonth());
         } else {
             super.setSelection(position);
         }
@@ -62,19 +62,18 @@ final class MaterialCalendarGridView extends GridView {
         if (!super.onKeyDown(keyCode, event)) {
             return false;
         }
-        if (getSelectedItemPosition() == -1 || getSelectedItemPosition() >= getAdapter2().firstPositionInMonth()) {
+        if (getSelectedItemPosition() == -1 || getSelectedItemPosition() >= getAdapter().firstPositionInMonth()) {
             return true;
         }
         if (19 != keyCode) {
             return false;
         }
-        setSelection(getAdapter2().firstPositionInMonth());
+        setSelection(getAdapter().firstPositionInMonth());
         return true;
     }
 
     @Override // android.widget.GridView, android.widget.AdapterView
-    /* renamed from: getAdapter */
-    public ListAdapter getAdapter2() {
+    public MonthAdapter getAdapter() {
         return (MonthAdapter) super.getAdapter();
     }
 
@@ -94,7 +93,7 @@ final class MaterialCalendarGridView extends GridView {
         int horizontalMidPoint2;
         MaterialCalendarGridView materialCalendarGridView = this;
         super.onDraw(canvas);
-        MonthAdapter adapter2 = getAdapter2();
+        MonthAdapter adapter2 = getAdapter();
         DateSelector<?> dateSelector = adapter2.dateSelector;
         CalendarStyle calendarStyle = adapter2.calendarStyle;
         Long item = adapter2.getItem(adapter2.firstPositionInMonth());
@@ -160,9 +159,9 @@ final class MaterialCalendarGridView extends GridView {
 
     private void gainFocus(int direction, Rect previouslyFocusedRect) {
         if (direction == 33) {
-            setSelection(getAdapter2().lastPositionInMonth());
+            setSelection(getAdapter().lastPositionInMonth());
         } else if (direction == 130) {
-            setSelection(getAdapter2().firstPositionInMonth());
+            setSelection(getAdapter().firstPositionInMonth());
         } else {
             super.onFocusChanged(true, direction, previouslyFocusedRect);
         }

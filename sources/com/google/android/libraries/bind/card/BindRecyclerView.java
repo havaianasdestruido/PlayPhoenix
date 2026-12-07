@@ -176,7 +176,7 @@ public class BindRecyclerView extends RecyclerView {
     }
 
     private SavedState captureState(Parcelable superState) {
-        View firstMatchingChild = firstMatchingChild(new Predicate<View>(this) { // from class: com.google.android.libraries.bind.card.BindRecyclerView.4
+        View firstMatchingChild = firstMatchingChild(new Predicate<View>() { // from class: com.google.android.libraries.bind.card.BindRecyclerView.4
             @Override // com.google.android.libraries.bind.util.Predicate
             public boolean apply(View view) {
                 return view.getTop() >= 0;

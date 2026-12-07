@@ -184,12 +184,12 @@ public final class DirStatsCapture {
                             }
                         }
                         j2++;
-                    } catch (IOException e) {
+                    } catch (IOException eInner1) {
                         PrimesLog.d("DirStatsCapture", "exception while collecting DirStats for dir %s", e, dir.relativeDir);
                         dirPath.setSizeBytes(j);
                         this.dirStats.add(dirPath.build());
                         return j;
-                    } catch (SecurityException e) {
+                    } catch (SecurityException eInner2) {
                         PrimesLog.d("DirStatsCapture", "exception while collecting DirStats for dir %s", e, dir.relativeDir);
                         dirPath.setSizeBytes(j);
                         this.dirStats.add(dirPath.build());

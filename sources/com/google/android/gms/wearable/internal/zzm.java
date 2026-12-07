@@ -12,9 +12,4 @@ public abstract class zzm<R extends Result> extends zzyr.zza<R, zzcv> {
         super(Wearable.API, googleApiClient);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-    public /* synthetic */ void setResult(Object obj) {
-        super.zzb((zzm<R>) ((Result) obj));
-    }
 }

@@ -34,11 +34,6 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
             super(com.google.android.gms.googlehelp.zzf.API, googleApiClient);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((AbstractC0033zza<R>) ((Result) obj));
-        }
 
         protected abstract void zza(Context context, zzd zzdVar) throws RemoteException;
 
