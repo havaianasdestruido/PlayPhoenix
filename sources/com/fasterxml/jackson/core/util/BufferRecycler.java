@@ -12,7 +12,7 @@ public class BufferRecycler {
     }
 
     protected BufferRecycler(int i, int i2) {
-        this._byteBuffers = new byte[i];
+        this._byteBuffers = new byte[i][];
         this._charBuffers = new char[i2];
     }
 

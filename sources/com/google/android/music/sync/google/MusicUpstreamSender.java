@@ -487,7 +487,7 @@ public class MusicUpstreamSender extends UpstreamSender {
         try {
             ArrayList arrayList = new ArrayList();
             arrayList.add(radioStation);
-            for (BatchMutateResponse.MutateResponse mutateResponse : this.mClient.mutateItems(this.mAccount, arrayList)) {
+            for (BatchMutateResponse.MutateResponse mutateResponse : (List<BatchMutateResponse.MutateResponse>) this.mClient.mutateItems(this.mAccount, arrayList)) {
                 mutateResponse.throwExceptionFromResponseCode();
             }
         } catch (InvalidDataException e) {
@@ -525,7 +525,7 @@ public class MusicUpstreamSender extends UpstreamSender {
         try {
             ArrayList arrayList = new ArrayList();
             arrayList.add(radioStation);
-            for (BatchMutateResponse.MutateResponse mutateResponse : this.mClient.mutateItems(this.mAccount, arrayList)) {
+            for (BatchMutateResponse.MutateResponse mutateResponse : (List<BatchMutateResponse.MutateResponse>) this.mClient.mutateItems(this.mAccount, arrayList)) {
                 mutateResponse.throwExceptionFromResponseCode();
             }
         } catch (InvalidDataException e) {
@@ -577,7 +577,7 @@ public class MusicUpstreamSender extends UpstreamSender {
         try {
             ArrayList arrayList = new ArrayList();
             arrayList.add(radioStation);
-            for (BatchMutateResponse.MutateResponse mutateResponse : this.mClient.mutateItems(this.mAccount, arrayList)) {
+            for (BatchMutateResponse.MutateResponse mutateResponse : (List<BatchMutateResponse.MutateResponse>) this.mClient.mutateItems(this.mAccount, arrayList)) {
                 mutateResponse.throwExceptionFromResponseCode();
             }
         } catch (InvalidDataException e) {
@@ -1177,7 +1177,7 @@ public class MusicUpstreamSender extends UpstreamSender {
         try {
             ArrayList arrayList = new ArrayList();
             arrayList.add(blacklistItem);
-            for (BatchMutateResponse.MutateResponse mutateResponse : this.mClient.mutateItems(this.mAccount, arrayList)) {
+            for (BatchMutateResponse.MutateResponse mutateResponse : (List<BatchMutateResponse.MutateResponse>) this.mClient.mutateItems(this.mAccount, arrayList)) {
                 mutateResponse.throwExceptionFromResponseCode();
             }
         } catch (InvalidDataException e) {
@@ -1220,7 +1220,7 @@ public class MusicUpstreamSender extends UpstreamSender {
         try {
             ArrayList arrayList = new ArrayList();
             arrayList.add(podcastSeries);
-            for (BatchMutateResponse.MutateResponse mutateResponse : this.mClient.mutateItems(this.mAccount, arrayList)) {
+            for (BatchMutateResponse.MutateResponse mutateResponse : (List<BatchMutateResponse.MutateResponse>) this.mClient.mutateItems(this.mAccount, arrayList)) {
                 mutateResponse.throwExceptionFromResponseCode();
             }
         } catch (InvalidDataException e) {

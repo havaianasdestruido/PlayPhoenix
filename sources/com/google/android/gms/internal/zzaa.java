@@ -8,6 +8,7 @@ import java.net.URL;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLSocketFactory;
 import org.apache.http.HttpEntity;
@@ -163,7 +164,7 @@ public class zzaa implements zzz {
             str = url;
         }
         HttpURLConnection zza2 = zza(new URL(str), zzlVar);
-        for (String str2 : hashMap.keySet()) {
+        for (String str2 : (Set<String>) hashMap.keySet()) {
             zza2.addRequestProperty(str2, (String) hashMap.get(str2));
         }
         zza(zza2, zzlVar);

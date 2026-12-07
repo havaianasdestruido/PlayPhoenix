@@ -61,8 +61,7 @@ public final class SimpleMessageFormatter extends MessageBuilder<StringBuilder> 
     public static String safeToString(Object value) {
         if (value != null) {
             try {
-                value = toString(value);
-                return value;
+                return toString(value);
             } catch (RuntimeException e) {
                 return getErrorString(value, e);
             }

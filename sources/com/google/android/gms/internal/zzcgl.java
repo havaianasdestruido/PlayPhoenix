@@ -719,7 +719,7 @@ public interface zzcgl {
                     byte[][] bArr = this.GO;
                     int length = bArr == null ? 0 : bArr.length;
                     int i = zzb + length;
-                    byte[][] bArr2 = new byte[i];
+                    byte[][] bArr2 = new byte[i][];
                     if (length != 0) {
                         System.arraycopy(this.GO, 0, bArr2, 0, length);
                     }

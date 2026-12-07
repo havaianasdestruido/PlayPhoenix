@@ -128,12 +128,12 @@ public class Tracker extends com.google.android.gms.analytics.internal.zzd {
         final boolean zzg = zzao.zzg(this.zzFE.get("useSecure"), true);
         zzc(this.zzacj, hashMap);
         this.zzacj.clear();
-        final String str = hashMap.get("t");
+        final String str = (String) hashMap.get("t");
         if (TextUtils.isEmpty(str)) {
             zznr().zzg(hashMap, "Missing hit type parameter");
             return;
         }
-        final String str2 = hashMap.get("tid");
+        final String str2 = (String) hashMap.get("tid");
         if (TextUtils.isEmpty(str2)) {
             zznr().zzg(hashMap, "Missing tracking id parameter");
             return;

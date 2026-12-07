@@ -138,7 +138,7 @@ public final class CharsToNameCanonicalizer {
         char c = cArr[0];
         while (i3 < i2) {
             i3++;
-            c = (c * 31) + cArr[i3];
+            c = (char) ((c * 31) + cArr[i3]);
         }
         return c;
     }

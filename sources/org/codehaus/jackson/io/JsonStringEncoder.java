@@ -352,7 +352,7 @@ public final class JsonStringEncoder {
                 }
                 bArr[i11] = (byte) (((_convertSurrogate >> 6) & 63) | 128);
                 i = i11 + 1;
-                c = _convertSurrogate;
+                c = (char) _convertSurrogate;
                 i2 = i9;
             }
             if (i >= length2) {

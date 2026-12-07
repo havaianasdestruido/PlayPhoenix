@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLSocketFactory;
 
@@ -58,7 +59,7 @@ public class HurlStack extends BaseHttpStack {
         }
         HttpURLConnection openConnection = openConnection(new URL(str), request);
         try {
-            for (String str2 : hashMap.keySet()) {
+            for (String str2 : (Set<String>) hashMap.keySet()) {
                 openConnection.setRequestProperty(str2, (String) hashMap.get(str2));
             }
             setConnectionParametersForRequest(openConnection, request);

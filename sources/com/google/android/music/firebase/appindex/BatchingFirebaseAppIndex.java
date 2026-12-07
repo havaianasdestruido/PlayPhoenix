@@ -35,14 +35,14 @@ public class BatchingFirebaseAppIndex implements AppIndex {
     @Override // com.google.android.music.firebase.appindex.AppIndex
     public synchronized void indexAllTracks() {
         boolean r2 = false;
-        this.queryHelper.queryAllSongs(new IndexingQueryHelper.CursorConsumer(this, 0L) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$0
+        this.queryHelper.queryAllSongs(new IndexingQueryHelper.CursorConsumer() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$0
             private final BatchingFirebaseAppIndex arg$1;
             private final long arg$2;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
-                this.arg$2 = r2;
+                this.arg$1 = BatchingFirebaseAppIndex.this;
+                this.arg$2 = 0L;
             }
 
             @Override // com.google.android.music.firebase.appindex.IndexingQueryHelper.CursorConsumer
@@ -84,7 +84,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BatchingFirebaseAppIndex.this;
             }
 
             @Override // com.google.android.music.firebase.appindex.IndexingQueryHelper.CursorConsumer
@@ -132,7 +132,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BatchingFirebaseAppIndex.this;
             }
 
             @Override // java.lang.Runnable
@@ -157,7 +157,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BatchingFirebaseAppIndex.this;
             }
 
             @Override // java.lang.Runnable
@@ -182,7 +182,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BatchingFirebaseAppIndex.this;
             }
 
             @Override // java.lang.Runnable
@@ -207,7 +207,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BatchingFirebaseAppIndex.this;
             }
 
             @Override // java.lang.Runnable
@@ -238,7 +238,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BatchingFirebaseAppIndex.this;
             }
 
             @Override // com.google.android.gms.tasks.OnCompleteListener

@@ -46,7 +46,7 @@ public class zzrb extends zzqs {
         HashMap hashMap = new HashMap();
         hashMap.put("User-Agent", com.google.android.gms.ads.internal.zzw.zzcX().zzu(context, str));
         hashMap.put("Cache-Control", "max-stale=3600");
-        String str3 = new zzpq(context).zzc(str2, hashMap).get(60L, TimeUnit.SECONDS);
+        String str3 = (String) new zzpq(context).zzc(str2, hashMap).get(60L, TimeUnit.SECONDS);
         if (str3 == null) {
             return null;
         }

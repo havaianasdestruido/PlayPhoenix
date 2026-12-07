@@ -49,7 +49,7 @@ public final class AppCompatDrawableManager {
                     }
 
                     private ColorStateList createSwitchThumbColorStateList(Context context) {
-                        int[][] iArr = new int[3];
+                        int[][] iArr = new int[3][];
                         int[] iArr2 = new int[3];
                         ColorStateList themeAttrColorStateList = ThemeUtils.getThemeAttrColorStateList(context, R.attr.colorSwitchThumbNormal);
                         if (themeAttrColorStateList != null && themeAttrColorStateList.isStateful()) {

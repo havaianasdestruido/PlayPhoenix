@@ -6,7 +6,6 @@ import com.google.wireless.android.finsky.dfe.proto2api.DocDetails;
 import com.google.wireless.android.finsky.dfe.proto2api.KidsQualityStatus;
 import com.google.wireless.android.finsky.dfe.proto2api.PlayPassRibbon;
 import com.google.wireless.android.finsky.dfe.proto2api.ReviewTip;
-import com.google.wireless.android.finsky.proto2api.Common;
 import com.google.wireless.android.finsky.proto2api.Rating;
 
 import android.support.v4.app.FragmentTransaction;

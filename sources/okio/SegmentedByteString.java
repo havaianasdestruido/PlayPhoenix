@@ -24,7 +24,7 @@ public final class SegmentedByteString extends ByteString {
             i4++;
             segment = segment.next;
         }
-        this.segments = new byte[i4];
+        this.segments = new byte[i4][];
         this.directory = new int[i4 * 2];
         Segment segment2 = buffer.head;
         int i5 = 0;

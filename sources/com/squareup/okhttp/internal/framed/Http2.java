@@ -681,7 +681,7 @@ public final class Http2 implements Variant {
                     }
                     i2++;
                 } else {
-                    return;
+                    break;
                 }
             }
         }
