@@ -44,6 +44,38 @@ abstract class SyncLegacyResourcesTask extends DefaultTask {
             spec.exclude('values-ldrtl/styles.xml')
             spec.into(outputDir)
         }
+        // JADX 1.4.x backslash-escapes quotes inside strings.xml, but leaves raw XML entities
+        // (&apos; / &quot;) unescaped inside <item> elements of arrays.xml and plurals.xml,
+        // causing AGP's aaptcompiler to throw NullPointerException or drop literal quotes.
+        Pattern itemPattern = Pattern.compile('(<item\\b[^>]*>)(.*?)(</item>)', Pattern.DOTALL)
+        File outRoot = outputDir.get().asFile
+        outRoot.listFiles()?.each { File dir ->
+            if (!dir.isDirectory() || !dir.name.startsWith('values')) {
+                return
+            }
+            ['arrays.xml', 'plurals.xml'].each { String fname ->
+                File f = new File(dir, fname)
+                if (!f.isFile()) {
+                    return
+                }
+                String content = f.getText('UTF-8')
+                if (!content.contains('&apos;') && !content.contains('&quot;')) {
+                    return
+                }
+                Matcher m = itemPattern.matcher(content)
+                StringBuffer sb = new StringBuffer(content.length() + 64)
+                while (m.find()) {
+                    String openTag = m.group(1)
+                    String body = m.group(2)
+                        .replace('&apos;', "\\'")
+                        .replace('&quot;', '\\"')
+                    String closeTag = m.group(3)
+                    m.appendReplacement(sb, Matcher.quoteReplacement(openTag + body + closeTag))
+                }
+                m.appendTail(sb)
+                f.setText(sb.toString(), 'UTF-8')
+            }
+        }
     }
 }
 
@@ -172,10 +204,13 @@ android {
         debug {
             minifyEnabled false
             shrinkResources false
+            crunchPngs false
         }
         release {
             minifyEnabled false
             shrinkResources false
+            // Preserve pre-compiled npTc nine-patch chunks embedded in 177 decoded PNGs.
+            crunchPngs false
         }
     }
 
