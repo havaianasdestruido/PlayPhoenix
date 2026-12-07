@@ -164,7 +164,7 @@ final class AutoValue_ClusteredSearchHelper extends ClusteredSearchHelper {
         private String voiceActionParam;
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder context(Context context) {
+        public ClusteredSearchHelper.Builder context(Context context) {
             if (context == null) {
                 throw new NullPointerException("Null context");
             }
@@ -173,7 +173,7 @@ final class AutoValue_ClusteredSearchHelper extends ClusteredSearchHelper {
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder query(String query) {
+        public ClusteredSearchHelper.Builder query(String query) {
             if (query == null) {
                 throw new NullPointerException("Null query");
             }
@@ -182,19 +182,19 @@ final class AutoValue_ClusteredSearchHelper extends ClusteredSearchHelper {
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder maxResults(int maxResults) {
+        public ClusteredSearchHelper.Builder maxResults(int maxResults) {
             this.maxResults = Integer.valueOf(maxResults);
             return this;
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder voiceActionParam(String voiceActionParam) {
+        public ClusteredSearchHelper.Builder voiceActionParam(String voiceActionParam) {
             this.voiceActionParam = voiceActionParam;
             return this;
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder executor(ExecutorService executor) {
+        public ClusteredSearchHelper.Builder executor(ExecutorService executor) {
             if (executor == null) {
                 throw new NullPointerException("Null executor");
             }
@@ -203,7 +203,7 @@ final class AutoValue_ClusteredSearchHelper extends ClusteredSearchHelper {
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder projectionList(List<String> projectionList) {
+        public ClusteredSearchHelper.Builder projectionList(List<String> projectionList) {
             if (projectionList == null) {
                 throw new NullPointerException("Null projectionList");
             }
@@ -212,37 +212,37 @@ final class AutoValue_ClusteredSearchHelper extends ClusteredSearchHelper {
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder timeoutInMillis(int timeoutInMillis) {
+        public ClusteredSearchHelper.Builder timeoutInMillis(int timeoutInMillis) {
             this.timeoutInMillis = Integer.valueOf(timeoutInMillis);
             return this;
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder filterIndex(int filterIndex) {
+        public ClusteredSearchHelper.Builder filterIndex(int filterIndex) {
             this.filterIndex = Integer.valueOf(filterIndex);
             return this;
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder globalSearch(boolean globalSearch) {
+        public ClusteredSearchHelper.Builder globalSearch(boolean globalSearch) {
             this.globalSearch = Boolean.valueOf(globalSearch);
             return this;
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder cancellationSignal(CancellationSignal cancellationSignal) {
+        public ClusteredSearchHelper.Builder cancellationSignal(CancellationSignal cancellationSignal) {
             this.cancellationSignal = cancellationSignal;
             return this;
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-       public  public ClusteredSearchHelper.Builder searchResultType(int searchResultType) {
+        public ClusteredSearchHelper.Builder searchResultType(int searchResultType) {
             this.searchResultType = Integer.valueOf(searchResultType);
             return this;
         }
 
         @Override // com.google.android.music.search.ClusteredSearchHelper.Builder
-        public ClusteredSearchHelper autoBuild() {
+        ClusteredSearchHelper autoBuild() {
             String concat = this.context == null ? String.valueOf("").concat(" context") : "";
             if (this.query == null) {
                 concat = String.valueOf(concat).concat(" query");

@@ -97,75 +97,93 @@ jobs:
           if [ "$rc" -ne 0 ]; then
             python3 - <<'PY'
           import pathlib
-          from collections import Counter, defaultdict
+          from collections import Counter
           lines = pathlib.Path("/tmp/build.log").read_text(errors="replace").splitlines()
-          errs = []
+          compact = []
           buckets = Counter()
           files = Counter()
-          msgs = Counter()
-          syms = Counter()
-          by_kind = defaultdict(list)
           for i, l in enumerate(lines):
               if ": error:" not in l:
                   continue
-              errs.append(l)
               left, msg = l.split(": error:", 1)
               msg = msg.strip()
               rel = left.split("/sources/", 1)[1] if "/sources/" in left else left.split("/")[-1]
               fpath, lno = (rel.split(":", 1) + [""])[:2]
               files[fpath] += 1
               parts = fpath.split("/")
-              if fpath.startswith("com/google/android/"):
-                  b = "/".join(parts[:4])
-              elif fpath.startswith(("com/google/", "android/")):
-                  b = "/".join(parts[:3])
-              else:
-                  b = "/".join(parts[:2])
+              b = "/".join(parts[:4]) if fpath.startswith("com/google/android/") else "/".join(parts[:3 if fpath.startswith(("com/google/","android/")) else 2])
               buckets[b] += 1
-              msgs[msg[:88]] += 1
-              sym = ""
+              extra = ""
               if "cannot find symbol" in msg:
                   for j in range(i+1, min(i+5, len(lines))):
                       if "symbol:" in lines[j]:
-                          sym = lines[j].strip()
-                          syms[sym[:88]] += 1
+                          extra = " [" + lines[j].strip().replace("symbol:", "").strip() + "]"
                           break
-              if "anonymous class implements interface" in msg:
-                  by_kind["anon_iface"].append(f"{fpath}:{lno}")
-              elif "call to super must be first" in msg:
-                  by_kind["super_first"].append(f"{fpath}:{lno}")
-              elif "is already defined in" in msg:
-                  by_kind["already_def"].append(f"{fpath}:{lno} {msg[:45]}")
-              elif "not an enclosing class" in msg:
-                  by_kind["not_enclosing"].append(f"{fpath}:{lno} {msg[:45]}")
-              elif "method does not override" in msg:
-                  by_kind["bad_override"].append(f"{fpath}:{lno}")
-              elif sym == "symbol:   variable unknownFieldData":
-                  by_kind["unknownFieldData"].append(f"{fpath}:{lno}")
-              elif "is ambiguous" in msg:
-                  by_kind["ambiguous"].append(f"{fpath}:{lno} {msg[:50]}")
-              elif "effectively final" in msg:
-                  by_kind["eff_final"].append(f"{fpath}:{lno}")
-          out = [f"TOTAL_ERRORS={len(errs)} UNIQUE_FILES={len(files)}"]
-          out.append("BUCKETS:")
-          out.extend(f"  {c:4d} {b}" for b, c in buckets.most_common(22))
-          out.append("TOP_MSGS:")
-          out.extend(f"  {c:4d} {m}" for m, c in msgs.most_common(35))
-          out.append("TOP_SYMS:")
-          out.extend(f"  {c:4d} {s}" for s, c in syms.most_common(30))
-          out.append("TOP_FILES:")
-          out.extend(f"  {c:4d} {f}" for f, c in files.most_common(35))
-          for k in ["ambiguous", "eff_final", "anon_iface", "super_first", "already_def", "not_enclosing", "unknownFieldData"]:
-              items = by_kind[k]
-              if items:
-                  out.append(f"KIND {k} ({len(items)}): " + ", ".join(items[:25]))
-          blob = "\n".join(out)
-          for i in range(0, min(len(blob), 24000), 3000):
-              part = blob[i:i+3000].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::error title=build_diag_{i//3000}::{part}")
+              elif "cannot be applied to given types" in msg or "no suitable" in msg:
+                  for j in range(i+1, min(i+5, len(lines))):
+                      if "required:" in lines[j] or "found:" in lines[j]:
+                          extra += " |" + lines[j].strip()[:40]
+              short_f = fpath.replace("com/google/android/", "cga/").replace("com/google/", "cg/").replace("android/support/", "as/")
+              compact.append(f"{short_f}:{lno} {msg[:72]}{extra[:48]}")
+          hdr = [f"TOTAL={len(compact)} FILES={len(files)} | " + " ".join(f"{b}={c}" for b, c in buckets.most_common(12))]
+          all_txt = "\n".join(hdr + compact)
+          pathlib.Path("/tmp/errs_compact.txt").write_text(all_txt)
+          print(f"Wrote /tmp/errs_compact.txt ({len(all_txt)} bytes, {len(compact)} errors)")
+          chunk = all_txt[0:32000]
+          for k in range(0, len(chunk), 4000):
+              p = chunk[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
+              print(f"::error title=ed_0_{k//4000}::{p}")
           PY
           fi
           exit "$rc"
+
+      - name: Dump remaining javac errors (slice 1)
+        if: failure()
+        run: |
+          [ -f /tmp/errs_compact.txt ] || exit 0
+          python3 -c '
+          import pathlib
+          t = pathlib.Path("/tmp/errs_compact.txt").read_text()[32000:64000]
+          for k in range(0, len(t), 4000):
+              p = t[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
+              print(f"::error title=ed_1_{k//4000}::{p}")
+          '
+
+      - name: Dump remaining javac errors (slice 2)
+        if: failure()
+        run: |
+          [ -f /tmp/errs_compact.txt ] || exit 0
+          python3 -c '
+          import pathlib
+          t = pathlib.Path("/tmp/errs_compact.txt").read_text()[64000:96000]
+          for k in range(0, len(t), 4000):
+              p = t[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
+              print(f"::error title=ed_2_{k//4000}::{p}")
+          '
+
+      - name: Dump remaining javac errors (slice 3)
+        if: failure()
+        run: |
+          [ -f /tmp/errs_compact.txt ] || exit 0
+          python3 -c '
+          import pathlib
+          t = pathlib.Path("/tmp/errs_compact.txt").read_text()[96000:128000]
+          for k in range(0, len(t), 4000):
+              p = t[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
+              print(f"::error title=ed_3_{k//4000}::{p}")
+          '
+
+      - name: Dump remaining javac errors (slice 4)
+        if: failure()
+        run: |
+          [ -f /tmp/errs_compact.txt ] || exit 0
+          python3 -c '
+          import pathlib
+          t = pathlib.Path("/tmp/errs_compact.txt").read_text()[128000:160000]
+          for k in range(0, len(t), 4000):
+              p = t[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
+              print(f"::error title=ed_4_{k//4000}::{p}")
+          '
 
       - name: Run JVM unit tests
         run: ./gradlew --no-daemon :app:testDebugUnitTest --stacktrace
