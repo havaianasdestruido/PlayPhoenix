@@ -12,7 +12,7 @@ final class GrowingArrayUtils {
         if (i + 1 > tArr.length) {
             Object[] objArr = (Object[]) Array.newInstance(tArr.getClass().getComponentType(), growSize(i));
             System.arraycopy(tArr, 0, objArr, 0, i);
-            tArr = objArr;
+            tArr = (T[]) objArr;
         }
         tArr[i] = t;
         return tArr;

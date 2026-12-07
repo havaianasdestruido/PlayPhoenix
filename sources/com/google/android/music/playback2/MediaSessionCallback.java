@@ -831,7 +831,7 @@ public class MediaSessionCallback extends MediaSessionCompat.Callback implements
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MediaSessionCallback.this;
                 this.arg$2 = songList;
                 this.arg$3 = mix;
                 this.arg$4 = playWhenReady;

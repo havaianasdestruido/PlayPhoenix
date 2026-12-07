@@ -97,14 +97,13 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
         this.mPath = (String) com.google.android.gms.common.internal.zzac.zzC(str3);
     }
 
-    private static zzb.zza<ChannelApi.ChannelListener> zza(final String str, final IntentFilter[] intentFilterArr) {
-        return new zzb.zza<ChannelApi.ChannelListener>() { // from class: com.google.android.gms.wearable.internal.zzu.7
+    private static com.google.android.gms.wearable.internal.zzb.zza<ChannelApi.ChannelListener> zza(final String str, final IntentFilter[] intentFilterArr) {
+        return new com.google.android.gms.wearable.internal.zzb.zza<ChannelApi.ChannelListener>() { // from class: com.google.android.gms.wearable.internal.zzu.7
             /* renamed from: zza  reason: avoid collision after fix types in other method */
             public void zza2(zzcv zzcvVar, zzyr.zzb<Status> zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
                 zzcvVar.zza(zzbVar, channelListener, zzzwVar, str, intentFilterArr);
             }
 
-            @Override // com.google.android.gms.wearable.internal.zzb.zza
             public /* bridge */ /* synthetic */ void zza(zzcv zzcvVar, zzyr.zzb zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
                 zza2(zzcvVar, (zzyr.zzb<Status>) zzbVar, channelListener, zzzwVar);
             }
@@ -113,7 +112,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
     @Override // com.google.android.gms.wearable.Channel
     public PendingResult<Status> addListener(GoogleApiClient googleApiClient, ChannelApi.ChannelListener channelListener) {
-        return com.google.android.gms.wearable.internal.zzb.zza(googleApiClient, zza(this.zzakW, new IntentFilter[]{zzct.zzlb("com.google.android.gms.wearable.CHANNEL_EVENT")}), channelListener);
+        return com.google.android.gms.wearable.internal.com.google.android.gms.wearable.internal.zzb.zza(googleApiClient, zza(this.zzakW, new IntentFilter[]{zzct.zzlb("com.google.android.gms.wearable.CHANNEL_EVENT")}), channelListener);
     }
 
     @Override // com.google.android.gms.wearable.Channel

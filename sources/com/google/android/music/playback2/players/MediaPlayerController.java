@@ -844,7 +844,7 @@ public class MediaPlayerController implements PlayerController {
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = MediaPlayerController.this;
                     this.arg$2 = mediaPlayerWrapper;
                     this.arg$3 = i;
                 }

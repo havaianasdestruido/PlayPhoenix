@@ -164,7 +164,7 @@ class FieldData implements Cloneable {
                     int i = 0;
                     if (this.value instanceof byte[][]) {
                         byte[][] bArr = (byte[][]) this.value;
-                        byte[][] bArr2 = new byte[bArr.length];
+                        byte[][] bArr2 = new byte[bArr.length][];
                         fieldData.value = bArr2;
                         while (i < bArr.length) {
                             bArr2[i] = (byte[]) bArr[i].clone();

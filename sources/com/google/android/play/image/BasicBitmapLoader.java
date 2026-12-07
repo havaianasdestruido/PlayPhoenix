@@ -250,7 +250,7 @@ public class BasicBitmapLoader implements BitmapLoader {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BasicBitmapLoader.this;
                 this.arg$2 = imageRequestData;
             }
 
@@ -264,7 +264,7 @@ public class BasicBitmapLoader implements BitmapLoader {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BasicBitmapLoader.this;
                 this.arg$2 = sizeAdjustedUrl;
             }
 
@@ -354,7 +354,7 @@ public class BasicBitmapLoader implements BitmapLoader {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BasicBitmapLoader.this;
                 this.arg$2 = wrapper;
             }
 

@@ -64,7 +64,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
             int i = message.what;
             if (i == 1) {
                 Pair pair = (Pair) message.obj;
-                zzb((ResultCallback) pair.first, (Result) pair.second);
+                zzb((ResultCallback<? super R>) pair.first, (R) pair.second);
             } else if (i == 2) {
                 ((zzyt) message.obj).zzQ(Status.zzaLf);
             } else {
@@ -167,7 +167,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
             this.zzaLO = null;
         } else if (this.zzaLO != null) {
             this.zzaLM.zzxw();
-            this.zzaLM.zza((ResultCallback<? super ResultCallback<? super R>>) this.zzaLO, (ResultCallback<? super R>) get());
+            this.zzaLM.zza(this.zzaLO, get());
         } else if (this.zzaKY instanceof Releasable) {
             this.zzaLQ = new zzb();
         }
@@ -274,7 +274,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
                 return;
             }
             if (isReady()) {
-                this.zzaLM.zza((ResultCallback<? super ResultCallback<? super R>>) resultCallback, (ResultCallback<? super R>) get());
+                this.zzaLM.zza(resultCallback, get());
             } else {
                 this.zzaLO = resultCallback;
             }
@@ -298,7 +298,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
                 return;
             }
             if (isReady()) {
-                this.zzaLM.zza((ResultCallback<? super ResultCallback<? super R>>) resultCallback, (ResultCallback<? super R>) get());
+                this.zzaLM.zza(resultCallback, get());
             } else {
                 this.zzaLO = resultCallback;
                 this.zzaLM.zza(this, timeUnit.toMillis(j));
@@ -309,7 +309,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
     public final void zzQ(Status status) {
         synchronized (this.zzaLL) {
             if (!isReady()) {
-                zzb((zzyt<R>) zzb(status));
+                zzb(zzb(status));
                 this.zzaLS = true;
             }
         }

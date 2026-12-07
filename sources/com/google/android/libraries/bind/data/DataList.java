@@ -260,7 +260,7 @@ public class DataList {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = DataList.this;
                 this.arg$2 = refreshTask;
                 this.arg$3 = snapshot;
                 this.arg$4 = change;
@@ -297,7 +297,7 @@ public class DataList {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = DataList.this;
             }
 
             @Override // java.lang.Runnable

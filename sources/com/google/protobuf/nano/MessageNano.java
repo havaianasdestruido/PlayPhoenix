@@ -66,7 +66,6 @@ public abstract class MessageNano {
         return MessageNanoPrinter.print(this);
     }
 
-    @Override // 
     /* renamed from: clone */
     public MessageNano mo11clone() throws CloneNotSupportedException {
         return (MessageNano) super.clone();

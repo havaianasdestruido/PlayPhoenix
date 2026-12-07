@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import java.util.Iterator;
 
 /* loaded from: classes.dex */
-public class SuggestionResults extends com.google.android.gms.common.internal.safeparcel.zza implements Iterable<Result> {
+public class SuggestionResults extends com.google.android.gms.common.internal.safeparcel.zza implements Iterable<SuggestionResults.Result> {
     public static final Parcelable.Creator<SuggestionResults> CREATOR = new zzag();
     final String mErrorMessage;
     final String[] zzahU;

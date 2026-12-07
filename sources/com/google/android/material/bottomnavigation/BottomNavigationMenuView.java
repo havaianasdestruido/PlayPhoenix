@@ -19,6 +19,8 @@ import java.util.HashSet;
 
 /* loaded from: classes.dex */
 public class BottomNavigationMenuView extends ViewGroup implements MenuView {
+    public BottomNavigationMenuView(android.content.Context context) { super(context); }
+    public BottomNavigationMenuView(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private static final int[] CHECKED_STATE_SET = {16842912};
     private static final int[] DISABLED_STATE_SET = {-16842910};
     private final int activeItemMaxWidth;

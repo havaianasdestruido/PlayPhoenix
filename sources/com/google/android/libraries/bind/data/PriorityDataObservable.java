@@ -65,7 +65,7 @@ public class PriorityDataObservable {
     }
 
     public void notifyDataChanged(DataChange change) {
-        for (ObserverEntry observerEntry : new ArrayList(this.observerEntries)) {
+        for (ObserverEntry observerEntry : (java.lang.Iterable<ObserverEntry>) (new ArrayList(this.observerEntries))) {
             observerEntry.observer.onDataChanged(change);
         }
     }

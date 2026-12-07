@@ -205,7 +205,7 @@ public abstract class JsonParser {
     private <T> void parseArray(Field field, Collection<T> collection, Type type, ArrayList<Type> arrayList, CustomizeJsonParser customizeJsonParser) throws IOException {
         JsonToken startParsingObjectOrArray = startParsingObjectOrArray();
         while (startParsingObjectOrArray != JsonToken.END_ARRAY) {
-            collection.add(parseValue(field, type, arrayList, collection, customizeJsonParser, true));
+            ((java.util.Collection) collection).add(parseValue(field, type, arrayList, collection, customizeJsonParser, true));
             startParsingObjectOrArray = nextToken();
         }
     }

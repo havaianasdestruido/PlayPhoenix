@@ -78,7 +78,7 @@ public abstract class MediationServerParameters {
             }
         }
         StringBuilder sb3 = new StringBuilder();
-        for (Field field3 : hashMap.values()) {
+        for (Field field3 : (java.lang.Iterable<Field>) (hashMap.values())) {
             if (((Parameter) field3.getAnnotation(Parameter.class)).required()) {
                 String valueOf = String.valueOf(((Parameter) field3.getAnnotation(Parameter.class)).name());
                 zzqa.w(valueOf.length() != 0 ? "Required server option missing: ".concat(valueOf) : new String("Required server option missing: "));

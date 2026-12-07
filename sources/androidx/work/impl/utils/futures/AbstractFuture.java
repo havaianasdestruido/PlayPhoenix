@@ -289,7 +289,7 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         if (obj == NULL) {
             return null;
         }
-        return obj;
+        return (V) obj;
     }
 
     @Override // java.util.concurrent.Future
@@ -429,9 +429,9 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
                 if (cancellation.wasInterrupted) {
                     return cancellation.cause != null ? new Cancellation(false, cancellation.cause) : Cancellation.CAUSELESS_CANCELLED;
                 }
-                return obj;
+                return (V) obj;
             }
-            return obj;
+            return (V) obj;
         }
         boolean isCancelled = listenableFuture.isCancelled();
         if ((!GENERATE_CANCELLATION_CAUSES) & isCancelled) {

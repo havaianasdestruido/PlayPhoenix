@@ -93,7 +93,7 @@ public final class ConfigurationContentLoader implements FlagLoader {
 
                     /* JADX INFO: Access modifiers changed from: package-private */
                     {
-                        this.arg$1 = this;
+                        this.arg$1 = ConfigurationContentLoader.this;
                     }
 
                     @Override // com.google.android.libraries.phenotype.client.FlagLoader.BinderAwareFunction

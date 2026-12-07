@@ -68,7 +68,7 @@ public class AwarenessReader {
             hashMap.put(contextDataFilter, ContextManager.getCurrentContext(this.mGoogleApiClient, contextDataFilter));
         }
         ArrayList arrayList = new ArrayList();
-        for (ContextDataFilter contextDataFilter2 : hashMap.keySet()) {
+        for (ContextDataFilter contextDataFilter2 : (java.lang.Iterable<ContextDataFilter>) (hashMap.keySet())) {
             CurrentContextResult currentContextResult = (CurrentContextResult) ((PendingResult) hashMap.get(contextDataFilter2)).await(timeOutMillis, TimeUnit.MILLISECONDS);
             if (!currentContextResult.getStatus().isSuccess()) {
                 String valueOf = String.valueOf(currentContextResult.getStatus());

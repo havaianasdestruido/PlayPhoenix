@@ -1505,7 +1505,7 @@ public interface zzag {
                     byte[][] bArr = this.zzcz;
                     int length = bArr == null ? 0 : bArr.length;
                     int i = zzb + length;
-                    byte[][] bArr2 = new byte[i];
+                    byte[][] bArr2 = new byte[i][];
                     if (length != 0) {
                         System.arraycopy(this.zzcz, 0, bArr2, 0, length);
                     }

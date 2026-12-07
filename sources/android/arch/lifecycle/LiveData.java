@@ -34,7 +34,7 @@ public abstract class LiveData<T> {
                     obj = LiveData.this.mPendingData;
                     LiveData.this.mPendingData = LiveData.NOT_SET;
                 }
-                LiveData.this.setValue(obj);
+                LiveData.this.setValue((T) obj);
             }
         };
         this.mData = t;
@@ -55,7 +55,7 @@ public abstract class LiveData<T> {
                     obj = LiveData.this.mPendingData;
                     LiveData.this.mPendingData = LiveData.NOT_SET;
                 }
-                LiveData.this.setValue(obj);
+                LiveData.this.setValue((T) obj);
             }
         };
         this.mData = NOT_SET;
@@ -76,7 +76,7 @@ public abstract class LiveData<T> {
             return;
         }
         observerWrapper.mLastVersion = i2;
-        observerWrapper.mObserver.onChanged((Object) this.mData);
+        ((Observer) observerWrapper.mObserver).onChanged(this.mData);
     }
 
     void dispatchingValue(LiveData<T>.ObserverWrapper observerWrapper) {

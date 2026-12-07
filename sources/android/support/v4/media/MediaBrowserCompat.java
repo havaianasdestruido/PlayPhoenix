@@ -962,6 +962,7 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class ItemReceiver extends ResultReceiver {
+        ItemReceiver(android.os.Parcel in) { super(in); }
         private final ItemCallback mCallback;
         private final String mMediaId;
 
@@ -985,6 +986,7 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class SearchResultReceiver extends ResultReceiver {
+        SearchResultReceiver(android.os.Parcel in) { super(in); }
         private final SearchCallback mCallback;
         private final Bundle mExtras;
         private final String mQuery;
@@ -1013,6 +1015,7 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class CustomActionResultReceiver extends ResultReceiver {
+        CustomActionResultReceiver(android.os.Parcel in) { super(in); }
         private final String mAction;
         private final CustomActionCallback mCallback;
         private final Bundle mExtras;

@@ -24,7 +24,7 @@ final class ExoPlayerImpl implements ExoPlayer {
         this.playWhenReady = false;
         this.playbackState = 1;
         this.listeners = new CopyOnWriteArraySet<>();
-        this.trackFormats = new MediaFormat[rendererCount];
+        this.trackFormats = new MediaFormat[rendererCount][];
         this.selectedTrackIndices = new int[rendererCount];
         this.eventHandler = new Handler() { // from class: com.google.android.exoplayer.ExoPlayerImpl.1
             @Override // android.os.Handler

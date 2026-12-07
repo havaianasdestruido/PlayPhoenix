@@ -66,7 +66,7 @@ public final class Cast {
             }
 
             public PendingResult<ApplicationConnectionResult> joinApplication(GoogleApiClient googleApiClient, final String str, final String str2, final JoinOptions joinOptions) {
-                return googleApiClient.zzb(new zza(googleApiClient) { // from class: com.google.android.gms.cast.Cast.CastApi.zza.5
+                return googleApiClient.zzb(new Cast.zza(googleApiClient) { // from class: com.google.android.gms.cast.Cast.CastApi.zza.5
                     @Override // com.google.android.gms.cast.Cast.zza, com.google.android.gms.internal.zzyr.zza
                     public void zza(zzwx zzwxVar) throws RemoteException {
                         try {
@@ -80,7 +80,7 @@ public final class Cast {
 
             @Override // com.google.android.gms.cast.Cast.CastApi
             public PendingResult<ApplicationConnectionResult> launchApplication(GoogleApiClient googleApiClient, final String str) {
-                return googleApiClient.zzb(new zza(googleApiClient) { // from class: com.google.android.gms.cast.Cast.CastApi.zza.3
+                return googleApiClient.zzb(new Cast.zza(googleApiClient) { // from class: com.google.android.gms.cast.Cast.CastApi.zza.3
                     @Override // com.google.android.gms.cast.Cast.zza, com.google.android.gms.internal.zzyr.zza
                     public void zza(zzwx zzwxVar) throws RemoteException {
                         try {

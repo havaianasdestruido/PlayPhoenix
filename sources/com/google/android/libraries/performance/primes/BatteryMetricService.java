@@ -120,7 +120,7 @@ public final class BatteryMetricService extends AbstractMetricService implements
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BatteryMetricService.this;
                 this.arg$2 = sampleInfo;
                 this.arg$3 = customEventName;
                 this.arg$4 = isEventNameConstant;

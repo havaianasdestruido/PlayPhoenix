@@ -68,7 +68,7 @@ public class zzpq {
                 @Override // java.lang.Runnable
                 public void run() {
                     try {
-                        zzb.this.zzaF.zzb(zza.get());
+                        zzb.this.zzaF.zzb((T) zza.get());
                     } catch (Exception e) {
                         zzpf.e("Error occured while dispatching http response in getter.", e);
                         com.google.android.gms.ads.internal.zzw.zzdb().zza(e, "HttpGetter.deliverResponse.1");

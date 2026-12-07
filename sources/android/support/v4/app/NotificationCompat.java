@@ -2,7 +2,6 @@ package android.support.v4.app;
 
 import android.app.Notification;
 import android.app.PendingIntent;
-import android.app.RemoteInput;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Resources;
@@ -1958,7 +1957,7 @@ public class NotificationCompat {
                 builder.setAllowGeneratedReplies(action.getAllowGeneratedReplies());
             }
             builder.addExtras(bundle);
-            RemoteInput[] remoteInputs = action.getRemoteInputs();
+            android.app.RemoteInput[] remoteInputs = action.getRemoteInputs();
             if (remoteInputs != null) {
                 for (android.app.RemoteInput remoteInput : RemoteInput.fromCompat(remoteInputs)) {
                     builder.addRemoteInput(remoteInput);

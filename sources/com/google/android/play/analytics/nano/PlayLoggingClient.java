@@ -1549,7 +1549,7 @@ public abstract class PlayLoggingClient {
                         byte[][] bArr = this.serializedLogEvents;
                         int length2 = bArr == null ? 0 : bArr.length;
                         int i2 = repeatedFieldArrayLength2 + length2;
-                        byte[][] bArr2 = new byte[i2];
+                        byte[][] bArr2 = new byte[i2][];
                         if (length2 != 0) {
                             System.arraycopy(this.serializedLogEvents, 0, bArr2, 0, length2);
                         }

@@ -2082,7 +2082,7 @@ public class MediaSessionCompat {
                 }
             }
 
-            private void onMediaButtonEvent(KeyEvent keyEvent, Callback callback) {
+            private void onMediaButtonEvent(KeyEvent keyEvent, MediaSessionCompat.Callback callback) {
                 if (keyEvent == null || keyEvent.getAction() != 0) {
                     return;
                 }

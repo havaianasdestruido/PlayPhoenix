@@ -1188,7 +1188,7 @@ public class MusicSettingsActivity extends AppCompatPreferenceActivity implement
 
                     /* JADX INFO: Access modifiers changed from: package-private */
                     {
-                        this.arg$1 = this;
+                        this.arg$1 = MusicSettingsActivity.this;
                     }
 
                     @Override // com.google.android.music.settings.RecommendationHistoryManager.OnDeleteHistoryResult

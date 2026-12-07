@@ -136,7 +136,7 @@ public class MusicPlayHeaderListLayout extends PlayHeaderListLayout {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MusicPlayHeaderListLayout.this;
             }
 
             @Override // android.view.View.OnClickListener

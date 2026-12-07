@@ -166,10 +166,10 @@ public class Dominators<Node> {
                 link.srcS.maxReachableId = j3 - j2;
                 this.progress.advance();
             } else {
-                NodeS nodeS2 = (NodeS) this.graph.getDominatorsComputationState(link.dst);
+                NodeS nodeS2 = (NodeS) this.graph.getDominatorsComputationState((Node) link.dst);
                 if (nodeS2 == null) {
                     NodeS nodeS3 = new NodeS();
-                    this.graph.setDominatorsComputationState(link.dst, nodeS3);
+                    this.graph.setDominatorsComputationState((Node) link.dst, nodeS3);
                     nodeS3.node = link.dst;
                     long j4 = j3 + j2;
                     nodeS3.id = j3;
@@ -180,7 +180,7 @@ public class Dominators<Node> {
                     nodeS3.oldDomS = link.srcS;
                     nodeS3.depth = link.srcS.depth + j2;
                     arrayDeque2.push(new Link(nodeS3));
-                    for (Node node2 : this.graph.getReferencesForDominators(link.dst)) {
+                    for (Node node2 : this.graph.getReferencesForDominators((Node) link.dst)) {
                         arrayDeque2.push(new Link(nodeS3, node2));
                     }
                     j3 = j4;
@@ -269,10 +269,10 @@ public class Dominators<Node> {
         arrayDeque.add(nodeS);
         while (!arrayDeque.isEmpty()) {
             NodeS nodeS9 = (NodeS) arrayDeque.poll();
-            this.graph.setDominatorsComputationState(nodeS9.node, null);
+            this.graph.setDominatorsComputationState((Node) nodeS9.node, null);
             for (int i4 = 0; i4 < nodeS9.dominated.size; i4++) {
                 NodeS nodeS10 = nodeS9.dominated.nodes[i4];
-                this.graph.setDominator(nodeS10.node, nodeS9.node);
+                this.graph.setDominator((Node) nodeS10.node, (Node) nodeS9.node);
                 arrayDeque.add(nodeS10);
             }
         }

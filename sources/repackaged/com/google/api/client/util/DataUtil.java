@@ -71,7 +71,7 @@ public class DataUtil {
             }
         } else {
             Map map = (Map) dest;
-            for (Map.Entry entry : ((Map) src).entrySet()) {
+            for (Map.Entry entry : (java.lang.Iterable<Map.Entry>) (((Map) src).entrySet())) {
                 map.put((String) entry.getKey(), clone(entry.getValue()));
             }
         }

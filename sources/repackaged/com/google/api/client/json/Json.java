@@ -114,7 +114,7 @@ public class Json {
         while (true) {
             JsonToken nextToken = parser.nextToken();
             if (nextToken != JsonToken.END_ARRAY) {
-                destinationCollection.add((Object) parseValue(parser, nextToken, null, destinationItemClass, destinationCollection, customizeParser));
+                ((java.util.Collection) destinationCollection).add(parseValue(parser, nextToken, null, destinationItemClass, destinationCollection, customizeParser));
             } else {
                 return;
             }

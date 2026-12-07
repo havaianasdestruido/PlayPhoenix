@@ -143,7 +143,7 @@ public class IndexableCreator {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = IndexableCreator.this;
                 this.arg$2 = result;
                 this.arg$3 = localId;
             }
@@ -176,7 +176,7 @@ public class IndexableCreator {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = IndexableCreator.this;
                 this.arg$2 = result;
                 this.arg$3 = localId;
             }

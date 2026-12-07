@@ -17,7 +17,7 @@ public class IndexTimer {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = IndexTimer.this;
             }
 
             @Override // android.os.Handler.Callback

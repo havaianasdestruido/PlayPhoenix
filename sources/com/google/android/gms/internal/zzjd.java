@@ -188,8 +188,8 @@ public class zzjd {
             this.zzJB = zzpoVar;
         }
 
-        public zzc zzgY() {
-            final zzc zzcVar = new zzc(this);
+        public zzjd.zzc zzgY() {
+            final zzjd.zzc zzcVar = new zzjd.zzc(this);
             synchronized (this.zzrU) {
                 zza(new zzqk.zzc<zzja>() { // from class: com.google.android.gms.internal.zzjd.zzd.1
                     @Override // com.google.android.gms.internal.zzqk.zzc
@@ -343,7 +343,7 @@ public class zzjd {
         return zza2;
     }
 
-    public zzc zzc(zzaw zzawVar) {
+    public zzjd.zzc zzc(zzaw zzawVar) {
         synchronized (this.zzrU) {
             if (this.zzJC != null && this.zzJC.getStatus() != -1) {
                 if (this.zzJD == 0) {
@@ -365,7 +365,7 @@ public class zzjd {
         }
     }
 
-    public zzc zzgX() {
+    public zzjd.zzc zzgX() {
         return zzc((zzaw) null);
     }
 }

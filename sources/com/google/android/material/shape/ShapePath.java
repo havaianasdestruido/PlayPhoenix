@@ -93,7 +93,7 @@ public class ShapePath {
         return new ShadowCompatOperation(this) { // from class: com.google.android.material.shape.ShapePath.1
             @Override // com.google.android.material.shape.ShapePath.ShadowCompatOperation
             public void draw(Matrix matrix, ShadowRenderer shadowRenderer, int shadowElevation, Canvas canvas) {
-                for (ShadowCompatOperation shadowCompatOperation : arrayList) {
+                for (ShadowCompatOperation shadowCompatOperation : (java.lang.Iterable<ShadowCompatOperation>) (arrayList)) {
                     shadowCompatOperation.draw(transform, shadowRenderer, shadowElevation, canvas);
                 }
             }

@@ -215,7 +215,7 @@ public class DataLayer {
                 return null;
             }
             i++;
-            map2 = map2.get(str);
+            map2 = (Map<String, Object>) map2.get(str);
         }
         return map2;
     }

@@ -27,7 +27,7 @@ public abstract class PhenotypeFlag<T> {
     abstract T convertValue(Object o);
 
     /* synthetic */ PhenotypeFlag(Factory factory, String str, Object obj, AnonymousClass1 anonymousClass1) {
-        this(factory, str, obj);
+        this(factory, str, (T) obj);
     }
 
     public static void init(Context ctx) {

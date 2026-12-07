@@ -55,7 +55,7 @@ public class Data {
         T t = (T) NULL_CACHE.get(cls);
         if (t == null) {
             synchronized (NULL_CACHE) {
-                t = NULL_CACHE.get(cls);
+                t = (T) NULL_CACHE.get(cls);
                 if (t == null) {
                     int i = 0;
                     if (cls.isArray()) {
@@ -155,7 +155,7 @@ public class Data {
                 }
             } else {
                 Map map = (Map) obj2;
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                for (Map.Entry entry : (java.lang.Iterable<Map.Entry>) (((Map) obj).entrySet())) {
                     map.put(entry.getKey(), clone(entry.getValue()));
                 }
             }

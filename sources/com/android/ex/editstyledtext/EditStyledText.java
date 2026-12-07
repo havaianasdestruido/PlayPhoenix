@@ -1142,6 +1142,7 @@ public class EditStyledText extends EditText {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public static class SoftKeyReceiver extends ResultReceiver {
+        SoftKeyReceiver(android.os.Handler handler) { super(handler); }
         EditStyledText mEST;
         int mNewEnd;
         int mNewStart;

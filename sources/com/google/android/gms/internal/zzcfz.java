@@ -73,7 +73,6 @@ public abstract class zzcfz<M extends zzcfz<M>> extends zzcgg {
         return m;
     }
 
-    @Override // com.google.android.gms.internal.zzcgg
     public /* synthetic */ zzcgg zzand() throws CloneNotSupportedException {
         return (zzcfz) clone();
     }

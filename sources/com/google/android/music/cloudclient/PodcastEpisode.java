@@ -100,7 +100,7 @@ public class PodcastEpisode extends PodcastEpisodeJson {
     }
 
     /* loaded from: classes.dex */
-    private static class EpisodeProjection extends Projection<Fields> {
+    private static class EpisodeProjection extends Projection<EpisodeProjection.Fields> {
 
         /* loaded from: classes.dex */
         public enum Fields implements Projection.MappedField {

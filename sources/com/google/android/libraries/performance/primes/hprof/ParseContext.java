@@ -38,7 +38,7 @@ public final class ParseContext {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = ParseContext.this;
             }
 
             @Override // com.google.android.libraries.performance.primes.hprof.Hprofs.RootTagSizeMapper

@@ -23,7 +23,7 @@ public class DeleteRecommendationHistoryHelper {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = DeleteRecommendationHistoryHelper.this;
                 this.arg$2 = listener;
                 this.arg$3 = context;
             }
@@ -46,7 +46,7 @@ public class DeleteRecommendationHistoryHelper {
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = DeleteRecommendationHistoryHelper.this;
                     this.arg$2 = onDeleteHistoryResult;
                     this.arg$3 = context;
                 }

@@ -85,7 +85,7 @@ public final class PackageMetricService extends AbstractMetricService implements
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = PackageMetricService.this;
             }
 
             @Override // java.lang.Runnable

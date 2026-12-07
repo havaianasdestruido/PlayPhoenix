@@ -53,7 +53,7 @@ public class AddToPlaylistAction implements MusicUrlAction {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = AddToPlaylistAction.this;
                 this.arg$2 = input;
                 this.arg$3 = openMetajamItemInfo;
                 this.arg$4 = metajamLookupHelper;

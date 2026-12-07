@@ -49,6 +49,7 @@ public final class Compound {
             throw new IllegalArgumentException(sb.toString());
         }
         int i = typedValue.type;
+        int r2 = 0;
         if (i == 4) {
             float f = typedValue.getFloat();
             if (isSize && f < 0.0f) {
