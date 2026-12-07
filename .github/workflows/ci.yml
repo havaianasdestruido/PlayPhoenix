@@ -69,125 +69,8 @@ jobs:
       - name: Verify Gradle wrapper version
         run: ./gradlew --no-daemon --version
 
-      - name: Merge manifest & link Android resources (AAPT2)
-        run: |
-          set +e
-          ./gradlew --no-daemon :app:processDebugMainManifest :app:processDebugResources --stacktrace > /tmp/res.log 2>&1
-          rc=$?
-          cat /tmp/res.log
-          if [ "$rc" -ne 0 ]; then
-            python3 - <<'PY'
-          import pathlib
-          txt = pathlib.Path("/tmp/res.log").read_text(errors="replace")
-          lines = [l for l in txt.splitlines() if any(k in l for k in ("error:", "ERROR", "FAILURE:", "> ", "Caused by:", "at com.android.aapt"))]
-          chunk = "\n".join(lines[:140]) or "\n".join(txt.splitlines()[-80:])
-          for i in range(0, min(len(chunk), 16000), 2000):
-              part = chunk[i:i+2000].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::error title=res_diag_{i//2000}::{part}")
-          PY
-          fi
-          exit "$rc"
-
       - name: Assemble debug APK
-        run: |
-          set +e
-          ./gradlew --no-daemon :app:assembleDebug -PmaxJavacErrs=50000 --stacktrace > /tmp/build.log 2>&1
-          rc=$?
-          tail -n 60 /tmp/build.log
-          if [ "$rc" -ne 0 ]; then
-            python3 - <<'PY'
-          import pathlib
-          from collections import Counter
-          lines = pathlib.Path("/tmp/build.log").read_text(errors="replace").splitlines()
-          compact = []
-          buckets = Counter()
-          files = Counter()
-          for i, l in enumerate(lines):
-              if ": error:" not in l:
-                  continue
-              left, msg = l.split(": error:", 1)
-              msg = msg.strip()
-              rel = left.split("/sources/", 1)[1] if "/sources/" in left else left.split("/")[-1]
-              fpath, lno = (rel.split(":", 1) + [""])[:2]
-              files[fpath] += 1
-              parts = fpath.split("/")
-              b = "/".join(parts[:4]) if fpath.startswith("com/google/android/") else "/".join(parts[:3 if fpath.startswith(("com/google/","android/")) else 2])
-              buckets[b] += 1
-              extra = ""
-              if "cannot find symbol" in msg:
-                  for j in range(i+1, min(i+5, len(lines))):
-                      if "symbol:" in lines[j]:
-                          extra = " [" + lines[j].strip().replace("symbol:", "").strip() + "]"
-                          break
-              elif "cannot be applied to given types" in msg or "no suitable" in msg:
-                  for j in range(i+1, min(i+5, len(lines))):
-                      if "required:" in lines[j] or "found:" in lines[j]:
-                          extra += " |" + lines[j].strip()[:40]
-              short_f = fpath.replace("com/google/android/", "cga/").replace("com/google/", "cg/").replace("android/support/", "as/")
-              compact.append(f"{short_f}:{lno} {msg[:72]}{extra[:48]}")
-          if compact:
-              hdr = [f"TOTAL={len(compact)} FILES={len(files)} | " + " ".join(f"{b}={c}" for b, c in buckets.most_common(12))]
-              all_txt = "\n".join(hdr + compact)
-          else:
-              err_lines = [l for l in lines if any(k in l for k in ("FAILURE:", "> ", "Caused by:", "ERROR:", "Exception", "Duplicate class"))]
-              all_txt = "TOTAL=0 (non-javac failure)\n" + "\n".join((err_lines[:120] or lines[-120:]))
-          pathlib.Path("/tmp/errs_compact.txt").write_text(all_txt)
-          print(f"Wrote /tmp/errs_compact.txt ({len(all_txt)} bytes, {len(compact)} errors)")
-          chunk = all_txt[0:32000]
-          for k in range(0, len(chunk), 4000):
-              p = chunk[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
-              print(f"::error title=ed_0_{k//4000}::{p}")
-          PY
-          fi
-          exit "$rc"
-
-      - name: Dump remaining javac errors (slice 1)
-        if: failure()
-        run: |
-          [ -f /tmp/errs_compact.txt ] || exit 0
-          python3 -c '
-          import pathlib
-          t = pathlib.Path("/tmp/errs_compact.txt").read_text()[32000:64000]
-          for k in range(0, len(t), 4000):
-              p = t[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
-              print(f"::error title=ed_1_{k//4000}::{p}")
-          '
-
-      - name: Dump remaining javac errors (slice 2)
-        if: failure()
-        run: |
-          [ -f /tmp/errs_compact.txt ] || exit 0
-          python3 -c '
-          import pathlib
-          t = pathlib.Path("/tmp/errs_compact.txt").read_text()[64000:96000]
-          for k in range(0, len(t), 4000):
-              p = t[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
-              print(f"::error title=ed_2_{k//4000}::{p}")
-          '
-
-      - name: Dump remaining javac errors (slice 3)
-        if: failure()
-        run: |
-          [ -f /tmp/errs_compact.txt ] || exit 0
-          python3 -c '
-          import pathlib
-          t = pathlib.Path("/tmp/errs_compact.txt").read_text()[96000:128000]
-          for k in range(0, len(t), 4000):
-              p = t[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
-              print(f"::error title=ed_3_{k//4000}::{p}")
-          '
-
-      - name: Dump remaining javac errors (slice 4)
-        if: failure()
-        run: |
-          [ -f /tmp/errs_compact.txt ] || exit 0
-          python3 -c '
-          import pathlib
-          t = pathlib.Path("/tmp/errs_compact.txt").read_text()[128000:160000]
-          for k in range(0, len(t), 4000):
-              p = t[k:k+4000].replace("%","%25").replace("\r","%0D").replace("\n","%0A")
-              print(f"::error title=ed_4_{k//4000}::{p}")
-          '
+        run: ./gradlew --no-daemon :app:assembleDebug --stacktrace
 
       - name: Run JVM unit tests
         run: ./gradlew --no-daemon :app:testDebugUnitTest --stacktrace
@@ -195,10 +78,58 @@ jobs:
       - name: Inspect built debug APK
         if: success()
         run: |
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
           AAPT2="${ANDROID_HOME}/build-tools/${BUILD_TOOLS}/aapt2"
-          "${AAPT2}" dump badging app/build/outputs/apk/debug/app-debug.apk | head -n 40
-          ! unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -q 'google\.jks'
+          ls -lh "${APK}"
+          BADGING="$("${AAPT2}" dump badging "${APK}")"
+          echo "${BADGING}" | head -n 40
+          BADGING_TEXT="${BADGING}" python3 - <<'PY'
+          import os, pathlib, re, zipfile, xml.etree.ElementTree as ET
+          apk = pathlib.Path("app/build/outputs/apk/debug/app-debug.apk")
+          badging = os.environ["BADGING_TEXT"]
+          pkg_line = next((l for l in badging.splitlines() if l.startswith("package:")), "")
+          sdk_line = next((l for l in badging.splitlines() if l.startswith("sdkVersion:")), "")
+          tsdk_line = next((l for l in badging.splitlines() if l.startswith("targetSdkVersion:")), "")
+          launch_line = next((l for l in badging.splitlines() if l.startswith("launchable-activity:")), "")
+          with zipfile.ZipFile(apk) as z:
+              names = z.namelist()
+              dex = sorted((n, z.getinfo(n).file_size) for n in names if n.endswith(".dex"))
+              res_cnt = sum(1 for n in names if n.startswith("res/"))
+              asset_cnt = sum(1 for n in names if n.startswith("assets/"))
+              assert not any("google.jks" in n for n in names), "Legacy google.jks leaked into APK"
+              assert "META-INF/CERT.RSA" not in names and "META-INF/CERT.SF" not in names, "Legacy Google v1 signature leaked into APK"
+              assert "build-data.properties" not in names, "Legacy build-data.properties leaked into APK"
+              assert "META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader" in names, "Missing protobuf GeneratedExtensionRegistryLoader SPI"
+          tests = failures = errors = skipped = 0
+          for xf in sorted(pathlib.Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")):
+              root = ET.parse(xf).getroot()
+              tests += int(root.attrib.get("tests", 0))
+              failures += int(root.attrib.get("failures", 0))
+              errors += int(root.attrib.get("errors", 0))
+              skipped += int(root.attrib.get("skipped", 0))
+          dex_str = ", ".join(f"{n} ({s:,} B)" for n, s in dex)
+          summary = (
+              f"size={apk.stat().st_size:,} B | entries={len(names)} | res={res_cnt} | assets={asset_cnt} | "
+              f"dex={len(dex)} [{dex_str}] | {pkg_line} | {sdk_line} {tsdk_line} | {launch_line} | "
+              f"unitTests={tests} (failures={failures}, errors={errors}, skipped={skipped})"
+          )
+          print(summary)
+          print(f"::notice title=apk_summary::{summary}")
+          step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if step_summary:
+              with open(step_summary, "a", encoding="utf-8") as fh:
+                  fh.write(
+                      "## Debug APK Summary\n\n"
+                      f"- **File:** `{apk}` (`{apk.stat().st_size:,}` bytes)\n"
+                      f"- **Package:** `{pkg_line}`\n"
+                      f"- **SDK:** `{sdk_line}` / `{tsdk_line}`\n"
+                      f"- **Launchable activity:** `{launch_line}`\n"
+                      f"- **ZIP entries:** `{len(names)}` (`res/`: `{res_cnt}`, `assets/`: `{asset_cnt}`)\n"
+                      f"- **DEX files ({len(dex)}):** {dex_str}\n"
+                      f"- **JVM unit tests:** `{tests}` total (`{failures}` failed, `{errors}` errors, `{skipped}` skipped)\n"
+                  )
+          PY
 
       - name: Upload debug APK artifact
         if: success()
