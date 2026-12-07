@@ -29,13 +29,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Verify preinstalled Android SDK packages
-        run: |
-          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          echo "Android SDK: ${sdk_root}"
-          test -d "${sdk_root}/platforms/android-29"
-          test -d "${sdk_root}/build-tools/34.0.0"
-          test -x "${sdk_root}/platform-tools/adb"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-29 build-tools;34.0.0 platform-tools'
 
       - name: Verify baseline and Phase 01 resource materialization
         run: |
