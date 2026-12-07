@@ -304,23 +304,21 @@ public abstract class AbstractSyncAdapter extends LoggingThreadedSyncAdapter {
                     if (i > 500) {
                         break;
                     }
-                    try {
-                        if (this.mUseVerboseLogging) {
-                            String str = this.mTag;
-                            StringBuilder sb = new StringBuilder(27);
-                            sb.append("Downstream loop ");
-                            sb.append(i);
-                            Log.v(str, sb.toString());
-                        }
-                        if (!fetchDataFromServer(account, downstreamFetchQueue, protocolState)) {
-                            break;
-                        } else if (hasFutureTaskReportedAnError(future2)) {
-                            Log.w(this.mTag, "Bailing on downstream reader thread due to an error.");
-                            break;
-                        } else if (hasFutureTaskReportedAnError(future)) {
-                            Log.w(this.mTag, "Bailing on downstream merger thread due to an error.");
-                            break;
-                        }
+                    if (this.mUseVerboseLogging) {
+                        String str = this.mTag;
+                        StringBuilder sb = new StringBuilder(27);
+                        sb.append("Downstream loop ");
+                        sb.append(i);
+                        Log.v(str, sb.toString());
+                    }
+                    if (!fetchDataFromServer(account, downstreamFetchQueue, protocolState)) {
+                        break;
+                    } else if (hasFutureTaskReportedAnError(future2)) {
+                        Log.w(this.mTag, "Bailing on downstream reader thread due to an error.");
+                        break;
+                    } else if (hasFutureTaskReportedAnError(future)) {
+                        Log.w(this.mTag, "Bailing on downstream merger thread due to an error.");
+                        break;
                     }
                 }
                 if (i > 500) {

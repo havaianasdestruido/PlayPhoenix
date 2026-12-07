@@ -144,9 +144,8 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r1v4, types: [java.io.Closeable] */
     /* JADX WARN: Type inference failed for: r1v8 */
     private Result retrieveMetajamAlbumResultFromServer(final String metajamId) {
-        ColumnIndexableCursor columnIndexableCursor;
-        ?? r1 = AlbumContract.getAudioInNautilusAlbumCount(this.mContext, metajamId, false) > 0 ? 1 : 0;
-        if (r1 == 0) {
+        ColumnIndexableCursor columnIndexableCursor = null;
+        if (AlbumContract.getAudioInNautilusAlbumCount(this.mContext, metajamId, false) <= 0) {
             this.mOpenMetajamItemCallback.onAlbumError();
             return null;
         }
@@ -156,9 +155,7 @@ public class MetajamLookupHelper {
             } catch (MusicUtils.QueryException e) {
                 columnIndexableCursor = null;
             } catch (Throwable th) {
-                th = th;
-                r1 = 0;
-                IOUtils.safeClose(r1);
+                IOUtils.safeClose(columnIndexableCursor);
                 throw th;
             }
             try {
@@ -178,9 +175,8 @@ public class MetajamLookupHelper {
                 return null;
             }
         } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(r1);
-            throw th;
+            IOUtils.safeClose(columnIndexableCursor);
+            throw th2;
         }
     }
 
@@ -191,10 +187,9 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r1v3 */
     /* JADX WARN: Type inference failed for: r1v5, types: [java.io.Closeable] */
     private Result retrieveMetajamArtistResultFromServer(final String metajamId) {
-        ColumnIndexableCursor columnIndexableCursor;
-        ?? r1 = 0;
-        r1 = (ArtistContract.getTopSongsCountByArtist(this.mContext, metajamId, false) > 0 || ArtistContract.getAlbumsByNautilusArtistCount(this.mContext, metajamId, false) > 0) ? 1 : 1;
-        if (r1 == 0) {
+        ColumnIndexableCursor columnIndexableCursor = null;
+        boolean hasArtistContent = ArtistContract.getTopSongsCountByArtist(this.mContext, metajamId, false) > 0 || ArtistContract.getAlbumsByNautilusArtistCount(this.mContext, metajamId, false) > 0;
+        if (!hasArtistContent) {
             this.mOpenMetajamItemCallback.onArtistError();
             return null;
         }
@@ -204,9 +199,7 @@ public class MetajamLookupHelper {
             } catch (MusicUtils.QueryException e) {
                 columnIndexableCursor = null;
             } catch (Throwable th) {
-                th = th;
-                r1 = 0;
-                IOUtils.safeClose(r1);
+                IOUtils.safeClose(columnIndexableCursor);
                 throw th;
             }
             try {
@@ -226,9 +219,8 @@ public class MetajamLookupHelper {
                 return null;
             }
         } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(r1);
-            throw th;
+            IOUtils.safeClose(columnIndexableCursor);
+            throw th2;
         }
     }
 
@@ -292,8 +284,8 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r0v2 */
     /* JADX WARN: Type inference failed for: r0v4, types: [java.io.Closeable] */
     private Result retrieveMetajamStationResultFromServer(final OpenMetajamItemInfo openMetajamItemInfo) {
-        ColumnIndexableCursor columnIndexableCursor;
-        ?? typeFromMetajamId = MusicContent.RadioStations.getTypeFromMetajamId(openMetajamItemInfo.getItemId());
+        ColumnIndexableCursor columnIndexableCursor = null;
+        MixDescriptor.Type typeFromMetajamId = MusicContent.RadioStations.getTypeFromMetajamId(openMetajamItemInfo.getItemId());
         if (typeFromMetajamId != MixDescriptor.Type.CURATED_SEED) {
             return retrieveMetajamStationResult(openMetajamItemInfo);
         }
@@ -303,9 +295,7 @@ public class MetajamLookupHelper {
             } catch (MusicUtils.QueryException e) {
                 columnIndexableCursor = null;
             } catch (Throwable th) {
-                th = th;
-                typeFromMetajamId = 0;
-                IOUtils.safeClose(typeFromMetajamId);
+                IOUtils.safeClose(columnIndexableCursor);
                 throw th;
             }
             try {
@@ -332,9 +322,8 @@ public class MetajamLookupHelper {
                 return null;
             }
         } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(typeFromMetajamId);
-            throw th;
+            IOUtils.safeClose(columnIndexableCursor);
+            throw th2;
         }
     }
 
@@ -400,9 +389,8 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r0v2 */
     /* JADX WARN: Type inference failed for: r0v4, types: [java.io.Closeable] */
     private Result retrieveMetajamStationResult(final OpenMetajamItemInfo openMetajamItemInfo) {
-        ColumnIndexableCursor columnIndexableCursor;
-        ?? isNautilusOrWoodstockUser = this.mMusicPreferences.isNautilusOrWoodstockUser();
-        if (isNautilusOrWoodstockUser == 0) {
+        ColumnIndexableCursor columnIndexableCursor = null;
+        if (!this.mMusicPreferences.isNautilusOrWoodstockUser()) {
             this.mOpenMetajamItemCallback.onStationError();
             return null;
         }
@@ -412,9 +400,7 @@ public class MetajamLookupHelper {
             } catch (MusicUtils.QueryException e) {
                 columnIndexableCursor = null;
             } catch (Throwable th) {
-                th = th;
-                isNautilusOrWoodstockUser = 0;
-                IOUtils.safeClose(isNautilusOrWoodstockUser);
+                IOUtils.safeClose(columnIndexableCursor);
                 throw th;
             }
             try {
@@ -432,9 +418,8 @@ public class MetajamLookupHelper {
                 return null;
             }
         } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(isNautilusOrWoodstockUser);
-            throw th;
+            IOUtils.safeClose(columnIndexableCursor);
+            throw th2;
         }
     }
 

@@ -66,7 +66,7 @@ jobs:
         run: |
           set -o pipefail
           LOG="/tmp/gradle-build.log"
-          if ! ./gradlew --no-daemon --console=plain :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "${LOG}"; then
+          if ! ./gradlew --no-daemon --console=plain -PjavacMaxErrs=5000 :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "${LOG}"; then
             python3 - "${LOG}" <<'PY'
           import collections, re, sys
           from pathlib import Path
@@ -83,8 +83,11 @@ jobs:
           errs = [l for l in lines if ': error:' in l or 'ERROR:' in l]
           if errs:
               cats = collections.Counter(re.sub(r'^.*?: error:\s*', '', e) for e in errs)
-              emit('error', f'Total error lines: {len(errs)} (top categories)',
+              files = collections.Counter(re.sub(r'^.*?/PlayPhoenix/', '', e.split(':', 1)[0]) for e in errs)
+              emit('error', f'Total error lines: {len(errs)} across {len(files)} files (top categories)',
                    '\n'.join(f'{c:4d}  {k}' for k, c in cats.most_common(35)))
+              emit('error', f'Top error files ({len(files)} total)',
+                   '\n'.join(f'{c:4d}  {k}' for k, c in files.most_common(45)))
               for chunk_i in range(0, min(len(errs), 150), 30):
                   emit('error', f'Errors {chunk_i+1}-{chunk_i+30}', '\n'.join(errs[chunk_i:chunk_i+30]))
           else:

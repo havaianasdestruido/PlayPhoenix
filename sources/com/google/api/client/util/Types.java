@@ -2,6 +2,7 @@ package com.google.api.client.util;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;
+import java.lang.reflect.GenericDeclaration;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -128,7 +129,7 @@ public class Types {
     /* JADX WARN: Type inference failed for: r0v0, types: [java.lang.reflect.GenericDeclaration] */
     public static Type resolveTypeVariable(List<Type> list, TypeVariable<?> typeVariable) {
         Type resolveTypeVariable;
-        ?? genericDeclaration = typeVariable.getGenericDeclaration();
+        GenericDeclaration genericDeclaration = typeVariable.getGenericDeclaration();
         if (genericDeclaration instanceof Class) {
             Class cls = (Class) genericDeclaration;
             int size = list.size();
