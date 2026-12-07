@@ -103,6 +103,10 @@ def syncDecodedResources = tasks.register("syncDecodedResources", Sync) {
         // Phase 00 public-only symbols (139 standalone IDs + nowplaying_art_page alias)
         // are materialized in app/src/main/res/ before excluding values/public.xml.
         exclude "values/public.xml"
+        // AGP folds implicit API 17 into values-ldrtl; both files are losslessly
+        // merged into app/src/main/res/values-ldrtl-v17/styles.xml (all 29 styles kept).
+        exclude "values-ldrtl/styles.xml"
+        exclude "values-ldrtl-v17/styles.xml"
     }
     into(decodedResDir)
 }
