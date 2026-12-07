@@ -314,7 +314,7 @@ public class SelectAccountTask {
                     return null;
                 }
             }
-            return cloudClient.getOffersForAccount(account, SelectAccountTask.this.mSignupNavigationContext.getNavigationOrigin());
+            try { return cloudClient.getOffersForAccount(account, SelectAccountTask.this.mSignupNavigationContext.getNavigationOrigin()); } catch (Exception e_ex) { Log.e("SelectAccountTask", "getOffersFailed", e_ex); return null; }
         }
 
         private void pickBestAccountFromEntitlements(final Account[] accounts, final EntitlementStatusJson[] allEntitlements) {

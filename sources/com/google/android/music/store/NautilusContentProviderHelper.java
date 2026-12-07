@@ -396,7 +396,6 @@ public class NautilusContentProviderHelper {
                         insertTracks = insertTracks(context, store, newArrayList, parseBoolean);
                         break;
                     }
-                    break;
                 default:
                     insertTracks = null;
                     break;

@@ -259,7 +259,6 @@ public class DiffUtil {
                             return true;
                         }
                     }
-                    continue;
                 }
                 i4 = snake.x;
                 i2 = snake.y;

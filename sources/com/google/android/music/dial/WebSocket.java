@@ -821,11 +821,11 @@ public class WebSocket {
     }
 
     private synchronized boolean sslEngineCanRead() {
-        boolean z;
+        boolean z = false;
         if (!this.mSSLEngine.isInboundDone()) {
             z = this.mSSLEngine.isOutboundDone() ? false : true;
         }
-       return z = null;
+       return z;
     }
 
     private synchronized void handleSSLRead() throws IOException {
@@ -905,11 +905,11 @@ public class WebSocket {
     }
 
     private synchronized boolean sslEngineCanWrite() {
-        boolean z;
+        boolean z = false;
         if (!this.mSSLEngine.isOutboundDone()) {
             z = this.mSSLEngine.isInboundDone() ? false : true;
         }
-       return z = null;
+       return z;
     }
 
     private synchronized void handleSSLWrite() throws IOException {
@@ -997,7 +997,7 @@ public class WebSocket {
     }
 
     public synchronized boolean isConnecting() {
-        boolean z;
+        boolean z = false;
         z = true;
         if (this.mState != 1) {
             if (this.mState != 2) {

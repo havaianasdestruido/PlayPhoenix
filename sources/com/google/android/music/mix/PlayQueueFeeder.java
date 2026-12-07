@@ -669,6 +669,7 @@ public class PlayQueueFeeder extends LoggableHandler {
             /* JADX unused: e = e3; */
             pair = pair2;
         }
+        return pair;
     }
 
     /* JADX INFO: Access modifiers changed from: private */

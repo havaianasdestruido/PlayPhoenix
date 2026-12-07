@@ -138,7 +138,7 @@ public class UrlRules {
                     if (Log.isLoggable("UrlRules", 2)) {
                         Log.v("UrlRules", "  Rule " + substring + ": " + value);
                     }
-                    arrayList.add(new Rule(substring, value));
+                    try { arrayList.add(new Rule(substring, value)); } catch (RuleFormatException e) { Log.e("UrlRules", "Invalid rule from Gservices", e); }
                 }
             }
             sCachedRules = new UrlRules((Rule[]) arrayList.toArray(new Rule[arrayList.size()]));

@@ -40,6 +40,8 @@ final class OggUtil {
                         input.skipFully(i3);
                         return;
                     }
+                } else {
+                    break;
                 }
             }
             input.skipFully(i);

@@ -297,7 +297,7 @@ public abstract class zza extends zzew.zza implements com.google.android.gms.ads
                 i = zzojVar.zzVx;
             }
         }
-        this.zzsL.zzwc.zza(new zznl(str, i));
+        try { this.zzsL.zzwc.zza(new zznl(str, i)); } catch (RemoteException e) { android.util.Log.w("Ads", "Could not call onRewarded", e); }
     }
 
     @Override // com.google.android.gms.internal.zzma.zza

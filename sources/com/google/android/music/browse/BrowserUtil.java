@@ -731,7 +731,6 @@ public class BrowserUtil {
                     Log.e(str3, sb3.toString());
                     break;
                 }
-                break;
         }
         if (arrayList.isEmpty()) {
             String str4 = TAG;

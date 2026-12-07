@@ -127,7 +127,7 @@ public final class BatteryMetricService extends AbstractMetricService implements
             }
 
             @Override // com.google.common.util.concurrent.AsyncCallable
-            public ListenableFuture call() {
+            public ListenableFuture call() throws Exception {
                 return this.arg$1.lambda$captureAndLog$4$BatteryMetricService(this.arg$2, this.arg$3, this.arg$4);
             }
         }, getListeningScheduledExecutorService());

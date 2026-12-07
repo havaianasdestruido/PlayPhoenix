@@ -1398,7 +1398,7 @@ public class WebmExtractor implements Extractor {
                     }
                     this.displayHeight = i8;
                 }
-                if (this.displayWidth != -1 && (i4 = this.displayHeight) != -1) {
+                if ((i3 = this.displayWidth) != -1 && (i4 = this.displayHeight) != -1) {
                     f = (this.height * i3) / (this.width * i4);
                 } else {
                     f = -1.0f;

@@ -266,7 +266,7 @@ public class zzkm extends zzkr {
                             this.zzLZ.addView(this.zzIh.getView());
                             this.zzIh.zza(this.zzuL);
                         }
-                        return;
+                        if (true) return;
                     }
                     layoutParams.addRule(i);
                     this.zzLV.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.gms.internal.zzkm.1

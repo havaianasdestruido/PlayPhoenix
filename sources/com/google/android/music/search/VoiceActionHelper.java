@@ -376,7 +376,6 @@ public class VoiceActionHelper {
                                             newBuilder.songList(singleSongList);
                                             break;
                                         }
-                                        break;
                                     case 6:
                                         String string5 = cursor.getString("ArtistMetajamId");
                                         newBuilder.artistMetajamId(string5);

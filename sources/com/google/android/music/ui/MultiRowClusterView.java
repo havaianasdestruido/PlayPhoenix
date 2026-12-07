@@ -135,6 +135,8 @@ public class MultiRowClusterView extends LinearLayout {
                 if (i3 < i4) {
                     rowView.putCard(getCardView((i4 * i2) + i3), i3);
                     i3++;
+                } else {
+                    break;
                 }
             }
             addView(rowView);

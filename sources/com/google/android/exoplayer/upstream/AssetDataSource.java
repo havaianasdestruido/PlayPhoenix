@@ -74,7 +74,8 @@ public final class AssetDataSource implements UriDataSource {
                 readLength = (int) Math.min(j, readLength);
             }
         }
-        int read = this.inputStream.read(buffer, offset, readLength);
+        int read;
+        try { read = this.inputStream.read(buffer, offset, readLength); } catch (IOException e) { throw new AssetDataSourceException(e); }
         if (read > 0) {
             long j2 = this.bytesRemaining;
             if (j2 != -1) {

@@ -74,8 +74,7 @@ public class zzi extends zzd {
         @Override // android.content.ServiceConnection
         public void onServiceDisconnected(final ComponentName componentName) {
             com.google.android.gms.common.internal.zzac.zzcU("AnalyticsServiceConnection.onServiceDisconnected");
-            final zzac finalZzacVar = zzacVar;
-                    zzi.this.zznt().zzg(new Runnable() { // from class: com.google.android.gms.analytics.internal.zzi.zza.2
+            zzi.this.zznt().zzg(new Runnable() { // from class: com.google.android.gms.analytics.internal.zzi.zza.2
                 @Override // java.lang.Runnable
                 public void run() {
                     zzi.this.onServiceDisconnected(componentName);

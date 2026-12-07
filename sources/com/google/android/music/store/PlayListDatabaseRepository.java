@@ -171,13 +171,6 @@ public class PlayListDatabaseRepository {
         } finally {
             compilePlayListInsertStatement.close();
         }
-        playList.setNeedsSync(true);
-        playList.setType(type);
-        playList.setShareToken(shareToken);
-        playList.setArtworkLocation(artUrl);
-        playList.setOwnerProfilePhotoUrl(ownerProfilePhotoUrl);
-        playList.setEditorArtworkUrl(editorArtworkUrl);
-        compilePlayListInsertStatement = compilePlayListInsertStatement(db);
     }
 
     public long insertList(SQLiteStatement insertStatement, PlayList list) {

@@ -107,17 +107,21 @@ public class zzjs implements zzjk {
                                 zzjqVar3 = zzjqVar2;
                             }
                         }
+                    } catch (RemoteException | ExecutionException | InterruptedException e_ex) {
                     } finally {
                         Math.max(j2 - (com.google.android.gms.ads.internal.zzw.zzdd().currentTimeMillis() - currentTimeMillis), 0L);
                     }
                 }
-                zzjqVar = zzqhVar2.get(j2, TimeUnit.MILLISECONDS);
-                zzjqVar2 = zzjqVar;
-                this.zzLj.add(zzjqVar2);
-                if (zzjqVar2 != null) {
-                    i = zzjyVar.zzhj();
-                    zzqhVar = zzqhVar2;
-                    zzjqVar3 = zzjqVar2;
+                try {
+                    zzjqVar = zzqhVar2.get(j2, TimeUnit.MILLISECONDS);
+                    zzjqVar2 = zzjqVar;
+                    this.zzLj.add(zzjqVar2);
+                    if (zzjqVar2 != null && zzjyVar != null) {
+                        i = zzjyVar.zzhj();
+                        zzqhVar = zzqhVar2;
+                        zzjqVar3 = zzjqVar2;
+                    }
+                } catch (Exception e_ex2) {
                 }
             }
             zza(zzqhVar);

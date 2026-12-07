@@ -710,7 +710,6 @@ public final class ExtractorSampleSource implements SampleSource, SampleSource.S
                     input.resetPeekPosition();
                     break;
                 }
-                continue;
                 input.resetPeekPosition();
                 i++;
             }

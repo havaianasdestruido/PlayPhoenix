@@ -151,7 +151,8 @@ public class NotificationCompatJellybean {
                     bundle = null;
                 }
                 return readAction(sActionIconField.getInt(obj), (CharSequence) sActionTitleField.get(obj), (PendingIntent) sActionIntentField.get(obj), bundle);
-            } finally {
+            } catch (IllegalAccessException e_ia) {
+                return null;
             }
         }
     }

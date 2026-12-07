@@ -192,7 +192,6 @@ public class DefaultHttpDataSource implements HttpDataSource {
                 throw new NoRouteToHostException(sb.toString());
             }
         }
-        return makeConnection;
     }
 
     private HttpURLConnection makeConnection(URL url, byte[] postBody, long position, long length, boolean allowGzip, boolean followRedirects) throws IOException {

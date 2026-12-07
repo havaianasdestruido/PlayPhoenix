@@ -777,7 +777,6 @@ public interface zzcfc {
                             this.priority = zzamN2;
                             break;
                         }
-                        break;
                     case 34:
                         this.EQ = zzcfxVar.readString();
                         break;

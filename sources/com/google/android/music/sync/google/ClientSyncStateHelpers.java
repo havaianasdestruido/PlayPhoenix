@@ -45,7 +45,7 @@ public class ClientSyncStateHelpers {
                 } finally {
                     IOUtils.safeClose(query);
                 }
-            } while (MusicMetadataSyncState.ClientSyncState.parseFrom(query.getBlob(0)).getRemoteAccount() != accountHash);
+            } while (parseAccountHashSafe(query.getBlob(0)) != accountHash);
             return new Account(query.getString(1), query.getString(2));
         }
         StringBuilder sb = new StringBuilder(52);
@@ -166,4 +166,6 @@ public class ClientSyncStateHelpers {
             return this.mClientSyncState;
         }
     }
+
+    private static int parseAccountHashSafe(byte[] b) { try { return MusicMetadataSyncState.ClientSyncState.parseFrom(b).getRemoteAccount(); } catch (com.google.protobuf.nano.InvalidProtocolBufferNanoException e) { return Integer.MIN_VALUE; } }
 }

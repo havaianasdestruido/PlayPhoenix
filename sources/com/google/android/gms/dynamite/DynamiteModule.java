@@ -323,7 +323,7 @@ public final class DynamiteModule {
                 try {
                     loadClass = context.getApplicationContext().getClassLoader().loadClass(DynamiteLoaderClassLoader.class.getName());
                     declaredField = loadClass.getDeclaredField("sClassLoader");
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException e) {
+                } catch (ClassNotFoundException | NoSuchFieldException e) {
                     String valueOf = String.valueOf(e);
                     StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 30);
                     sb.append("Failed to load module via V2: ");
@@ -331,7 +331,7 @@ public final class DynamiteModule {
                     Log.w("DynamiteModule", sb.toString());
                     bool2 = Boolean.FALSE;
                 }
-                synchronized (loadClass) {
+                try { synchronized (loadClass) {
                     ClassLoader classLoader = (ClassLoader) declaredField.get(null);
                     if (classLoader != null) {
                         if (classLoader != ClassLoader.getSystemClassLoader()) {
@@ -363,7 +363,7 @@ public final class DynamiteModule {
                     bool = Boolean.FALSE;
                     bool2 = bool;
                     zzbiq = bool2;
-                }
+                } } catch (IllegalAccessException e_ia) { bool2 = Boolean.FALSE; }
             }
             if (bool2.booleanValue()) {
                 try {

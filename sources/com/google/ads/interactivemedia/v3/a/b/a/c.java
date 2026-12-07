@@ -48,7 +48,7 @@ public final class c extends w<Date> {
     private synchronized Date a(String str) {
         {
         }
-        return this.c.parse(str);
+        try { return this.c.parse(str); } catch (ParseException e) { throw new com.google.ads.interactivemedia.v3.a.t(str, e); }
     }
 
     @Override // com.google.ads.interactivemedia.v3.a.w

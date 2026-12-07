@@ -218,7 +218,7 @@ public class zzls implements Callable<zzow> {
                             if (z) {
                                 JSONArray optJSONArray = jSONObject.optJSONArray("ads");
                                 if (optJSONArray != null && optJSONArray.length() > 0) {
-                                    zzqeVar.zzi(optJSONArray.getJSONObject(0));
+                                    zzqeVar.zzi(optJSONArray.optJSONObject(0));
                                     return;
                                 }
                                 zzls.this.zzY(3);

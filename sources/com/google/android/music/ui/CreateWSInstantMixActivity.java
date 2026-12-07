@@ -106,7 +106,6 @@ public class CreateWSInstantMixActivity extends CreateEphemeralMixActivity {
                     remoteSeedId = mix.getRemoteSeedId();
                     break;
                 }
-                break;
             case 2:
                 i = 3;
                 remoteSeedId = mix.getRemoteSeedId();

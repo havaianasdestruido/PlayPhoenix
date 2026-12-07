@@ -102,7 +102,8 @@ class SuggestedMixUpdater {
         int maxNumberOfSeeds = getMaxNumberOfSeeds(this.mContext.getContentResolver());
         int maxMixSize = getMaxMixSize(this.mContext.getContentResolver());
         if (maxNumberOfSeeds > 0 && maxMixSize > 0) {
-            RadioFeedResponse mixesFeed = this.mCloudClient.getMixesFeed(maxNumberOfSeeds, maxMixSize, this.mPrefs.getContentFilter(), MusicUrl.RadioFeedReason.AUTO_CACHE);
+            RadioFeedResponse mixesFeed;
+            try { mixesFeed = this.mCloudClient.getMixesFeed(maxNumberOfSeeds, maxMixSize, this.mPrefs.getContentFilter(), MusicUrl.RadioFeedReason.AUTO_CACHE); } catch (InterruptedException e_int) { Thread.currentThread().interrupt(); return false; }
             if (mixesFeed != null && mixesFeed.mRadioData != null && mixesFeed.mRadioData.mRadioStations != null && mixesFeed.mRadioData.mRadioStations.size() >= 1) {
                 z = storeMixes(computeAccountHash, mixesFeed);
                 return z;

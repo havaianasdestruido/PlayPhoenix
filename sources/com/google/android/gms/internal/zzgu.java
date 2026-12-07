@@ -47,10 +47,10 @@ public class zzgu extends zzgw {
             {
             }
             if (this.zzGw != null) {
-                iObjectWrapper = this.zzGw.zzhq();
+                try { iObjectWrapper = this.zzGw.zzhq(); } catch (RemoteException e_re) { iObjectWrapper = null; }
             } else {
                 if (this.zzGx != null) {
-                    iObjectWrapper = this.zzGx.zzhq();
+                    try { iObjectWrapper = this.zzGx.zzhq(); } catch (RemoteException e_re) { iObjectWrapper = null; }
                 }
                 iObjectWrapper = null;
             }

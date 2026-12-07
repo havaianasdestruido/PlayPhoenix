@@ -50,7 +50,7 @@ public class zzjt implements zzjk {
     @Override // com.google.android.gms.internal.zzjk
     public zzjq zzd(List<zzjl> list) {
         Object obj;
-        zzjq zzjqVar;
+        zzjq zzjqVar = null;
         zzpf.d("Starting mediation.");
         ArrayList arrayList = new ArrayList();
         zzge zzfK = this.zzsG.zzfK();
@@ -113,7 +113,7 @@ public class zzjt implements zzjk {
                         if (th instanceof RuntimeException) throw (RuntimeException) th; if (th instanceof Error) throw (Error) th; throw new RuntimeException(th);
                     }
                 }
-               return zzjqVar = null;
+               return zzjqVar;
             }
         }
         if (!arrayList.isEmpty()) {

@@ -27,7 +27,7 @@ public class zzc extends Thread {
 
     @Override // java.lang.Thread, java.lang.Runnable
     public void run() {
-        final zzl<?> take;
+        zzl<?> take = null;
         zzb.zza zza = null;
         BlockingQueue<zzl<?>> blockingQueue = null;
         if (DEBUG) {
@@ -60,11 +60,12 @@ public class zzc extends Thread {
                     take.zzc("cache-hit-refresh-needed");
                     take.zza(zza);
                     zza2.zzag = true;
+                    final zzl<?> finalTake = take;
                     this.zzj.zza(take, zza2, new Runnable() { // from class: com.google.android.gms.internal.zzc.1
                         @Override // java.lang.Runnable
                         public void run() {
                             try {
-                                zzc.this.zzh.put(take);
+                                zzc.this.zzh.put(finalTake);
                             } catch (InterruptedException e2) {
                             }
                         }
@@ -73,7 +74,7 @@ public class zzc extends Thread {
                     this.zzj.zza(take, zza2);
                 }
             }
-            blockingQueue.put(take);
+            try { blockingQueue.put(take); } catch (InterruptedException e_put) { if (this.zzk) return; }
         }
     }
 }

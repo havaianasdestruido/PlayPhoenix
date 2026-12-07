@@ -44,7 +44,7 @@ public final class DirStatsCapture {
                     return j;
                 }
             }
-        } catch (IOException | SecurityException e3) {
+        } catch (SecurityException e3) {
             /* JADX unused: e = e3; */
             j = 0;
         }
@@ -161,7 +161,7 @@ public final class DirStatsCapture {
             j2 = 0;
             try {
                 listFiles = dir.getFile().listFiles();
-            } catch (IOException | SecurityException e2) {
+            } catch (SecurityException e2) {
                 j = j2;
                 e = e2;
             }

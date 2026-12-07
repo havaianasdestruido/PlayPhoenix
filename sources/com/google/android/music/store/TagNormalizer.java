@@ -475,6 +475,7 @@ public class TagNormalizer {
                     }
                     i5 = i3;
                 }
+                if (i4 == -1) break;
             }
             this.zzMarkedPos = i;
             if (i4 == -1 && this.zzStartRead == this.zzCurrentPos) {

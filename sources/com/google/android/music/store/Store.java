@@ -3213,20 +3213,18 @@ public class Store extends BaseStore {
             ColumnIndexableCursor query = db.query("_sync_state", new String[]{"_id", "data"}, (String) null, (String[]) null, (String) null, (String) null, (String) null);
             if (query != null) {
                 MusicMetadataSyncState.ClientSyncState clientSyncState2 = null;
-                try {
+                {
                     try {
                     } finally {
                         IOUtils.safeClose(query);
                     }
-                } catch (ProviderException e) {
-                    clientSyncState = null;
                 }
                 if (query.moveToFirst()) {
                     String string = query.getString(0);
                     try {
                         clientSyncState = MusicMetadataSyncState.ClientSyncState.parseFrom(query.getBlob(1));
                         if (clientSyncState != null) {
-                            try {
+                            {
                                 clientSyncState2 = ClientSyncStateHelpers.newBuilder(clientSyncState).setRemoteTrackVersion(1L).setEtagTrack(null).build();
                                 ContentValues contentValues = new ContentValues(1);
                                 contentValues.put("data", MessageNano.toByteArray(clientSyncState2));
@@ -3234,19 +3232,10 @@ public class Store extends BaseStore {
                                     String valueOf = String.valueOf(string);
                                     throw new IllegalArgumentException(valueOf.length() != 0 ? "Can't update record in _sync_state table for ID: ".concat(valueOf) : new String("Can't update record in _sync_state table for ID: "));
                                 }
-                            } catch (ProviderException e2) {
-                                String valueOf2 = String.valueOf(clientSyncState);
-                                String valueOf3 = String.valueOf(clientSyncState2);
-                                StringBuilder sb = new StringBuilder(String.valueOf(valueOf2).length() + 52 + String.valueOf(valueOf3).length());
-                                sb.append("Can't update client sync state. original: ");
-                                sb.append(valueOf2);
-                                sb.append(" updated: ");
-                                sb.append(valueOf3);
-                                Log.e("MusicStore", sb.toString());
                             }
                         }
                     } catch (InvalidProtocolBufferNanoException e3) {
-                        throw new ProviderException(e3);
+                        Log.e("MusicStore", "Failed to parse client sync state", e3);
                     }
                 }
             }
@@ -3985,7 +3974,7 @@ public class Store extends BaseStore {
                                                     try {
                                                         Files.move(file3, file4);
                                                         contentValues2 = contentValues4;
-                                                        try {
+                                                        {
                                                             contentValues2.put("RemoteLocation", string2);
                                                             contentValues2.put("FileSize", Long.valueOf(length));
                                                             contentValues2.put("Timestamp", Long.valueOf(currentTimeMillis));
@@ -3995,43 +3984,11 @@ public class Store extends BaseStore {
                                                             {
                                                                 contentValues2.put(str4, concat);
                                                                 str3 = str6;
-                                                                try {
+                                                                {
                                                                     contentValues2.put(str3, Integer.valueOf(i2));
                                                                     db.insertWithOnConflict("ARTWORK_CACHE", null, contentValues2, 5);
-                                                                } catch (IOException e) {
-                                                                    String valueOf2 = String.valueOf(file3);
-                                                                    String valueOf3 = String.valueOf(file4);
-                                                                    StringBuilder sb3 = new StringBuilder(String.valueOf(valueOf2).length() + 33 + String.valueOf(valueOf3).length());
-                                                                    sb3.append("IOException moving file from ");
-                                                                    sb3.append(valueOf2);
-                                                                    sb3.append(" to ");
-                                                                    sb3.append(valueOf3);
-                                                                    Log.e("MusicStore", sb3.toString());
-                                                                    IOUtils.safeClose(query2);
-                                                                    query = columnIndexableCursor3;
-                                                                    str6 = str3;
-                                                                    contentValues3 = contentValues2;
-                                                                    i = 1;
-                                                                    str5 = str4;
                                                                 }
                                                             }
-                                                        } catch (IOException e3) {
-                                                            str3 = str6;
-                                                            str4 = str7;
-                                                            String valueOf22 = String.valueOf(file3);
-                                                            String valueOf32 = String.valueOf(file4);
-                                                            StringBuilder sb32 = new StringBuilder(String.valueOf(valueOf22).length() + 33 + String.valueOf(valueOf32).length());
-                                                            sb32.append("IOException moving file from ");
-                                                            sb32.append(valueOf22);
-                                                            sb32.append(" to ");
-                                                            sb32.append(valueOf32);
-                                                            Log.e("MusicStore", sb32.toString());
-                                                            IOUtils.safeClose(query2);
-                                                            query = columnIndexableCursor3;
-                                                            str6 = str3;
-                                                            contentValues3 = contentValues2;
-                                                            i = 1;
-                                                            str5 = str4;
                                                         }
                                                     } catch (IOException e4) {
                                                         str3 = str6;
@@ -4221,31 +4178,13 @@ public class Store extends BaseStore {
                                                     String valueOf3 = String.valueOf(file);
                                                     str3 = str4;
                                                     columnIndexableCursor3 = query;
-                                                    try {
+                                                    {
                                                         StringBuilder sb4 = new StringBuilder(String.valueOf(valueOf2).length() + 23 + String.valueOf(valueOf3).length());
                                                         sb4.append("Successfully moved ");
                                                         sb4.append(valueOf2);
                                                         sb4.append(" to ");
                                                         sb4.append(valueOf3);
                                                         Log.v("MusicStore", sb4.toString());
-                                                    } catch (IOException e) {
-                                                        String valueOf4 = String.valueOf(resolveArtworkPath);
-                                                        String valueOf5 = String.valueOf(file);
-                                                        StringBuilder sb5 = new StringBuilder(String.valueOf(valueOf4).length() + 90 + String.valueOf(valueOf5).length());
-                                                        sb5.append("Got IOException moving ");
-                                                        sb5.append(valueOf4);
-                                                        sb5.append(" to ");
-                                                        sb5.append(valueOf5);
-                                                        sb5.append(" during upgrade.  File will be orphaned until cleanup job runs.");
-                                                        Log.e("MusicStore", sb5.toString());
-                                                        ContentValues contentValues = new ContentValues();
-                                                        contentValues.put("RemoteLocation", removeFifeUrlOptions);
-                                                        contentValues.put("LocalLocation", new File(parentFile, sb2).toString());
-                                                        hashMap.put(string, contentValues);
-                                                        artworkPathResolver3 = artworkPathResolver2;
-                                                        query = columnIndexableCursor3;
-                                                        str4 = str3;
-                                                        i = 0;
                                                     }
                                                 }
                                             } catch (IOException e2) {

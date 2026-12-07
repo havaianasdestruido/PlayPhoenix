@@ -248,6 +248,8 @@ public class Dominators<Node> {
                             nodeS6.domS.dominated.add(nodeS6);
                             i--;
                         }
+                    } else {
+                        break;
                     }
                 }
                 i++;

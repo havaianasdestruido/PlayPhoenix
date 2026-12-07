@@ -117,7 +117,6 @@ public class zzt implements Parcelable.Creator<PlaceEntity> {
                             case 17:
                                 arrayList3 = com.google.android.gms.common.internal.safeparcel.zzb.zzF(parcel, zzdz);
                                 continue;
-                                continue;
                             default:
                                 switch (zzgg) {
                                     case 19:
@@ -128,7 +127,6 @@ public class zzt implements Parcelable.Creator<PlaceEntity> {
                                         continue;
                                     case 21:
                                         zzzVar = (zzz) com.google.android.gms.common.internal.safeparcel.zzb.zza(parcel, zzdz, zzz.CREATOR);
-                                        continue;
                                         continue;
                                     default:
                                         com.google.android.gms.common.internal.safeparcel.zzb.zzb(parcel, zzdz);

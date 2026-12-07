@@ -221,7 +221,7 @@ public class zzu implements DataLayer.zzc {
             Object readObject = objectInputStream.readObject();
             try {
                 objectInputStream.close();
-                byteArrayInputStream.close();
+                try { byteArrayInputStream.close(); } catch (IOException e_close) {}
             } catch (IOException e3) {
             }
             return readObject;
@@ -233,7 +233,7 @@ public class zzu implements DataLayer.zzc {
                     return null;
                 }
             }
-            byteArrayInputStream.close();
+            try { byteArrayInputStream.close(); } catch (IOException e_close) {}
             return null;
         } catch (ClassNotFoundException e6) {
             if (objectInputStream != null) {
@@ -243,7 +243,7 @@ public class zzu implements DataLayer.zzc {
                     return null;
                 }
             }
-            byteArrayInputStream.close();
+            try { byteArrayInputStream.close(); } catch (IOException e_close) {}
             return null;
         } catch (Throwable th2) {
             objectInputStream2 = objectInputStream;
@@ -254,7 +254,7 @@ public class zzu implements DataLayer.zzc {
                     throw th2;
                 }
             }
-            byteArrayInputStream.close();
+            try { byteArrayInputStream.close(); } catch (IOException e_close) {}
             throw th2;
         }
     }

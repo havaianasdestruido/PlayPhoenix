@@ -112,7 +112,7 @@ public final class MemoryMetricService extends AbstractMetricService {
             }
 
             @Override // com.google.common.util.concurrent.AsyncCallable
-            public ListenableFuture call() {
+            public ListenableFuture call() throws Exception {
                 return this.arg$1.lambda$recordEvent$6$MemoryMetricService(this.arg$2, this.arg$3, this.arg$4, this.arg$5, this.arg$6);
             }
         }, getListeningScheduledExecutorService());

@@ -33,6 +33,8 @@ public final class j {
                 return n.f104a;
             }
             throw new t(e5);
+        } catch (IOException e6) {
+            throw new com.google.ads.interactivemedia.v3.a.m(e6);
         }
     }
 

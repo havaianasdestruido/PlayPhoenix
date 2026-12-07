@@ -182,7 +182,7 @@ class MusicDownstreamReader extends DownstreamReader {
                     throw new SoftSyncException("Interrupted while putting into merge queue: ", e3);
                 }
             }
-            this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(serverEntity, syncablePlaylistEntry));
+            try { this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(serverEntity, syncablePlaylistEntry)); } catch (InterruptedException e_int) { throw new SoftSyncException("Interrupted while putting into merge queue: ", e_int); }
         } finally {
             this.mStore.endRead(beginRead);
         }

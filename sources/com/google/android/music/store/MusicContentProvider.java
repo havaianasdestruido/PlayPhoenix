@@ -1115,7 +1115,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
     @Override // com.google.android.music.provider.LazyInitializedContentProvider
     protected Uri insertImpl(Uri uri, ContentValues values) {
         boolean isNautilusId;
-        Uri insert;
+        Uri insert = null;
         long createPlaylist;
         checkWritePermission();
         Optional<DelegatedContentProvider> delegatedContentProvider = getDelegatedContentProvider(uri);
@@ -1701,9 +1701,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
         for (String str : packages) {
             {
             }
-            if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) {
-                return true;
-            }
+            try { if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) { return true; } } catch (PackageManager.NameNotFoundException e_nnf) {}
         }
         return false;
     }

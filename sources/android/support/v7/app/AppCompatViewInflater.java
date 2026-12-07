@@ -333,11 +333,10 @@ public class AppCompatViewInflater {
             } else {
                 str3 = str;
             }
-            constructor = Class.forName(str3, false, context.getClassLoader()).asSubclass(View.class).getConstructor(sConstructorSignature);
+            try { constructor = Class.forName(str3, false, context.getClassLoader()).asSubclass(View.class).getConstructor(sConstructorSignature); } catch (Exception e_ex) { return null; }
             sConstructorMap.put(str, constructor);
         }
-        constructor.setAccessible(true);
-        return constructor.newInstance(this.mConstructorArgs);
+        try { constructor.setAccessible(true); return constructor.newInstance(this.mConstructorArgs); } catch (Exception e_ex) { return null; }
     }
 
     private static Context themifyContext(Context context, AttributeSet attributeSet, boolean z, boolean z2) {

@@ -199,6 +199,9 @@ public class GPlusShareActivity extends LifecycleLoggedActivity {
                 bufferedReader.close();
                 newMusicHttpClient.close();
                 return null;
+            } catch (IOException e_io) {
+                Log.e("GPlusShareMusic", e_io.getMessage(), e_io);
+                return null;
             } finally {
                 newMusicHttpClient.close();
             }
