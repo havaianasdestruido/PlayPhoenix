@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="HeaderActionButton">
+        <attr name="android:src"/>
+        <attr name="android:text"/>
+    </declare-styleable>
+    <declare-styleable name="KeepOnView">
+        <attr name="informationalOnly"/>
+        <attr name="uiResourceSize"/>
+    </declare-styleable>
+    <declare-styleable name="MultiRowClusterView">
+        <attr name="cardLayoutId"/>
+        <attr name="cols"/>
+        <attr name="rows"/>
+    </declare-styleable>
+    <declare-styleable name="PlayCardViewGroup">
+        <attr name="playCardBackgroundColor"/>
+        <attr name="playCardClipToOutline"/>
+        <attr name="playCardCornerRadius"/>
+        <attr name="playCardElevation"/>
+        <attr name="playCardInset"/>
+        <attr name="playCardInsetBottom"/>
+        <attr name="playCardInsetEnd"/>
+        <attr name="playCardInsetStart"/>
+        <attr name="playCardInsetTop"/>
+    </declare-styleable>
+    <declare-styleable name="PlayPauseImages">
+        <attr name="pauseImage"/>
+        <attr name="playImage"/>
+        <attr name="stopImage"/>
+    </declare-styleable>
+    <declare-styleable name="SimpleArtView">
+        <attr name="artAspectRatio"/>
+    </declare-styleable>
+    <declare-styleable name="StateListPlayButton">
+        <attr name="backgroundColor"/>
+        <attr name="iconColor"/>
+        <attr name="pauseAsset"/>
+        <attr name="playAsset"/>
+        <attr name="progressColor"/>
+    </declare-styleable>
+    <declare-styleable name="SubscriptionUpsellView">
+        <attr name="subscriptionUpsellText"/>
+    </declare-styleable>
+    <declare-styleable name="TouchDelagate">
+        <attr name="delegate"/>
+    </declare-styleable>
+    <declare-styleable name="VectorEnabledTextView">
+        <attr name="drawableBottom"/>
+        <attr name="drawableEnd"/>
+        <attr name="drawableStart"/>
+        <attr name="drawableTop"/>
+    </declare-styleable>
+</resources>

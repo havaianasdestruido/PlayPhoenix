@@ -2,8 +2,8 @@
 
 PlayPhoenix is a recovery project turning a decompiled snapshot of **Google Play Music 8.22.8261-1.P** (`com.google.android.music`, versionCode `82611`) into a reproducible, offline-capable local Android music player built with Gradle and verified on GitHub Actions.
 
-> **Current status — PHASE 00 complete (baseline established).**
-> The repository is **not yet buildable**: there is no Gradle project or wrapper yet, and the decompiled Java contains known syntax errors, type-inference defects, and 330 `Method not decompiled` stubs (several on startup/library paths). Gradle setup is [Phase 01](PLAN.md#phase-01--port-to-a-conventional-gradle-android-project); compilation/runtime repairs and emulator acceptance are [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
+> **Current status — PHASE 00 complete; Phase 01 Gradle port scaffolded.**
+> A single-module Android Gradle project, checked-in Gradle 8.2.1 wrapper, pinned AGP/JDK/SDK settings, CI workflow, source/resource mapping, and Phase 01 resource repairs are now present. A successful APK build is **not yet verified**: this sandbox has no JDK/Android SDK, and the decompiled source still contains known syntax/type defects and 330 `Method not decompiled` stubs. See [`docs/PHASE_01_BUILD.md`](docs/PHASE_01_BUILD.md) for exact scope and gates. Source recovery and runtime acceptance remain [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
 
 ## Origin and provenance
 
@@ -71,21 +71,22 @@ python3 scripts/generate_fixture.py --check
 
 All **42** checks pass at frozen baseline (`43` with `--javalang`, which confirms the 15 known grammar-broken files; `40` in non-strict repair mode, which turns known baseline defect counts into downward ratchets so Phase 01–03 fixes pass while regressions fail).
 
-## Build and run instructions (planned for Phase 01–03)
+## Build commands
 
-Gradle build commands are **not available yet**. Phase 01 will add `settings.gradle`, `app/build.gradle`, the checked-in `./gradlew` wrapper, pinned JDK/AGP/Android SDK versions, and GitHub Actions CI. Once Phase 01 lands, the documented clean-checkout entry points will be:
+Prerequisites: JDK 17, Android SDK platform 29, and Android build-tools 34.0.0. The Android Gradle Plugin and Gradle distribution are pinned in the project and wrapper files. No Android Studio project import, local SDK path, or signing secret is required.
 
 ```sh
-# Planned from Phase 01 — do not run until gradlew is checked in:
+python3 scripts/phase00_audit.py
+python3 scripts/materialize_phase01_resources.py --check
 ./gradlew --version
-./gradlew clean :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+./gradlew --no-daemon :app:assembleDebug
 ```
 
-Phase 03 will add emulator instrumentation commands (`:app:connectedDebugAndroidTest`), APK artifact locations (`app/build/outputs/apk/debug/app-debug.apk`), `adb install` / launch steps for `com.android.music.activitymanagement.TopLevelActivity`, and troubleshooting notes.
+The debug APK target is `app/build/outputs/apk/debug/app-debug.apk`; the GitHub Actions workflow uploads the same path when assembly succeeds. Java compile/resource-link/APK assembly remain pending verification against the decompiled-source repairs planned in Phase 02. Do not interpret the existence of build files or CI configuration as proof the legacy app compiles. Unit-test and lint commands will be added to the build gate once the source recovery and dependency migration can run cleanly.
 
 ## Roadmap
 
 - [x] **Phase 00 — Establish a reproducible baseline:** inventory, JADX fingerprint, 100% APK↔DEX/ARSC/AXML comparison, dependency inventory, compile/runtime risk register, `OFFLINE_LOCAL_PLAYBACK_V1` acceptance flow, and CC0 test fixture.
-- [ ] **Phase 01 — Port to a conventional Gradle Android project:** wrapper, pinned toolchain, source-set mapping, materialize 297 `public.xml`-only symbols + restore app `<declare-styleable>` blocks before removing `public.xml` / `R.java`, `.gitignore` (seeded in Phase 00), GitHub Actions debug APK build.
+- [x] **Phase 01 project/resource port:** Gradle wrapper, pinned toolchain, source-set mapping, 297 public-only symbols materialized, app-owned `<declare-styleable>` blocks restored, duplicate manifest declaration removed, `.gitignore`, and GitHub Actions debug APK workflow. **Exit gate pending:** no successful Gradle/APK build has yet been verified; source compilation and Maven replacement of embedded vendor implementations remain open for Phase 02 (see [`docs/PHASE_01_BUILD.md`](docs/PHASE_01_BUILD.md)).
 - [ ] **Phase 02 — Recover compilation and runtime behavior:** fix syntax/type/decompiler-stub failures on startup/library/playback paths, gate cloud/sign-in/Nautilus onboarding offline, add unit tests, emulator diagnostics.
 - [ ] **Phase 03 — Release-ready local player & CI:** end-to-end emulator playback + stop smoke test offline, lint, artifacts, final run/troubleshooting docs.

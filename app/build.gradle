@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.google.android.music'
+    compileSdk 29
+    buildToolsVersion '34.0.0'
+
+    defaultConfig {
+        applicationId 'com.google.android.music'
+        minSdk 16
+        targetSdk 28
+        versionCode 82611
+        versionName '8.22.8261-1.P'
+        multiDexEnabled true
+        vectorDrawables.useSupportLibrary = true
+        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
+    }
+
+    useLibrary 'org.apache.http.legacy'
+
+    sourceSets {
+        main {
+            manifest.srcFile '../resources/AndroidManifest.xml'
+            java.srcDirs = ['../sources', 'src/main/java']
+            // AGP owns the app namespace R class. The remaining legacy vendor R
+            // classes are retained temporarily because their embedded source
+            // libraries have not yet been migrated to Maven artifacts (Phase 02).
+            java.exclude 'com/google/android/music/R.java'
+            java.exclude 'junit/**', 'org/junit/**', 'org/hamcrest/**'
+            res.srcDirs = ['../resources/res']
+            assets.srcDirs = ['../resources/assets']
+        }
+        test {
+            java.srcDirs = ['src/test/java']
+        }
+        androidTest {
+            java.srcDirs = ['src/androidTest/java']
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/CERT.RSA',
+                'META-INF/CERT.SF',
+                'META-INF/MANIFEST.MF',
+                'META-INF/*.SF',
+                'META-INF/*.RSA',
+                'META-INF/*.DSA',
+                '**/google.jks',
+                '**/classes.dex',
+                '**/classes2.dex',
+                '**/build-data.properties',
+                '**/android-support-multidex.version.txt'
+            ]
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+}
+
+dependencies {
+    // The decompilation contains its historical support/AndroidX/protobuf/etc.
+    // implementations. Phase 02 will replace them incrementally with Maven
+    // modules after ABI and duplicate-class checks; do not mix in a second copy.
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+
+    testImplementation 'junit:junit:4.13.2'
+}
