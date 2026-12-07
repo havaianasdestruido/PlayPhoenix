@@ -235,8 +235,9 @@ abstract class SyncImaSdkTask extends DefaultTask {
             ['com.google.ads.interactivemedia.v3.a.d',   'com.google.ads.interactivemedia.v3.a.d_pkg',       'a|b|c|d'],
             ['com.google.ads.interactivemedia.v3.impl.a','com.google.ads.interactivemedia.v3.impl.a_pkg',    'a|b|c|d|e|f'],
             ['com.google.ads.interactivemedia.v3.impl.b','com.google.ads.interactivemedia.v3.impl.b_pkg',    'a|b'],
-            ['a.a.a.a.a',                                'a.a.a.a.a_pkg',                                    'a|b|c|d'],
-            ['a.a.a.a.b',                                'a.a.a.a.b_pkg',                                    'a|b'],
+            ['a.a.a.a.a',                                'ima_a.a.a.a.a_pkg',                                'a|b|c|d'],
+            ['a.a.a.a.b',                                'ima_a.a.a.a.b_pkg',                                'a|b'],
+            ['a.a.a.a',                                  'ima_a.a.a.a',                                      'a|b'],
         ]
         List<Map> compiled = rules.collect { r ->
             [
@@ -429,6 +430,7 @@ android {
                 // (retains nano/**, DescriptorProtos, and the APK's generated extension registry).
                 def keptProtobufFiles = [
                     'com/google/protobuf/DescriptorProtos.java',
+                    'com/google/protobuf/GeneratedExtensionRegistryLoader.java',
                     'com/google/protobuf/BlazeGeneratedExtensionRegistryLiteLoader.java',
                     'com/google/protobuf/java_com_google_android_apps_play_music_app__music_app_a8a294bGeneratedExtensionRegistryLite.java',
                 ] as Set
@@ -522,6 +524,14 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     if (project.hasProperty('javacMaxErrs')) {
         options.compilerArgs += ['-Xmaxerrs', project.property('javacMaxErrs').toString()]
+        doFirst {
+            if (name == 'compileDebugJavaWithJavac') {
+                new File('/tmp/javac_cp.txt').setText(classpath.files.collect { it.absolutePath }.join(':'), 'UTF-8')
+                new File('/tmp/javac_bcp.txt').setText((options.bootstrapClasspath?.files ?: []).collect { it.absolutePath }.join(':'), 'UTF-8')
+                new File('/tmp/javac_args.txt').setText((options.compilerArgs ?: []).join('\n'), 'UTF-8')
+                new File('/tmp/javac_srcs.txt').setText(source.files.collect { it.absolutePath }.sort().join('\n'), 'UTF-8')
+            }
+        }
     }
 }
 

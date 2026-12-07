@@ -95,7 +95,7 @@ public class j implements ab.b {
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: IMASDK */
     /* loaded from: classes.dex */
-    public class a implements e.a {
+    public class a implements com.google.ads.interactivemedia.v3.impl.a.e.a {
         private a() {
         }
 

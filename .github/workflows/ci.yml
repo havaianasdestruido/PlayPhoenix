@@ -121,16 +121,51 @@ jobs:
                        '\n'.join(lines[max(0, first_obj-40):first_obj+6]))
               else:
                   emit('error', 'Object errors', 'ZERO Object errors!')
-              # Also check whether compiling with -J-Xmx or --release behaves differently: check javac version
-              import subprocess
-              jv = subprocess.run(['javac', '-version'], capture_output=True, text=True)
-              # Also show 1 sample each for anonymous-interface, INT#1 Throwable, and zzC
-              extra = []
-              for needle in ['anonymous class implements interface', 'INT#1', 'createBuilder', 'unknownFieldData', 'IPackageStatsObserver', 'newSingularGeneratedExtension']:
-                  hit = next((i for i in err_idxs if needle in '\n'.join(lines[i:i+4])), None)
-                  if hit is not None:
-                      extra.append(f'[{needle}]\n' + '\n'.join(lines[hit:hit+5]))
-              emit('error', f'Category samples ({jv.stdout.strip()})', '\n---\n'.join(extra))
+              # If symbol: class Object still appears, pinpoint exact classpath/args/source trigger!
+              import subprocess, os
+              if first_obj is not None and os.path.exists('/tmp/javac_srcs.txt'):
+                  bcp = Path('/tmp/javac_bcp.txt').read_text().strip()
+                  cp = Path('/tmp/javac_cp.txt').read_text().strip()
+                  args_txt = Path('/tmp/javac_args.txt').read_text().strip()
+                  srcs = [s for s in Path('/tmp/javac_srcs.txt').read_text().splitlines() if s.strip()]
+                  os.makedirs('/tmp/probe_out', exist_ok=True)
+                  rs = os.path.abspath('sources/com/google/android/gms/common/api/ResultStore.java')
+                  def has_obj_err(file_list, use_cp=True):
+                      Path('/tmp/probe_list.txt').write_text('\n'.join(file_list))
+                      cmd = ['javac', '-source', '8', '-target', '8', '-encoding', 'UTF-8', '-Xmaxerrs', '50', '-d', '/tmp/probe_out']
+                      if bcp: cmd += ['-bootclasspath', bcp]
+                      if use_cp and cp: cmd += ['-classpath', cp]
+                      cmd += ['@/tmp/probe_list.txt']
+                      r = subprocess.run(cmd, capture_output=True, text=True)
+                      return ('symbol:   class Object' in r.stderr or 'symbol: class Object' in r.stderr), r.returncode, r.stderr[:400]
+                  t_cp = has_obj_err([rs], True)
+                  t_all_small = has_obj_err(srcs[:20], True)
+                  msg = f'bcp={bcp}\nargs={args_txt}\ncp_count={len(cp.split(":"))}\nsrcs={len(srcs)}\nrs_with_cp={t_cp[:2]} {t_cp[2]!r}\nfirst20={t_all_small[:2]}\n'
+                  if not t_cp[0]:
+                      # Try exact Gradle all-files check (fast -Xmaxerrs 200) -> check if half-split reproduces!
+                      cand = [s for s in srcs if s != rs]
+                      Path('/tmp/probe_list.txt').write_text('\n'.join(srcs))
+                      cmd = ['javac', '-source', '8', '-target', '8', '-encoding', 'UTF-8', '-Xmaxerrs', '2000', '-proc:none', '-d', '/tmp/probe_out']
+                      if bcp: cmd += ['-bootclasspath', bcp]
+                      if cp: cmd += ['-classpath', cp]
+                      cmd += ['@/tmp/probe_list.txt']
+                      ra = subprocess.run(cmd, capture_output=True, text=True)
+                      msg += f'standalone_all_has_obj={("class Object" in ra.stderr)} rc={ra.returncode} err_count={ra.stderr.count(": error:")}\n'
+                      if 'class Object' in ra.stderr:
+                          # Find first top-level dir bucket that triggers Object error with rs
+                          lo, hi = 0, len(cand)
+                          while hi - lo > 1 and (hi - lo) > 0:
+                              mid = (lo + hi) // 2
+                              Path('/tmp/probe_list.txt').write_text('\n'.join([rs] + cand[lo:mid]))
+                              rh = subprocess.run(cmd, capture_output=True, text=True)
+                              if 'symbol:   class Object' in rh.stderr or 'symbol: class Object' in rh.stderr:
+                                  hi = mid
+                              else:
+                                  lo = mid
+                          msg += f'bisect_culprit={cand[lo] if lo < len(cand) else "none"} (lo={lo}, hi={hi})\n'
+                  else:
+                      msg += f'CP_POISONS_OBJECT! cp={cp[:1200]}\n'
+                  emit('error', 'Object error probe', msg)
           else:
               emit('error', 'Log tail', '\n'.join(lines[-80:]))
           PY

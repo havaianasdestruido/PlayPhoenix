@@ -138,7 +138,7 @@ public abstract class r<T extends IInterface> implements t {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: classes2.dex */
-    public final class d extends c.a {
+    public final class d extends com.google.android.youtube.player.internal.c.a {
         protected d() {
         }
 

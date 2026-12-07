@@ -37,7 +37,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
 
     /* compiled from: IMASDK */
     /* loaded from: classes.dex */
-    public interface a extends a.InterfaceC0007a {
+    public interface a extends com.google.ads.interactivemedia.v3.impl.a.a.InterfaceC0007a {
         void a();
 
         void b();

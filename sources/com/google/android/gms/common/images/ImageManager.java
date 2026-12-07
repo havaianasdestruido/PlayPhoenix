@@ -54,18 +54,18 @@ public final class ImageManager {
     }
 
     /* loaded from: classes.dex */
-    private static final class zza extends LruCache<zza.C0019zza, Bitmap> {
+    private static final class zza extends LruCache<com.google.android.gms.common.images.zza.C0019zza, Bitmap> {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // android.support.v4.util.LruCache
         /* renamed from: zza */
-        public int sizeOf(zza.C0019zza c0019zza, Bitmap bitmap) {
+        public int sizeOf(com.google.android.gms.common.images.zza.C0019zza c0019zza, Bitmap bitmap) {
             return bitmap.getHeight() * bitmap.getRowBytes();
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // android.support.v4.util.LruCache
         /* renamed from: zza */
-        public void entryRemoved(boolean z, zza.C0019zza c0019zza, Bitmap bitmap, Bitmap bitmap2) {
+        public void entryRemoved(boolean z, com.google.android.gms.common.images.zza.C0019zza c0019zza, Bitmap bitmap, Bitmap bitmap2) {
             super.entryRemoved(z, c0019zza, bitmap, bitmap2);
         }
     }
