@@ -1,0 +1,1404 @@
+{
+  "analysis_tools": {
+    "androguard": "4.1.3",
+    "javalang": "0.13.0",
+    "loguru": "0.8.0",
+    "tree-sitter": "0.25.2",
+    "tree-sitter-java": "0.23.5"
+  },
+  "apk": {
+    "application": "com.google.android.music.ui.PhoneMusicApplication",
+    "application_process": ":main",
+    "compile_sdk": "29",
+    "compile_sdk_codename": "10",
+    "dex_entries": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "launcher_aliases": [
+      {
+        "exported": "true",
+        "name": "com.android.music.activitymanagement.TopLevelActivity",
+        "process": ":ui",
+        "target_activity": "com.google.android.music.ui.HomeActivity"
+      }
+    ],
+    "min_sdk": "16",
+    "native_libraries": [],
+    "package": "com.google.android.music",
+    "path": "bin/og/com.google.android.music_8.22.8261-1.P-82611_minAPI16(nodpi)_apkmirror.com.apk",
+    "sha256": "472eb568f6dc618dbfe8837d885888c98b7d25db8e775f0b87fabe5b61a6bb01",
+    "signatures": {
+      "certificate_count": 1,
+      "certificates": [
+        {
+          "issuer": "Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US",
+          "sha1": "38918a453d07199354f8b19af05ec6562ced5788",
+          "sha256": "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+          "subject": "Common Name: Android, Organizational Unit: Android, Organization: Google Inc., Locality: Mountain View, State/Province: California, Country: US"
+        }
+      ],
+      "v1": true,
+      "v2": true,
+      "v3": true
+    },
+    "size_bytes": 15921930,
+    "target_sdk": "28",
+    "version_code": "82611",
+    "version_name": "8.22.8261-1.P",
+    "zip_entries": 3112
+  },
+  "dependencies": {
+    "external_object_categories": {
+      "android_bundled_org": 113,
+      "android_framework": 782,
+      "app_or_vendor": 2,
+      "java_se": 384,
+      "javax": 34,
+      "runtime_internal": 14
+    },
+    "imports": {
+      "apparent_missing_by_category": {
+        "android_bundled_org_json": 4,
+        "android_runtime": 4,
+        "jadx_renamed_class": 45,
+        "legacy_android_http": 95,
+        "optional_flogger_backend": 2
+      },
+      "apparent_missing_exact_imports": 150,
+      "apparent_missing_imports": [
+        "com.google.android.music.activitymanagement.C$AutoValue_KeepOnManager_Item",
+        "com.google.android.music.activitymanagement.C$AutoValue_KeepOnManager_ItemState",
+        "com.google.android.music.ads.C$AutoValue_AdInfo",
+        "com.google.android.music.ads.C$AutoValue_ContainerStartContext",
+        "com.google.android.music.awareness.C$AutoValue_FenceId",
+        "com.google.android.music.innerjam.models.C$AutoValue_InnerjamCluster",
+        "com.google.android.music.innerjam.models.C$AutoValue_InnerjamContextMenuItem",
+        "com.google.android.music.innerjam.models.C$AutoValue_InnerjamDocument",
+        "com.google.android.music.innerjam.models.C$AutoValue_InnerjamDocumentModuleHeader",
+        "com.google.android.music.innerjam.models.C$AutoValue_InnerjamItem",
+        "com.google.android.music.innerjam.models.C$AutoValue_InnerjamPage",
+        "com.google.android.music.innerjam.models.C$AutoValue_InnerjamPlayButton",
+        "com.google.android.music.keepon.models.C$AutoValue_KeepOnItem",
+        "com.google.android.music.keepon.models.C$AutoValue_ShouldKeepOnItem",
+        "com.google.android.music.mix.C$$AutoValue_MixDescriptor",
+        "com.google.android.music.models.C$AutoValue_Coupon",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_Action",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_DismissalOption",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_ExternalUrl",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_FinskyOffer",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_FoplessOffer",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_Icon",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_InternalUrl",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_NavigationAction",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_PurchaseOption",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_RequestCapability",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_ShowModule",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_StartPlayableItem",
+        "com.google.android.music.models.innerjam.elements.C$AutoValue_SubscriptionPurchaseInfo",
+        "com.google.android.music.models.innerjam.identifiers.C$AutoValue_CapabilityId",
+        "com.google.android.music.models.innerjam.identifiers.C$AutoValue_PlayableItemId",
+        "com.google.android.music.models.innerjam.renderers.C$AutoValue_BottomSheetMessage",
+        "com.google.android.music.models.innerjam.renderers.C$AutoValue_CompatibilityLoggingTokens",
+        "com.google.android.music.models.innerjam.renderers.C$AutoValue_IconTextButtonDescriptor",
+        "com.google.android.music.models.innerjam.renderers.C$AutoValue_Message",
+        "com.google.android.music.models.innerjam.renderers.C$AutoValue_RenderContext",
+        "com.google.android.music.models.innerjam.renderers.C$AutoValue_SystemNotificationMessage",
+        "com.google.android.music.models.innerjam.renderers.C$AutoValue_TextButtonDescriptor",
+        "com.google.android.music.models.innerjam.visuals.C$AutoValue_ActionableText",
+        "com.google.android.music.models.innerjam.visuals.C$AutoValue_AttributedText",
+        "com.google.android.music.playback2.mediarouter.C$AutoValue_MediaRouterSynchronizerImpl_Payload",
+        "com.google.android.music.search.C$AutoValue_SearchClusterInfo",
+        "com.google.android.music.store.C$AutoValue_ContainerDescriptor",
+        "com.google.android.music.ui.mylibrary.C$AutoValue_PodcastBrowseRecyclerFragment_CategoryFilter",
+        "com.google.android.music.ui.notifications.C$AutoValue_PodcastNotificationManager_PodcastSeriesAndEpisodeIds",
+        "com.google.common.flogger.backend.google.GooglePlatform",
+        "com.google.common.flogger.backend.system.DefaultPlatform",
+        "dalvik.system.DexClassLoader",
+        "dalvik.system.DexFile",
+        "dalvik.system.PathClassLoader",
+        "dalvik.system.VMStack",
+        "org.apache.http.ConnectionClosedException",
+        "org.apache.http.ConnectionReuseStrategy",
+        "org.apache.http.Header",
+        "org.apache.http.HttpEntity",
+        "org.apache.http.HttpEntityEnclosingRequest",
+        "org.apache.http.HttpException",
+        "org.apache.http.HttpHost",
+        "org.apache.http.HttpRequest",
+        "org.apache.http.HttpRequestInterceptor",
+        "org.apache.http.HttpResponse",
+        "org.apache.http.ProtocolException",
+        "org.apache.http.ProtocolVersion",
+        "org.apache.http.StatusLine",
+        "org.apache.http.client.AuthenticationHandler",
+        "org.apache.http.client.ClientProtocolException",
+        "org.apache.http.client.HttpClient",
+        "org.apache.http.client.HttpRequestRetryHandler",
+        "org.apache.http.client.HttpResponseException",
+        "org.apache.http.client.RedirectHandler",
+        "org.apache.http.client.RequestDirector",
+        "org.apache.http.client.ResponseHandler",
+        "org.apache.http.client.UserTokenHandler",
+        "org.apache.http.client.entity.UrlEncodedFormEntity",
+        "org.apache.http.client.methods.AbortableHttpRequest",
+        "org.apache.http.client.methods.HttpDelete",
+        "org.apache.http.client.methods.HttpEntityEnclosingRequestBase",
+        "org.apache.http.client.methods.HttpGet",
+        "org.apache.http.client.methods.HttpHead",
+        "org.apache.http.client.methods.HttpOptions",
+        "org.apache.http.client.methods.HttpPost",
+        "org.apache.http.client.methods.HttpPut",
+        "org.apache.http.client.methods.HttpRequestBase",
+        "org.apache.http.client.methods.HttpTrace",
+        "org.apache.http.client.methods.HttpUriRequest",
+        "org.apache.http.client.params.HttpClientParams",
+        "org.apache.http.conn.ClientConnectionManager",
+        "org.apache.http.conn.ClientConnectionOperator",
+        "org.apache.http.conn.ClientConnectionRequest",
+        "org.apache.http.conn.ConnectTimeoutException",
+        "org.apache.http.conn.ConnectionKeepAliveStrategy",
+        "org.apache.http.conn.ConnectionPoolTimeoutException",
+        "org.apache.http.conn.ManagedClientConnection",
+        "org.apache.http.conn.params.ConnManagerParamBean",
+        "org.apache.http.conn.params.ConnPerRouteBean",
+        "org.apache.http.conn.routing.HttpRoute",
+        "org.apache.http.conn.routing.HttpRoutePlanner",
+        "org.apache.http.conn.scheme.HostNameResolver",
+        "org.apache.http.conn.scheme.LayeredSocketFactory",
+        "org.apache.http.conn.scheme.Scheme",
+        "org.apache.http.conn.scheme.SchemeRegistry",
+        "org.apache.http.conn.scheme.SocketFactory",
+        "org.apache.http.conn.ssl.SSLSocketFactory",
+        "org.apache.http.entity.AbstractHttpEntity",
+        "org.apache.http.entity.BasicHttpEntity",
+        "org.apache.http.entity.ByteArrayEntity",
+        "org.apache.http.entity.HttpEntityWrapper",
+        "org.apache.http.entity.StringEntity",
+        "org.apache.http.impl.DefaultConnectionReuseStrategy",
+        "org.apache.http.impl.DefaultHttpResponseFactory",
+        "org.apache.http.impl.DefaultHttpServerConnection",
+        "org.apache.http.impl.client.DefaultHttpClient",
+        "org.apache.http.impl.client.DefaultHttpRequestRetryHandler",
+        "org.apache.http.impl.client.DefaultRequestDirector",
+        "org.apache.http.impl.client.EntityEnclosingRequestWrapper",
+        "org.apache.http.impl.client.RequestWrapper",
+        "org.apache.http.impl.conn.AbstractPoolEntry",
+        "org.apache.http.impl.conn.tsccm.AbstractConnPool",
+        "org.apache.http.impl.conn.tsccm.BasicPoolEntry",
+        "org.apache.http.impl.conn.tsccm.BasicPooledConnAdapter",
+        "org.apache.http.impl.conn.tsccm.ConnPoolByRoute",
+        "org.apache.http.impl.conn.tsccm.PoolEntryRequest",
+        "org.apache.http.impl.conn.tsccm.ThreadSafeClientConnManager",
+        "org.apache.http.impl.conn.tsccm.WaitingThreadAborter",
+        "org.apache.http.impl.cookie.DateParseException",
+        "org.apache.http.impl.cookie.DateUtils",
+        "org.apache.http.message.BasicHeader",
+        "org.apache.http.message.BasicHttpResponse",
+        "org.apache.http.message.BasicNameValuePair",
+        "org.apache.http.message.BasicStatusLine",
+        "org.apache.http.params.BasicHttpParams",
+        "org.apache.http.params.HttpConnectionParams",
+        "org.apache.http.params.HttpParams",
+        "org.apache.http.params.HttpProtocolParams",
+        "org.apache.http.protocol.BasicHttpContext",
+        "org.apache.http.protocol.BasicHttpProcessor",
+        "org.apache.http.protocol.HttpContext",
+        "org.apache.http.protocol.HttpProcessor",
+        "org.apache.http.protocol.HttpRequestExecutor",
+        "org.apache.http.protocol.HttpRequestHandler",
+        "org.apache.http.protocol.HttpRequestHandlerRegistry",
+        "org.apache.http.protocol.HttpService",
+        "org.apache.http.protocol.ResponseConnControl",
+        "org.apache.http.protocol.ResponseContent",
+        "org.apache.http.util.EncodingUtils",
+        "org.apache.http.util.EntityUtils",
+        "org.json.JSONArray",
+        "org.json.JSONException",
+        "org.json.JSONObject",
+        "org.json.JSONTokener"
+      ],
+      "note": "Imports are resolved against DEX definitions. JADX-renamed C$AutoValue classes and legacy platform packages therefore appear missing even though the source tree contains aliases or Android provides the classes.",
+      "unique_imports": 4968
+    },
+    "runtime_assets": {
+      "assets": [
+        "resources/assets/MusicClients.xml",
+        "resources/assets/config.xml",
+        "resources/assets/dial/certs/README",
+        "resources/assets/dial/certs/sonos-root--ca-new.crt",
+        "resources/assets/dial/certs/sonos-root-ca.crt"
+      ],
+      "bundled_public_trust_store": "resources/com/google/api/client/googleapis/google.jks",
+      "google_play_services_version": "10298000",
+      "native_libraries": [],
+      "raw_files": [
+        "resources/res/raw/gtm_default_container_v1",
+        "resources/res/raw/licenses.html"
+      ],
+      "reflection": {
+        "class_for_name_or_load_class_occurrences": 192
+      },
+      "service_loaders": {
+        "resources/META-INF/services/com.fasterxml.jackson.core.JsonFactory": [
+          "com.fasterxml.jackson.core.JsonFactory"
+        ],
+        "resources/META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader": [
+          "com.google.protobuf.java_com_google_android_apps_play_music_app__music_app_a8a294bGeneratedExtensionRegistryLite$Loader"
+        ]
+      }
+    }
+  },
+  "dex": {
+    "duplicate_class_descriptors": [],
+    "files": [
+      {
+        "defined_classes": 8615,
+        "defined_fields": 62116,
+        "defined_methods": 51778,
+        "matches_apk_entry": true,
+        "name": "classes.dex",
+        "sha256": "70f6e65bebe12a5f734f1123794b2beb0b12a4a61cc0d8ef1d6ad029aca7ae6c",
+        "size_bytes": 9997872
+      },
+      {
+        "defined_classes": 8069,
+        "defined_fields": 23702,
+        "defined_methods": 42270,
+        "matches_apk_entry": true,
+        "name": "classes2.dex",
+        "sha256": "9350a71d24127e366fc5baee556f00ef0a2289dd603e5c4180f633fa33ca3c17",
+        "size_bytes": 8239764
+      }
+    ],
+    "referenced_types": {
+      "defined_descriptors": 16684,
+      "external_array_types": 1323,
+      "external_descriptors": 2661,
+      "external_object_categories": {
+        "android_bundled_org": 113,
+        "android_framework": 782,
+        "app_or_vendor": 2,
+        "java_se": 384,
+        "javax": 34,
+        "runtime_internal": 14
+      },
+      "external_object_types": 1329,
+      "external_primitive_types": 9,
+      "unique_descriptors": 19345
+    },
+    "totals": {
+      "defined_classes": 16684,
+      "defined_fields": 85818,
+      "defined_methods": 94048,
+      "duplicate_class_definitions": 0
+    }
+  },
+  "manifest": {
+    "application": {
+      "backup_agent": "com.google.android.music.preferences.MusicPreferencesBackupAgent",
+      "name": "com.google.android.music.ui.PhoneMusicApplication",
+      "process": ":main",
+      "restricted_account_type": "com.google",
+      "uses_cleartext_traffic": "true"
+    },
+    "compile_sdk": "29",
+    "compile_sdk_codename": "10",
+    "component_counts": {
+      "activity": 59,
+      "activity-alias": 6,
+      "provider": 6,
+      "receiver": 32,
+      "service": 26
+    },
+    "component_process_counts": {
+      "activity": {
+        ":ui": 55,
+        "[application default]": 4
+      },
+      "activity-alias": {
+        ":ui": 5,
+        "[application default]": 1
+      },
+      "provider": {
+        ":main": 4,
+        ":ui": 1,
+        "[application default]": 1
+      },
+      "receiver": {
+        ":main": 19,
+        "[application default]": 13
+      },
+      "service": {
+        ":main": 19,
+        "[application default]": 7
+      }
+    },
+    "declared_component_classes_absent_from_dex": [
+      {
+        "kind": "service",
+        "name": "com.google.android.music.playback.MusicPlaybackService"
+      },
+      {
+        "kind": "service",
+        "name": "com.google.android.music.sync.google.gcm.DeviceGroupNotificationIntentService"
+      }
+    ],
+    "exported_without_explicit_permission": [
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.HomeActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.playback.PlaySongsActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.sharing.SharedSongsActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.TopChartsIcingActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.CreatePlaylistShortcutActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.settings.LicenseActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.settings.LmarkLicenseActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.playback.AudioPreviewActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.MusicPickerActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.search.SearchResultTrampolineActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.search.SoundSearchActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.TrackContainerActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.navigation.ShortcutTrampolineActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.music.ui.search.VoiceActionsActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity",
+        "name": "com.google.android.gms.appinvite.PreviewActivity",
+        "process": null
+      },
+      {
+        "kind": "service",
+        "name": "com.google.android.music.browse.MediaBrowserService",
+        "process": ":main"
+      },
+      {
+        "kind": "service",
+        "name": "com.google.android.music.sync.SyncAdapterService",
+        "process": ":main"
+      },
+      {
+        "kind": "service",
+        "name": "com.google.android.music.MusicUserContentBinder.MusicUserContentService",
+        "process": ":main"
+      },
+      {
+        "kind": "receiver",
+        "name": "com.google.android.music.AccountsBroadcastReceiver",
+        "process": null
+      },
+      {
+        "kind": "receiver",
+        "name": "com.android.music.MediaAppWidgetProvider",
+        "process": ":main"
+      },
+      {
+        "kind": "receiver",
+        "name": "com.google.android.music.homewidgets.IFLWidgetProvider",
+        "process": ":main"
+      },
+      {
+        "kind": "receiver",
+        "name": "com.google.android.music.playback.MediaButtonIntentReceiver",
+        "process": ":main"
+      },
+      {
+        "kind": "provider",
+        "name": "com.google.android.music.api.MusicPublicContentProvider",
+        "process": ":main"
+      },
+      {
+        "kind": "provider",
+        "name": "com.google.android.music.store.MusicContentProvider",
+        "process": ":main"
+      },
+      {
+        "kind": "activity-alias",
+        "name": "com.android.music.activitymanagement.TopLevelActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity-alias",
+        "name": "com.android.music.MusicBrowserActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity-alias",
+        "name": "com.google.android.music.Settings.NetworkUsage",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity-alias",
+        "name": "com.google.android.music.PlaylistShortcutActivity",
+        "process": ":ui"
+      },
+      {
+        "kind": "activity-alias",
+        "name": "com.android.music.PlaylistShortcutActivity",
+        "process": ":ui"
+      }
+    ],
+    "launcher": [
+      {
+        "alias": "com.android.music.activitymanagement.TopLevelActivity",
+        "process": ":ui",
+        "target_activity": "com.google.android.music.ui.HomeActivity"
+      }
+    ],
+    "original_packages": [
+      "com.android.music",
+      "com.android.music"
+    ],
+    "package": "com.google.android.music",
+    "permissions": {
+      "declared_permissions": [
+        {
+          "name": "com.google.android.music.permission.C2D_MESSAGE",
+          "protection_level": "signature"
+        }
+      ],
+      "read_external_storage_declared": false,
+      "uses_permission": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.AUTHENTICATE_ACCOUNTS",
+        "android.permission.BIND_JOB_SERVICE",
+        "android.permission.BLUETOOTH",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.GET_ACCOUNTS",
+        "android.permission.GET_PACKAGE_SIZE",
+        "android.permission.INTERNET",
+        "android.permission.MANAGE_ACCOUNTS",
+        "android.permission.READ_SYNC_SETTINGS",
+        "android.permission.READ_SYNC_STATS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SUBSCRIBED_FEEDS_READ",
+        "android.permission.SUBSCRIBED_FEEDS_WRITE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.USE_CREDENTIALS",
+        "android.permission.WAKE_LOCK",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.WRITE_SETTINGS",
+        "android.permission.WRITE_SYNC_SETTINGS",
+        "com.google.android.c2dm.permission.RECEIVE",
+        "com.google.android.gms.permission.ACTIVITY_RECOGNITION",
+        "com.google.android.music.permission.C2D_MESSAGE",
+        "com.google.android.providers.gsf.permission.READ_GSERVICES",
+        "com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY"
+      ],
+      "uses_permission_sdk_23": [
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "write_external_storage_declared": true
+    },
+    "uses_sdk": {
+      "min_sdk": "16",
+      "target_sdk": "28"
+    },
+    "version_code": null,
+    "version_name": null
+  },
+  "permission_risk": {
+    "import_helper_skips_without_read_permission": true,
+    "manifest_declares_read_external_storage": false,
+    "permission_utils_requests_read_external_storage": true
+  },
+  "provenance": {
+    "build_data": {
+      "build.label": "gmscore_v9.1_SDK_RC07",
+      "build.time": "Mon Mar 13 13\\:25\\:40 2017 (1489436740)",
+      "build.tool": "Blaze, release blaze-2016.10.31-3 (mainline @137718172)",
+      "build.versionmap": "map 0 { // }"
+    },
+    "build_data_is_music_app_toolchain": false,
+    "decoded_resources_arsc_present": false,
+    "decompiler_style": "JADX",
+    "exact_jadx_version_recoverable": false,
+    "source_markers_show_classes_dex_and_classes2_dex": true
+  },
+  "repository": {
+    "build_system_files_present": {
+      "gradle_wrapper": false,
+      "gradle_wrapper_jar": false,
+      "root_build_gradle": false,
+      "settings_gradle": false
+    },
+    "files": {
+      "decoded_res_files": 3498,
+      "decoded_res_xml_files": 1691,
+      "resource_files": 3515,
+      "source_java": 7587,
+      "xml_files": 1694
+    },
+    "resource_extensions": {
+      ".crt": 2,
+      ".dex": 2,
+      ".generatedextensionregistryloader": 1,
+      ".html": 1,
+      ".jks": 1,
+      ".jsonfactory": 1,
+      ".mf": 1,
+      ".png": 1805,
+      ".properties": 1,
+      ".rsa": 1,
+      ".sf": 1,
+      ".txt": 2,
+      ".xml": 1694,
+      "[no extension]": 2
+    },
+    "source_top_level_packages": {
+      "a": 8,
+      "android": 442,
+      "androidx": 253,
+      "com": 6667,
+      "javax": 1,
+      "junit": 15,
+      "logs": 8,
+      "okio": 21,
+      "org": 154,
+      "repackaged": 18
+    },
+    "tracked_snapshot_inputs": {
+      "bin": 1,
+      "plan": 1,
+      "resources": 3515,
+      "sources": 7587,
+      "total": 11104
+    }
+  },
+  "resources": {
+    "arsc": {
+      "locales": 115,
+      "public_ids_without_values": [],
+      "unique_configured_entries": 69462
+    },
+    "decoded_public_xml_entries": 7203,
+    "decoded_unique_public_ids": 7203,
+    "generated_r": {
+      "app_r_integer_field_occurrences": 8382,
+      "app_r_unique_integer_fields": 8295,
+      "build_config_files": 0,
+      "build_config_references": 0,
+      "files_referencing_app_r": 347,
+      "r_java_files": 41
+    },
+    "known_file_backed_exceptions": {
+      "nine_patch_png_files_without_dot9_suffix": 177,
+      "nowplaying_art_page": {
+        "arsc_values": [
+          "res/TQ.xml",
+          "res/Ck.xml",
+          "res/TQ.xml"
+        ],
+        "assessment": "Alias-like entry with ARSC values but no same-named decoded file; reconstruct from the APK/ARSC during the Gradle port.",
+        "decoded_layout_candidates": [
+          "resources/res/layout/nowplaying_art_page_mutant.xml",
+          "resources/res/layout/nowplaying_art_page_regular.xml"
+        ],
+        "id": "0x7f0c00d7"
+      },
+      "raw_licenses_decoded_as": "resources/res/raw/licenses.html",
+      "renamed_synthetic_drawables": [
+        "res_0x7f080000_avd_hide_password__0.xml",
+        "res_0x7f080001_avd_hide_password__1.xml",
+        "res_0x7f080002_avd_hide_password__2.xml",
+        "res_0x7f080003_avd_show_password__0.xml",
+        "res_0x7f080004_avd_show_password__1.xml",
+        "res_0x7f080005_avd_show_password__2.xml"
+      ],
+      "values_files": 404
+    },
+    "ordinary_definition_audit": {
+      "ordinary_resource_gaps": [
+        {
+          "name": "nowplaying_art_page",
+          "type": "layout"
+        }
+      ],
+      "public_only_ids": 296,
+      "public_only_ids_by_type": {
+        "id": 296
+      },
+      "public_only_ids_missing_generated_r_fields": [],
+      "public_only_ids_with_generated_r_fields": 296
+    },
+    "public_declarations": 9687,
+    "public_declarations_by_type": {
+      "anim": 56,
+      "animator": 15,
+      "array": 4,
+      "attr": 925,
+      "bool": 22,
+      "color": 575,
+      "dimen": 1660,
+      "drawable": 2203,
+      "id": 981,
+      "integer": 72,
+      "interpolator": 16,
+      "layout": 649,
+      "menu": 2,
+      "mipmap": 22,
+      "plurals": 15,
+      "raw": 2,
+      "string": 1134,
+      "style": 1322,
+      "xml": 12
+    },
+    "public_id_sets_match": true,
+    "public_name_mismatches": [
+      {
+        "compiled": {
+          "name": "$avd_hide_password__0",
+          "type": "drawable"
+        },
+        "decoded": {
+          "name": "res_0x7f080000_avd_hide_password__0",
+          "type": "drawable"
+        },
+        "id": "0x7f080000"
+      },
+      {
+        "compiled": {
+          "name": "$avd_hide_password__1",
+          "type": "drawable"
+        },
+        "decoded": {
+          "name": "res_0x7f080001_avd_hide_password__1",
+          "type": "drawable"
+        },
+        "id": "0x7f080001"
+      },
+      {
+        "compiled": {
+          "name": "$avd_hide_password__2",
+          "type": "drawable"
+        },
+        "decoded": {
+          "name": "res_0x7f080002_avd_hide_password__2",
+          "type": "drawable"
+        },
+        "id": "0x7f080002"
+      },
+      {
+        "compiled": {
+          "name": "$avd_show_password__0",
+          "type": "drawable"
+        },
+        "decoded": {
+          "name": "res_0x7f080003_avd_show_password__0",
+          "type": "drawable"
+        },
+        "id": "0x7f080003"
+      },
+      {
+        "compiled": {
+          "name": "$avd_show_password__1",
+          "type": "drawable"
+        },
+        "decoded": {
+          "name": "res_0x7f080004_avd_show_password__1",
+          "type": "drawable"
+        },
+        "id": "0x7f080004"
+      },
+      {
+        "compiled": {
+          "name": "$avd_show_password__2",
+          "type": "drawable"
+        },
+        "decoded": {
+          "name": "res_0x7f080005_avd_show_password__2",
+          "type": "drawable"
+        },
+        "id": "0x7f080005"
+      }
+    ],
+    "references": {
+      "occurrences": 12808,
+      "pattern": "@(\\+?)(?:([A-Za-z_][\\w.]*):)?([A-Za-z_][\\w]*)/([A-Za-z0-9_.$]+)",
+      "unique_type_name_pairs": 3845,
+      "unresolved": [],
+      "unresolved_count": 0
+    },
+    "repeated_public_declarations": 2484,
+    "unique_public_ids": 7203,
+    "xml": {
+      "files": 1694,
+      "parse_errors": []
+    }
+  },
+  "schema_version": 1,
+  "security_scan": {
+    "aws_access_key_pattern_files": [],
+    "google_api_key_pattern_files": [
+      "sources/com/google/android/gms/ads/internal/config/Flags.java",
+      "sources/com/google/android/music/sync/api/MusicUrl.java",
+      "sources/com/google/android/music/ui/youtube/VideoPlayerActivity.java",
+      "sources/com/google/android/music/youtube/YouTubeUtils.java"
+    ],
+    "note": "Pattern matches are review markers, not proof of live credentials. No private key marker was confirmed; historical API keys must not be reused.",
+    "private_key_marker_files": []
+  },
+  "sources": {
+    "class_mapping": {
+      "accounted_classes": 16684,
+      "defined_classes": 16684,
+      "direct_declaration_matches": 12888,
+      "enclosing_source_matches": 2928,
+      "explained_synthetic_classes": {
+        "com.google.android.music.mix.$AutoValue_MixDescriptor": "sources/com/google/android/music/mix/AutoValue_MixDescriptor.java"
+      },
+      "generic_mapped_classes": 16683,
+      "naive_audit_caveat": "An earlier naive declaration/path audit reported 869 apparent extra DEX classes. The alias-aware mapping supersedes that count; it is not a missing-source count.",
+      "rename_alias_matches": 867,
+      "source_files_unused": [],
+      "source_files_used": 7587,
+      "unmatched_after_generic_mapping": [
+        "com.google.android.music.mix.$AutoValue_MixDescriptor"
+      ]
+    },
+    "direct_declarations": 13757,
+    "java_files": 7587,
+    "markers": {
+      "code_restructure": {
+        "files": 105,
+        "occurrences": 456
+      },
+      "collision_renames": {
+        "files": 231,
+        "occurrences": 417
+      },
+      "duplicated_region": {
+        "files": 147,
+        "occurrences": 458
+      },
+      "files_with_any_jadx_marker": 2989,
+      "illegal_instructions": {
+        "files": 19,
+        "occurrences": 23
+      },
+      "inconsistent_code": {
+        "files": 227,
+        "occurrences": 327
+      },
+      "jadx_error": {
+        "files": 4,
+        "occurrences": 14
+      },
+      "jadx_error_files": [
+        "sources/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java",
+        "sources/com/google/android/music/config/sync/ConfigSyncHelper.java",
+        "sources/com/google/android/music/store/DownloadQueueContentProviderHelper.java",
+        "sources/org/codehaus/jackson/impl/ReaderBasedParser.java"
+      ],
+      "jadx_info": {
+        "files": 2803,
+        "occurrences": 8128
+      },
+      "jadx_warn": {
+        "files": 561,
+        "occurrences": 1766
+      },
+      "method_stubs": {
+        "files": 230,
+        "occurrences": 330
+      },
+      "moved_super": {
+        "files": 4,
+        "occurrences": 30
+      },
+      "multi_variable_inference": {
+        "files": 108,
+        "occurrences": 161
+      },
+      "rename_aliases": {
+        "files": 1670,
+        "occurrences": 2541
+      },
+      "switch_order": {
+        "files": 28,
+        "occurrences": 34
+      }
+    },
+    "method_stubs": [
+      "a.a.a.a.a.b.a(java.lang.Object, java.lang.Object, boolean, java.lang.Class, java.lang.String[]):boolean",
+      "android.arch.persistence.room.RoomDatabase.MigrationContainer.findUpMigrationPath(java.util.List, boolean, int, int):java.util.List",
+      "android.support.v4.app.FragmentManagerImpl.enqueueAction(android.support.v4.app.FragmentManagerImpl$OpGenerator, boolean):void",
+      "android.support.v4.app.FragmentManagerImpl.moveToState(android.support.v4.app.Fragment, int, int, int, boolean):void",
+      "android.support.v4.app.FragmentTransition.addToFirstInLastOut(android.support.v4.app.BackStackRecord, android.support.v4.app.FragmentTransaction$Op, android.util.SparseArray, boolean, boolean):void",
+      "android.support.v4.app.NotificationCompat.Style.applyStandardTemplate(boolean, int, boolean):android.widget.RemoteViews",
+      "android.support.v4.content.res.GradientColorInflaterCompat.inflateChildElements(android.content.res.Resources, org.xmlpull.v1.XmlPullParser, android.util.AttributeSet, android.content.res.Resources$Theme):android.support.v4.content.res.GradientColorInflaterCompat$ColorStops",
+      "android.support.v4.content.res.ResourcesCompat.loadFont(android.content.Context, android.content.res.Resources, android.util.TypedValue, int, int, android.support.v4.content.res.ResourcesCompat$FontCallback, android.os.Handler, boolean):android.graphics.Typeface",
+      "android.support.v4.graphics.PathParser.extract(java.lang.String, int, android.support.v4.graphics.PathParser$ExtractFloatResult):void",
+      "android.support.v4.graphics.drawable.IconCompat.loadDrawableInner(android.content.Context):android.graphics.drawable.Drawable",
+      "android.support.v4.graphics.drawable.IconCompat.toString():java.lang.String",
+      "android.support.v4.media.MediaDescriptionCompat.fromMediaDescription(java.lang.Object):android.support.v4.media.MediaDescriptionCompat",
+      "android.support.v4.provider.FontsContractCompat.getFontFromProvider(android.content.Context, android.support.v4.provider.FontRequest, java.lang.String, android.os.CancellationSignal):android.support.v4.provider.FontsContractCompat$FontInfo[]",
+      "android.support.v4.util.LruCache.trimToSize(int):void",
+      "android.support.v4.widget.AutoScrollHelper.onTouch(android.view.View, android.view.MotionEvent):boolean",
+      "android.support.v4.widget.ViewDragHelper.shouldInterceptTouchEvent(android.view.MotionEvent):boolean",
+      "android.support.v7.app.AppCompatDelegateImpl.startSupportActionModeFromWindow(android.support.v7.view.ActionMode$Callback):android.support.v7.view.ActionMode",
+      "android.support.v7.graphics.drawable.DrawableContainer.animate(boolean):void",
+      "android.support.v7.util.DiffUtil.diffPartial(android.support.v7.util.DiffUtil$Callback, int, int, int, int, int[], int[], int):android.support.v7.util.DiffUtil$Snake",
+      "android.support.v7.view.SupportMenuInflater.parseMenu(org.xmlpull.v1.XmlPullParser, android.util.AttributeSet, android.view.Menu):void",
+      "android.support.v7.widget.AppCompatCompoundButtonHelper.loadFromAttributes(android.util.AttributeSet, int):void",
+      "android.support.v7.widget.AppCompatSpinner.<init>(android.content.Context, android.util.AttributeSet, int, int, android.content.res.Resources$Theme):void",
+      "android.support.v7.widget.ContentFrameLayout.onMeasure(int, int):void",
+      "android.support.v7.widget.DropDownListView.onForwardedEvent(android.view.MotionEvent, int):boolean",
+      "android.support.v7.widget.ForwardingListener.onTouchObserved(android.view.MotionEvent):boolean",
+      "android.support.v7.widget.GridLayoutManager.layoutChunk(android.support.v7.widget.RecyclerView$Recycler, android.support.v7.widget.RecyclerView$State, android.support.v7.widget.LinearLayoutManager$LayoutState, android.support.v7.widget.LinearLayoutManager$LayoutChunkResult):void",
+      "android.support.v7.widget.LinearLayoutCompat.layoutHorizontal(int, int, int, int):void",
+      "android.support.v7.widget.LinearLayoutCompat.measureVertical(int, int):void",
+      "android.support.v7.widget.OpReorderer.swapMoveUpdate(java.util.List, int, android.support.v7.widget.AdapterHelper$UpdateOp, int, android.support.v7.widget.AdapterHelper$UpdateOp):void",
+      "android.support.v7.widget.RecyclerView.Recycler.tryGetViewHolderForPositionByDeadline(int, boolean, long):android.support.v7.widget.RecyclerView$ViewHolder",
+      "android.support.v7.widget.RecyclerView.findContainingItemView(android.view.View):android.view.View",
+      "android.support.v7.widget.RecyclerView.findViewHolderForPosition(int, boolean):android.support.v7.widget.RecyclerView$ViewHolder",
+      "android.support.v7.widget.RecyclerView.onAttachedToWindow():void",
+      "android.support.v7.widget.RecyclerView.scrollByInternal(int, int, android.view.MotionEvent):boolean",
+      "android.support.v7.widget.StaggeredGridLayoutManager.onLayoutChildren(android.support.v7.widget.RecyclerView$Recycler, android.support.v7.widget.RecyclerView$State, boolean):void",
+      "android.support.v7.widget.SwitchCompat.onTouchEvent(android.view.MotionEvent):boolean",
+      "androidx.coordinatorlayout.widget.CoordinatorLayout.onMeasure(int, int):void",
+      "androidx.coordinatorlayout.widget.CoordinatorLayout.onTouchEvent(android.view.MotionEvent):boolean",
+      "androidx.drawerlayout.widget.DrawerLayout.onInterceptTouchEvent(android.view.MotionEvent):boolean",
+      "androidx.mediarouter.app.MediaRouteChooserDialog.<init>(android.content.Context, int):void",
+      "androidx.mediarouter.app.MediaRouteControllerDialog.<init>(android.content.Context, int):void",
+      "androidx.mediarouter.app.MediaRouteControllerDialog.FetchArtTask.doInBackground(java.lang.Void[]):android.graphics.Bitmap",
+      "androidx.mediarouter.app.MediaRouteDynamicChooserDialog.<init>(android.content.Context, int):void",
+      "androidx.mediarouter.app.MediaRouteDynamicControllerDialog.<init>(android.content.Context, int):void",
+      "androidx.mediarouter.app.MediaRouteDynamicControllerDialog.FetchArtTask.doInBackground(java.lang.Void[]):android.graphics.Bitmap",
+      "androidx.slidingpanelayout.widget.SlidingPaneLayout.parallaxOtherViews(float):void",
+      "androidx.transition.ViewGroupUtilsApi14.suppressLayout(android.view.ViewGroup, boolean):void",
+      "androidx.transition.Visibility.onDisappear(android.view.ViewGroup, androidx.transition.TransitionValues, int, androidx.transition.TransitionValues, int):android.animation.Animator",
+      "androidx.vectordrawable.graphics.drawable.AnimationUtilsCompat.createInterpolatorFromXml(android.content.Context, android.content.res.Resources, android.content.res.Resources$Theme, org.xmlpull.v1.XmlPullParser):android.view.animation.Interpolator",
+      "androidx.vectordrawable.graphics.drawable.AnimatorInflaterCompat.createAnimatorFromXml(android.content.Context, android.content.res.Resources, android.content.res.Resources$Theme, org.xmlpull.v1.XmlPullParser, android.util.AttributeSet, android.animation.AnimatorSet, int, float):android.animation.Animator",
+      "androidx.viewpager.widget.ViewPager.populate(int):void",
+      "androidx.viewpager2.widget.ScrollEventAdapter.onScrolled(android.support.v7.widget.RecyclerView, int, int):void",
+      "androidx.work.Data.fromByteArray(byte[]):androidx.work.Data",
+      "androidx.work.impl.WorkerWrapper.resolve(boolean):void",
+      "androidx.work.impl.model.WorkTypeConverters.byteArrayToContentUriTriggers(byte[]):androidx.work.ContentUriTriggers",
+      "androidx.work.impl.utils.EnqueueRunnable.enqueueWorkWithPrerequisites(androidx.work.impl.WorkManagerImpl, java.util.List, java.lang.String[], java.lang.String, androidx.work.ExistingWorkPolicy):boolean",
+      "com.android.volley.toolbox.BasicNetwork.performRequest(com.android.volley.Request):com.android.volley.NetworkResponse",
+      "com.fasterxml.jackson.core.json.ReaderBasedJsonParser._handleOddName2(int, int, int[]):java.lang.String",
+      "com.fasterxml.jackson.core.json.ReaderBasedJsonParser._handleOddValue(int):com.fasterxml.jackson.core.JsonToken",
+      "com.fasterxml.jackson.core.json.ReaderBasedJsonParser._skipCComment():void",
+      "com.fasterxml.jackson.core.json.UTF8JsonGenerator._writeRawSegment(char[], int, int):void",
+      "com.fasterxml.jackson.core.json.UTF8JsonGenerator._writeSegmentedRaw(char[], int, int):void",
+      "com.fasterxml.jackson.core.json.UTF8JsonGenerator.writeRaw(char[], int, int):void",
+      "com.fasterxml.jackson.core.json.UTF8StreamJsonParser._handleUnexpectedValue(int):com.fasterxml.jackson.core.JsonToken",
+      "com.fasterxml.jackson.core.json.UTF8StreamJsonParser._parseNumber2(char[], int, boolean, int):com.fasterxml.jackson.core.JsonToken",
+      "com.fasterxml.jackson.core.json.UTF8StreamJsonParser._skipCComment():void",
+      "com.fasterxml.jackson.core.json.WriterBasedJsonGenerator._writeSegmentASCII(int, int):void",
+      "com.fasterxml.jackson.core.json.WriterBasedJsonGenerator._writeSegmentCustom(int):void",
+      "com.fasterxml.jackson.core.json.WriterBasedJsonGenerator._writeString2(int):void",
+      "com.fasterxml.jackson.core.json.WriterBasedJsonGenerator._writeStringASCII(int, int):void",
+      "com.fasterxml.jackson.core.json.WriterBasedJsonGenerator._writeStringCustom(int):void",
+      "com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer._verifyLongName(int[], int, int):boolean",
+      "com.google.ads.interactivemedia.v3.a.d.a.s():int",
+      "com.google.ads.interactivemedia.v3.a.d.a.t():java.lang.String",
+      "com.google.ads.interactivemedia.v3.a.d.a.u():void",
+      "com.google.ads.interactivemedia.v3.a.d.c.d(java.lang.String):void",
+      "com.google.android.exoplayer.MediaCodecTrackRenderer.DecoderInitializationException.<init>(com.google.android.exoplayer.MediaFormat, java.lang.Throwable, boolean, int):void",
+      "com.google.android.exoplayer.MediaCodecTrackRenderer.DecoderInitializationException.<init>(com.google.android.exoplayer.MediaFormat, java.lang.Throwable, boolean, java.lang.String):void",
+      "com.google.android.exoplayer.audio.AudioTrack.InitializationException.<init>(int, int, int, int):void",
+      "com.google.android.exoplayer.audio.AudioTrack.WriteException.<init>(int):void",
+      "com.google.android.exoplayer.audio.AudioTrack.configure(java.lang.String, int, int, int, int):void",
+      "com.google.android.exoplayer.audio.AudioTrack.handleBuffer(java.nio.ByteBuffer, int, int, long):int",
+      "com.google.android.exoplayer.extractor.ExtractorSampleSource.UnrecognizedInputFormatException.<init>(com.google.android.exoplayer.extractor.Extractor[]):void",
+      "com.google.android.exoplayer.extractor.mp3.Id3Util.findNextComment(int, com.google.android.exoplayer.util.ParsableByteArray):android.util.Pair",
+      "com.google.android.exoplayer.extractor.ts.TsExtractor.PmtReader.consume(com.google.android.exoplayer.util.ParsableByteArray, boolean, com.google.android.exoplayer.extractor.ExtractorOutput):void",
+      "com.google.android.exoplayer.extractor.ts.TsExtractor.read(com.google.android.exoplayer.extractor.ExtractorInput, com.google.android.exoplayer.extractor.PositionHolder):int",
+      "com.google.android.exoplayer.extractor.ts.TsExtractor.sniff(com.google.android.exoplayer.extractor.ExtractorInput):boolean",
+      "com.google.android.exoplayer.extractor.webm.Sniffer.sniff(com.google.android.exoplayer.extractor.ExtractorInput):boolean",
+      "com.google.android.exoplayer.extractor.webm.WebmExtractor.binaryElement(int, int, com.google.android.exoplayer.extractor.ExtractorInput):void",
+      "com.google.android.exoplayer.upstream.DefaultAllocator.release(com.google.android.exoplayer.upstream.Allocation):void",
+      "com.google.android.exoplayer.upstream.DefaultHttpDataSource.getContentLength(java.net.HttpURLConnection):long",
+      "com.google.android.exoplayer.upstream.HttpDataSource.InvalidContentTypeException.<init>(java.lang.String, com.google.android.exoplayer.upstream.DataSpec):void",
+      "com.google.android.exoplayer.upstream.HttpDataSource.InvalidResponseCodeException.<init>(int, java.util.Map, com.google.android.exoplayer.upstream.DataSpec):void",
+      "com.google.android.exoplayer.upstream.Loader.UnexpectedLoaderException.<init>(java.lang.Throwable):void",
+      "com.google.android.gms.ads.AdSize.<init>(int, int):void",
+      "com.google.android.gms.ads.internal.overlay.zzd.onMeasure(int, int):void",
+      "com.google.android.gms.ads.internal.overlay.zze.zzA(boolean):void",
+      "com.google.android.gms.ads.internal.purchase.zzh.getRecordCount():int",
+      "com.google.android.gms.ads.internal.purchase.zzh.zziR():void",
+      "com.google.android.gms.ads.internal.purchase.zzh.zzl(long):java.util.List",
+      "com.google.android.gms.analytics.internal.zzah.zza(java.net.URL, byte[]):int",
+      "com.google.android.gms.analytics.internal.zzah.zzb(java.net.URL, byte[]):int",
+      "com.google.android.gms.analytics.internal.zzj.zzA(long):java.util.List",
+      "com.google.android.gms.analytics.internal.zzj.zzx(long):java.util.List",
+      "com.google.android.gms.analytics.internal.zzl.zzod():void",
+      "com.google.android.gms.analytics.internal.zzl.zzoj():void",
+      "com.google.android.gms.analytics.internal.zzn.zzat(android.content.Context):java.lang.String",
+      "com.google.android.gms.analytics.internal.zzn.zzop():java.lang.String",
+      "com.google.android.gms.cast.MediaStatus.zza(org.json.JSONObject, int):int",
+      "com.google.android.gms.cast.MediaStatus.zzp(org.json.JSONObject):boolean",
+      "com.google.android.gms.cast.MediaTrack.toJson():org.json.JSONObject",
+      "com.google.android.gms.cast.TextTrackStyle.toJson():org.json.JSONObject",
+      "com.google.android.gms.cast.VideoInfo.zzq(org.json.JSONObject):com.google.android.gms.cast.VideoInfo",
+      "com.google.android.gms.common.internal.safeparcel.zzb.zza.<init>(java.lang.String, android.os.Parcel):void",
+      "com.google.android.gms.dynamite.DynamiteModule.zzd(android.content.Context, java.lang.String, boolean):int",
+      "com.google.android.gms.internal.zzas.zza(android.content.Context, java.lang.String, boolean, android.view.View, byte[]):java.lang.String",
+      "com.google.android.gms.internal.zzbd.zza(java.io.File, java.lang.String):void",
+      "com.google.android.gms.internal.zzbd.zzb(java.io.File, java.lang.String):boolean",
+      "com.google.android.gms.internal.zzbz.zzbk():void",
+      "com.google.android.gms.internal.zzcfy.zza(java.lang.CharSequence, byte[], int, int):int",
+      "com.google.android.gms.internal.zzcfy.zza.<init>(int, int):void",
+      "com.google.android.gms.internal.zzcgo.zzcK(android.content.Context):java.lang.String",
+      "com.google.android.gms.internal.zzcw.zzdS():void",
+      "com.google.android.gms.internal.zzdh.run():void",
+      "com.google.android.gms.internal.zzdl.zzd(java.lang.String, boolean):java.lang.String[]",
+      "com.google.android.gms.internal.zzhb.<init>(com.google.android.gms.internal.zzha):void",
+      "com.google.android.gms.internal.zzhz.zza(com.google.android.gms.internal.zzhz$zzb):com.google.android.gms.internal.zzhz$zzc",
+      "com.google.android.gms.internal.zzig.zza.zza(android.content.Context, java.util.Map):android.content.Intent",
+      "com.google.android.gms.internal.zziq.zzac(java.lang.String):boolean",
+      "com.google.android.gms.internal.zzlk.zzcz():void",
+      "com.google.android.gms.internal.zzls.call():com.google.android.gms.internal.zzow",
+      "com.google.android.gms.internal.zzmf.<init>(com.google.android.gms.internal.zzmf$zza, long, java.lang.String, java.lang.String, java.lang.String):void",
+      "com.google.android.gms.internal.zzmq.AnonymousClass1.run():void",
+      "com.google.android.gms.internal.zzmx.zza(android.content.Context, com.google.android.gms.internal.zzjd, com.google.android.gms.ads.internal.config.zza, com.google.android.gms.internal.zzmw, com.google.android.gms.internal.zzmf):com.google.android.gms.internal.zzmi",
+      "com.google.android.gms.internal.zzmx.zza(com.google.android.gms.internal.zzmf, android.content.Context, java.lang.String, java.lang.String, java.lang.String, com.google.android.gms.internal.zznc, com.google.android.gms.internal.zzgg, com.google.android.gms.internal.zzmw):com.google.android.gms.internal.zzmi",
+      "com.google.android.gms.internal.zzmy.zza(android.content.Context, com.google.android.gms.internal.zzmf, java.lang.String):com.google.android.gms.internal.zzmi",
+      "com.google.android.gms.internal.zzmy.zzb(com.google.android.gms.internal.zzmi):org.json.JSONObject",
+      "com.google.android.gms.internal.zzpj.zzP(android.content.Context):boolean",
+      "com.google.android.gms.internal.zzqc.<init>(int, int, boolean, boolean, boolean):void",
+      "com.google.android.gms.internal.zzqv.onMeasure(int, int):void",
+      "com.google.android.gms.internal.zzu.zza(com.google.android.gms.internal.zzl):com.google.android.gms.internal.zzj",
+      "com.google.android.gms.internal.zzxh.zza(com.google.android.gms.internal.zzxj, long, int, org.json.JSONObject):long",
+      "com.google.android.gms.internal.zzyw.isConnected():boolean",
+      "com.google.android.gms.internal.zzzl.zza(java.lang.Iterable):com.google.android.gms.tasks.Task",
+      "com.google.android.gms.stats.WakeLock.zzju(java.lang.String):void",
+      "com.google.android.gms.stats.WakeLock.zzo(java.lang.String, long):void",
+      "com.google.android.gms.tagmanager.UniversalAnalyticsTag.zzb(com.google.android.gms.analytics.Tracker, java.util.Map):void",
+      "com.google.android.gms.tagmanager.zzbv.zzXW():int",
+      "com.google.android.gms.tagmanager.zzbv.zzXX():int",
+      "com.google.android.gms.tagmanager.zzbv.zzws(int):java.util.List",
+      "com.google.android.gms.tagmanager.zzbv.zzwt(int):java.util.List",
+      "com.google.android.gms.tagmanager.zzby.evaluate(java.util.Map):com.google.android.gms.internal.zzak$zza",
+      "com.google.android.gms.tagmanager.zzu.zzXy():int",
+      "com.google.android.gms.tagmanager.zzu.zzwn(int):java.util.List",
+      "com.google.android.libraries.directboot.DirectBootUtils.computeUserUnlockedWithUserManager(android.content.Context):boolean",
+      "com.google.android.libraries.flowlayoutmanager.FlowLayoutManager.fillUpForPosition(android.support.v7.widget.RecyclerView$Recycler, int, int, int):int",
+      "com.google.android.libraries.flowlayoutmanager.FlowLayoutManager.renderAndRecycleViews(android.support.v7.widget.RecyclerView$Recycler, int, int, int, int, int, int, int):int",
+      "com.google.android.libraries.performance.primes.CpuProfilingService.scheduleNextMonitoringWindow():void",
+      "com.google.android.libraries.performance.primes.CrashMetricService.PrimesUncaughtExceptionHandler.uncaughtException(java.lang.Thread, java.lang.Throwable):void",
+      "com.google.android.libraries.performance.primes.CrashMetricService.onPrimesInitialize():void",
+      "com.google.android.libraries.performance.primes.MemoryMetricService.lambda$recordEvent$6$MemoryMetricService(logs.proto.wireless.performance.mobile.ExtensionMetric$MetricExtension, java.lang.String, logs.proto.wireless.performance.mobile.MemoryMetric$MemoryUsageMetric$MemoryEventCode, boolean, java.lang.String):com.google.common.util.concurrent.ListenableFuture",
+      "com.google.android.material.appbar.HeaderBehavior.onInterceptTouchEvent(androidx.coordinatorlayout.widget.CoordinatorLayout, android.view.View, android.view.MotionEvent):boolean",
+      "com.google.android.material.appbar.HeaderBehavior.onTouchEvent(androidx.coordinatorlayout.widget.CoordinatorLayout, android.view.View, android.view.MotionEvent):boolean",
+      "com.google.android.material.bottomappbar.BottomAppBar.findDependentView():android.view.View",
+      "com.google.android.material.snackbar.SnackbarContentLayout.onMeasure(int, int):void",
+      "com.google.android.material.textfield.TextInputLayout.setTextAppearanceCompatWithErrorFallback(android.widget.TextView, int):void",
+      "com.google.android.music.Feature.isTopChartsAndNewReleasesEnabled(android.content.Context):boolean",
+      "com.google.android.music.ads.AudioAdPlayerController.AnonymousClass3.getCurrentCompanion():com.google.ads.interactivemedia.v3.impl.data.CompanionData",
+      "com.google.android.music.art.ArtDescriptorHandler.addArtBySuggestedMixId(com.google.android.music.art.ArtRequest, long):void",
+      "com.google.android.music.autocache.DailyWindow.getTriggerTime(long):long",
+      "com.google.android.music.browse.BrowserUtil.addAutoPlaylistItems(com.google.android.music.utils.ColumnIndexableCursor, java.util.List, com.google.android.music.browse.BrowserUtil$Options):void",
+      "com.google.android.music.browse.EntityBrowserSource.createMediaIdFromEntity(android.content.Context, com.google.play.music.entitybrowser.v1.Entity, com.google.android.music.store.TagNormalizer):com.google.android.music.browse.BrowserUtil$InternalMediaItem",
+      "com.google.android.music.browse.InnerjamToMediaItemMapper.getInnerjamHomePageMediaItems(android.content.Context, com.google.android.music.provider.repositories.AdaptiveHomeContentProviderRepository, android.net.Uri):java.util.List",
+      "com.google.android.music.cache.DiskCache.putProtoLite(java.lang.String, com.google.protobuf.MessageLite, long):void",
+      "com.google.android.music.cache.DiskCache.putString(java.lang.String, java.lang.String, long):void",
+      "com.google.android.music.cloudclient.AdaptiveHomeCloudRepository.getHome(com.google.internal.play.music.context.v1.ClientContextV1Proto$ClientType, boolean, com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient$PlaylogMusicClientExtension$InnerjamRequestTriggerInfo$TriggerType):com.google.android.music.cloudclient.VersionedResponse",
+      "com.google.android.music.cloudclient.MusicRequest.prepareRedirectRequestAndUpdateCookies(org.apache.http.HttpResponse, java.util.List):org.apache.http.client.methods.HttpGet",
+      "com.google.android.music.cloudclient.SyncQueueRequest.onSuccess(com.google.android.music.cloudclient.SyncCloudQueueResponseJson):void",
+      "com.google.android.music.cloudclient.Throttler.isAllowed(java.lang.String):boolean",
+      "com.google.android.music.config.sync.ConfigSyncHelper.processConfigResult(android.content.Context, com.google.android.music.preferences.MusicPreferences, com.google.android.music.sync.api.MusicApiClient$GetResult):com.google.android.music.config.sync.SyncConfigResult",
+      "com.google.android.music.content.ContentFiltersManager.AnonymousClass2.onServiceConnected(android.content.ComponentName, android.os.IBinder):void",
+      "com.google.android.music.dial.DialDevice.AnonymousClass9.onResultReceived(com.google.android.music.dial.model.GenericDialEvent):void",
+      "com.google.android.music.dial.GenericDialEventFactory.fromString(java.lang.String):com.google.android.music.dial.model.GenericDialEvent",
+      "com.google.android.music.dial.WebSocket.doTeardown(int):void",
+      "com.google.android.music.dial.WebSocket.getSSLInterestSet():int",
+      "com.google.android.music.dial.WebSocket.readMessages():boolean",
+      "com.google.android.music.download.MplayHandler.downloadTo(java.io.OutputStream):void",
+      "com.google.android.music.download.MplayHandler.getDownloadStream(java.lang.String):java.io.InputStream",
+      "com.google.android.music.download.cache.BaseCacheManager.getTempFileLocation(com.google.android.music.download.ContentIdentifier, int, long, int, com.google.android.music.download.cache.CacheStrategy):com.google.android.music.download.cache.FileLocation",
+      "com.google.android.music.download.cache.BaseCacheManager.storeInCache(com.google.android.music.download.DownloadRequest, com.google.android.music.download.DownloadProgress):java.lang.String",
+      "com.google.android.music.download.cache.CacheUtils.ArtworkPathResolver.resolveArtworkPath(java.lang.String, int):java.io.File",
+      "com.google.android.music.download.keepon.Keepon2Worker.handleProgress(com.google.android.music.download.TrackDownloadProgress):void",
+      "com.google.android.music.download.stream2.StreamRequestHandler.handle(org.apache.http.HttpRequest, org.apache.http.HttpResponse, org.apache.http.protocol.HttpContext):void",
+      "com.google.android.music.download.stream2.StreamingContent.waitForContentType():void",
+      "com.google.android.music.eventlog.GoogleTagManagerClient.getIntValue(java.lang.String, java.lang.Object):com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient$PlaylogMusicClientExtension$Container$ContainerType",
+      "com.google.android.music.keepon.database.KeepOnTableHelper.exists(com.google.android.music.store.DatabaseWrapper, com.google.android.music.activitymanagement.KeepOnManager$Item):boolean",
+      "com.google.android.music.mix.PlayQueueFeeder.handleMoreContent(com.google.android.music.mix.MixDescriptor, java.util.List, boolean, boolean, boolean, com.google.android.music.mix.PlayQueueFeeder$Listener):void",
+      "com.google.android.music.mix.PlayQueueFeeder.requestContentSync(com.google.android.music.mix.MixDescriptor, java.util.List, boolean, boolean, boolean):com.google.android.music.mix.PlayQueueFeeder$FeedResult",
+      "com.google.android.music.mix.PlayQueueFeeder.resetWoodstockRadioSync(android.content.Context, com.google.android.music.mix.WoodstockManager, com.google.android.music.mix.MixDescriptor, java.util.List, int, boolean, boolean):com.google.android.music.mix.PlayQueueFeeder$RadioFeedResult",
+      "com.google.android.music.mix.WoodstockManager.attemptSkip(java.lang.String, java.lang.String, long, com.google.android.music.store.ContainerDescriptor, boolean):int",
+      "com.google.android.music.playback2.MediaSessionCallback.lambda$playSongListOrMixDescriptor$0$MediaSessionCallback(com.google.android.music.medialist.SongList, com.google.android.music.mix.MixDescriptor, boolean):void",
+      "com.google.android.music.playback2.MusicPlaybackService.AnonymousClass11.onReceive(android.content.Context, android.content.Intent):void",
+      "com.google.android.music.playback2.remote.cast.CastRemotePlaybackClient2.handleLoadCloudQueue(com.google.android.music.playback2.players.PlayContext, boolean, boolean, java.lang.String, boolean):void",
+      "com.google.android.music.playback2.remote.cast.CastRemotePlaybackClient2.processIdleOnErrorStatusUpdate(org.json.JSONObject):com.google.android.music.cast.CastUtilsV2$PlaybackErrorInfo",
+      "com.google.android.music.provider.framework.utils.ParcelFileDescriptorFactory.newForBytes(byte[]):android.os.ParcelFileDescriptor",
+      "com.google.android.music.search.ClusteredSearchHelper.query():com.google.android.music.search.SearchCursor",
+      "com.google.android.music.store.ActivityEventsUtils.getActivityEvents(com.google.android.music.store.DatabaseWrapper, java.lang.String, java.util.List):java.util.List",
+      "com.google.android.music.store.ArtistDelegatedContentProvider.getArtistByIdCursor(com.google.android.music.store.MusicContentQuery, com.google.android.music.store.MusicContentQueryState):android.database.Cursor",
+      "com.google.android.music.store.AutoPlaylistCursorFactory.createRow(com.google.android.music.store.Store, java.lang.String[], long):java.util.ArrayList",
+      "com.google.android.music.store.BasePlayQueue.playNext(com.google.android.music.store.ContainerDescriptor, android.database.Cursor, boolean, int, android.os.Bundle):com.google.android.music.store.PlayQueueAddResult",
+      "com.google.android.music.store.CloudQueuePlayQueue.applyDiffsFromCloudQueue(com.google.android.music.store.DatabaseWrapper, long, java.util.List, java.util.Map, java.util.Map, java.util.List, java.lang.String, boolean, boolean, java.util.Map):void",
+      "com.google.android.music.store.DownloadQueueContentProviderHelper.getDownloadQueueMusicContent(android.content.Context, com.google.android.music.store.Store, java.lang.String[], android.os.CancellationSignal):android.database.Cursor",
+      "com.google.android.music.store.Filters.getMusicFilterIndex(android.content.Context, boolean, boolean):int",
+      "com.google.android.music.store.MainstageContentProviderHelper.queryRecent(android.content.Context, android.net.Uri, java.lang.String[], com.google.android.music.store.Store, int):android.database.Cursor",
+      "com.google.android.music.store.MediaStoreImportHelper.AnonymousClass2.run():void",
+      "com.google.android.music.store.MediaStoreImportHelper.Receiver.onBroadcastReceived(android.content.Context, android.content.Intent):void",
+      "com.google.android.music.store.MediaStoreImporter.importAudioFiles(android.database.Cursor):void",
+      "com.google.android.music.store.MediaStoreImporter.removeDeletedAudioFiles():void",
+      "com.google.android.music.store.MediaStoreImporter.setLocalMusicAlbumArtistBasedOnRemoteDup(android.content.Context):int",
+      "com.google.android.music.store.MusicContentProvider.handleSetAccount(android.net.Uri, android.content.ContentValues):void",
+      "com.google.android.music.store.MusicContentProvider.query(com.google.android.music.store.MusicContentQuery, com.google.android.music.store.MusicContentQueryState):android.database.Cursor",
+      "com.google.android.music.store.MusicFile.deleteAndGetLocalCacheFilepath(android.content.Context, com.google.android.music.store.DatabaseWrapper, int, java.lang.String):java.lang.String",
+      "com.google.android.music.store.MusicFileDatabaseRepository.hasRemoteSongs(int):boolean",
+      "com.google.android.music.store.PlaylistContentProviderHelper.query(android.net.Uri, int, java.lang.String[]):android.database.Cursor",
+      "com.google.android.music.store.PodcastContentProviderHelper.insertEpisodes(com.google.android.music.store.Store, java.lang.String):android.net.Uri",
+      "com.google.android.music.store.RecentItemsManager.addRecentlyAddedAlbums(com.google.android.music.store.DatabaseWrapper):void",
+      "com.google.android.music.store.RecentItemsManager.addRecentlyPlayedRadio(com.google.android.music.store.DatabaseWrapper):void",
+      "com.google.android.music.store.SearchManagerHandler.getMixedResultsCursor(android.content.Context, java.lang.String, java.lang.String):android.database.Cursor",
+      "com.google.android.music.store.SoundSearchPlaylistHelper.getSoundSearchPlaylistEntries(android.content.Context):java.util.List",
+      "com.google.android.music.store.Store.deleteAllMatchingLocalMusicFiles(long):int",
+      "com.google.android.music.store.Store.deleteFromMediaStore(android.content.Context, long):boolean",
+      "com.google.android.music.store.Store.getAutoPlayIsAllLocal(long):boolean",
+      "com.google.android.music.store.Store.removeOrphanedSuggestedMixes(com.google.android.music.store.DatabaseWrapper):int",
+      "com.google.android.music.store.Store.replaceSuggestedSeeds(com.google.android.music.store.DatabaseWrapper, int, java.lang.String[]):void",
+      "com.google.android.music.store.Store.tryToInsertOrUpdateExternalSongs(com.google.android.music.store.DatabaseWrapper, int, java.util.List, boolean):java.util.List",
+      "com.google.android.music.store.Store.updateCachedFileLocation(com.google.android.music.download.ContentIdentifier, java.lang.String, int, long, int, java.util.UUID, int, int):boolean",
+      "com.google.android.music.sync.api.MusicApiClientImpl.createAndExecuteMethod(com.google.android.music.sync.api.MusicApiClientImpl$HttpRequestCreator, android.accounts.Account, java.lang.String):com.google.android.music.sync.api.MusicApiClientImpl$MethodExecutionResult",
+      "com.google.android.music.sync.common.AbstractSyncAdapter.upload(android.content.SyncResult, java.util.HashMap):void",
+      "com.google.android.music.sync.common.DownstreamMerger.call():java.lang.Void",
+      "com.google.android.music.sync.common.DownstreamReader.call():java.lang.Void",
+      "com.google.android.music.sync.common.UpstreamReader.call():java.lang.Void",
+      "com.google.android.music.sync.google.MusicSyncAdapter.fetchDataFromServer(android.accounts.Account, com.google.android.music.sync.common.AbstractSyncAdapter$DownstreamFetchQueue, java.util.HashMap):boolean",
+      "com.google.android.music.sync.google.MusicUpstreamReader.fillQueueWithEntryTombstones():int",
+      "com.google.android.music.sync.google.MusicUpstreamReader.fillQueueWithPlaylistChanges():int",
+      "com.google.android.music.sync.google.MusicUpstreamReader.fillQueueWithPlaylistTombstones():int",
+      "com.google.android.music.sync.google.model.MagicPlaylistRequest.isValid():boolean",
+      "com.google.android.music.ui.BaseActivity.onCreateDialog(int, android.os.Bundle):android.app.Dialog",
+      "com.google.android.music.ui.ModifyPlaylistFragment.handleEdit():void",
+      "com.google.android.music.ui.cardlib.layout.PlayCardViewSmall.onLayout(boolean, int, int, int, int):void",
+      "com.google.android.music.ui.common.ExpandingScrollView.onTouchEvent(android.view.MotionEvent):boolean",
+      "com.google.android.music.ui.common.ScrollableViewGroup.onTouchEvent(android.view.MotionEvent):boolean",
+      "com.google.android.music.ui.url.MediaStoreContentUriAction.findLocalIdBySourceId(android.content.Context, android.net.Uri, java.lang.String, java.lang.String, java.lang.String):long",
+      "com.google.android.music.ui.url.ThumbsUpAction.lambda$run$0$ThumbsUpAction(com.google.android.music.ui.url.MusicUrlActionContext, java.lang.String):void",
+      "com.google.android.music.ui.utils.ViewUtils.getPlayCardFromChildView(android.view.View):com.google.android.music.ui.cardlib.layout.PlayCardView",
+      "com.google.android.music.utils.IOUtils.isWritableDirectory(java.io.File):boolean",
+      "com.google.android.play.analytics.ServerTimestampFetcher.handleServerTimestampResponse(java.net.HttpURLConnection):java.lang.Long",
+      "com.google.android.play.image.FifeUrlUtilsHelper.Splitter.AnonymousClass1.C01831.separatorStart(int):int",
+      "com.google.android.play.layout.FlowLayoutManager.fillUpForPosition(android.support.v7.widget.RecyclerView$Recycler, int, int, int):int",
+      "com.google.android.play.layout.FlowLayoutManager.renderAndRecycleViews(android.support.v7.widget.RecyclerView$Recycler, int, int, int, int, int, int, int):int",
+      "com.google.android.play.layout.PlayTextView.drawHint(android.graphics.Canvas, int, int, boolean):void",
+      "com.google.android.play.search.LevenshteinSuggestionFormatter.tokenize(java.lang.String):com.google.android.play.search.LevenshteinDistance$Token[]",
+      "com.google.android.volley.elegant.ElegantThreadSafeConnManager.ElegantPool.getEntryBlocking(org.apache.http.conn.routing.HttpRoute, java.lang.Object, long, java.util.concurrent.TimeUnit, org.apache.http.impl.conn.tsccm.WaitingThreadAborter):org.apache.http.impl.conn.tsccm.BasicPoolEntry",
+      "com.google.android.volley.ok.UrlRewriter.BlockedRequestException.<init>(java.lang.String):void",
+      "com.google.android.wearable.datatransfer.internal.DataSyncServiceHelper.CallbackFutureTask.done():void",
+      "com.google.android.wearable.datatransfer.internal.DataSyncServiceHelper.processIntent(android.content.Intent, com.google.android.wearable.datatransfer.internal.DataSyncServiceHelper$CompletionListener):void",
+      "com.google.android.wearable.datatransfer.internal.DataSyncServiceHelper.updateSyncStateFlags(int):void",
+      "com.google.android.wearable.datatransfer.internal.SendDataRunnable.run():void",
+      "com.google.android.youtube.player.YouTubeInitializationResult.getErrorDialog(android.app.Activity, int, android.content.DialogInterface$OnCancelListener):android.app.Dialog",
+      "com.google.api.client.json.JsonParser.parseValue(java.lang.reflect.Field, java.lang.reflect.Type, java.util.ArrayList, java.lang.Object, com.google.api.client.json.CustomizeJsonParser, boolean):java.lang.Object",
+      "com.google.c.b.t.a(java.util.Iterator, java.util.Iterator):boolean",
+      "com.google.common.base.Splitter.AnonymousClass2.AnonymousClass1.separatorStart(int):int",
+      "com.google.common.collect.Iterators.elementsEqual(java.util.Iterator, java.util.Iterator):boolean",
+      "com.google.common.collect.RegularImmutableMap.createHashTable(java.lang.Object[], int, int, int):java.lang.Object",
+      "com.google.devtools.build.android.desugar.runtime.ThrowableExtension.<clinit>():void",
+      "com.google.e.a.a.C0200a.<init>(int, int):void",
+      "com.google.e.a.a.a(java.lang.CharSequence, byte[], int, int):int",
+      "com.google.protobuf.CodedInputStream.ArrayDecoder.readRawVarint32():int",
+      "com.google.protobuf.CodedInputStream.ArrayDecoder.readRawVarint64():long",
+      "com.google.protobuf.CodedInputStream.StreamDecoder.readRawVarint32():int",
+      "com.google.protobuf.CodedInputStream.StreamDecoder.readRawVarint64():long",
+      "com.google.protobuf.CodedInputStreamReader.readMap(java.util.Map, com.google.protobuf.MapEntryLite$Metadata, com.google.protobuf.ExtensionRegistryLite):void",
+      "com.google.protobuf.CodedOutputStream.OutOfSpaceException.<init>(java.lang.String):void",
+      "com.google.protobuf.CodedOutputStream.OutOfSpaceException.<init>(java.lang.String, java.lang.Throwable):void",
+      "com.google.protobuf.ExtensionRegistryFactory.loadGeneratedRegistry():com.google.protobuf.ExtensionRegistryLite",
+      "com.google.protobuf.MapFieldLite.equals(java.util.Map, java.util.Map):boolean",
+      "com.google.protobuf.MessageSchema.mergeFromHelper(com.google.protobuf.UnknownFieldSchema, com.google.protobuf.ExtensionSchema, java.lang.Object, com.google.protobuf.Reader, com.google.protobuf.ExtensionRegistryLite):void",
+      "com.google.protobuf.MessageSchema.newSchemaForRawMessageInfo(com.google.protobuf.RawMessageInfo, com.google.protobuf.NewInstanceSchema, com.google.protobuf.ListFieldSchema, com.google.protobuf.UnknownFieldSchema, com.google.protobuf.ExtensionSchema, com.google.protobuf.MapFieldSchema):com.google.protobuf.MessageSchema",
+      "com.google.protobuf.MessageSchema.writeFieldsInAscendingOrderProto2(java.lang.Object, com.google.protobuf.Writer):void",
+      "com.google.protobuf.MessageSchema.writeFieldsInAscendingOrderProto3(java.lang.Object, com.google.protobuf.Writer):void",
+      "com.google.protobuf.MessageSchema.writeFieldsInDescendingOrder(java.lang.Object, com.google.protobuf.Writer):void",
+      "com.google.protobuf.MessageSetSchema.mergeFrom(java.lang.Object, byte[], int, int, com.google.protobuf.ArrayDecoders$Registers):void",
+      "com.google.protobuf.Utf8.SafeProcessor.encodeUtf8(java.lang.CharSequence, byte[], int, int):int",
+      "com.google.protobuf.Utf8.SafeProcessor.partialIsValidUtf8(int, byte[], int, int):int",
+      "com.google.protobuf.Utf8.UnpairedSurrogateException.<init>(int, int):void",
+      "com.google.protobuf.Utf8.UnsafeProcessor.partialIsValidUtf8(byte[], long, int):int",
+      "com.google.protobuf.Utf8.UnsafeProcessor.partialIsValidUtf8(int, byte[], int, int):int",
+      "com.google.protobuf.nano.CodedOutputByteBufferNano.OutOfSpaceException.<init>(int, int):void",
+      "com.google.protobuf.nano.CodedOutputByteBufferNano.encode(java.lang.CharSequence, byte[], int, int):int",
+      "com.mobeta.android.dslv.DragSortController.onTouch(android.view.View, android.view.MotionEvent):boolean",
+      "com.squareup.okhttp.CacheControl.parse(com.squareup.okhttp.Headers):com.squareup.okhttp.CacheControl",
+      "com.squareup.okhttp.Call.getResponse(com.squareup.okhttp.Request, boolean):com.squareup.okhttp.Response",
+      "com.squareup.okhttp.HttpUrl.Builder.decodeIpv6(java.lang.String, int, int):java.net.InetAddress",
+      "com.squareup.okhttp.internal.http.CacheStrategy.isCacheable(com.squareup.okhttp.Response, com.squareup.okhttp.Request):boolean",
+      "com.squareup.okhttp.internal.tls.DistinguishedNameParser.escapedAV():java.lang.String",
+      "okio.AsyncTimeout.Watchdog.run():void",
+      "okio.Buffer.readHexadecimalUnsignedLong():long",
+      "okio.InflaterSource.read(okio.Buffer, long):long",
+      "okio.RealBufferedSource.readHexadecimalUnsignedLong():long",
+      "org.codehaus.jackson.impl.ByteSourceBootstrapper.handleBOM(int):boolean",
+      "org.codehaus.jackson.impl.JsonParserMinimalBase._decodeBase64(java.lang.String, org.codehaus.jackson.util.ByteArrayBuilder, org.codehaus.jackson.Base64Variant):void",
+      "org.codehaus.jackson.impl.JsonParserMinimalBase.getValueAsBoolean(boolean):boolean",
+      "org.codehaus.jackson.impl.ReaderBasedParser._parseFieldName2(int, int, int):java.lang.String",
+      "org.codehaus.jackson.impl.ReaderBasedParser._parseUnusualFieldName2(int, int, int[]):java.lang.String",
+      "org.codehaus.jackson.impl.ReaderBasedParser._skipCComment():void",
+      "org.codehaus.jackson.impl.ReaderBasedParser.getTextOffset():int",
+      "org.codehaus.jackson.impl.Utf8Generator._writeSegmentedRaw(char[], int, int):void",
+      "org.codehaus.jackson.impl.Utf8Generator.writeRaw(char[], int, int):void",
+      "org.codehaus.jackson.impl.Utf8StreamParser._parseFloatText(char[], int, int, boolean, int):org.codehaus.jackson.JsonToken",
+      "org.codehaus.jackson.impl.Utf8StreamParser._parserNumber2(char[], int, boolean, int):org.codehaus.jackson.JsonToken",
+      "org.codehaus.jackson.impl.Utf8StreamParser.getTextOffset():int",
+      "org.codehaus.jackson.impl.WriterBasedGenerator._writeSegmentASCII(int, int):void",
+      "org.codehaus.jackson.impl.WriterBasedGenerator._writeSegmentCustom(int):void",
+      "org.codehaus.jackson.impl.WriterBasedGenerator._writeString2(int):void",
+      "org.codehaus.jackson.impl.WriterBasedGenerator._writeStringASCII(char[], int, int, int):void",
+      "org.codehaus.jackson.impl.WriterBasedGenerator._writeStringASCII(int, int):void",
+      "org.codehaus.jackson.impl.WriterBasedGenerator._writeStringCustom(char[], int, int):void",
+      "org.codehaus.jackson.impl.WriterBasedGenerator._writeStringCustom(int):void",
+      "org.codehaus.jackson.io.JsonStringEncoder.quoteAsString(java.lang.String):char[]",
+      "org.codehaus.jackson.io.JsonStringEncoder.quoteAsUTF8(java.lang.String):byte[]",
+      "repackaged.com.google.api.client.util.DateTime.parseRfc3339(java.lang.String):repackaged.com.google.api.client.util.DateTime"
+    ],
+    "rename_aliases": 1809,
+    "syntax": {
+      "javalang_failure_count": 15,
+      "javalang_failures": [
+        {
+          "column": 5,
+          "description": "Expected '='",
+          "error": "JavaSyntaxError",
+          "file": "sources/android/support/v4/widget/AutoSizeableTextView.java",
+          "line": 9
+        },
+        {
+          "column": 9,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/android/support/v7/widget/ActionMenuView.java",
+          "line": 139
+        },
+        {
+          "column": 9,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/android/support/v7/widget/ActivityChooserView.java",
+          "line": 82
+        },
+        {
+          "column": 9,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/android/support/v7/widget/StaggeredGridLayoutManager.java",
+          "line": 868
+        },
+        {
+          "column": 5,
+          "description": "Expected type",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java",
+          "line": 309
+        },
+        {
+          "column": 17,
+          "description": "Expected catch/finally block",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/android/gms/ads/internal/overlay/zzy.java",
+          "line": 268
+        },
+        {
+          "column": 9,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/android/gms/internal/zzjb.java",
+          "line": 23
+        },
+        {
+          "column": 9,
+          "description": "Expected catch/finally block",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/android/gms/internal/zzqv.java",
+          "line": 804
+        },
+        {
+          "column": 9,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/android/music/store/MediaStoreImporter.java",
+          "line": 803
+        },
+        {
+          "column": 17,
+          "description": "Expected catch/finally block",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/android/music/sync/common/AbstractSyncAdapter.java",
+          "line": 325
+        },
+        {
+          "column": 9,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/android/music/utils/MetajamLookupHelper.java",
+          "line": 148
+        },
+        {
+          "column": 9,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/api/client/util/Types.java",
+          "line": 131
+        },
+        {
+          "column": 17,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/common/collect/Sets.java",
+          "line": 143
+        },
+        {
+          "column": 17,
+          "description": "Expected expression",
+          "error": "JavaSyntaxError",
+          "file": "sources/com/google/protobuf/ByteString.java",
+          "line": 60
+        },
+        {
+          "column": 5,
+          "description": "Expected type",
+          "error": "JavaSyntaxError",
+          "file": "sources/org/codehaus/jackson/impl/ReaderBasedParser.java",
+          "line": 551
+        }
+      ],
+      "tree_sitter_error_or_missing_nodes": 78,
+      "tree_sitter_failure_file_count": 20,
+      "tree_sitter_failures": [
+        {
+          "error_or_missing_nodes": 3,
+          "file": "sources/android/support/v4/widget/AutoSizeableTextView.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/android/support/v7/widget/ActionMenuView.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/android/support/v7/widget/ActivityChooserView.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/android/support/v7/widget/StaggeredGridLayoutManager.java"
+        },
+        {
+          "error_or_missing_nodes": 2,
+          "file": "sources/com/fasterxml/jackson/core/json/ReaderBasedJsonParser.java"
+        },
+        {
+          "error_or_missing_nodes": 23,
+          "file": "sources/com/google/android/gms/ads/internal/overlay/zzy.java"
+        },
+        {
+          "error_or_missing_nodes": 6,
+          "file": "sources/com/google/android/gms/internal/zzen.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/com/google/android/gms/internal/zzjb.java"
+        },
+        {
+          "error_or_missing_nodes": 18,
+          "file": "sources/com/google/android/gms/internal/zzph.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/com/google/android/gms/internal/zzqv.java"
+        },
+        {
+          "error_or_missing_nodes": 3,
+          "file": "sources/com/google/android/music/store/MediaStoreImporter.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/com/google/android/music/store/MusicContent.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/com/google/android/music/sync/common/AbstractSyncAdapter.java"
+        },
+        {
+          "error_or_missing_nodes": 4,
+          "file": "sources/com/google/android/music/utils/MetajamLookupHelper.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/com/google/api/client/util/Types.java"
+        },
+        {
+          "error_or_missing_nodes": 1,
+          "file": "sources/com/google/common/collect/Sets.java"
+        },
+        {
+          "error_or_missing_nodes": 2,
+          "file": "sources/com/google/firebase/appindexing/internal/zzd.java"
+        },
+        {
+          "error_or_missing_nodes": 2,
+          "file": "sources/com/google/protobuf/ByteString.java"
+        },
+        {
+          "error_or_missing_nodes": 2,
+          "file": "sources/org/codehaus/jackson/impl/ReaderBasedParser.java"
+        },
+        {
+          "error_or_missing_nodes": 4,
+          "file": "sources/org/junit/runner/notification/RunNotifier.java"
+        }
+      ]
+    }
+  }
+}
