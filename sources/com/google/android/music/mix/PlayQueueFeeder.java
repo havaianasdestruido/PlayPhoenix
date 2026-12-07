@@ -671,7 +671,7 @@ public class PlayQueueFeeder extends LoggableHandler {
                 return null;
             }
         } catch (IOException e3) {
-            e = e3;
+            /* JADX unused: e = e3; */
             pair = pair2;
         }
     }

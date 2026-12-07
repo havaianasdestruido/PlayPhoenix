@@ -143,7 +143,7 @@ public class AdvertisingIdClient {
                 z = false;
             }
         } catch (Exception e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             z = false;
         }
         advertisingIdClient = new AdvertisingIdClient(context, -1L, z);

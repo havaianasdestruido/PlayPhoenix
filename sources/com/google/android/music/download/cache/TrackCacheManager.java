@@ -404,7 +404,7 @@ public class TrackCacheManager extends BaseCacheManager<TrackDownloadProgress, T
             this.mStore.endRead(beginRead);
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }

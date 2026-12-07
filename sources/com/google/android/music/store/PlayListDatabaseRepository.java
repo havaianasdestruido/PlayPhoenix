@@ -855,7 +855,7 @@ public class PlayListDatabaseRepository {
             IOUtils.safeClose(sQLiteStatement);
             return i3;
         } catch (Throwable th3) {
-            th = th3;
+            /* JADX unused: th = th3; */
             sQLiteStatement = compileItemInsertStatement;
         }
     }

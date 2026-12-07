@@ -465,23 +465,23 @@ public abstract class e extends d {
                                 throw th;
                             }
                         } catch (Throwable th2) {
-                            th = th2;
+                            /* JADX unused: th = th2; */
                             file = createTempFile;
                         }
                     } catch (Throwable th3) {
-                        th = th3;
+                        /* JADX unused: th = th3; */
                         file = createTempFile;
                         cacheDir = file2;
                         charSequence = ".dex";
                     }
                 } catch (Throwable th4) {
-                    th = th4;
+                    /* JADX unused: th = th4; */
                     charSequence = ".dex";
                     file = createTempFile;
                     cacheDir = file2;
                 }
             } catch (Throwable th5) {
-                th = th5;
+                /* JADX unused: th = th5; */
                 charSequence = ".dex";
                 file = createTempFile;
             }

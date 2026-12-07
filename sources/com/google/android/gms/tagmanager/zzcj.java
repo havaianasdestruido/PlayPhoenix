@@ -109,7 +109,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
                 return;
             }
         } catch (IOException e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             Log.w("Error closing stream for reading resource from disk");
         }
         try {

@@ -209,7 +209,7 @@ public class MusicFileDatabaseRepository {
             sb2.append(localMusicId);
             throw new FileNotFoundException(sb2.toString());
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }

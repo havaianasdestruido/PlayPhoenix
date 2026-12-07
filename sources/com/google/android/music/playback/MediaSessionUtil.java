@@ -170,7 +170,7 @@ public class MediaSessionUtil {
             IOUtils.safeClose(cursor);
             return arrayList;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             cursor = null;
         }
     }

@@ -614,7 +614,7 @@ public class Store extends BaseStore {
             }
             return contentIdentifier;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -867,7 +867,7 @@ public class Store extends BaseStore {
             IOUtils.safeClose(columnIndexableCursor);
             endRead(beginRead);
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }
@@ -1653,7 +1653,7 @@ public class Store extends BaseStore {
             endWriteTxn(beginWriteTxn, z);
             return new Pair<>(Boolean.valueOf(z), Long.valueOf(j));
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }
@@ -2232,7 +2232,7 @@ public class Store extends BaseStore {
             endWriteTxn(beginWriteTxn, r10);
             return new ArtFileInfo(str, i, i2, uUIDFromString);
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }
@@ -2389,7 +2389,7 @@ public class Store extends BaseStore {
             endRead(beginRead);
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -2590,7 +2590,7 @@ public class Store extends BaseStore {
             IOUtils.safeClose(query);
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -4048,7 +4048,7 @@ public class Store extends BaseStore {
                                                 str2 = str7;
                                             }
                                         } catch (Throwable th2) {
-                                            th = th2;
+                                            /* JADX unused: th = th2; */
                                         }
                                     } else {
                                         str = str6;
@@ -4068,7 +4068,7 @@ public class Store extends BaseStore {
                                         throw th;
                                     }
                                 } catch (Throwable th4) {
-                                    th = th4;
+                                    /* JADX unused: th = th4; */
                                     columnIndexableCursor = columnIndexableCursor3;
                                 }
                             }
@@ -4079,7 +4079,7 @@ public class Store extends BaseStore {
                         IOUtils.safeClose(columnIndexableCursor2);
                     }
                 } catch (Throwable th5) {
-                    th = th5;
+                    /* JADX unused: th = th5; */
                     columnIndexableCursor = query;
                 }
             }
@@ -4267,7 +4267,7 @@ public class Store extends BaseStore {
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        th = th2;
+                        /* JADX unused: th = th2; */
                         columnIndexableCursor = query;
                     }
                 }
@@ -5147,7 +5147,7 @@ public class Store extends BaseStore {
             IOUtils.safeClose(query);
             return string;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -5484,12 +5484,12 @@ public class Store extends BaseStore {
                     getContext().getContentResolver().notifyChange(MusicContent.Recent.CONTENT_URI, (ContentObserver) null, false);
                 }
             } catch (RuntimeException e2) {
-                e = e2;
+                /* JADX unused: e = e2; */
                 j = -1;
             }
             return j;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -6258,7 +6258,7 @@ public class Store extends BaseStore {
                             i3 = 6;
                             c2 = 1;
                         } catch (Throwable th3) {
-                            th = th3;
+                            /* JADX unused: th = th3; */
                             columnIndexableCursor = columnIndexableCursor2;
                         }
                     }
@@ -6269,7 +6269,7 @@ public class Store extends BaseStore {
                     IOUtils.safeClose(columnIndexableCursor);
                 }
             } catch (Throwable th4) {
-                th = th4;
+                /* JADX unused: th = th4; */
                 columnIndexableCursor = query;
             }
         }

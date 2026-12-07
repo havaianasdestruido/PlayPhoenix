@@ -404,14 +404,14 @@ public class MediaPlayerController implements PlayerController {
                         throw th;
                     }
                 } catch (IOException e12) {
-                    e = e12;
+                    /* JADX unused: e = e12; */
                 } catch (IllegalArgumentException e13) {
-                    e = e13;
+                    /* JADX unused: e = e13; */
                 } catch (IllegalStateException e14) {
-                    e = e14;
+                    /* JADX unused: e = e14; */
                 }
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
             }
         }
         if (LOGV) {
@@ -758,10 +758,10 @@ public class MediaPlayerController implements PlayerController {
                             throw th;
                         }
                     } catch (IOException e5) {
-                        e = e5;
+                        /* JADX unused: e = e5; */
                     }
                 } catch (Throwable th2) {
-                    th = th2;
+                    /* JADX unused: th = th2; */
                 }
             }
             final MediaPlayerWrapper mediaPlayerWrapper3 = this.mNextPlayer;
@@ -843,7 +843,7 @@ public class MediaPlayerController implements PlayerController {
             final int i = this.mState;
             setStateAndNotify(5);
             mediaPlayerWrapper.seekTo((int) positionInMillis);
-            mediaPlayerWrapper.setOnSeekCompleteListener(new MediaPlayer.OnSeekCompleteListener(this, mediaPlayerWrapper, i) { // from class: com.google.android.music.playback2.players.MediaPlayerController$$Lambda$0
+            mediaPlayerWrapper.setOnSeekCompleteListener(new MediaPlayer.OnSeekCompleteListener() { // from class: com.google.android.music.playback2.players.MediaPlayerController$$Lambda$0
                 private final MediaPlayerController arg$1;
                 private final MediaPlayerWrapper arg$2;
                 private final int arg$3;

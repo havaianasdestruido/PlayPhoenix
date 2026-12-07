@@ -69,14 +69,14 @@ public abstract class UpstreamSender implements Callable<UpstreamSender.Upstream
                         Log.v(str2, sb2.toString());
                     }
                 } catch (InterruptedException e2) {
-                    e = e2;
+                    /* JADX unused: e = e2; */
                 } catch (RuntimeException e3) {
-                    e = e3;
+                    /* JADX unused: e = e3; */
                 } catch (Throwable th) {
                     th = th;
                 }
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
                 z = false;
             }
         }

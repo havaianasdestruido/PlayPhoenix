@@ -242,7 +242,6 @@ public class ViewPager extends ViewGroup {
         ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: androidx.viewpager.widget.ViewPager.4
             private final Rect mTempRect = new Rect();
 
-            @Override // android.support.v4.view.OnApplyWindowInsetsListener
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 WindowInsetsCompat onApplyWindowInsets = ViewCompat.onApplyWindowInsets(view, windowInsetsCompat);
                 if (onApplyWindowInsets.isConsumed()) {

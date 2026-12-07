@@ -439,7 +439,7 @@ public final class MusicContent extends MusicContentApi {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
                 columnIndexableCursor = null;
             }
         }
@@ -848,7 +848,7 @@ public final class MusicContent extends MusicContentApi {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
                 columnIndexableCursor = null;
             }
         }
@@ -875,7 +875,7 @@ public final class MusicContent extends MusicContentApi {
                 IOUtils.safeClose(query);
                 return null;
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
             }
         }
 

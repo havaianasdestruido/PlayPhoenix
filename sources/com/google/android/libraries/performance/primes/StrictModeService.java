@@ -42,7 +42,7 @@ public final class StrictModeService extends AbstractMetricService implements Pr
                 StrictModeService.this.recordSystemHealthMetric(SystemHealthProto.SystemHealthMetric.newBuilder().setStrictModeViolation(newBuilder).build());
             }
         };
-        this.onVmViolation = new StrictMode.OnVmViolationListener(this) { // from class: com.google.android.libraries.performance.primes.StrictModeService.2
+        this.onVmViolation = new StrictMode.OnVmViolationListener() { // from class: com.google.android.libraries.performance.primes.StrictModeService.2
             @Override // android.os.StrictMode.OnVmViolationListener
             public void onVmViolation(Violation violation) {
             }

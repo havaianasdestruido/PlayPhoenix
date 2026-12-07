@@ -459,7 +459,7 @@ public class InnerjamProtoParser {
             }
             return InnerjamCluster.newBuilder().setItemList(arrayList).setClusterDisplayType(1).build();
         } catch (MusicUtils.QueryException e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             columnIndexableCursor = null;
         } catch (Throwable th) {
             columnIndexableCursor = null;

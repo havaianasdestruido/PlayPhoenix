@@ -216,19 +216,19 @@ public final class DataSyncer implements Callable<DataSyncer.Result> {
                         throw th;
                     }
                 } catch (RuntimeException e6) {
-                    e = e6;
+                    /* JADX unused: e = e6; */
                     closeable = null;
                 } catch (Throwable th3) {
-                    th = th3;
+                    /* JADX unused: th = th3; */
                     closeable = null;
                 }
             }
         } catch (RuntimeException e7) {
-            e = e7;
+            /* JADX unused: e = e7; */
             closeable = null;
             connection = null;
         } catch (Throwable th4) {
-            th = th4;
+            /* JADX unused: th = th4; */
             closeable = null;
             connection = null;
         }

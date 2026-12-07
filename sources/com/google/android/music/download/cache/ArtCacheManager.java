@@ -191,7 +191,7 @@ public class ArtCacheManager extends BaseCacheManager<ArtDownloadProgress, ArtDo
             cleanUpDirectoryIfExists(CacheUtils.getInternalCacheDirectory(getContext(), "artwork2/folder"));
             cleanUpDirectoryIfExists(CacheUtils.getInternalCacheDirectory(getContext(), "artwork2"));
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }

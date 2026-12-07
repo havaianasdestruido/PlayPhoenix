@@ -29,22 +29,22 @@ public final class AutoValue_LogFile_LogData extends LogFile.LogData {
     }
 
     @Override // com.google.android.music.log.LogFile.LogData
-    Level level() {
+    public Level level() {
         return this.level;
     }
 
     @Override // com.google.android.music.log.LogFile.LogData
-    String msg() {
+    public String msg() {
         return this.msg;
     }
 
     @Override // com.google.android.music.log.LogFile.LogData
-    Long timestamp() {
+    public Long timestamp() {
         return this.timestamp;
     }
 
     @Override // com.google.android.music.log.LogFile.LogData
-    Throwable throwable() {
+    public Throwable throwable() {
         return this.throwable;
     }
 

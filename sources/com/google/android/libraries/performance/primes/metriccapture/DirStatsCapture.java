@@ -45,7 +45,7 @@ public final class DirStatsCapture {
                 }
             }
         } catch (IOException | SecurityException e3) {
-            e = e3;
+            /* JADX unused: e = e3; */
             j = 0;
         }
         return j;

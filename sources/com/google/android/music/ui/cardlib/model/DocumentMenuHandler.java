@@ -1378,7 +1378,7 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
             IOUtils.safeClose(columnIndexableCursor);
             return string;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

@@ -206,7 +206,7 @@ public class IndexableCreator {
     }
 
     private static void setImage(IndexableBuilder<?> indexableBuilder, final ColumnIndexableCursor cursor, String[] artPriority) {
-        Optional firstMatch = FluentIterable.from(artPriority).firstMatch(new Predicate(cursor) { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$2
+        Optional firstMatch = FluentIterable.from(artPriority).firstMatch(new Predicate() { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$2
             private final ColumnIndexableCursor arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

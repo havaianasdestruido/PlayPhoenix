@@ -1856,7 +1856,6 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         if (ViewCompat.getFitsSystemWindows(this)) {
             if (this.mApplyWindowInsetsListener == null) {
                 this.mApplyWindowInsetsListener = new OnApplyWindowInsetsListener() { // from class: androidx.coordinatorlayout.widget.CoordinatorLayout.1
-                    @Override // android.support.v4.view.OnApplyWindowInsetsListener
                     public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                         return CoordinatorLayout.this.setWindowInsets(windowInsetsCompat);
                     }

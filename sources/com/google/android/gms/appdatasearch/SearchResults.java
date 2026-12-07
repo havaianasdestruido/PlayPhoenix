@@ -168,7 +168,6 @@ public class SearchResults extends com.google.android.gms.common.internal.safepa
         return this.mErrorMessage != null;
     }
 
-    @Override // java.lang.Iterable
     /* renamed from: iterator */
     public Iterator<Result> iterator2() {
         return new ResultIterator();

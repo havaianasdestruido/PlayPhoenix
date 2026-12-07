@@ -1182,7 +1182,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                 }
                 j = appendPlaylistItem;
             } catch (FileNotFoundException e2) {
-                e = e2;
+                /* JADX unused: e = e2; */
             }
         } else if (match == 960) {
             String asString3 = values.getAsString("WearNodeId");

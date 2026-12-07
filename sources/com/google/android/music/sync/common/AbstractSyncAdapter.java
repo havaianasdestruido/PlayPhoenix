@@ -354,11 +354,11 @@ public abstract class AbstractSyncAdapter extends LoggingThreadedSyncAdapter {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
                 future = null;
             }
         } catch (Throwable th3) {
-            th = th3;
+            /* JADX unused: th = th3; */
             future = null;
             future2 = null;
         }

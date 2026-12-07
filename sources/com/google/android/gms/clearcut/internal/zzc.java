@@ -20,7 +20,6 @@ public class zzc extends zzl<zzh> {
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.common.internal.zzf
     /* renamed from: zzcS */
     public zzh zzh(IBinder iBinder) {
         return zzh.zza.zzcW(iBinder);

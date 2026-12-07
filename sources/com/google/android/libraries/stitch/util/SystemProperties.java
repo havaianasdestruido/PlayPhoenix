@@ -30,7 +30,7 @@ public final class SystemProperties {
         try {
             method2 = cls.getMethod("getInt", String.class, Integer.TYPE);
         } catch (Exception e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             method2 = null;
         } catch (Throwable th) {
             method2 = null;

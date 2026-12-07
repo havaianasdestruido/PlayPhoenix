@@ -101,11 +101,11 @@ public final class GoogleSettingsContract {
                         }
                         return null;
                     } catch (SQLException e2) {
-                        e = e2;
+                        /* JADX unused: e = e2; */
                         str2 = null;
                     }
                 } catch (Throwable th2) {
-                    th = th2;
+                    /* JADX unused: th = th2; */
                 }
             }
         }

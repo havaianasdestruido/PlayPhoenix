@@ -165,7 +165,7 @@ public final class zzmq extends com.google.android.gms.common.internal.safeparce
                 return null;
             }
         } catch (IOException e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             autoCloseOutputStream = null;
         }
     }

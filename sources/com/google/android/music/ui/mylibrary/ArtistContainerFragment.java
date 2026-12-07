@@ -167,7 +167,7 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
                 }
                 this.mAlbumList = new NautilusArtistAlbumList(this.mArtistMetajamId, this.mArtistName);
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
                 columnIndexableCursor = null;
             }
         } else if (albumList == null) {
@@ -209,7 +209,7 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
                         this.mNautilusArtistSongList = new NautilusArtistSongList(this.mArtistMetajamId, this.mArtistName);
                     }
                 } catch (Throwable th4) {
-                    th = th4;
+                    /* JADX unused: th = th4; */
                 }
             }
             this.mArtistSongList = new ArtistSongList(this.mArtistId, this.mArtistName, 0, true);
@@ -763,7 +763,7 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
             IOUtils.safeClose(columnIndexableCursor);
             return metadata;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }

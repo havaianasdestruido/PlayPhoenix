@@ -653,7 +653,7 @@ public class OldMusicFile50 extends Syncable {
                     throw th;
                 }
             } catch (Throwable th3) {
-                th = th3;
+                /* JADX unused: th = th3; */
                 sQLiteStatement = null;
             }
         }

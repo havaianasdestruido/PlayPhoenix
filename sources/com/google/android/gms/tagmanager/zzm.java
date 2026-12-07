@@ -4,7 +4,7 @@ import android.os.Build;
 
 /* loaded from: classes.dex */
 class zzm<K, V> {
-    final zza<K, V> zzctc = new zza<K, V>(this) { // from class: com.google.android.gms.tagmanager.zzm.1
+    final zza<K, V> zzctc = new zza<K, V>() { // from class: com.google.android.gms.tagmanager.zzm.1
         @Override // com.google.android.gms.tagmanager.zzm.zza
         public int sizeOf(K k, V v) {
             return 1;

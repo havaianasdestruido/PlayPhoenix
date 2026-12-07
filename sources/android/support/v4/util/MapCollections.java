@@ -165,7 +165,6 @@ public abstract class MapCollections<K, V> {
         EntrySet() {
         }
 
-        @Override // java.util.Set, java.util.Collection
         public /* bridge */ /* synthetic */ boolean add(Object obj) {
             return add((Map.Entry) ((Map.Entry) obj));
         }

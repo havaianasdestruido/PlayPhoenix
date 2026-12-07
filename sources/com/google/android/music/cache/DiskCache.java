@@ -275,7 +275,7 @@ public class DiskCache implements Cache {
                 return null;
             }
         } catch (IOException e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             snapshot = null;
         } catch (Throwable th) {
             snapshot = null;
@@ -322,16 +322,16 @@ public class DiskCache implements Cache {
                     return null;
                 }
             } catch (IOException e3) {
-                e = e3;
+                /* JADX unused: e = e3; */
                 snapshot = null;
                 inputStream = null;
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
                 snapshot = null;
                 closeable = null;
             }
         } catch (Throwable th3) {
-            th = th3;
+            /* JADX unused: th = th3; */
         }
     }
 
@@ -362,7 +362,7 @@ public class DiskCache implements Cache {
                 IOUtils.safeClose(inputStream);
             }
         } catch (IOException e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             editor = null;
         }
     }

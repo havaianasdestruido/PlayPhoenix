@@ -122,7 +122,7 @@ public class Rpc {
                 return null;
             }
         } catch (UnsupportedEncodingException e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             str = "Unable to encode string";
         }
     }

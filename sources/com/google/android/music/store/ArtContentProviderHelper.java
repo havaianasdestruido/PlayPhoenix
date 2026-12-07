@@ -118,7 +118,7 @@ public class ArtContentProviderHelper {
                 return null;
             }
         } catch (IOException e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
             parcelFileDescriptorArr = null;
         }
         if (parcelFileDescriptorArr != null || parcelFileDescriptorArr.length <= 0) {

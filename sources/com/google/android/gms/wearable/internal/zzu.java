@@ -104,7 +104,6 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
                 zzcvVar.zza(zzbVar, channelListener, zzzwVar, str, intentFilterArr);
             }
 
-            @Override // com.google.android.gms.wearable.internal.zzb.zza
             public /* bridge */ /* synthetic */ void zza(zzcv zzcvVar, zzyr.zzb zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
                 zza2(zzcvVar, (zzyr.zzb<Status>) zzbVar, channelListener, zzzwVar);
             }

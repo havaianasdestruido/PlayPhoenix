@@ -546,7 +546,7 @@ public class MusicUpstreamReader extends UpstreamReader {
             this.mStore.endRead(beginRead);
             return i;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             cursor = null;
         }
     }
@@ -576,7 +576,7 @@ public class MusicUpstreamReader extends UpstreamReader {
             this.mStore.endRead(beginRead);
             return i;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }

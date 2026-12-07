@@ -81,7 +81,7 @@ public class ArtLoaderImpl implements ArtLoader {
         MusicUtils.assertNotMainThread();
         final CountDownLatch countDownLatch = new CountDownLatch(1);
         final AtomicReference atomicReference = new AtomicReference();
-        getArtFileDescriptorAsync(remoteArtUrl, mode, requestedSize, new ArtLoader.Listener(this) { // from class: com.google.android.music.art.ArtLoaderImpl.2
+        getArtFileDescriptorAsync(remoteArtUrl, mode, requestedSize, new ArtLoader.Listener() { // from class: com.google.android.music.art.ArtLoaderImpl.2
             @Override // com.google.android.music.art.ArtLoader.Listener
             public void onSuccess(String remoteArtUrl2, ParcelFileDescriptor pfd, int requestedSize2) {
                 atomicReference.set(pfd);

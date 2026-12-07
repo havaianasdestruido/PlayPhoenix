@@ -92,7 +92,7 @@ public final class zzhx {
                             }
                         }
                     } catch (JSONException e2) {
-                        e = e2;
+                        /* JADX unused: e = e2; */
                         str = "Error parsing the intent data.";
                     }
                     try {

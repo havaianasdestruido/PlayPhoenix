@@ -202,7 +202,7 @@ public class zznn extends com.google.android.gms.ads.internal.zzb implements zzo
                 return zzogVar;
             }
         } catch (Exception e2) {
-            e = e2;
+            /* JADX unused: e = e2; */
         }
     }
 

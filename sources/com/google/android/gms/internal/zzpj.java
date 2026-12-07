@@ -630,7 +630,7 @@ public class zzpj {
             bundle.putString("device", com.google.android.gms.ads.internal.zzw.zzcX().zzkS());
             bundle.putString("eids", TextUtils.join(",", Flags.zzfB()));
         }
-        zzeo.zzfd().zza(context, str, str2, bundle, z, new zzpz.zza(this) { // from class: com.google.android.gms.internal.zzpj.3
+        zzeo.zzfd().zza(context, str, str2, bundle, z, new zzpz.zza() { // from class: com.google.android.gms.internal.zzpj.3
             @Override // com.google.android.gms.internal.zzpz.zza
             public void zzt(String str3) {
                 com.google.android.gms.ads.internal.zzw.zzcX().zzf(context, str, str3);
@@ -668,7 +668,7 @@ public class zzpj {
                 zzpf.v("Cannot ping url because custom tabs is not supported");
             } else {
                 final zzgm zzgmVar = new zzgm();
-                zzgmVar.zza(new zzgm.zza(this) { // from class: com.google.android.gms.internal.zzpj.1
+                zzgmVar.zza(new zzgm.zza() { // from class: com.google.android.gms.internal.zzpj.1
                     @Override // com.google.android.gms.internal.zzgm.zza
                     public void zzfS() {
                         for (String str : list) {

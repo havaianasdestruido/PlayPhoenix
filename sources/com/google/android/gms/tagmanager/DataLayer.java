@@ -132,7 +132,6 @@ public class DataLayer {
 
     private void zzXs() {
         this.zzctR.zza(new zzc.zza() { // from class: com.google.android.gms.tagmanager.DataLayer.2
-            @Override // com.google.android.gms.tagmanager.DataLayer.zzc.zza
             public void zzae(List<zza> list) {
                 for (zza zzaVar : list) {
                     DataLayer dataLayer = DataLayer.this;

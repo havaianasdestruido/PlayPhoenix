@@ -96,7 +96,7 @@ public class SharedPreviewClient {
                 MusicRequest.releaseResponse(httpGet, sendRequest);
                 return jsonResponse;
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
             }
         } catch (IOException e) {
             Log.e("SharedPreviewClient", "Exception: ", e);

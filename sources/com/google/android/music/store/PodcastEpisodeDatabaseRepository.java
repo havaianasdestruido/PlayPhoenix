@@ -50,7 +50,7 @@ public class PodcastEpisodeDatabaseRepository {
             IOUtils.safeClose(query);
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -75,7 +75,7 @@ public class PodcastEpisodeDatabaseRepository {
             IOUtils.safeClose(query);
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -101,7 +101,7 @@ public class PodcastEpisodeDatabaseRepository {
             IOUtils.safeClose(query);
             return episodeFromCursor;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -222,7 +222,7 @@ public class PodcastEpisodeDatabaseRepository {
                 throw e;
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             z = false;
         }
     }

@@ -281,7 +281,7 @@ public class MusicUtils {
             IOUtils.safeClose(columnIndexableCursor);
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }
@@ -311,7 +311,7 @@ public class MusicUtils {
             IOUtils.safeClose(columnIndexableCursor);
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }

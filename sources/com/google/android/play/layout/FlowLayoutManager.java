@@ -1716,7 +1716,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
                 }
                 i2 = i3;
             } catch (RuntimeException e2) {
-                e = e2;
+                /* JADX unused: e = e2; */
             }
         }
         return i;

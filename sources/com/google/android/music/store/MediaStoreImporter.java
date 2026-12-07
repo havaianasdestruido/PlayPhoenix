@@ -666,7 +666,7 @@ public class MediaStoreImporter {
                                     IOUtils.safeClose(columnIndexableCursor2);
                                 }
                             } catch (Throwable th4) {
-                                th = th4;
+                                /* JADX unused: th = th4; */
                                 columnIndexableCursor2 = query2;
                             }
                         } else {
@@ -941,10 +941,10 @@ public class MediaStoreImporter {
                             throw th;
                         }
                     } catch (Throwable th5) {
-                        th = th5;
+                        /* JADX unused: th = th5; */
                     }
                 } catch (Throwable th6) {
-                    th = th6;
+                    /* JADX unused: th = th6; */
                     cursor = null;
                 }
             } else if (LOGV) {

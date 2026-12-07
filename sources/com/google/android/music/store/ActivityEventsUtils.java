@@ -433,7 +433,7 @@ public class ActivityEventsUtils {
                 IOUtils.safeClose(columnIndexableCursor);
                 return false;
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
                 columnIndexableCursor = null;
             }
         }
@@ -775,7 +775,7 @@ public class ActivityEventsUtils {
             store.endRead(beginRead);
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }

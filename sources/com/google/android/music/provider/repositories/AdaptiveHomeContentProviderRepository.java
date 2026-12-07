@@ -50,7 +50,7 @@ public class AdaptiveHomeContentProviderRepository {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -73,7 +73,7 @@ public class AdaptiveHomeContentProviderRepository {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

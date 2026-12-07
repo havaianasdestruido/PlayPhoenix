@@ -14,7 +14,6 @@ public class ContextDataBuffer extends zzd<ContextData> {
         return (ContextData) super.get(i);
     }
 
-    @Override // com.google.android.gms.common.data.zzd
     public /* synthetic */ ContextData zzfM(int i) {
         return (ContextData) get(i);
     }

@@ -145,7 +145,7 @@ public class AccessibilityNodeInfoCompat {
                             return this.mCommand.perform(view, commandArguments);
                         }
                     } catch (Exception e2) {
-                        e = e2;
+                        /* JADX unused: e = e2; */
                     }
                 }
                 return this.mCommand.perform(view, commandArguments);

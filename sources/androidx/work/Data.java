@@ -126,11 +126,11 @@ public final class Data {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
+                /* JADX unused: th = th2; */
                 objectOutputStream = objectOutputStream2;
             }
         } catch (IOException e8) {
-            e = e8;
+            /* JADX unused: e = e8; */
         }
     }
 

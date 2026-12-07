@@ -117,10 +117,10 @@ public class ContentDiskCache {
                     Log.wtf(str, str2, e4);
                 }
             } catch (IOException e5) {
-                e = e5;
+                /* JADX unused: e = e5; */
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -156,7 +156,7 @@ public class ContentDiskCache {
             }
             return null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

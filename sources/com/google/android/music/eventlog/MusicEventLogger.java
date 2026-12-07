@@ -279,7 +279,7 @@ public class MusicEventLogger {
                     return playEventLoggerWrapper;
                 }
             } catch (Exception e2) {
-                e = e2;
+                /* JADX unused: e = e2; */
             }
         } else {
             return playEventLoggerWrapper;

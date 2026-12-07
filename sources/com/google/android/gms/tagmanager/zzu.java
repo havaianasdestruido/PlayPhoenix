@@ -201,7 +201,7 @@ public class zzu implements DataLayer.zzc {
         } catch (IOException e5) {
             objectOutputStream = null;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 
@@ -582,7 +582,6 @@ public class zzu implements DataLayer.zzc {
         });
     }
 
-    @Override // com.google.android.gms.tagmanager.DataLayer.zzc
     public void zza(List<DataLayer.zza> list, final long j) {
         final List<zzb> zzag = zzag(list);
         this.zzajg.execute(new Runnable() { // from class: com.google.android.gms.tagmanager.zzu.1

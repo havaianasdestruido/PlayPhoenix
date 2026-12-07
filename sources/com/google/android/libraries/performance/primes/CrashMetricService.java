@@ -205,7 +205,7 @@ public final class CrashMetricService extends AbstractMetricService implements P
             }
             return delete;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

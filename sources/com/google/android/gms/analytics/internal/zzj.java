@@ -731,10 +731,10 @@ public class zzj extends zzd implements Closeable {
                     throw th;
                 }
             } catch (SQLiteException e2) {
-                e = e2;
+                /* JADX unused: e = e2; */
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

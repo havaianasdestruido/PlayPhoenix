@@ -65,7 +65,7 @@ public final class IOUtils {
             sb.append(max);
             throw new IOException(sb.toString());
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             byteArrayOutputStream = null;
         }
     }

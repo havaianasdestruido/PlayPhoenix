@@ -105,10 +105,10 @@ public class zzga {
                     throw th;
                 }
             } catch (IOException e4) {
-                e = e4;
+                /* JADX unused: e = e4; */
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

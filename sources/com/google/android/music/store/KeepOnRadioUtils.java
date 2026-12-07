@@ -92,7 +92,7 @@ public final class KeepOnRadioUtils {
                         Log.e("KeepOnRadio", valueOf3.length() != 0 ? "Interrupted while updating pinned radio. ".concat(valueOf3) : new String("Interrupted while updating pinned radio. "));
                     }
                 } catch (IOException e5) {
-                    e = e5;
+                    /* JADX unused: e = e5; */
                     str = null;
                 }
                 return z;
@@ -226,7 +226,7 @@ public final class KeepOnRadioUtils {
             store.endWriteTxn(beginWriteTxn, true);
             return arrayList;
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
     }

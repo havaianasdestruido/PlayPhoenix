@@ -107,13 +107,13 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             this.zzazL = new zzxj() { // from class: com.google.android.gms.cast.RemoteMediaPlayer.zzb.1
                 @Override // com.google.android.gms.internal.zzxj
                 public void zzH(long j) {
-                    zzb zzbVar = zzb.this;
+                    RemoteMediaPlayer.zzb zzbVar = RemoteMediaPlayer.zzb.this;
                     zzbVar.zzb(((MediaChannelResult) zzbVar.zzb(new Status(2103))));
                 }
 
                 @Override // com.google.android.gms.internal.zzxj
                 public void zza(long j, int i, Object obj) {
-                    zzb.this.zzb(new zzc(new Status(i), obj instanceof JSONObject ? (JSONObject) obj : null));
+                    RemoteMediaPlayer.zzb.this.zzb(new zzc(new Status(i), obj instanceof JSONObject ? (JSONObject) obj : null));
                 }
             };
         }

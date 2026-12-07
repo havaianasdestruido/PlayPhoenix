@@ -29,55 +29,55 @@ public abstract class a implements com.google.c.a.f<Character> {
     }
 
     public static a b() {
-        return n.o;
+        return com.google.c.a.a.n.o;
     }
 
     public static a c() {
-        return q.p;
+        return com.google.c.a.a.q.p;
     }
 
     public static a d() {
-        return c.o;
+        return com.google.c.a.a.c.o;
     }
 
     public static a e() {
-        return b.o;
+        return com.google.c.a.a.b.o;
     }
 
     public static a f() {
-        return d.o;
+        return com.google.c.a.a.d.o;
     }
 
     public static a g() {
-        return g.o;
+        return com.google.c.a.a.g.o;
     }
 
     public static a h() {
-        return i.o;
+        return com.google.c.a.a.i.o;
     }
 
     public static a i() {
-        return j.o;
+        return com.google.c.a.a.j.o;
     }
 
     public static a j() {
-        return l.o;
+        return com.google.c.a.a.l.o;
     }
 
     public static a k() {
-        return k.o;
+        return com.google.c.a.a.k.o;
     }
 
     public static a l() {
-        return h.o;
+        return com.google.c.a.a.h.o;
     }
 
     public static a m() {
-        return f.o;
+        return com.google.c.a.a.f.o;
     }
 
     public static a n() {
-        return p.o;
+        return com.google.c.a.a.p.o;
     }
 
     protected a() {

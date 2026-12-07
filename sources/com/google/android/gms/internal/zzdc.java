@@ -23,7 +23,7 @@ class zzdc implements Application.ActivityLifecycleCallbacks {
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivityCreated(final Activity activity, final Bundle bundle) {
-        zza(new zza(this) { // from class: com.google.android.gms.internal.zzdc.1
+        zza(new zza() { // from class: com.google.android.gms.internal.zzdc.1
             @Override // com.google.android.gms.internal.zzdc.zza
             public void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
                 activityLifecycleCallbacks.onActivityCreated(activity, bundle);
@@ -33,7 +33,7 @@ class zzdc implements Application.ActivityLifecycleCallbacks {
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivityDestroyed(final Activity activity) {
-        zza(new zza(this) { // from class: com.google.android.gms.internal.zzdc.7
+        zza(new zza() { // from class: com.google.android.gms.internal.zzdc.7
             @Override // com.google.android.gms.internal.zzdc.zza
             public void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
                 activityLifecycleCallbacks.onActivityDestroyed(activity);
@@ -43,7 +43,7 @@ class zzdc implements Application.ActivityLifecycleCallbacks {
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivityPaused(final Activity activity) {
-        zza(new zza(this) { // from class: com.google.android.gms.internal.zzdc.4
+        zza(new zza() { // from class: com.google.android.gms.internal.zzdc.4
             @Override // com.google.android.gms.internal.zzdc.zza
             public void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
                 activityLifecycleCallbacks.onActivityPaused(activity);
@@ -53,7 +53,7 @@ class zzdc implements Application.ActivityLifecycleCallbacks {
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivityResumed(final Activity activity) {
-        zza(new zza(this) { // from class: com.google.android.gms.internal.zzdc.3
+        zza(new zza() { // from class: com.google.android.gms.internal.zzdc.3
             @Override // com.google.android.gms.internal.zzdc.zza
             public void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
                 activityLifecycleCallbacks.onActivityResumed(activity);
@@ -63,7 +63,7 @@ class zzdc implements Application.ActivityLifecycleCallbacks {
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivitySaveInstanceState(final Activity activity, final Bundle bundle) {
-        zza(new zza(this) { // from class: com.google.android.gms.internal.zzdc.6
+        zza(new zza() { // from class: com.google.android.gms.internal.zzdc.6
             @Override // com.google.android.gms.internal.zzdc.zza
             public void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
                 activityLifecycleCallbacks.onActivitySaveInstanceState(activity, bundle);
@@ -73,7 +73,7 @@ class zzdc implements Application.ActivityLifecycleCallbacks {
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivityStarted(final Activity activity) {
-        zza(new zza(this) { // from class: com.google.android.gms.internal.zzdc.2
+        zza(new zza() { // from class: com.google.android.gms.internal.zzdc.2
             @Override // com.google.android.gms.internal.zzdc.zza
             public void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
                 activityLifecycleCallbacks.onActivityStarted(activity);
@@ -83,7 +83,7 @@ class zzdc implements Application.ActivityLifecycleCallbacks {
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivityStopped(final Activity activity) {
-        zza(new zza(this) { // from class: com.google.android.gms.internal.zzdc.5
+        zza(new zza() { // from class: com.google.android.gms.internal.zzdc.5
             @Override // com.google.android.gms.internal.zzdc.zza
             public void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
                 activityLifecycleCallbacks.onActivityStopped(activity);

@@ -859,7 +859,7 @@ public class MusicUpstreamSender extends UpstreamSender {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
+            /* JADX unused: th = th2; */
         }
     }
 

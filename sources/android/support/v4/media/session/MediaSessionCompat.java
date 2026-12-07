@@ -1955,7 +1955,7 @@ public class MediaSessionCompat {
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 QueueItem queueItem;
-                Callback callback = MediaSessionImplBase.this.mCallback;
+                MediaSessionCompat.Callback callback = MediaSessionImplBase.this.mCallback;
                 if (callback == null) {
                     return;
                 }
@@ -2082,7 +2082,7 @@ public class MediaSessionCompat {
                 }
             }
 
-            private void onMediaButtonEvent(KeyEvent keyEvent, Callback callback) {
+            private void onMediaButtonEvent(KeyEvent keyEvent, MediaSessionCompat.Callback callback) {
                 if (keyEvent == null || keyEvent.getAction() != 0) {
                     return;
                 }
