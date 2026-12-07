@@ -289,7 +289,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
             @Override // android.service.media.MediaBrowserService
             public MediaBrowserService.BrowserRoot onGetRoot(String str, int i, Bundle bundle) {
                 MediaSessionCompat.ensureClassLoader(bundle);
-                BrowserRoot onGetRoot = MediaBrowserServiceImplApi21.this.onGetRoot(str, i, bundle == null ? null : new Bundle(bundle));
+                MediaBrowserServiceCompat.BrowserRoot onGetRoot = MediaBrowserServiceImplApi21.this.onGetRoot(str, i, bundle == null ? null : new Bundle(bundle));
                 if (onGetRoot == null) {
                     return null;
                 }

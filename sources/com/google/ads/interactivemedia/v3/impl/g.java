@@ -40,7 +40,7 @@ public class g implements AdsLoader {
 
     /* renamed from: a  reason: collision with root package name */
     x.b f144a;
-    private final x b;
+    private final x mFieldB;
     private final Context c;
     private final t d;
     private final List<AdsLoader.AdsLoadedListener> e;
@@ -70,7 +70,7 @@ public class g implements AdsLoader {
         private String c;
 
         public a(AdsRequest adsRequest, String str) {
-            this.b = adsRequest;
+            this.mFieldB = adsRequest;
             this.c = str;
         }
 
@@ -100,14 +100,14 @@ public class g implements AdsLoader {
         @Override // android.os.AsyncTask
         /* renamed from: a */
         public void onPostExecute(String str) {
-            this.b.setAdTagUrl(str);
-            g.this.b.b(new w(w.b.adsLoader, w.c.requestAds, this.c, com.google.ads.interactivemedia.v3.impl.data.i.create(this.b, g.this.c(), g.this.d(), g.this.i, g.this.e(), g.this.f())));
+            this.mFieldB.setAdTagUrl(str);
+            g.this.mFieldB.b(new w(w.b.adsLoader, w.c.requestAds, this.c, com.google.ads.interactivemedia.v3.impl.data.i.create(this.mFieldB, g.this.c(), g.this.d(), g.this.i, g.this.e(), g.this.f())));
         }
     }
 
     public g(Context context, Uri uri, ImaSdkSettings imaSdkSettings) {
         this(context, uri, imaSdkSettings, null);
-        this.b.a();
+        this.mFieldB.a();
     }
 
     public g(Context context, Uri uri, ImaSdkSettings imaSdkSettings, TestingConfiguration testingConfiguration) {
@@ -122,7 +122,7 @@ public class g implements AdsLoader {
             public void a(String str, z zVar, List<Float> list, SortedSet<Float> sortedSet, boolean z) {
                 AdsRequest adsRequest = (AdsRequest) g.this.f.get(str);
                 try {
-                    g.this.a(new i(new h(str, g.this.b, zVar, adsRequest.getAdDisplayContainer(), adsRequest.getContentProgressProvider(), list, sortedSet, g.this.c, false, z), adsRequest.getUserRequestContext()));
+                    g.this.a(new i(new h(str, g.this.mFieldB, zVar, adsRequest.getAdDisplayContainer(), adsRequest.getContentProgressProvider(), list, sortedSet, g.this.c, false, z), adsRequest.getUserRequestContext()));
                 } catch (AdError e) {
                     g.this.d.a(new c(e, adsRequest.getUserRequestContext()));
                 }
@@ -132,7 +132,7 @@ public class g implements AdsLoader {
             public void a(String str, z zVar, boolean z) {
                 StreamRequest streamRequest = (StreamRequest) g.this.g.get(str);
                 try {
-                    g.this.a(new i(new h(str, g.this.b, zVar, streamRequest.getStreamDisplayContainer(), streamRequest.getStreamDisplayContainer().getVideoStreamPlayer(), null, null, g.this.c, true, z), streamRequest.getUserRequestContext()));
+                    g.this.a(new i(new h(str, g.this.mFieldB, zVar, streamRequest.getStreamDisplayContainer(), streamRequest.getStreamDisplayContainer().getVideoStreamPlayer(), null, null, g.this.c, true, z), streamRequest.getUserRequestContext()));
                 } catch (AdError e) {
                     g.this.d.a(new c(e, streamRequest.getUserRequestContext()));
                 }
@@ -153,17 +153,17 @@ public class g implements AdsLoader {
         this.f = new HashMap();
         this.g = new HashMap();
         this.i = new ImaSdkSettings();
-        this.b = xVar;
+        this.mFieldB = xVar;
         this.c = context;
     }
 
     public void a() {
-        this.b.a();
+        this.mFieldB.a();
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.AdsLoader
     public void contentComplete() {
-        this.b.b(new w(w.b.adsLoader, w.c.contentComplete, "*"));
+        this.mFieldB.b(new w(w.b.adsLoader, w.c.contentComplete, "*"));
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.AdsLoader
@@ -183,8 +183,8 @@ public class g implements AdsLoader {
             return;
         }
         this.f.put(str, adsRequest);
-        this.b.a(this.f144a, str);
-        this.b.a(adsRequest.getAdDisplayContainer(), str);
+        this.mFieldB.a(this.f144a, str);
+        this.mFieldB.a(adsRequest.getAdDisplayContainer(), str);
         new a(adsRequest, str).execute(adsRequest.getAdTagUrl());
     }
 
@@ -193,13 +193,13 @@ public class g implements AdsLoader {
             return;
         }
         this.g.put(str, streamRequest);
-        this.b.a(this.f144a, str);
-        this.b.a(streamRequest.getStreamDisplayContainer(), str);
+        this.mFieldB.a(this.f144a, str);
+        this.mFieldB.a(streamRequest.getStreamDisplayContainer(), str);
         b(streamRequest, str);
     }
 
     private void b(StreamRequest streamRequest, String str) {
-        this.b.b(new w(w.b.adsLoader, w.c.requestStream, str, com.google.ads.interactivemedia.v3.impl.data.i.createFromStreamRequest(streamRequest, c(), d(), this.i, e(), f())));
+        this.mFieldB.b(new w(w.b.adsLoader, w.c.requestStream, str, com.google.ads.interactivemedia.v3.impl.data.i.createFromStreamRequest(streamRequest, c(), d(), this.i, e(), f())));
     }
 
     private String b() {
@@ -226,7 +226,7 @@ public class g implements AdsLoader {
         } else if (adDisplayContainer.getAdContainer() == null) {
             this.d.a(new c(new AdError(AdError.AdErrorType.LOAD, AdError.AdErrorCode.INVALID_ARGUMENTS, "Ad display container must have a UI container.")));
             return false;
-        } else if (this.b.c() != null && this.b.c().b() == w.a.nativeUi && adDisplayContainer.getPlayer() == null) {
+        } else if (this.mFieldB.c() != null && this.mFieldB.c().b() == w.a.nativeUi && adDisplayContainer.getPlayer() == null) {
             this.d.a(new c(new AdError(AdError.AdErrorType.LOAD, AdError.AdErrorCode.INVALID_ARGUMENTS, "Ad Player was not provided.")));
             return false;
         } else if (com.google.c.a.h.a(adsRequest.getAdTagUrl()) && com.google.c.a.h.a(adsRequest.getAdsResponse())) {
@@ -320,7 +320,7 @@ public class g implements AdsLoader {
             if (packageInfo == null) {
                 return null;
             }
-            return com.google.ads.interactivemedia.v3.impl.g.b.create(packageInfo.versionCode, activityInfo.packageName);
+            return b.create(packageInfo.versionCode, activityInfo.packageName);
         } catch (PackageManager.NameNotFoundException e) {
             return null;
         }

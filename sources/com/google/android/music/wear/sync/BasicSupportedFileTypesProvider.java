@@ -7,6 +7,6 @@ import java.util.Set;
 public final class BasicSupportedFileTypesProvider implements SupportedFileTypesProvider {
     @Override // com.google.android.music.wear.sync.SupportedFileTypesProvider
     public Set<Integer> getSupportedFileTypes() {
-        return ImmutableSet.of(-1, 10, 8, 4, 5, 9, (int[]) new Integer[0]);
+        return ImmutableSet.of(-1, 10, 8, 4, 5, 9);
     }
 }

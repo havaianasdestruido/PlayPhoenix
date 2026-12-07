@@ -201,7 +201,7 @@ public class WorkTypeConverters {
                         Iterator<ContentUriTriggers.Trigger> it = contentUriTriggers.getTriggers().iterator();
                         while (true) {
                             hasNext = it.hasNext();
-                            if (hasNext != 0) {
+                            if (hasNext) {
                                 ContentUriTriggers.Trigger next = it.next();
                                 objectOutputStream.writeUTF(next.getUri().toString());
                                 objectOutputStream.writeBoolean(next.shouldTriggerForDescendants());
@@ -215,7 +215,7 @@ public class WorkTypeConverters {
                         }
                         objectOutputStream.close();
                         byteArrayOutputStream.close();
-                        objectOutputStream2 = hasNext;
+                        objectOutputStream2 = null;
                     } catch (IOException e2) {
                         objectOutputStream2 = objectOutputStream;
                         ThrowableExtension.printStackTrace(e2);

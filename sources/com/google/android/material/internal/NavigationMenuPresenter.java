@@ -105,7 +105,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
     public Parcelable onSaveInstanceState() {
         Bundle bundle = new Bundle();
         if (this.menuView != null) {
-            SparseArray<? extends Parcelable> sparseArray = new SparseArray<>();
+            SparseArray<Parcelable> sparseArray = new SparseArray<>();
             this.menuView.saveHierarchyState(sparseArray);
             bundle.putSparseParcelableArray("android:menu:list", sparseArray);
         }
@@ -114,7 +114,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
             bundle.putBundle("android:menu:adapter", navigationMenuAdapter.createInstanceState());
         }
         if (this.headerLayout != null) {
-            SparseArray<? extends Parcelable> sparseArray2 = new SparseArray<>();
+            SparseArray<Parcelable> sparseArray2 = new SparseArray<>();
             this.headerLayout.saveHierarchyState(sparseArray2);
             bundle.putSparseParcelableArray("android:menu:header", sparseArray2);
         }
@@ -469,7 +469,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
             if (menuItemImpl != null) {
                 bundle.putInt("android:menu:checked", menuItemImpl.getItemId());
             }
-            SparseArray<? extends Parcelable> sparseArray = new SparseArray<>();
+            SparseArray<Parcelable> sparseArray = new SparseArray<>();
             int size = this.items.size();
             for (int i = 0; i < size; i++) {
                 NavigationMenuItem navigationMenuItem = this.items.get(i);

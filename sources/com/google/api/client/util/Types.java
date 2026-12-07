@@ -202,7 +202,7 @@ public class Types {
         Class<?> cls = obj.getClass();
         Preconditions.checkArgument(cls.isArray(), "not an array or Iterable: %s", cls);
         if (!cls.getComponentType().isPrimitive()) {
-            return Arrays.asList((Object[]) obj);
+            return (Iterable<T>) Arrays.asList((Object[]) obj);
         }
         return new Iterable<T>() { // from class: com.google.api.client.util.Types.1
             @Override // java.lang.Iterable

@@ -420,9 +420,9 @@ public class QueuePlayingFromHeaderView extends RelativeLayout implements View.O
                                 }
                                 this.mArtistName = str;
                             }
-                        } catch (Throwable th) {
+                        } catch (Throwable th_dup1) {
                             IOUtils.safeClose(columnIndexableCursor);
-                            throw th;
+                            throw th_dup1;
                         }
                     }
                     IOUtils.safeClose(columnIndexableCursor);

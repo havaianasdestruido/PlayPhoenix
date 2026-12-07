@@ -96,8 +96,7 @@ public class ResultReceiver implements Parcelable {
     }
 
     protected ResultReceiver() {
-        this.mLocal = false;
-        this.mHandler = null;
+        this((Parcel) null);
     }
 
     ResultReceiver(Parcel parcel) {

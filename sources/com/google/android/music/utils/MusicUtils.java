@@ -739,9 +739,9 @@ public class MusicUtils {
     }
 
     public static String getNautilusArtistArtUrl(Context context, String nautilusArtistId) {
+        String r1 = null;
         ColumnIndexableCursor query;
         if (!TextUtils.isEmpty(nautilusArtistId) && (query = query(context, ArtistContract.getArtistArtUrlUri(nautilusArtistId), new String[]{"artworkUrl"}, null, null, null)) != null) {
-            String r1 = null;
             try {
                 
                 r1 = query.moveToFirst() ? query.getString(0) : null;
@@ -884,14 +884,15 @@ public class MusicUtils {
             PlaybackClient.getInstance(context).deleteByQueueItemId(trackId.longValue());
             return;
         }
-        final Uri playlistItemUri = MusicContent.Playlists.Members.getPlaylistItemUri(((PlaylistSongList) songList).getId(), trackId.longValue());
+        Uri playlistItemUri = MusicContent.Playlists.Members.getPlaylistItemUri(((PlaylistSongList) songList).getId(), trackId.longValue());
         if (!notifyOnDelete) {
             playlistItemUri = MusicContent.addNotifyParam(playlistItemUri);
         }
+        final Uri finalPlaylistItemUri = playlistItemUri;
         AsyncWorkers.runAsync(AsyncWorkers.getUIBackgroundWorker(), new Runnable() { // from class: com.google.android.music.utils.MusicUtils.6
             @Override // java.lang.Runnable
             public void run() {
-                if (contentResolver.delete(playlistItemUri, null, null) == 0) {
+                if (contentResolver.delete(finalPlaylistItemUri, null, null) == 0) {
                     Log.w("MusicUtils", "Could not remove item from playlist");
                 }
             }

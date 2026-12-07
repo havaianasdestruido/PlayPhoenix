@@ -53,7 +53,7 @@ public abstract class IndexableBuilder<T extends IndexableBuilder<?>> {
 
     /* JADX WARN: Multi-variable type inference failed */
     private T zzadz() {
-        return this;
+        return (T) this;
     }
 
     private static long[] zzb(long[] jArr) {

@@ -23,7 +23,7 @@ public class Data {
     private static final ConcurrentHashMap<Class<?>, Object> NULL_CACHE;
     public static final Boolean NULL_BOOLEAN = new Boolean(true);
     public static final String NULL_STRING = new String();
-    public static final Character NULL_CHARACTER = new Character(0);
+    public static final Character NULL_CHARACTER = new Character((char) 0);
     public static final Byte NULL_BYTE = new Byte((byte) 0);
     public static final Short NULL_SHORT = new Short((short) 0);
     public static final Integer NULL_INTEGER = new Integer(0);
@@ -68,9 +68,9 @@ public class Data {
                     } else if (cls.isEnum()) {
                         FieldInfo fieldInfo = ClassInfo.of(cls).getFieldInfo(null);
                         Preconditions.checkNotNull(fieldInfo, "enum missing constant with @NullValue annotation: %s", cls);
-                        t = fieldInfo.enumValue();
+                        t = (T) fieldInfo.enumValue();
                     } else {
-                        t = Types.newInstance(cls);
+                        t = (T) Types.newInstance(cls);
                     }
                     NULL_CACHE.put(cls, t);
                 }

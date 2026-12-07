@@ -244,7 +244,7 @@ public final class AndroidHttpClient implements HttpClient {
         }
         URI uri = httpUriRequest.getURI();
         if (httpUriRequest instanceof RequestWrapper) {
-            HttpUriRequest original = ((RequestWrapper) httpUriRequest).getOriginal();
+            HttpUriRequest original = (HttpUriRequest) ((RequestWrapper) httpUriRequest).getOriginal();
             if (original instanceof HttpUriRequest) {
                 uri = original.getURI();
             }

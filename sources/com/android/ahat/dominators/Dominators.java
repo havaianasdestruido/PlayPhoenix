@@ -145,7 +145,7 @@ public class Dominators<Node> {
     /* JADX WARN: Multi-variable type inference failed */
     public void computeDominators(Node root) {
         ArrayDeque arrayDeque = new ArrayDeque();
-        AnonymousClass1 anonymousClass1 = null;
+        Object anonymousClass1 = null;
         NodeS nodeS = new NodeS();
         nodeS.node = root;
         long j = 0;
@@ -269,10 +269,10 @@ public class Dominators<Node> {
         arrayDeque.add(nodeS);
         while (!arrayDeque.isEmpty()) {
             NodeS nodeS9 = (NodeS) arrayDeque.poll();
-            this.graph.setDominatorsComputationState(nodeS9.node, null);
+            this.graph.setDominatorsComputationState((Node) nodeS9.node, null);
             for (int i4 = 0; i4 < nodeS9.dominated.size; i4++) {
                 NodeS nodeS10 = nodeS9.dominated.nodes[i4];
-                this.graph.setDominator(nodeS10.node, nodeS9.node);
+                this.graph.setDominator((Node) nodeS10.node, (Node) nodeS9.node);
                 arrayDeque.add(nodeS10);
             }
         }

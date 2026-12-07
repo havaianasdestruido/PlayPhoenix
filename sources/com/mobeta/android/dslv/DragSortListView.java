@@ -1212,7 +1212,7 @@ public class DragSortListView extends ListView {
         this.mUpScrollStartY = (int) f2;
         this.mDownScrollStartY = (int) f3;
         this.mDragUpScrollHeight = f2 - f;
-        this.mDragDownScrollHeight = (paddingTop + height) - f3;
+        this.mDragDownScrollHeight = (paddingTop + height2) - f3;
     }
 
     @Override // android.widget.ListView, android.widget.AbsListView, android.view.View

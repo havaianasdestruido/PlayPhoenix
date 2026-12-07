@@ -171,7 +171,7 @@ public final class DirStatsCapture {
                 j2 = 0;
                 while (j2 < length) {
                     try {
-                        File file = listFiles[j2];
+                        File file = listFiles[(int) j2];
                         if (!DirStatsCapture.isSymlink(file)) {
                             if (file.isFile()) {
                                 String relativePathToChild = dir.relativePathToChild(file.getName());

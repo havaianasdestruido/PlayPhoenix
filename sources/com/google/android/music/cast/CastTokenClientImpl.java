@@ -202,9 +202,9 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
                     Log.w("MusicCast", "Unable to fetch cast token from server!", e2);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return null;
-                } catch (Throwable th) {
-                    MusicRequest.releaseResponse(httpPost, str);
-                    throw th;
+                } catch (Throwable th_dup1) {
+                    MusicRequest.releaseResponse(httpPost, (HttpResponse) null);
+                    throw th_dup1;
                 }
                 try {
                     String extractToken = extractToken(httpPost, httpResponse);

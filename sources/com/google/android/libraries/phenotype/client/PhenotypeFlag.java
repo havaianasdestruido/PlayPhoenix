@@ -20,14 +20,14 @@ public abstract class PhenotypeFlag<T> {
     final Factory factory;
     final String name;
     private static final Object setContextLock = new Object();
-    private static Context context = null;
+    static Context context = null;
     private static boolean testMode = false;
     private static final AtomicInteger globalVersion = new AtomicInteger();
 
     abstract T convertValue(Object o);
 
     /* synthetic */ PhenotypeFlag(Factory factory, String str, Object obj, AnonymousClass1 anonymousClass1) {
-        this(factory, str, obj);
+        this(factory, str, (T) obj);
     }
 
     public static void init(Context ctx) {
@@ -245,6 +245,7 @@ public abstract class PhenotypeFlag<T> {
     /* renamed from: com.google.android.libraries.phenotype.client.PhenotypeFlag$1  reason: invalid class name */
     /* loaded from: classes.dex */
     class AnonymousClass1 extends PhenotypeFlag<Long> {
+        AnonymousClass1(Factory f, String n, Long d) { super(f, n, d); }
         /* JADX INFO: Access modifiers changed from: package-private */
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // com.google.android.libraries.phenotype.client.PhenotypeFlag

@@ -92,7 +92,7 @@ public class MusicUpstreamSender extends UpstreamSender {
         listPartitioner.addPartitioningClass(SyncablePodcastSeries.class);
         try {
             int i = 0;
-            for (List list : listPartitioner.partition(block)) {
+            for (List list : (Iterable<List>) listPartitioner.partition(block)) {
                 if (((QueueableSyncEntity) list.get(0)) instanceof SyncableBlacklistItem) {
                     try {
                         handleMutations((List) List.class.cast(list));

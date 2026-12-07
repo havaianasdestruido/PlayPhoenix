@@ -163,7 +163,7 @@ public interface WearableDataCompatImpl {
             int i = msg.what;
             if (i == 1) {
                 Pair pair = (Pair) msg.obj;
-                deliverResultCallback((WearableDataCompat.ResultCallback) pair.first, pair.second);
+                deliverResultCallback((WearableDataCompat.ResultCallback) pair.first, (R) pair.second);
             } else if (i == 2) {
                 ((AbstractPendingResult) msg.obj).setTimeoutResult();
             } else {

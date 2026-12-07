@@ -1816,7 +1816,7 @@ public class Store extends BaseStore {
             AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable() { // from class: com.google.android.music.store.Store.2
                 @Override // java.lang.Runnable
                 public void run() {
-                    for (String str2 : newHashSet) {
+                    for (String str2 : (Set<String>) newHashSet) {
                         try {
                             if (!new File(str2).delete()) {
                                 StringBuilder sb = new StringBuilder(String.valueOf(str2).length() + 30);
@@ -4282,7 +4282,7 @@ public class Store extends BaseStore {
             while (it.hasNext()) {
                 db.delete("ARTWORK_CACHE", "RemoteLocation=?", new String[]{(String) it.next()});
             }
-            for (Map.Entry entry : hashMap.entrySet()) {
+            for (Map.Entry entry : (Set<Map.Entry>) hashMap.entrySet()) {
                 db.updateWithOnConflict("ARTWORK_CACHE", (ContentValues) entry.getValue(), "RemoteLocation=?", new String[]{(String) entry.getKey()}, 5);
             }
             HashMap hashMap2 = new HashMap();
@@ -4302,7 +4302,7 @@ public class Store extends BaseStore {
                 }
                 IOUtils.safeClose(columnIndexableCursor4);
                 ContentValues contentValues3 = new ContentValues();
-                for (Map.Entry entry2 : hashMap2.entrySet()) {
+                for (Map.Entry entry2 : (Set<Map.Entry>) hashMap2.entrySet()) {
                     int intValue = ((Integer) entry2.getKey()).intValue();
                     contentValues3.put(str, (String) entry2.getValue());
                     db.updateWithOnConflict("MUSIC", contentValues3, "Id=?", new String[]{String.valueOf(intValue)}, 5);

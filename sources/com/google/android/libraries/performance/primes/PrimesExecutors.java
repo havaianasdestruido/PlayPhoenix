@@ -205,7 +205,7 @@ public class PrimesExecutors {
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = PrimesThreadFactory.this;
                     this.arg$2 = runnable;
                 }
 

@@ -232,7 +232,7 @@ public abstract class r<T extends IInterface> implements t {
 
     protected final void b(IBinder iBinder) {
         try {
-            a(i.a.a(iBinder), new d());
+            a(com.google.android.youtube.player.internal.i.a.a(iBinder), new d());
         } catch (RemoteException e2) {
             Log.w("YouTubeClient", "service died");
         }

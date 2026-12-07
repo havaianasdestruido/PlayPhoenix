@@ -23,9 +23,9 @@ public class DistilledContextTokenProvider {
                     if (columnIndexableCursor.moveToFirst() && !columnIndexableCursor.isNull(0)) {
                         str = columnIndexableCursor.getString(0);
                     }
-                } catch (Throwable th) {
+                } catch (Throwable th_dup1) {
                     IOUtils.safeClose(columnIndexableCursor);
-                    throw th;
+                    throw th_dup1;
                 }
             }
             IOUtils.safeClose(columnIndexableCursor);

@@ -11,7 +11,7 @@ public interface LoggingApi<API extends LoggingApi<API>> {
     /* loaded from: classes2.dex */
     public static class NoOp<API extends LoggingApi<API>> implements LoggingApi<API> {
         protected final API noOp() {
-            return this;
+            return (API) this;
         }
 
         @Override // com.google.common.flogger.LoggingApi

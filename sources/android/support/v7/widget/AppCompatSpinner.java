@@ -222,6 +222,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             r7.loadFromAttributes(r8, r9)
             return
         */
+        super(r7, r8, r9);
         throw new UnsupportedOperationException("Method not decompiled: android.support.v7.widget.AppCompatSpinner.<init>(android.content.Context, android.util.AttributeSet, int, int, android.content.res.Resources$Theme):void");
     }
 

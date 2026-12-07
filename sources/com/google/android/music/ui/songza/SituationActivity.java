@@ -121,7 +121,7 @@ public class SituationActivity extends BaseActivity {
 
             @Override // com.google.android.music.utils.async.AsyncRunner
             public void backgroundTask() {
-                this.mHasSubSituations = SituationContract.hasSubSituations(this, SituationActivity.this.mSituationDoc.getSituationId());
+                this.mHasSubSituations = SituationContract.hasSubSituations(SituationActivity.this, SituationActivity.this.mSituationDoc.getSituationId());
             }
 
             @Override // com.google.android.music.utils.async.AsyncRunner

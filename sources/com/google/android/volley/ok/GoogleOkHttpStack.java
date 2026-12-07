@@ -337,7 +337,7 @@ public class GoogleOkHttpStack implements HttpStack {
                 }
                 this.mPool.remove(pair);
             }
-            OkHttpClient m14clone = this.mPrototype.m14clone();
+            OkHttpClient m14clone = this.mPrototype.clone();
             long j2 = socketTimeout;
             m14clone.setWriteTimeout(j2, TimeUnit.MILLISECONDS);
             m14clone.setReadTimeout(j2, TimeUnit.MILLISECONDS);

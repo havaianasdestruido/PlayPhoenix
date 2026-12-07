@@ -137,17 +137,17 @@ public final class DrawableCompat {
 
     public static Drawable wrap(Drawable drawable) {
         if (Build.VERSION.SDK_INT >= 23) {
-            return drawable;
+            return (T) drawable;
         }
         if (Build.VERSION.SDK_INT >= 21) {
             if (!(drawable instanceof TintAwareDrawable)) {
                 return new WrappedDrawableApi21(drawable);
             }
-            return drawable;
+            return (T) drawable;
         } else if (!(drawable instanceof TintAwareDrawable)) {
             return new WrappedDrawableApi14(drawable);
         } else {
-            return drawable;
+            return (T) drawable;
         }
     }
 
@@ -156,7 +156,7 @@ public final class DrawableCompat {
         if (drawable instanceof WrappedDrawable) {
             return (T) ((WrappedDrawable) drawable).getWrappedDrawable();
         }
-        return drawable;
+        return (T) drawable;
     }
 
     public static boolean setLayoutDirection(Drawable drawable, int i) {

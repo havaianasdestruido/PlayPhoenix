@@ -79,8 +79,7 @@ public class PodcastUtils {
                 columnIndexableCursor = null;
             } catch (Throwable th) {
                 th = th;
-                context = 0;
-                IOUtils.safeClose(context);
+                IOUtils.safeClose((java.io.Closeable) null);
                 throw th;
             }
             try {
@@ -98,7 +97,7 @@ public class PodcastUtils {
             IOUtils.safeClose(columnIndexableCursor);
             return null;
         } catch (Throwable th) {
-            IOUtils.safeClose(context);
+            IOUtils.safeClose(columnIndexableCursor);
             throw th;
         }
     }

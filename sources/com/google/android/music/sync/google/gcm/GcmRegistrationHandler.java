@@ -117,7 +117,7 @@ public class GcmRegistrationHandler {
             if (authTokenForGcm == null) {
                 throw new GcmRequestException("Failed to update GCM device group: null auth token.");
             }
-            HttpUriRequest httpPost = new HttpPost(BASE_GROUP_URI.toString());
+            HttpPost httpPost = new HttpPost(BASE_GROUP_URI.toString());
             httpPost.addHeader("project_id", "241337957434");
             httpPost.addHeader("Authorization", String.format("AuthSub token=%s", authTokenForGcm));
             StringEntity stringEntity = new StringEntity(new JSONObject().put("operation", operation).put("notification_key_name", account.name).put("registration_ids", new JSONArray().put(token)).toString());

@@ -776,12 +776,12 @@ public class NotificationCompat {
         }
 
         public BigPictureStyle setBigContentTitle(CharSequence charSequence) {
-            this.mBigContentTitle = Builder.limitCharSequenceLength(charSequence);
+            this.mBigContentTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
         public BigPictureStyle setSummaryText(CharSequence charSequence) {
-            this.mSummaryText = Builder.limitCharSequenceLength(charSequence);
+            this.mSummaryText = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.mSummaryTextSet = true;
             return this;
         }
@@ -823,18 +823,18 @@ public class NotificationCompat {
         }
 
         public BigTextStyle setBigContentTitle(CharSequence charSequence) {
-            this.mBigContentTitle = Builder.limitCharSequenceLength(charSequence);
+            this.mBigContentTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
         public BigTextStyle setSummaryText(CharSequence charSequence) {
-            this.mSummaryText = Builder.limitCharSequenceLength(charSequence);
+            this.mSummaryText = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.mSummaryTextSet = true;
             return this;
         }
 
         public BigTextStyle bigText(CharSequence charSequence) {
-            this.mBigText = Builder.limitCharSequenceLength(charSequence);
+            this.mBigText = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
@@ -1047,7 +1047,7 @@ public class NotificationCompat {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             boolean z = Build.VERSION.SDK_INT >= 21;
             int i = z ? -16777216 : -1;
-            String name = message.getPerson() == null ? "" : message.getPerson().getName();
+            CharSequence name = message.getPerson() == null ? "" : message.getPerson().getName();
             if (TextUtils.isEmpty(name)) {
                 name = this.mUser.getName();
                 if (z && this.mBuilder.getColor() != 0) {
@@ -1266,18 +1266,18 @@ public class NotificationCompat {
         }
 
         public InboxStyle setBigContentTitle(CharSequence charSequence) {
-            this.mBigContentTitle = Builder.limitCharSequenceLength(charSequence);
+            this.mBigContentTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
         public InboxStyle setSummaryText(CharSequence charSequence) {
-            this.mSummaryText = Builder.limitCharSequenceLength(charSequence);
+            this.mSummaryText = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.mSummaryTextSet = true;
             return this;
         }
 
         public InboxStyle addLine(CharSequence charSequence) {
-            this.mTexts.add(Builder.limitCharSequenceLength(charSequence));
+            this.mTexts.add(NotificationCompat.Builder.limitCharSequenceLength(charSequence));
             return this;
         }
 
@@ -1448,7 +1448,7 @@ public class NotificationCompat {
             if (iconCompat != null && iconCompat.getType() == 2) {
                 this.icon = iconCompat.getResId();
             }
-            this.title = Builder.limitCharSequenceLength(charSequence);
+            this.title = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.actionIntent = pendingIntent;
             this.mExtras = bundle == null ? new Bundle() : bundle;
             this.mRemoteInputs = remoteInputArr;
@@ -1536,7 +1536,7 @@ public class NotificationCompat {
                 this.mAllowGeneratedReplies = true;
                 this.mShowsUserInterface = true;
                 this.mIcon = iconCompat;
-                this.mTitle = Builder.limitCharSequenceLength(charSequence);
+                this.mTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
                 this.mIntent = pendingIntent;
                 this.mExtras = bundle;
                 this.mRemoteInputs = remoteInputArr == null ? null : new ArrayList<>(Arrays.asList(remoteInputArr));
@@ -2327,7 +2327,7 @@ public class NotificationCompat {
             bundle.putParcelableArray(KEY_MESSAGES, parcelableArr);
             RemoteInput remoteInput = unreadConversation.getRemoteInput();
             if (remoteInput != null) {
-                bundle.putParcelable(KEY_REMOTE_INPUT, new RemoteInput.Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras()).build());
+                bundle.putParcelable(KEY_REMOTE_INPUT, new android.app.RemoteInput.Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras()).build());
             }
             bundle.putParcelable(KEY_ON_REPLY, unreadConversation.getReplyPendingIntent());
             bundle.putParcelable(KEY_ON_READ, unreadConversation.getReadPendingIntent());

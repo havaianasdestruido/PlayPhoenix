@@ -15,6 +15,8 @@ import com.google.android.material.shape.ShapeAppearanceModel;
 
 /* loaded from: classes.dex */
 public class Slider extends View {
+    public Slider(android.content.Context context) { super(context); }
+    public Slider(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private ColorStateList activeTrackColor;
     private final Paint activeTrackPaint;
     private LabelFormatter formatter;

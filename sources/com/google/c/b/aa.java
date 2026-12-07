@@ -7,7 +7,7 @@ import java.util.Map;
 /* compiled from: IMASDK */
 /* loaded from: classes2.dex */
 public class aa<K, V> extends j<K, V> {
-    static final aa<Object, Object> b = new aa<Object, Object>(null, null, n.f234a, 0, 0);
+    static final aa<Object, Object> b = new aa<Object, Object>(null, null, (Map.Entry<Object, Object>[]) n.f234a, 0, 0);
     private final transient o<K, V>[] c;
     private final transient o<K, V>[] d;
     private final transient Map.Entry<K, V>[] e;

@@ -32,7 +32,7 @@ public class SourceBitmapCreator {
     private final Paint mRemoveAlphaPaint;
     private final float mShrinkBitmapMemorySavingsThreshold;
     private final boolean mShrinkBitmaps;
-    private final ThreadLocal<byte[]> mBitmapDecodingStorage = new ThreadLocal<byte[]>(this) { // from class: com.google.android.music.art.SourceBitmapCreator.1
+    private final ThreadLocal<byte[]> mBitmapDecodingStorage = new ThreadLocal<byte[]>() { // from class: com.google.android.music.art.SourceBitmapCreator.1
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // java.lang.ThreadLocal
         public byte[] initialValue() {

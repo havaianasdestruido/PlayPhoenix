@@ -710,13 +710,13 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.InternalTransformationCallback
         public void onTranslationChanged() {
-            this.listener.onTranslationChanged(FloatingActionButton.this);
+            this.listener.onTranslationChanged((T) FloatingActionButton.this);
         }
 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.InternalTransformationCallback
         public void onScaleChanged() {
-            this.listener.onScaleChanged(FloatingActionButton.this);
+            this.listener.onScaleChanged((T) FloatingActionButton.this);
         }
 
         public boolean equals(Object obj) {

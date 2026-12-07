@@ -402,7 +402,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                     } else {
                         classLoader = context.getClassLoader();
                     }
-                    Class<? extends U> asSubclass = Class.forName(fullClassName, false, classLoader).asSubclass(LayoutManager.class);
+                    Class<? extends LayoutManager> asSubclass = Class.forName(fullClassName, false, classLoader).asSubclass(LayoutManager.class);
                     Object[] objArr = null;
                     try {
                         constructor = asSubclass.getConstructor(LAYOUT_MANAGER_CONSTRUCTOR_SIGNATURE);
@@ -3752,7 +3752,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                 }
                 ViewParent parent = recyclerView.getParent();
                 if (parent instanceof View) {
-                    recyclerView = (View) parent;
+                    recyclerView = (RecyclerView) parent;
                 } else {
                     recyclerView = null;
                 }
@@ -3978,8 +3978,8 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                     } else {
                         z = false;
                     }
+                    boolean r1 = false;
                     if (!z) {
-                        boolean r1 = false;
                         addViewHolderToRecycledViewPool(viewHolder, true);
                         r1 = true;
                     }

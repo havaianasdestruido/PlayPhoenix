@@ -32,7 +32,7 @@ public final class HprofTraverser {
             int childCount = removeFirst.getChildCount(parseContext);
             for (int i = 0; i < childCount; i++) {
                 int childValue = removeFirst.getChildValue(parseContext, i);
-                HprofClass hprofClass = instances.get(childValue);
+                HprofClass hprofClass = (HprofClass) instances.get(childValue);
                 if (hprofClass == null) {
                     hprofClass = classes.get(childValue);
                 }

@@ -471,7 +471,7 @@ public abstract class BasePlayQueue implements PlayQueue {
                 }
             } else {
                 i3 = i7;
-                createShuffledCursor = tracksCursor;
+                createShuffledCursor = (MatrixCursor) tracksCursor;
             }
             try {
                 int i9 = i3;

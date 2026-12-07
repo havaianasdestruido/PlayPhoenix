@@ -50,7 +50,7 @@ public final class w {
     public static d a(Activity activity, IBinder iBinder, boolean z) throws a {
         ab.a(activity);
         ab.a(iBinder);
-        Context b = z.b(activity);
+        Context b = com.google.android.youtube.player.internal.z.b(activity);
         if (b != null) {
             return d.a.a(a(b.getClassLoader(), "com.google.android.youtube.api.jar.client.RemoteEmbeddedPlayer", v.a(b).asBinder(), v.a(activity).asBinder(), iBinder, z));
         }

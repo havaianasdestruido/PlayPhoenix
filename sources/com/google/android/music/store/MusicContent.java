@@ -803,7 +803,7 @@ public final class MusicContent extends MusicContentApi {
             int i;
             Preconditions.checkArgument(localRadioId >= 0, "local radio id cannot be negative");
             String[] strArr = {"radio_seed_source_id", "radio_seed_source_type"};
-            new String[1][0] = "Nid";
+            String[] _unusedCols = {"Nid"};
             try {
                 columnIndexableCursor = MusicUtils.query(context, getRadioStationUri(localRadioId), strArr, null, null, null);
                 if (columnIndexableCursor != null) {

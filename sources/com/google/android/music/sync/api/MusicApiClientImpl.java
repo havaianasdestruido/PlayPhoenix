@@ -611,7 +611,7 @@ public class MusicApiClientImpl implements MusicApiClient {
                 throw new SyncHttpException("Conflict detected, but this should not happen for a get.", e3, 409);
             }
         } catch (Throwable th) {
-            Closeables.closeQuietly(null);
+            Closeables.closeQuietly((java.io.InputStream) null);
             throw th;
         }
     }

@@ -14,7 +14,7 @@ public class DocumentArtDescriptor extends ArtDescriptor<Document> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.android.music.art.ArtDescriptor
     public String getShortIdentifierString() {
-        if (this.identifier == 0) {
+        if (this.identifier == null) {
             return "null";
         }
         String title = ((Document) this.identifier).getTitle();

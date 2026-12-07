@@ -55,7 +55,7 @@ public final class MediaRouteDiscoveryRequest {
     }
 
     public int hashCode() {
-        return getSelector().hashCode() ^ isActiveScan();
+        return getSelector().hashCode() ^ (isActiveScan() ? 1 : 0);
     }
 
     public String toString() {

@@ -74,7 +74,7 @@ public class SelfDestructiveThread {
                 handler.post(new Runnable() { // from class: android.support.v4.provider.SelfDestructiveThread.2.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        replyCallback.onReply(obj);
+                        replyCallback.onReply((T) obj);
                     }
                 });
             }

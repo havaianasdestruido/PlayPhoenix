@@ -194,7 +194,7 @@ public final class CrashMetricService extends AbstractMetricService implements P
                         throw th;
                     }
                 }
-                dst.mergeFrom(bArr, ExtensionRegistryLite.getGeneratedRegistry());
+                dst.mergeFrom(bArr, com.google.protobuf.GeneratedExtensionRegistryLoader.load(com.google.protobuf.ExtensionRegistryLite.class));
                 fileInputStream = fileInputStream2;
             } else {
                 dst.setHasCrashed(true);

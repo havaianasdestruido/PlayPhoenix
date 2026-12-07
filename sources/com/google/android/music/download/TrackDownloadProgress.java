@@ -85,7 +85,7 @@ public class TrackDownloadProgress extends BaseDownloadProgress<TrackDownloadReq
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.android.music.download.BaseDownloadProgress
     public boolean checkFullyDownloaded(TrackDownloadRequest downloadRequest, DownloadState state) {
-        return super.checkFullyDownloaded((TrackDownloadProgress) downloadRequest, state) && downloadRequest.getSeekMillis() == 0;
+        return super.checkFullyDownloaded(downloadRequest, state) && downloadRequest.getSeekMillis() == 0;
     }
 
     @Override // com.google.android.music.download.BaseDownloadProgress, android.os.Parcelable

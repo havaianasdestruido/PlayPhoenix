@@ -93,6 +93,6 @@ public class InnerjamDismissalsDatabaseRepository {
     }
 
     private void addDismissal(InnerjamDismissalType dismissalType, String dismissalId, String logToken, String dismissalToken) {
-        this.mDatabaseRepositoryHelper.insert((DatabaseRepositoryHelper<InnerjamDismissal>) InnerjamDismissal.builder().dismissalTimestamp(Long.valueOf(this.mClock.nowAsDate().getTime())).dismissalId(dismissalId).dismissalType(dismissalType).logToken(logToken).dismissalToken(dismissalToken).build());
+        this.mDatabaseRepositoryHelper.insert( InnerjamDismissal.builder().dismissalTimestamp(Long.valueOf(this.mClock.nowAsDate().getTime())).dismissalId(dismissalId).dismissalType(dismissalType).logToken(logToken).dismissalToken(dismissalToken).build());
     }
 }

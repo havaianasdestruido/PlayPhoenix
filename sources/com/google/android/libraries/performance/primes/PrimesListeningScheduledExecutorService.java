@@ -146,12 +146,12 @@ final class PrimesListeningScheduledExecutorService implements ListeningSchedule
 
     @Override // java.util.concurrent.ExecutorService
     public <V> V invokeAny(Collection<? extends Callable<V>> tasks) throws InterruptedException, ExecutionException {
-        return (V) this.executor.invokeAny(wrapAll(tasks));
+        return (V) this.executor.invokeAny((Collection) wrapAll(tasks));
     }
 
     @Override // java.util.concurrent.ExecutorService
     public <V> V invokeAny(Collection<? extends Callable<V>> tasks, long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
-        return (V) this.executor.invokeAny(wrapAll(tasks), timeout, unit);
+        return (V) this.executor.invokeAny((Collection) wrapAll(tasks), timeout, unit);
     }
 
     @Override // java.util.concurrent.ExecutorService

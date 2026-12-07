@@ -34,6 +34,8 @@ import java.util.List;
 
 /* loaded from: classes.dex */
 public class AppBarLayout extends LinearLayout implements CoordinatorLayout.AttachedBehavior {
+    public AppBarLayout(android.content.Context context) { super(context); }
+    public AppBarLayout(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private int currentOffset;
     private int downPreScrollRange;
     private int downScrollRange;

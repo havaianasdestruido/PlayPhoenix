@@ -65,7 +65,7 @@ public abstract class ParallelDownloadQueueManager<RequestType extends DownloadR
 
     @Override // com.google.android.music.download.DownloadQueueManager
     public void removeRequest(DownloadRequest request) {
-        this.mExecutor.cancel(request);
+        this.mExecutor.cancel((RequestType) request);
     }
 
     /* loaded from: classes.dex */

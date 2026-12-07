@@ -149,7 +149,7 @@ public class StateListDrawable extends DrawableContainer {
             if (stateListState != null) {
                 this.mStateSets = stateListState.mStateSets;
             } else {
-                this.mStateSets = new int[getCapacity()];
+                this.mStateSets = new int[getCapacity()][];
             }
         }
 
