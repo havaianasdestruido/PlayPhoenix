@@ -8,7 +8,7 @@ import com.google.protos.proto2.bridge.MessageSet;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class LibraryVoucher extends GeneratedMessageLite<LibraryVoucher, Builder> implements LibraryVoucherOrBuilder {
+public final class LibraryVoucher extends GeneratedMessageLite<LibraryVoucher, LibraryVoucher.Builder> implements LibraryVoucherOrBuilder {
     private static final LibraryVoucher DEFAULT_INSTANCE;
     private static volatile Parser<LibraryVoucher> PARSER;
     public static final GeneratedMessageLite.GeneratedExtension<MessageSet, LibraryVoucher> messageSetExtension;
@@ -24,7 +24,7 @@ public final class LibraryVoucher extends GeneratedMessageLite<LibraryVoucher, B
     }
 
     /* loaded from: classes2.dex */
-    public static final class DynamicCampaignInfo extends GeneratedMessageLite<DynamicCampaignInfo, Builder> implements DynamicCampaignInfoOrBuilder {
+    public static final class DynamicCampaignInfo extends GeneratedMessageLite<DynamicCampaignInfo, DynamicCampaignInfo.Builder> implements DynamicCampaignInfoOrBuilder {
         private static final DynamicCampaignInfo DEFAULT_INSTANCE;
         private static volatile Parser<DynamicCampaignInfo> PARSER;
         private int bitField0_;

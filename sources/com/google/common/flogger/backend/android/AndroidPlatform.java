@@ -7,13 +7,33 @@ import com.google.common.flogger.LogSite;
 import com.google.common.flogger.backend.LoggerBackend;
 import com.google.common.flogger.backend.Platform;
 import com.google.common.flogger.util.CallerFinder;
-import dalvik.system.VMStack;
+import java.lang.reflect.Method;
 
 /* loaded from: classes2.dex */
 public final class AndroidPlatform extends Platform {
     private static final Platform.LogCallerFinder CALLER_FINDER;
     private static final boolean IS_ROBOLECTRIC;
+    private static final Method GET_STACK_CLASS2 = findGetStackClass2();
     private static final boolean USE_FAST_ANDROID_STACK = InternalStackVerifier.isVmStackPresent();
+
+    private static Method findGetStackClass2() {
+        try {
+            return Class.forName("dalvik.system.VMStack").getMethod("getStackClass2", new Class[0]);
+        } catch (Throwable th) {
+            return null;
+        }
+    }
+
+    private static Class<?> invokeGetStackClass2() {
+        if (GET_STACK_CLASS2 == null) {
+            return null;
+        }
+        try {
+            return (Class<?>) GET_STACK_CLASS2.invoke(null, new Object[0]);
+        } catch (Throwable th) {
+            return null;
+        }
+    }
 
     static {
         IS_ROBOLECTRIC = Build.FINGERPRINT == null || "robolectric".equals(Build.FINGERPRINT);
@@ -35,7 +55,8 @@ public final class AndroidPlatform extends Platform {
                             sb.append(valueOf2);
                             throw new IllegalStateException(sb.toString());
                         }
-                        return VMStack.getStackClass2().getName();
+                        Class<?> caller = AndroidPlatform.invokeGetStackClass2();
+                        return caller != null ? caller.getName() : null;
                     } catch (Throwable th) {
                     }
                 }
@@ -54,8 +75,7 @@ public final class AndroidPlatform extends Platform {
 
     static boolean isVmStackPresent() {
         try {
-            Class.forName("dalvik.system.VMStack").getMethod("getStackClass2", new Class[0]);
-            return InternalStackVerifier.class.getName().equals(staticGetLoggingClassName());
+            return GET_STACK_CLASS2 != null && InternalStackVerifier.class.getName().equals(staticGetLoggingClassName());
         } catch (Throwable th) {
             return false;
         }
@@ -63,7 +83,8 @@ public final class AndroidPlatform extends Platform {
 
     static String staticGetLoggingClassName() {
         try {
-            return VMStack.getStackClass2().getName();
+            Class<?> caller = invokeGetStackClass2();
+            return caller != null ? caller.getName() : null;
         } catch (Throwable th) {
             return null;
         }
@@ -81,7 +102,7 @@ public final class AndroidPlatform extends Platform {
     }
 
     static Class<?> getStackClass1() {
-        return VMStack.getStackClass2();
+        return invokeGetStackClass2();
     }
 
     @Override // com.google.common.flogger.backend.Platform

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AdsClusterContainer extends GeneratedMessageLite<AdsClusterContainer, Builder> implements AdsClusterContainerOrBuilder {
+public final class AdsClusterContainer extends GeneratedMessageLite<AdsClusterContainer, AdsClusterContainer.Builder> implements AdsClusterContainerOrBuilder {
     private static final AdsClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<AdsClusterContainer> PARSER;
 

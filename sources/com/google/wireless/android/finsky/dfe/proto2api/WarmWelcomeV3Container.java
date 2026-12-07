@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WarmWelcomeV3Container extends GeneratedMessageLite<WarmWelcomeV3Container, Builder> implements WarmWelcomeV3ContainerOrBuilder {
+public final class WarmWelcomeV3Container extends GeneratedMessageLite<WarmWelcomeV3Container, WarmWelcomeV3Container.Builder> implements WarmWelcomeV3ContainerOrBuilder {
     private static final WarmWelcomeV3Container DEFAULT_INSTANCE;
     private static volatile Parser<WarmWelcomeV3Container> PARSER;
 

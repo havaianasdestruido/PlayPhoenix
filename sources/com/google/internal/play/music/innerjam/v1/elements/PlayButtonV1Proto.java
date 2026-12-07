@@ -80,7 +80,7 @@ public final class PlayButtonV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlayButton extends GeneratedMessageLite<PlayButton, Builder> implements PlayButtonOrBuilder {
+    public static final class PlayButton extends GeneratedMessageLite<PlayButton, PlayButton.Builder> implements PlayButtonOrBuilder {
         private static final PlayButton DEFAULT_INSTANCE;
         private static volatile Parser<PlayButton> PARSER;
         private ColorV1Proto.Color backgroundColor_;

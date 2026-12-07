@@ -31,7 +31,7 @@ public final class SectionedPageModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SectionedPageModule extends GeneratedMessageLite<SectionedPageModule, Builder> implements SectionedPageModuleOrBuilder {
+    public static final class SectionedPageModule extends GeneratedMessageLite<SectionedPageModule, SectionedPageModule.Builder> implements SectionedPageModuleOrBuilder {
         private static final SectionedPageModule DEFAULT_INSTANCE;
         private static volatile Parser<SectionedPageModule> PARSER;
         private ColorV1Proto.Color backgroundColor_;
@@ -177,7 +177,7 @@ public final class SectionedPageModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SectionedPageModuleHeader extends GeneratedMessageLite<SectionedPageModuleHeader, Builder> implements SectionedPageModuleHeaderOrBuilder {
+    public static final class SectionedPageModuleHeader extends GeneratedMessageLite<SectionedPageModuleHeader, SectionedPageModuleHeader.Builder> implements SectionedPageModuleHeaderOrBuilder {
         private static final SectionedPageModuleHeader DEFAULT_INSTANCE;
         private static volatile Parser<SectionedPageModuleHeader> PARSER;
         private int typeCase_ = 0;
@@ -290,7 +290,7 @@ public final class SectionedPageModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SectionedPageModuleFooter extends GeneratedMessageLite<SectionedPageModuleFooter, Builder> implements SectionedPageModuleFooterOrBuilder {
+    public static final class SectionedPageModuleFooter extends GeneratedMessageLite<SectionedPageModuleFooter, SectionedPageModuleFooter.Builder> implements SectionedPageModuleFooterOrBuilder {
         private static final SectionedPageModuleFooter DEFAULT_INSTANCE;
         private static volatile Parser<SectionedPageModuleFooter> PARSER;
         private int typeCase_ = 0;
@@ -387,7 +387,7 @@ public final class SectionedPageModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SectionedPageModuleContent extends GeneratedMessageLite<SectionedPageModuleContent, Builder> implements SectionedPageModuleContentOrBuilder {
+    public static final class SectionedPageModuleContent extends GeneratedMessageLite<SectionedPageModuleContent, SectionedPageModuleContent.Builder> implements SectionedPageModuleContentOrBuilder {
         private static final SectionedPageModuleContent DEFAULT_INSTANCE;
         private static volatile Parser<SectionedPageModuleContent> PARSER;
         private int contentCase_ = 0;

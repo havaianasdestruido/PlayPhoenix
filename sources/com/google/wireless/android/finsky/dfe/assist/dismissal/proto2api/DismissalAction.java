@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DismissalAction extends GeneratedMessageLite<DismissalAction, Builder> implements DismissalActionOrBuilder {
+public final class DismissalAction extends GeneratedMessageLite<DismissalAction, DismissalAction.Builder> implements DismissalActionOrBuilder {
     private static final DismissalAction DEFAULT_INSTANCE;
     private static volatile Parser<DismissalAction> PARSER;
 

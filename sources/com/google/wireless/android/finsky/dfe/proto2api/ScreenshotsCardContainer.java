@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ScreenshotsCardContainer extends GeneratedMessageLite<ScreenshotsCardContainer, Builder> implements ScreenshotsCardContainerOrBuilder {
+public final class ScreenshotsCardContainer extends GeneratedMessageLite<ScreenshotsCardContainer, ScreenshotsCardContainer.Builder> implements ScreenshotsCardContainerOrBuilder {
     private static final ScreenshotsCardContainer DEFAULT_INSTANCE;
     private static volatile Parser<ScreenshotsCardContainer> PARSER;
 

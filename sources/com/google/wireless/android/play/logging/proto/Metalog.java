@@ -17,7 +17,7 @@ public final class Metalog {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlayMetalog extends GeneratedMessageLite<PlayMetalog, Builder> implements PlayMetalogOrBuilder {
+    public static final class PlayMetalog extends GeneratedMessageLite<PlayMetalog, PlayMetalog.Builder> implements PlayMetalogOrBuilder {
         private static final PlayMetalog DEFAULT_INSTANCE;
         private static volatile Parser<PlayMetalog> PARSER;
         private static final Internal.ListAdapter.Converter<Integer, Exception> exceptions_converter_ = new Internal.ListAdapter.Converter<Integer, Exception>() { // from class: com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.1
@@ -178,7 +178,7 @@ public final class Metalog {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LogsUploadAttempt extends GeneratedMessageLite<LogsUploadAttempt, Builder> implements LogsUploadAttemptOrBuilder {
+    public static final class LogsUploadAttempt extends GeneratedMessageLite<LogsUploadAttempt, LogsUploadAttempt.Builder> implements LogsUploadAttemptOrBuilder {
         private static final LogsUploadAttempt DEFAULT_INSTANCE;
         private static volatile Parser<LogsUploadAttempt> PARSER;
         private static final Internal.ListAdapter.Converter<Integer, FlushReason> flushReasons_converter_ = new Internal.ListAdapter.Converter<Integer, FlushReason>() { // from class: com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.1

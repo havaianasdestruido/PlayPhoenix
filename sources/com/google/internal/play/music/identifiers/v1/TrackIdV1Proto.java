@@ -20,7 +20,7 @@ public final class TrackIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TrackId extends GeneratedMessageLite<TrackId, Builder> implements TrackIdOrBuilder {
+    public static final class TrackId extends GeneratedMessageLite<TrackId, TrackId.Builder> implements TrackIdOrBuilder {
         private static final TrackId DEFAULT_INSTANCE;
         private static volatile Parser<TrackId> PARSER;
         private int typeCase_ = 0;
@@ -197,7 +197,7 @@ public final class TrackIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CatalogTrackId extends GeneratedMessageLite<CatalogTrackId, Builder> implements CatalogTrackIdOrBuilder {
+    public static final class CatalogTrackId extends GeneratedMessageLite<CatalogTrackId, CatalogTrackId.Builder> implements CatalogTrackIdOrBuilder {
         private static final CatalogTrackId DEFAULT_INSTANCE;
         private static volatile Parser<CatalogTrackId> PARSER;
         private String metajamCompactKey_ = "";
@@ -280,7 +280,7 @@ public final class TrackIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class UploadedTrackId extends GeneratedMessageLite<UploadedTrackId, Builder> implements UploadedTrackIdOrBuilder {
+    public static final class UploadedTrackId extends GeneratedMessageLite<UploadedTrackId, UploadedTrackId.Builder> implements UploadedTrackIdOrBuilder {
         private static final UploadedTrackId DEFAULT_INSTANCE;
         private static volatile Parser<UploadedTrackId> PARSER;
         private String lockerId_ = "";

@@ -12,7 +12,7 @@ public final class RenderContextV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class RenderContext extends GeneratedMessageLite<RenderContext, Builder> implements RenderContextOrBuilder {
+    public static final class RenderContext extends GeneratedMessageLite<RenderContext, RenderContext.Builder> implements RenderContextOrBuilder {
         private static final RenderContext DEFAULT_INSTANCE;
         private static volatile Parser<RenderContext> PARSER;
         private String logToken_ = "";

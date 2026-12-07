@@ -44,7 +44,7 @@ public final class InnerJamApiV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GetHomeRequest extends GeneratedMessageLite<GetHomeRequest, Builder> implements GetHomeRequestOrBuilder {
+    public static final class GetHomeRequest extends GeneratedMessageLite<GetHomeRequest, GetHomeRequest.Builder> implements GetHomeRequestOrBuilder {
         private static final GetHomeRequest DEFAULT_INSTANCE;
         private static volatile Parser<GetHomeRequest> PARSER;
         private ClientContextV1Proto.ClientContext clientContext_;
@@ -171,7 +171,7 @@ public final class InnerJamApiV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GetHomeResponse extends GeneratedMessageLite<GetHomeResponse, Builder> implements GetHomeResponseOrBuilder {
+    public static final class GetHomeResponse extends GeneratedMessageLite<GetHomeResponse, GetHomeResponse.Builder> implements GetHomeResponseOrBuilder {
         private static final GetHomeResponse DEFAULT_INSTANCE;
         private static volatile Parser<GetHomeResponse> PARSER;
         private Internal.ProtobufList<ContentPageV1Proto.ContentPage> additionalContentPages_ = emptyProtobufList();
@@ -309,7 +309,7 @@ public final class InnerJamApiV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MessageSlotRequest extends GeneratedMessageLite<MessageSlotRequest, Builder> implements MessageSlotRequestOrBuilder {
+    public static final class MessageSlotRequest extends GeneratedMessageLite<MessageSlotRequest, MessageSlotRequest.Builder> implements MessageSlotRequestOrBuilder {
         private static final MessageSlotRequest DEFAULT_INSTANCE;
         private static volatile Parser<MessageSlotRequest> PARSER;
         private static final Internal.ListAdapter.Converter<Integer, MessageV1Proto.MessageType> supportedMessageTypes_converter_ = new Internal.ListAdapter.Converter<Integer, MessageV1Proto.MessageType>() { // from class: com.google.internal.play.music.innerjam.v1.InnerJamApiV1Proto.MessageSlotRequest.1
@@ -443,7 +443,7 @@ public final class InnerJamApiV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GetMessagesRequest extends GeneratedMessageLite<GetMessagesRequest, Builder> implements GetMessagesRequestOrBuilder {
+    public static final class GetMessagesRequest extends GeneratedMessageLite<GetMessagesRequest, GetMessagesRequest.Builder> implements GetMessagesRequestOrBuilder {
         private static final GetMessagesRequest DEFAULT_INSTANCE;
         private static volatile Parser<GetMessagesRequest> PARSER;
         private ClientContextV1Proto.ClientContext clientContext_;
@@ -538,7 +538,7 @@ public final class InnerJamApiV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MessageSlotResponse extends GeneratedMessageLite<MessageSlotResponse, Builder> implements MessageSlotResponseOrBuilder {
+    public static final class MessageSlotResponse extends GeneratedMessageLite<MessageSlotResponse, MessageSlotResponse.Builder> implements MessageSlotResponseOrBuilder {
         private static final MessageSlotResponse DEFAULT_INSTANCE;
         private static volatile Parser<MessageSlotResponse> PARSER;
         private ExpirationPolicyV1Proto.ExpirationPolicy expirationPolicy_;
@@ -615,7 +615,7 @@ public final class InnerJamApiV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GetMessagesResponse extends GeneratedMessageLite<GetMessagesResponse, Builder> implements GetMessagesResponseOrBuilder {
+    public static final class GetMessagesResponse extends GeneratedMessageLite<GetMessagesResponse, GetMessagesResponse.Builder> implements GetMessagesResponseOrBuilder {
         private static final GetMessagesResponse DEFAULT_INSTANCE;
         private static volatile Parser<GetMessagesResponse> PARSER;
         private Internal.ProtobufList<MessageSlotResponse> slotResponses_ = emptyProtobufList();
@@ -682,7 +682,7 @@ public final class InnerJamApiV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GetPageRequest extends GeneratedMessageLite<GetPageRequest, Builder> implements GetPageRequestOrBuilder {
+    public static final class GetPageRequest extends GeneratedMessageLite<GetPageRequest, GetPageRequest.Builder> implements GetPageRequestOrBuilder {
         private static final GetPageRequest DEFAULT_INSTANCE;
         private static volatile Parser<GetPageRequest> PARSER;
         private MetadataV1Proto.PageRequestMetadata pageRequestMetadata_;

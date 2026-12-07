@@ -16,7 +16,7 @@ public final class AdInfoV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AdInfo extends GeneratedMessageLite<AdInfo, Builder> implements AdInfoOrBuilder {
+    public static final class AdInfo extends GeneratedMessageLite<AdInfo, AdInfo.Builder> implements AdInfoOrBuilder {
         private static final AdInfo DEFAULT_INSTANCE;
         private static volatile Parser<AdInfo> PARSER;
         private MapFieldLite<String, String> adParams_ = MapFieldLite.emptyMapField();

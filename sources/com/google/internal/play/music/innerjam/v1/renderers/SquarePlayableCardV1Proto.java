@@ -26,7 +26,7 @@ public final class SquarePlayableCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SquarePlayableCardList extends GeneratedMessageLite<SquarePlayableCardList, Builder> implements SquarePlayableCardListOrBuilder {
+    public static final class SquarePlayableCardList extends GeneratedMessageLite<SquarePlayableCardList, SquarePlayableCardList.Builder> implements SquarePlayableCardListOrBuilder {
         private static final SquarePlayableCardList DEFAULT_INSTANCE;
         private static volatile Parser<SquarePlayableCardList> PARSER;
         private Internal.ProtobufList<SquarePlayableCardDescriptor> cards_ = emptyProtobufList();
@@ -132,7 +132,7 @@ public final class SquarePlayableCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SquarePlayableCardDescriptor extends GeneratedMessageLite<SquarePlayableCardDescriptor, Builder> implements SquarePlayableCardDescriptorOrBuilder {
+    public static final class SquarePlayableCardDescriptor extends GeneratedMessageLite<SquarePlayableCardDescriptor, SquarePlayableCardDescriptor.Builder> implements SquarePlayableCardDescriptorOrBuilder {
         private static final SquarePlayableCardDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<SquarePlayableCardDescriptor> PARSER;
         private AdInfoV1Proto.AdInfo adInfo_;

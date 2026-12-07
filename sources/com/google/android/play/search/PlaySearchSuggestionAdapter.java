@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /* loaded from: classes2.dex */
-public class PlaySearchSuggestionAdapter extends RecyclerView.Adapter<ViewHolder> implements PlaySearchAdapter {
+public class PlaySearchSuggestionAdapter extends RecyclerView.Adapter<PlaySearchSuggestionAdapter.ViewHolder> implements PlaySearchAdapter {
     private BitmapLoader mBitmapLoader;
     private PlaySearchController mController;
     private final List<PlaySearchSuggestionModel> mItems = new ArrayList();

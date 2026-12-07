@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayerError extends GeneratedMessageLite<PlayerError, Builder> implements PlayerErrorOrBuilder {
+public final class PlayerError extends GeneratedMessageLite<PlayerError, PlayerError.Builder> implements PlayerErrorOrBuilder {
     private static final PlayerError DEFAULT_INSTANCE;
     private static volatile Parser<PlayerError> PARSER;
 

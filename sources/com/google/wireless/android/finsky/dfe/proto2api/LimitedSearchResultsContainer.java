@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LimitedSearchResultsContainer extends GeneratedMessageLite<LimitedSearchResultsContainer, Builder> implements LimitedSearchResultsContainerOrBuilder {
+public final class LimitedSearchResultsContainer extends GeneratedMessageLite<LimitedSearchResultsContainer, LimitedSearchResultsContainer.Builder> implements LimitedSearchResultsContainerOrBuilder {
     private static final LimitedSearchResultsContainer DEFAULT_INSTANCE;
     private static volatile Parser<LimitedSearchResultsContainer> PARSER;
 

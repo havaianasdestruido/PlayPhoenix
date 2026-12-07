@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ComparableAppLinkingInfo extends GeneratedMessageLite<ComparableAppLinkingInfo, Builder> implements ComparableAppLinkingInfoOrBuilder {
+public final class ComparableAppLinkingInfo extends GeneratedMessageLite<ComparableAppLinkingInfo, ComparableAppLinkingInfo.Builder> implements ComparableAppLinkingInfoOrBuilder {
     private static final ComparableAppLinkingInfo DEFAULT_INSTANCE;
     private static volatile Parser<ComparableAppLinkingInfo> PARSER;
     private int bitField0_;

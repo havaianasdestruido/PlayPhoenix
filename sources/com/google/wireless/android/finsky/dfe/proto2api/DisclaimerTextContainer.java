@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DisclaimerTextContainer extends GeneratedMessageLite<DisclaimerTextContainer, Builder> implements DisclaimerTextContainerOrBuilder {
+public final class DisclaimerTextContainer extends GeneratedMessageLite<DisclaimerTextContainer, DisclaimerTextContainer.Builder> implements DisclaimerTextContainerOrBuilder {
     private static final DisclaimerTextContainer DEFAULT_INSTANCE;
     private static volatile Parser<DisclaimerTextContainer> PARSER;
 

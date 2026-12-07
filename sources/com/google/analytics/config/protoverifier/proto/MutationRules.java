@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes.dex */
-public final class MutationRules extends GeneratedMessageLite<MutationRules, Builder> implements MutationRulesOrBuilder {
+public final class MutationRules extends GeneratedMessageLite<MutationRules, MutationRules.Builder> implements MutationRulesOrBuilder {
     private static final MutationRules DEFAULT_INSTANCE;
     private static volatile Parser<MutationRules> PARSER;
 

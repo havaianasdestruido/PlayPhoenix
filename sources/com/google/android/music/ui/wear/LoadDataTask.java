@@ -15,7 +15,7 @@ import java.util.Collection;
 import java.util.Set;
 
 /* loaded from: classes2.dex */
-final class LoadDataTask extends AsyncTask<Void, Void, LoadDataResult> {
+final class LoadDataTask extends AsyncTask<Void, Void, LoadDataTask.LoadDataResult> {
     private final Listener mListener;
     private final WearUiDataProvider mMusicDataProvider;
     private final Set<Integer> mSupportedFileTypes;

@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ActionBanner extends GeneratedMessageLite<ActionBanner, Builder> implements ActionBannerOrBuilder {
+public final class ActionBanner extends GeneratedMessageLite<ActionBanner, ActionBanner.Builder> implements ActionBannerOrBuilder {
     private static final ActionBanner DEFAULT_INSTANCE;
     private static volatile Parser<ActionBanner> PARSER;
     private int bitField0_;

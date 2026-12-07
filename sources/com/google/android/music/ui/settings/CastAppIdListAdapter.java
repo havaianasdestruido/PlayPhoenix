@@ -11,7 +11,7 @@ import com.google.android.music.R;
 import java.util.List;
 
 /* loaded from: classes2.dex */
-public class CastAppIdListAdapter extends ArrayAdapter<CastAppIdListItem> {
+public class CastAppIdListAdapter extends ArrayAdapter<CastAppIdListAdapter.CastAppIdListItem> {
     private final int mCheckedItem;
     private final LayoutInflater mInflater;
     private final List<CastAppIdListItem> mItemsList;

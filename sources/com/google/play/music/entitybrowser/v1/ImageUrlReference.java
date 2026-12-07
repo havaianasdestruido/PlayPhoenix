@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ImageUrlReference extends GeneratedMessageLite<ImageUrlReference, Builder> implements ImageUrlReferenceOrBuilder {
+public final class ImageUrlReference extends GeneratedMessageLite<ImageUrlReference, ImageUrlReference.Builder> implements ImageUrlReferenceOrBuilder {
     private static final ImageUrlReference DEFAULT_INSTANCE;
     private static volatile Parser<ImageUrlReference> PARSER;
     private String url_ = "";

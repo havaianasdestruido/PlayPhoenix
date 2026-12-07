@@ -5,6 +5,8 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
+import org.gradle.api.file.FileTreeElement
+import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.OutputDirectory
@@ -201,6 +203,122 @@ abstract class GenerateCompatRTask extends DefaultTask {
     }
 }
 
+/**
+ * Mirrors obfuscated IMA SDK 3.1.3 Java sources (a/a/a, com/google/ads/interactivemedia,
+ * com/google/b) while disambiguating the 9 ProGuard package-vs-class name collisions
+ * (which are legal in DEX bytecode but illegal under JLS / javac) without renaming
+ * top-level files inside the Phase 00 tracked sources/ tree.
+ */
+@CacheableTask
+abstract class SyncImaSdkTask extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getSourcesRoot()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void sync() {
+        File srcRoot = sourcesRoot.get().asFile
+        File outRoot = outputDir.get().asFile
+        if (outRoot.exists()) {
+            outRoot.deleteDir()
+        }
+        outRoot.mkdirs()
+
+        List<List<String>> rules = [
+            ['com.google.ads.interactivemedia.v3.a.b.a', 'com.google.ads.interactivemedia.v3.a.b_pkg.a_pkg', 'a|b|c|d|e|f|g|h|i|j|k|l|m'],
+            ['com.google.ads.interactivemedia.v3.a.a',   'com.google.ads.interactivemedia.v3.a.a_pkg',       'a|b|c|d|e'],
+            ['com.google.ads.interactivemedia.v3.a.b',   'com.google.ads.interactivemedia.v3.a.b_pkg',       'a|b|c|d|e|f|g|h|i|j|k'],
+            ['com.google.ads.interactivemedia.v3.a.c',   'com.google.ads.interactivemedia.v3.a.c_pkg',       'a'],
+            ['com.google.ads.interactivemedia.v3.a.d',   'com.google.ads.interactivemedia.v3.a.d_pkg',       'a|b|c|d'],
+            ['com.google.ads.interactivemedia.v3.impl.a','com.google.ads.interactivemedia.v3.impl.a_pkg',    'a|b|c|d|e|f'],
+            ['com.google.ads.interactivemedia.v3.impl.b','com.google.ads.interactivemedia.v3.impl.b_pkg',    'a|b'],
+            ['a.a.a.a.a',                                'a.a.a.a.a_pkg',                                    'a|b|c|d'],
+            ['a.a.a.a.b',                                'a.a.a.a.b_pkg',                                    'a|b'],
+        ]
+        List<Map> compiled = rules.collect { r ->
+            [
+                oldPkg : r[0],
+                newPkg : r[1],
+                oldDir : r[0].replace('.', '/') + '/',
+                newDir : r[1].replace('.', '/') + '/',
+                refPat : Pattern.compile("(\\bnew\\s+)?(?<![.\\w])" + Pattern.quote(r[0]) + "\\.(" + r[2] + ")\\b(\\s*\\(?)"),
+            ]
+        }
+        Pattern segPat = Pattern.compile('("(?:\\\\.|[^"\\\\])*"|//[^\\n]*|/\\*[\\s\\S]*?\\*/)')
+
+        ['a/a/a', 'com/google/ads/interactivemedia', 'com/google/b'].each { String sub ->
+            File subDir = new File(srcRoot, sub)
+            if (!subDir.exists()) {
+                return
+            }
+            subDir.eachFileRecurse { File f ->
+                if (!f.isFile() || !f.name.endsWith('.java')) {
+                    return
+                }
+                String rel = srcRoot.toPath().relativize(f.toPath()).toString().replace(File.separatorChar, '/' as char)
+                String outRel = rel
+                for (Map rule : compiled) {
+                    if (outRel.startsWith((String) rule.oldDir)) {
+                        outRel = ((String) rule.newDir) + outRel.substring(((String) rule.oldDir).length())
+                        break
+                    }
+                }
+                String text = f.getText('UTF-8')
+                // Rewrite package declaration if in a disambiguated subpackage
+                for (Map rule : compiled) {
+                    String pkgDecl = "package ${rule.oldPkg};"
+                    if (text.startsWith(pkgDecl) || text.contains("\n${pkgDecl}")) {
+                        text = text.replace(pkgDecl, "package ${rule.newPkg};")
+                        break
+                    }
+                }
+                // Rewrite import and code references outside string literals and // line comments
+                Matcher sm = segPat.matcher(text)
+                StringBuffer outBuf = new StringBuffer(text.length() + 128)
+                int last = 0
+                Closure<String> rewriteCode = { String code ->
+                    String s = code
+                    for (Map rule : compiled) {
+                        Matcher rm = ((Pattern) rule.refPat).matcher(s)
+                        if (!rm.find()) {
+                            continue
+                        }
+                        StringBuffer rb = new StringBuffer(s.length() + 64)
+                        rm.reset()
+                        while (rm.find()) {
+                            String newKw = rm.group(1) ?: ''
+                            String subCls = rm.group(2)
+                            String trail = rm.group(3) ?: ''
+                            boolean isCall = trail.endsWith('(')
+                            if (!newKw.isEmpty() || !isCall) {
+                                rm.appendReplacement(rb, Matcher.quoteReplacement("${newKw}${rule.newPkg}.${subCls}${trail}"))
+                            } else {
+                                rm.appendReplacement(rb, Matcher.quoteReplacement(rm.group(0)))
+                            }
+                        }
+                        rm.appendTail(rb)
+                        s = rb.toString()
+                    }
+                    return s
+                }
+                while (sm.find()) {
+                    outBuf.append(rewriteCode(text.substring(last, sm.start())))
+                    outBuf.append(sm.group(0))
+                    last = sm.end()
+                }
+                outBuf.append(rewriteCode(text.substring(last)))
+
+                File target = new File(outRoot, outRel)
+                target.parentFile.mkdirs()
+                target.setText(outBuf.toString(), 'UTF-8')
+            }
+        }
+    }
+}
+
 android {
     namespace 'com.google.android.music'
     compileSdk libs.versions.compileSdk.get().toInteger()
@@ -277,6 +395,24 @@ android {
                 exclude 'com/google/common/primitives/**'
                 exclude 'com/google/common/util/**'
 
+                // Protobuf-lite runtime replaced by com.google.protobuf:protobuf-javalite:3.11.1
+                // (retains nano/**, DescriptorProtos, and the APK's generated extension registry).
+                def keptProtobufFiles = [
+                    'com/google/protobuf/DescriptorProtos.java',
+                    'com/google/protobuf/BlazeGeneratedExtensionRegistryLiteLoader.java',
+                    'com/google/protobuf/java_com_google_android_apps_play_music_app__music_app_a8a294bGeneratedExtensionRegistryLite.java',
+                ] as Set
+                exclude { FileTreeElement fte ->
+                    String p = fte.relativePath.pathString
+                    p.startsWith('com/google/protobuf/') && !p.startsWith('com/google/protobuf/nano/') && !fte.isDirectory() && !keptProtobufFiles.contains(p)
+                }
+
+                // IMA SDK 3.1.3 sources containing 9 ProGuard package-vs-class clashes are compiled
+                // via SyncImaSdkTask with disambiguated subpackages (*_pkg).
+                exclude 'a/a/a/**'
+                exclude 'com/google/ads/interactivemedia/**'
+                exclude 'com/google/b/**'
+
                 // Dead embedded test framework classes shipped in the original APK
                 // (0 external references in main sources); unit tests use testImplementation junit.
                 exclude 'junit/**'
@@ -342,6 +478,13 @@ androidComponents {
             task.legacyRFiles.from(legacyRTree)
         }
         variant.sources.java.addGeneratedSourceDirectory(compatRTask) { it.outputDir }
+
+        def syncImaTask = tasks.register("sync${capName}ImaSdkSources", SyncImaSdkTask) { task ->
+            task.group = 'playphoenix'
+            task.description = "Mirrors IMA SDK 3.1.3 Java sources with disambiguated subpackages for ${variant.name}."
+            task.sourcesRoot.set(rootProject.layout.projectDirectory.dir('sources'))
+        }
+        variant.sources.java.addGeneratedSourceDirectory(syncImaTask) { it.outputDir }
     }
 }
 
@@ -365,6 +508,7 @@ dependencies {
     implementation libs.javax.inject
     implementation libs.volley
     implementation libs.guava
+    implementation libs.protobuf.javalite
 
     // Unit test dependencies
     testImplementation libs.junit

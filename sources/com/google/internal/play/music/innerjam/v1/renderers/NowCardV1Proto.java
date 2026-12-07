@@ -21,7 +21,7 @@ public final class NowCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NowCardList extends GeneratedMessageLite<NowCardList, Builder> implements NowCardListOrBuilder {
+    public static final class NowCardList extends GeneratedMessageLite<NowCardList, NowCardList.Builder> implements NowCardListOrBuilder {
         private static final NowCardList DEFAULT_INSTANCE;
         private static volatile Parser<NowCardList> PARSER;
         private Internal.ProtobufList<NowCardDescriptor> cards_ = emptyProtobufList();
@@ -127,7 +127,7 @@ public final class NowCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NowCardDescriptor extends GeneratedMessageLite<NowCardDescriptor, Builder> implements NowCardDescriptorOrBuilder {
+    public static final class NowCardDescriptor extends GeneratedMessageLite<NowCardDescriptor, NowCardDescriptor.Builder> implements NowCardDescriptorOrBuilder {
         private static final NowCardDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<NowCardDescriptor> PARSER;
         private int cardContentCase_ = 0;

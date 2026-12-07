@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ScreenshotsCardMetadata extends GeneratedMessageLite<ScreenshotsCardMetadata, Builder> implements ScreenshotsCardMetadataOrBuilder {
+public final class ScreenshotsCardMetadata extends GeneratedMessageLite<ScreenshotsCardMetadata, ScreenshotsCardMetadata.Builder> implements ScreenshotsCardMetadataOrBuilder {
     private static final ScreenshotsCardMetadata DEFAULT_INSTANCE;
     private static volatile Parser<ScreenshotsCardMetadata> PARSER;
     private byte memoizedIsInitialized = 2;

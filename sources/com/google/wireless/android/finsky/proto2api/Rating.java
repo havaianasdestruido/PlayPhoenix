@@ -52,7 +52,7 @@ public final class Rating {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AggregateRating extends GeneratedMessageLite<AggregateRating, Builder> implements AggregateRatingOrBuilder {
+    public static final class AggregateRating extends GeneratedMessageLite<AggregateRating, AggregateRating.Builder> implements AggregateRatingOrBuilder {
         private static final AggregateRating DEFAULT_INSTANCE;
         private static volatile Parser<AggregateRating> PARSER;
         private int bitField0_;

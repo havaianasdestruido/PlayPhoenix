@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyRewardDetails extends GeneratedMessageLite<MyRewardDetails, Builder> implements MyRewardDetailsOrBuilder {
+public final class MyRewardDetails extends GeneratedMessageLite<MyRewardDetails, MyRewardDetails.Builder> implements MyRewardDetailsOrBuilder {
     private static final MyRewardDetails DEFAULT_INSTANCE;
     private static volatile Parser<MyRewardDetails> PARSER;
     private int bitField0_;

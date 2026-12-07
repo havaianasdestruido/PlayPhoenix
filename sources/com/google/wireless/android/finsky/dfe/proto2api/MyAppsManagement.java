@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyAppsManagement extends GeneratedMessageLite<MyAppsManagement, Builder> implements MyAppsManagementOrBuilder {
+public final class MyAppsManagement extends GeneratedMessageLite<MyAppsManagement, MyAppsManagement.Builder> implements MyAppsManagementOrBuilder {
     private static final MyAppsManagement DEFAULT_INSTANCE;
     private static volatile Parser<MyAppsManagement> PARSER;
 

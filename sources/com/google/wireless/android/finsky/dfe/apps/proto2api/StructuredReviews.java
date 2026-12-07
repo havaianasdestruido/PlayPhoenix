@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class StructuredReviews extends GeneratedMessageLite<StructuredReviews, Builder> implements StructuredReviewsOrBuilder {
+public final class StructuredReviews extends GeneratedMessageLite<StructuredReviews, StructuredReviews.Builder> implements StructuredReviewsOrBuilder {
     private static final StructuredReviews DEFAULT_INSTANCE;
     private static volatile Parser<StructuredReviews> PARSER;
 

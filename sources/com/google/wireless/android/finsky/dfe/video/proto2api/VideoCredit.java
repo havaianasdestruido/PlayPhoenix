@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class VideoCredit extends GeneratedMessageLite<VideoCredit, Builder> implements VideoCreditOrBuilder {
+public final class VideoCredit extends GeneratedMessageLite<VideoCredit, VideoCredit.Builder> implements VideoCreditOrBuilder {
     private static final VideoCredit DEFAULT_INSTANCE;
     private static volatile Parser<VideoCredit> PARSER;
     private int bitField0_;

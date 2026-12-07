@@ -17,7 +17,7 @@ public final class TabModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TabModule extends GeneratedMessageLite<TabModule, Builder> implements TabModuleOrBuilder {
+    public static final class TabModule extends GeneratedMessageLite<TabModule, TabModule.Builder> implements TabModuleOrBuilder {
         private static final TabModule DEFAULT_INSTANCE;
         private static volatile Parser<TabModule> PARSER;
         private TabSection singleSection_;
@@ -115,7 +115,7 @@ public final class TabModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TabSection extends GeneratedMessageLite<TabSection, Builder> implements TabSectionOrBuilder {
+    public static final class TabSection extends GeneratedMessageLite<TabSection, TabSection.Builder> implements TabSectionOrBuilder {
         private static final TabSection DEFAULT_INSTANCE;
         private static volatile Parser<TabSection> PARSER;
         private int contentCase_;

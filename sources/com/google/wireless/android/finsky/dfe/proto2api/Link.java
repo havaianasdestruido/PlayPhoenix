@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.dfe.proto2api.ResolveLink;
 
 /* loaded from: classes2.dex */
-public final class Link extends GeneratedMessageLite<Link, Builder> implements LinkOrBuilder {
+public final class Link extends GeneratedMessageLite<Link, Link.Builder> implements LinkOrBuilder {
     private static final Link DEFAULT_INSTANCE;
     private static volatile Parser<Link> PARSER;
     private int bitField0_;

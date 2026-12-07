@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WalletWellbeingSpendDashboardActionsContainer extends GeneratedMessageLite<WalletWellbeingSpendDashboardActionsContainer, Builder> implements WalletWellbeingSpendDashboardActionsContainerOrBuilder {
+public final class WalletWellbeingSpendDashboardActionsContainer extends GeneratedMessageLite<WalletWellbeingSpendDashboardActionsContainer, WalletWellbeingSpendDashboardActionsContainer.Builder> implements WalletWellbeingSpendDashboardActionsContainerOrBuilder {
     private static final WalletWellbeingSpendDashboardActionsContainer DEFAULT_INSTANCE;
     private static volatile Parser<WalletWellbeingSpendDashboardActionsContainer> PARSER;
 

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class Snippet extends GeneratedMessageLite<Snippet, Builder> implements SnippetOrBuilder {
+public final class Snippet extends GeneratedMessageLite<Snippet, Snippet.Builder> implements SnippetOrBuilder {
     private static final Snippet DEFAULT_INSTANCE;
     private static volatile Parser<Snippet> PARSER;
 

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class HighlightsContainer extends GeneratedMessageLite<HighlightsContainer, Builder> implements HighlightsContainerOrBuilder {
+public final class HighlightsContainer extends GeneratedMessageLite<HighlightsContainer, HighlightsContainer.Builder> implements HighlightsContainerOrBuilder {
     private static final HighlightsContainer DEFAULT_INSTANCE;
     private static volatile Parser<HighlightsContainer> PARSER;
 

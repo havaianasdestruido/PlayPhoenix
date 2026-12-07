@@ -12,7 +12,7 @@ public final class PhoneskyItemIdWithVariant {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ItemIdWithVariant extends GeneratedMessageLite<ItemIdWithVariant, Builder> implements ItemIdWithVariantOrBuilder {
+    public static final class ItemIdWithVariant extends GeneratedMessageLite<ItemIdWithVariant, ItemIdWithVariant.Builder> implements ItemIdWithVariantOrBuilder {
         private static final ItemIdWithVariant DEFAULT_INSTANCE;
         private static volatile Parser<ItemIdWithVariant> PARSER;
 

@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.dfe.books.BookSeriesSubscriptionDetails;
 
 /* loaded from: classes2.dex */
-public final class BookSeriesDetails extends GeneratedMessageLite<BookSeriesDetails, Builder> implements BookSeriesDetailsOrBuilder {
+public final class BookSeriesDetails extends GeneratedMessageLite<BookSeriesDetails, BookSeriesDetails.Builder> implements BookSeriesDetailsOrBuilder {
     private static final BookSeriesDetails DEFAULT_INSTANCE;
     private static volatile Parser<BookSeriesDetails> PARSER;
     private int bitField0_;

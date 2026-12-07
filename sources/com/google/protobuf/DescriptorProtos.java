@@ -73,7 +73,7 @@ public final class DescriptorProtos {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FileOptions extends GeneratedMessageLite.ExtendableMessage<FileOptions, Builder> implements FileOptionsOrBuilder {
+    public static final class FileOptions extends GeneratedMessageLite.ExtendableMessage<FileOptions, FileOptions.Builder> implements FileOptionsOrBuilder {
         private static final FileOptions DEFAULT_INSTANCE;
         private static volatile Parser<FileOptions> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -137,7 +137,7 @@ public final class DescriptorProtos {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MessageOptions extends GeneratedMessageLite.ExtendableMessage<MessageOptions, Builder> implements MessageOptionsOrBuilder {
+    public static final class MessageOptions extends GeneratedMessageLite.ExtendableMessage<MessageOptions, MessageOptions.Builder> implements MessageOptionsOrBuilder {
         private static final MessageOptions DEFAULT_INSTANCE;
         private static volatile Parser<MessageOptions> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -201,7 +201,7 @@ public final class DescriptorProtos {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FieldOptions extends GeneratedMessageLite.ExtendableMessage<FieldOptions, Builder> implements FieldOptionsOrBuilder {
+    public static final class FieldOptions extends GeneratedMessageLite.ExtendableMessage<FieldOptions, FieldOptions.Builder> implements FieldOptionsOrBuilder {
         private static final FieldOptions DEFAULT_INSTANCE;
         private static volatile Parser<FieldOptions> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -265,7 +265,7 @@ public final class DescriptorProtos {
     }
 
     /* loaded from: classes2.dex */
-    public static final class EnumOptions extends GeneratedMessageLite.ExtendableMessage<EnumOptions, Builder> implements EnumOptionsOrBuilder {
+    public static final class EnumOptions extends GeneratedMessageLite.ExtendableMessage<EnumOptions, EnumOptions.Builder> implements EnumOptionsOrBuilder {
         private static final EnumOptions DEFAULT_INSTANCE;
         private static volatile Parser<EnumOptions> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -329,7 +329,7 @@ public final class DescriptorProtos {
     }
 
     /* loaded from: classes2.dex */
-    public static final class EnumValueOptions extends GeneratedMessageLite.ExtendableMessage<EnumValueOptions, Builder> implements EnumValueOptionsOrBuilder {
+    public static final class EnumValueOptions extends GeneratedMessageLite.ExtendableMessage<EnumValueOptions, EnumValueOptions.Builder> implements EnumValueOptionsOrBuilder {
         private static final EnumValueOptions DEFAULT_INSTANCE;
         private static volatile Parser<EnumValueOptions> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -393,7 +393,7 @@ public final class DescriptorProtos {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ServiceOptions extends GeneratedMessageLite.ExtendableMessage<ServiceOptions, Builder> implements ServiceOptionsOrBuilder {
+    public static final class ServiceOptions extends GeneratedMessageLite.ExtendableMessage<ServiceOptions, ServiceOptions.Builder> implements ServiceOptionsOrBuilder {
         private static final ServiceOptions DEFAULT_INSTANCE;
         private static volatile Parser<ServiceOptions> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -457,7 +457,7 @@ public final class DescriptorProtos {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MethodOptions extends GeneratedMessageLite.ExtendableMessage<MethodOptions, Builder> implements MethodOptionsOrBuilder {
+    public static final class MethodOptions extends GeneratedMessageLite.ExtendableMessage<MethodOptions, MethodOptions.Builder> implements MethodOptionsOrBuilder {
         private static final MethodOptions DEFAULT_INSTANCE;
         private static volatile Parser<MethodOptions> PARSER;
         private byte memoizedIsInitialized = 2;

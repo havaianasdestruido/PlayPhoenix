@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class InitiateAcquire extends GeneratedMessageLite<InitiateAcquire, Builder> implements InitiateAcquireOrBuilder {
+public final class InitiateAcquire extends GeneratedMessageLite<InitiateAcquire, InitiateAcquire.Builder> implements InitiateAcquireOrBuilder {
     private static final InitiateAcquire DEFAULT_INSTANCE;
     private static volatile Parser<InitiateAcquire> PARSER;
     private int bitField0_;

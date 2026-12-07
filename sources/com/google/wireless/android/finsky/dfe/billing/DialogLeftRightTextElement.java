@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogLeftRightTextElement extends GeneratedMessageLite<DialogLeftRightTextElement, Builder> implements DialogLeftRightTextElementOrBuilder {
+public final class DialogLeftRightTextElement extends GeneratedMessageLite<DialogLeftRightTextElement, DialogLeftRightTextElement.Builder> implements DialogLeftRightTextElementOrBuilder {
     private static final DialogLeftRightTextElement DEFAULT_INSTANCE;
     private static volatile Parser<DialogLeftRightTextElement> PARSER;
     private int bitField0_;

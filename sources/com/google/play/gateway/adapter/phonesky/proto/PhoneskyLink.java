@@ -63,7 +63,7 @@ public final class PhoneskyLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AddFormOfPaymentLink extends GeneratedMessageLite<AddFormOfPaymentLink, Builder> implements AddFormOfPaymentLinkOrBuilder {
+    public static final class AddFormOfPaymentLink extends GeneratedMessageLite<AddFormOfPaymentLink, AddFormOfPaymentLink.Builder> implements AddFormOfPaymentLinkOrBuilder {
         private static final AddFormOfPaymentLink DEFAULT_INSTANCE;
         private static volatile Parser<AddFormOfPaymentLink> PARSER;
 
@@ -125,7 +125,7 @@ public final class PhoneskyLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class VideoCriticReviewsLink extends GeneratedMessageLite<VideoCriticReviewsLink, Builder> implements VideoCriticReviewsLinkOrBuilder {
+    public static final class VideoCriticReviewsLink extends GeneratedMessageLite<VideoCriticReviewsLink, VideoCriticReviewsLink.Builder> implements VideoCriticReviewsLinkOrBuilder {
         private static final VideoCriticReviewsLink DEFAULT_INSTANCE;
         private static volatile Parser<VideoCriticReviewsLink> PARSER;
 
@@ -187,7 +187,7 @@ public final class PhoneskyLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlayPassPreviewHome extends GeneratedMessageLite<PlayPassPreviewHome, Builder> implements PlayPassPreviewHomeOrBuilder {
+    public static final class PlayPassPreviewHome extends GeneratedMessageLite<PlayPassPreviewHome, PlayPassPreviewHome.Builder> implements PlayPassPreviewHomeOrBuilder {
         private static final PlayPassPreviewHome DEFAULT_INSTANCE;
         private static volatile Parser<PlayPassPreviewHome> PARSER;
 
@@ -249,7 +249,7 @@ public final class PhoneskyLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AdClickPing extends GeneratedMessageLite<AdClickPing, Builder> implements AdClickPingOrBuilder {
+    public static final class AdClickPing extends GeneratedMessageLite<AdClickPing, AdClickPing.Builder> implements AdClickPingOrBuilder {
         private static final AdClickPing DEFAULT_INSTANCE;
         private static volatile Parser<AdClickPing> PARSER;
 

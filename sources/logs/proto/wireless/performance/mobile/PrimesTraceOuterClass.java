@@ -83,7 +83,7 @@ public final class PrimesTraceOuterClass {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PrimesTrace extends GeneratedMessageLite<PrimesTrace, Builder> implements PrimesTraceOrBuilder {
+    public static final class PrimesTrace extends GeneratedMessageLite<PrimesTrace, PrimesTrace.Builder> implements PrimesTraceOrBuilder {
         private static final PrimesTrace DEFAULT_INSTANCE;
         private static volatile Parser<PrimesTrace> PARSER;
         private int bitField0_;
@@ -335,7 +335,7 @@ public final class PrimesTraceOuterClass {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Span extends GeneratedMessageLite<Span, Builder> implements SpanOrBuilder {
+    public static final class Span extends GeneratedMessageLite<Span, Span.Builder> implements SpanOrBuilder {
         private static final Span DEFAULT_INSTANCE;
         private static volatile Parser<Span> PARSER;
         private int bitField0_;

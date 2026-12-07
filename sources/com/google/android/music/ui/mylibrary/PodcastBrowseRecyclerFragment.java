@@ -28,7 +28,7 @@ import com.google.android.music.utils.async.AsyncRunner;
 import java.util.ArrayList;
 
 /* loaded from: classes2.dex */
-public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment<CategoryFilter> {
+public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment<PodcastBrowseRecyclerFragment.CategoryFilter> {
     private String mBrowseId;
     private MediaListRecyclerAdapter mPodcastSeriesAdapter;
     private PodcastSeriesListProjection mProjection = new PodcastSeriesListProjection();

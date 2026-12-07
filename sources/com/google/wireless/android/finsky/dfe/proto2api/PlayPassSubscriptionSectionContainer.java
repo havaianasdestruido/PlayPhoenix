@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayPassSubscriptionSectionContainer extends GeneratedMessageLite<PlayPassSubscriptionSectionContainer, Builder> implements PlayPassSubscriptionSectionContainerOrBuilder {
+public final class PlayPassSubscriptionSectionContainer extends GeneratedMessageLite<PlayPassSubscriptionSectionContainer, PlayPassSubscriptionSectionContainer.Builder> implements PlayPassSubscriptionSectionContainerOrBuilder {
     private static final PlayPassSubscriptionSectionContainer DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassSubscriptionSectionContainer> PARSER;
     private PlayPassActionButton actionButton_;

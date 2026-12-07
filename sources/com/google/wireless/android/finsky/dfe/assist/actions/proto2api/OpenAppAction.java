@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class OpenAppAction extends GeneratedMessageLite<OpenAppAction, Builder> implements OpenAppActionOrBuilder {
+public final class OpenAppAction extends GeneratedMessageLite<OpenAppAction, OpenAppAction.Builder> implements OpenAppActionOrBuilder {
     private static final OpenAppAction DEFAULT_INSTANCE;
     private static volatile Parser<OpenAppAction> PARSER;
 

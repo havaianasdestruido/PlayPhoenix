@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MembershipPromotionRecommendedItems extends GeneratedMessageLite<MembershipPromotionRecommendedItems, Builder> implements MembershipPromotionRecommendedItemsOrBuilder {
+public final class MembershipPromotionRecommendedItems extends GeneratedMessageLite<MembershipPromotionRecommendedItems, MembershipPromotionRecommendedItems.Builder> implements MembershipPromotionRecommendedItemsOrBuilder {
     private static final MembershipPromotionRecommendedItems DEFAULT_INSTANCE;
     private static volatile Parser<MembershipPromotionRecommendedItems> PARSER;
     private int bitField0_;

@@ -18,7 +18,7 @@ public final class SystemNotificationMessageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SystemNotificationMessage extends GeneratedMessageLite<SystemNotificationMessage, Builder> implements SystemNotificationMessageOrBuilder {
+    public static final class SystemNotificationMessage extends GeneratedMessageLite<SystemNotificationMessage, SystemNotificationMessage.Builder> implements SystemNotificationMessageOrBuilder {
         private static final SystemNotificationMessage DEFAULT_INSTANCE;
         private static volatile Parser<SystemNotificationMessage> PARSER;
         private AttributedTextV1Proto.AttributedText body_;

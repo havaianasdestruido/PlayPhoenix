@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LiveOpsSingleCardContainer extends GeneratedMessageLite<LiveOpsSingleCardContainer, Builder> implements LiveOpsSingleCardContainerOrBuilder {
+public final class LiveOpsSingleCardContainer extends GeneratedMessageLite<LiveOpsSingleCardContainer, LiveOpsSingleCardContainer.Builder> implements LiveOpsSingleCardContainerOrBuilder {
     private static final LiveOpsSingleCardContainer DEFAULT_INSTANCE;
     private static volatile Parser<LiveOpsSingleCardContainer> PARSER;
 

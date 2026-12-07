@@ -233,7 +233,7 @@ public final class ClientContextV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ClientContext extends GeneratedMessageLite<ClientContext, Builder> implements ClientContextOrBuilder {
+    public static final class ClientContext extends GeneratedMessageLite<ClientContext, ClientContext.Builder> implements ClientContextOrBuilder {
         private static final ClientContext DEFAULT_INSTANCE;
         private static volatile Parser<ClientContext> PARSER;
         private long buildVersion_;
@@ -497,7 +497,7 @@ public final class ClientContextV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Capability extends GeneratedMessageLite<Capability, Builder> implements CapabilityOrBuilder {
+    public static final class Capability extends GeneratedMessageLite<Capability, Capability.Builder> implements CapabilityOrBuilder {
         private static final Capability DEFAULT_INSTANCE;
         private static volatile Parser<Capability> PARSER;
         private CapabilityIdV1Proto.CapabilityId id_;
