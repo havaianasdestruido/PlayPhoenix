@@ -26,7 +26,7 @@ public final class zze {
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
         public void setResult(R obj) {
-            super.zzb((zza<R>) ((Result) obj));
+            zzQ((com.google.android.gms.common.api.Status) (Object) obj);
         }
     }
 

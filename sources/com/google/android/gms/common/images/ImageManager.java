@@ -29,6 +29,8 @@ public final class ImageManager {
     private Map<com.google.android.gms.common.images.zza, ImageReceiver> zzaQs = null;
     private Map<Uri, ImageReceiver> zzaQt = null;
     private Map<Uri, Long> zzaQu = null;
+    /* Phase01: image cache (dex ImageManager field) */
+    private zza zzaQq;
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
@@ -52,6 +54,10 @@ public final class ImageManager {
 
     /* loaded from: classes.dex */
     private static final class zza extends LruCache<zza.C0019zza, Bitmap> {
+        /* Phase01: marker nested type (instanceof checks) */
+        public static final class zzc {
+        }
+
         /* Phase01: nested key type (dex ImageManager$zza$C0019zza equivalent) */
         public static final class C0019zza {
             public C0019zza(android.net.Uri uri) {

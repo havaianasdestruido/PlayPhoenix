@@ -20,17 +20,17 @@ public class FlagProviderImpl extends zzaqv.zza {
 
     @Override // com.google.android.gms.internal.zzaqv
     public int getIntFlagValue(String str, int i, int i2) {
-        return !this.zzus ? i : zza.zzb.zza(this.zzBv, str, Integer.valueOf(i)).intValue();
+        return !this.zzus ? i : com.google.android.gms.flags.impl.zza.zzb.zza(this.zzBv, str, Integer.valueOf(i)).intValue();
     }
 
     @Override // com.google.android.gms.internal.zzaqv
     public long getLongFlagValue(String str, long j, int i) {
-        return !this.zzus ? j : zza.zzc.zza(this.zzBv, str, Long.valueOf(j)).longValue();
+        return !this.zzus ? j : com.google.android.gms.flags.impl.zza.zzc.zza(this.zzBv, str, Long.valueOf(j)).longValue();
     }
 
     @Override // com.google.android.gms.internal.zzaqv
     public String getStringFlagValue(String str, String str2, int i) {
-        return !this.zzus ? str2 : zza.zzd.zza(this.zzBv, str, str2);
+        return !this.zzus ? str2 : com.google.android.gms.flags.impl.zza.zzd.zza(this.zzBv, str, str2);
     }
 
     @Override // com.google.android.gms.internal.zzaqv

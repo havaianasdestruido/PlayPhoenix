@@ -143,7 +143,7 @@ public interface zzv extends IInterface {
                                     case 19:
                                         IBinder readStrongBinder = parcel.readStrongBinder();
                                         if (parcel.readInt() != 0) {
-                                            iBinder2 = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                                            iBinder2 = (IBinder) (Object) Bundle.CREATOR.createFromParcel(parcel);
                                             createStringArray = null;
                                             str5 = null;
                                         } else {
@@ -172,7 +172,7 @@ public interface zzv extends IInterface {
                         String[] createStringArray2 = parcel.createStringArray();
                         String readString4 = parcel.readString();
                         if (parcel.readInt() != 0) {
-                            iBinder2 = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                            iBinder2 = (IBinder) (Object) Bundle.CREATOR.createFromParcel(parcel);
                             iBinder = null;
                         } else {
                             iBinder2 = null;
@@ -186,7 +186,7 @@ public interface zzv extends IInterface {
                         zza(i, zzdg, readInt, readString, str3, createStringArray, null, iBinder, str2, str);
                     }
                     if (parcel.readInt() != 0) {
-                        iBinder2 = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                        iBinder2 = (IBinder) (Object) Bundle.CREATOR.createFromParcel(parcel);
                         str3 = null;
                         createStringArray = null;
                         iBinder = null;

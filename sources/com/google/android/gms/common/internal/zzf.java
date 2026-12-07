@@ -234,8 +234,8 @@ public abstract class zzf<T extends IInterface> {
     /* loaded from: classes.dex */
     public static final class zzg extends zzu.zza {
         /* Phase01: methods called by zzl ctor (stripped by decompiler) */
-        public int zzzJ() {
-            return 0;
+        public String zzzJ() {
+            return "";
         }
 
         public Account getAccount() {

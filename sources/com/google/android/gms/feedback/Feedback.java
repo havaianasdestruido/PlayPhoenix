@@ -31,7 +31,7 @@ public final class Feedback {
 
         @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
         public void setResult(Status obj) {
-            super.zzb((zza) ((Status) obj));
+            zzQ((Status) obj);
         }
 
         @Override // com.google.android.gms.internal.zzyt

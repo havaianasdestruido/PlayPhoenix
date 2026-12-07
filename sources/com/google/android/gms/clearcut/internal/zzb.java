@@ -73,8 +73,8 @@ public class zzb extends com.google.android.gms.common.api.zzd<Api.ApiOptions.No
                 }
             };
             try {
-                zzb.zza(this.zzaJD);
-                zzcVar.zza(zzaVar, this.zzaJD);
+                com.google.android.gms.clearcut.internal.zzb.zza(this.zzaJD);
+                zzcVar.zza((com.google.android.gms.common.internal.zzf.zzg) (Object) zzaVar, this.zzaJD);
             } catch (RuntimeException e) {
                 Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
                 zzP(new Status(10, "MessageProducer"));
