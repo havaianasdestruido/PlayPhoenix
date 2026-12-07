@@ -132,11 +132,11 @@ public final class DataHolder extends com.google.android.gms.common.internal.saf
                         z2 = cursorWindow2.putString((String) obj, i2, i3);
                     } else {
                         if (obj instanceof Long) {
-                            j = ((Long) obj).longValue();
+                            z2 = cursorWindow2.putLong(((Long) obj).longValue(), i2, i3);
                         } else if (obj instanceof Integer) {
                             z2 = cursorWindow2.putLong(((Integer) obj).intValue(), i2, i3);
                         } else if (obj instanceof Boolean) {
-                            j = ((Boolean) obj).booleanValue() ? 1L : 0L;
+                            z2 = cursorWindow2.putLong(((Boolean) obj).booleanValue() ? 1L : 0L, i2, i3);
                         } else if (obj instanceof byte[]) {
                             z2 = cursorWindow2.putBlob((byte[]) obj, i2, i3);
                         } else if (obj instanceof Double) {
@@ -152,7 +152,6 @@ public final class DataHolder extends com.google.android.gms.common.internal.saf
                         } else {
                             z2 = cursorWindow2.putDouble(((Float) obj).floatValue(), i2, i3);
                         }
-                        z2 = cursorWindow2.putLong(j, i2, i3);
                     }
                 }
                 if (z2) {
