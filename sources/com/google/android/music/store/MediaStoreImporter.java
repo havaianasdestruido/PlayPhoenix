@@ -800,8 +800,9 @@ public class MediaStoreImporter {
         boolean z4;
         ContentObserver contentObserver;
         boolean z5;
-        ?? playList = new PlayList();
-        SQLiteStatement valueOf = String.valueOf(mediaStorePlaylistId);
+        PlayList playList = new PlayList();
+        String mediaStorePlaylistIdStr = String.valueOf(mediaStorePlaylistId);
+        SQLiteStatement valueOf = null;
         long matchPreviouslyImportedPlaylistItems = musicStorePlaylistId != null ? matchPreviouslyImportedPlaylistItems(mediaStoreItemCursor, musicStorePlaylistId.longValue()) : 0L;
         DatabaseWrapper beginWriteTxn = this.mStore.beginWriteTxn();
         try {
@@ -810,7 +811,7 @@ public class MediaStoreImporter {
                     playList.setName(playlistName);
                     playList.setMediaStoreId(mediaStorePlaylistId);
                     playList.setSourceAccount(0);
-                    playList.setSourceId(valueOf);
+                    playList.setSourceId(mediaStorePlaylistIdStr);
                     valueOf = this.mPlayListDatabaseRepository.compilePlayListInsertStatement(beginWriteTxn);
                     if (this.mPlayListDatabaseRepository.insertList(valueOf, playList) > 0) {
                         this.mCreatedPlaylistCount++;
@@ -828,23 +829,23 @@ public class MediaStoreImporter {
                     z3 = false;
                 } else {
                     try {
-                        if (this.mPlayListDatabaseRepository.readPlayList(beginWriteTxn, MusicFile.MEDIA_STORE_SOURCE_ACCOUNT_AS_STRING, valueOf, playList) == null) {
-                            ?? sb2 = new StringBuilder(String.valueOf(playlistName).length() + 47 + String.valueOf((Object) valueOf).length());
+                        if (this.mPlayListDatabaseRepository.readPlayList(beginWriteTxn, MusicFile.MEDIA_STORE_SOURCE_ACCOUNT_AS_STRING, mediaStorePlaylistIdStr, playList) == null) {
+                            StringBuilder sb2 = new StringBuilder(String.valueOf(playlistName).length() + 47 + String.valueOf(mediaStorePlaylistIdStr).length());
                             sb2.append("Playlist \"");
                             sb2.append(playlistName);
                             sb2.append("\" (");
-                            sb2.append(valueOf);
+                            sb2.append(mediaStorePlaylistIdStr);
                             sb2.append(") dissapeared while being imported");
                             Log.w("MediaStoreImporter", sb2.toString());
                             IOUtils.safeClose(null);
                             this.mStore.endWriteTxn(beginWriteTxn, false);
                             return;
                         } else if (playList.getMediaStoreId() == 0) {
-                            ?? sb3 = new StringBuilder(String.valueOf(playlistName).length() + 48 + String.valueOf((Object) valueOf).length());
+                            StringBuilder sb3 = new StringBuilder(String.valueOf(playlistName).length() + 48 + String.valueOf(mediaStorePlaylistIdStr).length());
                             sb3.append("Playlist \"");
                             sb3.append(playlistName);
                             sb3.append("\" (");
-                            sb3.append(valueOf);
+                            sb3.append(mediaStorePlaylistIdStr);
                             sb3.append(") was modified while being imported");
                             Log.w("MediaStoreImporter", sb3.toString());
                             IOUtils.safeClose(null);
@@ -888,7 +889,6 @@ public class MediaStoreImporter {
                     } catch (Throwable th) {
                         th = th;
                         z = false;
-                        valueOf = 0;
                         IOUtils.safeClose(valueOf);
                         this.mStore.endWriteTxn(beginWriteTxn, z);
                         throw th;
@@ -897,7 +897,6 @@ public class MediaStoreImporter {
                 z = mediaStoreItemCursor.isAfterLast();
             } catch (Throwable th2) {
                 th = th2;
-                valueOf = 0;
                 z = false;
                 IOUtils.safeClose(valueOf);
                 this.mStore.endWriteTxn(beginWriteTxn, z);

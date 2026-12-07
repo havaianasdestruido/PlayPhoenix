@@ -84,11 +84,15 @@ jobs:
           java_errs = [l for l in lines if re.search(r'\.java:\d+: error:', l)]
           if java_errs:
               cats = collections.Counter(l.split("error:", 1)[1].strip().split(":")[0] for l in java_errs)
-              summary = f"Total javac errors in log: {len(java_errs)}\nTop categories:\n"
-              for k, v in cats.most_common(15):
+              files = collections.Counter(l.split(".java:", 1)[0].split("/sources/")[-1].split("/app/")[-1] + ".java" for l in java_errs)
+              total_line = next((l for l in reversed(lines) if re.fullmatch(r'\d+ errors?', l.strip())), "")
+              summary = f"Logged javac errors: {len(java_errs)} ({total_line}) across {len(files)} files\nTop categories:\n"
+              for k, v in cats.most_common(20):
                   summary += f"  {v:4d}  {k}\n"
-              summary += "First 25 errors:\n" + "\n".join(java_errs[:25])
               emit("error", summary)
+              emit("notice", "Top 25 error files:\n" + "\n".join(f"  {v:4d}  {k}" for k, v in files.most_common(25)))
+              emit("notice", "First 25 errors:\n" + "\n".join(e.replace("/home/runner/work/PlayPhoenix/PlayPhoenix/", "") for e in java_errs[:25]))
+              emit("notice", "Next 25 errors:\n" + "\n".join(e.replace("/home/runner/work/PlayPhoenix/PlayPhoenix/", "") for e in java_errs[25:50]))
           elif errs:
               emit("error", "Matched errors:\n" + "\n".join(errs[:40]))
           PY

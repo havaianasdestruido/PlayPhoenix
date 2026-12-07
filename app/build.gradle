@@ -141,6 +141,16 @@ def syncDecodedResources = tasks.register("syncDecodedResources", Sync) {
                 line.replace('>%1$d% dimuat turun<', '>%1$d%% dimuat turun<')
             }
         }
+
+        // JADX emitted raw hex 0x7fffffff instead of enum name 'undefined' for FlowLayoutManager margin styles.
+        filesMatching("values/styles.xml") {
+            filter { String line ->
+                if (line.contains('name="layout_flmMargin') && line.contains('>0x7fffffff<')) {
+                    return line.replace('>0x7fffffff<', '>undefined<')
+                }
+                return line
+            }
+        }
     }
     into(decodedResDir)
 }
@@ -318,7 +328,7 @@ afterEvaluate {
     }.configureEach {
         dependsOn(compilePlatformStubs)
         options.encoding = "UTF-8"
-        options.compilerArgs += ["-Xmaxerrs", "500"]
+        options.compilerArgs += ["-Xmaxerrs", "10000"]
     }
 }
 

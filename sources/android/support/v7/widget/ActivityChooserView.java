@@ -79,9 +79,9 @@ public class ActivityChooserView extends ViewGroup {
             throw new IllegalStateException("No data model. Did you call #setDataModel?");
         }
         getViewTreeObserver().addOnGlobalLayoutListener(this.mOnGlobalLayoutListener);
-        ?? r0 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;
+        boolean defaultActivityVisible = this.mDefaultActivityButton.getVisibility() == 0;
         int activityCount = this.mAdapter.getActivityCount();
-        if (i != Integer.MAX_VALUE && activityCount > i + r0) {
+        if (i != Integer.MAX_VALUE && activityCount > i + (defaultActivityVisible ? 1 : 0)) {
             this.mAdapter.setShowFooterView(true);
             this.mAdapter.setMaxActivityCount(i - 1);
         } else {
@@ -90,8 +90,8 @@ public class ActivityChooserView extends ViewGroup {
         }
         ListPopupWindow listPopupWindow = getListPopupWindow();
         if (!listPopupWindow.isShowing()) {
-            if (this.mIsSelectingDefaultActivity || r0 == 0) {
-                this.mAdapter.setShowDefaultActivity(true, r0);
+            if (this.mIsSelectingDefaultActivity || !defaultActivityVisible) {
+                this.mAdapter.setShowDefaultActivity(true, defaultActivityVisible);
             } else {
                 this.mAdapter.setShowDefaultActivity(false, false);
             }

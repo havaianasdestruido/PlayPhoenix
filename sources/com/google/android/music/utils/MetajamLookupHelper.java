@@ -144,43 +144,31 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r1v4, types: [java.io.Closeable] */
     /* JADX WARN: Type inference failed for: r1v8 */
     private Result retrieveMetajamAlbumResultFromServer(final String metajamId) {
-        ColumnIndexableCursor columnIndexableCursor;
-        ?? r1 = AlbumContract.getAudioInNautilusAlbumCount(this.mContext, metajamId, false) > 0 ? 1 : 0;
-        if (r1 == 0) {
+        if (AlbumContract.getAudioInNautilusAlbumCount(this.mContext, metajamId, false) <= 0) {
             this.mOpenMetajamItemCallback.onAlbumError();
             return null;
         }
+        ColumnIndexableCursor columnIndexableCursor = null;
         try {
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(this.mContext, AlbumContract.getNautilusAlbumsUri(metajamId), REMOTE_ALBUM_COLS, null, null, null);
             } catch (MusicUtils.QueryException e) {
                 columnIndexableCursor = null;
-            } catch (Throwable th) {
-                th = th;
-                r1 = 0;
-                IOUtils.safeClose(r1);
-                throw th;
             }
-            try {
-                Result transformAlbumFromServerCursor = transformAlbumFromServerCursor(columnIndexableCursor, metajamId);
-                if (transformAlbumFromServerCursor == null) {
-                    String valueOf = String.valueOf(metajamId);
-                    Log.d("MetajamLookupHelper", valueOf.length() != 0 ? "Album not found for metajam id: ".concat(valueOf) : new String("Album not found for metajam id: "));
-                    this.mOpenMetajamItemCallback.onAlbumError();
-                } else {
-                    this.mOpenMetajamItemCallback.onSuccess();
-                }
-                IOUtils.safeClose(columnIndexableCursor);
-                return transformAlbumFromServerCursor;
-            } catch (MusicUtils.QueryException e2) {
+            Result transformAlbumFromServerCursor = transformAlbumFromServerCursor(columnIndexableCursor, metajamId);
+            if (transformAlbumFromServerCursor == null) {
+                String valueOf = String.valueOf(metajamId);
+                Log.d("MetajamLookupHelper", valueOf.length() != 0 ? "Album not found for metajam id: ".concat(valueOf) : new String("Album not found for metajam id: "));
                 this.mOpenMetajamItemCallback.onAlbumError();
-                IOUtils.safeClose(columnIndexableCursor);
-                return null;
+            } else {
+                this.mOpenMetajamItemCallback.onSuccess();
             }
-        } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(r1);
-            throw th;
+            return transformAlbumFromServerCursor;
+        } catch (MusicUtils.QueryException e2) {
+            this.mOpenMetajamItemCallback.onAlbumError();
+            return null;
+        } finally {
+            IOUtils.safeClose(columnIndexableCursor);
         }
     }
 
@@ -191,44 +179,32 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r1v3 */
     /* JADX WARN: Type inference failed for: r1v5, types: [java.io.Closeable] */
     private Result retrieveMetajamArtistResultFromServer(final String metajamId) {
-        ColumnIndexableCursor columnIndexableCursor;
-        ?? r1 = 0;
-        r1 = (ArtistContract.getTopSongsCountByArtist(this.mContext, metajamId, false) > 0 || ArtistContract.getAlbumsByNautilusArtistCount(this.mContext, metajamId, false) > 0) ? 1 : 1;
-        if (r1 == 0) {
+        boolean hasArtist = ArtistContract.getTopSongsCountByArtist(this.mContext, metajamId, false) > 0 || ArtistContract.getAlbumsByNautilusArtistCount(this.mContext, metajamId, false) > 0;
+        if (!hasArtist) {
             this.mOpenMetajamItemCallback.onArtistError();
             return null;
         }
+        ColumnIndexableCursor columnIndexableCursor = null;
         try {
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(this.mContext, ArtistContract.getNautilusArtistsUri(metajamId), REMOTE_ARTIST_COLS, null, null, null);
             } catch (MusicUtils.QueryException e) {
                 columnIndexableCursor = null;
-            } catch (Throwable th) {
-                th = th;
-                r1 = 0;
-                IOUtils.safeClose(r1);
-                throw th;
             }
-            try {
-                Result transformArtistFromServerCursor = transformArtistFromServerCursor(columnIndexableCursor, metajamId);
-                if (transformArtistFromServerCursor == null) {
-                    String valueOf = String.valueOf(metajamId);
-                    Log.i("MetajamLookupHelper", valueOf.length() != 0 ? "Artist not found for metajam id: ".concat(valueOf) : new String("Artist not found for metajam id: "));
-                    this.mOpenMetajamItemCallback.onArtistError();
-                } else {
-                    this.mOpenMetajamItemCallback.onSuccess();
-                }
-                IOUtils.safeClose(columnIndexableCursor);
-                return transformArtistFromServerCursor;
-            } catch (MusicUtils.QueryException e2) {
+            Result transformArtistFromServerCursor = transformArtistFromServerCursor(columnIndexableCursor, metajamId);
+            if (transformArtistFromServerCursor == null) {
+                String valueOf = String.valueOf(metajamId);
+                Log.i("MetajamLookupHelper", valueOf.length() != 0 ? "Artist not found for metajam id: ".concat(valueOf) : new String("Artist not found for metajam id: "));
                 this.mOpenMetajamItemCallback.onArtistError();
-                IOUtils.safeClose(columnIndexableCursor);
-                return null;
+            } else {
+                this.mOpenMetajamItemCallback.onSuccess();
             }
-        } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(r1);
-            throw th;
+            return transformArtistFromServerCursor;
+        } catch (MusicUtils.QueryException e2) {
+            this.mOpenMetajamItemCallback.onArtistError();
+            return null;
+        } finally {
+            IOUtils.safeClose(columnIndexableCursor);
         }
     }
 
@@ -292,49 +268,36 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r0v2 */
     /* JADX WARN: Type inference failed for: r0v4, types: [java.io.Closeable] */
     private Result retrieveMetajamStationResultFromServer(final OpenMetajamItemInfo openMetajamItemInfo) {
-        ColumnIndexableCursor columnIndexableCursor;
-        ?? typeFromMetajamId = MusicContent.RadioStations.getTypeFromMetajamId(openMetajamItemInfo.getItemId());
+        MixDescriptor.Type typeFromMetajamId = MusicContent.RadioStations.getTypeFromMetajamId(openMetajamItemInfo.getItemId());
         if (typeFromMetajamId != MixDescriptor.Type.CURATED_SEED) {
             return retrieveMetajamStationResult(openMetajamItemInfo);
         }
+        ColumnIndexableCursor columnIndexableCursor = null;
         try {
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(this.mContext, MusicContent.RadioStations.getRadioStationAnnotationUri(openMetajamItemInfo.getItemId(), typeFromMetajamId), CURATED_STATION_COLS, null, null, null);
             } catch (MusicUtils.QueryException e) {
                 columnIndexableCursor = null;
-            } catch (Throwable th) {
-                th = th;
-                typeFromMetajamId = 0;
-                IOUtils.safeClose(typeFromMetajamId);
-                throw th;
             }
-            try {
-                Result transformStationFromServerCursor = transformStationFromServerCursor(columnIndexableCursor, openMetajamItemInfo.getItemId());
-                if (transformStationFromServerCursor == null) {
-                    this.mOpenMetajamItemCallback.onStationError();
-                } else if (transformStationFromServerCursor.getRadioType().intValue() != 2) {
-                    Result retrieveMetajamStationResult = retrieveMetajamStationResult(openMetajamItemInfo);
-                    IOUtils.safeClose(columnIndexableCursor);
-                    return retrieveMetajamStationResult;
-                } else {
-                    PodcastPodlistEpisodeList podcastPodlistEpisodeList = (PodcastPodlistEpisodeList) transformStationFromServerCursor.getSongList();
-                    if (Feature.get().isPodcastsEnabled() && podcastPodlistEpisodeList.hasValidMetadata(this.mContext)) {
-                        this.mOpenMetajamItemCallback.onSuccess();
-                    } else {
-                        this.mOpenMetajamItemCallback.onStationError();
-                    }
-                }
-                IOUtils.safeClose(columnIndexableCursor);
-                return transformStationFromServerCursor;
-            } catch (MusicUtils.QueryException e2) {
+            Result transformStationFromServerCursor = transformStationFromServerCursor(columnIndexableCursor, openMetajamItemInfo.getItemId());
+            if (transformStationFromServerCursor == null) {
                 this.mOpenMetajamItemCallback.onStationError();
-                IOUtils.safeClose(columnIndexableCursor);
-                return null;
+            } else if (transformStationFromServerCursor.getRadioType().intValue() != 2) {
+                return retrieveMetajamStationResult(openMetajamItemInfo);
+            } else {
+                PodcastPodlistEpisodeList podcastPodlistEpisodeList = (PodcastPodlistEpisodeList) transformStationFromServerCursor.getSongList();
+                if (Feature.get().isPodcastsEnabled() && podcastPodlistEpisodeList.hasValidMetadata(this.mContext)) {
+                    this.mOpenMetajamItemCallback.onSuccess();
+                } else {
+                    this.mOpenMetajamItemCallback.onStationError();
+                }
             }
-        } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(typeFromMetajamId);
-            throw th;
+            return transformStationFromServerCursor;
+        } catch (MusicUtils.QueryException e2) {
+            this.mOpenMetajamItemCallback.onStationError();
+            return null;
+        } finally {
+            IOUtils.safeClose(columnIndexableCursor);
         }
     }
 
@@ -400,41 +363,29 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r0v2 */
     /* JADX WARN: Type inference failed for: r0v4, types: [java.io.Closeable] */
     private Result retrieveMetajamStationResult(final OpenMetajamItemInfo openMetajamItemInfo) {
-        ColumnIndexableCursor columnIndexableCursor;
-        ?? isNautilusOrWoodstockUser = this.mMusicPreferences.isNautilusOrWoodstockUser();
-        if (isNautilusOrWoodstockUser == 0) {
+        if (!this.mMusicPreferences.isNautilusOrWoodstockUser()) {
             this.mOpenMetajamItemCallback.onStationError();
             return null;
         }
+        ColumnIndexableCursor columnIndexableCursor = null;
         try {
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(this.mContext, MusicContent.RadioStations.getRadioStationAnnotationUri(openMetajamItemInfo.getItemId(), MusicContent.RadioStations.getTypeFromMetajamId(openMetajamItemInfo.getItemId())), RADIO_STATION_COLS, null, null, null);
             } catch (MusicUtils.QueryException e) {
                 columnIndexableCursor = null;
-            } catch (Throwable th) {
-                th = th;
-                isNautilusOrWoodstockUser = 0;
-                IOUtils.safeClose(isNautilusOrWoodstockUser);
-                throw th;
             }
-            try {
-                Result transformCuratedStationCursor = transformCuratedStationCursor(columnIndexableCursor, openMetajamItemInfo.getItemId(), openMetajamItemInfo.getLink());
-                if (transformCuratedStationCursor == null) {
-                    this.mOpenMetajamItemCallback.onStationError();
-                } else {
-                    this.mOpenMetajamItemCallback.onSuccess();
-                }
-                IOUtils.safeClose(columnIndexableCursor);
-                return transformCuratedStationCursor;
-            } catch (MusicUtils.QueryException e2) {
+            Result transformCuratedStationCursor = transformCuratedStationCursor(columnIndexableCursor, openMetajamItemInfo.getItemId(), openMetajamItemInfo.getLink());
+            if (transformCuratedStationCursor == null) {
                 this.mOpenMetajamItemCallback.onStationError();
-                IOUtils.safeClose(columnIndexableCursor);
-                return null;
+            } else {
+                this.mOpenMetajamItemCallback.onSuccess();
             }
-        } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(isNautilusOrWoodstockUser);
-            throw th;
+            return transformCuratedStationCursor;
+        } catch (MusicUtils.QueryException e2) {
+            this.mOpenMetajamItemCallback.onStationError();
+            return null;
+        } finally {
+            IOUtils.safeClose(columnIndexableCursor);
         }
     }
 

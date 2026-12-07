@@ -865,7 +865,6 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         int decoratedMeasurement2;
         boolean z;
         int endLine;
-        ?? r9 = 0;
         this.mRemainingSpans.set(0, this.mSpanCount, true);
         if (this.mLayoutState.mInfinite) {
             i = layoutState.mLayoutDirection == 1 ? Integer.MAX_VALUE : RecyclerView.UNDEFINED_DURATION;
@@ -893,7 +892,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
                 int span2 = this.mLazySpanLookup.getSpan(viewLayoutPosition);
                 boolean z3 = span2 == -1;
                 if (z3) {
-                    Span nextSpan = layoutParams.mFullSpan ? this.mSpans[r9] : getNextSpan(layoutState);
+                    Span nextSpan = layoutParams.mFullSpan ? this.mSpans[0] : getNextSpan(layoutState);
                     this.mLazySpanLookup.setSpan(viewLayoutPosition, nextSpan);
                     span = nextSpan;
                 } else {
@@ -903,9 +902,9 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
                 if (layoutState.mLayoutDirection == 1) {
                     addView(next);
                 } else {
-                    addView(next, r9);
+                    addView(next, 0);
                 }
-                measureChildWithDecorationsAndMargin(next, layoutParams, r9);
+                measureChildWithDecorationsAndMargin(next, layoutParams, false);
                 if (layoutState.mLayoutDirection == 1) {
                     if (layoutParams.mFullSpan) {
                         endLine = getMaxEnd(startAfterPadding);
@@ -987,7 +986,6 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
                     }
                 }
                 z2 = true;
-                r9 = 0;
             } else {
                 i2 = 0;
                 break;
