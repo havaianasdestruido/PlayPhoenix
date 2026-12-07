@@ -156,7 +156,7 @@ public final class DrawableCompat {
         if (drawable instanceof WrappedDrawable) {
             return (T) ((WrappedDrawable) drawable).getWrappedDrawable();
         }
-        return drawable;
+        return (T) (drawable);
     }
 
     public static boolean setLayoutDirection(Drawable drawable, int i) {

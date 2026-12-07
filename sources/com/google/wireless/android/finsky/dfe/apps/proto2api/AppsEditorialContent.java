@@ -6,7 +6,7 @@ import com.google.wireless.android.finsky.dfe.proto2api.Link;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class AppsEditorialContent extends GeneratedMessageLite<AppsEditorialContent, Builder> implements AppsEditorialContentOrBuilder {
+public final class AppsEditorialContent extends GeneratedMessageLite<AppsEditorialContent, AppsEditorialContent.Builder> implements AppsEditorialContentOrBuilder {
     private static final AppsEditorialContent DEFAULT_INSTANCE;
     private static volatile Parser<AppsEditorialContent> PARSER;
     private int bitField0_;

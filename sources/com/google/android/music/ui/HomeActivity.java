@@ -582,4 +582,24 @@ public class HomeActivity extends BaseActivity {
             return super.getHelpContext();
         }
     }
+
+    static /* synthetic */ class AnonymousClass3 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$android$music$ui$HomeActivity$Screen = new int[Screen.values().length];
+        static {
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.MAINSTAGE.ordinal()] = 1; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.ADAPTIVE_HOME.ordinal()] = 2; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.RECENTS.ordinal()] = 3; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.PODCASTS.ordinal()] = 4; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.MY_LIBRARY.ordinal()] = 5; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.BROWSE_STATIONS.ordinal()] = 6; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.TOP_CHARTS.ordinal()] = 7; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.NEW_RELEASES.ordinal()] = 8; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.SHOP.ordinal()] = 9; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.UPGRADE_TO_FAMILY.ordinal()] = 10; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.SETTINGS.ordinal()] = 11; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.HELP.ordinal()] = 12; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.NO_CONTENT.ordinal()] = 13; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$ui$HomeActivity$Screen[Screen.ACCOUNT.ordinal()] = 14; } catch (NoSuchFieldError ignored) {}
+        }
+    }
 }

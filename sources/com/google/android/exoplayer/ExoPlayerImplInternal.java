@@ -51,7 +51,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback {
         this.minRebufferUs = minRebufferMs * 1000;
         this.selectedTrackIndices = Arrays.copyOf(selectedTrackIndices, selectedTrackIndices.length);
         this.enabledRenderers = new ArrayList(selectedTrackIndices.length);
-        this.trackFormats = new MediaFormat[selectedTrackIndices.length];
+        this.trackFormats = new MediaFormat[selectedTrackIndices.length][];
         PriorityHandlerThread priorityHandlerThread = new PriorityHandlerThread("ExoPlayerImplInternal:Handler", -16);
         this.internalPlaybackThread = priorityHandlerThread;
         priorityHandlerThread.start();
@@ -135,14 +135,12 @@ public final class ExoPlayerImplInternal implements Handler.Callback {
             this.eventHandler.obtainMessage(4, e).sendToTarget();
             stopInternal();
             return true;
-        } catch (OutOfMemoryError e2) {
-            e = e2;
+        } catch (OutOfMemoryError e) {
             Log.e("ExoPlayerImplInternal", "Internal runtime error.", e);
             this.eventHandler.obtainMessage(4, new ExoPlaybackException(e, true)).sendToTarget();
             stopInternal();
             return true;
-        } catch (RuntimeException e3) {
-            e = e3;
+        } catch (RuntimeException e) {
             Log.e("ExoPlayerImplInternal", "Internal runtime error.", e);
             this.eventHandler.obtainMessage(4, new ExoPlaybackException(e, true)).sendToTarget();
             stopInternal();

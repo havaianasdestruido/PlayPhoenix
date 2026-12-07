@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ModuloGridClusterContainer extends GeneratedMessageLite<ModuloGridClusterContainer, Builder> implements ModuloGridClusterContainerOrBuilder {
+public final class ModuloGridClusterContainer extends GeneratedMessageLite<ModuloGridClusterContainer, ModuloGridClusterContainer.Builder> implements ModuloGridClusterContainerOrBuilder {
     private static final ModuloGridClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<ModuloGridClusterContainer> PARSER;
 

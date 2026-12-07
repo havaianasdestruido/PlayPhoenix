@@ -49,9 +49,9 @@ public class PodcastEpisodeDatabaseRepository {
             }
             IOUtils.safeClose(query);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public com.google.android.music.cloudclient.PodcastEpisode getEpisode(DatabaseWrapper db, String episodeMetajamId) {
@@ -74,15 +74,14 @@ public class PodcastEpisodeDatabaseRepository {
             }
             IOUtils.safeClose(query);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public com.google.android.music.cloudclient.PodcastEpisode getByMusicId(Long musicId) {
         String[] strArr = {musicId.toString()};
         ColumnIndexableCursor columnIndexableCursor = null;
-        r12 = null;
         com.google.android.music.cloudclient.PodcastEpisode episodeFromCursor = null;
         try {
             ColumnIndexableCursor query = this.mDatabaseWrapperProvider.getDatabaseWrapper().query(false, "PODCAST_EPISODE", com.google.android.music.cloudclient.PodcastEpisode.getColumns(), "MusicId = ?", strArr, (String) null, (String) null, (String) null, (String) null);
@@ -100,9 +99,9 @@ public class PodcastEpisodeDatabaseRepository {
             }
             IOUtils.safeClose(query);
             return episodeFromCursor;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public List<Long> tryToInsertOrUpdatePodcastEpisodes(int sourceAccount, List<com.google.android.music.cloudclient.PodcastEpisode> episodes) {
@@ -221,8 +220,7 @@ public class PodcastEpisodeDatabaseRepository {
             } catch (SQLException e) {
                 throw e;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             z = false;
         }
     }
@@ -248,7 +246,7 @@ public class PodcastEpisodeDatabaseRepository {
             columnIndexableCursor = this.mDatabaseWrapperProvider.getDatabaseWrapper().query(false, "PODCAST_EPISODE", com.google.android.music.cloudclient.PodcastEpisode.getColumns(), str, new String[]{podcastSeries.mSeriesId}, (String) null, (String) null, str2, (String) null);
             if (columnIndexableCursor != null && columnIndexableCursor.moveToFirst()) {
                 while (!columnIndexableCursor.isAfterLast()) {
-                    builder.add((ImmutableList.Builder) com.google.android.music.cloudclient.PodcastEpisode.episodeFromCursor(columnIndexableCursor));
+                    builder.add(com.google.android.music.cloudclient.PodcastEpisode.episodeFromCursor(columnIndexableCursor));
                     columnIndexableCursor.moveToNext();
                 }
             }

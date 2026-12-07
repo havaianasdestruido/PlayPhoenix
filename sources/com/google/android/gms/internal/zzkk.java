@@ -65,7 +65,7 @@ public class zzkk implements MediationInterstitialAdapter {
             this.zzLD = (Activity) context;
             this.mUri = Uri.parse(string);
             this.zzLE = new zzgm();
-            this.zzLE.zza(new zzgm.zza(this) { // from class: com.google.android.gms.internal.zzkk.1
+            this.zzLE.zza(new zzgm.zza() { // from class: com.google.android.gms.internal.zzkk.1
                 @Override // com.google.android.gms.internal.zzgm.zza
                 public void zzfS() {
                     zzqa.d("Hinting CustomTabsService for the load of the new url.");

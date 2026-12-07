@@ -121,10 +121,10 @@ public class Rpc {
                 Log.e("InstanceID/Rpc", str, e);
                 return null;
             }
-        } catch (UnsupportedEncodingException e2) {
-            e = e2;
+        } catch (UnsupportedEncodingException e) {
             str = "Unable to encode string";
         }
+        throw new AssertionError("Unreachable");
     }
 
     private static boolean zza(PackageManager packageManager) {

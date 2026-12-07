@@ -27,7 +27,7 @@ final class GservicesLoader implements FlagLoader {
 
     private GservicesLoader(Context context) {
         this.context = context;
-        this.observer = new ContentObserver(this, null) { // from class: com.google.android.libraries.phenotype.client.GservicesLoader.1
+        this.observer = new ContentObserver(null) { // from class: com.google.android.libraries.phenotype.client.GservicesLoader.1
             @Override // android.database.ContentObserver
             public void onChange(boolean selfChange) {
                 PhenotypeFlag.invalidateProcessCache();
@@ -47,13 +47,13 @@ final class GservicesLoader implements FlagLoader {
             return null;
         }
         try {
-            return (String) FlagLoader$$CC.executeBinderAware$$STATIC$$(new FlagLoader.BinderAwareFunction(this, flagName) { // from class: com.google.android.libraries.phenotype.client.GservicesLoader$$Lambda$0
+            return (String) FlagLoader$$CC.executeBinderAware$$STATIC$$(new FlagLoader.BinderAwareFunction() { // from class: com.google.android.libraries.phenotype.client.GservicesLoader$$Lambda$0
                 private final GservicesLoader arg$1;
                 private final String arg$2;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = GservicesLoader.this;
                     this.arg$2 = flagName;
                 }
 

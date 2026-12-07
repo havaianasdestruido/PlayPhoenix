@@ -22,7 +22,6 @@ import com.google.android.common.http.UrlRules;
 import com.google.android.play.adid.PlayCommonAdIdProvider;
 import com.google.android.play.analytics.EventLoggerInterface;
 import com.google.android.play.analytics.PlayRollingFileStream;
-import com.google.android.play.analytics.nano.PlayLoggingClient;
 import com.google.android.play.analytics.nano.PlaySystemHealthMetricProto;
 import com.google.android.play.lifecycle.AppLifecycleStatus;
 import com.google.android.play.utils.Assertions;
@@ -54,7 +53,7 @@ import java.util.concurrent.Semaphore;
 import java.util.zip.GZIPOutputStream;
 
 /* loaded from: classes2.dex */
-public final class PlayEventLogger implements EventLoggerInterface, PlayRollingFileStream.WriteCallbacks<PlayLoggingClient.PlayLogEvent> {
+public final class PlayEventLogger implements EventLoggerInterface, PlayRollingFileStream.WriteCallbacks<com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent> {
     private static PlayLoggingClient.ClientInfo sSimpleEventClientInfo;
     private final Account mAccount;
     private volatile boolean mAlwaysFlushBeforeUpload;
@@ -98,7 +97,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     private EventLoggerInterface.FileChangedListener mOnFileChangedListener;
     private final PairedInfo mPairedInfo;
     private PlayCommonAdIdProvider mPlayCommonAdIdProvider;
-    private final PlayRollingFileStream<PlayLoggingClient.PlayLogEvent> mPlayRollingFileStream;
+    private final PlayRollingFileStream<com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent> mPlayRollingFileStream;
     private PowerManager mPowerManager;
     private final PlayProtoCache mProtoCache;
     private final ContentResolver mResolver;
@@ -388,7 +387,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
 
     /* JADX INFO: Access modifiers changed from: private */
     public void generateAndLogSystemHealthEvent(PlayLoggingClient.ActiveExperiments experiments, long eventTimeMs, PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealthMetric) {
-        PlayLoggingClient.PlayLogEvent generateEvent = generateEvent(experiments, eventTimeMs);
+        com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent generateEvent = generateEvent(experiments, eventTimeMs);
         generateEvent.systemHealth = systemHealthMetric;
         this.mHandler.obtainMessage(2, generateEvent).sendToTarget();
     }
@@ -397,7 +396,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         logSystemHealthMetric(experiments, systemHealthMetric, System.currentTimeMillis());
     }
 
-    private void logEvent(final String tag, final PlayLoggingClient.ActiveExperiments experiments, final byte[] sourceExtension, final long eventTimeMs, final PlayLoggingClient.PlayCommonInfo playCommonInfo, final String... extras) {
+    private void logEvent(final String tag, final PlayLoggingClient.ActiveExperiments experiments, final byte[] sourceExtension, final long eventTimeMs, final com.google.android.play.analytics.nano.PlayLoggingClient.PlayCommonInfo playCommonInfo, final String... extras) {
         if (this.mDeferEventCreationToHandlerThread) {
             this.mHandler.post(new Runnable() { // from class: com.google.android.play.analytics.PlayEventLogger.4
                 @Override // java.lang.Runnable
@@ -411,9 +410,9 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void generateAndLogEvent(String tag, PlayLoggingClient.ActiveExperiments experiments, byte[] sourceExtension, long eventTimeMs, PlayLoggingClient.PlayCommonInfo playCommonInfo, String[] extras) {
+    public void generateAndLogEvent(String tag, PlayLoggingClient.ActiveExperiments experiments, byte[] sourceExtension, long eventTimeMs, com.google.android.play.analytics.nano.PlayLoggingClient.PlayCommonInfo playCommonInfo, String[] extras) {
         Assertions.checkState(extras == null || extras.length % 2 == 0, "Extras must be null or of even length.");
-        PlayLoggingClient.PlayLogEvent generateEvent = generateEvent(experiments, eventTimeMs);
+        com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent generateEvent = generateEvent(experiments, eventTimeMs);
         generateEvent.setTag(tag);
         if (this.mTestId != null) {
             generateEvent.setTestId(this.mTestId);
@@ -423,9 +422,9 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         }
         if (extras != null && extras.length != 0) {
             int length = extras.length / 2;
-            generateEvent.value = new PlayLoggingClient.LogEventKeyValues[length];
+            generateEvent.value = new com.google.android.play.analytics.nano.PlayLoggingClient.LogEventKeyValues[length];
             for (int i = 0; i < length; i++) {
-                PlayLoggingClient.LogEventKeyValues logEventKeyValues = this.mDisableEventProtoRecycling ? new PlayLoggingClient.LogEventKeyValues() : this.mProtoCache.obtainKeyValue();
+                com.google.android.play.analytics.nano.PlayLoggingClient.LogEventKeyValues logEventKeyValues = this.mDisableEventProtoRecycling ? new com.google.android.play.analytics.nano.PlayLoggingClient.LogEventKeyValues() : this.mProtoCache.obtainKeyValue();
                 int i2 = i * 2;
                 logEventKeyValues.setKey(extras[i2]);
                 int i3 = i2 + 1;
@@ -437,8 +436,8 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         this.mHandler.obtainMessage(2, generateEvent).sendToTarget();
     }
 
-    PlayLoggingClient.PlayLogEvent generateEvent(PlayLoggingClient.ActiveExperiments experiments, long eventTimeMs) {
-        PlayLoggingClient.PlayLogEvent playLogEvent = this.mDisableEventProtoRecycling ? new PlayLoggingClient.PlayLogEvent() : this.mProtoCache.obtainEvent();
+    com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent generateEvent(PlayLoggingClient.ActiveExperiments experiments, long eventTimeMs) {
+        com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent playLogEvent = this.mDisableEventProtoRecycling ? new com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent() : this.mProtoCache.obtainEvent();
         playLogEvent.setEventTimeMs(eventTimeMs);
         playLogEvent.setTimezoneOffsetSeconds(TimeZone.getDefault().getRawOffset() / 1000);
         Long l = sClientServerTimeAdjustmentMs;
@@ -522,7 +521,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     }
 
     private void addEventImpl(Message msg) {
-        PlayLoggingClient.PlayLogEvent playLogEvent = (PlayLoggingClient.PlayLogEvent) msg.obj;
+        com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent playLogEvent = (com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent) msg.obj;
         try {
             try {
                 if (this.mPlayRollingFileStream.write(playLogEvent)) {
@@ -559,7 +558,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     }
 
     @Override // com.google.android.play.analytics.PlayRollingFileStream.WriteCallbacks
-    public void onWrite(PlayLoggingClient.PlayLogEvent event, OutputStream out) throws IOException {
+    public void onWrite(com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent event, OutputStream out) throws IOException {
         if (event.exp == this.mLastSentExperiments) {
             event.exp = null;
         } else {
@@ -607,6 +606,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             if (readSerializedLogEvents == null) {
                 PlayCommonLog.w("Thought we had files ready to send, but didn't", new Object[0]);
                 MetalogHelper metalogHelper = this.mMetalogHelper;
+        boolean r1 = true;
                 if (tempBufferSize <= 0) {
                     r1 = false;
                 }
@@ -615,7 +615,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             }
             PlayCommonLog.i("Preparing logs for uploading", new Object[0]);
             this.mMetalogHelper.newUploadAttmpt(System.currentTimeMillis(), i, unreadFileCount, tempBufferSize, ConnectionTypeUtils.getConnectionType(this.mConnectivityManager.getActiveNetworkInfo()));
-            PlayLoggingClient.PlayLogRequest playLogRequest = new PlayLoggingClient.PlayLogRequest();
+            com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogRequest playLogRequest = new com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogRequest();
             playLogRequest.setRequestTimeMs(System.currentTimeMillis());
             playLogRequest.serializedLogEvents = readSerializedLogEvents;
             playLogRequest.setLogSource(this.mLogSource);
@@ -657,12 +657,12 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         if (arrayList.isEmpty()) {
             return null;
         }
-        byte[][] bArr = new byte[arrayList.size()];
+        byte[][] bArr = new byte[arrayList.size()][];
         arrayList.toArray(bArr);
         return bArr;
     }
 
-    private boolean uploadLog(PlayLoggingClient.PlayLogRequest logRequest) {
+    private boolean uploadLog(com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogRequest logRequest) {
         synchronized (CLIENT_SERVER_TIME_ADJUSTMENT_LOCK) {
             if (sClientServerTimeAdjustmentMs == null) {
                 sClientServerTimeAdjustmentMs = this.mServerTimestampFetcher.getClientServerTimeAdjustmentMs(this.mInitClientTimeOffset + SystemClock.elapsedRealtime());
@@ -754,7 +754,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         return httpURLConnection;
     }
 
-    int sendRequest(HttpURLConnection connection, PlayLoggingClient.PlayLogRequest logRequest) throws IOException {
+    int sendRequest(HttpURLConnection connection, com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogRequest logRequest) throws IOException {
         PlayCommonLog.d("Uploading %d logs...", Integer.valueOf(logRequest.serializedLogEvents.length));
         OutputStream outputStream = connection.getOutputStream();
         try {
@@ -932,7 +932,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         return Build.RADIO;
     }
 
-    void recordPlayCommonInfo(PlayLoggingClient.PlayLogEvent event, PlayLoggingClient.PlayCommonInfo playCommonInfo) {
+    void recordPlayCommonInfo(com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent event, com.google.android.play.analytics.nano.PlayLoggingClient.PlayCommonInfo playCommonInfo) {
         event.playCommonInfo = playCommonInfo;
         if (event.playCommonInfo == null && (this.mEnableDeviceOrientationLogging || this.mEnableDeviceInteractiveStateLogging || this.mEnableAppForegroundStateLogging || this.mIsDeviceInRetailMode)) {
             event.playCommonInfo = this.mProtoCache.obtainCommonInfo();
@@ -951,7 +951,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         }
     }
 
-    private void setOrientationIfEmpty(PlayLoggingClient.PlayCommonInfo playCommonInfo) {
+    private void setOrientationIfEmpty(com.google.android.play.analytics.nano.PlayLoggingClient.PlayCommonInfo playCommonInfo) {
         if (playCommonInfo.hasDeviceOrientation()) {
             return;
         }
@@ -965,7 +965,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         }
     }
 
-    private void setDeviceInteractiveStateIfEmpty(PlayLoggingClient.PlayCommonInfo playCommonInfo) {
+    private void setDeviceInteractiveStateIfEmpty(com.google.android.play.analytics.nano.PlayLoggingClient.PlayCommonInfo playCommonInfo) {
         if (playCommonInfo.hasIsDeviceInteractive()) {
             return;
         }
@@ -976,7 +976,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         }
     }
 
-    private void setAppForegroundStateIfEmpty(PlayLoggingClient.PlayCommonInfo playCommonInfo) {
+    private void setAppForegroundStateIfEmpty(com.google.android.play.analytics.nano.PlayLoggingClient.PlayCommonInfo playCommonInfo) {
         AppLifecycleStatus appLifecycleStatus;
         if (playCommonInfo.hasIsAppInForeground() || (appLifecycleStatus = this.mAppLifecycleStatus) == null) {
             return;
@@ -984,7 +984,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         playCommonInfo.setIsAppInForeground(!appLifecycleStatus.isInBackgroundInstant());
     }
 
-    private void setRetailModeStateIfEmpty(PlayLoggingClient.PlayCommonInfo playCommonInfo) {
+    private void setRetailModeStateIfEmpty(com.google.android.play.analytics.nano.PlayLoggingClient.PlayCommonInfo playCommonInfo) {
         if (playCommonInfo.hasIsDeviceInRetailMode()) {
             return;
         }

@@ -64,7 +64,7 @@ class ClassesInfoCache {
     private CallbackInfo createInfo(Class<?> cls, Method[] methodArr) {
         int i;
         CallbackInfo info;
-        Class<? super Object> superclass = cls.getSuperclass();
+        Class<?> superclass = cls.getSuperclass();
         HashMap hashMap = new HashMap();
         if (superclass != null && (info = getInfo(superclass)) != null) {
             hashMap.putAll(info.mHandlerToEvent);

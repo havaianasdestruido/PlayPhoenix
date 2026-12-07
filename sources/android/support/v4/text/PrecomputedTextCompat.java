@@ -13,9 +13,9 @@ import java.util.concurrent.Executor;
 
 /* loaded from: classes.dex */
 public class PrecomputedTextCompat implements Spannable {
-    private final Params mParams;
-    private final Spannable mText;
-    private final PrecomputedText mWrapped;
+    private Params mParams;
+    private Spannable mText;
+    private PrecomputedText mWrapped;
     private static final Object sLock = new Object();
     private static Executor sExecutor = null;
 

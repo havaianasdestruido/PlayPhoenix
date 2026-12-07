@@ -54,7 +54,7 @@ abstract class FillUpToLimitCacheStrategy extends BaseCacheStrategy {
             return 0L;
         }
         long j = cacheUsedSize + fileSize;
-        long totalSpace = ((float) getFileSystem().getTotalSpace(location.getPath())) * this.mPercentToUse;
+        long totalSpace = (long) (((float) getFileSystem().getTotalSpace(location.getPath())) * this.mPercentToUse);
         if (j > totalSpace) {
             return j - totalSpace;
         }

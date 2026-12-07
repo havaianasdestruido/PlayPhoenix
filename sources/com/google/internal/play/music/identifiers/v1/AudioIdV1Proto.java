@@ -14,7 +14,7 @@ public final class AudioIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AudioId extends GeneratedMessageLite<AudioId, Builder> implements AudioIdOrBuilder {
+    public static final class AudioId extends GeneratedMessageLite<AudioId, AudioId.Builder> implements AudioIdOrBuilder {
         private static final AudioId DEFAULT_INSTANCE;
         private static volatile Parser<AudioId> PARSER;
         private int typeCase_ = 0;

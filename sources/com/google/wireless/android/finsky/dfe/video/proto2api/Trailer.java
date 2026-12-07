@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class Trailer extends GeneratedMessageLite<Trailer, Builder> implements TrailerOrBuilder {
+public final class Trailer extends GeneratedMessageLite<Trailer, Trailer.Builder> implements TrailerOrBuilder {
     private static final Trailer DEFAULT_INSTANCE;
     private static volatile Parser<Trailer> PARSER;
     private int bitField0_;

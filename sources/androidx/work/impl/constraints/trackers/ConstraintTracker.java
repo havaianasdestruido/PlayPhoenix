@@ -58,7 +58,7 @@ public abstract class ConstraintTracker<T> {
                 this.mTaskExecutor.getMainThreadExecutor().execute(new Runnable() { // from class: androidx.work.impl.constraints.trackers.ConstraintTracker.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        for (ConstraintListener constraintListener : arrayList) {
+                        for (ConstraintListener constraintListener : (Iterable<ConstraintListener>) (Iterable) (arrayList)) {
                             constraintListener.onConstraintChanged(ConstraintTracker.this.mCurrentState);
                         }
                     }

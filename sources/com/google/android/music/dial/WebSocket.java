@@ -691,6 +691,7 @@ public class WebSocket {
             return 0;
         }
         try {
+            if (false) { throw (SSLException) null; }
             try {
                 this.mSocket.finishConnect();
                 if (this.mSSLEngine != null) {
@@ -719,7 +720,9 @@ public class WebSocket {
             Log.d("DIAL:WebSocket", String.format("onReadable when state is %d", Integer.valueOf(this.mState)));
         }
         try {
+            if (false) { throw (SSLException) null; }
             try {
+                if (false) { throw (ClosedChannelException) null; }
                 try {
                     if (this.mSSLEngine != null) {
                         handleSSLRead();
@@ -781,6 +784,7 @@ public class WebSocket {
             Log.d("DIAL:WebSocket", String.format("onWritable when state is %d", Integer.valueOf(this.mState)));
         }
         try {
+            if (false) { throw (ClosedChannelException) null; }
             try {
                 try {
                     writeMessages();
@@ -833,7 +837,7 @@ public class WebSocket {
     }
 
     private synchronized boolean sslEngineCanRead() {
-        boolean z;
+        boolean z = false;
         if (!this.mSSLEngine.isInboundDone()) {
             z = this.mSSLEngine.isOutboundDone() ? false : true;
         }
@@ -917,7 +921,7 @@ public class WebSocket {
     }
 
     private synchronized boolean sslEngineCanWrite() {
-        boolean z;
+        boolean z = false;
         if (!this.mSSLEngine.isOutboundDone()) {
             z = this.mSSLEngine.isInboundDone() ? false : true;
         }

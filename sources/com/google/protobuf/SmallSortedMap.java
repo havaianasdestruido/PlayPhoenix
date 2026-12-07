@@ -25,11 +25,6 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
     private Map<K, V> overflowEntries;
     private Map<K, V> overflowEntriesDescending;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractMap, java.util.Map
-    public /* bridge */ /* synthetic */ Object put(Object key, Object value) {
-        return put((SmallSortedMap<K, V>) ((Comparable) key), (Comparable) value);
-    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <FieldDescriptorType extends FieldSet.FieldDescriptorLite<FieldDescriptorType>> SmallSortedMap<FieldDescriptorType, Object> newFieldMap(int arraySize) {
@@ -113,14 +108,14 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
     @Override // java.util.AbstractMap, java.util.Map
     public boolean containsKey(Object o) {
         Comparable comparable = (Comparable) o;
-        return binarySearchInArray(comparable) >= 0 || this.overflowEntries.containsKey(comparable);
+        return binarySearchInArray((K) comparable) >= 0 || this.overflowEntries.containsKey(comparable);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // java.util.AbstractMap, java.util.Map
     public V get(Object o) {
         Comparable comparable = (Comparable) o;
-        int binarySearchInArray = binarySearchInArray(comparable);
+        int binarySearchInArray = binarySearchInArray((K) comparable);
         if (binarySearchInArray >= 0) {
             return this.entryList.get(binarySearchInArray).getValue();
         }
@@ -164,7 +159,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
     public V remove(Object o) {
         checkMutable();
         Comparable comparable = (Comparable) o;
-        int binarySearchInArray = binarySearchInArray(comparable);
+        int binarySearchInArray = binarySearchInArray((K) comparable);
         if (binarySearchInArray >= 0) {
             return (V) removeArrayEntryAt(binarySearchInArray);
         }
@@ -258,10 +253,6 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         private final K key;
         private V value;
 
-        @Override // java.lang.Comparable
-        public /* bridge */ /* synthetic */ int compareTo(Object other) {
-            return compareTo((Entry) ((Entry) other));
-        }
 
         Entry(final SmallSortedMap this$0, Map.Entry<K, V> copy) {
             this(copy.getKey(), copy.getValue());
@@ -335,10 +326,6 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         private EntrySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-        public /* bridge */ /* synthetic */ boolean add(Object entry) {
-            return add((Map.Entry) ((Map.Entry) entry));
-        }
 
         @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
         public Iterator<Map.Entry<K, V>> iterator() {
@@ -360,7 +347,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
 
         public boolean add(Map.Entry<K, V> entry) {
             if (!contains(entry)) {
-                SmallSortedMap.this.put((SmallSortedMap) entry.getKey(), (K) entry.getValue());
+                SmallSortedMap.this.put((K) entry.getKey(), (V) entry.getValue());
                 return true;
             }
             return false;

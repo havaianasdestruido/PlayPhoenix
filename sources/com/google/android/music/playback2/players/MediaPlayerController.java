@@ -364,9 +364,8 @@ public class MediaPlayerController implements PlayerController {
                     try {
                         this.mPlayer.setDataSource(fileInputStream.getFD());
                         IOUtils.safeClose(fileInputStream);
-                    } catch (IOException e9) {
-                        e = e9;
-                        mediaPlayerDataSource = fileInputStream;
+                    } catch (IOException e) {
+                        IOUtils.safeClose(fileInputStream);
                         String valueOf11 = String.valueOf(e);
                         StringBuilder sb11 = new StringBuilder(String.valueOf(valueOf11).length() + 12);
                         sb11.append("IOException ");
@@ -378,9 +377,8 @@ public class MediaPlayerController implements PlayerController {
                         handleException(e);
                         IOUtils.safeClose(mediaPlayerDataSource);
                         return;
-                    } catch (IllegalArgumentException e10) {
-                        e = e10;
-                        mediaPlayerDataSource = fileInputStream;
+                    } catch (IllegalArgumentException e) {
+                        IOUtils.safeClose(fileInputStream);
                         String valueOf12 = String.valueOf(e);
                         StringBuilder sb12 = new StringBuilder(String.valueOf(valueOf12).length() + 25);
                         sb12.append("IllegalArgumentException ");
@@ -389,9 +387,8 @@ public class MediaPlayerController implements PlayerController {
                         handleException(e);
                         IOUtils.safeClose(mediaPlayerDataSource);
                         return;
-                    } catch (IllegalStateException e11) {
-                        e = e11;
-                        mediaPlayerDataSource = fileInputStream;
+                    } catch (IllegalStateException e) {
+                        IOUtils.safeClose(fileInputStream);
                         String valueOf13 = String.valueOf(e);
                         StringBuilder sb13 = new StringBuilder(String.valueOf(valueOf13).length() + 22);
                         sb13.append("IllegalStateException ");
@@ -402,19 +399,15 @@ public class MediaPlayerController implements PlayerController {
                         return;
                     } catch (Throwable th) {
                         th = th;
-                        mediaPlayerDataSource = fileInputStream;
+                        IOUtils.safeClose(fileInputStream);
                         IOUtils.safeClose(mediaPlayerDataSource);
                         throw th;
                     }
-                } catch (IOException e12) {
-                    e = e12;
-                } catch (IllegalArgumentException e13) {
-                    e = e13;
-                } catch (IllegalStateException e14) {
-                    e = e14;
+                } catch (IOException e) {
+                } catch (IllegalArgumentException e) {
+                } catch (IllegalStateException e) {
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
             }
         }
         if (LOGV) {
@@ -745,9 +738,8 @@ public class MediaPlayerController implements PlayerController {
                         try {
                             this.mNextPlayer.setDataSource(fileInputStream.getFD());
                             IOUtils.safeClose(fileInputStream);
-                        } catch (IOException e4) {
-                            e = e4;
-                            mediaPlayerDataSource = fileInputStream;
+                        } catch (IOException e) {
+                            IOUtils.safeClose(fileInputStream);
                             String valueOf6 = String.valueOf(e);
                             StringBuilder sb6 = new StringBuilder(String.valueOf(valueOf6).length() + 12);
                             sb6.append("IOException ");
@@ -757,15 +749,13 @@ public class MediaPlayerController implements PlayerController {
                             return;
                         } catch (Throwable th) {
                             th = th;
-                            mediaPlayerDataSource = fileInputStream;
+                            IOUtils.safeClose(fileInputStream);
                             IOUtils.safeClose(mediaPlayerDataSource);
                             throw th;
                         }
-                    } catch (IOException e5) {
-                        e = e5;
+                    } catch (IOException e) {
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                 }
             }
             final MediaPlayerWrapper mediaPlayerWrapper3 = this.mNextPlayer;
@@ -785,7 +775,7 @@ public class MediaPlayerController implements PlayerController {
                 if (mediaPlayerDataSource == null || Build.VERSION.SDK_INT < 23) {
                     this.mNextPlayer.prepareAsync();
                 } else {
-                    mediaPlayerDataSource.prepareAsync(this.mNextPlayer, new OnDataSourceError(this) { // from class: com.google.android.music.playback2.players.MediaPlayerController.7
+                    mediaPlayerDataSource.prepareAsync(this.mNextPlayer, new OnDataSourceError() { // from class: com.google.android.music.playback2.players.MediaPlayerController.7
                         @Override // com.google.android.music.playback2.players.MediaPlayerController.OnDataSourceError
                         public void onError(Exception e6) {
                             Log.w("MediaPlayerController", "next player failed to prepare because of exception ", e6);
@@ -847,14 +837,14 @@ public class MediaPlayerController implements PlayerController {
             final int i = this.mState;
             setStateAndNotify(5);
             mediaPlayerWrapper.seekTo((int) positionInMillis);
-            mediaPlayerWrapper.setOnSeekCompleteListener(new MediaPlayer.OnSeekCompleteListener(this, mediaPlayerWrapper, i) { // from class: com.google.android.music.playback2.players.MediaPlayerController$$Lambda$0
+            mediaPlayerWrapper.setOnSeekCompleteListener(new MediaPlayer.OnSeekCompleteListener() { // from class: com.google.android.music.playback2.players.MediaPlayerController$$Lambda$0
                 private final MediaPlayerController arg$1;
                 private final MediaPlayerWrapper arg$2;
                 private final int arg$3;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = MediaPlayerController.this;
                     this.arg$2 = mediaPlayerWrapper;
                     this.arg$3 = i;
                 }

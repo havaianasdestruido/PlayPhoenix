@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PromotionCampaignHeader extends GeneratedMessageLite<PromotionCampaignHeader, Builder> implements PromotionCampaignHeaderOrBuilder {
+public final class PromotionCampaignHeader extends GeneratedMessageLite<PromotionCampaignHeader, PromotionCampaignHeader.Builder> implements PromotionCampaignHeaderOrBuilder {
     private static final PromotionCampaignHeader DEFAULT_INSTANCE;
     private static volatile Parser<PromotionCampaignHeader> PARSER;
     private int bitField0_;

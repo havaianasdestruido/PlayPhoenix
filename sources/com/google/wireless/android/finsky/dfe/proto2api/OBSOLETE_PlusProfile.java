@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class OBSOLETE_PlusProfile extends GeneratedMessageLite<OBSOLETE_PlusProfile, Builder> implements OBSOLETE_PlusProfileOrBuilder {
+public final class OBSOLETE_PlusProfile extends GeneratedMessageLite<OBSOLETE_PlusProfile, OBSOLETE_PlusProfile.Builder> implements OBSOLETE_PlusProfileOrBuilder {
     private static final OBSOLETE_PlusProfile DEFAULT_INSTANCE;
     private static volatile Parser<OBSOLETE_PlusProfile> PARSER;
     private int bitField0_;

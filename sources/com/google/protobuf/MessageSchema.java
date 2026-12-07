@@ -1844,7 +1844,7 @@ public final class MessageSchema<T> implements Schema<T> {
         return schema.getSerializedSize(schema.getFromMessage(message));
     }
 
-    private static List<?> listAt(Object message, long offset) {
+    private static List listAt(Object message, long offset) {
         return (List) UnsafeUtil.getObject(message, offset);
     }
 
@@ -1903,7 +1903,7 @@ public final class MessageSchema<T> implements Schema<T> {
 
     private <K, V> void writeMapHelper(Writer writer, int number, Object mapField, int pos) throws IOException {
         if (mapField != null) {
-            writer.writeMap(number, this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos)), this.mapFieldSchema.forMapData(mapField));
+            writer.writeMap(number, (MapEntryLite.Metadata) this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos)), this.mapFieldSchema.forMapData(mapField));
         }
     }
 
@@ -2122,21 +2122,21 @@ public final class MessageSchema<T> implements Schema<T> {
                 i = i4;
             } else {
                 i = ArrayDecoders.decodeVarint32(b, data, i4, registers);
-                b = registers.int1;
+                b = (byte) registers.int1;
             }
             int i5 = b >>> 3;
             int i6 = b & 7;
             if (i5 == 1) {
                 if (i6 == metadata.keyType.getWireType()) {
                     decodeVarint32 = decodeMapEntryValue(data, i, limit, metadata.keyType, null, registers);
-                    k = registers.object1;
+                    k = (K) registers.object1;
                 } else {
                     decodeVarint32 = ArrayDecoders.skipField(b, data, i, limit, registers);
                 }
             } else {
                 if (i5 == 2 && i6 == metadata.valueType.getWireType()) {
                     decodeVarint32 = decodeMapEntryValue(data, i, limit, metadata.valueType, metadata.defaultValue.getClass(), registers);
-                    v = registers.object1;
+                    v = (V) registers.object1;
                 }
                 decodeVarint32 = ArrayDecoders.skipField(b, data, i, limit, registers);
             }
@@ -2149,7 +2149,7 @@ public final class MessageSchema<T> implements Schema<T> {
     }
 
     private int parseRepeatedField(T message, byte[] data, int position, int limit, int tag, int number, int wireType, int bufferPosition, long typeAndOffset, int fieldType, long fieldOffset, ArrayDecoders.Registers registers) throws IOException {
-        int decodeVarint32List;
+        int decodeVarint32List = 0;
         Internal.ProtobufList protobufList = (Internal.ProtobufList) UNSAFE.getObject(message, fieldOffset);
         if (!protobufList.isModifiable()) {
             int size = protobufList.size();
@@ -2258,7 +2258,7 @@ public final class MessageSchema<T> implements Schema<T> {
                 if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
                     unknownFieldSetLite = null;
                 }
-                UnknownFieldSetLite unknownFieldSetLite2 = (UnknownFieldSetLite) SchemaUtil.filterUnknownEnumList(number, (List<Integer>) protobufList, getEnumFieldVerifier(bufferPosition), unknownFieldSetLite, (UnknownFieldSchema<UT, UnknownFieldSetLite>) this.unknownFieldSchema);
+                UnknownFieldSetLite unknownFieldSetLite2 = (UnknownFieldSetLite) SchemaUtil.filterUnknownEnumList(number, (List<Integer>) protobufList, getEnumFieldVerifier(bufferPosition), unknownFieldSetLite, (UnknownFieldSchema<UnknownFieldSetLite, UnknownFieldSetLite>) this.unknownFieldSchema);
                 if (unknownFieldSetLite2 != null) {
                     generatedMessageLite.unknownFields = unknownFieldSetLite2;
                 }
@@ -2300,7 +2300,7 @@ public final class MessageSchema<T> implements Schema<T> {
             unsafe.putObject(message, fieldOffset, newMapField);
             object = newMapField;
         }
-        return decodeMapEntry(data, position, limit, this.mapFieldSchema.forMapMetadata(mapFieldDefaultEntry), this.mapFieldSchema.forMutableMapData(object), registers);
+        return decodeMapEntry(data, position, limit, (MapEntryLite.Metadata) this.mapFieldSchema.forMapMetadata(mapFieldDefaultEntry), (Map) this.mapFieldSchema.forMutableMapData(object), registers);
     }
 
     private int parseOneofField(T message, byte[] data, int position, int limit, int tag, int number, int wireType, int typeAndOffset, int fieldType, long fieldOffset, int bufferPosition, ArrayDecoders.Registers registers) throws IOException {
@@ -2482,21 +2482,21 @@ public final class MessageSchema<T> implements Schema<T> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public int parseProto2Message(T message, byte[] data, int position, int limit, int endGroup, ArrayDecoders.Registers registers) throws IOException {
-        Unsafe unsafe;
+        Unsafe unsafe = null;
         int i;
         MessageSchema<T> messageSchema;
-        int i2;
+        int i2 = 0;
         int i3;
         int i4;
         T t;
         byte b;
         int i5;
         int positionForFieldNumber;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
+        int i6 = 0;
+        int i7 = 0;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
         ArrayDecoders.Registers registers2;
         int i11;
         int i12;
@@ -2532,7 +2532,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     i5 = i24;
                 } else {
                     i5 = ArrayDecoders.decodeVarint32(b2, bArr, i24, registers3);
-                    b = registers3.int1;
+                    b = (byte) registers3.int1;
                 }
                 int i25 = b >>> 3;
                 int i26 = b & 7;
@@ -2871,7 +2871,7 @@ public final class MessageSchema<T> implements Schema<T> {
                                         break;
                                     }
                                 }
-                                break;
+                                // unreachable: break;
                             case 15:
                                 i12 = i11;
                                 i13 = i28;
@@ -3082,7 +3082,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         registers2 = registers;
                         if (registers2.extensionRegistry != ExtensionRegistryLite.getEmptyRegistry()) {
-                            i18 = ArrayDecoders.decodeExtensionOrUnknownField(i36, data, i2, limit, message, this.defaultInstance, this.unknownFieldSchema, registers);
+                            i18 = ArrayDecoders.decodeExtensionOrUnknownField(i36, data, i2, limit, message, this.defaultInstance, (UnknownFieldSchema) this.unknownFieldSchema, registers);
                             t2 = message;
                             bArr = data;
                             i16 = limit;
@@ -3112,6 +3112,9 @@ public final class MessageSchema<T> implements Schema<T> {
                     unsafe2 = unsafe;
                 }
             }
+            if (false) {
+                break;
+            }
         }
         if (i3 == -1) {
             t = message;
@@ -3122,10 +3125,10 @@ public final class MessageSchema<T> implements Schema<T> {
         }
         UnknownFieldSetLite unknownFieldSetLite = null;
         for (int i37 = messageSchema.checkInitializedCount; i37 < messageSchema.repeatedFieldOffsetStart; i37++) {
-            unknownFieldSetLite = (UnknownFieldSetLite) messageSchema.filterMapUnknownEnumValues(t, messageSchema.intArray[i37], unknownFieldSetLite, messageSchema.unknownFieldSchema);
+            unknownFieldSetLite = (UnknownFieldSetLite) messageSchema.filterMapUnknownEnumValues(t, messageSchema.intArray[i37], unknownFieldSetLite, (UnknownFieldSchema) messageSchema.unknownFieldSchema);
         }
         if (unknownFieldSetLite != null) {
-            messageSchema.unknownFieldSchema.setBuilderToMessage(t, unknownFieldSetLite);
+            ((UnknownFieldSchema) messageSchema.unknownFieldSchema).setBuilderToMessage(t, unknownFieldSetLite);
         }
         if (i == 0) {
             if (i2 != limit) {
@@ -3143,10 +3146,10 @@ public final class MessageSchema<T> implements Schema<T> {
         byte b;
         int i;
         int positionForFieldNumber;
-        int i2;
-        int i3;
-        Unsafe unsafe;
-        int i4;
+        int i2 = 0;
+        int i3 = 0;
+        Unsafe unsafe = null;
+        int i4 = 0;
         int i5;
         MessageSchema<T> messageSchema = this;
         T t = message;
@@ -3166,7 +3169,7 @@ public final class MessageSchema<T> implements Schema<T> {
                 i = i11;
             } else {
                 i = ArrayDecoders.decodeVarint32(b2, bArr, i11, registers2);
-                b = registers2.int1;
+                b = (byte) registers2.int1;
             }
             int i12 = b >>> 3;
             int i13 = b & 7;
@@ -3570,7 +3573,7 @@ public final class MessageSchema<T> implements Schema<T> {
             UnsafeUtil.putObject(message, offset, newMapField);
             object = newMapField;
         }
-        reader.readMap(this.mapFieldSchema.forMutableMapData(object), this.mapFieldSchema.forMapMetadata(mapDefaultEntry), extensionRegistry);
+        reader.readMap((Map) this.mapFieldSchema.forMutableMapData(object), (MapEntryLite.Metadata) this.mapFieldSchema.forMapMetadata(mapDefaultEntry), extensionRegistry);
     }
 
     private final <UT, UB> UB filterMapUnknownEnumValues(Object message, int pos, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
@@ -3595,9 +3598,9 @@ public final class MessageSchema<T> implements Schema<T> {
                 if (unknownFields == null) {
                     unknownFields = unknownFieldSchema.newBuilder();
                 }
-                ByteString.CodedBuilder newCodedBuilder = ByteString.newCodedBuilder(MapEntryLite.computeSerializedSize(forMapMetadata, next.getKey(), next.getValue()));
+                ByteString.CodedBuilder newCodedBuilder = ByteString.newCodedBuilder(MapEntryLite.computeSerializedSize((MapEntryLite.Metadata) forMapMetadata, next.getKey(), next.getValue()));
                 try {
-                    MapEntryLite.writeTo(newCodedBuilder.getCodedOutput(), forMapMetadata, next.getKey(), next.getValue());
+                    MapEntryLite.writeTo(newCodedBuilder.getCodedOutput(), (MapEntryLite.Metadata) forMapMetadata, next.getKey(), next.getValue());
                     unknownFieldSchema.addLengthDelimited(unknownFields, number, newCodedBuilder.build());
                     it.remove();
                 } catch (IOException e) {
@@ -3688,12 +3691,12 @@ public final class MessageSchema<T> implements Schema<T> {
         if (this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos)).valueType.getJavaType() != WireFormat.JavaType.MESSAGE) {
             return true;
         }
-        Schema<T> schema = 0;
+        Schema<T> schema = null;
         for (Object obj : forMapData.values()) {
             if (schema == null) {
                 schema = Protobuf.getInstance().schemaFor((Class) obj.getClass());
             }
-            boolean isInitialized = schema.isInitialized(obj);
+            boolean isInitialized = ((Schema) schema).isInitialized(obj);
             schema = schema;
             if (!isInitialized) {
                 return false;

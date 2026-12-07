@@ -17,7 +17,7 @@ public final class WearMetadataSyncTask {
     private final ExecutorService mExecutor = Executors.newSingleThreadExecutor(new ThreadFactoryBuilder().setNameFormat("WearMetadataSyncTask worker thread: %d").build());
 
     public void start(final Context context, final long musicId) {
-        this.mExecutor.submit(new Runnable(this) { // from class: com.google.android.music.wear.WearMetadataSyncTask.1
+        this.mExecutor.submit(new Runnable() { // from class: com.google.android.music.wear.WearMetadataSyncTask.1
             @Override // java.lang.Runnable
             public void run() {
                 GoogleApiClient build = new GoogleApiClient.Builder(context).addApi(Wearable.API).build();
@@ -43,8 +43,8 @@ public final class WearMetadataSyncTask {
                     }
                     return;
                 } finally {
+                    build.disconnect();
                 }
-                build.disconnect();
             }
         });
     }

@@ -35,5 +35,6 @@ public class DistilledContextTokenProvider {
             columnIndexableCursor = null;
             th = th3;
         }
+        throw new AssertionError("Unreachable");
     }
 }

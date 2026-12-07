@@ -8,7 +8,7 @@ import com.google.wireless.android.finsky.dfe.assist.cards.proto2api.AssistCardI
 import com.google.wireless.android.finsky.dfe.assist.cards.proto2api.TextGroup;
 
 /* loaded from: classes2.dex */
-public final class GenericCombo extends GeneratedMessageLite<GenericCombo, Builder> implements GenericComboOrBuilder {
+public final class GenericCombo extends GeneratedMessageLite<GenericCombo, GenericCombo.Builder> implements GenericComboOrBuilder {
     private static final GenericCombo DEFAULT_INSTANCE;
     private static volatile Parser<GenericCombo> PARSER;
     private TextGroup aboveButtonTextGroup_;

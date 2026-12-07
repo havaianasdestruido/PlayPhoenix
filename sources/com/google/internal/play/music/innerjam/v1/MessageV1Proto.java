@@ -141,7 +141,7 @@ public final class MessageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CompatibilityLoggingTokens extends GeneratedMessageLite<CompatibilityLoggingTokens, Builder> implements CompatibilityLoggingTokensOrBuilder {
+    public static final class CompatibilityLoggingTokens extends GeneratedMessageLite<CompatibilityLoggingTokens, CompatibilityLoggingTokens.Builder> implements CompatibilityLoggingTokensOrBuilder {
         private static final CompatibilityLoggingTokens DEFAULT_INSTANCE;
         private static volatile Parser<CompatibilityLoggingTokens> PARSER;
         private String infoCardCollectionType_ = "";
@@ -252,7 +252,7 @@ public final class MessageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Message extends GeneratedMessageLite<Message, Builder> implements MessageOrBuilder {
+    public static final class Message extends GeneratedMessageLite<Message, Message.Builder> implements MessageOrBuilder {
         private static final Message DEFAULT_INSTANCE;
         private static volatile Parser<Message> PARSER;
         private CompatibilityLoggingTokens compatibilityLoggingTokens_;

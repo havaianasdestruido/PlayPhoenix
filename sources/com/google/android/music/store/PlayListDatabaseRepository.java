@@ -137,7 +137,7 @@ public class PlayListDatabaseRepository {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public PlayList createPlayList(DatabaseWrapper db, int sourceAccount, String name, String description, String ownerName, int type, String shareToken, String artUrl, String ownerProfilePhotoUrl, String editorArtworkUrl) {
-        SQLiteStatement compilePlayListInsertStatement;
+        SQLiteStatement compilePlayListInsertStatement = null;
         PlayList playList = new PlayList();
         playList.setSourceAccount(sourceAccount);
         playList.setName(name);
@@ -171,6 +171,7 @@ public class PlayListDatabaseRepository {
         } finally {
             compilePlayListInsertStatement.close();
         }
+        /* unreachable JADX tail:
         playList.setNeedsSync(true);
         playList.setType(type);
         playList.setShareToken(shareToken);
@@ -178,6 +179,7 @@ public class PlayListDatabaseRepository {
         playList.setOwnerProfilePhotoUrl(ownerProfilePhotoUrl);
         playList.setEditorArtworkUrl(editorArtworkUrl);
         compilePlayListInsertStatement = compilePlayListInsertStatement(db);
+        */
     }
 
     public long insertList(SQLiteStatement insertStatement, PlayList list) {
@@ -720,14 +722,14 @@ public class PlayListDatabaseRepository {
     public int appendItems(DatabaseWrapper db, long playlistId, Cursor musicCursor, int maxToAdd, boolean canResetPositions, Integer sourceAccount, boolean yieldIfCongested, boolean allOrNone, boolean sync, long playGroupId, int dupeAction) {
         int i;
         int i2;
-        SQLiteStatement sQLiteStatement;
+        SQLiteStatement sQLiteStatement = null;
         int i3;
         long j;
         Item item;
         int i4;
         int i5;
         SQLiteStatement sQLiteStatement2;
-        Item item2;
+        Item item2 = null;
         int i6;
         int i7 = 0;
         if (musicCursor == null) {
@@ -833,8 +835,7 @@ public class PlayListDatabaseRepository {
                     i2 = i5;
                     i7 = 0;
                     i8 = 1;
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     IOUtils.safeClose(sQLiteStatement);
                     throw th;
                 }
@@ -855,10 +856,10 @@ public class PlayListDatabaseRepository {
             }
             IOUtils.safeClose(sQLiteStatement);
             return i3;
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             sQLiteStatement = compileItemInsertStatement;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private CacheLocationManager.UuidAndRelativePath getUuidAndRelativeFilePath(String absolutePath) {

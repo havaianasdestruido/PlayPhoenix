@@ -80,7 +80,7 @@ public class zzaob extends com.google.android.gms.common.internal.zzl<zzaog> {
     public String zza(String str, Map<String, String> map, DroidGuardResultsRequest droidGuardResultsRequest) {
         com.google.android.gms.common.internal.zzac.zzcV("getResults() must not be called on the main thread.");
         final LinkedBlockingQueue linkedBlockingQueue = new LinkedBlockingQueue();
-        zza(str, map, new DroidGuardResultsCallback(this) { // from class: com.google.android.gms.internal.zzaob.5
+        zza(str, map, new DroidGuardResultsCallback() { // from class: com.google.android.gms.internal.zzaob.5
             @Override // com.google.android.gms.droidguard.DroidGuardResultsCallback
             public void onDroidGuardResults(String str2) {
                 try {
@@ -111,12 +111,12 @@ public class zzaob extends com.google.android.gms.common.internal.zzl<zzaog> {
 
     @Override // com.google.android.gms.common.internal.zzf
     public void zza(zzaog zzaogVar) {
-        super.zza((zzaob) zzaogVar);
+        super.zza(zzaogVar);
         this.zzaNm.zzw(zzwi());
     }
 
     public void zza(final String str, final Map<String, String> map, final DroidGuardResultsCallback droidGuardResultsCallback, final DroidGuardResultsRequest droidGuardResultsRequest) {
-        final DroidGuardResultsCallback droidGuardResultsCallback2 = new DroidGuardResultsCallback(this) { // from class: com.google.android.gms.internal.zzaob.1
+        final DroidGuardResultsCallback droidGuardResultsCallback2 = new DroidGuardResultsCallback() { // from class: com.google.android.gms.internal.zzaob.1
             boolean zzbhW = false;
 
             @Override // com.google.android.gms.droidguard.DroidGuardResultsCallback
@@ -133,7 +133,7 @@ public class zzaob extends com.google.android.gms.common.internal.zzl<zzaog> {
         final zzaoa zzaoaVar = new zzaoa() { // from class: com.google.android.gms.internal.zzaob.2
             @Override // com.google.android.gms.internal.zzaoa, com.google.android.gms.internal.zzaoe
             public void zzz(final byte[] bArr) throws RemoteException {
-                zzaob.this.zza(new zzf.zze<DroidGuardResultsCallback>(droidGuardResultsCallback2) { // from class: com.google.android.gms.internal.zzaob.2.1
+                zzaob.this.zza((com.google.android.gms.common.internal.zzf.zze) zzaob.this.new zze<DroidGuardResultsCallback>(droidGuardResultsCallback2) { // from class: com.google.android.gms.internal.zzaob.2.1
                     {
                         zzaob zzaobVar = zzaob.this;
                     }
@@ -176,7 +176,7 @@ public class zzaob extends com.google.android.gms.common.internal.zzl<zzaog> {
                 droidGuardResultsCallback2.onDroidGuardResults(zzaob.zzdK("Disconnected."));
             }
         };
-        GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener = new GoogleApiClient.OnConnectionFailedListener(this) { // from class: com.google.android.gms.internal.zzaob.4
+        GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener = new GoogleApiClient.OnConnectionFailedListener() { // from class: com.google.android.gms.internal.zzaob.4
             @Override // com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
             public void onConnectionFailed(ConnectionResult connectionResult) {
                 DroidGuardResultsCallback droidGuardResultsCallback3 = droidGuardResultsCallback2;

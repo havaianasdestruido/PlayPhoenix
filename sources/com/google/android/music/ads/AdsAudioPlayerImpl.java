@@ -1,6 +1,8 @@
 package com.google.android.music.ads;
 
 import android.media.MediaPlayer;
+import com.google.ads.interactivemedia.v3.api.AdPodInfo;
+import com.google.ads.interactivemedia.v3.api.player.AdMediaInfo;
 import com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer;
 import com.google.ads.interactivemedia.v3.api.player.VideoProgressUpdate;
 import com.google.android.music.log.Log;
@@ -13,7 +15,9 @@ import java.util.List;
 public class AdsAudioPlayerImpl implements RestorableAudioAdPlayer {
     private static final boolean LOGV = DebugUtils.isLoggable(DebugUtils.MusicTag.ADS);
     private final List<VideoAdPlayer.VideoAdPlayerCallback> mAdCallbacks = new ArrayList(1);
+    private AdMediaInfo mCurrentAdMediaInfo;
     private MediaPlayer mMediaPlayer;
+    private float mVolume = 1.0f;
     private final List<AudioAdEventObserver> mObservers;
     private int mPlaybackState;
 
@@ -76,6 +80,11 @@ public class AdsAudioPlayerImpl implements RestorableAudioAdPlayer {
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void playAd(AdMediaInfo adMediaInfo) {
+        this.mCurrentAdMediaInfo = adMediaInfo;
+        playAd();
+    }
+
     public void playAd() {
         logd("playAd");
         this.mMediaPlayer.start();
@@ -102,6 +111,11 @@ public class AdsAudioPlayerImpl implements RestorableAudioAdPlayer {
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void loadAd(AdMediaInfo adMediaInfo, AdPodInfo adPodInfo) {
+        this.mCurrentAdMediaInfo = adMediaInfo;
+        loadAd(adMediaInfo != null ? adMediaInfo.getUrl() : null);
+    }
+
     public void loadAd(String url) {
         String valueOf = String.valueOf(url);
         logd(valueOf.length() != 0 ? "loadAd: url=".concat(valueOf) : new String("loadAd: url="));
@@ -134,7 +148,8 @@ public class AdsAudioPlayerImpl implements RestorableAudioAdPlayer {
         if (this.mPlaybackState == 1) {
             Log.i("AdsAudioPlayerImpl", "Attempted to set volume before media player was ready");
         } else {
-            this.mMediaPlayer.setVolume(vol, vol);
+            this.mVolume = vol;
+        this.mMediaPlayer.setVolume(vol, vol);
         }
     }
 
@@ -143,7 +158,22 @@ public class AdsAudioPlayerImpl implements RestorableAudioAdPlayer {
         this.mObservers.add(observer);
     }
 
+    @Override // com.google.ads.interactivemedia.v3.api.player.VolumeProvider
+    public int getVolume() {
+        return Math.round(this.mVolume * 100.0f);
+    }
+
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void stopAd(AdMediaInfo adMediaInfo) {
+        stopAd();
+    }
+
+    @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void release() {
+        this.mMediaPlayer.release();
+    }
+
+    @Override // com.google.android.music.ads.RestorableAudioAdPlayer
     public void stopAd() {
         logd("stopAd");
         this.mMediaPlayer.stop();
@@ -152,6 +182,10 @@ public class AdsAudioPlayerImpl implements RestorableAudioAdPlayer {
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void pauseAd(AdMediaInfo adMediaInfo) {
+        pauseAd();
+    }
+
     public void pauseAd() {
         logd("pauseAd");
         this.mMediaPlayer.pause();
@@ -159,7 +193,6 @@ public class AdsAudioPlayerImpl implements RestorableAudioAdPlayer {
         notifyEvent(NotifyEvent.PAUSE);
     }
 
-    @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
     public void resumeAd() {
         playAd();
     }
@@ -220,15 +253,15 @@ public class AdsAudioPlayerImpl implements RestorableAudioAdPlayer {
         for (VideoAdPlayer.VideoAdPlayerCallback videoAdPlayerCallback : this.mAdCallbacks) {
             int i = AnonymousClass4.$SwitchMap$com$google$android$music$ads$AdsAudioPlayerImpl$NotifyEvent[event.ordinal()];
             if (i == 1) {
-                videoAdPlayerCallback.onPlay();
+                videoAdPlayerCallback.onPlay(this.mCurrentAdMediaInfo);
             } else if (i == 2) {
-                videoAdPlayerCallback.onPause();
+                videoAdPlayerCallback.onPause(this.mCurrentAdMediaInfo);
             } else if (i == 3) {
-                videoAdPlayerCallback.onResume();
+                videoAdPlayerCallback.onResume(this.mCurrentAdMediaInfo);
             } else if (i == 4) {
-                videoAdPlayerCallback.onError();
+                videoAdPlayerCallback.onError(this.mCurrentAdMediaInfo);
             } else if (i == 5) {
-                videoAdPlayerCallback.onEnded();
+                videoAdPlayerCallback.onEnded(this.mCurrentAdMediaInfo);
             } else {
                 throw new UnsupportedOperationException();
             }

@@ -65,7 +65,7 @@ class MapFieldSchemaLite implements MapFieldSchema {
         if (mapFieldLite.isEmpty()) {
             return 0;
         }
-        for (Map.Entry<K, V> entry : mapFieldLite.entrySet()) {
+        for (Map.Entry<K, V> entry : (java.util.Set<Map.Entry<K, V>>) mapFieldLite.entrySet()) {
             i += mapEntryLite.computeMessageSize(fieldNumber, entry.getKey(), entry.getValue());
         }
         return i;

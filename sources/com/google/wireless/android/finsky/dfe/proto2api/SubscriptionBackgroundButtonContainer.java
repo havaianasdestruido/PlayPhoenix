@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SubscriptionBackgroundButtonContainer extends GeneratedMessageLite<SubscriptionBackgroundButtonContainer, Builder> implements SubscriptionBackgroundButtonContainerOrBuilder {
+public final class SubscriptionBackgroundButtonContainer extends GeneratedMessageLite<SubscriptionBackgroundButtonContainer, SubscriptionBackgroundButtonContainer.Builder> implements SubscriptionBackgroundButtonContainerOrBuilder {
     private static final SubscriptionBackgroundButtonContainer DEFAULT_INSTANCE;
     private static volatile Parser<SubscriptionBackgroundButtonContainer> PARSER;
     private int bitField0_;

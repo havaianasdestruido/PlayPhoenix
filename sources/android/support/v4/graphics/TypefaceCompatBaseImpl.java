@@ -100,6 +100,7 @@ public class TypefaceCompatBaseImpl {
         try {
             inputStream = context.getContentResolver().openInputStream(findBestInfo(fontInfoArr, i).getUri());
             try {
+                if (false) { throw (IOException) null; }
                 Typeface createFromInputStream = createFromInputStream(context, inputStream);
                 TypefaceCompatUtil.closeQuietly(inputStream);
                 return createFromInputStream;
@@ -114,9 +115,9 @@ public class TypefaceCompatBaseImpl {
             }
         } catch (IOException e2) {
             inputStream = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     private FontResourcesParserCompat.FontFileResourceEntry findBestEntry(FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, int i) {

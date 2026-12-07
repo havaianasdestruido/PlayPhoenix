@@ -205,12 +205,12 @@ public class CreateMixActivity extends LifecycleLoggedFragmentActivity implement
         this.mIflRadio = getIntent().getIntExtra("mixType", -1) == MixDescriptor.Type.LUCKY_RADIO.ordinal();
         ((ImageView) findViewById(R.id.mix_image)).setImageResource(this.mIflRadio ? R.drawable.ic_dice_static : R.drawable.ic_radio_static);
         if (shouldFailFast()) {
-            MusicUtils.runAsync(new Runnable(this) { // from class: com.google.android.music.ui.playback.CreateMixActivity$$Lambda$0
+            MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.ui.playback.CreateMixActivity$$Lambda$0
                 private final CreateMixActivity arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = CreateMixActivity.this;
                 }
 
                 @Override // java.lang.Runnable

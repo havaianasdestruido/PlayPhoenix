@@ -45,15 +45,15 @@ public class zzgu extends zzgw {
                 return this.zzGz.zza(onClickListener, z);
             }
             try {
+                if (this.zzGw != null) {
+                    iObjectWrapper = this.zzGw.zzhq();
+                } else if (this.zzGx != null) {
+                    iObjectWrapper = this.zzGx.zzhq();
+                } else {
+                    iObjectWrapper = null;
+                }
             } catch (RemoteException e) {
                 zzpf.w("Failed to call getAdChoicesContent", e);
-            }
-            if (this.zzGw != null) {
-                iObjectWrapper = this.zzGw.zzhq();
-            } else {
-                if (this.zzGx != null) {
-                    iObjectWrapper = this.zzGx.zzhq();
-                }
                 iObjectWrapper = null;
             }
             if (iObjectWrapper != null) {
@@ -106,7 +106,7 @@ public class zzgu extends zzgw {
 
     @Override // com.google.android.gms.internal.zzgw, com.google.android.gms.internal.zzgv
     public void zzb(View view, Map<String, WeakReference<View>> map) {
-        com.google.android.gms.ads.internal.zzs zzsVar;
+        com.google.android.gms.ads.internal.zzs zzsVar = null;
         com.google.android.gms.common.internal.zzac.zzcU("recordImpression must be called on the main UI thread.");
         synchronized (this.zzrU) {
             zzq(true);

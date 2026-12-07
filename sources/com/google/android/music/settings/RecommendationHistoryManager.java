@@ -33,12 +33,10 @@ public class RecommendationHistoryManager {
         } catch (HttpResponseException e) {
             Log.e("RecomHistoryMngr", "API error deleting recommendations", e);
             notifyUiThread(context, listener, 3);
-        } catch (IOException e2) {
-            e = e2;
+        } catch (IOException e) {
             Log.e("RecomHistoryMngr", "Network error deleting recommendations", e);
             notifyUiThread(context, listener, 2);
-        } catch (InterruptedException e3) {
-            e = e3;
+        } catch (InterruptedException e) {
             Log.e("RecomHistoryMngr", "Network error deleting recommendations", e);
             notifyUiThread(context, listener, 2);
         }
@@ -46,7 +44,7 @@ public class RecommendationHistoryManager {
 
     private void notifyUiThread(Context context, final OnDeleteHistoryResult listener, final int status) {
         if (listener != null) {
-            MusicUtils.runOnUiThread(new Runnable(listener, status) { // from class: com.google.android.music.settings.RecommendationHistoryManager$$Lambda$0
+            MusicUtils.runOnUiThread(new Runnable() { // from class: com.google.android.music.settings.RecommendationHistoryManager$$Lambda$0
                 private final RecommendationHistoryManager.OnDeleteHistoryResult arg$1;
                 private final int arg$2;
 

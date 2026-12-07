@@ -96,7 +96,7 @@ public class FieldInfo {
     }
 
     public <T extends Enum<T>> T enumValue() {
-        return (T) Enum.valueOf(this.field.getDeclaringClass(), this.field.getName());
+        return (T) Enum.valueOf((Class) this.field.getDeclaringClass(), this.field.getName());
     }
 
     public static Object getFieldValue(Field field, Object obj) {

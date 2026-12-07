@@ -17,7 +17,7 @@ public final class SimpleParameter extends Parameter {
         FormatChar[] values;
         EnumMap enumMap = new EnumMap(FormatChar.class);
         for (FormatChar formatChar : FormatChar.values()) {
-            enumMap.put((EnumMap) formatChar, (FormatChar) createParameterArray(formatChar));
+            enumMap.put(formatChar, createParameterArray(formatChar));
         }
         DEFAULT_PARAMETERS = Collections.unmodifiableMap(enumMap);
     }

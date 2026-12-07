@@ -177,7 +177,7 @@ final class PrimesApiImpl implements PrimesApi {
         };
     }
 
-    static Runnable createInitTask(PrimesApiImpl primesApiImpl, final PrimesConfigurationsProvider configurationsProvider, final Supplier<PrimesFlags> flagsSupplier, final Supplier<SharedPreferences> sharedPreferencesSupplier, final Supplier<Shutdown> shutdownSupplier) {
+    static Runnable createInitTask(final PrimesApiImpl primesApiImpl, final PrimesConfigurationsProvider configurationsProvider, final Supplier<PrimesFlags> flagsSupplier, final Supplier<SharedPreferences> sharedPreferencesSupplier, final Supplier<Shutdown> shutdownSupplier) {
         final FirstActivityCreateListener firstActivityCreateListener = new FirstActivityCreateListener(AppLifecycleMonitor.getInstance(primesApiImpl.application));
         final FirstAppToBackgroundListener firstAppToBackgroundListener = new FirstAppToBackgroundListener(AppLifecycleMonitor.getInstance(primesApiImpl.application), primesApiImpl.executorServiceSupplier);
         return oneOffRunnable(new Runnable() { // from class: com.google.android.libraries.performance.primes.PrimesApiImpl.3
@@ -186,13 +186,13 @@ final class PrimesApiImpl implements PrimesApi {
                 try {
                     try {
                         PrimesLog.w("Primes", "background initialization", new Object[0]);
-                        PrimesApiImpl.initializeInBackground(PrimesApiImpl.this, configurationsProvider, flagsSupplier, sharedPreferencesSupplier, shutdownSupplier, firstActivityCreateListener, firstAppToBackgroundListener);
+                        PrimesApiImpl.initializeInBackground(primesApiImpl, configurationsProvider, flagsSupplier, sharedPreferencesSupplier, shutdownSupplier, firstActivityCreateListener, firstAppToBackgroundListener);
                     } catch (RuntimeException e) {
                         PrimesLog.w("Primes", "Primes failed to initialize in the background", e, new Object[0]);
-                        PrimesApiImpl.this.shutdown();
+                        primesApiImpl.shutdown();
                     }
                 } finally {
-                    PrimesApiImpl.this.initializationDoneSignal.countDown();
+                    primesApiImpl.initializationDoneSignal.countDown();
                 }
             }
         });

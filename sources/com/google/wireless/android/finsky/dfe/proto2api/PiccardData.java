@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PiccardData extends GeneratedMessageLite<PiccardData, Builder> implements PiccardDataOrBuilder {
+public final class PiccardData extends GeneratedMessageLite<PiccardData, PiccardData.Builder> implements PiccardDataOrBuilder {
     private static final PiccardData DEFAULT_INSTANCE;
     private static volatile Parser<PiccardData> PARSER;
 

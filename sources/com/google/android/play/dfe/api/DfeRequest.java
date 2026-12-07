@@ -245,8 +245,7 @@ public class DfeRequest<T extends MessageNano> extends Request<PlayResponse.Play
                         }
                         throw th;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     gZIPInputStream = null;
                 }
             } else {
@@ -266,6 +265,7 @@ public class DfeRequest<T extends MessageNano> extends Request<PlayResponse.Play
             PlayCommonLog.w("IOException while manually unzipping request.", new Object[0]);
             return null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private PlayResponse.PlayResponseWrapper parseWrapperAndVerifyFromBytes(NetworkResponse response, String signatureResponse) throws InvalidProtocolBufferNanoException, DfeResponseVerifier.DfeResponseVerifierException {
@@ -362,8 +362,8 @@ public class DfeRequest<T extends MessageNano> extends Request<PlayResponse.Play
             if (parsedResponseFromWrapper != null) {
                 if (this.mAllowMultipleResponses || !this.mResponseDelivered) {
                     Response.Listener<T> listener = this.mListener;
-                    if (listener != 0) {
-                        listener.onResponse(parsedResponseFromWrapper);
+                    if (listener != null) {
+                        ((Response.Listener) listener).onResponse(parsedResponseFromWrapper);
                     }
                     this.mResponseDelivered = true;
                     return;

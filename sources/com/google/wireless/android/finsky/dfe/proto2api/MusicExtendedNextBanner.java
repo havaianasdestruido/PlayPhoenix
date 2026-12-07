@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MusicExtendedNextBanner extends GeneratedMessageLite<MusicExtendedNextBanner, Builder> implements MusicExtendedNextBannerOrBuilder {
+public final class MusicExtendedNextBanner extends GeneratedMessageLite<MusicExtendedNextBanner, MusicExtendedNextBanner.Builder> implements MusicExtendedNextBannerOrBuilder {
     private static final MusicExtendedNextBanner DEFAULT_INSTANCE;
     private static volatile Parser<MusicExtendedNextBanner> PARSER;
 

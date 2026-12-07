@@ -44,9 +44,9 @@ public class QueryCall {
 
     /* loaded from: classes.dex */
     public static class zza extends zzbex<Response, zzbfy> {
-        private final zzb zzcqn;
+        private final QueryCall.zzb zzcqn;
 
-        public zza(zzb zzbVar, GoogleApiClient googleApiClient) {
+        public zza(QueryCall.zzb zzbVar, GoogleApiClient googleApiClient) {
             super(SearchIndex.QUERIES_API, googleApiClient);
             this.zzcqn = zzbVar;
         }
@@ -60,7 +60,7 @@ public class QueryCall {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzen */
-        public Response zzb(Status status) {
+        public Response zzbCreateFailed(Status status) {
             Response response = new Response();
             response.status = status;
             return response;

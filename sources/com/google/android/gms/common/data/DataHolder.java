@@ -90,7 +90,7 @@ public final class DataHolder extends com.google.android.gms.common.internal.saf
     }
 
     private static CursorWindow[] zza(Builder builder, int i) {
-        long j;
+        long j = 0L;
         if (builder.zzaPL.length == 0) {
             return new CursorWindow[0];
         }

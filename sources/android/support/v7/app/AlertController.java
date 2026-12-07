@@ -345,7 +345,7 @@ public class AlertController {
         setupButtons(resolvePanel3);
         setupTitle(resolvePanel);
         boolean z = (viewGroup == null || viewGroup.getVisibility() == 8) ? false : true;
-        boolean z2 = (resolvePanel == null || resolvePanel.getVisibility() == 8) ? 0 : 1;
+        boolean z2 = !(resolvePanel == null || resolvePanel.getVisibility() == 8);
         boolean z3 = (resolvePanel3 == null || resolvePanel3.getVisibility() == 8) ? false : true;
         if (!z3 && resolvePanel2 != null && (findViewById2 = resolvePanel2.findViewById(R.id.textSpacerNoButtons)) != null) {
             findViewById2.setVisibility(0);
@@ -375,7 +375,7 @@ public class AlertController {
                 view2 = this.mScrollView;
             }
             if (view2 != null) {
-                setScrollIndicators(resolvePanel2, view2, z2 | (z3 ? 2 : 0), 3);
+                setScrollIndicators(resolvePanel2, view2, (z2 ? 1 : 0) | (z3 ? 2 : 0), 3);
             }
         }
         ListView listView2 = this.mListView;
@@ -390,7 +390,7 @@ public class AlertController {
     }
 
     private void setScrollIndicators(ViewGroup viewGroup, View view, int i, int i2) {
-        final View findViewById = this.mWindow.findViewById(R.id.scrollIndicatorUp);
+        View findViewById = this.mWindow.findViewById(R.id.scrollIndicatorUp);
         View findViewById2 = this.mWindow.findViewById(R.id.scrollIndicatorDown);
         if (Build.VERSION.SDK_INT >= 23) {
             ViewCompat.setScrollIndicators(view, i, i2);
@@ -403,7 +403,7 @@ public class AlertController {
             }
             return;
         }
-        final View view2 = null;
+        View view2 = null;
         if (findViewById != null && (i & 1) == 0) {
             viewGroup.removeView(findViewById);
             findViewById = null;
@@ -414,17 +414,19 @@ public class AlertController {
             view2 = findViewById2;
         }
         if (findViewById != null || view2 != null) {
+            final View finalUp = findViewById;
+            final View finalDown = view2;
             if (this.mMessage != null) {
                 this.mScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() { // from class: android.support.v7.app.AlertController.2
                     @Override // android.support.v4.widget.NestedScrollView.OnScrollChangeListener
                     public void onScrollChange(NestedScrollView nestedScrollView, int i3, int i4, int i5, int i6) {
-                        AlertController.manageScrollIndicators(nestedScrollView, findViewById, view2);
+                        AlertController.manageScrollIndicators(nestedScrollView, finalUp, finalDown);
                     }
                 });
                 this.mScrollView.post(new Runnable() { // from class: android.support.v7.app.AlertController.3
                     @Override // java.lang.Runnable
                     public void run() {
-                        AlertController.manageScrollIndicators(AlertController.this.mScrollView, findViewById, view2);
+                        AlertController.manageScrollIndicators(AlertController.this.mScrollView, finalUp, finalDown);
                     }
                 });
                 return;
@@ -438,13 +440,13 @@ public class AlertController {
 
                     @Override // android.widget.AbsListView.OnScrollListener
                     public void onScroll(AbsListView absListView, int i3, int i4, int i5) {
-                        AlertController.manageScrollIndicators(absListView, findViewById, view2);
+                        AlertController.manageScrollIndicators(absListView, finalUp, finalDown);
                     }
                 });
                 this.mListView.post(new Runnable() { // from class: android.support.v7.app.AlertController.5
                     @Override // java.lang.Runnable
                     public void run() {
-                        AlertController.manageScrollIndicators(AlertController.this.mListView, findViewById, view2);
+                        AlertController.manageScrollIndicators(AlertController.this.mListView, finalUp, finalDown);
                     }
                 });
                 return;

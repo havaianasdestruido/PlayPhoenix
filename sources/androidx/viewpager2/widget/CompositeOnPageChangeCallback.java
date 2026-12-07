@@ -7,7 +7,7 @@ import java.util.List;
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
 public final class CompositeOnPageChangeCallback extends ViewPager2.OnPageChangeCallback {
-    private final List<ViewPager2.OnPageChangeCallback> mCallbacks;
+    private List<ViewPager2.OnPageChangeCallback> mCallbacks;
 
     @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
     public void onPageScrolled(int i, float f, int i2) {

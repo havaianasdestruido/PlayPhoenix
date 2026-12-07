@@ -13,12 +13,12 @@ public final class SharedPreferencesLoader implements FlagLoader {
     private static final Map<String, SharedPreferencesLoader> loadersByName = new ArrayMap();
     private volatile Map<String, ?> cachedFlags;
     private final SharedPreferences sharedPreferences;
-    private final SharedPreferences.OnSharedPreferenceChangeListener changeListener = new SharedPreferences.OnSharedPreferenceChangeListener(this) { // from class: com.google.android.libraries.phenotype.client.SharedPreferencesLoader$$Lambda$0
+    private final SharedPreferences.OnSharedPreferenceChangeListener changeListener = new SharedPreferences.OnSharedPreferenceChangeListener() { // from class: com.google.android.libraries.phenotype.client.SharedPreferencesLoader$$Lambda$0
         private final SharedPreferencesLoader arg$1;
 
         /* JADX INFO: Access modifiers changed from: package-private */
         {
-            this.arg$1 = this;
+            this.arg$1 = SharedPreferencesLoader.this;
         }
 
         @Override // android.content.SharedPreferences.OnSharedPreferenceChangeListener

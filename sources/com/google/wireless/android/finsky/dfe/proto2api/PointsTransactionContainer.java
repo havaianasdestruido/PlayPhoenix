@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PointsTransactionContainer extends GeneratedMessageLite<PointsTransactionContainer, Builder> implements PointsTransactionContainerOrBuilder {
+public final class PointsTransactionContainer extends GeneratedMessageLite<PointsTransactionContainer, PointsTransactionContainer.Builder> implements PointsTransactionContainerOrBuilder {
     private static final PointsTransactionContainer DEFAULT_INSTANCE;
     private static volatile Parser<PointsTransactionContainer> PARSER;
 

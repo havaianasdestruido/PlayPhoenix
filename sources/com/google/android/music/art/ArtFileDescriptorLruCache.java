@@ -70,7 +70,7 @@ public class ArtFileDescriptorLruCache {
                 }
                 IOUtils.safeClose(oldValue.pfd);
             }
-            super.entryRemoved(evicted, (boolean) key, oldValue, newValue);
+            super.entryRemoved(evicted, key, oldValue, newValue);
         }
     }
 

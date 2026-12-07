@@ -646,15 +646,12 @@ public class OldMusicFile50 extends Syncable {
                     }
                     query = null;
                     sQLiteStatement2 = sQLiteStatement;
-                } catch (Throwable th2) {
-                    th = th2;
-                    sQLiteStatement2 = query;
-                    IOUtils.safeClose(sQLiteStatement2);
+                } catch (Throwable th) {
+                    IOUtils.safeClose(query);
                     IOUtils.safeClose(sQLiteStatement);
                     throw th;
                 }
-            } catch (Throwable th3) {
-                th = th3;
+            } catch (Throwable th) {
                 sQLiteStatement = null;
             }
         }

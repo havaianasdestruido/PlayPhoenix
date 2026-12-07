@@ -6,7 +6,7 @@ import com.google.wireless.android.finsky.dfe.assist.actions.proto2api.Action;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class AssistCardIcon extends GeneratedMessageLite<AssistCardIcon, Builder> implements AssistCardIconOrBuilder {
+public final class AssistCardIcon extends GeneratedMessageLite<AssistCardIcon, AssistCardIcon.Builder> implements AssistCardIconOrBuilder {
     private static final AssistCardIcon DEFAULT_INSTANCE;
     private static volatile Parser<AssistCardIcon> PARSER;
     private int bitField0_;

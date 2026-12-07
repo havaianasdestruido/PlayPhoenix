@@ -36,19 +36,17 @@ public class ClientSyncStateHelpers {
     public static Account get(DatabaseWrapper db, int accountHash) throws ProviderException {
         ColumnIndexableCursor query = db.query("_sync_state", new String[]{"data", "account_name", "account_type"}, (String) null, (String[]) null, (String) null, (String) null, (String) null);
         if (query != null) {
-            do {
-                try {
-                    try {
-                        if (query.moveToNext()) {
-                        }
-                    } catch (InvalidProtocolBufferNanoException e) {
-                        throw new ProviderException(e);
+            try {
+                while (query.moveToNext()) {
+                    if (MusicMetadataSyncState.ClientSyncState.parseFrom(query.getBlob(0)).getRemoteAccount() == accountHash) {
+                        return new Account(query.getString(1), query.getString(2));
                     }
-                } finally {
-                    IOUtils.safeClose(query);
                 }
-            } while (MusicMetadataSyncState.ClientSyncState.parseFrom(query.getBlob(0)).getRemoteAccount() != accountHash);
-            return new Account(query.getString(1), query.getString(2));
+            } catch (InvalidProtocolBufferNanoException e) {
+                throw new ProviderException(e);
+            } finally {
+                IOUtils.safeClose(query);
+            }
         }
         StringBuilder sb = new StringBuilder(52);
         sb.append("Sync state for account hash ");

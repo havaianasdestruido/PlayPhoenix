@@ -146,7 +146,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
             zzwxVar.zzaGM = null;
             zza(zzwxVar, i);
             if (zzwxVar.zzaxo != null) {
-                this.mHandler.post(new Runnable(this) { // from class: com.google.android.gms.internal.zzwx.zzb.1
+                this.mHandler.post(new Runnable() { // from class: com.google.android.gms.internal.zzwx.zzb.1
                     @Override // java.lang.Runnable
                     public void run() {
                         zzwxVar.zzaxo.onApplicationDisconnected(i);
@@ -162,7 +162,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
                 return;
             }
             zzwx.zzaxG.zzb("Receive (type=text, ns=%s) %s", str, str2);
-            this.mHandler.post(new Runnable(this) { // from class: com.google.android.gms.internal.zzwx.zzb.4
+            this.mHandler.post(new Runnable() { // from class: com.google.android.gms.internal.zzwx.zzb.4
                 @Override // java.lang.Runnable
                 public void run() {
                     Cast.MessageReceivedCallback messageReceivedCallback;
@@ -190,7 +190,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
             zzwxVar.zzaGE = str;
             synchronized (zzwx.zzaGR) {
                 if (zzwxVar.zzaGP != null) {
-                    zzwxVar.zzaGP.setResult(new zza(new Status(0), applicationMetadata, str, str2, z));
+                    zzwxVar.zzaGP.setResult(new zzwx.zza(new Status(0), applicationMetadata, str, str2, z));
                     zzwxVar.zzaGP = null;
                 }
             }
@@ -217,7 +217,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
                 return;
             }
             zzwx.zzaxG.zzb("onApplicationStatusChanged", new Object[0]);
-            this.mHandler.post(new Runnable(this) { // from class: com.google.android.gms.internal.zzwx.zzb.3
+            this.mHandler.post(new Runnable() { // from class: com.google.android.gms.internal.zzwx.zzb.3
                 @Override // java.lang.Runnable
                 public void run() {
                     zzwxVar.zza(zzwsVar);
@@ -232,7 +232,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
                 return;
             }
             zzwx.zzaxG.zzb("onDeviceStatusChanged", new Object[0]);
-            this.mHandler.post(new Runnable(this) { // from class: com.google.android.gms.internal.zzwx.zzb.2
+            this.mHandler.post(new Runnable() { // from class: com.google.android.gms.internal.zzwx.zzb.2
                 @Override // java.lang.Runnable
                 public void run() {
                     zzwxVar.zza(zzwzVar);
@@ -265,7 +265,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
             }
             synchronized (zzwx.zzaGR) {
                 if (zzwxVar.zzaGP != null) {
-                    zzwxVar.zzaGP.setResult(new zza(new Status(i)));
+                    zzwxVar.zzaGP.setResult(new zzwx.zza(new Status(i)));
                     zzwxVar.zzaGP = null;
                 }
             }

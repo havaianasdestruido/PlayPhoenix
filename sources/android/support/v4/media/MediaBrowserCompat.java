@@ -352,7 +352,7 @@ public final class MediaBrowserCompat {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
     public static class MediaBrowserImplBase implements MediaBrowserImpl, MediaBrowserServiceCallbackImpl {
-        final ConnectionCallback mCallback;
+        ConnectionCallback mCallback = null;
         Messenger mCallbacksMessenger;
         final Context mContext;
         private Bundle mExtras;
@@ -962,8 +962,13 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class ItemReceiver extends ResultReceiver {
-        private final ItemCallback mCallback;
-        private final String mMediaId;
+        ItemReceiver() {
+
+            super((android.os.Parcel) null);
+
+        }
+        private ItemCallback mCallback;
+        private String mMediaId;
 
         @Override // android.support.v4.os.ResultReceiver
         protected void onReceiveResult(int i, Bundle bundle) {
@@ -985,9 +990,14 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class SearchResultReceiver extends ResultReceiver {
-        private final SearchCallback mCallback;
-        private final Bundle mExtras;
-        private final String mQuery;
+        SearchResultReceiver() {
+
+            super((android.os.Parcel) null);
+
+        }
+        private SearchCallback mCallback;
+        private Bundle mExtras;
+        private String mQuery;
 
         @Override // android.support.v4.os.ResultReceiver
         protected void onReceiveResult(int i, Bundle bundle) {
@@ -1013,9 +1023,14 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class CustomActionResultReceiver extends ResultReceiver {
-        private final String mAction;
-        private final CustomActionCallback mCallback;
-        private final Bundle mExtras;
+        CustomActionResultReceiver() {
+
+            super((android.os.Parcel) null);
+
+        }
+        private String mAction;
+        private CustomActionCallback mCallback;
+        private Bundle mExtras;
 
         @Override // android.support.v4.os.ResultReceiver
         protected void onReceiveResult(int i, Bundle bundle) {

@@ -30,6 +30,10 @@ import java.util.List;
 
 /* loaded from: classes.dex */
 public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedBehavior {
+    public BottomAppBar(android.content.Context c) {
+        super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
+    }
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_BottomAppBar;
     private int animatingModeChangeCounter;
     private ArrayList<AnimationListener> animationListeners;
@@ -553,12 +557,12 @@ public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedB
                 child.setCutoutState();
             }
             parent.onLayoutChild(child, layoutDirection);
-            return super.onLayoutChild(parent, (CoordinatorLayout) child, layoutDirection);
+            return super.onLayoutChild(parent, child, layoutDirection);
         }
 
         @Override // com.google.android.material.behavior.HideBottomViewOnScrollBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
         public boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, BottomAppBar child, View directTargetChild, View target, int axes, int type) {
-            return child.getHideOnScroll() && super.onStartNestedScroll(coordinatorLayout, (CoordinatorLayout) child, directTargetChild, target, axes, type);
+            return child.getHideOnScroll() && super.onStartNestedScroll(coordinatorLayout, child, directTargetChild, target, axes, type);
         }
     }
 

@@ -76,6 +76,7 @@ public class zzga {
         }
         FileOutputStream fileOutputStream = null;
         try {
+            if (false) { throw (IOException) null; }
         } catch (IOException e) {
             zzpf.w("CsiReporter: Cannot close file: sdk_csi_data.txt.", e);
         }
@@ -86,8 +87,7 @@ public class zzga {
                     fileOutputStream2.write(str.getBytes());
                     fileOutputStream2.write(10);
                     fileOutputStream2.close();
-                } catch (IOException e2) {
-                    e = e2;
+                } catch (IOException e) {
                     fileOutputStream = fileOutputStream2;
                     zzpf.w("CsiReporter: Cannot write to file: sdk_csi_data.txt.", e);
                     if (fileOutputStream != null) {
@@ -105,11 +105,9 @@ public class zzga {
                     }
                     throw th;
                 }
-            } catch (IOException e4) {
-                e = e4;
+            } catch (IOException e) {
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

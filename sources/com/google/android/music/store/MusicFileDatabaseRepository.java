@@ -208,10 +208,10 @@ public class MusicFileDatabaseRepository {
             sb2.append("Requested music file is not found. Id: ");
             sb2.append(localMusicId);
             throw new FileNotFoundException(sb2.toString());
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     public int updateRatingBySongId(long songId, int rating, long timestampMicrosec) {

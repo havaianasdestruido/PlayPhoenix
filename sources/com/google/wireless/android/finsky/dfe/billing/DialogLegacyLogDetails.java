@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class DialogLegacyLogDetails extends GeneratedMessageLite<DialogLegacyLogDetails, Builder> implements DialogLegacyLogDetailsOrBuilder {
+public final class DialogLegacyLogDetails extends GeneratedMessageLite<DialogLegacyLogDetails, DialogLegacyLogDetails.Builder> implements DialogLegacyLogDetailsOrBuilder {
     private static final DialogLegacyLogDetails DEFAULT_INSTANCE;
     private static volatile Parser<DialogLegacyLogDetails> PARSER;
     private int bitField0_;

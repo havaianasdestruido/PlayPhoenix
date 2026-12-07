@@ -325,7 +325,7 @@ public class MediaSessionCompat {
     }
 
     static PlaybackStateCompat getStateWithUpdatedPosition(PlaybackStateCompat playbackStateCompat, MediaMetadataCompat mediaMetadataCompat) {
-        long lastPositionUpdateTime;
+        long lastPositionUpdateTime = 0L;
         long j;
         if (playbackStateCompat != null) {
             long j2 = -1;
@@ -333,7 +333,7 @@ public class MediaSessionCompat {
                 if (playbackStateCompat.getState() == 3 || playbackStateCompat.getState() == 4 || playbackStateCompat.getState() == 5) {
                     if (playbackStateCompat.getLastPositionUpdateTime() > 0) {
                         long elapsedRealtime = SystemClock.elapsedRealtime();
-                        long playbackSpeed = (playbackStateCompat.getPlaybackSpeed() * ((float) (elapsedRealtime - lastPositionUpdateTime))) + playbackStateCompat.getPosition();
+                        long playbackSpeed = (long) (playbackStateCompat.getPlaybackSpeed() * ((float) (elapsedRealtime - lastPositionUpdateTime))) + playbackStateCompat.getPosition();
                         if (mediaMetadataCompat != null && mediaMetadataCompat.containsKey("android.media.metadata.DURATION")) {
                             j2 = mediaMetadataCompat.getLong("android.media.metadata.DURATION");
                         }
@@ -519,11 +519,11 @@ public class MediaSessionCompat {
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 MediaSessionImpl mediaSessionImpl;
-                if (message.what != 1 || (mediaSessionImpl = Callback.this.mSessionImpl.get()) == null) {
+                if (message.what != 1 || (mediaSessionImpl = MediaSessionCompat.Callback.this.mSessionImpl.get()) == null) {
                     return;
                 }
                 mediaSessionImpl.setCurrentControllerInfo((MediaSessionManager.RemoteUserInfo) message.obj);
-                Callback.this.handleMediaPlayPauseKeySingleTapIfPending();
+                MediaSessionCompat.Callback.this.handleMediaPlayPauseKeySingleTapIfPending();
                 mediaSessionImpl.setCurrentControllerInfo(null);
             }
         }
@@ -1955,7 +1955,7 @@ public class MediaSessionCompat {
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 QueueItem queueItem;
-                Callback callback = MediaSessionImplBase.this.mCallback;
+                MediaSessionCompat.Callback callback = MediaSessionImplBase.this.mCallback;
                 if (callback == null) {
                     return;
                 }
@@ -2082,7 +2082,7 @@ public class MediaSessionCompat {
                 }
             }
 
-            private void onMediaButtonEvent(KeyEvent keyEvent, Callback callback) {
+            private void onMediaButtonEvent(KeyEvent keyEvent, MediaSessionCompat.Callback callback) {
                 if (keyEvent == null || keyEvent.getAction() != 0) {
                     return;
                 }
@@ -2180,7 +2180,7 @@ public class MediaSessionCompat {
                     if (lastPositionUpdateTime > 0) {
                         j = elapsedRealtime - lastPositionUpdateTime;
                         if (playbackSpeed > 0.0f && playbackSpeed != 1.0f) {
-                            j = ((float) j) * playbackSpeed;
+                            j = (long) (((float) j) * playbackSpeed);
                         }
                     }
                     position += j;

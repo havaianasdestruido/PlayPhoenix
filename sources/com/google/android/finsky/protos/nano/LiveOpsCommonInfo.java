@@ -248,7 +248,7 @@ public final class LiveOpsCommonInfo extends ExtendableMessageNano<LiveOpsCommon
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.eventTypeIcon;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2.toBuilder().mergeFrom(image).build();
                     }
                     this.eventTypeIcon = image;
                     break;
@@ -264,7 +264,7 @@ public final class LiveOpsCommonInfo extends ExtendableMessageNano<LiveOpsCommon
                     Timestamp timestamp = (Timestamp) input.readMessageLite(Timestamp.parser());
                     Timestamp timestamp2 = this.eventStartTime;
                     if (timestamp2 != null) {
-                        timestamp = timestamp2.toBuilder().mergeFrom((Timestamp.Builder) timestamp).build();
+                        timestamp = timestamp2.toBuilder().mergeFrom(timestamp).build();
                     }
                     this.eventStartTime = timestamp;
                     break;
@@ -272,7 +272,7 @@ public final class LiveOpsCommonInfo extends ExtendableMessageNano<LiveOpsCommon
                     Timestamp timestamp3 = (Timestamp) input.readMessageLite(Timestamp.parser());
                     Timestamp timestamp4 = this.eventEndTime;
                     if (timestamp4 != null) {
-                        timestamp3 = timestamp4.toBuilder().mergeFrom((Timestamp.Builder) timestamp3).build();
+                        timestamp3 = timestamp4.toBuilder().mergeFrom(timestamp3).build();
                     }
                     this.eventEndTime = timestamp3;
                     break;

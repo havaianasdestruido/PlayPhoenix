@@ -56,7 +56,7 @@ public final class IntObjectMap<E> {
             this.size = 0;
             for (int i2 = 0; i2 < length; i2++) {
                 if (objArr[i2] != null && objArr[i2] != DELETED) {
-                    putIfAbsent(iArr[i2], objArr[i2]);
+                    putIfAbsent(iArr[i2], (E) objArr[i2]);
                 }
             }
             Preconditions.checkState(i == this.size);

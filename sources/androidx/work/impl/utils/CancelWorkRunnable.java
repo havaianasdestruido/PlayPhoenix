@@ -62,15 +62,15 @@ public abstract class CancelWorkRunnable implements Runnable {
         return new CancelWorkRunnable() { // from class: androidx.work.impl.utils.CancelWorkRunnable.2
             @Override // androidx.work.impl.utils.CancelWorkRunnable
             void runInternal() {
-                WorkDatabase workDatabase = WorkManagerImpl.this.getWorkDatabase();
+                WorkDatabase workDatabase = workManagerImpl.getWorkDatabase();
                 workDatabase.beginTransaction();
                 try {
                     for (String str2 : workDatabase.workSpecDao().getUnfinishedWorkWithTag(str)) {
-                        cancel(WorkManagerImpl.this, str2);
+                        cancel(workManagerImpl, str2);
                     }
                     workDatabase.setTransactionSuccessful();
                     workDatabase.endTransaction();
-                    reschedulePendingWorkers(WorkManagerImpl.this);
+                    reschedulePendingWorkers(workManagerImpl);
                 } catch (Throwable th) {
                     workDatabase.endTransaction();
                     throw th;
@@ -83,16 +83,16 @@ public abstract class CancelWorkRunnable implements Runnable {
         return new CancelWorkRunnable() { // from class: androidx.work.impl.utils.CancelWorkRunnable.3
             @Override // androidx.work.impl.utils.CancelWorkRunnable
             void runInternal() {
-                WorkDatabase workDatabase = WorkManagerImpl.this.getWorkDatabase();
+                WorkDatabase workDatabase = workManagerImpl.getWorkDatabase();
                 workDatabase.beginTransaction();
                 try {
                     for (String str2 : workDatabase.workSpecDao().getUnfinishedWorkWithName(str)) {
-                        cancel(WorkManagerImpl.this, str2);
+                        cancel(workManagerImpl, str2);
                     }
                     workDatabase.setTransactionSuccessful();
                     workDatabase.endTransaction();
                     if (z) {
-                        reschedulePendingWorkers(WorkManagerImpl.this);
+                        reschedulePendingWorkers(workManagerImpl);
                     }
                 } catch (Throwable th) {
                     workDatabase.endTransaction();

@@ -105,6 +105,7 @@ public class KeepOnDelegatedContentProvider extends BaseDelegatedContentProvider
                 KeepOnItem byItem = this.mKeepOnTableHelper.getByItem(beginRead, item);
                 bool = true;
                 try {
+                    if (false) { throw (DataNotFoundException) null; }
                     valueOf = Float.valueOf(((float) byItem.getDownloadedSongCount()) / ((float) byItem.getSongCount()));
                 } catch (DataNotFoundException e) {
                 }

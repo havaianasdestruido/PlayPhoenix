@@ -65,7 +65,7 @@ public class zzaek extends zzaem.zza {
             zzcf.zzd("ContextManagerPendingResult", "Unexpected callback to onStateResult");
             return;
         }
-        zzbVar.setResult(new CurrentContextResult(this) { // from class: com.google.android.gms.internal.zzaek.3
+        zzbVar.setResult(new CurrentContextResult() { // from class: com.google.android.gms.internal.zzaek.3
             private final ContextDataBuffer zzaXR;
 
             {
@@ -93,7 +93,7 @@ public class zzaek extends zzaem.zza {
             zzcf.zzd("ContextManagerPendingResult", "Unexpected callback to onReadResult.");
             return;
         }
-        zzbVar.setResult(new ReadResult(this) { // from class: com.google.android.gms.internal.zzaek.1
+        zzbVar.setResult(new ReadResult() { // from class: com.google.android.gms.internal.zzaek.1
             private final ContextDataBuffer zzaXR;
 
             {
@@ -116,7 +116,7 @@ public class zzaek extends zzaem.zza {
             zzcf.zzd("ContextManagerPendingResult", "Unexpected callback to onFenceEvaluateResult");
             return;
         }
-        zzbVar.setResult(new FenceEvaluateResult(this) { // from class: com.google.android.gms.internal.zzaek.6
+        zzbVar.setResult(new FenceEvaluateResult() { // from class: com.google.android.gms.internal.zzaek.6
             @Override // com.google.android.gms.common.api.Result
             public Status getStatus() {
                 return status;
@@ -133,7 +133,7 @@ public class zzaek extends zzaem.zza {
             zzcf.zzd("ContextManagerPendingResult", "Unexpected callback to onFenceQueryResult");
             return;
         }
-        zzbVar.setResult(new FenceQueryResult(this) { // from class: com.google.android.gms.internal.zzaek.5
+        zzbVar.setResult(new FenceQueryResult() { // from class: com.google.android.gms.internal.zzaek.5
             @Override // com.google.android.gms.awareness.fence.FenceQueryResult
             public FenceStateMap getFenceStateMap() {
                 return zzadgVar;
@@ -155,7 +155,7 @@ public class zzaek extends zzaem.zza {
             zzcf.zzd("ContextManagerPendingResult", "Unexpected callback to onWriteBatchResult");
             return;
         }
-        zzbVar.setResult(new zzafd(this) { // from class: com.google.android.gms.internal.zzaek.2
+        zzbVar.setResult(new zzafd() { // from class: com.google.android.gms.internal.zzaek.2
             @Override // com.google.android.gms.common.api.Result
             public Status getStatus() {
                 return status;
@@ -172,7 +172,7 @@ public class zzaek extends zzaem.zza {
             zzcf.zzd("ContextManagerPendingResult", "Unexpected callback to onSnapshotResult");
             return;
         }
-        zzbVar.setResult(new zzur(this) { // from class: com.google.android.gms.internal.zzaek.4
+        zzbVar.setResult(new zzur() { // from class: com.google.android.gms.internal.zzaek.4
             @Override // com.google.android.gms.common.api.Result
             public Status getStatus() {
                 return status;

@@ -251,7 +251,7 @@ public final class PromotionCampaignHeader extends ExtendableMessageNano<Promoti
                 AppSpecificCampaignInfo appSpecificCampaignInfo = (AppSpecificCampaignInfo) input.readMessageLite(AppSpecificCampaignInfo.parser());
                 AppSpecificCampaignInfo appSpecificCampaignInfo2 = this.appSpecificCampaignInfo;
                 if (appSpecificCampaignInfo2 != null) {
-                    appSpecificCampaignInfo = appSpecificCampaignInfo2.toBuilder().mergeFrom((AppSpecificCampaignInfo.Builder) appSpecificCampaignInfo).build();
+                    appSpecificCampaignInfo = appSpecificCampaignInfo2.toBuilder().mergeFrom(appSpecificCampaignInfo).build();
                 }
                 this.appSpecificCampaignInfo = appSpecificCampaignInfo;
             }

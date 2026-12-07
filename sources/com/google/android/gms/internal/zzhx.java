@@ -51,10 +51,11 @@ public final class zzhx {
         public void zza(zzqr zzqrVar, Map<String, String> map) {
             JSONObject jSONObject;
             String str;
-            String optString;
-            Intent intent;
+            String optString = null;
+            Intent intent = null;
             PackageManager packageManager = zzqrVar.getContext().getPackageManager();
             try {
+                if (false) { throw (JSONException) null; }
             } catch (JSONException e) {
                 jSONObject = new JSONObject();
             }
@@ -91,14 +92,12 @@ public final class zzhx {
                                 intent.setComponent(new ComponentName(split[0], split[1]));
                             }
                         }
-                    } catch (JSONException e2) {
-                        e = e2;
+                    } catch (JSONException e) {
                         str = "Error parsing the intent data.";
                     }
                     try {
                         jSONObject2.put(optString, packageManager.resolveActivity(intent, 65536) != null);
-                    } catch (JSONException e3) {
-                        e = e3;
+                    } catch (JSONException e) {
                         str = "Error constructing openable urls response.";
                         zzpf.e(str, e);
                     }

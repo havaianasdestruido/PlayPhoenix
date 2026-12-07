@@ -114,7 +114,7 @@ public class Json {
         while (true) {
             JsonToken nextToken = parser.nextToken();
             if (nextToken != JsonToken.END_ARRAY) {
-                destinationCollection.add((Object) parseValue(parser, nextToken, null, destinationItemClass, destinationCollection, customizeParser));
+                ((Collection) destinationCollection).add(parseValue(parser, nextToken, null, destinationItemClass, destinationCollection, customizeParser));
             } else {
                 return;
             }
@@ -190,10 +190,10 @@ public class Json {
                     if (customizeParser != null && field != null) {
                         obj = customizeParser.newInstanceForArray(destination, field);
                     }
-                    if (obj == 0) {
+                    if (obj == null) {
                         obj = ClassInfo.newCollectionInstance(fieldClass);
                     }
-                    parseArray(parser, obj, ClassInfo.getCollectionParameter(field), customizeParser);
+                    parseArray(parser, (Collection) obj, ClassInfo.getCollectionParameter(field), customizeParser);
                     return obj;
                 }
                 String valueOf = String.valueOf(fieldClass);

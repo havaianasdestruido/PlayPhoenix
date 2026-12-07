@@ -152,7 +152,7 @@ public final class NotificationCenterMessageActionParams extends ExtendableMessa
                 SetSubscriptionInstrumentActionParams setSubscriptionInstrumentActionParams = (SetSubscriptionInstrumentActionParams) input.readMessageLite(SetSubscriptionInstrumentActionParams.parser());
                 SetSubscriptionInstrumentActionParams setSubscriptionInstrumentActionParams2 = this.setSubscriptionInstrumentActionParams;
                 if (setSubscriptionInstrumentActionParams2 != null) {
-                    setSubscriptionInstrumentActionParams = setSubscriptionInstrumentActionParams2.toBuilder().mergeFrom((SetSubscriptionInstrumentActionParams.Builder) setSubscriptionInstrumentActionParams).build();
+                    setSubscriptionInstrumentActionParams = setSubscriptionInstrumentActionParams2.toBuilder().mergeFrom(setSubscriptionInstrumentActionParams).build();
                 }
                 this.setSubscriptionInstrumentActionParams = setSubscriptionInstrumentActionParams;
                 this.oneof_action_params_ = 1;
@@ -164,7 +164,7 @@ public final class NotificationCenterMessageActionParams extends ExtendableMessa
                 LinkActionParams linkActionParams = (LinkActionParams) input.readMessageLite(LinkActionParams.parser());
                 LinkActionParams linkActionParams2 = this.linkActionParams;
                 if (linkActionParams2 != null) {
-                    linkActionParams = linkActionParams2.toBuilder().mergeFrom((LinkActionParams.Builder) linkActionParams).build();
+                    linkActionParams = linkActionParams2.toBuilder().mergeFrom(linkActionParams).build();
                 }
                 this.linkActionParams = linkActionParams;
                 this.oneof_action_params_ = 2;

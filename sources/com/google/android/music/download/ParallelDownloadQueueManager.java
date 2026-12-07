@@ -41,7 +41,7 @@ public abstract class ParallelDownloadQueueManager<RequestType extends DownloadR
         this.mExecutor = new InternalExecutor(coreThreads, maxThreads, 10L, TimeUnit.SECONDS, new PriorityBlockingQueue(10, new Comparator<Runnable>() { // from class: com.google.android.music.download.ParallelDownloadQueueManager.1
             @Override // java.util.Comparator
             public int compare(Runnable lhs, Runnable rhs) {
-                return ParallelDownloadQueueManager.this.mComparator.compare(((InternalFutureTask) lhs).getRunnable(), ((InternalFutureTask) rhs).getRunnable());
+                return ((Comparator) ParallelDownloadQueueManager.this.mComparator).compare(((InternalFutureTask) lhs).getRunnable(), ((InternalFutureTask) rhs).getRunnable());
             }
         }), new ThreadFactoryBuilder().setNameFormat("ParallelDownloadQueueManager worker thread: %d").build(), new ThreadPoolExecutor.AbortPolicy());
     }
@@ -65,7 +65,7 @@ public abstract class ParallelDownloadQueueManager<RequestType extends DownloadR
 
     @Override // com.google.android.music.download.DownloadQueueManager
     public void removeRequest(DownloadRequest request) {
-        this.mExecutor.cancel(request);
+        this.mExecutor.cancel((RequestType) request);
     }
 
     /* loaded from: classes.dex */

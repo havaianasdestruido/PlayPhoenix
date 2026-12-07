@@ -53,7 +53,7 @@ public final class MediaRouteProviderDescriptor {
             int size = this.mRoutes.size();
             ArrayList<? extends Parcelable> arrayList = new ArrayList<>(size);
             for (int i = 0; i < size; i++) {
-                arrayList.add(this.mRoutes.get(i).asBundle());
+                ((ArrayList) arrayList).add(this.mRoutes.get(i).asBundle());
             }
             this.mBundle.putParcelableArrayList("routes", arrayList);
         }

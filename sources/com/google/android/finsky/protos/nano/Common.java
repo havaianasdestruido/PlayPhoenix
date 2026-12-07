@@ -9,7 +9,6 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
@@ -32,11 +31,11 @@ public abstract class Common {
         private long fullPriceMicros_;
         private boolean giftable_;
         private long lastRecurringPriceChangeTimestampMsec_;
-        public Common.LicenseTerms licenseTerms;
+        public com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms;
         private Integer licensedOfferType_;
         public long micros;
         private String offerId_;
-        public Common.OfferPayment[] offerPayment;
+        public com.google.wireless.android.finsky.proto2api.Common.OfferPayment[] offerPayment;
         private Integer offerType_;
         private int onSaleDateDisplayTimeZoneOffsetMsec_;
         private long onSaleDate_;
@@ -44,12 +43,12 @@ public abstract class Common {
         private boolean preorder_;
         public String[] promotionLabel;
         private boolean readyToDeliver_;
-        public Common.RentalTerms rentalTerms;
+        public com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms;
         private boolean repeatLastPayment_;
-        public Common.SubscriptionContentTerms subscriptionContentTerms;
-        public Common.SubscriptionTerms subscriptionTerms;
+        public com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms;
+        public com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms;
         private boolean temporarilyFree_;
-        public Common.VoucherOfferTerms voucherTerms;
+        public com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherTerms;
 
         public static Offer[] emptyArray() {
             if (_emptyArray == null) {
@@ -68,7 +67,7 @@ public abstract class Common {
 
         public Offer clear() {
             this.bitField0_ = 0;
-            this.offerPayment = new Common.OfferPayment[0];
+            this.offerPayment = new com.google.wireless.android.finsky.proto2api.Common.OfferPayment[0];
             this.repeatLastPayment_ = false;
             this.micros = 0L;
             this.currencyCode = "";
@@ -81,8 +80,8 @@ public abstract class Common {
             this.convertedPrice = emptyArray();
             this.checkoutFlowRequired_ = false;
             this.temporarilyFree_ = false;
-            this.offerType_ = Common.OfferType.Id.PURCHASE == null ? null : Integer.valueOf(Common.OfferType.Id.PURCHASE.getNumber());
-            this.licensedOfferType_ = Common.OfferType.Id.PURCHASE == null ? null : Integer.valueOf(Common.OfferType.Id.PURCHASE.getNumber());
+            this.offerType_ = com.google.wireless.android.finsky.proto2api.Common.OfferType.Id.PURCHASE == null ? null : Integer.valueOf(com.google.wireless.android.finsky.proto2api.Common.OfferType.Id.PURCHASE.getNumber());
+            this.licensedOfferType_ = com.google.wireless.android.finsky.proto2api.Common.OfferType.Id.PURCHASE == null ? null : Integer.valueOf(com.google.wireless.android.finsky.proto2api.Common.OfferType.Id.PURCHASE.getNumber());
             this.licenseTerms = null;
             this.rentalTerms = null;
             this.subscriptionTerms = null;
@@ -128,7 +127,7 @@ public abstract class Common {
                             int i5 = i4 & 128;
                             int i6 = offer.bitField0_;
                             if (i5 == (i6 & 128) && this.checkoutFlowRequired_ == offer.checkoutFlowRequired_ && (i4 & 256) == (i6 & 256) && this.temporarilyFree_ == offer.temporarilyFree_ && (i4 & NotificationCompat.FLAG_GROUP_SUMMARY) == (i6 & NotificationCompat.FLAG_GROUP_SUMMARY) && this.offerType_ == offer.offerType_ && (i4 & 1024) == (i6 & 1024) && this.licensedOfferType_ == offer.licensedOfferType_) {
-                                Common.LicenseTerms licenseTerms = this.licenseTerms;
+                                com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms = this.licenseTerms;
                                 if (licenseTerms == null) {
                                     if (offer.licenseTerms != null) {
                                         return false;
@@ -136,7 +135,7 @@ public abstract class Common {
                                 } else if (!licenseTerms.equals(offer.licenseTerms)) {
                                     return false;
                                 }
-                                Common.RentalTerms rentalTerms = this.rentalTerms;
+                                com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms = this.rentalTerms;
                                 if (rentalTerms == null) {
                                     if (offer.rentalTerms != null) {
                                         return false;
@@ -144,7 +143,7 @@ public abstract class Common {
                                 } else if (!rentalTerms.equals(offer.rentalTerms)) {
                                     return false;
                                 }
-                                Common.SubscriptionTerms subscriptionTerms = this.subscriptionTerms;
+                                com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms = this.subscriptionTerms;
                                 if (subscriptionTerms == null) {
                                     if (offer.subscriptionTerms != null) {
                                         return false;
@@ -152,7 +151,7 @@ public abstract class Common {
                                 } else if (!subscriptionTerms.equals(offer.subscriptionTerms)) {
                                     return false;
                                 }
-                                Common.SubscriptionContentTerms subscriptionContentTerms = this.subscriptionContentTerms;
+                                com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms = this.subscriptionContentTerms;
                                 if (subscriptionContentTerms == null) {
                                     if (offer.subscriptionContentTerms != null) {
                                         return false;
@@ -160,7 +159,7 @@ public abstract class Common {
                                 } else if (!subscriptionContentTerms.equals(offer.subscriptionContentTerms)) {
                                     return false;
                                 }
-                                Common.VoucherOfferTerms voucherOfferTerms = this.voucherTerms;
+                                com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherOfferTerms = this.voucherTerms;
                                 if (voucherOfferTerms == null) {
                                     if (offer.voucherTerms != null) {
                                         return false;
@@ -214,15 +213,15 @@ public abstract class Common {
             if (num2 != null) {
                 hashCode3 = (hashCode3 * 31) + num2.intValue();
             }
-            Common.LicenseTerms licenseTerms = this.licenseTerms;
+            com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms = this.licenseTerms;
             int hashCode4 = (hashCode3 * 31) + (licenseTerms == null ? 0 : licenseTerms.hashCode());
-            Common.RentalTerms rentalTerms = this.rentalTerms;
+            com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms = this.rentalTerms;
             int hashCode5 = (hashCode4 * 31) + (rentalTerms == null ? 0 : rentalTerms.hashCode());
-            Common.SubscriptionTerms subscriptionTerms = this.subscriptionTerms;
+            com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms = this.subscriptionTerms;
             int hashCode6 = (hashCode5 * 31) + (subscriptionTerms == null ? 0 : subscriptionTerms.hashCode());
-            Common.SubscriptionContentTerms subscriptionContentTerms = this.subscriptionContentTerms;
+            com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms = this.subscriptionContentTerms;
             int hashCode7 = (hashCode6 * 31) + (subscriptionContentTerms == null ? 0 : subscriptionContentTerms.hashCode());
-            Common.VoucherOfferTerms voucherOfferTerms = this.voucherTerms;
+            com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherOfferTerms = this.voucherTerms;
             int hashCode8 = ((hashCode7 * 31) + (voucherOfferTerms == null ? 0 : voucherOfferTerms.hashCode())) * 31;
             int i4 = this.preorder_ ? 1231 : 1237;
             long j3 = this.preorderFulfillmentDisplayDate_;
@@ -275,7 +274,7 @@ public abstract class Common {
             if ((this.bitField0_ & NotificationCompat.FLAG_GROUP_SUMMARY) != 0 && (num2 = this.offerType_) != null) {
                 output.writeInt32(8, num2.intValue());
             }
-            Common.RentalTerms rentalTerms = this.rentalTerms;
+            com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms = this.rentalTerms;
             if (rentalTerms != null) {
                 output.writeMessageLite(9, rentalTerms);
             }
@@ -297,7 +296,7 @@ public abstract class Common {
                     i3++;
                 }
             }
-            Common.SubscriptionTerms subscriptionTerms = this.subscriptionTerms;
+            com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms = this.subscriptionTerms;
             if (subscriptionTerms != null) {
                 output.writeMessageLite(12, subscriptionTerms);
             }
@@ -316,7 +315,7 @@ public abstract class Common {
             if ((this.bitField0_ & 1024) != 0 && (num = this.licensedOfferType_) != null) {
                 output.writeInt32(17, num.intValue());
             }
-            Common.SubscriptionContentTerms subscriptionContentTerms = this.subscriptionContentTerms;
+            com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms = this.subscriptionContentTerms;
             if (subscriptionContentTerms != null) {
                 output.writeMessageLite(18, subscriptionContentTerms);
             }
@@ -326,25 +325,25 @@ public abstract class Common {
             if ((this.bitField0_ & 4096) != 0) {
                 output.writeInt64(20, this.preorderFulfillmentDisplayDate_);
             }
-            Common.LicenseTerms licenseTerms = this.licenseTerms;
+            com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms = this.licenseTerms;
             if (licenseTerms != null) {
                 output.writeMessageLite(21, licenseTerms);
             }
             if ((this.bitField0_ & 256) != 0) {
                 output.writeBool(22, this.temporarilyFree_);
             }
-            Common.VoucherOfferTerms voucherOfferTerms = this.voucherTerms;
+            com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherOfferTerms = this.voucherTerms;
             if (voucherOfferTerms != null) {
                 output.writeMessageLite(23, voucherOfferTerms);
             }
-            Common.OfferPayment[] offerPaymentArr = this.offerPayment;
+            com.google.wireless.android.finsky.proto2api.Common.OfferPayment[] offerPaymentArr = this.offerPayment;
             if (offerPaymentArr != null && offerPaymentArr.length > 0) {
                 while (true) {
-                    Common.OfferPayment[] offerPaymentArr2 = this.offerPayment;
+                    com.google.wireless.android.finsky.proto2api.Common.OfferPayment[] offerPaymentArr2 = this.offerPayment;
                     if (i >= offerPaymentArr2.length) {
                         break;
                     }
-                    Common.OfferPayment offerPayment = offerPaymentArr2[i];
+                    com.google.wireless.android.finsky.proto2api.Common.OfferPayment offerPayment = offerPaymentArr2[i];
                     if (offerPayment != null) {
                         output.writeMessageLite(24, offerPayment);
                     }
@@ -414,7 +413,7 @@ public abstract class Common {
             if ((this.bitField0_ & NotificationCompat.FLAG_GROUP_SUMMARY) != 0 && (num2 = this.offerType_) != null) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(8, num2.intValue());
             }
-            Common.RentalTerms rentalTerms = this.rentalTerms;
+            com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms = this.rentalTerms;
             if (rentalTerms != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(9, rentalTerms);
             }
@@ -440,7 +439,7 @@ public abstract class Common {
                 }
                 computeSerializedSize = computeSerializedSize + i5 + (i6 * 1);
             }
-            Common.SubscriptionTerms subscriptionTerms = this.subscriptionTerms;
+            com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms = this.subscriptionTerms;
             if (subscriptionTerms != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(12, subscriptionTerms);
             }
@@ -459,7 +458,7 @@ public abstract class Common {
             if ((this.bitField0_ & 1024) != 0 && (num = this.licensedOfferType_) != null) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(17, num.intValue());
             }
-            Common.SubscriptionContentTerms subscriptionContentTerms = this.subscriptionContentTerms;
+            com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms = this.subscriptionContentTerms;
             if (subscriptionContentTerms != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(18, subscriptionContentTerms);
             }
@@ -469,25 +468,25 @@ public abstract class Common {
             if ((this.bitField0_ & 4096) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeInt64Size(20, this.preorderFulfillmentDisplayDate_);
             }
-            Common.LicenseTerms licenseTerms = this.licenseTerms;
+            com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms = this.licenseTerms;
             if (licenseTerms != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(21, licenseTerms);
             }
             if ((this.bitField0_ & 256) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeBoolSize(22, this.temporarilyFree_);
             }
-            Common.VoucherOfferTerms voucherOfferTerms = this.voucherTerms;
+            com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherOfferTerms = this.voucherTerms;
             if (voucherOfferTerms != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(23, voucherOfferTerms);
             }
-            Common.OfferPayment[] offerPaymentArr = this.offerPayment;
+            com.google.wireless.android.finsky.proto2api.Common.OfferPayment[] offerPaymentArr = this.offerPayment;
             if (offerPaymentArr != null && offerPaymentArr.length > 0) {
                 while (true) {
-                    Common.OfferPayment[] offerPaymentArr2 = this.offerPayment;
+                    com.google.wireless.android.finsky.proto2api.Common.OfferPayment[] offerPaymentArr2 = this.offerPayment;
                     if (i >= offerPaymentArr2.length) {
                         break;
                     }
-                    Common.OfferPayment offerPayment = offerPaymentArr2[i];
+                    com.google.wireless.android.finsky.proto2api.Common.OfferPayment offerPayment = offerPaymentArr2[i];
                     if (offerPayment != null) {
                         computeSerializedSize += CodedOutputStream.computeMessageSize(24, offerPayment);
                     }
@@ -597,10 +596,10 @@ public abstract class Common {
                                 continue;
                         }
                     case 74:
-                        Common.RentalTerms rentalTerms = (Common.RentalTerms) input.readMessageLite(Common.RentalTerms.parser());
-                        Common.RentalTerms rentalTerms2 = this.rentalTerms;
+                        com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms = (com.google.wireless.android.finsky.proto2api.Common.RentalTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.RentalTerms.parser());
+                        com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms2 = this.rentalTerms;
                         if (rentalTerms2 != null) {
-                            rentalTerms = rentalTerms2.toBuilder().mergeFrom((Common.RentalTerms.Builder) rentalTerms).build();
+                            rentalTerms = rentalTerms2.toBuilder().mergeFrom(rentalTerms).build();
                         }
                         this.rentalTerms = rentalTerms;
                         break;
@@ -626,10 +625,10 @@ public abstract class Common {
                         this.promotionLabel = strArr2;
                         break;
                     case 98:
-                        Common.SubscriptionTerms subscriptionTerms = (Common.SubscriptionTerms) input.readMessageLite(Common.SubscriptionTerms.parser());
-                        Common.SubscriptionTerms subscriptionTerms2 = this.subscriptionTerms;
+                        com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.parser());
+                        com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms2 = this.subscriptionTerms;
                         if (subscriptionTerms2 != null) {
-                            subscriptionTerms = (Common.SubscriptionTerms) ((Common.SubscriptionTerms.Builder) ((Common.SubscriptionTerms.Builder) subscriptionTerms2.toBuilder()).mergeFrom((Common.SubscriptionTerms.Builder) subscriptionTerms)).build();
+                            subscriptionTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) subscriptionTerms2.toBuilder()).mergeFrom(subscriptionTerms)).build();
                         }
                         this.subscriptionTerms = subscriptionTerms;
                         break;
@@ -680,10 +679,10 @@ public abstract class Common {
                                 continue;
                         }
                     case 146:
-                        Common.SubscriptionContentTerms subscriptionContentTerms = (Common.SubscriptionContentTerms) input.readMessageLite(Common.SubscriptionContentTerms.parser());
-                        Common.SubscriptionContentTerms subscriptionContentTerms2 = this.subscriptionContentTerms;
+                        com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms.parser());
+                        com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms2 = this.subscriptionContentTerms;
                         if (subscriptionContentTerms2 != null) {
-                            subscriptionContentTerms = subscriptionContentTerms2.toBuilder().mergeFrom((Common.SubscriptionContentTerms.Builder) subscriptionContentTerms).build();
+                            subscriptionContentTerms = subscriptionContentTerms2.toBuilder().mergeFrom(subscriptionContentTerms).build();
                         }
                         this.subscriptionContentTerms = subscriptionContentTerms;
                         break;
@@ -696,10 +695,10 @@ public abstract class Common {
                         this.bitField0_ |= 4096;
                         break;
                     case 170:
-                        Common.LicenseTerms licenseTerms = (Common.LicenseTerms) input.readMessageLite(Common.LicenseTerms.parser());
-                        Common.LicenseTerms licenseTerms2 = this.licenseTerms;
+                        com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms = (com.google.wireless.android.finsky.proto2api.Common.LicenseTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.LicenseTerms.parser());
+                        com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms2 = this.licenseTerms;
                         if (licenseTerms2 != null) {
-                            licenseTerms = licenseTerms2.toBuilder().mergeFrom((Common.LicenseTerms.Builder) licenseTerms).build();
+                            licenseTerms = licenseTerms2.toBuilder().mergeFrom(licenseTerms).build();
                         }
                         this.licenseTerms = licenseTerms;
                         break;
@@ -708,29 +707,29 @@ public abstract class Common {
                         this.bitField0_ |= 256;
                         break;
                     case 186:
-                        Common.VoucherOfferTerms voucherOfferTerms = (Common.VoucherOfferTerms) input.readMessageLite(Common.VoucherOfferTerms.parser());
-                        Common.VoucherOfferTerms voucherOfferTerms2 = this.voucherTerms;
+                        com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherOfferTerms = (com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms.parser());
+                        com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherOfferTerms2 = this.voucherTerms;
                         if (voucherOfferTerms2 != null) {
-                            voucherOfferTerms = voucherOfferTerms2.toBuilder().mergeFrom((Common.VoucherOfferTerms.Builder) voucherOfferTerms).build();
+                            voucherOfferTerms = voucherOfferTerms2.toBuilder().mergeFrom(voucherOfferTerms).build();
                         }
                         this.voucherTerms = voucherOfferTerms;
                         break;
                     case 194:
                         int repeatedFieldArrayLength3 = WireFormatNano.getRepeatedFieldArrayLength(input, 194);
-                        Common.OfferPayment[] offerPaymentArr = this.offerPayment;
+                        com.google.wireless.android.finsky.proto2api.Common.OfferPayment[] offerPaymentArr = this.offerPayment;
                         int length3 = offerPaymentArr == null ? 0 : offerPaymentArr.length;
                         int i3 = repeatedFieldArrayLength3 + length3;
-                        Common.OfferPayment[] offerPaymentArr2 = new Common.OfferPayment[i3];
+                        com.google.wireless.android.finsky.proto2api.Common.OfferPayment[] offerPaymentArr2 = new com.google.wireless.android.finsky.proto2api.Common.OfferPayment[i3];
                         if (length3 != 0) {
                             System.arraycopy(this.offerPayment, 0, offerPaymentArr2, 0, length3);
                         }
-                        Parser<Common.OfferPayment> parser = Common.OfferPayment.parser();
+                        Parser<com.google.wireless.android.finsky.proto2api.Common.OfferPayment> parser = com.google.wireless.android.finsky.proto2api.Common.OfferPayment.parser();
                         while (length3 < i3 - 1) {
-                            offerPaymentArr2[length3] = (Common.OfferPayment) input.readMessageLite(parser);
+                            offerPaymentArr2[length3] = (com.google.wireless.android.finsky.proto2api.Common.OfferPayment) input.readMessageLite(parser);
                             input.readTag();
                             length3++;
                         }
-                        offerPaymentArr2[length3] = (Common.OfferPayment) input.readMessageLite(parser);
+                        offerPaymentArr2[length3] = (com.google.wireless.android.finsky.proto2api.Common.OfferPayment) input.readMessageLite(parser);
                         this.offerPayment = offerPaymentArr2;
                         break;
                     case 200:

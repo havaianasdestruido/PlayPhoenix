@@ -91,7 +91,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
         }
         E next = elements.next();
         if (!elements.hasNext()) {
-            return of((Object) next);
+            return of(next);
         }
         return new Builder().add((Builder) next).addAll((Iterator) elements).build();
     }
@@ -107,7 +107,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
         Preconditions.checkNotNull(comparator);
         Object[] array = Iterables.toArray(elements);
         ObjectArrays.checkElementsNotNull(array);
-        Arrays.sort(array, comparator);
+        Arrays.sort(array, (Comparator) comparator);
         return asImmutableList(array);
     }
 
@@ -388,17 +388,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
 
     /* loaded from: classes2.dex */
     public static final class Builder<E> extends ImmutableCollection.ArrayBasedBuilder<E> {
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.ArrayBasedBuilder add(Object element) {
-            return add((Builder<E>) element);
-        }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.Builder add(Object element) {
-            return add((Builder<E>) element);
-        }
 
         public Builder() {
             this(4);
@@ -410,7 +400,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
 
         @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
         public Builder<E> add(E element) {
-            super.add((Builder<E>) element);
+            super.add(element);
             return this;
         }
 

@@ -61,7 +61,7 @@ final class MessageSetSchema<T> implements Schema<T> {
 
     @Override // com.google.protobuf.Schema
     public void writeTo(T message, Writer writer) throws IOException {
-        Iterator<Map.Entry<?, Object>> it = this.extensionSchema.getExtensions(message).iterator();
+        Iterator<Map.Entry<?, Object>> it = (Iterator) this.extensionSchema.getExtensions(message).iterator();
         while (it.hasNext()) {
             Map.Entry<?, Object> next = it.next();
             FieldSet.FieldDescriptorLite fieldDescriptorLite = (FieldSet.FieldDescriptorLite) next.getKey();

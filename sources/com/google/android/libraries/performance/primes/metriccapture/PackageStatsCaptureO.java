@@ -39,13 +39,11 @@ final class PackageStatsCaptureO {
                     }
                 }
                 return packageStats;
-            } catch (RuntimeException e2) {
-                e = e2;
+            } catch (RuntimeException e) {
                 PrimesLog.w("PackageStatsO", "StorageStatsManager is not available", e, new Object[0]);
                 return null;
             }
-        } catch (Error e3) {
-            e = e3;
+        } catch (Error e) {
             PrimesLog.w("PackageStatsO", "StorageStatsManager is not available", e, new Object[0]);
             return null;
         }

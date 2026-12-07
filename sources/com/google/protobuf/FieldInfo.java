@@ -5,19 +5,19 @@ import java.lang.reflect.Field;
 
 /* loaded from: classes2.dex */
 final class FieldInfo implements Comparable<FieldInfo> {
-    private final Field cachedSizeField;
-    private final boolean enforceUtf8;
-    private final Internal.EnumVerifier enumVerifier;
-    private final Field field;
-    private final int fieldNumber;
-    private final Object mapDefaultEntry;
-    private final Class<?> messageClass;
-    private final OneofInfo oneof;
-    private final Class<?> oneofStoredType;
-    private final Field presenceField;
-    private final int presenceMask;
-    private final boolean required;
-    private final FieldType type;
+    private Field cachedSizeField;
+    private boolean enforceUtf8;
+    private Internal.EnumVerifier enumVerifier;
+    private Field field;
+    private int fieldNumber;
+    private Object mapDefaultEntry;
+    private Class<?> messageClass;
+    private OneofInfo oneof;
+    private Class<?> oneofStoredType;
+    private Field presenceField;
+    private int presenceMask;
+    private boolean required;
+    private FieldType type;
 
     public int getFieldNumber() {
         return this.fieldNumber;

@@ -20,7 +20,7 @@ public abstract class ViewProvider {
         }
 
         @Override // com.google.android.libraries.bind.data.ViewProvider
-        protected void onBindView(View view, int position) {
+        public void onBindView(View view, int position) {
             view.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
         }
     };
@@ -31,7 +31,7 @@ public abstract class ViewProvider {
         }
 
         @Override // com.google.android.libraries.bind.data.ViewProvider
-        protected void onBindView(View view, int position) {
+        public void onBindView(View view, int position) {
             if (view instanceof TextView) {
                 ((TextView) view).setText("Error! (replace me)");
             }

@@ -261,7 +261,7 @@ public class AppNavigation {
         Futures.addCallback(listeningDecorator.submit((Callable) new Callable<String>() { // from class: com.google.android.music.ui.navigation.AppNavigation.1
             @Override // java.util.concurrent.Callable
             public String call() throws Exception {
-                SongList songList2 = SongList.this;
+                SongList songList2 = songList;
                 if (songList2 instanceof NautilusAlbumSongList) {
                     return ((NautilusAlbumSongList) songList2).getAlbumArtist(context);
                 }
@@ -271,15 +271,15 @@ public class AppNavigation {
             @Override // com.google.common.util.concurrent.FutureCallback
             public void onSuccess(String result) {
                 if (!TextUtils.isEmpty(result)) {
-                    Document.this.setArtistName(result);
+                    albumDoc.setArtistName(result);
                 }
-                AppNavigation.shareAlbum(context, Document.this);
+                AppNavigation.shareAlbum(context, albumDoc);
             }
 
             @Override // com.google.common.util.concurrent.FutureCallback
             public void onFailure(Throwable t) {
                 Log.w("AppNavigation", "Problem fetching album artist", t);
-                AppNavigation.shareAlbum(context, Document.this);
+                AppNavigation.shareAlbum(context, albumDoc);
             }
         }, MoreExecutors.directExecutor());
     }

@@ -173,12 +173,12 @@ public class ArtMonitorImpl implements ArtMonitor {
             logv("Binding to ArtDownloadService.");
             this.mServiceConnectionFuture = SettableFuture.create();
             LoggableHandler loggableHandler = new LoggableHandler("ArtMonitorBinderThread");
-            loggableHandler.post(new Runnable(this) { // from class: com.google.android.music.download.artwork.ArtMonitorImpl$$Lambda$0
+            loggableHandler.post(new Runnable() { // from class: com.google.android.music.download.artwork.ArtMonitorImpl$$Lambda$0
                 private final ArtMonitorImpl arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = ArtMonitorImpl.this;
                 }
 
                 @Override // java.lang.Runnable
@@ -219,12 +219,12 @@ public class ArtMonitorImpl implements ArtMonitor {
 
     @Override // com.google.android.music.download.artwork.ArtMonitor
     public void stopMonitoring() {
-        AsyncWorkers.getBackendServiceWorker().postDelayed(new Runnable(this) { // from class: com.google.android.music.download.artwork.ArtMonitorImpl$$Lambda$1
+        AsyncWorkers.getBackendServiceWorker().postDelayed(new Runnable() { // from class: com.google.android.music.download.artwork.ArtMonitorImpl$$Lambda$1
             private final ArtMonitorImpl arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = ArtMonitorImpl.this;
             }
 
             @Override // java.lang.Runnable

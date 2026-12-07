@@ -123,13 +123,13 @@ public abstract class zzd<O extends Api.ApiOptions> {
 
     private <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T zza(int i, T t) {
         t.zzxu();
-        this.zzaKC.zza(this, i, t);
+        this.zzaKC.zza((zzd) this, i, (zzyr.zza) t);
         return t;
     }
 
     private <TResult, A extends Api.zzb> Task<TResult> zza(int i, zzaao<A, TResult> zzaaoVar) {
         TaskCompletionSource<TResult> taskCompletionSource = new TaskCompletionSource<>();
-        this.zzaKC.zza(this, i, zzaaoVar, taskCompletionSource, this.zzaKB);
+        this.zzaKC.zza((zzd) this, i, (zzaao) zzaaoVar, (TaskCompletionSource) taskCompletionSource, this.zzaKB);
         return taskCompletionSource.getTask();
     }
 
@@ -147,15 +147,15 @@ public abstract class zzd<O extends Api.ApiOptions> {
     }
 
     public <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T doBestEffortWrite(T t) {
-        return (T) zza(2, (int) t);
+        return (T) zza(2, t);
     }
 
     public <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T doRead(T t) {
-        return (T) zza(0, (int) t);
+        return (T) zza(0, t);
     }
 
     public <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T doWrite(T t) {
-        return (T) zza(1, (int) t);
+        return (T) zza(1, t);
     }
 
     public <TResult, A extends Api.zzb> Task<TResult> doWrite(zzaao<A, TResult> zzaaoVar) {

@@ -72,7 +72,7 @@ public class zzcv extends com.google.android.gms.common.internal.zzl<zzbw> {
     }
 
     private FutureTask<Boolean> zza(final ParcelFileDescriptor parcelFileDescriptor, final byte[] bArr) {
-        return new FutureTask<>(new Callable<Boolean>(this) { // from class: com.google.android.gms.wearable.internal.zzcv.1
+        return new FutureTask<>(new Callable<Boolean>() { // from class: com.google.android.gms.wearable.internal.zzcv.1
             @Override // java.util.concurrent.Callable
             /* renamed from: zzci */
             public Boolean call() {

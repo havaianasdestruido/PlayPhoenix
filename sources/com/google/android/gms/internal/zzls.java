@@ -177,7 +177,7 @@ public class zzls implements Callable<zzow> {
                 }
             };
             zzbVar.zzQH = zzhyVar;
-            this.zzGC.zza(new zzlr.zza(this) { // from class: com.google.android.gms.internal.zzls.4
+            this.zzGC.zza(new zzlr.zza() { // from class: com.google.android.gms.internal.zzls.4
                 @Override // com.google.android.gms.internal.zzlr.zza
                 public void zze(zzje zzjeVar) {
                     zzjeVar.zza("/nativeAdCustomClick", zzhyVar);
@@ -198,8 +198,8 @@ public class zzls implements Callable<zzow> {
                 zzhy zzhyVar = new zzhy() { // from class: com.google.android.gms.internal.zzls.1.1
                     @Override // com.google.android.gms.internal.zzhy
                     public void zza(zzqr zzqrVar, Map<String, String> map) {
-                        JSONObject jSONObject;
-                        boolean z;
+                        JSONObject jSONObject = null;
+                        boolean z = false;
                         try {
                             String str2 = map.get("success");
                             String str3 = map.get("failure");
@@ -218,7 +218,11 @@ public class zzls implements Callable<zzow> {
                             if (z) {
                                 JSONArray optJSONArray = jSONObject.optJSONArray("ads");
                                 if (optJSONArray != null && optJSONArray.length() > 0) {
-                                    zzqeVar.zzi(optJSONArray.getJSONObject(0));
+                                    try {
+                                        zzqeVar.zzi(optJSONArray.getJSONObject(0));
+                                    } catch (JSONException e) {
+                                        zzpf.e("Malformed native JSON response.", e);
+                                    }
                                     return;
                                 }
                                 zzls.this.zzY(3);
@@ -267,16 +271,13 @@ public class zzls implements Callable<zzow> {
             zzpf.w("InterruptedException occurred while waiting for video to load", e);
             Thread.currentThread().interrupt();
             return null;
-        } catch (CancellationException e2) {
-            e = e2;
+        } catch (CancellationException e) {
             zzpf.w("Exception occurred while waiting for video to load", e);
             return null;
-        } catch (ExecutionException e3) {
-            e = e3;
+        } catch (ExecutionException e) {
             zzpf.w("Exception occurred while waiting for video to load", e);
             return null;
-        } catch (TimeoutException e4) {
-            e = e4;
+        } catch (TimeoutException e) {
             zzpf.w("Exception occurred while waiting for video to load", e);
             return null;
         }
@@ -447,7 +448,7 @@ public class zzls implements Callable<zzow> {
         } else {
             arrayList.add(zza(optJSONObject, "image", false, false));
         }
-        return zzqg.zza(zzqg.zzo(arrayList), new zzqg.zza<List<zzgp>, zzgn>(this) { // from class: com.google.android.gms.internal.zzls.5
+        return zzqg.zza(zzqg.zzo(arrayList), new zzqg.zza<List<zzgp>, zzgn>() { // from class: com.google.android.gms.internal.zzls.5
             @Override // com.google.android.gms.internal.zzqg.zza
             /* renamed from: zzj */
             public zzgn apply(List<zzgp> list) {

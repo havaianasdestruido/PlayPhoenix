@@ -35,6 +35,7 @@ public class zzn extends zzd {
         FileOutputStream fileOutputStream = null;
         try {
             try {
+                if (false) { throw (FileNotFoundException) null; }
                 try {
                     zza("Storing clientId", str);
                     fileOutputStream = context.openFileOutput("gaClientId", 0);

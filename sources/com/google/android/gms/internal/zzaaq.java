@@ -16,19 +16,19 @@ import java.lang.ref.WeakReference;
 
 /* loaded from: classes.dex */
 public class zzaaq<R extends Result> extends TransformedResult<R> implements ResultCallback<R> {
-    private final WeakReference<GoogleApiClient> zzaAq;
-    private final Object zzaLL;
+    private WeakReference<GoogleApiClient> zzaAq;
+    private Object zzaLL;
     private ResultTransform<? super R, ? extends Result> zzaOU;
     private zzaaq<? extends Result> zzaOV;
     private volatile ResultCallbacks<? super R> zzaOW;
     private PendingResult<R> zzaOX;
     private Status zzaOY;
-    private final zza zzaOZ;
+    private zza zzaOZ;
     private boolean zzaPa;
 
     /* loaded from: classes.dex */
     private final class zza extends Handler {
-        final /* synthetic */ zzaaq zzaPc;
+        /* synthetic */ zzaaq zzaPc;
 
         @Override // android.os.Handler
         public void handleMessage(Message message) {
@@ -170,7 +170,7 @@ public class zzaaq<R extends Result> extends TransformedResult<R> implements Res
     /* JADX WARN: Multi-variable type inference failed */
     public void zza(PendingResult<?> pendingResult) {
         synchronized (this.zzaLL) {
-            this.zzaOX = pendingResult;
+            this.zzaOX = (PendingResult<R>) pendingResult;
             zzyP();
         }
     }

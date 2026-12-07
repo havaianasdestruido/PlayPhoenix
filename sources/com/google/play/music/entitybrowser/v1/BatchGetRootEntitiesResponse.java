@@ -6,7 +6,7 @@ import com.google.protobuf.Parser;
 import java.util.List;
 
 /* loaded from: classes2.dex */
-public final class BatchGetRootEntitiesResponse extends GeneratedMessageLite<BatchGetRootEntitiesResponse, Builder> implements BatchGetRootEntitiesResponseOrBuilder {
+public final class BatchGetRootEntitiesResponse extends GeneratedMessageLite<BatchGetRootEntitiesResponse, BatchGetRootEntitiesResponse.Builder> implements BatchGetRootEntitiesResponseOrBuilder {
     private static final BatchGetRootEntitiesResponse DEFAULT_INSTANCE;
     private static volatile Parser<BatchGetRootEntitiesResponse> PARSER;
     private Internal.ProtobufList<Entity> entities_ = emptyProtobufList();

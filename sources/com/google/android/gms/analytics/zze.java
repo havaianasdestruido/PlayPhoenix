@@ -71,7 +71,7 @@ public final class zze {
         if (cls.getSuperclass() != zzf.class) {
             throw new IllegalArgumentException();
         }
-        zzfVar.zzb(zzb(cls));
+        ((zzf) zzfVar).zzb(zzb((Class) cls));
     }
 
     public <T extends zzf> T zzb(Class<T> cls) {

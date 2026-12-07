@@ -176,7 +176,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<BindViewHolder> {
                 ((BindingViewGroup) view).setCardGroup(null);
             }
         }
-        super.onViewRecycled((RecyclerViewAdapter) holder);
+        super.onViewRecycled(holder);
     }
 
     @Override // android.support.v7.widget.RecyclerView.Adapter

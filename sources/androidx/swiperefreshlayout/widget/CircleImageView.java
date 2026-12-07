@@ -109,7 +109,7 @@ public class CircleImageView extends ImageView {
 
         @Override // android.graphics.drawable.shapes.OvalShape, android.graphics.drawable.shapes.RectShape, android.graphics.drawable.shapes.Shape
         public void draw(Canvas canvas, Paint paint) {
-            int width;
+            int width = 0;
             float width2 = this.mCircleImageView.getWidth() / 2;
             float height = this.mCircleImageView.getHeight() / 2;
             canvas.drawCircle(width2, height, width2, this.mShadowPaint);

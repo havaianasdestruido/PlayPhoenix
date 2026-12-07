@@ -58,12 +58,12 @@ public class TutorialLaunchActivity extends TutorialActivity implements SelectAc
         } else {
             this.mSplashDeadlineMillis = savedState.getLong("splashDeadline");
         }
-        performActionPastSplashDeadline(new Runnable(this) { // from class: com.google.android.music.ui.tutorial.TutorialLaunchActivity$$Lambda$0
+        performActionPastSplashDeadline(new Runnable() { // from class: com.google.android.music.ui.tutorial.TutorialLaunchActivity$$Lambda$0
             private final TutorialLaunchActivity arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = TutorialLaunchActivity.this;
             }
 
             @Override // java.lang.Runnable

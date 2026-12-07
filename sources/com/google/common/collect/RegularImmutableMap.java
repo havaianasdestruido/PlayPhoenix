@@ -417,11 +417,11 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
 
     @Override // com.google.common.collect.ImmutableMap
     ImmutableCollection<V> createValues() {
-        return new KeysOrValuesAsList(this.alternatingKeysAndValues, 1, this.size);
+        return (ImmutableCollection<V>) (ImmutableCollection) new KeysOrValuesAsList(this.alternatingKeysAndValues, 1, this.size);
     }
 
     @Override // com.google.common.collect.ImmutableMap
-    boolean isPartialView() {
+    public boolean isPartialView() {
         return false;
     }
 }

@@ -402,7 +402,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                     } else {
                         classLoader = context.getClassLoader();
                     }
-                    Class<? extends U> asSubclass = Class.forName(fullClassName, false, classLoader).asSubclass(LayoutManager.class);
+                    Class<? extends LayoutManager> asSubclass = Class.forName(fullClassName, false, classLoader).asSubclass(LayoutManager.class);
                     Object[] objArr = null;
                     try {
                         constructor = asSubclass.getConstructor(LAYOUT_MANAGER_CONSTRUCTOR_SIGNATURE);
@@ -3752,7 +3752,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                 }
                 ViewParent parent = recyclerView.getParent();
                 if (parent instanceof View) {
-                    recyclerView = (View) parent;
+                    recyclerView = (RecyclerView) parent;
                 } else {
                     recyclerView = null;
                 }
@@ -3956,6 +3956,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                 throw new IllegalArgumentException("Trying to recycle an ignored view holder. You should first call stopIgnoringView(view) before calling recycle." + RecyclerView.this.exceptionLabel());
             } else {
                 boolean doesTransientStatePreventRecycling = viewHolder.doesTransientStatePreventRecycling();
+                boolean r1 = false;
                 if ((RecyclerView.this.mAdapter != null && doesTransientStatePreventRecycling && RecyclerView.this.mAdapter.onFailedToRecycleView(viewHolder)) || viewHolder.isRecyclable()) {
                     if (this.mViewCacheMax > 0 && !viewHolder.hasAnyOfTheFlags(526)) {
                         int size = this.mCachedViews.size();
@@ -5106,7 +5107,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
         }
 
         public static int getChildMeasureSpec(int i, int i2, int i3, int i4, boolean z) {
-            int i5;
+            int i5 = 0;
             int i6 = i - i3;
             int i7 = 0;
             int max = Math.max(0, i6);

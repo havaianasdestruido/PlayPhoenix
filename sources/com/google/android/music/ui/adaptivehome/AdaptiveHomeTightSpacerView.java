@@ -37,7 +37,7 @@ public class AdaptiveHomeTightSpacerView extends RelativeLayout {
     }
 
     public void setShuffleClickHandler(final ShuffleClickHandler handler) {
-        this.mShuffleButton.setOnClickListener(new View.OnClickListener(this) { // from class: com.google.android.music.ui.adaptivehome.AdaptiveHomeTightSpacerView.1
+        this.mShuffleButton.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.music.ui.adaptivehome.AdaptiveHomeTightSpacerView.1
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
                 handler.onClick(v);

@@ -21,6 +21,10 @@ import com.google.android.material.shape.MaterialShapeUtils;
 
 /* loaded from: classes.dex */
 public class BottomNavigationView extends FrameLayout {
+    public BottomNavigationView(android.content.Context c) {
+        super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
+    }
     private static final int DEF_STYLE_RES = R.style.Widget_Design_BottomNavigationView;
     private ColorStateList itemRippleColor;
     private final MenuBuilder menu;

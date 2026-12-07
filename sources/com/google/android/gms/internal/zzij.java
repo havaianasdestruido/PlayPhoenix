@@ -36,10 +36,10 @@ public final class zzij implements zzhy {
     public void zza(zzqr zzqrVar, Map<String, String> map) {
         int i;
         int i2;
-        String concat;
+        String concat = null;
         String str;
         String valueOf;
-        String str2;
+        String str2 = null;
         String str3 = map.get("action");
         if (str3 == null) {
             str2 = "Action missing from video GMSG.";

@@ -71,9 +71,10 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         if (this.futures.isEmpty()) {
             handleAllCompleted();
         } else if (this.allMustSucceed) {
-            final int i = 0;
+            int i = 0;
             UnmodifiableIterator<? extends ListenableFuture<? extends InputT>> it = this.futures.iterator();
             while (it.hasNext()) {
+                final int index = i;
                 final ListenableFuture<? extends InputT> next = it.next();
                 next.addListener(new Runnable() { // from class: com.google.common.util.concurrent.AggregateFuture.1
                     @Override // java.lang.Runnable
@@ -83,7 +84,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
                                 AggregateFuture.this.futures = null;
                                 AggregateFuture.this.cancel(false);
                             } else {
-                                AggregateFuture.this.collectValueFromNonCancelledFuture(i, next);
+                                AggregateFuture.this.collectValueFromNonCancelledFuture(index, next);
                             }
                         } finally {
                             AggregateFuture.this.decrementCountAndMaybeComplete(null);

@@ -1115,7 +1115,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
     @Override // com.google.android.music.provider.LazyInitializedContentProvider
     protected Uri insertImpl(Uri uri, ContentValues values) {
         boolean isNautilusId;
-        Uri insert;
+        Uri insert = null;
         long createPlaylist;
         checkWritePermission();
         Optional<DelegatedContentProvider> delegatedContentProvider = getDelegatedContentProvider(uri);
@@ -1168,6 +1168,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                     insert = null;
                 } else {
                     try {
+                        if (false) { throw (FileNotFoundException) null; }
                         insert = MusicContent.Playlists.Members.getPlaylistItemUri(parseLong, appendPlaylistItem);
                     } catch (FileNotFoundException e) {
                         e = e;
@@ -1181,8 +1182,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                     }
                 }
                 j = appendPlaylistItem;
-            } catch (FileNotFoundException e2) {
-                e = e2;
+            } catch (FileNotFoundException e) {
             }
         } else if (match == 960) {
             String asString3 = values.getAsString("WearNodeId");
@@ -1300,13 +1300,13 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
             }
         } else if (match == 601) {
             boolean deletePlaylist = this.mStore.deletePlaylist(context, Long.parseLong(uri.getLastPathSegment()));
-            i = deletePlaylist;
+            i = deletePlaylist ? 1 : 0;
             if (z2) {
                 contentResolver.notifyChange(MusicContent.Playlists.RECENTS_URI, (ContentObserver) null, false);
-                i = deletePlaylist;
+                i = deletePlaylist ? 1 : 0;
             }
         } else if (match == 603) {
-            i = this.mStore.deletePlaylistItem(Long.parseLong(uri.getPathSegments().get(1)), Long.parseLong(uri.getPathSegments().get(3)));
+            i = this.mStore.deletePlaylistItem(Long.parseLong(uri.getPathSegments().get(1)), Long.parseLong(uri.getPathSegments().get(3))) ? 1 : 0;
         } else if (match == 962) {
             i = this.mStore.removeKeepOnWearOptOut(uri.getPathSegments().get(4), Long.parseLong(uri.getPathSegments().get(2)));
         } else if (match == 972) {
@@ -1317,13 +1317,13 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
             i = new RemoteSearchSuggestHandler(getContext(), this.mStore, this.mExecutor, uri.getLastPathSegment(), 0, null, 0, new CancellationSignal()).deleteSuggest();
         } else if (match == 1500) {
             z = false;
-            i = this.mStore.deleteRemoteMusicAndPlaylists(false);
+            i = this.mStore.deleteRemoteMusicAndPlaylists(false) ? 1 : 0;
         } else if (match == 1701) {
             boolean deleteById = RadioStation.deleteById(this.mStore, Long.parseLong(uri.getLastPathSegment()));
-            i = deleteById;
+            i = deleteById ? 1 : 0;
             if (z2) {
                 contentResolver.notifyChange(MusicContent.RadioStations.RECENTS_URI, (ContentObserver) null, false);
-                i = deleteById;
+                i = deleteById ? 1 : 0;
             }
         } else {
             String valueOf = String.valueOf(uri.toString());
@@ -1403,7 +1403,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                             return 0;
                         }
                     }
-                    i = this.mStore.setIsRadioStationInLibrary(parseLong2, intValue);
+                    i = this.mStore.setIsRadioStationInLibrary(parseLong2, intValue) ? 1 : 0;
                 } else if (match == 1800) {
                     MainstageContentProviderHelper.dismissItem(context, this.mStore, uri, getStreamingAccount());
                     context.getContentResolver().notifyChange(MusicContent.Recent.CONTENT_URI, null);
@@ -1418,7 +1418,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                         String queryParameter2 = uri.getQueryParameter("action");
                         PodcastContentProviderHelper makePodcastContentProviderHerlper = makePodcastContentProviderHerlper(uri, isDownloadedOnlyMode());
                         if ("updateNewness".equals(queryParameter2)) {
-                            i = makePodcastContentProviderHerlper.updateSeriesNewness();
+                            i = makePodcastContentProviderHerlper.updateSeriesNewness() ? 1 : 0;
                         } else {
                             String valueOf = String.valueOf(queryParameter2);
                             Log.w("MusicContentProvider", valueOf.length() != 0 ? "update on PODCAST_SERIES: unidentified action: ".concat(valueOf) : new String("update on PODCAST_SERIES: unidentified action: "));
@@ -1427,13 +1427,13 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                         String queryParameter3 = uri.getQueryParameter("action");
                         PodcastContentProviderHelper makePodcastContentProviderHerlper2 = makePodcastContentProviderHerlper(uri, isDownloadedOnlyMode());
                         if ("subscribe".equals(queryParameter3)) {
-                            i = makePodcastContentProviderHerlper2.subscribeToSeries();
+                            i = makePodcastContentProviderHerlper2.subscribeToSeries() ? 1 : 0;
                         } else if ("unsubscribe".equals(queryParameter3)) {
-                            i = makePodcastContentProviderHerlper2.unsubscribeFromSeries();
+                            i = makePodcastContentProviderHerlper2.unsubscribeFromSeries() ? 1 : 0;
                         } else if ("updateNewness".equals(queryParameter3)) {
-                            i = makePodcastContentProviderHerlper2.updateSeriesNewness();
+                            i = makePodcastContentProviderHerlper2.updateSeriesNewness() ? 1 : 0;
                         } else if ("update".equals(queryParameter3)) {
-                            i = makePodcastContentProviderHerlper2.updateSeriesSubscription();
+                            i = makePodcastContentProviderHerlper2.updateSeriesSubscription() ? 1 : 0;
                         } else {
                             String valueOf2 = String.valueOf(queryParameter3);
                             Log.w("MusicContentProvider", valueOf2.length() != 0 ? "update on PODCAST_SERIES_ID: unidentified action: ".concat(valueOf2) : new String("update on PODCAST_SERIES_ID: unidentified action: "));
@@ -1709,12 +1709,12 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
         PackageManager packageManager = getContext().getPackageManager();
         for (String str : packages) {
             try {
+                if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) {
+                    return true;
+                }
             } catch (PackageManager.NameNotFoundException e) {
                 String valueOf = String.valueOf(str);
                 Log.w("MusicContentProvider", valueOf.length() != 0 ? "Could not find ApplicationInfo for package: ".concat(valueOf) : new String("Could not find ApplicationInfo for package: "));
-            }
-            if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) {
-                return true;
             }
         }
         return false;

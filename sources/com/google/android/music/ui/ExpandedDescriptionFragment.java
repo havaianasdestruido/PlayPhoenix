@@ -84,7 +84,7 @@ public class ExpandedDescriptionFragment extends Fragment {
             }
             Spannable spannable = (Spannable) Html.fromHtml(str);
             for (URLSpan uRLSpan : (URLSpan[]) spannable.getSpans(0, spannable.length(), URLSpan.class)) {
-                spannable.setSpan(new UnderlineSpan(this) { // from class: com.google.android.music.ui.ExpandedDescriptionFragment.1
+                spannable.setSpan(new UnderlineSpan() { // from class: com.google.android.music.ui.ExpandedDescriptionFragment.1
                     @Override // android.text.style.UnderlineSpan, android.text.style.CharacterStyle
                     public void updateDrawState(TextPaint tp) {
                         tp.setUnderlineText(false);

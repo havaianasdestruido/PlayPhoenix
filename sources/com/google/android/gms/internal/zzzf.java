@@ -50,7 +50,7 @@ public class zzzf implements zzzi {
     private ArrayList<Future<?>> zzaNc = new ArrayList<>();
 
     /* loaded from: classes.dex */
-    private static class zza implements zzf.InterfaceC0020zzf {
+    private static class zza implements com.google.android.gms.common.internal.zzf.InterfaceC0020zzf {
         private final Api<?> zzaHI;
         private final boolean zzaLY;
         private final WeakReference<zzzf> zzaNe;
@@ -135,7 +135,7 @@ public class zzzf implements zzzi {
                 if (!zzeVar.zzwT() || isGooglePlayServicesAvailable == 0) {
                     zzeVar.zza(zzaVar);
                 } else {
-                    zzzf.this.zzaMN.zza(new zzzj.zza(this, zzzf.this) { // from class: com.google.android.gms.internal.zzzf.zzb.2
+                    zzzf.this.zzaMN.zza(new zzzj.zza(zzzf.this) { // from class: com.google.android.gms.internal.zzzf.zzb.2
                         @Override // com.google.android.gms.internal.zzzj.zza
                         public void zzxQ() {
                             zzaVar.zzg(new ConnectionResult(16, null));
@@ -180,7 +180,7 @@ public class zzzf implements zzzi {
             if (zzzfVar == null) {
                 return;
             }
-            zzzfVar.zzaMN.zza(new zzzj.zza(this, zzzfVar) { // from class: com.google.android.gms.internal.zzzf.zzd.1
+            zzzfVar.zzaMN.zza(new zzzj.zza(zzzfVar) { // from class: com.google.android.gms.internal.zzzf.zzd.1
                 @Override // com.google.android.gms.internal.zzzj.zza
                 public void zzxQ() {
                     zzzfVar.zza(zzbgqVar);

@@ -292,8 +292,7 @@ public class zzah extends zzd {
                     zze("Error closing http connection input stream", e);
                 }
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             if (inputStream != null) {
                 try {
                     inputStream.close();
@@ -306,7 +305,7 @@ public class zzah extends zzd {
     }
 
     private boolean zzg(zzab zzabVar) {
-        String str;
+        String str = null;
         zzaf zznr;
         String str2;
         com.google.android.gms.common.internal.zzac.zzC(zzabVar);

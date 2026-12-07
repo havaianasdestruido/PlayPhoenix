@@ -15,7 +15,7 @@ final class ApiProviderDefault implements ApiProviderFactory {
     @Override // com.google.android.libraries.performance.primes.ApiProviderFactory
     public ApiProvider create(final Application application, final PrimesConfigurationsProvider configurationsProvider, final Supplier<PrimesFlags> flagsSupplier, final Supplier<SharedPreferences> sharedPreferencesSupplier, final PrimesThreadsConfigurations threadsConfigurations, final Supplier<Shutdown> shutdownSupplier) {
         if (!PrimesApiImpl.isPrimesSupported()) {
-            return new ApiProvider(this) { // from class: com.google.android.libraries.performance.primes.ApiProviderDefault.1
+            return new ApiProvider() { // from class: com.google.android.libraries.performance.primes.ApiProviderDefault.1
                 @Override // com.google.android.libraries.performance.primes.ApiProvider
                 public PrimesApi getPrimesApi() {
                     return new NoopPrimesApi();
@@ -23,7 +23,7 @@ final class ApiProviderDefault implements ApiProviderFactory {
             };
         }
         final AppLifecycleMonitor appLifecycleMonitor = AppLifecycleMonitor.getInstance(application);
-        return new ApiProvider(this) { // from class: com.google.android.libraries.performance.primes.ApiProviderDefault.2
+        return new ApiProvider() { // from class: com.google.android.libraries.performance.primes.ApiProviderDefault.2
             @Override // com.google.android.libraries.performance.primes.ApiProvider
             public PrimesApi getPrimesApi() {
                 Runnable createAndRegisterInitTriggerTask;
@@ -53,7 +53,7 @@ final class ApiProviderDefault implements ApiProviderFactory {
                 @Override // java.lang.Runnable
                 public void run() {
                     Tracer.checkTrace();
-                    ApiProviderDefault.initialize(AppLifecycleMonitor.this, initTask, initAfterResumedFlag, activityResumedCallback, foregroundOracle);
+                    ApiProviderDefault.initialize(lifecycleMonitor, initTask, initAfterResumedFlag, activityResumedCallback, foregroundOracle);
                 }
             })));
             ThreadUtil.postDelayedOnUiThread(initTask, 7000L);

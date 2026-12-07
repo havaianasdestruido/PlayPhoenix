@@ -7,7 +7,7 @@ import com.google.common.flogger.util.Checks;
 import java.util.logging.Level;
 
 /* loaded from: classes2.dex */
-public final class GoogleLogger extends AbstractLogger<Api> {
+public final class GoogleLogger extends AbstractLogger<GoogleLogger.Api> {
     private static final NoOp NO_OP = new NoOp();
 
     /* loaded from: classes2.dex */

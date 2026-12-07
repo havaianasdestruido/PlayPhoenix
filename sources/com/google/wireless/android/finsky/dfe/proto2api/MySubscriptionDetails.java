@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class MySubscriptionDetails extends GeneratedMessageLite<MySubscriptionDetails, Builder> implements MySubscriptionDetailsOrBuilder {
+public final class MySubscriptionDetails extends GeneratedMessageLite<MySubscriptionDetails, MySubscriptionDetails.Builder> implements MySubscriptionDetailsOrBuilder {
     private static final MySubscriptionDetails DEFAULT_INSTANCE;
     private static volatile Parser<MySubscriptionDetails> PARSER;
     private int bitField0_;

@@ -5,7 +5,6 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.TextLine;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -38,7 +37,7 @@ public final class TextLine extends ExtendableMessageNano<TextLine> {
         this.bitField0_ = 0;
         this.messageTextHtml_ = "";
         this.linkTextHtml_ = "";
-        this.lineSize_ = TextLine.LineSize.UNKNOWN == null ? null : Integer.valueOf(TextLine.LineSize.UNKNOWN.getNumber());
+        this.lineSize_ = com.google.wireless.android.finsky.dfe.proto2api.TextLine.LineSize.UNKNOWN == null ? null : Integer.valueOf(com.google.wireless.android.finsky.dfe.proto2api.TextLine.LineSize.UNKNOWN.getNumber());
         this.linkClickTarget = null;
         this.serverLogsCookie_ = WireFormatNano.EMPTY_BYTES;
         this.unknownFieldData = null;

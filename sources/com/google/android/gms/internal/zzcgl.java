@@ -195,7 +195,7 @@ public interface zzcgl {
             super.writeTo(zzcfyVar);
         }
 
-        @Override // com.google.android.gms.internal.zzcfz
+        // @Override // com.google.android.gms.internal.zzcfz
         public /* synthetic */ zza zzanc() throws CloneNotSupportedException {
             return (zza) clone();
         }
@@ -250,7 +250,7 @@ public interface zzcgl {
         @Override // com.google.android.gms.internal.zzcgg
         /* renamed from: zzbf */
         public zza mergeFrom(zzcfx zzcfxVar) throws IOException {
-            int zzBw;
+            int zzBw = 0;
             long zzamM;
             long zzamM2;
             while (true) {
@@ -507,7 +507,7 @@ public interface zzcgl {
             super.writeTo(zzcfyVar);
         }
 
-        @Override // com.google.android.gms.internal.zzcfz
+        // @Override // com.google.android.gms.internal.zzcfz
         public /* synthetic */ zzb zzanc() throws CloneNotSupportedException {
             return (zzb) clone();
         }
@@ -669,7 +669,7 @@ public interface zzcgl {
             super.writeTo(zzcfyVar);
         }
 
-        @Override // com.google.android.gms.internal.zzcfz
+        // @Override // com.google.android.gms.internal.zzcfz
         public /* synthetic */ zzc zzanc() throws CloneNotSupportedException {
             return (zzc) clone();
         }
@@ -719,7 +719,7 @@ public interface zzcgl {
                     byte[][] bArr = this.GO;
                     int length = bArr == null ? 0 : bArr.length;
                     int i = zzb + length;
-                    byte[][] bArr2 = new byte[i];
+                    byte[][] bArr2 = new byte[i][];
                     if (length != 0) {
                         System.arraycopy(this.GO, 0, bArr2, 0, length);
                     }
@@ -1136,7 +1136,7 @@ public interface zzcgl {
             super.writeTo(zzcfyVar);
         }
 
-        @Override // com.google.android.gms.internal.zzcfz
+        // @Override // com.google.android.gms.internal.zzcfz
         public /* synthetic */ zzd zzanc() throws CloneNotSupportedException {
             return (zzd) clone();
         }
@@ -1224,7 +1224,7 @@ public interface zzcgl {
         @Override // com.google.android.gms.internal.zzcgg
         /* renamed from: zzbi */
         public zzd mergeFrom(zzcfx zzcfxVar) throws IOException {
-            zzcgg zzcggVar;
+            zzcgg zzcggVar = null;
             while (true) {
                 int zzamJ = zzcfxVar.zzamJ();
                 switch (zzamJ) {
@@ -1477,7 +1477,7 @@ public interface zzcgl {
             }
         }
 
-        @Override // com.google.android.gms.internal.zzcfz
+        // @Override // com.google.android.gms.internal.zzcfz
         public /* synthetic */ zze zzanc() throws CloneNotSupportedException {
             return (zze) clone();
         }
@@ -1584,7 +1584,7 @@ public interface zzcgl {
             }
         }
 
-        @Override // com.google.android.gms.internal.zzcfz
+        // @Override // com.google.android.gms.internal.zzcfz
         public /* synthetic */ zzf zzanc() throws CloneNotSupportedException {
             return (zzf) clone();
         }

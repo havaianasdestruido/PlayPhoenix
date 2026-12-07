@@ -33,7 +33,7 @@ final class MaterialCalendarGridView extends GridView {
             setNextFocusLeftId(R.id.cancel_button);
             setNextFocusRightId(R.id.confirm_button);
         }
-        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat(this) { // from class: com.google.android.material.datepicker.MaterialCalendarGridView.1
+        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendarGridView.1
             @Override // android.support.v4.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
@@ -72,9 +72,9 @@ final class MaterialCalendarGridView extends GridView {
         return true;
     }
 
-    @Override // android.widget.GridView, android.widget.AdapterView
+    // @Override // android.widget.GridView, android.widget.AdapterView
     /* renamed from: getAdapter */
-    public ListAdapter getAdapter2() {
+    public MonthAdapter getAdapter2() {
         return (MonthAdapter) super.getAdapter();
     }
 

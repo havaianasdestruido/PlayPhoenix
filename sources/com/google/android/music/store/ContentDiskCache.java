@@ -112,17 +112,14 @@ public class ContentDiskCache {
                 }
                 try {
                     fileOutputStream2.close();
-                } catch (IOException e4) {
-                    e = e4;
+                } catch (IOException e) {
                     str = "ContentDiskCache";
                     str2 = "error closing output file";
                     Log.wtf(str, str2, e);
                 }
-            } catch (IOException e5) {
-                e = e5;
+            } catch (IOException e) {
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -146,21 +143,20 @@ public class ContentDiskCache {
                 try {
                     MessageLite parseDelimitedFrom = defaultInstance.getParserForType().parseDelimitedFrom(fileInputStream);
                     if (parseDelimitedFrom != null) {
-                        entry = Entry.create(parseDelimitedFrom, getExpirationTimeMillis(cacheFileForKey));
+                        entry = (Entry<T>) Entry.create(parseDelimitedFrom, getExpirationTimeMillis(cacheFileForKey));
                     }
                     Closeables.closeQuietly(fileInputStream);
                     return entry;
-                } catch (IOException e2) {
-                    e = e2;
+                } catch (IOException e) {
                     Log.e("ContentDiskCache", "error reading from file", e);
                     Closeables.closeQuietly(fileInputStream);
                     return null;
                 }
             }
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public synchronized <T extends MessageLite> T getProtoLite(String key, T defaultInstance) {

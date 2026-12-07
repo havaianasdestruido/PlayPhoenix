@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MilestoneRewards extends GeneratedMessageLite<MilestoneRewards, Builder> implements MilestoneRewardsOrBuilder {
+public final class MilestoneRewards extends GeneratedMessageLite<MilestoneRewards, MilestoneRewards.Builder> implements MilestoneRewardsOrBuilder {
     private static final MilestoneRewards DEFAULT_INSTANCE;
     private static volatile Parser<MilestoneRewards> PARSER;
     private byte memoizedIsInitialized = 2;

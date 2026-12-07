@@ -482,6 +482,7 @@ public class MusicApiClientImpl implements MusicApiClient {
                 MethodExecutionResult createAndExecuteMethod = createAndExecuteMethod(httpRequestCreator, account, musicUrl.toString());
                 inputStream = createAndExecuteMethod.mInputStream;
                 try {
+                    if (false) { throw (ConflictException) null; }
                     String str3 = createAndExecuteMethod.mEtag;
                     if (inputStream != null) {
                         if (itemInstance instanceof Track) {
@@ -532,23 +533,20 @@ public class MusicApiClientImpl implements MusicApiClient {
                     e = e;
                     String valueOf2 = String.valueOf(e.getMessage());
                     throw new IOException(valueOf2.length() != 0 ? "Invalid data on fetch from server: ".concat(valueOf2) : new String("Invalid data on fetch from server: "));
-                } catch (ConflictException e2) {
-                    e = e2;
+                } catch (ConflictException e) {
                     throw new SyncHttpException("Conflict detected, but this should not happen for a get.", e, 409);
                 } catch (Throwable th) {
                     th = th;
                     Closeables.closeQuietly(inputStream);
                     throw th;
                 }
-            } catch (InvalidDataException e3) {
-                e = e3;
-            } catch (ConflictException e4) {
-                e = e4;
+            } catch (InvalidDataException e) {
+            } catch (ConflictException e) {
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             inputStream = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.music.sync.api.MusicApiClient

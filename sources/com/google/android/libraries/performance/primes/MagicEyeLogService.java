@@ -60,13 +60,13 @@ public final class MagicEyeLogService extends AbstractMetricService implements A
     }
 
     private void sendInBackground(final SystemHealthProto.MagicEyeMetric.AppStateEvent appStateEvent) {
-        getListeningScheduledExecutorService().submit(new Runnable(this, appStateEvent) { // from class: com.google.android.libraries.performance.primes.MagicEyeLogService$$Lambda$0
+        getListeningScheduledExecutorService().submit(new Runnable() { // from class: com.google.android.libraries.performance.primes.MagicEyeLogService$$Lambda$0
             private final MagicEyeLogService arg$1;
             private final SystemHealthProto.MagicEyeMetric.AppStateEvent arg$2;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MagicEyeLogService.this;
                 this.arg$2 = appStateEvent;
             }
 

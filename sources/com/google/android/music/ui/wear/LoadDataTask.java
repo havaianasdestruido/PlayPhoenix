@@ -15,7 +15,7 @@ import java.util.Collection;
 import java.util.Set;
 
 /* loaded from: classes2.dex */
-final class LoadDataTask extends AsyncTask<Void, Void, LoadDataResult> {
+final class LoadDataTask extends AsyncTask<Void, Void, LoadDataTask.LoadDataResult> {
     private final Listener mListener;
     private final WearUiDataProvider mMusicDataProvider;
     private final Set<Integer> mSupportedFileTypes;
@@ -68,12 +68,12 @@ final class LoadDataTask extends AsyncTask<Void, Void, LoadDataResult> {
             boolean z = false;
             for (WearTrack wearTrack : this.mMusicDataProvider.getTracks(wearMediaList)) {
                 if (this.mSupportedFileTypes.contains(Integer.valueOf(wearTrack.fileType))) {
-                    builder2.put((ImmutableListMultimap.Builder) wearMediaList, (WearMediaList) wearTrack);
+                    builder2.put(wearMediaList, wearTrack);
                     z = true;
                 }
             }
             if (z && isOptedOut(wearMediaList)) {
-                builder.add((ImmutableSet.Builder) wearMediaList);
+                builder.add(wearMediaList);
             }
         }
         if (Log.isLoggable("WearLoadDataTask", 3)) {

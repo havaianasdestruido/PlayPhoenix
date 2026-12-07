@@ -61,8 +61,7 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             } catch (Error e) {
                 e = e;
                 this.callback.onFailure(e);
-            } catch (RuntimeException e2) {
-                e = e2;
+            } catch (RuntimeException e) {
                 this.callback.onFailure(e);
             } catch (ExecutionException e3) {
                 this.callback.onFailure(e3.getCause());

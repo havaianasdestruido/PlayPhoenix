@@ -16,7 +16,7 @@ public final class Protobuf {
     }
 
     public <T> void mergeFrom(T message, Reader reader, ExtensionRegistryLite extensionRegistry) throws IOException {
-        schemaFor((Protobuf) message).mergeFrom(message, reader, extensionRegistry);
+        schemaFor(message).mergeFrom(message, reader, extensionRegistry);
     }
 
     public <T> Schema<T> schemaFor(Class<T> messageType) {

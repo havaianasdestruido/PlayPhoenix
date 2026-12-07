@@ -102,7 +102,7 @@ public final class MaterialCalendar<S> extends PickerFragment<S> {
         }
         View inflate = cloneInContext.inflate(i, viewGroup, false);
         GridView gridView = (GridView) inflate.findViewById(R.id.mtrl_calendar_days_of_week);
-        ViewCompat.setAccessibilityDelegate(gridView, new AccessibilityDelegateCompat(this) { // from class: com.google.android.material.datepicker.MaterialCalendar.1
+        ViewCompat.setAccessibilityDelegate(gridView, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendar.1
             @Override // android.support.v4.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);

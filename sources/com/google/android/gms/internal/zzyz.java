@@ -25,12 +25,12 @@ public class zzyz {
         synchronized (this.zzaMH) {
             hashMap2 = new HashMap(this.zzaMH);
         }
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Map.Entry<?, ?> entry : ((Map<?, ?>) hashMap).entrySet()) {
             if (z || ((Boolean) entry.getValue()).booleanValue()) {
                 ((zzyt) entry.getKey()).zzQ(status);
             }
         }
-        for (Map.Entry entry2 : hashMap2.entrySet()) {
+        for (Map.Entry<?, ?> entry2 : ((Map<?, ?>) hashMap2).entrySet()) {
             if (z || ((Boolean) entry2.getValue()).booleanValue()) {
                 ((TaskCompletionSource) entry2.getKey()).trySetException(new com.google.android.gms.common.api.zza(status));
             }

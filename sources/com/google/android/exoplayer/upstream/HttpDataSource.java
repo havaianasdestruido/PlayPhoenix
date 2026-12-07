@@ -51,6 +51,7 @@ public interface HttpDataSource extends UriDataSource {
             To view partially-correct code enable 'Show inconsistent code' option in preferences
         */
         public InvalidContentTypeException(java.lang.String r4, com.google.android.exoplayer.upstream.DataSpec r5) {
+            super(r4, r5, 1);
             /*
                 r3 = this;
                 java.lang.String r0 = java.lang.String.valueOf(r4)
@@ -83,6 +84,7 @@ public interface HttpDataSource extends UriDataSource {
             To view partially-correct code enable 'Show inconsistent code' option in preferences
         */
         public InvalidResponseCodeException(int r3, java.util.Map<java.lang.String, java.util.List<java.lang.String>> r4, com.google.android.exoplayer.upstream.DataSpec r5) {
+            super("", r5, 1);
             /*
                 r2 = this;
                 java.lang.StringBuilder r0 = new java.lang.StringBuilder

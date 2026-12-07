@@ -70,9 +70,9 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return i;
     }
 
-    @Override // com.google.protobuf.Internal.ProtobufList
+    // @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Boolean> mutableCopyWithCapacity2(int capacity) {
+    public Internal.ProtobufList<Boolean> mutableCopyWithCapacity(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
         }
@@ -198,7 +198,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public Boolean remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         boolean[] zArr = this.array;

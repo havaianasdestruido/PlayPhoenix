@@ -654,7 +654,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
 
         @Override // com.google.protobuf.CodedOutputStream
-        final void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
+        public final void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeUInt32NoTag(((AbstractMessageLite) value).getSerializedSize(schema));
             schema.writeTo(value, this.wrapper);
@@ -1025,7 +1025,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
 
         @Override // com.google.protobuf.CodedOutputStream
-        void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
+        public void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value, schema);
         }
@@ -1281,7 +1281,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
 
         @Override // com.google.protobuf.CodedOutputStream
-        void writeMessage(int fieldNumber, MessageLite value, Schema schema) throws IOException {
+        public void writeMessage(int fieldNumber, MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value, schema);
         }
@@ -1735,7 +1735,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
 
         @Override // com.google.protobuf.CodedOutputStream
-        void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
+        public void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value, schema);
         }

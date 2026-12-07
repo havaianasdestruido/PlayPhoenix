@@ -49,7 +49,7 @@ public class zzaw {
     }
 
     private Uri zzb(Uri uri, String str, String str2) {
-        String encodedPath;
+        String encodedPath = null;
         String str3;
         String uri2 = uri.toString();
         int indexOf = uri2.indexOf(";adurl");

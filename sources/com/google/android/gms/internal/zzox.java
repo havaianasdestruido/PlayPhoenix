@@ -85,7 +85,7 @@ public class zzox {
             ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
             Iterator<zza> it = this.zzVV.iterator();
             while (it.hasNext()) {
-                arrayList.add(it.next().toBundle());
+                ((ArrayList) arrayList).add(it.next().toBundle());
             }
             bundle.putParcelableArrayList("tclick", arrayList);
         }

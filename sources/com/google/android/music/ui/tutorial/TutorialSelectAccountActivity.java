@@ -111,7 +111,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
     }
 
     @Override // com.google.android.music.ui.tutorial.TutorialListActivity, com.google.android.music.lifecycle.LifecycleLoggedFragmentActivity, android.support.v4.app.FragmentActivity, android.app.Activity
-    protected void onDestroy() {
+    public void onDestroy() {
         cancelAuthTask();
         super.onDestroy();
     }
@@ -289,14 +289,14 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
     /* JADX INFO: Access modifiers changed from: private */
     public void authenticationFailed(final int title, final int message) {
         Log.e("MusicAccountSelect", "authenticationFailed");
-        runOnUiThread(new Runnable(this, title, message) { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$0
+        runOnUiThread(new Runnable() { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$0
             private final TutorialSelectAccountActivity arg$1;
             private final int arg$2;
             private final int arg$3;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = TutorialSelectAccountActivity.this;
                 this.arg$2 = title;
                 this.arg$3 = message;
             }
@@ -310,12 +310,12 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public final /* synthetic */ void lambda$authenticationFailed$2$TutorialSelectAccountActivity(int i, int i2) {
-        AlertDialog.Builder positiveButton = new AlertDialog.Builder(this).setTitle(i).setMessage(getString(i2)).setPositiveButton(R.string.positive_button_text, new DialogInterface.OnClickListener(this) { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$1
+        AlertDialog.Builder positiveButton = new AlertDialog.Builder(this).setTitle(i).setMessage(getString(i2)).setPositiveButton(R.string.positive_button_text, new DialogInterface.OnClickListener() { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$1
             private final TutorialSelectAccountActivity arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = TutorialSelectAccountActivity.this;
             }
 
             @Override // android.content.DialogInterface.OnClickListener
@@ -324,12 +324,12 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
             }
         });
         if (this.mAccountSwitchFromDrawer) {
-            positiveButton = positiveButton.setOnDismissListener(new DialogInterface.OnDismissListener(this) { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$2
+            positiveButton = positiveButton.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$2
                 private final TutorialSelectAccountActivity arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = TutorialSelectAccountActivity.this;
                 }
 
                 @Override // android.content.DialogInterface.OnDismissListener

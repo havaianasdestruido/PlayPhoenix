@@ -17,22 +17,22 @@ final class AutoValue_MediaRouterClientImpl_RouteRequest extends MediaRouterClie
     }
 
     @Override // com.google.android.music.playback2.mediarouter.MediaRouterClientImpl.RouteRequest
-    String getRouteId() {
+    public String getRouteId() {
         return this.routeId;
     }
 
     @Override // com.google.android.music.playback2.mediarouter.MediaRouterClientImpl.RouteRequest
-    String getRouteName() {
+    public String getRouteName() {
         return this.routeName;
     }
 
     @Override // com.google.android.music.playback2.mediarouter.MediaRouterClientImpl.RouteRequest
-    long getRequestTimeoutMillis() {
+    public long getRequestTimeoutMillis() {
         return this.requestTimeoutMillis;
     }
 
     @Override // com.google.android.music.playback2.mediarouter.MediaRouterClientImpl.RouteRequest
-    boolean getShouldUpdate() {
+    public boolean getShouldUpdate() {
         return this.shouldUpdate;
     }
 

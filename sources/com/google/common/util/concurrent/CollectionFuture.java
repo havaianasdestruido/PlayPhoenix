@@ -48,7 +48,7 @@ abstract class CollectionFuture<V, C> extends AggregateFuture<V, C> {
     }
 
     @Override // com.google.common.util.concurrent.AggregateFuture
-    void releaseResources(AggregateFuture.ReleaseResourcesReason reason) {
+    public void releaseResources(AggregateFuture.ReleaseResourcesReason reason) {
         super.releaseResources(reason);
         this.values = null;
     }

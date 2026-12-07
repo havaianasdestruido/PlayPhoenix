@@ -169,7 +169,7 @@ public class MyRadioFragment extends MediaListRecyclerFragment {
         private final QueuedImpressionLoggingHelper mImpressionLoggingHelper;
         private final int mSegmentId;
 
-        private RadioRecyclerAdapter(final MyRadioFragment this$0, Fragment fragment, String title, PlayCardView.ContextMenuDelegate menuDelegate, int segmentId) {
+        private RadioRecyclerAdapter(Fragment fragment, String title, PlayCardView.ContextMenuDelegate menuDelegate, int segmentId) {
             super(fragment.getActivity(), title, null, menuDelegate);
             this.mSegmentId = segmentId;
             this.mImpressionLoggingHelper = new QueuedImpressionLoggingHelper(fragment, Factory.getMusicEventLogger(fragment.getContext()));

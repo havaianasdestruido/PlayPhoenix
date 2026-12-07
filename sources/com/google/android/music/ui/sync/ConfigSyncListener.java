@@ -35,12 +35,12 @@ public class ConfigSyncListener implements SharedPreferences.OnSharedPreferenceC
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
         if (isSyncFinished(key)) {
             this.finished = true;
-            this.handler.post(new Runnable(this) { // from class: com.google.android.music.ui.sync.ConfigSyncListener$$Lambda$0
+            this.handler.post(new Runnable() { // from class: com.google.android.music.ui.sync.ConfigSyncListener$$Lambda$0
                 private final ConfigSyncListener arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = ConfigSyncListener.this;
                 }
 
                 @Override // java.lang.Runnable
@@ -55,12 +55,12 @@ public class ConfigSyncListener implements SharedPreferences.OnSharedPreferenceC
         if (!this.finished) {
             this.onSyncCompleteCallback = onSyncCompleteCallback;
             this.timeoutMillis = timeUnit.toMillis(timeout);
-            this.handler.postDelayed(new Runnable(this) { // from class: com.google.android.music.ui.sync.ConfigSyncListener$$Lambda$1
+            this.handler.postDelayed(new Runnable() { // from class: com.google.android.music.ui.sync.ConfigSyncListener$$Lambda$1
                 private final ConfigSyncListener arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = ConfigSyncListener.this;
                 }
 
                 @Override // java.lang.Runnable

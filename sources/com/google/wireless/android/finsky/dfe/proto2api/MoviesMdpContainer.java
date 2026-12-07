@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MoviesMdpContainer extends GeneratedMessageLite<MoviesMdpContainer, Builder> implements MoviesMdpContainerOrBuilder {
+public final class MoviesMdpContainer extends GeneratedMessageLite<MoviesMdpContainer, MoviesMdpContainer.Builder> implements MoviesMdpContainerOrBuilder {
     private static final MoviesMdpContainer DEFAULT_INSTANCE;
     private static volatile Parser<MoviesMdpContainer> PARSER;
 

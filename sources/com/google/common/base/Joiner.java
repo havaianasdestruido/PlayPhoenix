@@ -46,7 +46,7 @@ public class Joiner {
 
     public final StringBuilder appendTo(StringBuilder builder, Iterator<?> parts) {
         try {
-            appendTo((Joiner) builder, parts);
+            appendTo((Appendable) builder, parts);
             return builder;
         } catch (IOException e) {
             throw new AssertionError(e);
@@ -68,12 +68,15 @@ public class Joiner {
     /* renamed from: com.google.common.base.Joiner$1  reason: invalid class name */
     /* loaded from: classes2.dex */
     class AnonymousClass1 extends Joiner {
-        final /* synthetic */ Joiner this$0;
+        AnonymousClass1(Joiner p, String nullText) {
+            super(p);
+            this.val$nullText = nullText;
+        }
         final /* synthetic */ String val$nullText;
 
         @Override // com.google.common.base.Joiner
         CharSequence toString(Object part) {
-            return part == null ? this.val$nullText : this.this$0.toString(part);
+            return part == null ? this.val$nullText : Joiner.this.toString(part);
         }
 
         @Override // com.google.common.base.Joiner

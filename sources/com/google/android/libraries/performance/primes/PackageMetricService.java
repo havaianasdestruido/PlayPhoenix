@@ -80,12 +80,12 @@ public final class PackageMetricService extends AbstractMetricService implements
     }
 
     Future<?> sendInBackground() {
-        return getListeningScheduledExecutorService().submit(new Runnable(this) { // from class: com.google.android.libraries.performance.primes.PackageMetricService$$Lambda$0
+        return getListeningScheduledExecutorService().submit(new Runnable() { // from class: com.google.android.libraries.performance.primes.PackageMetricService$$Lambda$0
             private final PackageMetricService arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = PackageMetricService.this;
             }
 
             @Override // java.lang.Runnable

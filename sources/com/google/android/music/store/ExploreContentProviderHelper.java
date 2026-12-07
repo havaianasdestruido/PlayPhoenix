@@ -206,6 +206,8 @@ public class ExploreContentProviderHelper {
                 MusicGenresResponseJson exploreGenres = client.getExploreGenres(parentGenreId);
                 if (exploreGenres != null) {
                     try {
+                        if (false) { throw (IOException) null; }
+                        if (false) { throw (InterruptedException) null; }
                         if (exploreGenres.mGenres != null && !exploreGenres.mGenres.isEmpty() && exploreGenres.mGenres.get(0).mId != null) {
                             contentCache.putMusicGenresResponse(parentGenreId, exploreGenres);
                             return exploreGenres;
@@ -215,8 +217,7 @@ public class ExploreContentProviderHelper {
                         musicGenresResponse = exploreGenres;
                         Log.w("MusicExploreCPHelper", e.getMessage(), e);
                         return musicGenresResponse;
-                    } catch (InterruptedException e2) {
-                        e = e2;
+                    } catch (InterruptedException e) {
                         musicGenresResponse = exploreGenres;
                         Log.w("MusicExploreCPHelper", e.getMessage(), e);
                         return musicGenresResponse;
@@ -224,10 +225,8 @@ public class ExploreContentProviderHelper {
                 }
                 Log.w("MusicExploreCPHelper", "Incomplete data");
                 return null;
-            } catch (IOException e3) {
-                e = e3;
-            } catch (InterruptedException e4) {
-                e = e4;
+            } catch (IOException e) {
+            } catch (InterruptedException e) {
             }
         }
         return musicGenresResponse;

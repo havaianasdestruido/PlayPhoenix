@@ -38,7 +38,7 @@ public class ArtDownloadRequest extends BaseDownloadRequest<ArtDownloadProgress,
 
     @Override // com.google.android.music.download.BaseDownloadRequest, com.google.android.music.download.DownloadRequest
     public boolean isMyProgress(ArtDownloadProgress progress) {
-        return super.isMyProgress((ArtDownloadRequest) progress) && this.mRemoteUrl.equals(progress.getRemoteUrl()) && this.mBucketedSize <= progress.getRequestSizeFulfilled();
+        return super.isMyProgress(progress) && this.mRemoteUrl.equals(progress.getRemoteUrl()) && this.mBucketedSize <= progress.getRequestSizeFulfilled();
     }
 
     @Override // com.google.android.music.download.BaseDownloadRequest

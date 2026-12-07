@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TextLine extends GeneratedMessageLite<TextLine, Builder> implements TextLineOrBuilder {
+public final class TextLine extends GeneratedMessageLite<TextLine, TextLine.Builder> implements TextLineOrBuilder {
     private static final TextLine DEFAULT_INSTANCE;
     private static volatile Parser<TextLine> PARSER;
     private int bitField0_;

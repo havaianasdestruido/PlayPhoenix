@@ -67,7 +67,7 @@ public abstract class Action implements Parcelable {
         }
         ImmutableList.Builder builder = new ImmutableList.Builder();
         for (ActionListV1Proto.Action action : actionProtoList) {
-            builder.add((ImmutableList.Builder) fromProto(action));
+            builder.add(fromProto(action));
         }
         return builder.build();
     }

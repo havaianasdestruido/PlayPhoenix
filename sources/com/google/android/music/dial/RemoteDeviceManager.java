@@ -605,7 +605,7 @@ public class RemoteDeviceManager implements Handler.Callback, SsdpListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static boolean getDescriptionFromDevice(Context context, String usn, SsdpMessage message, RemoteDeviceInfo.Builder deviceBuilder) {
-        HttpResponse httpResponse;
+        HttpUriRequest httpResponse;
         HttpResponse httpResponse2;
         if (!Utils.getSsdpDeviceDescriptionFetchEnabled(context)) {
             if (LOGV) {
@@ -662,31 +662,29 @@ public class RemoteDeviceManager implements Handler.Callback, SsdpListener {
             } catch (Exception e) {
                 e = e;
                 httpResponse2 = null;
-                httpResponse3 = httpResponse;
+                HttpUriRequest failedReq = httpResponse;
                 try {
                     String valueOf5 = String.valueOf(firstHeaderValue);
                     Log.e("DIAL:RemoteDeviceMgr", valueOf5.length() != 0 ? "Fatal error while getting device description from ".concat(valueOf5) : new String("Fatal error while getting device description from "), e);
-                    releaseResponse(httpResponse3, httpResponse2);
+                    releaseResponse(failedReq, httpResponse2);
                     return false;
                 } catch (Throwable th) {
                     th = th;
-                    httpResponse = httpResponse3;
+                    httpResponse = failedReq;
                     httpResponse3 = httpResponse2;
                     releaseResponse(httpResponse, httpResponse3);
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 releaseResponse(httpResponse, httpResponse3);
                 throw th;
             }
-        } catch (Exception e2) {
-            e = e2;
+        } catch (Exception e) {
             httpResponse2 = null;
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             httpResponse = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private static void setRemoteDeviceInfoFromHttpResponse(String usn, SsdpMessage message, HttpResponse response, RemoteDeviceInfo.Builder deviceBuilder) throws XmlPullParserException, IOException {

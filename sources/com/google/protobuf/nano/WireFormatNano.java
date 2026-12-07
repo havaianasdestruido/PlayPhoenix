@@ -14,7 +14,7 @@ public final class WireFormatNano {
     public static final double[] EMPTY_DOUBLE_ARRAY = new double[0];
     public static final boolean[] EMPTY_BOOLEAN_ARRAY = new boolean[0];
     public static final String[] EMPTY_STRING_ARRAY = new String[0];
-    public static final byte[][] EMPTY_BYTES_ARRAY = new byte[0];
+    public static final byte[][] EMPTY_BYTES_ARRAY = new byte[0][];
     public static final byte[] EMPTY_BYTES = new byte[0];
 
     /* JADX INFO: Access modifiers changed from: package-private */

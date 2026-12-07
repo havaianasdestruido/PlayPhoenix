@@ -93,8 +93,7 @@ public final class PackageStatsCapture {
             } catch (NoSuchMethodException e2) {
                 PrimesLog.d("PackageStatsCapture", "PackageStats getter not found", e2, new Object[0]);
                 return false;
-            } catch (Exception e3) {
-                e = e3;
+            } catch (Exception e) {
                 PrimesLog.i("PackageStatsCapture", e.getClass().getSimpleName() + " for " + this.methodName + '(' + Arrays.asList(this.paramTypes) + ") invocation", new Object[0]);
                 return false;
             }

@@ -175,12 +175,10 @@ public class zza extends zzd {
                 try {
                     openFileInput.close();
                 } catch (FileNotFoundException e2) {
-                    e = e2;
                 } catch (IOException e3) {
-                    e = e3;
                     str = str2;
-                    zzd("Error reading Hash file, deleting it", e);
-                    getContext().deleteFile(e);
+                    zzd("Error reading Hash file, deleting it", e3);
+                    getContext().deleteFile("gaClientIdData");
                     return str;
                 }
                 str = str2;
@@ -188,7 +186,6 @@ public class zza extends zzd {
             }
         } catch (FileNotFoundException e4) {
         } catch (IOException e5) {
-            e = e5;
         }
         return str;
     }

@@ -11,7 +11,6 @@ import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
 import com.google.wireless.android.play.logging.proto.OrientationTypeProto;
-import com.google.wireless.android.play.logging.proto.PlayLoggingClient;
 import com.google.wireless.android.play.playlog.proto.ClientAnalytics;
 import java.io.IOException;
 import java.util.Arrays;
@@ -23,9 +22,9 @@ public abstract class PlayLoggingClient {
     public static final class PlayLogRequest extends ExtendableMessageNano<PlayLogRequest> {
         private String adid_;
         private int bitField0_;
-        public PlayLoggingClient.ClientInfo clientInfo;
+        public com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo;
         private long clientServerTimeAdjustmentMs_;
-        public PlayLoggingClient.DeviceStatus deviceStatus;
+        public com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus;
         private boolean isLimitAdTrackingEnabled_;
         public PlayLogEvent[] logEvent;
         private Integer logSource_;
@@ -93,7 +92,7 @@ public abstract class PlayLoggingClient {
             }
             if (o instanceof PlayLogRequest) {
                 PlayLogRequest playLogRequest = (PlayLogRequest) o;
-                PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
+                com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
                 if (clientInfo == null) {
                     if (playLogRequest.clientInfo != null) {
                         return false;
@@ -102,7 +101,7 @@ public abstract class PlayLoggingClient {
                     return false;
                 }
                 if ((this.bitField0_ & 1) == (playLogRequest.bitField0_ & 1) && this.logSource_ == playLogRequest.logSource_ && InternalNano.equals(this.logEvent, playLogRequest.logEvent) && (this.bitField0_ & 2) == (playLogRequest.bitField0_ & 2) && this.requestTimeMs_ == playLogRequest.requestTimeMs_ && InternalNano.equals(this.serializedLogEvents, playLogRequest.serializedLogEvents)) {
-                    PlayLoggingClient.DeviceStatus deviceStatus = this.deviceStatus;
+                    com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus = this.deviceStatus;
                     if (deviceStatus == null) {
                         if (playLogRequest.deviceStatus != null) {
                             return false;
@@ -136,7 +135,7 @@ public abstract class PlayLoggingClient {
 
         public int hashCode() {
             int hashCode = 527 + getClass().getName().hashCode();
-            PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
             int i = 0;
             int hashCode2 = (hashCode * 31) + (clientInfo == null ? 0 : clientInfo.hashCode());
             Integer num = this.logSource_;
@@ -145,7 +144,7 @@ public abstract class PlayLoggingClient {
             }
             long j = this.requestTimeMs_;
             int hashCode3 = (((((hashCode2 * 31) + InternalNano.hashCode(this.logEvent)) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + InternalNano.hashCode(this.serializedLogEvents);
-            PlayLoggingClient.DeviceStatus deviceStatus = this.deviceStatus;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus = this.deviceStatus;
             int hashCode4 = (hashCode3 * 31) + (deviceStatus == null ? 0 : deviceStatus.hashCode());
             Metalog.PlayMetalog playMetalog = this.metalog;
             int hashCode5 = (hashCode4 * 31) + (playMetalog == null ? 0 : playMetalog.hashCode());
@@ -160,7 +159,7 @@ public abstract class PlayLoggingClient {
         @Override // com.google.protobuf.nano.ExtendableMessageNano, com.google.protobuf.nano.MessageNano
         public void writeTo(CodedOutputByteBufferNano output) throws IOException {
             Integer num;
-            PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
             if (clientInfo != null) {
                 output.writeMessageLite(1, clientInfo);
             }
@@ -200,7 +199,7 @@ public abstract class PlayLoggingClient {
                     i++;
                 }
             }
-            PlayLoggingClient.DeviceStatus deviceStatus = this.deviceStatus;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus = this.deviceStatus;
             if (deviceStatus != null) {
                 output.writeMessageLite(11, deviceStatus);
             }
@@ -225,7 +224,7 @@ public abstract class PlayLoggingClient {
         public int computeSerializedSize() {
             Integer num;
             int computeSerializedSize = super.computeSerializedSize();
-            PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
             if (clientInfo != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(1, clientInfo);
             }
@@ -271,7 +270,7 @@ public abstract class PlayLoggingClient {
                 }
                 computeSerializedSize = computeSerializedSize + i4 + (i5 * 1);
             }
-            PlayLoggingClient.DeviceStatus deviceStatus = this.deviceStatus;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus = this.deviceStatus;
             if (deviceStatus != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(11, deviceStatus);
             }
@@ -299,10 +298,10 @@ public abstract class PlayLoggingClient {
                     case 0:
                         return this;
                     case 10:
-                        PlayLoggingClient.ClientInfo clientInfo = (PlayLoggingClient.ClientInfo) input.readMessageLite(PlayLoggingClient.ClientInfo.parser());
-                        PlayLoggingClient.ClientInfo clientInfo2 = this.clientInfo;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo.parser());
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo2 = this.clientInfo;
                         if (clientInfo2 != null) {
-                            clientInfo = clientInfo2.toBuilder().mergeFrom((PlayLoggingClient.ClientInfo.Builder) clientInfo).build();
+                            clientInfo = clientInfo2.toBuilder().mergeFrom(clientInfo).build();
                         }
                         this.clientInfo = clientInfo;
                         break;
@@ -1550,7 +1549,7 @@ public abstract class PlayLoggingClient {
                         byte[][] bArr = this.serializedLogEvents;
                         int length2 = bArr == null ? 0 : bArr.length;
                         int i2 = repeatedFieldArrayLength2 + length2;
-                        byte[][] bArr2 = new byte[i2];
+                        byte[][] bArr2 = new byte[i2][];
                         if (length2 != 0) {
                             System.arraycopy(this.serializedLogEvents, 0, bArr2, 0, length2);
                         }
@@ -1563,10 +1562,10 @@ public abstract class PlayLoggingClient {
                         this.serializedLogEvents = bArr2;
                         break;
                     case 90:
-                        PlayLoggingClient.DeviceStatus deviceStatus = (PlayLoggingClient.DeviceStatus) input.readMessageLite(PlayLoggingClient.DeviceStatus.parser());
-                        PlayLoggingClient.DeviceStatus deviceStatus2 = this.deviceStatus;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus.parser());
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus2 = this.deviceStatus;
                         if (deviceStatus2 != null) {
-                            deviceStatus = deviceStatus2.toBuilder().mergeFrom((PlayLoggingClient.DeviceStatus.Builder) deviceStatus).build();
+                            deviceStatus = deviceStatus2.toBuilder().mergeFrom(deviceStatus).build();
                         }
                         this.deviceStatus = deviceStatus;
                         break;
@@ -1603,12 +1602,12 @@ public abstract class PlayLoggingClient {
     public static final class PlayLogEvent extends ExtendableMessageNano<PlayLogEvent> {
         private static volatile PlayLogEvent[] _emptyArray;
         private int bitField0_;
-        public PlayLoggingClient.ClientInfo clientInfo;
+        public com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo;
         private int eventCode_;
         private int eventFlowId_;
         private long eventTimeFixedMs_;
         private long eventTimeMs_;
-        public PlayLoggingClient.ActiveExperiments exp;
+        public com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments exp;
         private boolean isTimeFixRequired_;
         private boolean isUserInitiated_;
         public PlayCommonInfo playCommonInfo;
@@ -1727,7 +1726,7 @@ public abstract class PlayLoggingClient {
                     int i5 = i4 & 4;
                     int i6 = playLogEvent.bitField0_;
                     if (i5 == (i6 & 4) && this.eventCode_ == playLogEvent.eventCode_ && (i4 & 8) == (i6 & 8) && this.eventFlowId_ == playLogEvent.eventFlowId_ && (i4 & 16) == (i6 & 16) && this.isUserInitiated_ == playLogEvent.isUserInitiated_ && InternalNano.equals(this.value, playLogEvent.value) && (this.bitField0_ & 32) == (playLogEvent.bitField0_ & 32) && Arrays.equals(this.store_, playLogEvent.store_) && (this.bitField0_ & 64) == (playLogEvent.bitField0_ & 64) && Arrays.equals(this.sourceExtension_, playLogEvent.sourceExtension_) && (this.bitField0_ & 128) == (playLogEvent.bitField0_ & 128) && this.sourceExtensionJs_.equals(playLogEvent.sourceExtensionJs_) && (this.bitField0_ & 256) == (playLogEvent.bitField0_ & 256) && this.sourceExtensionJson_.equals(playLogEvent.sourceExtensionJson_)) {
-                        PlayLoggingClient.ActiveExperiments activeExperiments = this.exp;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments activeExperiments = this.exp;
                         if (activeExperiments == null) {
                             if (playLogEvent.exp != null) {
                                 return false;
@@ -1745,7 +1744,7 @@ public abstract class PlayLoggingClient {
                                 return false;
                             }
                             if ((this.bitField0_ & 1024) == (playLogEvent.bitField0_ & 1024) && this.testId_.equals(playLogEvent.testId_)) {
-                                PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
+                                com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
                                 if (clientInfo == null) {
                                     if (playLogEvent.clientInfo != null) {
                                         return false;
@@ -1786,7 +1785,7 @@ public abstract class PlayLoggingClient {
         public int hashCode() {
             long j = this.eventTimeMs_;
             int hashCode = ((((((((((((((((((((527 + getClass().getName().hashCode()) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + this.tag_.hashCode()) * 31) + this.eventCode_) * 31) + this.eventFlowId_) * 31) + (this.isUserInitiated_ ? 1231 : 1237)) * 31) + InternalNano.hashCode(this.value)) * 31) + Arrays.hashCode(this.store_)) * 31) + Arrays.hashCode(this.sourceExtension_)) * 31) + this.sourceExtensionJs_.hashCode()) * 31) + this.sourceExtensionJson_.hashCode();
-            PlayLoggingClient.ActiveExperiments activeExperiments = this.exp;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments activeExperiments = this.exp;
             int i = hashCode * 31;
             int i2 = 0;
             int hashCode2 = activeExperiments == null ? 0 : activeExperiments.hashCode();
@@ -1794,7 +1793,7 @@ public abstract class PlayLoggingClient {
             int i3 = ((i + hashCode2) * 31) + ((int) (j2 ^ (j2 >>> 32)));
             PlaySystemHealthMetricProto.PlaySystemHealthMetric playSystemHealthMetric = this.systemHealth;
             int hashCode3 = (((i3 * 31) + (playSystemHealthMetric == null ? 0 : playSystemHealthMetric.hashCode())) * 31) + this.testId_.hashCode();
-            PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
             int hashCode4 = (hashCode3 * 31) + (clientInfo == null ? 0 : clientInfo.hashCode());
             PlayCommonInfo playCommonInfo = this.playCommonInfo;
             int hashCode5 = ((hashCode4 * 31) + (playCommonInfo == null ? 0 : playCommonInfo.hashCode())) * 31;
@@ -1836,7 +1835,7 @@ public abstract class PlayLoggingClient {
             if ((this.bitField0_ & 64) != 0) {
                 output.writeBytes(6, this.sourceExtension_);
             }
-            PlayLoggingClient.ActiveExperiments activeExperiments = this.exp;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments activeExperiments = this.exp;
             if (activeExperiments != null) {
                 output.writeMessageLite(7, activeExperiments);
             }
@@ -1865,7 +1864,7 @@ public abstract class PlayLoggingClient {
             if ((this.bitField0_ & 1024) != 0) {
                 output.writeString(17, this.testId_);
             }
-            PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
             if (clientInfo != null) {
                 output.writeMessageLite(18, clientInfo);
             }
@@ -1913,7 +1912,7 @@ public abstract class PlayLoggingClient {
             if ((this.bitField0_ & 64) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(6, this.sourceExtension_);
             }
-            PlayLoggingClient.ActiveExperiments activeExperiments = this.exp;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments activeExperiments = this.exp;
             if (activeExperiments != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(7, activeExperiments);
             }
@@ -1942,7 +1941,7 @@ public abstract class PlayLoggingClient {
             if ((this.bitField0_ & 1024) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(17, this.testId_);
             }
-            PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = this.clientInfo;
             if (clientInfo != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(18, clientInfo);
             }
@@ -2002,10 +2001,10 @@ public abstract class PlayLoggingClient {
                         this.bitField0_ |= 64;
                         break;
                     case 58:
-                        PlayLoggingClient.ActiveExperiments activeExperiments = (PlayLoggingClient.ActiveExperiments) input.readMessageLite(PlayLoggingClient.ActiveExperiments.parser());
-                        PlayLoggingClient.ActiveExperiments activeExperiments2 = this.exp;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments activeExperiments = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments.parser());
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments activeExperiments2 = this.exp;
                         if (activeExperiments2 != null) {
-                            activeExperiments = activeExperiments2.toBuilder().mergeFrom((PlayLoggingClient.ActiveExperiments.Builder) activeExperiments).build();
+                            activeExperiments = activeExperiments2.toBuilder().mergeFrom(activeExperiments).build();
                         }
                         this.exp = activeExperiments;
                         break;
@@ -2044,10 +2043,10 @@ public abstract class PlayLoggingClient {
                         this.bitField0_ |= 1024;
                         break;
                     case 146:
-                        PlayLoggingClient.ClientInfo clientInfo = (PlayLoggingClient.ClientInfo) input.readMessageLite(PlayLoggingClient.ClientInfo.parser());
-                        PlayLoggingClient.ClientInfo clientInfo2 = this.clientInfo;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo.parser());
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo2 = this.clientInfo;
                         if (clientInfo2 != null) {
-                            clientInfo = clientInfo2.toBuilder().mergeFrom((PlayLoggingClient.ClientInfo.Builder) clientInfo).build();
+                            clientInfo = clientInfo2.toBuilder().mergeFrom(clientInfo).build();
                         }
                         this.clientInfo = clientInfo;
                         break;
@@ -2208,8 +2207,8 @@ public abstract class PlayLoggingClient {
         private boolean isDeviceInRetailMode_;
         private boolean isDeviceInteractive_;
         private boolean limitAdTrackingEnabled_;
-        public PlayLoggingClient.NetworkInfo networkInfo;
-        public PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo;
+        public com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo;
+        public com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo;
         public int[] testCode;
 
         public PlayCommonInfo setDeviceOrientation(OrientationTypeProto.OrientationType.Id value) {
@@ -2286,7 +2285,7 @@ public abstract class PlayLoggingClient {
                     int i5 = i4 & 16;
                     int i6 = playCommonInfo.bitField0_;
                     if (i5 == (i6 & 16) && this.limitAdTrackingEnabled_ == playCommonInfo.limitAdTrackingEnabled_ && (i4 & 32) == (i6 & 32) && this.isDeviceInRetailMode_ == playCommonInfo.isDeviceInRetailMode_) {
-                        PlayLoggingClient.NetworkInfo networkInfo = this.networkInfo;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo = this.networkInfo;
                         if (networkInfo == null) {
                             if (playCommonInfo.networkInfo != null) {
                                 return false;
@@ -2294,7 +2293,7 @@ public abstract class PlayLoggingClient {
                         } else if (!networkInfo.equals(playCommonInfo.networkInfo)) {
                             return false;
                         }
-                        PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = this.playPassSubscriptionInfo;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = this.playPassSubscriptionInfo;
                         if (playPassSubscriptionInfo == null) {
                             if (playCommonInfo.playPassSubscriptionInfo != null) {
                                 return false;
@@ -2322,11 +2321,11 @@ public abstract class PlayLoggingClient {
             }
             int hashCode2 = ((((((((((hashCode * 31) + (this.isDeviceInteractive_ ? 1231 : 1237)) * 31) + (this.isAppInForeground_ ? 1231 : 1237)) * 31) + InternalNano.hashCode(this.testCode)) * 31) + this.androidAdvertisingId_.hashCode()) * 31) + (this.limitAdTrackingEnabled_ ? 1231 : 1237)) * 31;
             int i = this.isDeviceInRetailMode_ ? 1231 : 1237;
-            PlayLoggingClient.NetworkInfo networkInfo = this.networkInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo = this.networkInfo;
             int i2 = (hashCode2 + i) * 31;
             int i3 = 0;
             int hashCode3 = i2 + (networkInfo == null ? 0 : networkInfo.hashCode());
-            PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = this.playPassSubscriptionInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = this.playPassSubscriptionInfo;
             int hashCode4 = ((hashCode3 * 31) + (playPassSubscriptionInfo == null ? 0 : playPassSubscriptionInfo.hashCode())) * 31;
             if (this.unknownFieldData != null && !this.unknownFieldData.isEmpty()) {
                 i3 = this.unknownFieldData.hashCode();
@@ -2367,11 +2366,11 @@ public abstract class PlayLoggingClient {
             if ((this.bitField0_ & 32) != 0) {
                 output.writeBool(7, this.isDeviceInRetailMode_);
             }
-            PlayLoggingClient.NetworkInfo networkInfo = this.networkInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo = this.networkInfo;
             if (networkInfo != null) {
                 output.writeMessageLite(8, networkInfo);
             }
-            PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = this.playPassSubscriptionInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = this.playPassSubscriptionInfo;
             if (playPassSubscriptionInfo != null) {
                 output.writeMessageLite(9, playPassSubscriptionInfo);
             }
@@ -2416,11 +2415,11 @@ public abstract class PlayLoggingClient {
             if ((this.bitField0_ & 32) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeBoolSize(7, this.isDeviceInRetailMode_);
             }
-            PlayLoggingClient.NetworkInfo networkInfo = this.networkInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo = this.networkInfo;
             if (networkInfo != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(8, networkInfo);
             }
-            PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = this.playPassSubscriptionInfo;
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = this.playPassSubscriptionInfo;
             if (playPassSubscriptionInfo != null) {
                 return computeSerializedSize + CodedOutputStream.computeMessageSize(9, playPassSubscriptionInfo);
             }
@@ -2508,18 +2507,18 @@ public abstract class PlayLoggingClient {
                         this.bitField0_ |= 32;
                         break;
                     case 66:
-                        PlayLoggingClient.NetworkInfo networkInfo = (PlayLoggingClient.NetworkInfo) input.readMessageLite(PlayLoggingClient.NetworkInfo.parser());
-                        PlayLoggingClient.NetworkInfo networkInfo2 = this.networkInfo;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo.parser());
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo2 = this.networkInfo;
                         if (networkInfo2 != null) {
-                            networkInfo = networkInfo2.toBuilder().mergeFrom((PlayLoggingClient.NetworkInfo.Builder) networkInfo).build();
+                            networkInfo = networkInfo2.toBuilder().mergeFrom(networkInfo).build();
                         }
                         this.networkInfo = networkInfo;
                         break;
                     case 74:
-                        PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = (PlayLoggingClient.PlayPassSubscriptionInfo) input.readMessageLite(PlayLoggingClient.PlayPassSubscriptionInfo.parser());
-                        PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo2 = this.playPassSubscriptionInfo;
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo.parser());
+                        com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo2 = this.playPassSubscriptionInfo;
                         if (playPassSubscriptionInfo2 != null) {
-                            playPassSubscriptionInfo = playPassSubscriptionInfo2.toBuilder().mergeFrom((PlayLoggingClient.PlayPassSubscriptionInfo.Builder) playPassSubscriptionInfo).build();
+                            playPassSubscriptionInfo = playPassSubscriptionInfo2.toBuilder().mergeFrom(playPassSubscriptionInfo).build();
                         }
                         this.playPassSubscriptionInfo = playPassSubscriptionInfo;
                         break;

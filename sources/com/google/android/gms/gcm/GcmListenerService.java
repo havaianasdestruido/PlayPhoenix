@@ -23,12 +23,12 @@ public abstract class GcmListenerService extends zzb {
         Bundle extras = intent.getExtras();
         extras.remove("message_type");
         extras.remove("androidx.contentpager.content.wakelockid");
-        if (zza.zzM(extras)) {
-            if (!zza.zzbB(this)) {
-                zza.zzbA(this).zzO(extras);
+        if (com.google.android.gms.gcm.zza.zzM(extras)) {
+            if (!com.google.android.gms.gcm.zza.zzbB(this)) {
+                com.google.android.gms.gcm.zza.zzbA(this).zzO(extras);
                 return;
             }
-            zza.zzN(extras);
+            com.google.android.gms.gcm.zza.zzN(extras);
         }
         String string = extras.getString("from");
         extras.remove("from");

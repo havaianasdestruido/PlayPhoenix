@@ -95,8 +95,7 @@ public class SharedPreviewClient {
                 Closeables.closeQuietly(content);
                 MusicRequest.releaseResponse(httpGet, sendRequest);
                 return jsonResponse;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
             }
         } catch (IOException e) {
             Log.e("SharedPreviewClient", "Exception: ", e);
@@ -105,5 +104,6 @@ public class SharedPreviewClient {
             Log.e("SharedPreviewClient", "Exception: ", e2);
             return null;
         }
+        throw new AssertionError("Unreachable");
     }
 }

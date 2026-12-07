@@ -14,6 +14,6 @@ public final class ac extends aa {
 
     @Override // com.google.android.youtube.player.internal.aa
     public final d a(Activity activity, b bVar, boolean z) throws w.a {
-        return w.a(activity, bVar.a(), z);
+        return w.a(activity, bVar.aBinder(), z);
     }
 }

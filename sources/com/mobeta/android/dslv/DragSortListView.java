@@ -720,25 +720,27 @@ public class DragSortListView extends ListView {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes2.dex */
     public class LiftAnimator extends SmoothAnimator {
+        public LiftAnimator(float s, int d) {
+            super(s, d);
+        }
         private float mFinalDragDeltaY;
         private float mInitDragDeltaY;
-        final /* synthetic */ DragSortListView this$0;
 
         @Override // com.mobeta.android.dslv.DragSortListView.SmoothAnimator
         public void onStart() {
-            this.mInitDragDeltaY = this.this$0.mDragDeltaY;
-            this.mFinalDragDeltaY = this.this$0.mFloatViewHeightHalf;
+            this.mInitDragDeltaY = DragSortListView.this.mDragDeltaY;
+            this.mFinalDragDeltaY = DragSortListView.this.mFloatViewHeightHalf;
         }
 
         @Override // com.mobeta.android.dslv.DragSortListView.SmoothAnimator
         public void onUpdate(float frac, float smoothFrac) {
-            if (this.this$0.mDragState != 4) {
+            if (DragSortListView.this.mDragState != 4) {
                 cancel();
                 return;
             }
-            this.this$0.mDragDeltaY = (int) ((this.mFinalDragDeltaY * smoothFrac) + ((1.0f - smoothFrac) * this.mInitDragDeltaY));
-            this.this$0.mFloatLoc.y = this.this$0.mY - this.this$0.mDragDeltaY;
-            this.this$0.doDragFloatView(true);
+            DragSortListView.this.mDragDeltaY = (int) ((this.mFinalDragDeltaY * smoothFrac) + ((1.0f - smoothFrac) * this.mInitDragDeltaY));
+            DragSortListView.this.mFloatLoc.y = DragSortListView.this.mY - DragSortListView.this.mDragDeltaY;
+            DragSortListView.this.doDragFloatView(true);
         }
     }
 
@@ -1196,9 +1198,9 @@ public class DragSortListView extends ListView {
     }
 
     private void updateScrollStarts() {
-        int height;
         int paddingTop = getPaddingTop();
-        float height2 = (getHeight() - paddingTop) - getPaddingBottom();
+        int height = (getHeight() - paddingTop) - getPaddingBottom();
+        float height2 = height;
         float f = paddingTop;
         float f2 = (this.mDragUpScrollStartFrac * height2) + f;
         this.mUpScrollStartYF = f2;

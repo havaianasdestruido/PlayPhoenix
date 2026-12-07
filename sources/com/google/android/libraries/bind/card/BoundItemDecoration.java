@@ -49,7 +49,7 @@ public final class BoundItemDecoration extends RecyclerView.ItemDecoration {
         if (!(view instanceof DataView) || (data = ((DataView) view).getData()) == null || !data.containsKey(DK_BOUND_CHILD_DECORATIONS)) {
             return;
         }
-        for (ContextDependentDecoration contextDependentDecoration : (List) data.get(DK_BOUND_CHILD_DECORATIONS, parent.getContext())) {
+        for (ContextDependentDecoration contextDependentDecoration : (List<ContextDependentDecoration>) data.get(DK_BOUND_CHILD_DECORATIONS, parent.getContext())) {
             if (contextDependentDecoration.inflatedDecoration != null) {
                 contextDependentDecoration.inflatedDecoration.applyItemOffsets(outRect, view.getContext());
             } else {
@@ -96,9 +96,9 @@ public final class BoundItemDecoration extends RecyclerView.ItemDecoration {
 
     /* loaded from: classes.dex */
     public static class ContextDependentDecoration {
-        final String id;
-        final BoundChildDecoration inflatedDecoration;
-        final ContextDependentProperty<BoundChildDecoration> rawDecoration;
+        String id;
+        BoundChildDecoration inflatedDecoration;
+        ContextDependentProperty<BoundChildDecoration> rawDecoration;
 
         public boolean equals(Object obj) {
             if (obj instanceof ContextDependentDecoration) {

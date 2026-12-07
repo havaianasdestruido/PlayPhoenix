@@ -10,11 +10,11 @@ public class PrimesJankConfigurations {
             return null;
         }
     };
-    private final boolean enabled;
-    private final JankMetricExtensionProvider metricExtensionProvider;
-    private final boolean monitorActivities;
-    private final int sampleRatePerSecond;
-    private final boolean useAnimator;
+    private boolean enabled;
+    private JankMetricExtensionProvider metricExtensionProvider;
+    private boolean monitorActivities;
+    private int sampleRatePerSecond;
+    private boolean useAnimator;
 
     public boolean isEnabled() {
         return this.enabled;

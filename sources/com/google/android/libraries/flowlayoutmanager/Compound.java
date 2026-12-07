@@ -62,6 +62,7 @@ public final class Compound {
         int i = typedValue.type;
         if (i == 4) {
             float f = typedValue.getFloat();
+        int r2;
             if (isSize && f < 0.0f) {
                 String positionDescription2 = typedArray.getPositionDescription();
                 StringBuilder sb2 = new StringBuilder(String.valueOf(positionDescription2).length() + 55 + String.valueOf(attrName).length());
@@ -82,6 +83,7 @@ public final class Compound {
             throw new IllegalArgumentException(sb3.toString());
         } else if (i == 5) {
             float dimension = typedValue.getDimension(typedArray.getResources().getDisplayMetrics());
+        int r2 = 0;
             if (!isSize || dimension >= 1.0f) {
                 r2 = Math.round(dimension);
             } else if (dimension < 0.0f) {

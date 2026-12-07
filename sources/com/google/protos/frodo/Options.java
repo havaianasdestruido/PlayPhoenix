@@ -19,7 +19,7 @@ public final class Options {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CType extends GeneratedMessageLite<CType, Builder> implements CTypeOrBuilder {
+    public static final class CType extends GeneratedMessageLite<CType, CType.Builder> implements CTypeOrBuilder {
         private static final CType DEFAULT_INSTANCE;
         private static volatile Parser<CType> PARSER;
 

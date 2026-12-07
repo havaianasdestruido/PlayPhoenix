@@ -70,8 +70,7 @@ public abstract class zzr<T extends zzq> extends zzc {
                         if (!TextUtils.isEmpty(attributeValue4) && !TextUtils.isEmpty(trim)) {
                             try {
                                 this.zzaeH.zzd(attributeValue4, Integer.parseInt(trim));
-                            } catch (NumberFormatException e2) {
-                                e = e2;
+                            } catch (NumberFormatException e) {
                                 str = "Error parsing int configuration value";
                                 zzc(str, trim, e);
                                 eventType = xmlResourceParser.next();

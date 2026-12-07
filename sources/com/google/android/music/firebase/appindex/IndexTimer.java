@@ -12,12 +12,12 @@ public class IndexTimer {
     private final long timeout;
 
     public IndexTimer(Handler handler, long timeout) {
-        this.handler = new Handler(handler.getLooper(), new Handler.Callback(this) { // from class: com.google.android.music.firebase.appindex.IndexTimer$$Lambda$0
+        this.handler = new Handler(handler.getLooper(), new Handler.Callback() { // from class: com.google.android.music.firebase.appindex.IndexTimer$$Lambda$0
             private final IndexTimer arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = IndexTimer.this;
             }
 
             @Override // android.os.Handler.Callback

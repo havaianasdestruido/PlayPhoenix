@@ -250,7 +250,7 @@ public class InnerjamProtoParser {
             i4++;
         }
         int i5 = 0;
-        for (FullBleedModuleV1Proto.FullBleedModule fullBleedModule2 : arrayList2) {
+        for (FullBleedModuleV1Proto.FullBleedModule fullBleedModule2 : (Iterable<FullBleedModuleV1Proto.FullBleedModule>) (Iterable) (arrayList2)) {
             List<InnerjamCluster> parseFullBleedModule = parseFullBleedModule(fullBleedModule2, i5, responseFetchTime);
             int intValue = ((Integer) hashMap2.get(fullBleedModule2)).intValue();
             if (parseFullBleedModule.isEmpty()) {
@@ -364,6 +364,7 @@ public class InnerjamProtoParser {
             columnIndexableCursor = null;
         }
         try {
+            if (false) { throw (MusicUtils.QueryException) null; }
             if (columnIndexableCursor.moveToPosition(max)) {
                 int i = 0;
                 while (true) {
@@ -391,8 +392,7 @@ public class InnerjamProtoParser {
         } catch (MusicUtils.QueryException e2) {
             IOUtils.safeClose(columnIndexableCursor);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
             throw th;
         }
@@ -407,9 +407,9 @@ public class InnerjamProtoParser {
         long minimumUnpropagatedPlayTime = this.mActivityEventsUtils.getMinimumUnpropagatedPlayTime(Store.computeAccountHash(this.mAccount));
         long min = minimumUnpropagatedPlayTime != -1 ? Math.min(responseFetchTime, minimumUnpropagatedPlayTime) : responseFetchTime;
         HashSet hashSet = new HashSet();
-        ImmutableList.Builder add = ImmutableList.builder().add((ImmutableList.Builder) "ItemDate");
+        ImmutableList.Builder add = ImmutableList.builder().add("ItemDate");
         for (String str : this.mProjection) {
-            add.add((ImmutableList.Builder) str);
+            add.add(str);
         }
         try {
             columnIndexableCursor = MusicUtils.safeQuery(this.mContext, MusicContent.Recent.CONTENT_URI, (String[]) add.build().toArray(new String[0]), null, null, null);
@@ -459,15 +459,14 @@ public class InnerjamProtoParser {
                 return null;
             }
             return InnerjamCluster.newBuilder().setItemList(arrayList).setClusterDisplayType(1).build();
-        } catch (MusicUtils.QueryException e2) {
-            e = e2;
+        } catch (MusicUtils.QueryException e) {
             columnIndexableCursor = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
             IOUtils.safeClose(columnIndexableCursor);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
+        throw new AssertionError("Unreachable");
     }
 
     private void copyRecentCursorRowIntoDocumentCursor(Cursor recentCursor, String logToken, String pageToken, int pagePos, int itemPosInPage) {

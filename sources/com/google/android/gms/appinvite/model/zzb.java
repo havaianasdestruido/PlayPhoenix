@@ -3,7 +3,6 @@ package com.google.android.gms.appinvite.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.appinvite.model.ContactPerson;
-import com.google.android.gms.common.internal.safeparcel.zzb;
 import com.google.android.gms.common.internal.safeparcel.zzc;
 import com.google.android.gms.people.model.AvatarReference;
 import java.util.ArrayList;
@@ -69,7 +68,7 @@ public class zzb implements Parcelable.Creator<ContactPerson> {
         StringBuilder sb = new StringBuilder(37);
         sb.append("Overread allowed size end=");
         sb.append(zzdA);
-        throw new zzb.zza(sb.toString(), parcel);
+        throw new com.google.android.gms.common.internal.safeparcel.zzb.zza(sb.toString(), parcel);
     }
 
     @Override // android.os.Parcelable.Creator

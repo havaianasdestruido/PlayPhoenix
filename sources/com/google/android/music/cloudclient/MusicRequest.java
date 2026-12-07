@@ -283,8 +283,7 @@ public class MusicRequest {
                     sb7.append(statusCode);
                     throw new HttpResponseException(statusCode, sb7.toString());
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 releaseResponse(httpRequestBase, httpResponse);
                 throw th;
             }

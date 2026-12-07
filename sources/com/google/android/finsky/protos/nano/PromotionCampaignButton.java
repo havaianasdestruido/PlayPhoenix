@@ -131,7 +131,7 @@ public final class PromotionCampaignButton extends ExtendableMessageNano<Promoti
                 PromotionCampaignButtonStyle promotionCampaignButtonStyle = (PromotionCampaignButtonStyle) input.readMessageLite(PromotionCampaignButtonStyle.parser());
                 PromotionCampaignButtonStyle promotionCampaignButtonStyle2 = this.style;
                 if (promotionCampaignButtonStyle2 != null) {
-                    promotionCampaignButtonStyle = promotionCampaignButtonStyle2.toBuilder().mergeFrom((PromotionCampaignButtonStyle.Builder) promotionCampaignButtonStyle).build();
+                    promotionCampaignButtonStyle = promotionCampaignButtonStyle2.toBuilder().mergeFrom(promotionCampaignButtonStyle).build();
                 }
                 this.style = promotionCampaignButtonStyle;
             }

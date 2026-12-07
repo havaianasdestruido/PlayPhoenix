@@ -61,7 +61,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         if (this.memoizedHashCode != 0) {
             return this.memoizedHashCode;
         }
-        this.memoizedHashCode = Protobuf.getInstance().schemaFor((Protobuf) this).hashCode(this);
+        this.memoizedHashCode = Protobuf.getInstance().schemaFor(this).hashCode(this);
         return this.memoizedHashCode;
     }
 
@@ -72,11 +72,11 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         if (!getDefaultInstanceForType().getClass().isInstance(other)) {
             return false;
         }
-        return Protobuf.getInstance().schemaFor((Protobuf) this).equals(this, (GeneratedMessageLite) other);
+        return Protobuf.getInstance().schemaFor(this).equals(this, (GeneratedMessageLite) other);
     }
 
     protected void makeImmutable() {
-        Protobuf.getInstance().schemaFor((Protobuf) this).makeImmutable(this);
+        Protobuf.getInstance().schemaFor(this).makeImmutable(this);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -86,7 +86,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
 
     @Override // com.google.protobuf.MessageLiteOrBuilder
     public final boolean isInitialized() {
-        return isInitialized(this, Boolean.TRUE.booleanValue());
+        return isInitialized((MessageType) this, Boolean.TRUE.booleanValue());
     }
 
     @Override // com.google.protobuf.MessageLite
@@ -117,13 +117,13 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
 
     @Override // com.google.protobuf.MessageLite
     public void writeTo(CodedOutputStream output) throws IOException {
-        Protobuf.getInstance().schemaFor((Protobuf) this).writeTo(this, CodedOutputStreamWriter.forCodedOutput(output));
+        Protobuf.getInstance().schemaFor(this).writeTo(this, CodedOutputStreamWriter.forCodedOutput(output));
     }
 
     @Override // com.google.protobuf.MessageLite
     public int getSerializedSize() {
         if (this.memoizedSerializedSize == -1) {
-            this.memoizedSerializedSize = Protobuf.getInstance().schemaFor((Protobuf) this).getSerializedSize(this);
+            this.memoizedSerializedSize = Protobuf.getInstance().schemaFor(this).getSerializedSize(this);
         }
         return this.memoizedSerializedSize;
     }
@@ -170,11 +170,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         protected MessageType instance;
         protected boolean isBuilt = false;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.protobuf.AbstractMessageLite.Builder
-        protected /* bridge */ /* synthetic */ AbstractMessageLite.Builder internalMergeFrom(AbstractMessageLite message) {
-            return internalMergeFrom((Builder<MessageType, BuilderType>) ((GeneratedMessageLite) message));
-        }
 
         /* JADX INFO: Access modifiers changed from: protected */
         public Builder(MessageType defaultInstance) {
@@ -229,17 +224,17 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
 
         protected BuilderType internalMergeFrom(MessageType message) {
-            return mergeFrom((Builder<MessageType, BuilderType>) message);
+            return mergeFrom(message);
         }
 
         public BuilderType mergeFrom(MessageType message) {
             copyOnWrite();
             mergeFromInstance(this.instance, message);
-            return this;
+            return (BuilderType) this;
         }
 
         private void mergeFromInstance(MessageType dest, MessageType src) {
-            Protobuf.getInstance().schemaFor((Protobuf) dest).mergeFrom(dest, src);
+            Protobuf.getInstance().schemaFor(dest).mergeFrom(dest, src);
         }
 
         @Override // com.google.protobuf.MessageLiteOrBuilder
@@ -251,8 +246,8 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         public BuilderType mergeFrom(byte[] input, int offset, int length, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
             copyOnWrite();
             try {
-                Protobuf.getInstance().schemaFor((Protobuf) this.instance).mergeFrom(this.instance, input, offset, offset + length, new ArrayDecoders.Registers(extensionRegistry));
-                return this;
+                Protobuf.getInstance().schemaFor(this.instance).mergeFrom(this.instance, input, offset, offset + length, new ArrayDecoders.Registers(extensionRegistry));
+                return (BuilderType) this;
             } catch (InvalidProtocolBufferException e) {
                 throw e;
             } catch (IOException e2) {
@@ -266,8 +261,8 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         public BuilderType mergeFrom(CodedInputStream input, ExtensionRegistryLite extensionRegistry) throws IOException {
             copyOnWrite();
             try {
-                Protobuf.getInstance().schemaFor((Protobuf) this.instance).mergeFrom(this.instance, CodedInputStreamReader.forCodedInput(input), extensionRegistry);
-                return this;
+                Protobuf.getInstance().schemaFor(this.instance).mergeFrom(this.instance, CodedInputStreamReader.forCodedInput(input), extensionRegistry);
+                return (BuilderType) this;
             } catch (RuntimeException e) {
                 if (e.getCause() instanceof IOException) {
                     throw ((IOException) e.getCause());
@@ -318,7 +313,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     }
 
     public static <ContainingType extends MessageLite, Type> GeneratedExtension<ContainingType, Type> newRepeatedGeneratedExtension(final ContainingType containingTypeDefaultInstance, final MessageLite messageDefaultInstance, final Internal.EnumLiteMap<?> enumTypeMap, final int number, final WireFormat.FieldType type, final boolean isPacked, final Class singularType) {
-        return new GeneratedExtension<>(containingTypeDefaultInstance, Collections.emptyList(), messageDefaultInstance, new ExtensionDescriptor(enumTypeMap, number, type, true, isPacked), singularType);
+        return new GeneratedExtension(containingTypeDefaultInstance, Collections.emptyList(), messageDefaultInstance, new ExtensionDescriptor(enumTypeMap, number, type, true, isPacked), singularType);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -370,7 +365,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.protobuf.FieldSet.FieldDescriptorLite
         public MessageLite.Builder internalMergeFrom(MessageLite.Builder to, MessageLite from) {
-            return ((Builder) to).mergeFrom((Builder) ((GeneratedMessageLite) from));
+            return ((Builder) to).mergeFrom((GeneratedMessageLite) from);
         }
 
         @Override // com.google.protobuf.FieldSet.FieldDescriptorLite
@@ -447,7 +442,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         if (byteValue == 0) {
             return false;
         }
-        boolean isInitialized = Protobuf.getInstance().schemaFor((Protobuf) message).isInitialized(message);
+        boolean isInitialized = Protobuf.getInstance().schemaFor(message).isInitialized(message);
         if (shouldMemoize) {
             message.dynamicMethod(MethodToInvoke.SET_MEMOIZED_IS_INITIALIZED, isInitialized ? message : null);
         }
@@ -463,7 +458,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     /* JADX WARN: Type inference failed for: r1v1, types: [com.google.protobuf.Internal$IntList] */
     public static Internal.IntList mutableCopy(Internal.IntList list) {
         int size = list.size();
-        return list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+        return (Internal.IntList) list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -475,7 +470,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     /* JADX WARN: Type inference failed for: r1v1, types: [com.google.protobuf.Internal$LongList] */
     public static Internal.LongList mutableCopy(Internal.LongList list) {
         int size = list.size();
-        return list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+        return (Internal.LongList) list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -511,7 +506,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     static <T extends GeneratedMessageLite<T, ?>> T parsePartialFrom(T instance, CodedInputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         T t = (T) instance.dynamicMethod(MethodToInvoke.NEW_MUTABLE_INSTANCE);
         try {
-            Schema schemaFor = Protobuf.getInstance().schemaFor((Protobuf) t);
+            Schema schemaFor = Protobuf.getInstance().schemaFor(t);
             schemaFor.mergeFrom(t, CodedInputStreamReader.forCodedInput(input), extensionRegistry);
             schemaFor.makeImmutable(t);
             return t;
@@ -531,7 +526,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     static <T extends GeneratedMessageLite<T, ?>> T parsePartialFrom(T instance, byte[] input, int offset, int length, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         T t = (T) instance.dynamicMethod(MethodToInvoke.NEW_MUTABLE_INSTANCE);
         try {
-            Schema schemaFor = Protobuf.getInstance().schemaFor((Protobuf) t);
+            Schema schemaFor = Protobuf.getInstance().schemaFor(t);
             schemaFor.mergeFrom(t, input, offset, offset + length, new ArrayDecoders.Registers(extensionRegistry));
             schemaFor.makeImmutable(t);
             if (t.memoizedHashCode != 0) {

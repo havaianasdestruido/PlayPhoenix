@@ -88,12 +88,12 @@ public final class ConfigurationContentLoader implements FlagLoader {
         StrictMode.ThreadPolicy allowThreadDiskReads = StrictMode.allowThreadDiskReads();
         try {
             try {
-                return (Map) FlagLoader$$CC.executeBinderAware$$STATIC$$(new FlagLoader.BinderAwareFunction(this) { // from class: com.google.android.libraries.phenotype.client.ConfigurationContentLoader$$Lambda$0
+                return (Map) FlagLoader$$CC.executeBinderAware$$STATIC$$(new FlagLoader.BinderAwareFunction() { // from class: com.google.android.libraries.phenotype.client.ConfigurationContentLoader$$Lambda$0
                     private final ConfigurationContentLoader arg$1;
 
                     /* JADX INFO: Access modifiers changed from: package-private */
                     {
-                        this.arg$1 = this;
+                        this.arg$1 = ConfigurationContentLoader.this;
                     }
 
                     @Override // com.google.android.libraries.phenotype.client.FlagLoader.BinderAwareFunction

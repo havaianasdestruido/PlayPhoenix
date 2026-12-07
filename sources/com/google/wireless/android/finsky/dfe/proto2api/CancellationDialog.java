@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class CancellationDialog extends GeneratedMessageLite<CancellationDialog, Builder> implements CancellationDialogOrBuilder {
+public final class CancellationDialog extends GeneratedMessageLite<CancellationDialog, CancellationDialog.Builder> implements CancellationDialogOrBuilder {
     private static final CancellationDialog DEFAULT_INSTANCE;
     private static volatile Parser<CancellationDialog> PARSER;
 

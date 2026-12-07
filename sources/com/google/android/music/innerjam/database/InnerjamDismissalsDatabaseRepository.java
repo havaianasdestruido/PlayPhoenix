@@ -29,7 +29,7 @@ public class InnerjamDismissalsDatabaseRepository {
 
     /* loaded from: classes2.dex */
     private class InnerjamDismissalIdExtractor implements IdExtractor<InnerjamDismissal> {
-        private InnerjamDismissalIdExtractor(final InnerjamDismissalsDatabaseRepository this$0) {
+        private InnerjamDismissalIdExtractor() {
         }
 
         @Override // com.google.android.music.store.utils.IdExtractor
@@ -40,7 +40,7 @@ public class InnerjamDismissalsDatabaseRepository {
 
     /* loaded from: classes2.dex */
     private class InnerjamDismissalOnCursorMapper implements Mapper<ColumnIndexableCursor, InnerjamDismissal> {
-        private InnerjamDismissalOnCursorMapper(final InnerjamDismissalsDatabaseRepository this$0) {
+        private InnerjamDismissalOnCursorMapper() {
         }
 
         @Override // com.google.android.music.store.utils.Mapper
@@ -51,7 +51,7 @@ public class InnerjamDismissalsDatabaseRepository {
 
     /* loaded from: classes2.dex */
     private class InnerjamDismissalContentValuesMapper implements Mapper<InnerjamDismissal, ContentValues> {
-        private InnerjamDismissalContentValuesMapper(final InnerjamDismissalsDatabaseRepository this$0) {
+        private InnerjamDismissalContentValuesMapper() {
         }
 
         @Override // com.google.android.music.store.utils.Mapper
@@ -93,6 +93,6 @@ public class InnerjamDismissalsDatabaseRepository {
     }
 
     private void addDismissal(InnerjamDismissalType dismissalType, String dismissalId, String logToken, String dismissalToken) {
-        this.mDatabaseRepositoryHelper.insert((DatabaseRepositoryHelper<InnerjamDismissal>) InnerjamDismissal.builder().dismissalTimestamp(Long.valueOf(this.mClock.nowAsDate().getTime())).dismissalId(dismissalId).dismissalType(dismissalType).logToken(logToken).dismissalToken(dismissalToken).build());
+        this.mDatabaseRepositoryHelper.insert(InnerjamDismissal.builder().dismissalTimestamp(Long.valueOf(this.mClock.nowAsDate().getTime())).dismissalId(dismissalId).dismissalType(dismissalType).logToken(logToken).dismissalToken(dismissalToken).build());
     }
 }

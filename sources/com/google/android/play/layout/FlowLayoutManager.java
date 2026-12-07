@@ -39,7 +39,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
     private int mPendingScrollPosition;
     private int mPendingScrollPositionOffset;
     private boolean mRespectChildLayoutRequests;
-    private final List<ParagraphInfo> mSections;
+    private List<ParagraphInfo> mSections;
     private boolean mTrueAnchorAtPositionZero;
     private OnViewRenderedListener mViewRenderedListener;
     private boolean mWasViewRenderedListenerAutoRegistered;
@@ -1715,8 +1715,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
                     paragraphInfo = paragraphInfo2;
                 }
                 i2 = i3;
-            } catch (RuntimeException e2) {
-                e = e2;
+            } catch (RuntimeException e) {
             }
         }
         return i;

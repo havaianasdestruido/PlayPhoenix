@@ -13,7 +13,7 @@ public final class zzou implements zzov {
     public zzqh<AdvertisingIdClient.Info> zzG(final Context context) {
         final zzqe zzqeVar = new zzqe();
         if (zzeo.zzfd().zzag(context)) {
-            zzpi.zza(new Runnable(this) { // from class: com.google.android.gms.internal.zzou.1
+            zzpi.zza(new Runnable() { // from class: com.google.android.gms.internal.zzou.1
                 @Override // java.lang.Runnable
                 public void run() {
                     try {

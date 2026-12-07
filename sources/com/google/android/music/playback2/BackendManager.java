@@ -168,7 +168,7 @@ public class BackendManager {
 
     public Content resolveContent(PlayQueueItem item, boolean isRemoteCopyPrefered) {
         int i;
-        ContentIdentifier contentIdentifier;
+        ContentIdentifier contentIdentifier = null;
         String str;
         boolean z;
         boolean z2;

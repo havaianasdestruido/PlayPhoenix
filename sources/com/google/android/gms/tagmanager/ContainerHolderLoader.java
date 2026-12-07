@@ -107,9 +107,9 @@ public class ContainerHolderLoader extends zzyt<ContainerHolder> {
                         zzb = ContainerHolderLoader.this.zzctw;
                     } else {
                         containerHolderLoader = ContainerHolderLoader.this;
-                        zzb = ContainerHolderLoader.this.zzb(Status.zzaLf);
+                        zzb = ContainerHolderLoader.this.zzbCreateFailed(Status.zzaLf);
                     }
-                    containerHolderLoader.zzb((ContainerHolderLoader) zzb);
+                    containerHolderLoader.zzb(zzb);
                 }
             }
             ContainerHolderLoader.this.zzaP(ContainerHolderLoader.this.zzctt.getRetryPeriodMilliseconds());
@@ -232,7 +232,7 @@ public class ContainerHolderLoader extends zzyt<ContainerHolder> {
             this.zzctw.zza(container);
         }
         if (!isReady() && this.zzctB.zzb(container)) {
-            zzb((ContainerHolderLoader) this.zzctw);
+            zzb(this.zzctw);
         }
     }
 
@@ -277,7 +277,7 @@ public class ContainerHolderLoader extends zzyt<ContainerHolder> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.android.gms.internal.zzyt
     /* renamed from: createFailedResult */
-    public ContainerHolder zzb(Status status) {
+    public ContainerHolder zzbCreateFailed(Status status) {
         if (this.zzctw != null) {
             return this.zzctw;
         }

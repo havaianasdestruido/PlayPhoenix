@@ -83,7 +83,7 @@ public final class PurchaseOptionV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PurchaseOption extends GeneratedMessageLite<PurchaseOption, Builder> implements PurchaseOptionOrBuilder {
+    public static final class PurchaseOption extends GeneratedMessageLite<PurchaseOption, PurchaseOption.Builder> implements PurchaseOptionOrBuilder {
         private static final PurchaseOption DEFAULT_INSTANCE;
         private static volatile Parser<PurchaseOption> PARSER;
         private int typeCase_ = 0;
@@ -227,7 +227,7 @@ public final class PurchaseOptionV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SubscriptionPurchaseInfo extends GeneratedMessageLite<SubscriptionPurchaseInfo, Builder> implements SubscriptionPurchaseInfoOrBuilder {
+    public static final class SubscriptionPurchaseInfo extends GeneratedMessageLite<SubscriptionPurchaseInfo, SubscriptionPurchaseInfo.Builder> implements SubscriptionPurchaseInfoOrBuilder {
         private static final SubscriptionPurchaseInfo DEFAULT_INSTANCE;
         private static volatile Parser<SubscriptionPurchaseInfo> PARSER;
         private int acquireServiceProvider_;
@@ -341,7 +341,7 @@ public final class PurchaseOptionV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FoplessOffer extends GeneratedMessageLite<FoplessOffer, Builder> implements FoplessOfferOrBuilder {
+    public static final class FoplessOffer extends GeneratedMessageLite<FoplessOffer, FoplessOffer.Builder> implements FoplessOfferOrBuilder {
         private static final FoplessOffer DEFAULT_INSTANCE;
         private static volatile Parser<FoplessOffer> PARSER;
         private String offerId_ = "";
@@ -408,7 +408,7 @@ public final class PurchaseOptionV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FinskyOffer extends GeneratedMessageLite<FinskyOffer, Builder> implements FinskyOfferOrBuilder {
+    public static final class FinskyOffer extends GeneratedMessageLite<FinskyOffer, FinskyOffer.Builder> implements FinskyOfferOrBuilder {
         private static final FinskyOffer DEFAULT_INSTANCE;
         private static volatile Parser<FinskyOffer> PARSER;
         private int docType_;

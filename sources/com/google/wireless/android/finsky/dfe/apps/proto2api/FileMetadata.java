@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class FileMetadata extends GeneratedMessageLite<FileMetadata, Builder> implements FileMetadataOrBuilder {
+public final class FileMetadata extends GeneratedMessageLite<FileMetadata, FileMetadata.Builder> implements FileMetadataOrBuilder {
     private static final FileMetadata DEFAULT_INSTANCE;
     private static volatile Parser<FileMetadata> PARSER;
 

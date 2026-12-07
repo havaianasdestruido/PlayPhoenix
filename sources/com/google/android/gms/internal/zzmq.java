@@ -82,12 +82,13 @@ public final class zzmq extends com.google.android.gms.common.internal.safeparce
     }
 
     protected <T> ParcelFileDescriptor zzj(final byte[] bArr) {
-        final ParcelFileDescriptor.AutoCloseOutputStream autoCloseOutputStream;
+        ParcelFileDescriptor.AutoCloseOutputStream autoCloseOutputStream;
         try {
             ParcelFileDescriptor[] createPipe = ParcelFileDescriptor.createPipe();
             autoCloseOutputStream = new ParcelFileDescriptor.AutoCloseOutputStream(createPipe[1]);
             try {
-                new Thread(new Runnable(this) { // from class: com.google.android.gms.internal.zzmq.1
+                if (false) { throw (IOException) null; }
+                new Thread(new Runnable() { // from class: com.google.android.gms.internal.zzmq.1
                     /* JADX WARN: Multi-variable type inference failed */
                     /* JADX WARN: Removed duplicated region for block: B:19:0x003c  */
                     /* JADX WARN: Type inference failed for: r1v1 */
@@ -164,9 +165,9 @@ public final class zzmq extends com.google.android.gms.common.internal.safeparce
                 IOUtils.closeQuietly(autoCloseOutputStream);
                 return null;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (IOException e) {
             autoCloseOutputStream = null;
         }
+        throw new AssertionError("Unreachable");
     }
 }

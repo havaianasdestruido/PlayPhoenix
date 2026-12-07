@@ -100,6 +100,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         To view partially-correct code enable 'Show inconsistent code' option in preferences
     */
     public AppCompatSpinner(android.content.Context r7, android.util.AttributeSet r8, int r9, int r10, android.content.res.Resources.Theme r11) {
+        super(r7);
         /*
             r6 = this;
             r6.<init>(r7, r8, r9)

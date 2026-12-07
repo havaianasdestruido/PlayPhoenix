@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MembershipTierSummaryContainer extends GeneratedMessageLite<MembershipTierSummaryContainer, Builder> implements MembershipTierSummaryContainerOrBuilder {
+public final class MembershipTierSummaryContainer extends GeneratedMessageLite<MembershipTierSummaryContainer, MembershipTierSummaryContainer.Builder> implements MembershipTierSummaryContainerOrBuilder {
     private static final MembershipTierSummaryContainer DEFAULT_INSTANCE;
     private static volatile Parser<MembershipTierSummaryContainer> PARSER;
 

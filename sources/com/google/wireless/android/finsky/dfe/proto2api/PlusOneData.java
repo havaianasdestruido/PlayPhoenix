@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlusOneData extends GeneratedMessageLite<PlusOneData, Builder> implements PlusOneDataOrBuilder {
+public final class PlusOneData extends GeneratedMessageLite<PlusOneData, PlusOneData.Builder> implements PlusOneDataOrBuilder {
     private static final PlusOneData DEFAULT_INSTANCE;
     private static volatile Parser<PlusOneData> PARSER;
     private int bitField0_;

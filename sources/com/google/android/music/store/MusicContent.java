@@ -438,10 +438,10 @@ public final class MusicContent extends MusicContentApi {
                 }
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 columnIndexableCursor = null;
             }
+            throw new AssertionError("Unreachable");
         }
 
         public static Uri getPlaylistTracksUri(final long playlistId, final String shareToken, final int type) {
@@ -803,7 +803,7 @@ public final class MusicContent extends MusicContentApi {
             int i;
             Preconditions.checkArgument(localRadioId >= 0, "local radio id cannot be negative");
             String[] strArr = {"radio_seed_source_id", "radio_seed_source_type"};
-            new String[1][0] = "Nid";
+            String[] _unused = new String[]{"Nid"};
             try {
                 columnIndexableCursor = MusicUtils.query(context, getRadioStationUri(localRadioId), strArr, null, null, null);
                 if (columnIndexableCursor != null) {
@@ -847,10 +847,10 @@ public final class MusicContent extends MusicContentApi {
                 Log.e("MusicContent", sb2.toString());
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 columnIndexableCursor = null;
             }
+            throw new AssertionError("Unreachable");
         }
 
         public static String getTrackMetajamIdFromLockerId(Context context, String trackLockerId) {
@@ -874,9 +874,9 @@ public final class MusicContent extends MusicContentApi {
                 }
                 IOUtils.safeClose(query);
                 return null;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
             }
+            throw new AssertionError("Unreachable");
         }
 
         public static boolean isLockerTrackStation(MixDescriptor.Type type, String id) {

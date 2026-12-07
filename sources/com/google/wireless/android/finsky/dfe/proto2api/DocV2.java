@@ -9,7 +9,7 @@ import com.google.wireless.android.finsky.proto2api.FilterRules;
 import com.google.wireless.android.finsky.proto2api.Rating;
 
 /* loaded from: classes2.dex */
-public final class DocV2 extends GeneratedMessageLite<DocV2, Builder> implements DocV2OrBuilder {
+public final class DocV2 extends GeneratedMessageLite<DocV2, DocV2.Builder> implements DocV2OrBuilder {
     private static final DocV2 DEFAULT_INSTANCE;
     private static volatile Parser<DocV2> PARSER;
     private Rating.AggregateRating aggregateRating_;

@@ -167,7 +167,7 @@ public final class AudioTrack {
         }
         long nanoTime = System.nanoTime() / 1000;
         if (this.audioTimestampSet) {
-            return framesToDurationUs(this.audioTrackUtil.getTimestampFramePosition() + durationUsToFrames(((float) (nanoTime - (this.audioTrackUtil.getTimestampNanoTime() / 1000))) * this.audioTrackUtil.getPlaybackSpeed())) + this.startMediaTimeUs;
+            return framesToDurationUs(this.audioTrackUtil.getTimestampFramePosition() + durationUsToFrames((long) (((float) (nanoTime - (this.audioTrackUtil.getTimestampNanoTime() / 1000))) * this.audioTrackUtil.getPlaybackSpeed()))) + this.startMediaTimeUs;
         }
         if (this.playheadOffsetCount == 0) {
             j = this.audioTrackUtil.getPlaybackHeadPositionUs() + this.startMediaTimeUs;
@@ -354,7 +354,7 @@ public final class AudioTrack {
             return;
         }
         this.keepSessionIdAudioTrack = null;
-        new Thread(this) { // from class: com.google.android.exoplayer.audio.AudioTrack.2
+        new Thread() { // from class: com.google.android.exoplayer.audio.AudioTrack.2
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
                 audioTrack.release();
@@ -367,7 +367,7 @@ public final class AudioTrack {
     }
 
     private void maybeSampleSyncParams() {
-        Method method;
+        Method method = null;
         long playbackHeadPositionUs = this.audioTrackUtil.getPlaybackHeadPositionUs();
         if (playbackHeadPositionUs == 0) {
             return;

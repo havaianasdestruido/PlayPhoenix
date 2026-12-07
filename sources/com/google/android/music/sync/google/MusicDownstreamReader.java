@@ -44,10 +44,10 @@ class MusicDownstreamReader extends DownstreamReader {
 
     @Override // com.google.android.music.sync.common.DownstreamReader
     public void processServerEntity(QueueableSyncEntity serverEntity) throws HardSyncException, SoftSyncException {
-        SyncablePlaylistEntry syncablePlaylistEntry;
+        QueueableSyncEntity syncablePlaylistEntry;
         Track track;
         Pair<String, Integer> pair;
-        SyncablePlaylistEntry syncablePlaylistEntry2;
+        QueueableSyncEntity syncablePlaylistEntry2;
         DatabaseWrapper beginRead = this.mStore.beginRead();
         try {
             if (serverEntity instanceof Track) {
@@ -169,20 +169,18 @@ class MusicDownstreamReader extends DownstreamReader {
                 syncablePlaylistEntry = null;
                 track = null;
             }
-            if (track != null) {
-                try {
+            try {
+                if (track != null) {
                     this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(track, null));
-                } catch (ClosableBlockingQueue.QueueClosedException e2) {
-                    if (Log.isLoggable("MusicSyncAdapter", 2)) {
-                        Log.v("MusicSyncAdapter", "Failed to put an entry into the merge queue.  Bailing.");
-                        return;
-                    }
-                    return;
-                } catch (InterruptedException e3) {
-                    throw new SoftSyncException("Interrupted while putting into merge queue: ", e3);
                 }
+                this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(serverEntity, syncablePlaylistEntry));
+            } catch (ClosableBlockingQueue.QueueClosedException e2) {
+                if (Log.isLoggable("MusicSyncAdapter", 2)) {
+                    Log.v("MusicSyncAdapter", "Failed to put an entry into the merge queue.  Bailing.");
+                }
+            } catch (InterruptedException e3) {
+                throw new SoftSyncException("Interrupted while putting into merge queue: ", e3);
             }
-            this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(serverEntity, syncablePlaylistEntry));
         } finally {
             this.mStore.endRead(beginRead);
         }

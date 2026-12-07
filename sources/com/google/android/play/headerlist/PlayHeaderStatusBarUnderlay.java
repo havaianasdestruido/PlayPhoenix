@@ -119,7 +119,7 @@ public class PlayHeaderStatusBarUnderlay extends View implements Animator.Animat
             this.mFadeDirection = direction;
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, ALPHA, alpha, f);
             this.mAlphaAnimator = ofFloat;
-            ofFloat.setDuration(Math.abs(f - alpha) * 300.0f);
+            ofFloat.setDuration((long) (Math.abs(f - alpha) * 300.0f));
             this.mAlphaAnimator.setInterpolator(sLinearInterpolator);
             this.mAlphaAnimator.addListener(this);
             this.mAlphaAnimator.start();

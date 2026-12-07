@@ -57,8 +57,8 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
             /* JADX WARN: Type inference failed for: r1v0, types: [com.google.protobuf.ByteString$ByteIterator] */
             @Override // java.util.Comparator
             public int compare(ByteString former, ByteString latter) {
-                ?? iterator2 = former.iterator2();
-                ?? iterator22 = latter.iterator2();
+                ByteIterator iterator2 = (ByteIterator) former.iterator();
+                ByteIterator iterator22 = (ByteIterator) latter.iterator();
                 while (iterator2.hasNext() && iterator22.hasNext()) {
                     int compare = Integer.compare(ByteString.toInt(iterator2.nextByte()), ByteString.toInt(iterator22.nextByte()));
                     if (compare != 0) {
@@ -97,9 +97,9 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
     ByteString() {
     }
 
-    @Override // java.lang.Iterable
+    // @Override // java.lang.Iterable
     /* renamed from: iterator */
-    public Iterator<Byte> iterator2() {
+    public ByteIterator iterator() {
         return new AbstractByteIterator() { // from class: com.google.protobuf.ByteString.1
             private final int limit;
             private int position = 0;
@@ -334,7 +334,7 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
         }
 
         @Override // com.google.protobuf.ByteString
-        final void writeTo(ByteOutput output) throws IOException {
+        public final void writeTo(ByteOutput output) throws IOException {
             output.writeLazy(this.bytes, getOffsetIntoBytes(), size());
         }
 

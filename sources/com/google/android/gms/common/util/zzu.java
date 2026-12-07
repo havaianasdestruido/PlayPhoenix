@@ -19,10 +19,9 @@ public class zzu {
     }
 
     static String zzgx(int i) {
-        BufferedReader bufferedReader;
-        StrictMode.ThreadPolicy allowThreadDiskReads;
+        BufferedReader bufferedReader = null;
+        StrictMode.ThreadPolicy allowThreadDiskReads = null;
         BufferedReader bufferedReader2 = null;
-        r0 = null;
         String str = null;
         if (i <= 0) {
             return null;
@@ -43,8 +42,7 @@ public class zzu {
             StrictMode.setThreadPolicy(allowThreadDiskReads);
             str = bufferedReader.readLine().trim();
         } catch (IOException e2) {
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             bufferedReader2 = bufferedReader;
             IOUtils.closeQuietly(bufferedReader2);
             throw th;

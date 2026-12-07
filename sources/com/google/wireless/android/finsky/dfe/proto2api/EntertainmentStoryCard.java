@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class EntertainmentStoryCard extends GeneratedMessageLite<EntertainmentStoryCard, Builder> implements EntertainmentStoryCardOrBuilder {
+public final class EntertainmentStoryCard extends GeneratedMessageLite<EntertainmentStoryCard, EntertainmentStoryCard.Builder> implements EntertainmentStoryCardOrBuilder {
     private static final EntertainmentStoryCard DEFAULT_INSTANCE;
     private static volatile Parser<EntertainmentStoryCard> PARSER;
 

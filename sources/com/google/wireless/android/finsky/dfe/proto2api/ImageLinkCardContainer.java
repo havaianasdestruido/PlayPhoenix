@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ImageLinkCardContainer extends GeneratedMessageLite<ImageLinkCardContainer, Builder> implements ImageLinkCardContainerOrBuilder {
+public final class ImageLinkCardContainer extends GeneratedMessageLite<ImageLinkCardContainer, ImageLinkCardContainer.Builder> implements ImageLinkCardContainerOrBuilder {
     private static final ImageLinkCardContainer DEFAULT_INSTANCE;
     private static volatile Parser<ImageLinkCardContainer> PARSER;
 

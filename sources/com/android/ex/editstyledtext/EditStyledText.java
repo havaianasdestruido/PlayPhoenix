@@ -50,6 +50,9 @@ import java.util.Iterator;
 
 /* loaded from: classes.dex */
 public class EditStyledText extends EditText {
+    public EditStyledText(android.content.Context c) {
+        super(c);
+    }
     private static final NoCopySpan.Concrete SELECTING = new NoCopySpan.Concrete();
     private static CharSequence STR_CLEARSTYLES;
     private static CharSequence STR_HORIZONTALLINE;
@@ -472,7 +475,7 @@ public class EditStyledText extends EditText {
         private int mState;
         private boolean mTextIsFinishedFlag;
         private boolean mWaitInputFlag;
-        final /* synthetic */ EditStyledText this$0;
+
 
         public void onAction(int mode) {
             onAction(mode, true);
@@ -1028,8 +1031,8 @@ public class EditStyledText extends EditText {
             }
             this.mSkr.mNewStart = Selection.getSelectionStart(this.mEST.getText());
             this.mSkr.mNewEnd = Selection.getSelectionEnd(this.mEST.getText());
-            if (((InputMethodManager) this.this$0.getContext().getSystemService("input_method")).showSoftInput(this.mEST, 0, this.mSkr) && this.mSkr != null) {
-                Selection.setSelection(this.this$0.getText(), oldSelStart, oldSelEnd);
+            if (((InputMethodManager) EditStyledText.this.getContext().getSystemService("input_method")).showSoftInput(this.mEST, 0, this.mSkr) && this.mSkr != null) {
+                Selection.setSelection(EditStyledText.this.getText(), oldSelStart, oldSelEnd);
             }
         }
 
@@ -1059,7 +1062,7 @@ public class EditStyledText extends EditText {
     private class StyledTextConverter {
         private EditStyledText mEST;
         private StyledTextHtmlConverter mHtml;
-        final /* synthetic */ EditStyledText this$0;
+
 
         public void setStyledTextHtmlConverter(StyledTextHtmlConverter html) {
             this.mHtml = html;
@@ -1077,7 +1080,7 @@ public class EditStyledText extends EditText {
         public String getPreviewHtml() {
             this.mEST.clearComposingText();
             this.mEST.onRefreshZeoWidthChar();
-            String html = this.mHtml.toHtml(this.mEST.getText(), true, this.this$0.getMaxImageWidthDip(), this.this$0.getPaddingScale());
+            String html = this.mHtml.toHtml(this.mEST.getText(), true, EditStyledText.this.getMaxImageWidthDip(), EditStyledText.this.getPaddingScale());
             int backgroundColor = this.mEST.getBackgroundColor();
             String format = String.format("<body bgcolor=\"#%02X%02X%02X\">%s</body>", Integer.valueOf(Color.red(backgroundColor)), Integer.valueOf(Color.green(backgroundColor)), Integer.valueOf(Color.blue(backgroundColor)), html);
             int width = this.mEST.getWidth();
@@ -1109,9 +1112,9 @@ public class EditStyledText extends EditText {
                             InputStream openInputStream2 = StyledTextConverter.this.mEST.getContext().getContentResolver().openInputStream(parse);
                             int i = options.outWidth;
                             int i2 = options.outHeight;
-                            if (options.outWidth > StyledTextConverter.this.this$0.getMaxImageWidthPx()) {
-                                i = StyledTextConverter.this.this$0.getMaxImageWidthPx();
-                                i2 = (i2 * StyledTextConverter.this.this$0.getMaxImageWidthPx()) / options.outWidth;
+                            if (options.outWidth > EditStyledText.this.getMaxImageWidthPx()) {
+                                i = EditStyledText.this.getMaxImageWidthPx();
+                                i2 = (i2 * EditStyledText.this.getMaxImageWidthPx()) / options.outWidth;
                                 decodeStream = BitmapFactory.decodeStream(openInputStream2, new Rect(0, 0, i, i2), null);
                             } else {
                                 decodeStream = BitmapFactory.decodeStream(openInputStream2);
@@ -1142,6 +1145,11 @@ public class EditStyledText extends EditText {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public static class SoftKeyReceiver extends ResultReceiver {
+        SoftKeyReceiver() {
+
+            super(null);
+
+        }
         EditStyledText mEST;
         int mNewEnd;
         int mNewStart;
@@ -1297,7 +1305,10 @@ public class EditStyledText extends EditText {
 
         /* loaded from: classes.dex */
         public static class RescalableImageSpan extends ImageSpan {
-            private final int MAXWIDTH;
+    public RescalableImageSpan(android.graphics.drawable.Drawable d) {
+        super(d);
+    }
+            private int MAXWIDTH;
             Uri mContentUri;
             private Context mContext;
             private Drawable mDrawable;

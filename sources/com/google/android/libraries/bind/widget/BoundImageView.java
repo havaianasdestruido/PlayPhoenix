@@ -58,6 +58,7 @@ public class BoundImageView extends AppCompatImageView implements Bound {
             setColorFilter(data == null ? null : (ColorFilter) data.get(key2, getContext()));
         }
         Data.Key<Object> key3 = this.bindDrawableKey;
+        boolean r3 = false;
         if (key3 != null) {
             Object obj2 = data == null ? null : data.get(key3, getContext());
             if (obj2 instanceof Drawable) {

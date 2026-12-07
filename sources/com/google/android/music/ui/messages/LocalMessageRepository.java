@@ -20,8 +20,8 @@ import java.util.List;
 
 /* loaded from: classes2.dex */
 public class LocalMessageRepository {
-    private static final ImmutableList<LocalMessageBuilder> sLocalMessageBuilders = ImmutableList.of((HeadphoneRecDisableAfterInactivityBuilder) new SubscriptionEndingBuilder(), (HeadphoneRecDisableAfterInactivityBuilder) new FamilyPlanCancelPersonalSubscriptionBuilder(), (HeadphoneRecDisableAfterInactivityBuilder) new ResubscribeBuilder(), (HeadphoneRecDisableAfterInactivityBuilder) new FreeTrialSubscriptionOfferBuilder(), (HeadphoneRecDisableAfterInactivityBuilder) new UserQuizBuilder(), (HeadphoneRecDisableAfterInactivityBuilder) new FamilyPlanUpsellBuilder(), (HeadphoneRecDisableAfterInactivityBuilder) new WoodstockFirstTimeUserBuilder(), (HeadphoneRecDisableAfterInactivityBuilder) new HeadphoneRecFirstTimeBuilder(), new HeadphoneRecDisableAfterInactivityBuilder());
-    private static ImmutableList<LocalMessageBuilder> sLocalMessageBuildersWhenServerMessagesAreEnabled = ImmutableList.of((HeadphoneRecDisableAfterInactivityBuilder) new HeadphoneRecFirstTimeBuilder(), new HeadphoneRecDisableAfterInactivityBuilder());
+    private static final ImmutableList<LocalMessageBuilder> sLocalMessageBuilders = ImmutableList.of(new SubscriptionEndingBuilder(), new FamilyPlanCancelPersonalSubscriptionBuilder(), new ResubscribeBuilder(), new FreeTrialSubscriptionOfferBuilder(), new UserQuizBuilder(), new FamilyPlanUpsellBuilder(), new WoodstockFirstTimeUserBuilder(), new HeadphoneRecFirstTimeBuilder(), new HeadphoneRecDisableAfterInactivityBuilder());
+    private static ImmutableList<LocalMessageBuilder> sLocalMessageBuildersWhenServerMessagesAreEnabled = ImmutableList.of(new HeadphoneRecFirstTimeBuilder(), new HeadphoneRecDisableAfterInactivityBuilder());
 
     public List<LocalMessage> getAllRelevantMessages(LocalMessageContext context) {
         ImmutableList.Builder builder = new ImmutableList.Builder();
@@ -33,7 +33,7 @@ public class LocalMessageRepository {
         while (it.hasNext()) {
             Optional<LocalMessage> build = it.next().build(context);
             if (build.isPresent()) {
-                builder.add((ImmutableList.Builder) build.get());
+                builder.add(build.get());
             }
         }
         return builder.build();

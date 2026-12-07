@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AppContentContainer extends GeneratedMessageLite<AppContentContainer, Builder> implements AppContentContainerOrBuilder {
+public final class AppContentContainer extends GeneratedMessageLite<AppContentContainer, AppContentContainer.Builder> implements AppContentContainerOrBuilder {
     private static final AppContentContainer DEFAULT_INSTANCE;
     private static volatile Parser<AppContentContainer> PARSER;
     private byte memoizedIsInitialized = 2;

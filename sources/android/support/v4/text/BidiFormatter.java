@@ -9,8 +9,8 @@ public final class BidiFormatter {
     private final int mFlags;
     private final boolean mIsRtlContext;
     static final TextDirectionHeuristicCompat DEFAULT_TEXT_DIRECTION_HEURISTIC = TextDirectionHeuristicsCompat.FIRSTSTRONG_LTR;
-    private static final String LRM_STRING = Character.toString(8206);
-    private static final String RLM_STRING = Character.toString(8207);
+    private static final String LRM_STRING = Character.toString((char) 8206);
+    private static final String RLM_STRING = Character.toString((char) 8207);
     static final BidiFormatter DEFAULT_LTR_INSTANCE = new BidiFormatter(false, 2, DEFAULT_TEXT_DIRECTION_HEURISTIC);
     static final BidiFormatter DEFAULT_RTL_INSTANCE = new BidiFormatter(true, 2, DEFAULT_TEXT_DIRECTION_HEURISTIC);
 
@@ -318,7 +318,7 @@ public final class BidiFormatter {
         }
 
         private byte skipTagForward() {
-            char charAt;
+            char charAt = 0;
             int i = this.charIndex;
             while (true) {
                 int i2 = this.charIndex;
@@ -351,7 +351,7 @@ public final class BidiFormatter {
         }
 
         private byte skipTagBackward() {
-            char charAt;
+            char charAt = 0;
             int i = this.charIndex;
             while (true) {
                 int i2 = this.charIndex;

@@ -62,7 +62,7 @@ public class KeeponStartDownloadPlugin extends BaseApplicationLifecyclePlugin {
         KeeponSchedulingService2.DynamicStartKeeponReceiver dynamicStartKeeponReceiver = new KeeponSchedulingService2.DynamicStartKeeponReceiver(appContext);
         this.mReceiver2 = dynamicStartKeeponReceiver;
         dynamicStartKeeponReceiver.register();
-        SharedPreferences.OnSharedPreferenceChangeListener onSharedPreferenceChangeListener = new SharedPreferences.OnSharedPreferenceChangeListener(this) { // from class: com.google.android.music.plugins.KeeponStartDownloadPlugin.1
+        SharedPreferences.OnSharedPreferenceChangeListener onSharedPreferenceChangeListener = new SharedPreferences.OnSharedPreferenceChangeListener() { // from class: com.google.android.music.plugins.KeeponStartDownloadPlugin.1
             @Override // android.content.SharedPreferences.OnSharedPreferenceChangeListener
             public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
                 if (key == null) {
@@ -84,7 +84,7 @@ public class KeeponStartDownloadPlugin extends BaseApplicationLifecyclePlugin {
         };
         this.mSharedPrefsListener = onSharedPreferenceChangeListener;
         this.mPrefs.registerOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener);
-        NetworkConnectivityMonitor.NetworkChangedListener networkChangedListener = new NetworkConnectivityMonitor.NetworkChangedListener(this) { // from class: com.google.android.music.plugins.KeeponStartDownloadPlugin.2
+        NetworkConnectivityMonitor.NetworkChangedListener networkChangedListener = new NetworkConnectivityMonitor.NetworkChangedListener() { // from class: com.google.android.music.plugins.KeeponStartDownloadPlugin.2
             @Override // com.google.android.music.net.NetworkConnectivityMonitor.NetworkChangedListener
             public void onNetworkChange() {
                 KeeponSchedulingService2.startDownloads(appContext, null);

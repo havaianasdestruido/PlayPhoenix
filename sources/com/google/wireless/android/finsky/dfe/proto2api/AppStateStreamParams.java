@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AppStateStreamParams extends GeneratedMessageLite<AppStateStreamParams, Builder> implements AppStateStreamParamsOrBuilder {
+public final class AppStateStreamParams extends GeneratedMessageLite<AppStateStreamParams, AppStateStreamParams.Builder> implements AppStateStreamParamsOrBuilder {
     private static final AppStateStreamParams DEFAULT_INSTANCE;
     private static volatile Parser<AppStateStreamParams> PARSER;
 

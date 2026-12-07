@@ -49,9 +49,9 @@ public class AdaptiveHomeContentProviderRepository {
                 IOUtils.safeClose(cursor);
                 throw th;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public InnerjamScreen getAdaptiveHomeModuleByToken(ClientContextV1Proto.ClientType clientType, String moduleToken, String version) {
@@ -72,9 +72,9 @@ public class AdaptiveHomeContentProviderRepository {
                 IOUtils.safeClose(cursor);
                 throw th;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public boolean invalidateAdaptiveHome(ClientContextV1Proto.ClientType clientType) {

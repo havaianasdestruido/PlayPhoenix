@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class FloatingHighlightsRowBanner extends GeneratedMessageLite<FloatingHighlightsRowBanner, Builder> implements FloatingHighlightsRowBannerOrBuilder {
+public final class FloatingHighlightsRowBanner extends GeneratedMessageLite<FloatingHighlightsRowBanner, FloatingHighlightsRowBanner.Builder> implements FloatingHighlightsRowBannerOrBuilder {
     private static final FloatingHighlightsRowBanner DEFAULT_INSTANCE;
     private static volatile Parser<FloatingHighlightsRowBanner> PARSER;
 

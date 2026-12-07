@@ -26,7 +26,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /* loaded from: classes2.dex */
-public class SearchSuggestionAdapter extends RecyclerView.Adapter<SuggestionViewHolder> implements PlaySearchAdapter {
+public class SearchSuggestionAdapter extends RecyclerView.Adapter<SearchSuggestionAdapter.SuggestionViewHolder> implements PlaySearchAdapter {
     private EntitySuggestPlayButton.EntityPlaybackListener mEntityPlaybackListener;
     private final List<MusicSuggestionModel> mItems = new ArrayList();
     private final MusicEventLogger mMusicEventLogger;
@@ -138,7 +138,7 @@ public class SearchSuggestionAdapter extends RecyclerView.Adapter<SuggestionView
 
     @Override // android.support.v7.widget.RecyclerView.Adapter
     public void onViewRecycled(SuggestionViewHolder holder) {
-        super.onViewRecycled((SearchSuggestionAdapter) holder);
+        super.onViewRecycled(holder);
         if (holder.playButton != null) {
             holder.playButton.reset();
         }

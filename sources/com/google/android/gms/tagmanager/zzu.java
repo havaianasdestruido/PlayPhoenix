@@ -200,16 +200,17 @@ public class zzu implements DataLayer.zzc {
             }
         } catch (IOException e5) {
             objectOutputStream = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     private Object zzW(byte[] bArr) {
-        ObjectInputStream objectInputStream;
+        ObjectInputStream objectInputStream = null;
         ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
         ObjectInputStream objectInputStream2 = null;
         try {
+            if (false) { throw (ClassNotFoundException) null; }
             objectInputStream = new ObjectInputStream(byteArrayInputStream);
         } catch (IOException e) {
             objectInputStream = null;
@@ -227,36 +228,32 @@ public class zzu implements DataLayer.zzc {
             }
             return readObject;
         } catch (IOException e4) {
-            if (objectInputStream != null) {
-                try {
+            try {
+                if (objectInputStream != null) {
                     objectInputStream.close();
-                } catch (IOException e5) {
-                    return null;
                 }
+                byteArrayInputStream.close();
+            } catch (IOException e5) {
             }
-            byteArrayInputStream.close();
             return null;
         } catch (ClassNotFoundException e6) {
-            if (objectInputStream != null) {
-                try {
+            try {
+                if (objectInputStream != null) {
                     objectInputStream.close();
-                } catch (IOException e7) {
-                    return null;
                 }
+                byteArrayInputStream.close();
+            } catch (IOException e7) {
             }
-            byteArrayInputStream.close();
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             objectInputStream2 = objectInputStream;
-            if (objectInputStream2 != null) {
-                try {
+            try {
+                if (objectInputStream2 != null) {
                     objectInputStream2.close();
-                } catch (IOException e8) {
-                    throw th;
                 }
+                byteArrayInputStream.close();
+            } catch (IOException e8) {
             }
-            byteArrayInputStream.close();
             throw th;
         }
     }

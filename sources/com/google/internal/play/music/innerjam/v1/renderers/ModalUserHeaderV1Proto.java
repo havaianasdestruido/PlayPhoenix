@@ -15,7 +15,7 @@ public final class ModalUserHeaderV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ModalUserHeaderDescriptor extends GeneratedMessageLite<ModalUserHeaderDescriptor, Builder> implements ModalUserHeaderDescriptorOrBuilder {
+    public static final class ModalUserHeaderDescriptor extends GeneratedMessageLite<ModalUserHeaderDescriptor, ModalUserHeaderDescriptor.Builder> implements ModalUserHeaderDescriptorOrBuilder {
         private static final ModalUserHeaderDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<ModalUserHeaderDescriptor> PARSER;
         private int accountSwitcher_;

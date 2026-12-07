@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class FloatingHighlightsRowContainer extends GeneratedMessageLite<FloatingHighlightsRowContainer, Builder> implements FloatingHighlightsRowContainerOrBuilder {
+public final class FloatingHighlightsRowContainer extends GeneratedMessageLite<FloatingHighlightsRowContainer, FloatingHighlightsRowContainer.Builder> implements FloatingHighlightsRowContainerOrBuilder {
     private static final FloatingHighlightsRowContainer DEFAULT_INSTANCE;
     private static volatile Parser<FloatingHighlightsRowContainer> PARSER;
 

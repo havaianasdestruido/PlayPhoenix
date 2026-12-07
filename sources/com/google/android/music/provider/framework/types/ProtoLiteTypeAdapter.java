@@ -10,11 +10,6 @@ import com.google.protobuf.MessageLite;
 public class ProtoLiteTypeAdapter<T extends MessageLite> implements TypeAdapter<T> {
     private final T mDefaultInstance;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.android.music.provider.framework.types.TypeAdapter
-    public /* bridge */ /* synthetic */ void setInUriQueryParameters(Uri.Builder uriBuilder, String key, Object value) {
-        setInUriQueryParameters(uriBuilder, key, (String) ((MessageLite) value));
-    }
 
     public ProtoLiteTypeAdapter(T defaultInstance) {
         this.mDefaultInstance = defaultInstance;

@@ -34,7 +34,7 @@ public class zzi extends zzd {
                     notifyAll();
                     return;
                 }
-                final zzac zzacVar = null;
+                zzac zzacVar = null;
                 try {
                     String interfaceDescriptor = iBinder.getInterfaceDescriptor();
                     if ("com.google.android.gms.analytics.internal.IAnalyticsService".equals(interfaceDescriptor)) {
@@ -55,6 +55,7 @@ public class zzi extends zzd {
                     this.zzadZ = zzacVar;
                 } else {
                     zzi.this.zzbu("onServiceConnected received after the timeout limit");
+                    final zzac finalZzacVar = zzacVar;
                     zzi.this.zznt().zzg(new Runnable() { // from class: com.google.android.gms.analytics.internal.zzi.zza.1
                         @Override // java.lang.Runnable
                         public void run() {
@@ -62,7 +63,7 @@ public class zzi extends zzd {
                                 return;
                             }
                             zzi.this.zzbs("Connected to service after a timeout");
-                            zzi.this.zza(zzacVar);
+                            zzi.this.zza(finalZzacVar);
                         }
                     });
                 }

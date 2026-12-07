@@ -8,7 +8,7 @@ abstract class TransformedIterator<F, T> implements Iterator<T> {
     final Iterator<? extends F> backingIterator;
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract T transform(F from);
+    abstract T transform(F from);
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public TransformedIterator(Iterator<? extends F> backingIterator) {

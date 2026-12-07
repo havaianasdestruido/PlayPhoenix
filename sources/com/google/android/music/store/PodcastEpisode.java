@@ -291,7 +291,7 @@ public class PodcastEpisode extends Syncable {
             while (query.moveToNext()) {
                 PodcastEpisode podcastEpisode = new PodcastEpisode();
                 podcastEpisode.populateFromFullProjectionCursor(query);
-                builder.add((ImmutableList.Builder) podcastEpisode);
+                builder.add(podcastEpisode);
             }
             ImmutableList build = builder.build();
             IOUtils.safeClose(query);

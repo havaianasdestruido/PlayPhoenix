@@ -26,7 +26,7 @@ public class AddToPlaylistAction implements MusicUrlAction {
     @Override // com.google.android.music.utils.UriActionMatcher.Action
     public MusicUrlActionResult run(Uri uri, final MusicUrlActionContext input) {
         final String lastPathSegment = uri.getLastPathSegment();
-        final MetajamLookupHelper metajamLookupHelper = new MetajamLookupHelper(input.getActivity(), new NoOpOpenMetajamItemCallback(), input.getMusicPreferences(), null, new MetajamLookupHelper.OnLaunchTutorialCallback(input, lastPathSegment) { // from class: com.google.android.music.ui.url.AddToPlaylistAction$$Lambda$0
+        final MetajamLookupHelper metajamLookupHelper = new MetajamLookupHelper(input.getActivity(), new NoOpOpenMetajamItemCallback(), input.getMusicPreferences(), null, new MetajamLookupHelper.OnLaunchTutorialCallback() { // from class: com.google.android.music.ui.url.AddToPlaylistAction$$Lambda$0
             private final MusicUrlActionContext arg$1;
             private final String arg$2;
 
@@ -45,7 +45,7 @@ public class AddToPlaylistAction implements MusicUrlAction {
         openMetajamItemInfo.setSignUpNonFamily(true);
         openMetajamItemInfo.setItemId(lastPathSegment);
         openMetajamItemInfo.setLockerOnly(false);
-        runInBackground(new Runnable(this, input, openMetajamItemInfo, metajamLookupHelper) { // from class: com.google.android.music.ui.url.AddToPlaylistAction$$Lambda$1
+        runInBackground(new Runnable() { // from class: com.google.android.music.ui.url.AddToPlaylistAction$$Lambda$1
             private final AddToPlaylistAction arg$1;
             private final MusicUrlActionContext arg$2;
             private final OpenMetajamItemInfo arg$3;
@@ -53,7 +53,7 @@ public class AddToPlaylistAction implements MusicUrlAction {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = AddToPlaylistAction.this;
                 this.arg$2 = input;
                 this.arg$3 = openMetajamItemInfo;
                 this.arg$4 = metajamLookupHelper;

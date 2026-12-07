@@ -26,21 +26,26 @@ import java.util.concurrent.ExecutorService;
 public final class ImageManager {
     private static final Object zzaQl = new Object();
     private static HashSet<Uri> zzaQm = new HashSet<>();
-    private final Context mContext;
-    private final Handler mHandler;
-    private final ExecutorService zzaQp;
-    private final zza zzaQq;
-    private final zzabd zzaQr;
-    private final Map<com.google.android.gms.common.images.zza, ImageReceiver> zzaQs;
-    private final Map<Uri, ImageReceiver> zzaQt;
-    private final Map<Uri, Long> zzaQu;
+    private Context mContext;
+    private Handler mHandler;
+    private ExecutorService zzaQp;
+    private zza zzaQq;
+    private zzabd zzaQr;
+    private Map<com.google.android.gms.common.images.zza, ImageReceiver> zzaQs;
+    private Map<Uri, ImageReceiver> zzaQt;
+    private Map<Uri, Long> zzaQu;
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public final class ImageReceiver extends ResultReceiver {
-        private final Uri mUri;
-        private final ArrayList<com.google.android.gms.common.images.zza> zzaQv;
-        final /* synthetic */ ImageManager zzaQw;
+        ImageReceiver() {
+
+            super(null);
+
+        }
+        private Uri mUri;
+        private ArrayList<com.google.android.gms.common.images.zza> zzaQv;
+        /* synthetic */ ImageManager zzaQw;
 
         @Override // android.os.ResultReceiver
         public void onReceiveResult(int i, Bundle bundle) {
@@ -54,18 +59,21 @@ public final class ImageManager {
     }
 
     /* loaded from: classes.dex */
-    private static final class zza extends LruCache<zza.C0019zza, Bitmap> {
+    private static final class zza extends LruCache<com.google.android.gms.common.images.zza.C0019zza, Bitmap> {
+        zza(int maxSize) {
+            super(maxSize);
+        }
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // android.support.v4.util.LruCache
         /* renamed from: zza */
-        public int sizeOf(zza.C0019zza c0019zza, Bitmap bitmap) {
+        public int sizeOf(com.google.android.gms.common.images.zza.C0019zza c0019zza, Bitmap bitmap) {
             return bitmap.getHeight() * bitmap.getRowBytes();
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // android.support.v4.util.LruCache
         /* renamed from: zza */
-        public void entryRemoved(boolean z, zza.C0019zza c0019zza, Bitmap bitmap, Bitmap bitmap2) {
+        public void entryRemoved(boolean z, com.google.android.gms.common.images.zza.C0019zza c0019zza, Bitmap bitmap, Bitmap bitmap2) {
             super.entryRemoved(z, c0019zza, bitmap, bitmap2);
         }
     }
@@ -150,7 +158,7 @@ public final class ImageManager {
                     imageManager.zzaQu.put(this.mUri, Long.valueOf(SystemClock.elapsedRealtime()));
                     zzaVar.zza(ImageManager.this.mContext, ImageManager.this.zzaQr, false);
                 }
-                if (!(zzaVar instanceof zza.zzc)) {
+                if (!(zzaVar instanceof com.google.android.gms.common.images.zza.zzc)) {
                     ImageManager.this.zzaQs.remove(zzaVar);
                 }
             }
@@ -168,7 +176,7 @@ public final class ImageManager {
                     ImageManager.this.mHandler.post(this);
                     return;
                 } else if (z) {
-                    ImageManager.this.zzaQq.put(new zza.C0019zza(this.mUri), this.mBitmap);
+                    ImageManager.this.zzaQq.put(new com.google.android.gms.common.images.zza.C0019zza(this.mUri), this.mBitmap);
                 }
             }
             ImageReceiver imageReceiver = (ImageReceiver) ImageManager.this.zzaQt.remove(this.mUri);

@@ -934,7 +934,7 @@ public abstract class Transition implements Cloneable {
         return toString("");
     }
 
-    @Override // 
+    // @Override // 
     /* renamed from: clone */
     public Transition mo4clone() {
         try {

@@ -85,7 +85,7 @@ public class DrawerArrowDrawable extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        float f;
+        float f = 0.0f;
         Rect bounds = getBounds();
         int i = this.mDirection;
         boolean z = false;

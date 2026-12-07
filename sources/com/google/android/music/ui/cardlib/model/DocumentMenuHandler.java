@@ -188,7 +188,7 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
                         return;
                     }
                     for (final PlayCardMenuHandler.MenuEntry menuEntry : newArrayList) {
-                        DocumentMenuHandler.this.mPopupMenu.addMenuItem(menuEntry.menuTitle, menuEntry.isEnabled, new PlayPopupMenu.OnActionSelectedListener(this) { // from class: com.google.android.music.ui.cardlib.model.DocumentMenuHandler.1.1.1
+                        DocumentMenuHandler.this.mPopupMenu.addMenuItem(menuEntry.menuTitle, menuEntry.isEnabled, new PlayPopupMenu.OnActionSelectedListener() { // from class: com.google.android.music.ui.cardlib.model.DocumentMenuHandler.1.1.1
                             @Override // com.google.android.music.ui.cardlib.layout.PlayPopupMenu.OnActionSelectedListener
                             public void onActionSelected() {
                                 if (menuEntry.shouldRunAsync()) {
@@ -1349,8 +1349,6 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
     public String getArtistNameForRadio() {
         ColumnIndexableCursor columnIndexableCursor;
         ColumnIndexableCursor columnIndexableCursor2 = null;
-        r0 = null;
-        r0 = null;
         String string = null;
         try {
             if (this.mDoc.getRadioSeedType() == 3) {
@@ -1377,9 +1375,9 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
             }
             IOUtils.safeClose(columnIndexableCursor);
             return string;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX INFO: Access modifiers changed from: private */

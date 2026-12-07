@@ -23,11 +23,6 @@ public final class zze {
             super(Auth.GOOGLE_SIGN_IN_API, googleApiClient);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zza<R>) ((Result) obj));
-        }
     }
 
     public static Intent zza(Context context, GoogleSignInOptions googleSignInOptions) {
@@ -50,14 +45,14 @@ public final class zze {
     public static PendingResult<Status> zzb(GoogleApiClient googleApiClient, Context context) {
         zzamO.zzb("GoogleSignInCommon", "Revoking access");
         zzav(context);
-        return googleApiClient.zzb((GoogleApiClient) new zza<Status>(googleApiClient) { // from class: com.google.android.gms.auth.api.signin.internal.zze.3
+        return googleApiClient.zzb(new zza<Status>(googleApiClient) { // from class: com.google.android.gms.auth.api.signin.internal.zze.3
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzd zzdVar) throws RemoteException {
                 ((zzk) zzdVar.zzzw()).zzc(new com.google.android.gms.auth.api.signin.internal.zza() { // from class: com.google.android.gms.auth.api.signin.internal.zze.3.1
                     @Override // com.google.android.gms.auth.api.signin.internal.zza, com.google.android.gms.auth.api.signin.internal.zzj
                     public void zzs(Status status) throws RemoteException {
-                        zzb((AnonymousClass3) status);
+                        zzb(status);
                     }
                 }, zzdVar.zzqR());
             }
@@ -65,7 +60,7 @@ public final class zze {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzd */
-            public Status zzb(Status status) {
+            public Status zzbCreateFailed(Status status) {
                 return status;
             }
         });

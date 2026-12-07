@@ -247,22 +247,20 @@ public class zzy extends Thread implements SurfaceTexture.OnFrameAvailableListen
                 this.zzOA.countDown();
                 this.zzOk.start();
                 try {
-                    try {
-                        this.zzOG = true;
-                        while (!this.zzOH) {
-                            zzit();
-                            if (this.zzOG) {
-                                zziu();
-                                this.zzOG = false;
-                            }
-                            try {
-                                synchronized (this.zzOB) {
-                                    if (!this.zzOH && !this.zzOG && this.zzOy == 0) {
-                                        this.zzOB.wait();
-                                    }
+                    this.zzOG = true;
+                    while (!this.zzOH) {
+                        zzit();
+                        if (this.zzOG) {
+                            zziu();
+                            this.zzOG = false;
+                        }
+                        try {
+                            synchronized (this.zzOB) {
+                                if (!this.zzOH && !this.zzOG && this.zzOy == 0) {
+                                    this.zzOB.wait();
                                 }
-                            } catch (InterruptedException e) {
                             }
+                        } catch (InterruptedException e) {
                         }
                     }
                 } catch (IllegalStateException e2) {

@@ -10,7 +10,7 @@ import com.google.android.gms.googlehelp.internal.common.zzd;
 
 /* loaded from: classes.dex */
 public class zzb extends zzl<zzd> {
-    public zzb(Context context, Looper looper, zzg zzgVar, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
+    public zzb(Context context, Looper looper, com.google.android.gms.common.internal.zzg zzgVar, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
         super(context, looper, 63, zzgVar, connectionCallbacks, onConnectionFailedListener);
     }
 

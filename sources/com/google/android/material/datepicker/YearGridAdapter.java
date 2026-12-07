@@ -11,7 +11,7 @@ import java.util.Locale;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-public class YearGridAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class YearGridAdapter extends RecyclerView.Adapter<YearGridAdapter.ViewHolder> {
     private final MaterialCalendar<?> materialCalendar;
 
     /* loaded from: classes.dex */

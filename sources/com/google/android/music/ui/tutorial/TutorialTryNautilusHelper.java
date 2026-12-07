@@ -37,7 +37,7 @@ public class TutorialTryNautilusHelper {
         setupSpan(spannableStringBuilder, string4, string2, new ClickableSpan() { // from class: com.google.android.music.ui.tutorial.TutorialTryNautilusHelper.2
             @Override // android.text.style.ClickableSpan
             public void onClick(View widget) {
-                PrivacyPolicyLauncher.this.launch(activity, seletectedAccountForDisplay, 0);
+                privacyPolicyLauncher.launch(activity, seletectedAccountForDisplay, 0);
             }
         });
         setupSpan(spannableStringBuilder, string4, string3, new ClickableSpan() { // from class: com.google.android.music.ui.tutorial.TutorialTryNautilusHelper.3

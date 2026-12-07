@@ -201,12 +201,13 @@ public class WorkTypeConverters {
                         Iterator<ContentUriTriggers.Trigger> it = contentUriTriggers.getTriggers().iterator();
                         while (true) {
                             hasNext = it.hasNext();
-                            if (hasNext != 0) {
+                            if (hasNext) {
                                 ContentUriTriggers.Trigger next = it.next();
                                 objectOutputStream.writeUTF(next.getUri().toString());
                                 objectOutputStream.writeBoolean(next.shouldTriggerForDescendants());
                             } else {
                                 try {
+                                    if (false) { throw (IOException) null; }
                                     break;
                                 } catch (IOException e) {
                                     ThrowableExtension.printStackTrace(e);
@@ -215,9 +216,8 @@ public class WorkTypeConverters {
                         }
                         objectOutputStream.close();
                         byteArrayOutputStream.close();
-                        objectOutputStream2 = hasNext;
-                    } catch (IOException e2) {
-                        e = e2;
+                        objectOutputStream2 = null;
+                    } catch (IOException e) {
                         objectOutputStream2 = objectOutputStream;
                         ThrowableExtension.printStackTrace(e);
                         if (objectOutputStream2 != null) {
@@ -246,18 +246,17 @@ public class WorkTypeConverters {
                         }
                         throw th;
                     }
-                } catch (IOException e6) {
-                    e = e6;
+                } catch (IOException e) {
                 }
             } catch (IOException e7) {
                 ThrowableExtension.printStackTrace(e7);
                 objectOutputStream2 = objectOutputStream2;
             }
             return byteArrayOutputStream.toByteArray();
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             objectOutputStream = objectOutputStream2;
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX WARN: Removed duplicated region for block: B:55:0x005c A[EXC_TOP_SPLITTER, SYNTHETIC] */

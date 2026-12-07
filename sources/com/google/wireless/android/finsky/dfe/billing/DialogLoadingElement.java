@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogLoadingElement extends GeneratedMessageLite<DialogLoadingElement, Builder> implements DialogLoadingElementOrBuilder {
+public final class DialogLoadingElement extends GeneratedMessageLite<DialogLoadingElement, DialogLoadingElement.Builder> implements DialogLoadingElementOrBuilder {
     private static final DialogLoadingElement DEFAULT_INSTANCE;
     private static volatile Parser<DialogLoadingElement> PARSER;
     private int bitField0_;

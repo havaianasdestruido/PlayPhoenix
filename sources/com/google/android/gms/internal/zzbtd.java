@@ -120,7 +120,7 @@ public final class zzbtd {
                     String str = (String) it.next();
                     zzaVarArr[i] = new zzbte.zza();
                     zzaVarArr[i].name = str;
-                    zzaVarArr[i].eY = zza(list, dataMap.get(str));
+                    zzaVarArr[i].eY = zza(list, (Object) dataMap.get(str));
                     i++;
                 }
                 c0066zza.fa.fj = zzaVarArr;
@@ -177,7 +177,7 @@ public final class zzbtd {
 
     private static ArrayList zza(List<Asset> list, zzbte.zza.C0066zza.C0067zza c0067zza, int i) {
         zzbte.zza.C0066zza[] c0066zzaArr;
-        Object valueOf;
+        Object valueOf = null;
         zzbte.zza[] zzaVarArr;
         ArrayList arrayList = new ArrayList(c0067zza.fk.length);
         for (zzbte.zza.C0066zza c0066zza : c0067zza.fk) {
@@ -253,7 +253,7 @@ public final class zzbtd {
             throw new RuntimeException(sb.toString());
         } else {
             int zza2 = zza(str, c0067zza.fk);
-            ArrayList<Integer> zza3 = zza(list, c0067zza, zza2);
+            ArrayList zza3 = zza(list, c0067zza, zza2);
             if (zza2 != 14) {
                 if (zza2 == 9) {
                     dataMap.putDataMapArrayList(str, zza3);

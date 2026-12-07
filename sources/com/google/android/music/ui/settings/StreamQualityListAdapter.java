@@ -12,7 +12,7 @@ import com.google.android.music.R;
 import java.util.List;
 
 /* loaded from: classes2.dex */
-public class StreamQualityListAdapter extends ArrayAdapter<StreamQualityListItem> {
+public class StreamQualityListAdapter extends ArrayAdapter<StreamQualityListAdapter.StreamQualityListItem> {
     private final int mCheckedItem;
     private final LayoutInflater mInflater;
     private final List<StreamQualityListItem> mItemsList;

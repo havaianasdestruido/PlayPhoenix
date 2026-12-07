@@ -51,7 +51,7 @@ public final class Collections2 {
         @Override // java.util.AbstractCollection, java.util.Collection
         public boolean contains(Object element) {
             if (Collections2.safeContains(this.unfiltered, element)) {
-                return this.predicate.apply(element);
+                return ((Predicate) this.predicate).apply(element);
             }
             return false;
         }

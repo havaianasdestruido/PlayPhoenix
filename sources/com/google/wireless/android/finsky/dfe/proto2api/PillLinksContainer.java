@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PillLinksContainer extends GeneratedMessageLite<PillLinksContainer, Builder> implements PillLinksContainerOrBuilder {
+public final class PillLinksContainer extends GeneratedMessageLite<PillLinksContainer, PillLinksContainer.Builder> implements PillLinksContainerOrBuilder {
     private static final PillLinksContainer DEFAULT_INSTANCE;
     private static volatile Parser<PillLinksContainer> PARSER;
 

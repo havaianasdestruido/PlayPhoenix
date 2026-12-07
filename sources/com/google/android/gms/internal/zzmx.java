@@ -25,7 +25,7 @@ public final class zzmx extends zzmo.zza {
         this.mContext = context;
         this.zzTi = zzmwVar;
         this.zzTj = zzaVar;
-        this.zzTk = new zzjd(context.getApplicationContext() != null ? context.getApplicationContext() : context, zzqc.zzlp(), zzaVar.zzfA(), new zzpo<zzja>(this) { // from class: com.google.android.gms.internal.zzmx.4
+        this.zzTk = new zzjd(context.getApplicationContext() != null ? context.getApplicationContext() : context, zzqc.zzlp(), zzaVar.zzfA(), new zzpo<zzja>() { // from class: com.google.android.gms.internal.zzmx.4
             @Override // com.google.android.gms.internal.zzpo
             /* renamed from: zza */
             public void zze(zzja zzjaVar) {
@@ -41,7 +41,6 @@ public final class zzmx extends zzmo.zza {
     /* JADX WARN: Code restructure failed: missing block: B:85:0x01e0, code lost:
         com.google.android.gms.ads.internal.zzw.zzdb().zza(r0, "AdRequestServiceImpl.loadAdAsync.qs");
         com.google.android.gms.internal.zzpf.w("Error fetching qs signals. Continuing.", r0);
-        r4 = null;
      */
     /* JADX WARN: Code restructure failed: missing block: B:88:0x01f7, code lost:
         r0 = move-exception;
@@ -49,7 +48,6 @@ public final class zzmx extends zzmo.zza {
     /* JADX WARN: Code restructure failed: missing block: B:89:0x01f8, code lost:
         com.google.android.gms.ads.internal.zzw.zzdb().zza(r0, "AdRequestServiceImpl.loadAdAsync.ds");
         com.google.android.gms.internal.zzpf.w("Error fetching drt signals. Continuing.", r0);
-        r13 = null;
      */
     /* JADX WARN: Removed duplicated region for block: B:153:0x014f A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:44:0x011e  */
@@ -115,16 +113,13 @@ public final class zzmx extends zzmo.zza {
             zzpf.w("InterruptedException caught while resolving future.", e);
             Thread.currentThread().interrupt();
             return null;
-        } catch (RuntimeException e2) {
-            e = e2;
+        } catch (RuntimeException e) {
             zzpf.w("Exception caught while resolving future", e);
             return null;
-        } catch (ExecutionException e3) {
-            e = e3;
+        } catch (ExecutionException e) {
             zzpf.w("Exception caught while resolving future", e);
             return null;
-        } catch (TimeoutException e4) {
-            e = e4;
+        } catch (TimeoutException e) {
             zzpf.w("Exception caught while resolving future", e);
             return null;
         }

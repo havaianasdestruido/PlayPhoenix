@@ -67,7 +67,7 @@ public class zzpz {
     }
 
     public String zza(StackTraceElement[] stackTraceElementArr, String str) {
-        int i;
+        int i = 0;
         int i2;
         String str2;
         while (true) {
@@ -91,11 +91,11 @@ public class zzpz {
     }
 
     public void zza(Context context, String str, String str2, Bundle bundle, boolean z) {
-        zza(context, str, str2, bundle, z, new zza(this) { // from class: com.google.android.gms.internal.zzpz.1
+        zza(context, str, str2, bundle, z, new zza() { // from class: com.google.android.gms.internal.zzpz.1
             /* JADX WARN: Type inference failed for: r0v0, types: [com.google.android.gms.internal.zzpz$1$1] */
             @Override // com.google.android.gms.internal.zzpz.zza
             public void zzt(final String str3) {
-                new Thread(this) { // from class: com.google.android.gms.internal.zzpz.1.1
+                new Thread() { // from class: com.google.android.gms.internal.zzpz.1.1
                     @Override // java.lang.Thread, java.lang.Runnable
                     public void run() {
                         new zzqb().zzt(str3);

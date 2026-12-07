@@ -81,7 +81,7 @@ public final class PlayLoggingClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ActiveExperiments extends GeneratedMessageLite<ActiveExperiments, Builder> implements ActiveExperimentsOrBuilder {
+    public static final class ActiveExperiments extends GeneratedMessageLite<ActiveExperiments, ActiveExperiments.Builder> implements ActiveExperimentsOrBuilder {
         private static final ActiveExperiments DEFAULT_INSTANCE;
         private static volatile Parser<ActiveExperiments> PARSER;
         private int bitField0_;
@@ -175,7 +175,7 @@ public final class PlayLoggingClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ClientInfo extends GeneratedMessageLite<ClientInfo, Builder> implements ClientInfoOrBuilder {
+    public static final class ClientInfo extends GeneratedMessageLite<ClientInfo, ClientInfo.Builder> implements ClientInfoOrBuilder {
         private static final ClientInfo DEFAULT_INSTANCE;
         private static volatile Parser<ClientInfo> PARSER;
         private AndroidClientInfo androidClientInfo_;
@@ -269,7 +269,7 @@ public final class PlayLoggingClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AndroidClientInfo extends GeneratedMessageLite<AndroidClientInfo, Builder> implements AndroidClientInfoOrBuilder {
+    public static final class AndroidClientInfo extends GeneratedMessageLite<AndroidClientInfo, AndroidClientInfo.Builder> implements AndroidClientInfoOrBuilder {
         private static final AndroidClientInfo DEFAULT_INSTANCE;
         private static volatile Parser<AndroidClientInfo> PARSER;
         private long androidId_;
@@ -766,7 +766,7 @@ public final class PlayLoggingClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DeviceStatus extends GeneratedMessageLite<DeviceStatus, Builder> implements DeviceStatusOrBuilder {
+    public static final class DeviceStatus extends GeneratedMessageLite<DeviceStatus, DeviceStatus.Builder> implements DeviceStatusOrBuilder {
         private static final DeviceStatus DEFAULT_INSTANCE;
         private static volatile Parser<DeviceStatus> PARSER;
 
@@ -828,7 +828,7 @@ public final class PlayLoggingClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LogResponse extends GeneratedMessageLite<LogResponse, Builder> implements LogResponseOrBuilder {
+    public static final class LogResponse extends GeneratedMessageLite<LogResponse, LogResponse.Builder> implements LogResponseOrBuilder {
         private static final LogResponse DEFAULT_INSTANCE;
         private static volatile Parser<LogResponse> PARSER;
         private int bitField0_;
@@ -901,7 +901,7 @@ public final class PlayLoggingClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NetworkInfo extends GeneratedMessageLite<NetworkInfo, Builder> implements NetworkInfoOrBuilder {
+    public static final class NetworkInfo extends GeneratedMessageLite<NetworkInfo, NetworkInfo.Builder> implements NetworkInfoOrBuilder {
         private static final NetworkInfo DEFAULT_INSTANCE;
         private static volatile Parser<NetworkInfo> PARSER;
 
@@ -963,7 +963,7 @@ public final class PlayLoggingClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlayPassSubscriptionInfo extends GeneratedMessageLite<PlayPassSubscriptionInfo, Builder> implements PlayPassSubscriptionInfoOrBuilder {
+    public static final class PlayPassSubscriptionInfo extends GeneratedMessageLite<PlayPassSubscriptionInfo, PlayPassSubscriptionInfo.Builder> implements PlayPassSubscriptionInfoOrBuilder {
         private static final PlayPassSubscriptionInfo DEFAULT_INSTANCE;
         private static volatile Parser<PlayPassSubscriptionInfo> PARSER;
 

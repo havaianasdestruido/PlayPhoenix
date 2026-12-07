@@ -400,7 +400,7 @@ public class zzgw implements zzgv {
                 zzpf.e("Exception obtaining click signals", e);
             }
             jSONObject3.put("ads_id", this.zzGG);
-            this.zzGC.zza(new zzlr.zza(this) { // from class: com.google.android.gms.internal.zzgw.1
+            this.zzGC.zza(new zzlr.zza() { // from class: com.google.android.gms.internal.zzgw.1
                 @Override // com.google.android.gms.internal.zzlr.zza
                 public void zze(zzje zzjeVar) {
                     zzjeVar.zza("google.afma.nativeAds.handleClickGmsg", jSONObject3);
@@ -474,7 +474,7 @@ public class zzgw implements zzgv {
                 }
                 jSONObject.put(str, zzn);
             }
-            this.zzGC.zza(new zzlr.zza(this) { // from class: com.google.android.gms.internal.zzgw.2
+            this.zzGC.zza(new zzlr.zza() { // from class: com.google.android.gms.internal.zzgw.2
                 @Override // com.google.android.gms.internal.zzlr.zza
                 public void zze(zzje zzjeVar) {
                     zzjeVar.zza("google.afma.nativeAds.handleImpressionPing", jSONObject);

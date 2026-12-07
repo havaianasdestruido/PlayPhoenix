@@ -2,24 +2,25 @@
 
 PlayPhoenix is a recovery project turning a decompiled snapshot of **Google Play Music 8.22.8261-1.P** (`com.google.android.music`, versionCode `82611`) into a reproducible, offline-capable local Android music player built with Gradle and verified on GitHub Actions.
 
-> **Current status — PHASE 00 complete (baseline established).**
-> The repository is **not yet buildable**: there is no Gradle project or wrapper yet, and the decompiled Java contains known syntax errors, type-inference defects, and 330 `Method not decompiled` stubs (several on startup/library paths). Gradle setup is [Phase 01](PLAN.md#phase-01--port-to-a-conventional-gradle-android-project); compilation/runtime repairs and emulator acceptance are [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
+> **Current status — PHASE 01 complete (Gradle port & clean-checkout debug APK build green).**
+> All 6,983 active Java files compile cleanly, JVM unit tests pass, and GitHub Actions assembles and uploads `app-debug.apk` from a clean checkout without secrets or machine-local SDK config (see [`docs/PHASE_01_GRADLE_PORT.md`](docs/PHASE_01_GRADLE_PORT.md)).
+> **Important:** Runtime emulator launch, offline startup without a Google account, and end-to-end local audio playback have **not** been verified yet — 329 `Method not decompiled` stubs (45 tagged critical-path) remain for [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
 
 ## Origin and provenance
 
 - Original reference APK: `bin/og/com.google.android.music_8.22.8261-1.P-82611_minAPI16(nodpi)_apkmirror.com.apk` (15,921,930 bytes; SHA-256 `472eb568f6dc618dbfe8837d885888c98b7d25db8e775f0b87fabe5b61a6bb01`). The filename carries an APKMirror label; no download receipt or redistribution license is included, so this is an interoperability/recovery study, not an official Google distribution.
-- `sources/` (7,587 Java files) and `resources/` (decoded manifest, `res/`, `assets/`, extracted DEX and metadata) were produced by **JADX 1.4.5–1.4.7** on JDK 9+, fingerprinted from embedded `JADX ERROR` stack-trace line numbers against upstream `skylot/jadx` tags.
+- `sources/` (7,587 Java files; 6,983 active after excluding 41 `R.java`, 104 embedded test files, and 459 vendor files replaced by Maven dependencies) and `resources/` (decoded manifest, `res/`, `assets/`, extracted DEX and metadata) were produced by **JADX 1.4.5–1.4.7** on JDK 9+, fingerprinted from embedded `JADX ERROR` stack-trace line numbers against upstream `skylot/jadx` tags.
 - Every one of the APK's 3,112 ZIP entries is accounted for against `resources/` (DEX and manifest/resource-table cross-checked by `scripts/phase00_audit.py`). Full evidence, checksums, dependency inventory, and risk register live in [`docs/PHASE_00_BASELINE.md`](docs/PHASE_00_BASELINE.md).
-- Google Play Music and all app assets/code remain subject to their original rights holders. Embedded upstream build keys, OAuth/client metadata, and `resources/com/google/api/client/googleapis/google.jks` are legacy reference artifacts — **never reuse them as credentials or signing keys**.
+- Google Play Music and all app assets/code remain subject to their original rights holders. Embedded upstream build keys, OAuth/client metadata, and `resources/com/google/api/client/googleapis/google.jks` are legacy reference artifacts — **never reuse them as credentials or signing keys** (excluded from the built APK and verified in CI).
 
 ## Supported scope
 
 The release target ([`PLAN.md`](PLAN.md)) is deliberately narrow and honest:
 
-1. Reproducible clean-checkout debug APK build using a checked-in Gradle wrapper on GitHub Actions, without secrets or machine-local SDK paths.
-2. Install and launch on an emulator **offline, with no signed-in Google account and no working Google Play Music backend**, without fatal startup exceptions.
-3. Browse/load local audio and play a known project-created fixture through the app's real `com.google.android.music.playback2.MusicPlaybackService` → `PlaybackManager` → `MediaPlayerController` path, then stop cleanly (automated acceptance flow: **`OFFLINE_LOCAL_PLAYBACK_V1`**).
-4. Unit tests, lint/build checks, and an emulator playback smoke test.
+1. Reproducible clean-checkout debug APK build using a checked-in Gradle wrapper on GitHub Actions, without secrets or machine-local SDK paths. *(Complete in Phase 01.)*
+2. Install and launch on an emulator **offline, with no signed-in Google account and no working Google Play Music backend**, without fatal startup exceptions. *(Planned: Phase 02.)*
+3. Browse/load local audio and play a known project-created fixture through the app's real `com.google.android.music.playback2.MusicPlaybackService` → `PlaybackManager` → `MediaPlayerController` path, then stop cleanly (automated acceptance flow: **`OFFLINE_LOCAL_PLAYBACK_V1`**). *(Planned: Phases 02–03.)*
+4. Unit tests, lint/build checks, and an emulator playback smoke test. *(JVM unit test scaffold green in Phase 01; full suite planned in Phases 02–03.)*
 
 ### Known service limitations (not in scope unless separately proven)
 
@@ -27,65 +28,72 @@ Google shut down Google Play Music consumer service in 2020. Source code being p
 
 - Cloud library sync, streaming catalogue, radio/instant mixes, podcasts directory, search/top charts, and adaptive home ("Listen Now") depend on retired Google backends.
 - Google account sign-in, subscriptions/trials, Finsky billing, and device entitlements (`Nautilus`) cannot be revived without proprietary server infrastructure and will be gated out of the offline local-playback path.
-- Google Cast, DIAL/Sonos, Wear OS data sync, Android Auto online content, GCM push, Firebase App Indexing, and ads require retired endpoints, proprietary Play services handshakes, or certificate pinning to the original Google signing key (debug builds are signed with a different debug key and cannot update-install over the original APK).
+- Google Cast, DIAL/Sonos, Wear OS data sync, Android Auto online content, GCM push, Firebase App Indexing, and ads require retired endpoints, proprietary Play services handshakes, or certificate pinning to the original Google signing key (debug builds are signed with a local debug key and cannot update-install over the original APK).
 
 ## Repository layout
 
 | Path | Role | Mutability |
 | --- | --- | --- |
 | `PLAN.md` | Authoritative phased goal and release gates | Project plan |
+| `settings.gradle`, `build.gradle`, `gradle.properties`, `gradle/libs.versions.toml` | Root Gradle 8.2.1 / AGP 8.2.2 configuration and pinned version catalog | Build config |
+| `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Checked-in official Gradle 8.2.1 wrapper (validated in CI) | Build wrapper |
+| `app/build.gradle` | `:app` module config, resource normalizers, delegating `R.java` generator, `platform-stubs.jar` compile-only task, Maven dependencies | Build config |
+| `app/src/main/` | Deterministically generated AGP manifest, `ids.xml`, layout aliases, 148 `<declare-styleable>` blocks, merged `values-ldrtl-v17/styles.xml`, protobuf SPI | Generated overlays (`--check` enforced) |
+| `app/src/compileStubs/java/` | Compile-only stubs for hidden platform classes (`VMStack`, `Memory`, `Unsafe`, `IPackageStatsObserver`; never packaged into APK) | Build stubs |
+| `app/src/test/java/` | JVM unit tests (JUnit 4) | Active tests |
+| `.github/workflows/ci.yml` | GitHub Actions workflow: audits, wrapper validation, debug APK build, unit tests, APK/DEX inspection, artifact upload | CI workflow |
 | `bin/og/` | Original signed reference APK | **Immutable reference** — never a build output |
-| `resources/classes.dex`, `resources/classes2.dex` | Byte-identical DEX copies from the APK | **Immutable reference** for decompiler/bytecode comparison |
-| `resources/AndroidManifest.xml`, `resources/res/`, `resources/assets/` | Decoded manifest, resources (305 qualifier dirs), assets | Build inputs to map in Phase 01; patched only with documented rationale |
-| `resources/META-INF/`, `resources/com/`, `resources/org/`, `*.properties` | Extracted signing metadata, SPI registrations, legacy JKS, build metadata | Reference/classpath audit inputs; signing files are not reused |
-| `sources/` | JADX-decompiled app + embedded vendor Java | Build inputs to repair in Phases 01–02 |
-| `docs/PHASE_00_BASELINE.md` | Phase 00 inventory, risk register, acceptance flow, and build-path plan | Living baseline record |
-| `docs/phase00/baseline-checksums.json` | Immutable file hashes + frozen Phase 00 tree digests | Immutable hashes permanent; mutable digests Phase 00 only |
-| `docs/phase00/decompiler_stubs.tsv` | All 330 `Method not decompiled` sites with DEX verification & triage tag | Regenerated by audit script |
-| `docs/phase00/public_only_symbols.tsv` | 296 IDs + 1 dropped layout alias (`nowplaying_art_page`) that exist only in `values/public.xml` | Phase 01 must materialize before removing `public.xml` |
-| `scripts/phase00_audit.py` | Stdlib-only reproducible baseline/consistency auditor | Tooling |
-| `scripts/generate_fixture.py`, `tests/fixtures/` | Deterministic CC0 440 Hz WAV test tone (2 s, 176,444 bytes) | Project-created test input |
+| `resources/` | Untouched Phase 00 snapshot (`classes*.dex`, `AndroidManifest.xml`, `res/`, `assets/`, metadata) | **Immutable reference** (mapped via Gradle; normalized in `build/` only) |
+| `sources/` | JADX-decompiled app + embedded vendor Java (1,382 files minimally repaired for Java 8 compilation) | Build inputs repaired across Phases 01–02 |
+| `docs/PHASE_00_BASELINE.md`, `docs/phase00/` | Phase 00 inventory, risk register, immutable checksums, `decompiler_stubs.tsv`, `public_only_symbols.tsv` | Baseline records |
+| `docs/PHASE_01_GRADLE_PORT.md` | Phase 01 Gradle port architecture, dependency provenance, overlay specification, compile-repair summary | Living build record |
+| `scripts/phase00_audit.py` | Stdlib-only baseline/immutability/ratchet auditor | Tooling |
+| `scripts/generate_phase01_resources.py` | Deterministic generator (`--check`) for the 8 overlay files under `app/src/main/` | Tooling |
+| `scripts/generate_fixture.py`, `tests/` | Deterministic CC0 440 Hz WAV test tone (2 s, 176,444 bytes) and Python unit tests | Test fixtures & tooling tests |
 
-## Verify the baseline today (no Android SDK or JDK required)
+## Build and test instructions
 
-Requires Python 3.8+ (standard library only):
+### Prerequisites
+
+- **JDK 17** (e.g., Eclipse Temurin 17; required by Gradle 8.2.1 / AGP 8.2.2)
+- **Android SDK** with `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) set and the pinned packages installed:
+  - `platforms;android-29`
+  - `build-tools;34.0.0`
+  - `platform-tools`
+- **Python 3.8+** (standard library only) for baseline audits and overlay verification
+
+### Build debug APK and run JVM unit tests
 
 ```sh
-# Full Phase 00 gate: immutable hashes + frozen decompilation trees + APK/DEX/ARSC/AXML/manifest checks + WAV fixture
-python3 scripts/phase00_audit.py --strict-snapshot
+./gradlew --version
+./gradlew clean :app:assembleDebug :app:testDebugUnitTest
+```
 
-# Once Phase 01+ build repairs begin, drop --strict-snapshot (mutable-tree drift becomes informational;
-# original APK and DEX immutability checks still fail on any change):
+Output debug APK: `app/build/outputs/apk/debug/app-debug.apk` (also uploaded as the `playphoenix-debug-apk` artifact on every successful GitHub Actions run). Unit test reports are written to `app/build/reports/tests/testDebugUnitTest/`.
+
+### Verify baseline invariants and generated overlays (no Android SDK or JDK required)
+
+```sh
+# Immutable APK/DEX hashes, resource consistency, and downward stub ratchet (40 PASS checks):
 python3 scripts/phase00_audit.py
 
-# Optional full Java 8 grammar parse of all 7,587 source files:
-python3 -m pip install javalang
-python3 scripts/phase00_audit.py --javalang
+# Verify checked-in app/src/main/ overlays match deterministic generator output byte-for-byte:
+python3 scripts/generate_phase01_resources.py --check
 
-# Unit tests for the Phase 00 auditor and fixture generator (~1 s, includes negative/regression tests):
+# Python unit tests for the Phase 00 auditor, WAV fixture generator, and Phase 01 resource generator:
 python3 -m unittest discover -s tests -v
 
 # Verify (or regenerate) the deterministic audio fixture:
 python3 scripts/generate_fixture.py --check
 ```
 
-All **42** checks pass at frozen baseline (`43` with `--javalang`, which confirms the 15 known grammar-broken files; `40` in non-strict repair mode, which turns known baseline defect counts into downward ratchets so Phase 01–03 fixes pass while regressions fail).
+> Note: `phase00_audit.py --strict-snapshot` applies only to the frozen Phase 00 commit before `sources/` compilation repairs. In Phase 01+, `phase00_audit.py` (without `--strict-snapshot`) still strictly enforces original APK/DEX immutability while treating baseline defect/stub counts as downward ratchets (`329/330` stubs remain, `0` new).
 
-## Build and run instructions (planned for Phase 01–03)
-
-Gradle build commands are **not available yet**. Phase 01 will add `settings.gradle`, `app/build.gradle`, the checked-in `./gradlew` wrapper, pinned JDK/AGP/Android SDK versions, and GitHub Actions CI. Once Phase 01 lands, the documented clean-checkout entry points will be:
-
-```sh
-# Planned from Phase 01 — do not run until gradlew is checked in:
-./gradlew --version
-./gradlew clean :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-```
-
-Phase 03 will add emulator instrumentation commands (`:app:connectedDebugAndroidTest`), APK artifact locations (`app/build/outputs/apk/debug/app-debug.apk`), `adb install` / launch steps for `com.android.music.activitymanagement.TopLevelActivity`, and troubleshooting notes.
+Emulator install/launch and instrumentation commands (`:app:connectedDebugAndroidTest`, `adb install`, offline playback smoke test for `com.android.music.activitymanagement.TopLevelActivity`) will be added in Phases 02–03 once runtime behavior is verified.
 
 ## Roadmap
 
 - [x] **Phase 00 — Establish a reproducible baseline:** inventory, JADX fingerprint, 100% APK↔DEX/ARSC/AXML comparison, dependency inventory, compile/runtime risk register, `OFFLINE_LOCAL_PLAYBACK_V1` acceptance flow, and CC0 test fixture.
-- [ ] **Phase 01 — Port to a conventional Gradle Android project:** wrapper, pinned toolchain, source-set mapping, materialize 297 `public.xml`-only symbols + restore app `<declare-styleable>` blocks before removing `public.xml` / `R.java`, `.gitignore` (seeded in Phase 00), GitHub Actions debug APK build.
-- [ ] **Phase 02 — Recover compilation and runtime behavior:** fix syntax/type/decompiler-stub failures on startup/library/playback paths, gate cloud/sign-in/Nautilus onboarding offline, add unit tests, emulator diagnostics.
+- [x] **Phase 01 — Port to a conventional Gradle Android project:** Gradle 8.2.1 wrapper, AGP 8.2.2 / JDK 17 / SDK 29 toolchain pins, source-set mapping, 9 Maven dependency replacements, compile-only hidden platform stubs, deterministic overlays (manifest, 139 `ids.xml` entries, `nowplaying_art_page` aliases, 148 `<declare-styleable>` blocks, merged RTL styles, protobuf SPI), 40 delegating `R.java` aliases, Java compilation repairs (`17,121 → 0` `javac` errors across 6,983 active files), and GitHub Actions debug APK build + DEX/signing inspection.
+- [ ] **Phase 02 — Recover compilation and runtime behavior:** repair critical-path `Method not decompiled` stubs on startup/library/playback paths, gate cloud/sign-in/Nautilus onboarding offline, add unit tests, emulator diagnostics.
 - [ ] **Phase 03 — Release-ready local player & CI:** end-to-end emulator playback + stop smoke test offline, lint, artifacts, final run/troubleshooting docs.

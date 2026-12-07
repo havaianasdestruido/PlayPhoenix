@@ -13,7 +13,10 @@ public class UrlSpanUtils {
 
     /* loaded from: classes2.dex */
     private static class SelfishUrlSpan extends URLSpan {
-        private final Listener listener;
+    SelfishUrlSpan(String url) {
+        super(url);
+    }
+        private Listener listener;
 
         @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
         public void onClick(View view) {

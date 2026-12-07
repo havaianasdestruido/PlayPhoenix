@@ -11,7 +11,7 @@ import java.util.Collections;
 import java.util.Map;
 
 /* loaded from: classes2.dex */
-public final class Entity extends GeneratedMessageLite<Entity, Builder> implements EntityOrBuilder {
+public final class Entity extends GeneratedMessageLite<Entity, Entity.Builder> implements EntityOrBuilder {
     private static final Entity DEFAULT_INSTANCE;
     private static volatile Parser<Entity> PARSER;
     private int entityType_;

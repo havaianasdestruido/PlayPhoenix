@@ -142,8 +142,7 @@ public class AdvertisingIdClient {
             } else {
                 z = false;
             }
-        } catch (Exception e2) {
-            e = e2;
+        } catch (Exception e) {
             z = false;
         }
         advertisingIdClient = new AdvertisingIdClient(context, -1L, z);
@@ -178,7 +177,7 @@ public class AdvertisingIdClient {
             return;
         }
         final String uri = zza(info, z, th).toString();
-        new Thread(this) { // from class: com.google.android.gms.ads.identifier.AdvertisingIdClient.1
+        new Thread() { // from class: com.google.android.gms.ads.identifier.AdvertisingIdClient.1
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
                 new com.google.android.gms.ads.identifier.zza().zzt(uri);
@@ -250,7 +249,7 @@ public class AdvertisingIdClient {
                 this.zzsm = null;
                 this.zzsl = null;
             } catch (Throwable th) {
-                e = th;
+                Throwable e = th;
                 str = "AdvertisingIdClient";
                 str2 = "AdvertisingIdClient unbindService failed.";
                 Log.i(str, str2, e);

@@ -93,7 +93,7 @@ public interface zzboz {
         @Override // com.google.android.gms.internal.zzcgg
         /* renamed from: zzZ */
         public zza mergeFrom(zzcfx zzcfxVar) throws IOException {
-            zzcgg zzcggVar;
+            zzcgg zzcggVar = null;
             while (true) {
                 int zzamJ = zzcfxVar.zzamJ();
                 if (zzamJ == 0) {

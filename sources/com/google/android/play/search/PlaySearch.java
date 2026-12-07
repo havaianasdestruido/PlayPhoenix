@@ -265,7 +265,7 @@ public class PlaySearch extends FrameLayout implements CollapsibleActionView, Vi
 
     public void collapseWithAnimation(final Runnable callback) {
         if (CAN_USE_RIPPLE_ANIMATION) {
-            animateCollapse(new AnimatorListenerAdapter(this) { // from class: com.google.android.play.search.PlaySearch.3
+            animateCollapse(new AnimatorListenerAdapter() { // from class: com.google.android.play.search.PlaySearch.3
                 @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationEnd(Animator animation) {
                     super.onAnimationEnd(animation);

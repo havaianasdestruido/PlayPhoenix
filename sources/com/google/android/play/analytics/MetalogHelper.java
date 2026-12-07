@@ -1,7 +1,6 @@
 package com.google.android.play.analytics;
 
 import android.os.Handler;
-import com.google.android.play.analytics.nano.Metalog;
 import com.google.android.play.utils.PlayCommonLog;
 import com.google.protobuf.nano.MessageNano;
 import com.google.wireless.android.play.logging.proto.ConnectionTypeProto;
@@ -19,9 +18,9 @@ public class MetalogHelper {
     private final File mMetalogFile;
     private final File mNextUploadAttemptFile;
     final Runnable mSaveRunnable;
-    private final Metalog.PlayMetalog mMetalog = new Metalog.PlayMetalog();
-    private Metalog.LogsUploadAttempt mUploadAttempt = null;
-    private Metalog.LogsUploadAttempt mNextUploadAttempt = new Metalog.LogsUploadAttempt();
+    private final com.google.android.play.analytics.nano.Metalog.PlayMetalog mMetalog = new com.google.android.play.analytics.nano.Metalog.PlayMetalog();
+    private com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt mUploadAttempt = null;
+    private com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt mNextUploadAttempt = new com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt();
 
     public MetalogHelper(File directory, Handler handler) {
         this.mDirectory = directory;
@@ -57,7 +56,7 @@ public class MetalogHelper {
         saveDelayed();
     }
 
-    public Metalog.PlayMetalog getPlayMetalog() {
+    public com.google.android.play.analytics.nano.Metalog.PlayMetalog getPlayMetalog() {
         return this.mMetalog;
     }
 
@@ -65,25 +64,25 @@ public class MetalogHelper {
         if (this.mMetalog.exceptions.length >= 1000) {
             return;
         }
-        Metalog.PlayMetalog playMetalog = this.mMetalog;
+        com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog = this.mMetalog;
         playMetalog.exceptions = (Metalog.PlayMetalog.Exception[]) safeAddElementToArray(playMetalog.exceptions, exception);
         saveDelayed();
     }
 
     public void incrementLogDirectoryDeletedCountByOne() {
-        Metalog.PlayMetalog playMetalog = this.mMetalog;
+        com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog = this.mMetalog;
         playMetalog.setLogDirectoryDeletedCount(playMetalog.getLogDirectoryDeletedCount() + 1);
         saveDelayed();
     }
 
     public void incrementLogDeletedSize(int size) {
-        Metalog.PlayMetalog playMetalog = this.mMetalog;
+        com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog = this.mMetalog;
         playMetalog.setLogDeletedSize(playMetalog.getLogDeletedSize() + size);
         saveDelayed();
     }
 
     public void incrementLogDeletedFileCount(int count) {
-        Metalog.PlayMetalog playMetalog = this.mMetalog;
+        com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog = this.mMetalog;
         playMetalog.setLogDeletedFileCount(playMetalog.getLogDeletedFileCount() + count);
         saveDelayed();
     }
@@ -102,17 +101,17 @@ public class MetalogHelper {
 
     public void incrementUploadSkippedCount(boolean hasLogsInTempBuffer) {
         if (hasLogsInTempBuffer) {
-            Metalog.PlayMetalog playMetalog = this.mMetalog;
+            com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog = this.mMetalog;
             playMetalog.setUploadSkippedNoLogsButPartialBufferCount(playMetalog.getUploadSkippedNoLogsButPartialBufferCount() + 1);
         } else {
-            Metalog.PlayMetalog playMetalog2 = this.mMetalog;
+            com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog2 = this.mMetalog;
             playMetalog2.setUploadSkippedNoLogsEmptyBufferCount(playMetalog2.getUploadSkippedNoLogsEmptyBufferCount() + 1);
         }
         saveDelayed();
     }
 
     public void incrementLogEventsAddedCountByOne() {
-        Metalog.PlayMetalog playMetalog = this.mMetalog;
+        com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog = this.mMetalog;
         playMetalog.setLogEventsAddedCount(playMetalog.getLogEventsAddedCount() + 1);
         saveDelayed();
     }
@@ -129,30 +128,30 @@ public class MetalogHelper {
 
     public void newUploadAttmpt(long clientTimeMs, int logSize, int logFileCount, int tempBufferSize, ConnectionTypeProto.ConnectionType.Id connType) {
         this.mUploadAttempt = this.mNextUploadAttempt;
-        this.mNextUploadAttempt = new Metalog.LogsUploadAttempt();
+        this.mNextUploadAttempt = new com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt();
         this.mUploadAttempt.setUploadAttemptClientTimestampMs(clientTimeMs);
         this.mUploadAttempt.setLogSize(logSize);
         this.mUploadAttempt.setLogFileCount(logFileCount);
         this.mUploadAttempt.setTempBufferSize(tempBufferSize);
         this.mUploadAttempt.setConnectionType(connType);
         if (this.mMetalog.uploadAttempts.length < 200) {
-            Metalog.PlayMetalog playMetalog = this.mMetalog;
-            playMetalog.uploadAttempts = (Metalog.LogsUploadAttempt[]) safeAddElementToArray(playMetalog.uploadAttempts, this.mUploadAttempt);
+            com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog = this.mMetalog;
+            playMetalog.uploadAttempts = (com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt[]) safeAddElementToArray(playMetalog.uploadAttempts, this.mUploadAttempt);
         } else {
-            Metalog.PlayMetalog playMetalog2 = this.mMetalog;
+            com.google.android.play.analytics.nano.Metalog.PlayMetalog playMetalog2 = this.mMetalog;
             playMetalog2.setUnrecordedUploadAttemptsPostLimitCount(playMetalog2.getUnrecordedUploadAttemptsPostLimitCount() + 1);
         }
         saveDelayed();
     }
 
     public void addFlushReason(Metalog.LogsUploadAttempt.FlushReason flushReason) {
-        Metalog.LogsUploadAttempt logsUploadAttempt = this.mNextUploadAttempt;
+        com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt logsUploadAttempt = this.mNextUploadAttempt;
         logsUploadAttempt.flushReasons = (Metalog.LogsUploadAttempt.FlushReason[]) safeAddElementToArray(logsUploadAttempt.flushReasons, flushReason);
         saveDelayed();
     }
 
     public void addFlushException(Metalog.LogsUploadAttempt.Exception exception) {
-        Metalog.LogsUploadAttempt logsUploadAttempt = this.mNextUploadAttempt;
+        com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt logsUploadAttempt = this.mNextUploadAttempt;
         logsUploadAttempt.exceptions = (Metalog.LogsUploadAttempt.Exception[]) safeAddElementToArray(logsUploadAttempt.exceptions, exception);
         saveDelayed();
     }
@@ -163,7 +162,7 @@ public class MetalogHelper {
     }
 
     public void addUploadException(Metalog.LogsUploadAttempt.Exception exception) {
-        Metalog.LogsUploadAttempt logsUploadAttempt = this.mUploadAttempt;
+        com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt logsUploadAttempt = this.mUploadAttempt;
         logsUploadAttempt.exceptions = (Metalog.LogsUploadAttempt.Exception[]) safeAddElementToArray(logsUploadAttempt.exceptions, exception);
         saveDelayed();
     }

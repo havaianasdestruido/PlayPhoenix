@@ -1089,7 +1089,7 @@ abstract class BinaryReader implements Reader {
                                 try {
                                     if (!skipField()) {
                                         throw new InvalidProtocolBufferException("Unable to parse map entry.");
-                                        break;
+                                        // unreachable: break;
                                     }
                                 } catch (InvalidProtocolBufferException.InvalidWireTypeException e) {
                                     if (!skipField()) {
@@ -1101,7 +1101,7 @@ abstract class BinaryReader implements Reader {
                             obj = readField(metadata.keyType, null, null);
                         }
                     } else {
-                        target.put(obj, obj2);
+                        target.put((K) obj, (V) obj2);
                         return;
                     }
                 }

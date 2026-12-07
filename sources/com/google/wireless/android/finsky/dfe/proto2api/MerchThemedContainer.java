@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MerchThemedContainer extends GeneratedMessageLite<MerchThemedContainer, Builder> implements MerchThemedContainerOrBuilder {
+public final class MerchThemedContainer extends GeneratedMessageLite<MerchThemedContainer, MerchThemedContainer.Builder> implements MerchThemedContainerOrBuilder {
     private static final MerchThemedContainer DEFAULT_INSTANCE;
     private static volatile Parser<MerchThemedContainer> PARSER;
 

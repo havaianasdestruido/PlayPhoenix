@@ -18,15 +18,11 @@ public class zzaeg {
             super(ContextManager.API, googleApiClient);
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zza) ((CurrentContextResult) obj));
-        }
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzac */
-        public CurrentContextResult zzb(final Status status) {
-            return new CurrentContextResult(this) { // from class: com.google.android.gms.internal.zzaeg.zza.1
+        public CurrentContextResult zzbCreateFailed(final Status status) {
+            return new CurrentContextResult() { // from class: com.google.android.gms.internal.zzaeg.zza.1
                 @Override // com.google.android.gms.contextmanager.CurrentContextResult
                 public ContextDataBuffer getContextDataBuffer() {
                     return null;
@@ -46,15 +42,11 @@ public class zzaeg {
             super(ContextManager.API, googleApiClient);
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zzb) ((FenceQueryResult) obj));
-        }
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzad */
-        public FenceQueryResult zzb(final Status status) {
-            return new FenceQueryResult(this) { // from class: com.google.android.gms.internal.zzaeg.zzb.1
+        public FenceQueryResult zzbCreateFailed(final Status status) {
+            return new FenceQueryResult() { // from class: com.google.android.gms.internal.zzaeg.zzb.1
                 @Override // com.google.android.gms.awareness.fence.FenceQueryResult
                 public FenceStateMap getFenceStateMap() {
                     return null;
@@ -74,14 +66,10 @@ public class zzaeg {
             super(ContextManager.API, googleApiClient);
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zze) ((Status) obj));
-        }
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */
-        public Status zzb(Status status) {
+        public Status zzbCreateFailed(Status status) {
             return status;
         }
     }

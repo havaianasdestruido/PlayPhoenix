@@ -45,7 +45,7 @@ public class LevenshteinDistance {
             Token token = tokenArr[i3];
             for (int i4 = 1; i4 <= length2; i4++) {
                 int i5 = i4 - 1;
-                int i6 = !token.prefixOf(tokenArr2[i5]);
+                int i6 = !token.prefixOf(tokenArr2[i5]) ? 1 : 0;
                 int i7 = iArr[i3][i4] + 1;
                 int i8 = iArr[i2][i5] + 1;
                 if (i8 >= i7) {

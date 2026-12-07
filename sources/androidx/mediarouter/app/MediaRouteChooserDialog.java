@@ -51,6 +51,7 @@ public class MediaRouteChooserDialog extends AppCompatDialog {
         To view partially-correct code enable 'Show inconsistent code' option in preferences
     */
     public MediaRouteChooserDialog(android.content.Context r2, int r3) {
+        super(r2, r3);
         /*
             r1 = this;
             r0 = 0
@@ -117,7 +118,7 @@ public class MediaRouteChooserDialog extends AppCompatDialog {
     }
 
     @Override // android.support.v7.app.AppCompatDialog, android.app.Dialog
-    protected void onCreate(Bundle bundle) {
+    public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.mr_chooser_dialog);
         this.mRoutes = new ArrayList<>();

@@ -5,7 +5,7 @@ import com.google.protobuf.MessageLiteOrBuilder;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PrimetimeMerchThemedContainer extends GeneratedMessageLite<PrimetimeMerchThemedContainer, Builder> implements PrimetimeMerchThemedContainerOrBuilder {
+public final class PrimetimeMerchThemedContainer extends GeneratedMessageLite<PrimetimeMerchThemedContainer, PrimetimeMerchThemedContainer.Builder> implements PrimetimeMerchThemedContainerOrBuilder {
     private static final PrimetimeMerchThemedContainer DEFAULT_INSTANCE;
     private static volatile Parser<PrimetimeMerchThemedContainer> PARSER;
     private int bitField0_;
@@ -20,7 +20,7 @@ public final class PrimetimeMerchThemedContainer extends GeneratedMessageLite<Pr
     }
 
     /* loaded from: classes2.dex */
-    public static final class CallToAction extends GeneratedMessageLite<CallToAction, Builder> implements CallToActionOrBuilder {
+    public static final class CallToAction extends GeneratedMessageLite<CallToAction, CallToAction.Builder> implements CallToActionOrBuilder {
         private static final CallToAction DEFAULT_INSTANCE;
         private static volatile Parser<CallToAction> PARSER;
         private int bitField0_;

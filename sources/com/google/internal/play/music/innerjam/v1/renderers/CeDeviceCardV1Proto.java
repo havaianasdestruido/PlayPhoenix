@@ -22,7 +22,7 @@ public final class CeDeviceCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CeDeviceCardList extends GeneratedMessageLite<CeDeviceCardList, Builder> implements CeDeviceCardListOrBuilder {
+    public static final class CeDeviceCardList extends GeneratedMessageLite<CeDeviceCardList, CeDeviceCardList.Builder> implements CeDeviceCardListOrBuilder {
         private static final CeDeviceCardList DEFAULT_INSTANCE;
         private static volatile Parser<CeDeviceCardList> PARSER;
         private Internal.ProtobufList<CeDeviceCardDescriptor> cards_ = emptyProtobufList();
@@ -128,7 +128,7 @@ public final class CeDeviceCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CeDeviceCardDescriptor extends GeneratedMessageLite<CeDeviceCardDescriptor, Builder> implements CeDeviceCardDescriptorOrBuilder {
+    public static final class CeDeviceCardDescriptor extends GeneratedMessageLite<CeDeviceCardDescriptor, CeDeviceCardDescriptor.Builder> implements CeDeviceCardDescriptorOrBuilder {
         private static final CeDeviceCardDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<CeDeviceCardDescriptor> PARSER;
         private AdInfoV1Proto.AdInfo adInfo_;

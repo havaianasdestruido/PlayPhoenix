@@ -173,11 +173,7 @@ public final class zzd extends FirebaseAppIndex {
 
     @Override // com.google.firebase.appindexing.FirebaseAppIndex
     public Task<Void> remove(final String... strArr) {
-        return this.ie.zzb(new zzb(this) { // from class: com.google.firebase.appindexing.internal.zzd.2
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            {
-                super();
-            }
+        return this.ie.zzb(new zzb() { // from class: com.google.firebase.appindexing.internal.zzd.2
 
             @Override // com.google.firebase.appindexing.internal.zzd.zzb
             protected void zza(zzl zzlVar) throws RemoteException {
@@ -188,7 +184,7 @@ public final class zzd extends FirebaseAppIndex {
 
     @Override // com.google.firebase.appindexing.FirebaseAppIndex
     public Task<Void> removeAll() {
-        return this.ie.zzb(new zzb(this) { // from class: com.google.firebase.appindexing.internal.zzd.3
+        return this.ie.zzb(new zzb() { // from class: com.google.firebase.appindexing.internal.zzd.3
             @Override // com.google.firebase.appindexing.internal.zzd.zzb
             protected void zza(zzl zzlVar) throws RemoteException {
                 zzlVar.zze(zzadK());
@@ -204,11 +200,7 @@ public final class zzd extends FirebaseAppIndex {
         final Thing[] thingArr = new Thing[indexableArr.length];
         try {
             System.arraycopy(indexableArr, 0, thingArr, 0, indexableArr.length);
-            return this.ie.zzb(new zzb(this) { // from class: com.google.firebase.appindexing.internal.zzd.1
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                {
-                    super();
-                }
+            return this.ie.zzb(new zzb() { // from class: com.google.firebase.appindexing.internal.zzd.1
 
                 @Override // com.google.firebase.appindexing.internal.zzd.zzb
                 protected void zza(zzl zzlVar) throws RemoteException {

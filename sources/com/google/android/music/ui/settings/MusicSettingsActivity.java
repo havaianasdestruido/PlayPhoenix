@@ -1183,12 +1183,12 @@ public class MusicSettingsActivity extends AppCompatPreferenceActivity implement
             } else if (preference == this.mMyActivityHistoryScreen) {
                 this.mMyHistoryHelper.showMyActivityHistoryPage(this.mSelectedAccount);
             } else if (preference == this.mDeleteRecommendationHistoryScreen) {
-                this.mDeleteRecommendationHistoryHelper.confirmDeleteRecommendations(this, new RecommendationHistoryManager.OnDeleteHistoryResult(this) { // from class: com.google.android.music.ui.settings.MusicSettingsActivity$$Lambda$0
+                this.mDeleteRecommendationHistoryHelper.confirmDeleteRecommendations(this, new RecommendationHistoryManager.OnDeleteHistoryResult() { // from class: com.google.android.music.ui.settings.MusicSettingsActivity$$Lambda$0
                     private final MusicSettingsActivity arg$1;
 
                     /* JADX INFO: Access modifiers changed from: package-private */
                     {
-                        this.arg$1 = this;
+                        this.arg$1 = MusicSettingsActivity.this;
                     }
 
                     @Override // com.google.android.music.settings.RecommendationHistoryManager.OnDeleteHistoryResult

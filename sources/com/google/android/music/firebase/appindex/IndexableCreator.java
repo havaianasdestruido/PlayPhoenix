@@ -136,14 +136,14 @@ public class IndexableCreator {
     }
 
     private void addIndexablesForTrack(final Long localId, final Set<Indexable> result) {
-        this.queryHelper.queryTrack(localId, new IndexingQueryHelper.CursorConsumer(this, result, localId) { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$0
+        this.queryHelper.queryTrack(localId, new IndexingQueryHelper.CursorConsumer() { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$0
             private final IndexableCreator arg$1;
             private final Set arg$2;
             private final Long arg$3;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = IndexableCreator.this;
                 this.arg$2 = result;
                 this.arg$3 = localId;
             }
@@ -169,14 +169,14 @@ public class IndexableCreator {
     }
 
     private void addIndexablesToPlaylist(final Long localId, final Set<Indexable> result) {
-        this.queryHelper.queryPlaylist(localId, new IndexingQueryHelper.CursorConsumer(this, result, localId) { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$1
+        this.queryHelper.queryPlaylist(localId, new IndexingQueryHelper.CursorConsumer() { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$1
             private final IndexableCreator arg$1;
             private final Set arg$2;
             private final Long arg$3;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = IndexableCreator.this;
                 this.arg$2 = result;
                 this.arg$3 = localId;
             }
@@ -206,7 +206,7 @@ public class IndexableCreator {
     }
 
     private static void setImage(IndexableBuilder<?> indexableBuilder, final ColumnIndexableCursor cursor, String[] artPriority) {
-        Optional firstMatch = FluentIterable.from(artPriority).firstMatch(new Predicate(cursor) { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$2
+        Optional firstMatch = FluentIterable.from(artPriority).firstMatch(new Predicate() { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$2
             private final ColumnIndexableCursor arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

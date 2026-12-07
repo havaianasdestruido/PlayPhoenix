@@ -462,4 +462,37 @@ public abstract class ContainerDescriptor implements Parcelable {
         }
         document.setId(j);
     }
+
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type = new int[Type.values().length];
+        static {
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.RADIO.ordinal()] = 1; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.LUCKY_RADIO.ordinal()] = 2; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.CACHED_MUSIC_PLAYLIST.ordinal()] = 3; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.RECENTLY_ADDED_PLAYLIST.ordinal()] = 4; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.STORE_PLAYLIST.ordinal()] = 5; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.THUMBS_UP_PLAYLIST.ordinal()] = 6; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.ALL_SONGS_MY_LIBRARY.ordinal()] = 7; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.KEPT_AND_CACHED_MUSIC_PLAYLIST.ordinal()] = 8; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.ALL_SIDELOADED.ordinal()] = 9; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.PODCAST_SERIES.ordinal()] = 10; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.NAUTILUS_ALBUM.ordinal()] = 11; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.ALBUM.ordinal()] = 12; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.NAUTILUS_ARTIST.ordinal()] = 13; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.ARTIST.ordinal()] = 14; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.ARTIST_SHUFFLE.ordinal()] = 15; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.TOP_SONGS_ARTIST.ordinal()] = 16; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.SHARED_WITH_ME_PLAYLIST.ordinal()] = 17; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.PLAYLIST.ordinal()] = 18; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.ALL_SONGS_IN_A_GENRE.ordinal()] = 19; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.NAUTILUS_SINGLE_SONG.ordinal()] = 20; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.SINGLE_SONG.ordinal()] = 21; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.SEARCH_RESULTS.ordinal()] = 22; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.SINGLE_PODCAST_EPISODE.ordinal()] = 23; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.PODCAST_PODLIST.ordinal()] = 24; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.TOP_SONGS_GENRE.ordinal()] = 25; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.TOP_SONGS_IN_ALL_ACCESS.ordinal()] = 26; } catch (NoSuchFieldError ignored) {}
+            try { $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[Type.WS_INSTANT_MIX.ordinal()] = 27; } catch (NoSuchFieldError ignored) {}
+        }
+    }
 }

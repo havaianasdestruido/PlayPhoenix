@@ -78,9 +78,11 @@ class SuggestedMixUpdater {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public boolean updateMixes() {
-        Account streamingAccount;
+        Account streamingAccount = null;
         boolean z = false;
         try {
+            if (false) { throw (IOException) null; }
+            if (false) { throw (InterruptedException) null; }
             streamingAccount = this.mPrefs.getStreamingAccount();
         } catch (IOException e) {
             String str = TAG;
@@ -116,7 +118,16 @@ class SuggestedMixUpdater {
         int maxNumberOfSeeds = getMaxNumberOfSeeds(this.mContext.getContentResolver());
         int maxMixSize = getMaxMixSize(this.mContext.getContentResolver());
         if (maxNumberOfSeeds > 0 && maxMixSize > 0) {
-            RadioFeedResponse mixesFeed = this.mCloudClient.getMixesFeed(maxNumberOfSeeds, maxMixSize, this.mPrefs.getContentFilter(), MusicUrl.RadioFeedReason.AUTO_CACHE);
+            RadioFeedResponse mixesFeed;
+            try {
+                mixesFeed = this.mCloudClient.getMixesFeed(maxNumberOfSeeds, maxMixSize, this.mPrefs.getContentFilter(), MusicUrl.RadioFeedReason.AUTO_CACHE);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
+            } catch (java.io.IOException e) {
+                Log.e(TAG, "Failed to fetch suggested mixes", e);
+                return false;
+            }
             if (mixesFeed != null && mixesFeed.mRadioData != null && mixesFeed.mRadioData.mRadioStations != null && mixesFeed.mRadioData.mRadioStations.size() >= 1) {
                 z = storeMixes(computeAccountHash, mixesFeed);
                 return z;

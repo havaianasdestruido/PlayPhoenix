@@ -26,7 +26,7 @@ public final class TallPlayableCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TallPlayableCardList extends GeneratedMessageLite<TallPlayableCardList, Builder> implements TallPlayableCardListOrBuilder {
+    public static final class TallPlayableCardList extends GeneratedMessageLite<TallPlayableCardList, TallPlayableCardList.Builder> implements TallPlayableCardListOrBuilder {
         private static final TallPlayableCardList DEFAULT_INSTANCE;
         private static volatile Parser<TallPlayableCardList> PARSER;
         private Internal.ProtobufList<TallPlayableCardDescriptor> cards_ = emptyProtobufList();
@@ -132,7 +132,7 @@ public final class TallPlayableCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TallPlayableCardDescriptor extends GeneratedMessageLite<TallPlayableCardDescriptor, Builder> implements TallPlayableCardDescriptorOrBuilder {
+    public static final class TallPlayableCardDescriptor extends GeneratedMessageLite<TallPlayableCardDescriptor, TallPlayableCardDescriptor.Builder> implements TallPlayableCardDescriptorOrBuilder {
         private static final TallPlayableCardDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<TallPlayableCardDescriptor> PARSER;
         private AdInfoV1Proto.AdInfo adInfo_;

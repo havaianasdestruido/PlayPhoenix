@@ -2,7 +2,6 @@ package android.support.v4.app;
 
 import android.app.Notification;
 import android.app.PendingIntent;
-import android.app.RemoteInput;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Resources;
@@ -1020,7 +1019,7 @@ public class NotificationCompat {
         }
 
         private Message findLatestIncomingMessage() {
-            List<Message> list;
+            List<Message> list = null;
             for (int size = this.mMessages.size() - 1; size >= 0; size--) {
                 Message message = this.mMessages.get(size);
                 if (message.getPerson() != null && !TextUtils.isEmpty(message.getPerson().getName())) {
@@ -1048,7 +1047,7 @@ public class NotificationCompat {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             boolean z = Build.VERSION.SDK_INT >= 21;
             int i = z ? -16777216 : -1;
-            String name = message.getPerson() == null ? "" : message.getPerson().getName();
+            CharSequence name = message.getPerson() == null ? "" : message.getPerson().getName();
             if (TextUtils.isEmpty(name)) {
                 name = this.mUser.getName();
                 if (z && this.mBuilder.getColor() != 0) {
@@ -1449,7 +1448,7 @@ public class NotificationCompat {
             if (iconCompat != null && iconCompat.getType() == 2) {
                 this.icon = iconCompat.getResId();
             }
-            this.title = Builder.limitCharSequenceLength(charSequence);
+            this.title = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.actionIntent = pendingIntent;
             this.mExtras = bundle == null ? new Bundle() : bundle;
             this.mRemoteInputs = remoteInputArr;
@@ -1537,7 +1536,7 @@ public class NotificationCompat {
                 this.mAllowGeneratedReplies = true;
                 this.mShowsUserInterface = true;
                 this.mIcon = iconCompat;
-                this.mTitle = Builder.limitCharSequenceLength(charSequence);
+                this.mTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
                 this.mIntent = pendingIntent;
                 this.mExtras = bundle;
                 this.mRemoteInputs = remoteInputArr == null ? null : new ArrayList<>(Arrays.asList(remoteInputArr));
@@ -1873,9 +1872,9 @@ public class NotificationCompat {
                     while (it.hasNext()) {
                         Action next = it.next();
                         if (Build.VERSION.SDK_INT >= 20) {
-                            arrayList.add(getActionFromActionCompat(next));
+                            ((ArrayList) arrayList).add(getActionFromActionCompat(next));
                         } else if (Build.VERSION.SDK_INT >= 16) {
-                            arrayList.add(NotificationCompatJellybean.getBundleForAction(next));
+                            ((ArrayList) arrayList).add(NotificationCompatJellybean.getBundleForAction(next));
                         }
                     }
                     bundle.putParcelableArrayList(KEY_ACTIONS, arrayList);
@@ -1960,7 +1959,7 @@ public class NotificationCompat {
             builder.addExtras(bundle);
             RemoteInput[] remoteInputs = action.getRemoteInputs();
             if (remoteInputs != null) {
-                for (android.app.RemoteInput remoteInput : RemoteInput.fromCompat(remoteInputs)) {
+                for (android.app.RemoteInput remoteInput : android.support.v4.app.RemoteInput.fromCompat(remoteInputs)) {
                     builder.addRemoteInput(remoteInput);
                 }
             }
@@ -2304,7 +2303,7 @@ public class NotificationCompat {
                 return null;
             }
             if (remoteInput2 != null) {
-                remoteInput = new RemoteInput(remoteInput2.getResultKey(), remoteInput2.getLabel(), remoteInput2.getChoices(), remoteInput2.getAllowFreeFormInput(), Build.VERSION.SDK_INT >= 29 ? remoteInput2.getEditChoicesBeforeSending() : 0, remoteInput2.getExtras(), null);
+                remoteInput = new android.support.v4.app.RemoteInput(remoteInput2.getResultKey(), remoteInput2.getLabel(), remoteInput2.getChoices(), remoteInput2.getAllowFreeFormInput(), Build.VERSION.SDK_INT >= 29 ? remoteInput2.getEditChoicesBeforeSending() : 0, remoteInput2.getExtras(), null);
             }
             return new UnreadConversation(strArr, remoteInput, pendingIntent2, pendingIntent, stringArray, bundle.getLong(KEY_TIMESTAMP));
         }
@@ -2328,7 +2327,7 @@ public class NotificationCompat {
             bundle.putParcelableArray(KEY_MESSAGES, parcelableArr);
             RemoteInput remoteInput = unreadConversation.getRemoteInput();
             if (remoteInput != null) {
-                bundle.putParcelable(KEY_REMOTE_INPUT, new RemoteInput.Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras()).build());
+                bundle.putParcelable(KEY_REMOTE_INPUT, new android.app.RemoteInput.Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras()).build());
             }
             bundle.putParcelable(KEY_ON_REPLY, unreadConversation.getReplyPendingIntent());
             bundle.putParcelable(KEY_ON_READ, unreadConversation.getReadPendingIntent());
@@ -2703,7 +2702,7 @@ public class NotificationCompat {
             RemoteInput[] remoteInputArr2 = new RemoteInput[remoteInputs.length];
             for (int i2 = 0; i2 < remoteInputs.length; i2++) {
                 android.app.RemoteInput remoteInput = remoteInputs[i2];
-                remoteInputArr2[i2] = new RemoteInput(remoteInput.getResultKey(), remoteInput.getLabel(), remoteInput.getChoices(), remoteInput.getAllowFreeFormInput(), Build.VERSION.SDK_INT >= 29 ? remoteInput.getEditChoicesBeforeSending() : 0, remoteInput.getExtras(), null);
+                remoteInputArr2[i2] = new android.support.v4.app.RemoteInput(remoteInput.getResultKey(), remoteInput.getLabel(), remoteInput.getChoices(), remoteInput.getAllowFreeFormInput(), Build.VERSION.SDK_INT >= 29 ? remoteInput.getEditChoicesBeforeSending() : 0, remoteInput.getExtras(), null);
             }
             remoteInputArr = remoteInputArr2;
         }

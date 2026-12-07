@@ -201,9 +201,9 @@ public class zznn extends com.google.android.gms.ads.internal.zzb implements zzo
                 zzpf.w(valueOf.length() != 0 ? "Fail to instantiate adapter ".concat(valueOf) : new String("Fail to instantiate adapter "), e);
                 return zzogVar;
             }
-        } catch (Exception e2) {
-            e = e2;
+        } catch (Exception e) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

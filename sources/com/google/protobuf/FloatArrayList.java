@@ -70,9 +70,9 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return i;
     }
 
-    @Override // com.google.protobuf.Internal.ProtobufList
+    // @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Float> mutableCopyWithCapacity2(int capacity) {
+    public Internal.ProtobufList<Float> mutableCopyWithCapacity(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
         }
@@ -198,7 +198,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public Float remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         float[] fArr = this.array;

@@ -42,7 +42,7 @@ class StackedLandscapeArtPostProcessor extends BaseArtPostProcessor {
     @Override // com.google.android.music.art.ArtPostProcessor
     public Pair<Bitmap, Palette> renderPostProcess(ArtRequest request, Bitmap[] images, InternalBitmapProvider provider, Bitmap result) {
         Object obj;
-        int i;
+        int i = 0;
         checkRequestAndImages(request, images);
         Preconditions.checkNotNull(result, "result must not be null");
         Preconditions.checkArgument(result.isMutable(), "result must be a mutable bitmap.");
@@ -94,7 +94,7 @@ class StackedLandscapeArtPostProcessor extends BaseArtPostProcessor {
             }
             obj = null;
         }
-        return new Pair<>(result, obj);
+        return new Pair<Bitmap, Palette>(result, (Palette) obj);
     }
 
     @Override // com.google.android.music.art.BaseArtPostProcessor, com.google.android.music.art.ArtPostProcessor

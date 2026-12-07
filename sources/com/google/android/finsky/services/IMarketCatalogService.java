@@ -14,6 +14,9 @@ public interface IMarketCatalogService extends IInterface {
 
     /* loaded from: classes.dex */
     public static abstract class Stub extends BaseStub implements IMarketCatalogService {
+        public Stub() {
+            super("com.google.android.finsky.services.IMarketCatalogService");
+        }
         public static IMarketCatalogService asInterface(IBinder obj) {
             if (obj == null) {
                 return null;

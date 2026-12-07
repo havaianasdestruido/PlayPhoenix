@@ -100,16 +100,16 @@ public class zzcj implements ContainerHolderLoader.zzf {
             this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
             return;
         }
+        FileInputStream e = null;
         try {
             try {
                 e = new FileInputStream(zzYi());
-            } catch (FileNotFoundException e) {
+            } catch (FileNotFoundException e1) {
                 Log.d("Failed to find the resource in the disk");
                 this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
                 return;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (Exception e2) {
             Log.w("Error closing stream for reading resource from disk");
         }
         try {
@@ -137,7 +137,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
             } catch (IOException e5) {
                 Log.w(str);
             }
-            throw th;
+            throw new RuntimeException(th);
         }
     }
 
@@ -240,5 +240,6 @@ public class zzcj implements ContainerHolderLoader.zzf {
             sb4.append(i);
             sb = sb4.toString();
         }
+        throw new AssertionError("Unreachable");
     }
 }

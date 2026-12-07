@@ -344,8 +344,7 @@ public class MusicUpstreamReader extends UpstreamReader {
                 this.mStore.endRead(databaseWrapper);
             }
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(cursor);
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
@@ -379,8 +378,7 @@ public class MusicUpstreamReader extends UpstreamReader {
                 this.mStore.endRead(databaseWrapper);
             }
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(cursor);
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
@@ -512,8 +510,7 @@ public class MusicUpstreamReader extends UpstreamReader {
                 this.mStore.endRead(databaseWrapper);
             }
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             if (cursor != null) {
                 cursor.close();
             }
@@ -548,10 +545,10 @@ public class MusicUpstreamReader extends UpstreamReader {
             IOUtils.safeClose(cursor);
             this.mStore.endRead(beginRead);
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             cursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private int fillQueueWithPodcastSeriesChanges() throws SoftSyncException {
@@ -578,9 +575,9 @@ public class MusicUpstreamReader extends UpstreamReader {
             IOUtils.safeClose(columnIndexableCursor);
             this.mStore.endRead(beginRead);
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 }

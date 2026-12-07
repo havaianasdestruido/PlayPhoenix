@@ -102,7 +102,7 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
 
     @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
     public ImmutableMap<K, Collection<V>> asMap() {
-        return (ImmutableMap<K, ? extends ImmutableCollection<V>>) this.map;
+        return (ImmutableMap) this.map;
     }
 
     @Override // com.google.common.collect.AbstractMultimap

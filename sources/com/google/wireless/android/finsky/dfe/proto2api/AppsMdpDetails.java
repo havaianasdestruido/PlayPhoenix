@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AppsMdpDetails extends GeneratedMessageLite<AppsMdpDetails, Builder> implements AppsMdpDetailsOrBuilder {
+public final class AppsMdpDetails extends GeneratedMessageLite<AppsMdpDetails, AppsMdpDetails.Builder> implements AppsMdpDetailsOrBuilder {
     private static final AppsMdpDetails DEFAULT_INSTANCE;
     private static volatile Parser<AppsMdpDetails> PARSER;
 

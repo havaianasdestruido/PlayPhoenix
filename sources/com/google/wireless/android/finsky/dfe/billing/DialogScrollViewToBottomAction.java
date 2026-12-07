@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogScrollViewToBottomAction extends GeneratedMessageLite<DialogScrollViewToBottomAction, Builder> implements DialogScrollViewToBottomActionOrBuilder {
+public final class DialogScrollViewToBottomAction extends GeneratedMessageLite<DialogScrollViewToBottomAction, DialogScrollViewToBottomAction.Builder> implements DialogScrollViewToBottomActionOrBuilder {
     private static final DialogScrollViewToBottomAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogScrollViewToBottomAction> PARSER;
     private int bitField0_;

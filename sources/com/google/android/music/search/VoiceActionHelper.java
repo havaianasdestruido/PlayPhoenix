@@ -376,7 +376,6 @@ public class VoiceActionHelper {
                                             newBuilder.songList(singleSongList);
                                             break;
                                         }
-                                        break;
                                     case 6:
                                         String string5 = cursor.getString("ArtistMetajamId");
                                         newBuilder.artistMetajamId(string5);
@@ -606,7 +605,7 @@ public class VoiceActionHelper {
     public void playIFL() {
         final boolean z = !this.mPrefs.isNautilusOrWoodstockUser();
         final Context applicationContext = this.mContext.getApplicationContext();
-        MusicUtils.runAsyncWithCallback(new AsyncRunner(this) { // from class: com.google.android.music.search.VoiceActionHelper.2
+        MusicUtils.runAsyncWithCallback(new AsyncRunner() { // from class: com.google.android.music.search.VoiceActionHelper.2
             boolean hasServerAudio = false;
 
             @Override // com.google.android.music.utils.async.AsyncRunner

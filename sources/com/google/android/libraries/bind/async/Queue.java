@@ -38,12 +38,12 @@ public class Queue implements Executor {
     }
 
     public Queue(String name, int poolSize, boolean jankLocked) {
-        this.fallbackIfMain = new Executor(this) { // from class: com.google.android.libraries.bind.async.Queue$$Lambda$0
+        this.fallbackIfMain = new Executor() { // from class: com.google.android.libraries.bind.async.Queue$$Lambda$0
             private final Queue arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = Queue.this;
             }
 
             @Override // java.util.concurrent.Executor
@@ -61,12 +61,12 @@ public class Queue implements Executor {
     }
 
     public Queue(String name, ExecutorService executor) {
-        this.fallbackIfMain = new Executor(this) { // from class: com.google.android.libraries.bind.async.Queue$$Lambda$1
+        this.fallbackIfMain = new Executor() { // from class: com.google.android.libraries.bind.async.Queue$$Lambda$1
             private final Queue arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = Queue.this;
             }
 
             @Override // java.util.concurrent.Executor
@@ -93,7 +93,7 @@ public class Queue implements Executor {
 
             @Override // java.util.concurrent.ThreadFactory
             public Thread newThread(final Runnable r) {
-                Runnable runnable = new Runnable(this) { // from class: com.google.android.libraries.bind.async.Queue.1.1
+                Runnable runnable = new Runnable() { // from class: com.google.android.libraries.bind.async.Queue.1.1
                     @Override // java.lang.Runnable
                     public void run() {
                         Process.setThreadPriority(10);
@@ -112,7 +112,7 @@ public class Queue implements Executor {
             }
         };
         int i = this.poolSize;
-        return new ThreadPoolExecutor(this, i, i, 10L, TimeUnit.SECONDS, new LinkedBlockingQueue(), threadFactory) { // from class: com.google.android.libraries.bind.async.Queue.2
+        return new ThreadPoolExecutor(i, i, 10L, TimeUnit.SECONDS, new LinkedBlockingQueue(), threadFactory) { // from class: com.google.android.libraries.bind.async.Queue.2
             @Override // java.util.concurrent.ThreadPoolExecutor
             protected void beforeExecute(Thread t, Runnable r) {
                 super.beforeExecute(t, r);

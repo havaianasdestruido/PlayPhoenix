@@ -167,7 +167,7 @@ public final class WhyThisAd extends ExtendableMessageNano<WhyThisAd> {
                 WhyThisAdDialogBody whyThisAdDialogBody = (WhyThisAdDialogBody) input.readMessageLite(WhyThisAdDialogBody.parser());
                 WhyThisAdDialogBody whyThisAdDialogBody2 = this.body;
                 if (whyThisAdDialogBody2 != null) {
-                    whyThisAdDialogBody = whyThisAdDialogBody2.toBuilder().mergeFrom((WhyThisAdDialogBody.Builder) whyThisAdDialogBody).build();
+                    whyThisAdDialogBody = whyThisAdDialogBody2.toBuilder().mergeFrom(whyThisAdDialogBody).build();
                 }
                 this.body = whyThisAdDialogBody;
             }

@@ -25,7 +25,7 @@ public class WakeLocks {
         synchronized (sWakeLocks) {
             hashMap.putAll(sWakeLocks);
         }
-        for (PowerManager.WakeLock wakeLock : hashMap.keySet()) {
+        for (PowerManager.WakeLock wakeLock : (Iterable<PowerManager.WakeLock>) (Iterable) (hashMap.keySet())) {
             if (wakeLock != null && wakeLock.isHeld()) {
                 Logger.get().warning(TAG, String.format("WakeLock held for %s", hashMap.get(wakeLock)), new Throwable[0]);
             }

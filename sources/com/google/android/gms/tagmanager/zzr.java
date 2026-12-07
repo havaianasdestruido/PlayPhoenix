@@ -34,7 +34,7 @@ class zzr extends FunctionCallImplementation {
                 Log.w(sb);
                 return zzcw.zzYM();
             }
-            for (Map.Entry entry : ((Map) zzj).entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (((Map) zzj).entrySet())) {
                 hashMap.put(entry.getKey().toString(), entry.getValue());
             }
         }
@@ -49,6 +49,7 @@ class zzr extends FunctionCallImplementation {
             sb2.append(valueOf);
             sb = sb2.toString();
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.gms.tagmanager.FunctionCallImplementation

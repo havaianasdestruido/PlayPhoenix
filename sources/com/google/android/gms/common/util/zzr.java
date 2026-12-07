@@ -11,6 +11,7 @@ public class zzr {
             i += 4;
         }
         int i7 = i2 & 3;
+        int r6 = 0;
         if (i7 != 1) {
             if (i7 != 2) {
                 r6 = i7 == 3 ? (bArr[i4 + 2] & 255) << 16 : 0;

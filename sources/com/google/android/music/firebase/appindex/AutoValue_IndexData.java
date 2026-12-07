@@ -12,12 +12,12 @@ final class AutoValue_IndexData extends IndexData {
     }
 
     @Override // com.google.android.music.firebase.appindex.IndexData
-    long getId() {
+    public long getId() {
         return this.id;
     }
 
     @Override // com.google.android.music.firebase.appindex.IndexData
-    int getType() {
+    public int getType() {
         return this.type;
     }
 

@@ -187,7 +187,7 @@ public class TopChartsHeaderView extends ForegroundRelativeLayout implements Vie
             if (showUpsell) {
                 TypefaceUtil.setMediumOrBold(this.mUpsellButton);
                 this.mUpsellButton.setText(ConfigUtils.getUpsellChartsMessage(parentActivity));
-                this.mUpsellView.setOnClickListener(new View.OnClickListener(this) { // from class: com.google.android.music.ui.explore.TopChartsHeaderView.ViewHolder.1
+                this.mUpsellView.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.music.ui.explore.TopChartsHeaderView.ViewHolder.1
                     @Override // android.view.View.OnClickListener
                     public void onClick(View v) {
                         TutorialUtils.launchUpsell(parentActivity, SignupNavigationContext.UPSELL_CHARTS, false);

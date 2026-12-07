@@ -239,7 +239,7 @@ public class ViewPager extends ViewGroup {
         if (ViewCompat.getImportantForAccessibility(this) == 0) {
             ViewCompat.setImportantForAccessibility(this, 1);
         }
-        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: androidx.viewpager.widget.ViewPager.4
+        ViewCompat.setOnApplyWindowInsetsListener(this, new android.support.v4.view.OnApplyWindowInsetsListener() { // from class: androidx.viewpager.widget.ViewPager.4
             private final Rect mTempRect = new Rect();
 
             @Override // android.support.v4.view.OnApplyWindowInsetsListener
@@ -1632,7 +1632,7 @@ public class ViewPager extends ViewGroup {
 
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
-        int width;
+        int width = 0;
         float f;
         float f2;
         float f3;

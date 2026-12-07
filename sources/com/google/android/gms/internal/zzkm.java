@@ -268,15 +268,17 @@ public class zzkm extends zzkr {
                         }
                         return;
                     }
+                    /* unreachable JADX tail:
                     layoutParams.addRule(i);
-                    this.zzLV.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.gms.internal.zzkm.1
-                        @Override // android.view.View.OnClickListener
+                    this.zzLV.setOnClickListener(new View.OnClickListener() {
+                        @Override
                         public void onClick(View view) {
                             zzkm.this.zzs(true);
                         }
                     });
                     this.zzLV.setContentDescription("Close button");
                     this.zzLY.addView(this.zzLV, layoutParams);
+                    */
                 }
                 zzay("Activity context is not ready, cannot get window or decor view.");
             }

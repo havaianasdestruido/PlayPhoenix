@@ -12,10 +12,6 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
     private static final LazyStringArrayList EMPTY_LIST;
     private final List<Object> list;
 
-    @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public /* bridge */ /* synthetic */ boolean add(Object e) {
-        return super.add((LazyStringArrayList) e);
-    }
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
     public /* bridge */ /* synthetic */ boolean equals(Object o) {
@@ -125,7 +121,7 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
     public boolean addAll(int index, Collection<? extends String> c) {
         ensureIsMutable();
         if (c instanceof LazyStringList) {
-            c = ((LazyStringList) c).getUnderlyingElements();
+            c = (Collection) ((LazyStringList) c).getUnderlyingElements();
         }
         boolean addAll = this.list.addAll(index, c);
         this.modCount++;

@@ -54,7 +54,7 @@ public final class TextFormatEscaper {
                             sb.append((char) ((byteAt & 7) + 48));
                             break;
                         }
-                        break;
+                        // unreachable: break;
                 }
             } else {
                 sb.append("\\\\");
@@ -68,12 +68,12 @@ public final class TextFormatEscaper {
         return escapeBytes(new ByteSequence() { // from class: com.google.protobuf.TextFormatEscaper.1
             @Override // com.google.protobuf.TextFormatEscaper.ByteSequence
             public int size() {
-                return ByteString.this.size();
+                return input.size();
             }
 
             @Override // com.google.protobuf.TextFormatEscaper.ByteSequence
             public byte byteAt(int offset) {
-                return ByteString.this.byteAt(offset);
+                return input.byteAt(offset);
             }
         });
     }

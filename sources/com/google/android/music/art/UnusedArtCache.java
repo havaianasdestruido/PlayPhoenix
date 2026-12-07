@@ -106,7 +106,7 @@ public class UnusedArtCache {
 
         @Override // android.support.v4.util.LruCache
         public void entryRemoved(boolean evicted, ManagedBitmapCache.ManagedBitmap cacheKey, ManagedBitmapCache.ManagedBitmap oldValue, ManagedBitmapCache.ManagedBitmap newValue) {
-            super.entryRemoved(evicted, (boolean) cacheKey, oldValue, newValue);
+            super.entryRemoved(evicted, cacheKey, oldValue, newValue);
             if (UnusedArtCache.LOGV) {
                 String valueOf = String.valueOf(cacheKey);
                 String valueOf2 = String.valueOf(oldValue);

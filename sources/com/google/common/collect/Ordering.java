@@ -22,7 +22,7 @@ public abstract class Ordering<T> implements Comparator<T> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public <T2 extends T> Ordering<Map.Entry<T2, ?>> onKeys() {
-        return (Ordering<Map.Entry<T2, ?>>) onResultOf(Maps.keyFunction());
+        return (Ordering<Map.Entry<T2, ?>>) (Ordering) onResultOf(Maps.keyFunction());
     }
 
     public <E extends T> ImmutableList<E> immutableSortedCopy(Iterable<E> elements) {

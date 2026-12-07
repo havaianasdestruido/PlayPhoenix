@@ -122,7 +122,7 @@ public class GcmRegistrationHandler {
             httpPost.addHeader("Authorization", String.format("AuthSub token=%s", authTokenForGcm));
             StringEntity stringEntity = new StringEntity(new JSONObject().put("operation", operation).put("notification_key_name", account.name).put("registration_ids", new JSONArray().put(token)).toString());
             stringEntity.setContentType("application/json");
-            httpPost.setEntity(stringEntity);
+            ((HttpPost) httpPost).setEntity(stringEntity);
             HttpResponse execute = this.mHttpClient.execute(httpPost);
             HttpEntity entity = execute.getEntity();
             if (entity != null && entity.getContentLength() <= 1024) {

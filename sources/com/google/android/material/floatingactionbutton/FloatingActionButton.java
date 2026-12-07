@@ -45,17 +45,17 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
     private PorterDuff.Mode backgroundTintMode;
     boolean compatPadding;
     private int customSize;
-    private final ExpandableWidgetHelper expandableWidgetHelper;
-    private final AppCompatImageHelper imageHelper;
+    private ExpandableWidgetHelper expandableWidgetHelper;
+    private AppCompatImageHelper imageHelper;
     private PorterDuff.Mode imageMode;
     private int imagePadding;
     private ColorStateList imageTint;
     private FloatingActionButtonImpl impl;
     private int maxImageSize;
     private ColorStateList rippleColor;
-    final Rect shadowPadding;
+    Rect shadowPadding;
     private int size;
-    private final Rect touchArea;
+    private Rect touchArea;
 
     /* loaded from: classes.dex */
     public static abstract class OnVisibilityChangedListener {
@@ -710,13 +710,13 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.InternalTransformationCallback
         public void onTranslationChanged() {
-            this.listener.onTranslationChanged(FloatingActionButton.this);
+            ((TransformationCallback) this.listener).onTranslationChanged(FloatingActionButton.this);
         }
 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.InternalTransformationCallback
         public void onScaleChanged() {
-            this.listener.onScaleChanged(FloatingActionButton.this);
+            ((TransformationCallback) this.listener).onScaleChanged(FloatingActionButton.this);
         }
 
         public boolean equals(Object obj) {

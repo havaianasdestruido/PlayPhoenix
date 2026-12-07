@@ -417,7 +417,7 @@ public class MediaBrowserService extends LifecycleLoggedMediaBrowserService {
         sb.append(", uri = ");
         sb.append(valueOf);
         logv(sb.toString());
-        MusicUtils.query(getApplicationContext(), clusteredSearchUri, SearchDocumentBuilder.CURSOR_COLUMNS, null, null, null, false, true, new MusicUtils.QueryCallback(this, clusteredSearchUri, result, z, i) { // from class: com.google.android.music.browse.MediaBrowserService$$Lambda$0
+        MusicUtils.query(getApplicationContext(), clusteredSearchUri, SearchDocumentBuilder.CURSOR_COLUMNS, null, null, null, false, true, new MusicUtils.QueryCallback() { // from class: com.google.android.music.browse.MediaBrowserService$$Lambda$0
             private final MediaBrowserService arg$1;
             private final Uri arg$2;
             private final MediaBrowserServiceCompat.Result arg$3;
@@ -426,7 +426,7 @@ public class MediaBrowserService extends LifecycleLoggedMediaBrowserService {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MediaBrowserService.this;
                 this.arg$2 = clusteredSearchUri;
                 this.arg$3 = result;
                 this.arg$4 = z;

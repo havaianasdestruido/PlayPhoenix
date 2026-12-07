@@ -132,28 +132,29 @@ public class NotificationCompatJellybean {
     }
 
     public static NotificationCompat.Action getAction(Notification notification, int i) {
-        Object[] actionObjectsLocked;
+        Object[] actionObjectsLocked = null;
         Bundle bundle;
         SparseArray sparseParcelableArray;
         synchronized (sActionsLock) {
             try {
                 try {
                     actionObjectsLocked = getActionObjectsLocked(notification);
+                    if (actionObjectsLocked == null) {
+                        return null;
+                    }
+                    Object obj = actionObjectsLocked[i];
+                    Bundle extras = getExtras(notification);
+                    if (extras != null && (sparseParcelableArray = extras.getSparseParcelableArray(NotificationCompatExtras.EXTRA_ACTION_EXTRAS)) != null) {
+                        bundle = (Bundle) sparseParcelableArray.get(i);
+                    } else {
+                        bundle = null;
+                    }
+                    return readAction(sActionIconField.getInt(obj), (CharSequence) sActionTitleField.get(obj), (PendingIntent) sActionIntentField.get(obj), bundle);
                 } catch (IllegalAccessException e) {
                     Log.e(TAG, "Unable to access notification actions", e);
                     sActionsAccessFailed = true;
-                }
-                if (actionObjectsLocked == null) {
                     return null;
                 }
-                Object obj = actionObjectsLocked[i];
-                Bundle extras = getExtras(notification);
-                if (extras != null && (sparseParcelableArray = extras.getSparseParcelableArray(NotificationCompatExtras.EXTRA_ACTION_EXTRAS)) != null) {
-                    bundle = (Bundle) sparseParcelableArray.get(i);
-                } else {
-                    bundle = null;
-                }
-                return readAction(sActionIconField.getInt(obj), (CharSequence) sActionTitleField.get(obj), (PendingIntent) sActionIntentField.get(obj), bundle);
             } finally {
             }
         }

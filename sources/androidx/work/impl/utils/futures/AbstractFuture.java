@@ -26,10 +26,12 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
 
     static {
         AtomicHelper synchronizedHelper;
+        Throwable th = null;
         try {
             synchronizedHelper = new SafeAtomicHelper(AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Thread.class, "thread"), AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Waiter.class, "next"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Waiter.class, "waiters"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Listener.class, "listeners"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Object.class, "value"));
             th = null;
-        } catch (Throwable th) {
+        } catch (Throwable th2) {
+            th = th2;
             th = th;
             synchronizedHelper = new SynchronizedHelper();
         }
@@ -135,10 +137,10 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
             if (AbstractFuture.GENERATE_CANCELLATION_CAUSES) {
                 CAUSELESS_CANCELLED = null;
                 CAUSELESS_INTERRUPTED = null;
-                return;
-            }
+        } else {
             CAUSELESS_CANCELLED = new Cancellation(false, null);
             CAUSELESS_INTERRUPTED = new Cancellation(true, null);
+        }
         }
 
         Cancellation(boolean z, Throwable th) {
@@ -289,7 +291,7 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         if (obj == NULL) {
             return null;
         }
-        return obj;
+        return (V) (obj);
     }
 
     @Override // java.util.concurrent.Future

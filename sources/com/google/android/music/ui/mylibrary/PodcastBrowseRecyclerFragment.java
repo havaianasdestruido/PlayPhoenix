@@ -28,7 +28,7 @@ import com.google.android.music.utils.async.AsyncRunner;
 import java.util.ArrayList;
 
 /* loaded from: classes2.dex */
-public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment<CategoryFilter> {
+public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment<PodcastBrowseRecyclerFragment.CategoryFilter> {
     private String mBrowseId;
     private MediaListRecyclerAdapter mPodcastSeriesAdapter;
     private PodcastSeriesListProjection mProjection = new PodcastSeriesListProjection();
@@ -44,7 +44,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int[] getSegmentIds() {
+    public int[] getSegmentIds() {
         return new int[]{100, 101};
     }
 
@@ -54,7 +54,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected EmptyScreen createEmptyScreen(ViewGroup parent) {
+    public EmptyScreen createEmptyScreen(ViewGroup parent) {
         EmptyScreen createEmptyScreen = super.createEmptyScreen(parent);
         createEmptyScreen.setTopPadding(ViewUtils.getTabbedPhllSpacerHeight(getContext()));
         createEmptyScreen.configureTextView(R.string.empty_screen_connection_error_text);
@@ -69,7 +69,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected boolean isInsidePhllPager() {
+    public boolean isInsidePhllPager() {
         return true;
     }
 
@@ -163,20 +163,20 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected void notifyFilterCleared() {
+    public void notifyFilterCleared() {
         notifyFilterChanged((CategoryFilter) null);
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected String getSelectedFilterTitle() {
-        if (getCurrentFilter() == 0) {
+    public String getSelectedFilterTitle() {
+        if (getCurrentFilter() == null) {
             return null;
         }
         return ((CategoryFilter) getCurrentFilter()).displayName();
     }
 
     private String getCurrentFilterId() {
-        return getCurrentFilter() == 0 ? this.mBrowseId : ((CategoryFilter) getCurrentFilter()).id();
+        return getCurrentFilter() == null ? this.mBrowseId : ((CategoryFilter) getCurrentFilter()).id();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

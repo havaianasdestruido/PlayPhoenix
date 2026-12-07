@@ -21,7 +21,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
     }
 
     ProtobufArrayList() {
-        this(new Object[10], 0);
+        this((E[]) new Object[10], 0);
     }
 
     private ProtobufArrayList(E[] array, int size) {
@@ -82,7 +82,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public E remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         E[] eArr = this.array;

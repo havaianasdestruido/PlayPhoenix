@@ -113,7 +113,7 @@ final class zzcu {
             } else {
                 zzwVar = null;
             }
-            zzak(new zzu.zza(new Status(zzaxVar.statusCode), zzwVar));
+            zzak(new com.google.android.gms.wearable.internal.zzu.zza(new Status(zzaxVar.statusCode), zzwVar));
         }
     }
 
@@ -136,7 +136,7 @@ final class zzcu {
             } else {
                 zzxVar = null;
             }
-            zzak(new zzu.zzb(new Status(zzazVar.statusCode), zzxVar));
+            zzak(new com.google.android.gms.wearable.internal.zzu.zzb(new Status(zzazVar.statusCode), zzxVar));
         }
     }
 
@@ -198,7 +198,7 @@ final class zzcu {
 
         @Override // com.google.android.gms.wearable.internal.zza, com.google.android.gms.wearable.internal.zzbu
         public void zza(zzce zzceVar) {
-            zzak(new zzq.zza(zzcq.zzlL(zzceVar.statusCode), zzceVar.du));
+            zzak(new com.google.android.gms.wearable.internal.zzq.zza(zzcq.zzlL(zzceVar.statusCode), zzceVar.du));
         }
     }
 

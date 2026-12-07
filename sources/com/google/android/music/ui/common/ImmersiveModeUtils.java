@@ -99,7 +99,7 @@ public class ImmersiveModeUtils {
         private void createContentProtectionDrawable(int color) {
             int[] iArr = {color, 0};
             final int actionBarHeight = this.mFragment.getMusicPhll().getActionBarHeight();
-            this.mContentProtectionDrawable = new GradientDrawable(this, GradientDrawable.Orientation.TOP_BOTTOM, iArr) { // from class: com.google.android.music.ui.common.ImmersiveModeUtils.TransparentGradientDelegate.1
+            this.mContentProtectionDrawable = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, iArr) { // from class: com.google.android.music.ui.common.ImmersiveModeUtils.TransparentGradientDelegate.1
                 @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable
                 protected void onBoundsChange(Rect r) {
                     if (r.bottom - r.top > actionBarHeight) {

@@ -163,7 +163,7 @@ public class zzaa implements zzz {
             str = url;
         }
         HttpURLConnection zza2 = zza(new URL(str), zzlVar);
-        for (String str2 : hashMap.keySet()) {
+        for (String str2 : (Iterable<String>) (Iterable) (hashMap.keySet())) {
             zza2.addRequestProperty(str2, (String) hashMap.get(str2));
         }
         zza(zza2, zzlVar);

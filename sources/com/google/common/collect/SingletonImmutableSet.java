@@ -36,7 +36,7 @@ public final class SingletonImmutableSet<E> extends ImmutableSet<E> {
 
     @Override // com.google.common.collect.ImmutableSet
     ImmutableList<E> createAsList() {
-        return ImmutableList.of((Object) this.element);
+        return ImmutableList.of(this.element);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

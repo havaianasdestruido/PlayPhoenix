@@ -7,10 +7,6 @@ import java.util.concurrent.RunnableFuture;
 
 /* loaded from: classes2.dex */
 public abstract class AbstractListeningExecutorService extends AbstractExecutorService implements ListeningExecutorService {
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public /* bridge */ /* synthetic */ Future submit(Runnable task, Object result) {
-        return submit(task, (Runnable) result);
-    }
 
     @Override // java.util.concurrent.AbstractExecutorService
     protected final <T> RunnableFuture<T> newTaskFor(Runnable runnable, T value) {
@@ -29,7 +25,7 @@ public abstract class AbstractListeningExecutorService extends AbstractExecutorS
 
     @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService, com.google.common.util.concurrent.ListeningExecutorService
     public <T> ListenableFuture<T> submit(Runnable task, T result) {
-        return (ListenableFuture) super.submit(task, (Runnable) result);
+        return (ListenableFuture<T>) super.submit(task, result);
     }
 
     @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService

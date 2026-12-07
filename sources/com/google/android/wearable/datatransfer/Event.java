@@ -17,7 +17,7 @@ public final class Event {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes2.dex */
     public static final class StopAllServerConnectionsRequest {
-        final WearableDataCompatImpl.AbstractPendingResult<Integer> pendingResult;
+        WearableDataCompatImpl.AbstractPendingResult<Integer> pendingResult;
     }
 
     public static Event forOpenConnection(WearableDataCompatImpl.AbstractPendingResult<DataTransferApi.OpenConnectionResult> pendingResult, String nodeId, String path, long offset) {

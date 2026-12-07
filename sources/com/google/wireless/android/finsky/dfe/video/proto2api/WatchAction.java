@@ -7,7 +7,7 @@ import com.google.wireless.android.finsky.dfe.proto2api.Link;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class WatchAction extends GeneratedMessageLite<WatchAction, Builder> implements WatchActionOrBuilder {
+public final class WatchAction extends GeneratedMessageLite<WatchAction, WatchAction.Builder> implements WatchActionOrBuilder {
     private static final WatchAction DEFAULT_INSTANCE;
     private static volatile Parser<WatchAction> PARSER;
     private int bitField0_;

@@ -66,7 +66,7 @@ public class zzpn {
 
     protected void zza(final Context context, final String str, final boolean z, final boolean z2) {
         if (context instanceof Activity) {
-            zzpj.zzXk.post(new Runnable(this) { // from class: com.google.android.gms.internal.zzpn.1
+            zzpj.zzXk.post(new Runnable() { // from class: com.google.android.gms.internal.zzpn.1
                 @Override // java.lang.Runnable
                 public void run() {
                     AlertDialog.Builder builder = new AlertDialog.Builder(context);
@@ -178,8 +178,7 @@ public class zzpn {
             zzpf.e(str4, e);
             zzc.cancel(true);
             return null;
-        } catch (TimeoutException e2) {
-            e = e2;
+        } catch (TimeoutException e) {
             str3 = "Timeout while retriving a response from: ";
             valueOf = String.valueOf(str);
             if (valueOf.length() == 0) {

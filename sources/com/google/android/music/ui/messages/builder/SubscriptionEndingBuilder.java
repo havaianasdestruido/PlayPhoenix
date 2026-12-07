@@ -21,7 +21,7 @@ public class SubscriptionEndingBuilder implements LocalMessageBuilder {
             return Optional.absent();
         }
         final Context context = localMessageContext.getContext();
-        return Optional.of(LocalMessage.newBuilder().id("TrialEnding").loggingId("info_card_trial_ending").titleString(context.getString(R.string.subscription_ending_card_title)).contentString(context.getString(R.string.subscription_ending_card_body)).dismissString(context.getString(R.string.upsell_no_thanks)).actionString(context.getString(R.string.upsell_subscribe)).action(new LocalMessage.Action(this) { // from class: com.google.android.music.ui.messages.builder.SubscriptionEndingBuilder.1
+        return Optional.of(LocalMessage.newBuilder().id("TrialEnding").loggingId("info_card_trial_ending").titleString(context.getString(R.string.subscription_ending_card_title)).contentString(context.getString(R.string.subscription_ending_card_body)).dismissString(context.getString(R.string.upsell_no_thanks)).actionString(context.getString(R.string.upsell_subscribe)).action(new LocalMessage.Action() { // from class: com.google.android.music.ui.messages.builder.SubscriptionEndingBuilder.1
             @Override // com.google.android.music.messages.models.LocalMessage.Action
             public void performAction() {
                 TutorialUtils.launchUpsell(context, SignupNavigationContext.FROM_LISTEN_NOW);

@@ -137,7 +137,7 @@ public class MultiRowClusterView extends LinearLayout {
                     i3++;
                 }
             }
-            addView(rowView);
+            // unreachable: addView(rowView);
         }
     }
 

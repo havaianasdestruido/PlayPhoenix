@@ -39,7 +39,7 @@ public abstract class BottomSheetMessage implements Parcelable {
     public static BottomSheetMessage fromProto(BottomSheetMessageV1Proto.BottomSheetMessage bottomSheetMessageProto) {
         ImmutableList.Builder builder = new ImmutableList.Builder();
         for (TextButtonV1Proto.TextButtonDescriptor textButtonDescriptor : bottomSheetMessageProto.getButtonsList()) {
-            builder.add((ImmutableList.Builder) TextButtonDescriptor.fromProto(textButtonDescriptor));
+            builder.add(TextButtonDescriptor.fromProto(textButtonDescriptor));
         }
         return newBuilder().setTitle(AttributedText.fromProto(bottomSheetMessageProto.getTitle())).setBody(AttributedText.fromProto(bottomSheetMessageProto.getBody())).setButtons(builder.build()).setAllowTapOutside(bottomSheetMessageProto.getAllowTapOutside()).build();
     }

@@ -19,7 +19,7 @@ public final class RegularImmutableBiMap<K, V> extends ImmutableBiMap<K, V> {
         this.alternatingKeysAndValues = new Object[0];
         this.keyOffset = 0;
         this.size = 0;
-        this.inverse = this;
+        this.inverse = (RegularImmutableBiMap<V, K>) this;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

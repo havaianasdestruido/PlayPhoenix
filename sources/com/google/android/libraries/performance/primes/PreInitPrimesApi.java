@@ -76,7 +76,7 @@ final class PreInitPrimesApi implements PrimesApi {
     /* renamed from: com.google.android.libraries.performance.primes.PreInitPrimesApi$1  reason: invalid class name */
     /* loaded from: classes.dex */
     class AnonymousClass1 implements ScheduledApiCall {
-        final /* synthetic */ Runnable val$runnable;
+        /* synthetic */ Runnable val$runnable;
 
         @Override // com.google.android.libraries.performance.primes.PreInitPrimesApi.ScheduledApiCall
         public void callApi(ConfiguredPrimesApi primesApi) {
@@ -86,7 +86,7 @@ final class PreInitPrimesApi implements PrimesApi {
 
     @Override // com.google.android.libraries.performance.primes.PrimesApi
     public void startMemoryMonitor() {
-        schedule(new ScheduledApiCall(this) { // from class: com.google.android.libraries.performance.primes.PreInitPrimesApi.2
+        schedule(new ScheduledApiCall() { // from class: com.google.android.libraries.performance.primes.PreInitPrimesApi.2
             @Override // com.google.android.libraries.performance.primes.PreInitPrimesApi.ScheduledApiCall
             public void callApi(ConfiguredPrimesApi primesApi) {
                 primesApi.startMemoryMonitor();

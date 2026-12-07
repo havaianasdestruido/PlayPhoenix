@@ -55,6 +55,7 @@ public final class KeepOnRadioUtils {
             MusicPreferences musicPreferences = MusicPreferences.getMusicPreferences(context, obj);
             try {
                 try {
+                    if (false) { throw (IOException) null; }
                     try {
                         try {
                             Account streamingAccount = musicPreferences.getStreamingAccount();
@@ -91,8 +92,7 @@ public final class KeepOnRadioUtils {
                         String valueOf3 = String.valueOf(e4.getMessage());
                         Log.e("KeepOnRadio", valueOf3.length() != 0 ? "Interrupted while updating pinned radio. ".concat(valueOf3) : new String("Interrupted while updating pinned radio. "));
                     }
-                } catch (IOException e5) {
-                    e = e5;
+                } catch (IOException e) {
                     str = null;
                 }
                 return z;
@@ -115,7 +115,7 @@ public final class KeepOnRadioUtils {
             }
             RadioStation.deleteNewSongs(beginWriteTxn, radioStationId);
             int addRadioSongs = RadioStation.addRadioSongs(beginWriteTxn, radioStationId, tryToInsertOrUpdateExternalSongs);
-            r0 = addRadioSongs > 0;
+            boolean r0 = addRadioSongs > 0;
             return addRadioSongs;
         } finally {
             store.endWriteTxn(beginWriteTxn, false);
@@ -225,10 +225,10 @@ public final class KeepOnRadioUtils {
             IOUtils.safeClose(columnIndexableCursor);
             store.endWriteTxn(beginWriteTxn, true);
             return arrayList;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private static void addMusicIdsOfCachedSubmittedRadioSongs(DatabaseWrapper db, long radioStationId, ArrayList<Long> musicIds) {

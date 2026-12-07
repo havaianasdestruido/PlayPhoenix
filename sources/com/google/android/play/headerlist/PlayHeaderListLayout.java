@@ -861,7 +861,7 @@ public class PlayHeaderListLayout extends FrameLayout implements SwipeRefreshLay
 
     private void setPullToRefreshEnabled(boolean enabled) {
         if (enabled != isPullToRefreshEnabled()) {
-            this.mScrollProxyView.scrollTo(0, !enabled);
+            this.mScrollProxyView.scrollTo(0, !enabled ? 1 : 0);
         }
     }
 
@@ -1945,7 +1945,7 @@ public class PlayHeaderListLayout extends FrameLayout implements SwipeRefreshLay
             if (background == toDrawable) {
                 return;
             }
-            TransitionDrawable transitionDrawable = new TransitionDrawable(this, new Drawable[]{background, toDrawable}) { // from class: com.google.android.play.headerlist.PlayHeaderListLayout.6
+            TransitionDrawable transitionDrawable = new TransitionDrawable(new Drawable[]{background, toDrawable}) { // from class: com.google.android.play.headerlist.PlayHeaderListLayout.6
                 @Override // android.graphics.drawable.LayerDrawable, android.graphics.drawable.Drawable
                 public void getOutline(Outline outline) {
                     outline.setRect(getBounds());

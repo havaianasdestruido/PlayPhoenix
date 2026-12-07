@@ -4,7 +4,7 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class zzcew extends zzcfz<zzcew> {
-    public static final zzcga<Object, zzcew> Eb = zzcga.zza(11, zzcew.class, 855033290);
+    public static final zzcga<zzcew, zzcew> Eb = zzcga.zza(11, zzcew.class, 855033290);
     private static final zzcew[] Ec = new zzcew[0];
     public String Ed;
     public zzcez Ee;
@@ -225,7 +225,7 @@ public final class zzcew extends zzcfz<zzcew> {
     @Override // com.google.android.gms.internal.zzcgg
     /* renamed from: zzas */
     public zzcew mergeFrom(zzcfx zzcfxVar) throws IOException {
-        zzcgg zzcggVar;
+        zzcgg zzcggVar = null;
         while (true) {
             int zzamJ = zzcfxVar.zzamJ();
             if (zzamJ == 0) {

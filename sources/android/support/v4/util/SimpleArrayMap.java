@@ -154,7 +154,7 @@ public class SimpleArrayMap<K, V> {
     /* JADX WARN: Multi-variable type inference failed */
     public SimpleArrayMap(SimpleArrayMap<K, V> simpleArrayMap) {
         this();
-        if (simpleArrayMap != 0) {
+        if (simpleArrayMap != null) {
             putAll(simpleArrayMap);
         }
     }

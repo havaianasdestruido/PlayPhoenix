@@ -204,9 +204,9 @@ public final class CrashMetricService extends AbstractMetricService implements P
                 fileInputStream.close();
             }
             return delete;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x002c  */
@@ -286,12 +286,12 @@ public final class CrashMetricService extends AbstractMetricService implements P
         public void onAppToBackground(Activity activity) {
             CrashMetricService.this.setActiveComponentName(null);
             if (CrashMetricService.this.deferPrimesStats.get()) {
-                PrimesExecutors.handleFuture(CrashMetricService.this.getListeningScheduledExecutorService().submit(new Runnable(this) { // from class: com.google.android.libraries.performance.primes.CrashMetricService$1$$Lambda$0
+                PrimesExecutors.handleFuture(CrashMetricService.this.getListeningScheduledExecutorService().submit(new Runnable() { // from class: com.google.android.libraries.performance.primes.CrashMetricService$1$$Lambda$0
                     private final CrashMetricService.AnonymousClass1 arg$1;
 
                     /* JADX INFO: Access modifiers changed from: package-private */
                     {
-                        this.arg$1 = this;
+                        this.arg$1 = CrashMetricService.AnonymousClass1.this;
                     }
 
                     @Override // java.lang.Runnable
@@ -329,13 +329,13 @@ public final class CrashMetricService extends AbstractMetricService implements P
     private void sendStartupCountEvent(final SystemHealthProto.PrimesStats.PrimesEvent countEvent) {
         if (shouldRecord() && this.shouldSendStartupMetric) {
             if (ThreadUtil.isMainThread()) {
-                PrimesExecutors.handleFuture(getListeningScheduledExecutorService().submit(new Runnable(this, countEvent) { // from class: com.google.android.libraries.performance.primes.CrashMetricService$$Lambda$0
+                PrimesExecutors.handleFuture(getListeningScheduledExecutorService().submit(new Runnable() { // from class: com.google.android.libraries.performance.primes.CrashMetricService$$Lambda$0
                     private final CrashMetricService arg$1;
                     private final SystemHealthProto.PrimesStats.PrimesEvent arg$2;
 
                     /* JADX INFO: Access modifiers changed from: package-private */
                     {
-                        this.arg$1 = this;
+                        this.arg$1 = CrashMetricService.this;
                         this.arg$2 = countEvent;
                     }
 

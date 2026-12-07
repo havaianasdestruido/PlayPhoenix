@@ -98,7 +98,7 @@ public class MusicPreferencesBackupAgent extends BackupAgentHelper {
 
     Map<String, Object> fromBackupData(MusicBackup.MusicBackupData backupData) {
         MusicBackup.PreferenceEntry[] preferenceEntryArr;
-        Object stringValue;
+        Object stringValue = null;
         HashMap hashMap = new HashMap();
         for (MusicBackup.PreferenceEntry preferenceEntry : backupData.preferences) {
             String key = preferenceEntry.getKey();

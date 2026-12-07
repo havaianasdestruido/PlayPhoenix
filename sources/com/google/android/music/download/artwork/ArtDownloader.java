@@ -59,7 +59,7 @@ public class ArtDownloader {
         this.mListeners = Collections.synchronizedSet(new HashSet());
         this.mActiveRequests = new SimpleArrayMap<>();
         this.mActiveLowMemRequests = new HashSet();
-        this.mLowMemCache = new LruCache<String, LowMemoryArtInfo>(this, 4194304) { // from class: com.google.android.music.download.artwork.ArtDownloader.1
+        this.mLowMemCache = new LruCache<String, LowMemoryArtInfo>(4194304) { // from class: com.google.android.music.download.artwork.ArtDownloader.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // android.support.v4.util.LruCache
             public int sizeOf(String key, LowMemoryArtInfo value) {
@@ -401,6 +401,7 @@ public class ArtDownloader {
         int max = Math.max(requestFromProgress.getBucketedSize(), progress.getRequestSizeFulfilled());
         try {
             int i = AnonymousClass5.$SwitchMap$com$google$android$music$download$DownloadState$State[state.ordinal()];
+            boolean r6 = false;
             if (i != 1) {
                 if (i == 2) {
                     this.mArtCacheManager.requestDelete(requestFromProgress);

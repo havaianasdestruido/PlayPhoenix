@@ -108,7 +108,7 @@ public class DataMap {
                     int zzl = zzl(arrayList);
                     if (zzl != 0 && zzl != 1) {
                         if (zzl == 2) {
-                            bundle.putIntegerArrayList(str, arrayList);
+                            bundle.putIntegerArrayList(str, (ArrayList<Integer>) (ArrayList) arrayList);
                             return;
                         } else if (zzl != 3) {
                             if (zzl != 4) {
@@ -117,7 +117,7 @@ public class DataMap {
                             ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>();
                             Iterator<String> it = arrayList.iterator();
                             while (it.hasNext()) {
-                                arrayList2.add(((DataMap) it.next()).toBundle());
+                                ((ArrayList) arrayList2).add(((DataMap) (Object) it.next()).toBundle());
                             }
                             bundle.putParcelableArrayList(str, arrayList2);
                             return;

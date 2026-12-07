@@ -731,7 +731,7 @@ public class BrowserUtil {
                     Log.e(str3, sb3.toString());
                     break;
                 }
-                break;
+                // unreachable: break;
         }
         if (arrayList.isEmpty()) {
             String str4 = TAG;
@@ -744,7 +744,7 @@ public class BrowserUtil {
         }
         List<ArtRequest> fetchArtwork = this.mBatchedArtFetcher.fetchArtwork(arrayList, LOAD_SINGLE_ART_REQUESTS_TIMEOUT_MILLIS);
         ArrayList arrayList2 = new ArrayList(1);
-        arrayList2.add(arrayList.get(0).buildMediaItem());
+        arrayList2.add(((InternalMediaItem) arrayList.get(0)).buildMediaItem());
         if (arrayList2.size() > 1) {
             Log.w(TAG, "getMediaItem should only return one MediaItem");
         }
@@ -1325,6 +1325,7 @@ public class BrowserUtil {
         String string2 = cursor.getString("series_title");
         String string3 = cursor.getString("series_author");
         MediaId newPodcastSeriesMediaId = MediaId.newPodcastSeriesMediaId(string2, string);
+        Uri r5 = null;
         if (!options.includeArt) {
             artDescriptor = null;
         } else {
@@ -1395,7 +1396,7 @@ public class BrowserUtil {
         if (arrayList.isEmpty()) {
             return null;
         }
-        return arrayList.get(0).buildMediaItem().getMediaId();
+        return ((InternalMediaItem) arrayList.get(0)).buildMediaItem().getMediaId();
     }
 
     private String getTopLevelWorkingOutSituationId(Uri configUri, Options options) {
@@ -1405,7 +1406,7 @@ public class BrowserUtil {
         if (arrayList.isEmpty()) {
             return null;
         }
-        return arrayList.get(0).buildMediaItem().getMediaId();
+        return ((InternalMediaItem) arrayList.get(0)).buildMediaItem().getMediaId();
     }
 
     private void addSubSituationItems(List<InternalMediaItem> internalMediaItems, Uri mediaUri, Options options) {
@@ -1732,7 +1733,7 @@ public class BrowserUtil {
 
     private Bundle getExtras(MediaId mediaId, SongList songList, Uri artUri) {
         boolean z;
-        KeepOnManager.ItemState queryItemStateForSongList;
+        KeepOnManager.ItemState queryItemStateForSongList = null;
         Bundle bundle = new Bundle();
         addCanonicalIdExtra(bundle, mediaId);
         if (!Feature.get().isMbsDownloadEnabled() || songList == null) {
@@ -1752,6 +1753,7 @@ public class BrowserUtil {
                 z = false;
             }
             try {
+                if (false) { throw (KeepOnException) null; }
                 i = (int) (queryItemStateForSongList.getDownloadFraction() * 100.0f);
             } catch (KeepOnException e3) {
                 Log.e(TAG, "Error querying for item state");

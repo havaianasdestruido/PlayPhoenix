@@ -14,7 +14,7 @@ public final class TabPageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TabPage extends GeneratedMessageLite<TabPage, Builder> implements TabPageOrBuilder {
+    public static final class TabPage extends GeneratedMessageLite<TabPage, TabPage.Builder> implements TabPageOrBuilder {
         private static final TabPage DEFAULT_INSTANCE;
         private static volatile Parser<TabPage> PARSER;
         private Internal.ProtobufList<TabModuleV1Proto.TabModule> tabModules_ = emptyProtobufList();

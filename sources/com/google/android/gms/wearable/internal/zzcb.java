@@ -56,7 +56,7 @@ public final class zzcb implements NodeApi {
 
     @Override // com.google.android.gms.wearable.NodeApi
     public PendingResult<NodeApi.GetConnectedNodesResult> getConnectedNodes(GoogleApiClient googleApiClient) {
-        return googleApiClient.zza((GoogleApiClient) new zzm<NodeApi.GetConnectedNodesResult>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzcb.2
+        return googleApiClient.zza(new zzm<NodeApi.GetConnectedNodesResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzcb.2
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -66,15 +66,15 @@ public final class zzcb implements NodeApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfH */
-            public NodeApi.GetConnectedNodesResult zzb(Status status) {
-                return new zza(status, new ArrayList());
+            public NodeApi.GetConnectedNodesResult zzbCreateFailed(Status status) {
+                return new zzcb.zza(status, new ArrayList());
             }
         });
     }
 
     @Override // com.google.android.gms.wearable.NodeApi
     public PendingResult<NodeApi.GetLocalNodeResult> getLocalNode(GoogleApiClient googleApiClient) {
-        return googleApiClient.zza((GoogleApiClient) new zzm<NodeApi.GetLocalNodeResult>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzcb.1
+        return googleApiClient.zza(new zzm<NodeApi.GetLocalNodeResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzcb.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -84,8 +84,8 @@ public final class zzcb implements NodeApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfG */
-            public NodeApi.GetLocalNodeResult zzb(Status status) {
-                return new zzb(status, null);
+            public NodeApi.GetLocalNodeResult zzbCreateFailed(Status status) {
+                return new zzcb.zzb(status, null);
             }
         });
     }

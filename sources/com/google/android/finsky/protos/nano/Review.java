@@ -371,7 +371,7 @@ public final class Review extends ExtendableMessageNano<Review> {
                     OBSOLETE_PlusProfile oBSOLETE_PlusProfile = (OBSOLETE_PlusProfile) input.readMessageLite(OBSOLETE_PlusProfile.parser());
                     OBSOLETE_PlusProfile oBSOLETE_PlusProfile2 = this.oBSOLETEPlusProfile;
                     if (oBSOLETE_PlusProfile2 != null) {
-                        oBSOLETE_PlusProfile = oBSOLETE_PlusProfile2.toBuilder().mergeFrom((OBSOLETE_PlusProfile.Builder) oBSOLETE_PlusProfile).build();
+                        oBSOLETE_PlusProfile = oBSOLETE_PlusProfile2.toBuilder().mergeFrom(oBSOLETE_PlusProfile).build();
                     }
                     this.oBSOLETEPlusProfile = oBSOLETE_PlusProfile;
                     break;
@@ -385,7 +385,7 @@ public final class Review extends ExtendableMessageNano<Review> {
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.sentiment;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2.toBuilder().mergeFrom(image).build();
                     }
                     this.sentiment = image;
                     break;
@@ -401,7 +401,7 @@ public final class Review extends ExtendableMessageNano<Review> {
                     StructuredReviews structuredReviews = (StructuredReviews) input.readMessageLite(StructuredReviews.parser());
                     StructuredReviews structuredReviews2 = this.structuredReviews;
                     if (structuredReviews2 != null) {
-                        structuredReviews = structuredReviews2.toBuilder().mergeFrom((StructuredReviews.Builder) structuredReviews).build();
+                        structuredReviews = structuredReviews2.toBuilder().mergeFrom(structuredReviews).build();
                     }
                     this.structuredReviews = structuredReviews;
                     break;

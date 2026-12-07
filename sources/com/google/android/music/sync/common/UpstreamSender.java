@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.concurrent.Callable;
 
 /* loaded from: classes2.dex */
-public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
+public abstract class UpstreamSender implements Callable<UpstreamSender.UpstreamSenderResult> {
     protected final AbstractSyncAdapter.UpstreamQueue mQueue;
     protected final String mTag;
     private final int mUpstreamPageSize;
@@ -68,15 +68,12 @@ public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
                         sb2.append(" from upstream queue.");
                         Log.v(str2, sb2.toString());
                     }
-                } catch (InterruptedException e2) {
-                    e = e2;
-                } catch (RuntimeException e3) {
-                    e = e3;
+                } catch (InterruptedException e) {
+                } catch (RuntimeException e) {
                 } catch (Throwable th) {
                     th = th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 z = false;
             }
         }
@@ -84,19 +81,17 @@ public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
             Log.v(this.mTag, "Upstream sender: Queue empty.  Exiting. ");
         }
         try {
+            if (false) { throw (InterruptedException) null; }
             uploadEvents();
             return upstreamSenderResult;
-        } catch (InterruptedException e4) {
-            e = e4;
+        } catch (InterruptedException e) {
             throw new SoftSyncException("Upstream sender thread interrupted.  Bailing. ", e);
-        } catch (RuntimeException e5) {
-            e = e5;
+        } catch (RuntimeException e) {
             String valueOf = String.valueOf(e.getLocalizedMessage());
             String concat = valueOf.length() != 0 ? "Upstream sender thread threw an unknown error.  Bailing. ".concat(valueOf) : new String("Upstream sender thread threw an unknown error.  Bailing. ");
             Log.wtf(this.mTag, concat, e);
             throw new HardSyncException(concat, e);
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             z = false;
             if (z) {
                 this.mQueue.kill();

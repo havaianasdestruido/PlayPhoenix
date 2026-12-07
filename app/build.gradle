@@ -1,0 +1,371 @@
+import java.util.regex.Pattern
+
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+/**
+ * Generates thin delegating library R.java alias classes for the 40 in-tree
+ * library packages (support, androidx, material, gms, play, bind, flowlayoutmanager,
+ * primes, dslv) whose original decompiled R.java files contained hardcoded 0x7f
+ * integer literals. Every generated field delegates directly to the live
+ * AGP/AAPT2-generated {@code com.google.android.music.R}, keeping switch-case
+ * compile-time constant semantics ({@code android.nonFinalResIds=false}) with
+ * zero hardcoded resource IDs.
+ */
+abstract class GenerateLibraryRAliasesTask extends DefaultTask {
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getSourceRFiles()
+
+    @Input
+    abstract Property<String> getAppNamespace()
+
+    @Input
+    abstract Property<String> getSourcesRootPath()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void generate() {
+        File outRoot = outputDir.get().asFile
+        if (outRoot.exists()) {
+            outRoot.deleteDir()
+        }
+        outRoot.mkdirs()
+
+        String ns = appNamespace.get()
+        String rootPrefix = new File(sourcesRootPath.get()).toPath().toAbsolutePath().normalize().toString()
+        Pattern clsPat = Pattern.compile('public static final class (\\w+)\\s*\\{')
+        Pattern fieldPat = Pattern.compile('public static final (int(?:\\[\\])?)\\s+(\\w+)\\s*=')
+
+        int generatedCount = 0
+        sourceRFiles.files.sort { it.path }.each { File rf ->
+            String abs = rf.toPath().toAbsolutePath().normalize().toString()
+            String rel = abs.substring(rootPrefix.length() + 1).replace(File.separatorChar, '/' as char)
+            if (rel == ns.replace('.' as char, '/' as char) + '/R.java') {
+                return
+            }
+            String pkg = rel.substring(0, rel.length() - '/R.java'.length()).replace('/' as char, '.' as char)
+
+            StringBuilder sb = new StringBuilder(4096)
+            sb.append("package ").append(pkg).append(";\n\n")
+            sb.append("/** Generated delegating R alias -> {@link ").append(ns).append(".R}. */\n")
+            sb.append("public final class R {\n")
+            sb.append("    private R() {}\n")
+
+            String currentClass = null
+            rf.eachLine('UTF-8') { String line ->
+                String s = line.trim()
+                if (currentClass != null && s == '}' && line.startsWith('    }')) {
+                    sb.append("    }\n")
+                    currentClass = null
+                    return
+                }
+                def mc = clsPat.matcher(s)
+                if (mc.find()) {
+                    currentClass = mc.group(1)
+                    sb.append("\n    public static final class ").append(currentClass).append(" {\n")
+                    sb.append("        private ").append(currentClass).append("() {}\n")
+                    return
+                }
+                if (currentClass != null && s.startsWith('public static')) {
+                    def mf = fieldPat.matcher(s)
+                    if (mf.find()) {
+                        String type = mf.group(1)
+                        String name = mf.group(2)
+                        sb.append("        public static final ")
+                          .append(type).append(' ').append(name)
+                          .append(" = ").append(ns).append(".R.")
+                          .append(currentClass).append('.').append(name).append(";\n")
+                    }
+                }
+            }
+            if (currentClass != null) {
+                sb.append("    }\n")
+            }
+            sb.append("}\n")
+
+            File target = new File(outRoot, rel)
+            target.parentFile.mkdirs()
+            target.setText(sb.toString(), 'UTF-8')
+            generatedCount++
+        }
+        logger.info("Generated {} delegating library R.java alias files in {}", generatedCount, outRoot)
+    }
+}
+
+def decodedResDir = layout.buildDirectory.dir("generated/res/decodedRes")
+def syncDecodedResources = tasks.register("syncDecodedResources", Sync) {
+    description = "Syncs resources/res into build/ excluding values/public.xml and normalizing JADX XML artifacts."
+    filteringCharset = "UTF-8"
+    from(rootProject.file("resources/res")) {
+        // Phase 00 public-only symbols (139 standalone IDs + nowplaying_art_page alias)
+        // are materialized in app/src/main/res/ before excluding values/public.xml.
+        exclude "values/public.xml"
+        // AGP folds implicit API 17 into values-ldrtl; both files are losslessly
+        // merged into app/src/main/res/values-ldrtl-v17/styles.xml (all 29 styles kept).
+        exclude "values-ldrtl/styles.xml"
+        exclude "values-ldrtl-v17/styles.xml"
+
+        // JADX 1.4.x escaped quotes in strings.xml but left raw &apos;/&quot; in 20
+        // arrays.xml and plurals.xml files, triggering NPE in AGP's TableExtractor.
+        filesMatching(["values*/arrays.xml", "values*/plurals.xml"]) {
+            filter { String line ->
+                if (line.contains("<item") && (line.contains("&apos;") || line.contains("&quot;"))) {
+                    return line
+                        .replaceAll('(?<!\\\\)&apos;', '\\\\&apos;')
+                        .replaceAll('(?<!\\\\)&quot;', '\\\\&quot;')
+                }
+                return line
+            }
+        }
+
+        // JADX emitted ARSC ATTR_MIN (0x01000001) as an invalid <item> inside <attr name="itemMaxLines">.
+        filesMatching("values/attrs.xml") {
+            filter { String line ->
+                if (line.contains('name="itemMaxLines" format="integer"')) {
+                    return line.replace('format="integer"', 'format="integer" min="1"')
+                }
+                if (line.contains('name="?0x1000001" value="1"')) {
+                    return ""
+                }
+                return line
+            }
+        }
+
+        // Upstream Malay translation omitted the second '%' in play_percent_downloaded (%1$d% -> %1$d%%).
+        filesMatching("values-ms-rMY/strings.xml") {
+            filter { String line ->
+                line.replace('>%1$d% dimuat turun<', '>%1$d%% dimuat turun<')
+            }
+        }
+
+        // JADX emitted raw hex 0x7fffffff instead of enum name 'undefined' for FlowLayoutManager margin styles.
+        filesMatching("values/styles.xml") {
+            filter { String line ->
+                if (line.contains('name="layout_flmMargin') && line.contains('>0x7fffffff<')) {
+                    return line.replace('>0x7fffffff<', '>undefined<')
+                }
+                return line
+            }
+        }
+    }
+    into(decodedResDir)
+}
+
+def platformStubsDir = layout.buildDirectory.dir("generated/compileStubs/classes")
+def compilePlatformStubs = tasks.register("compilePlatformStubs", JavaCompile) {
+    description = "Compiles compile-only stubs for hidden runtime classes (VMStack, Memory, Unsafe, IPackageStatsObserver)."
+    source = fileTree("src/compileStubs/java")
+    classpath = files()
+    destinationDirectory.set(platformStubsDir)
+    sourceCompatibility = JavaVersion.VERSION_1_8.toString()
+    targetCompatibility = JavaVersion.VERSION_1_8.toString()
+    options.encoding = "UTF-8"
+    options.compilerArgs += ["-Xlint:none"]
+}
+
+def packagePlatformStubsJar = tasks.register("packagePlatformStubsJar", Jar) {
+    description = "Packages compile-only hidden platform stubs into a JAR for AGP's compile classpath."
+    dependsOn(compilePlatformStubs)
+    from(platformStubsDir)
+    archiveFileName.set("platform-stubs.jar")
+    destinationDirectory.set(layout.buildDirectory.dir("generated/compileStubs/libs"))
+}
+
+android {
+    namespace = "com.google.android.music"
+    compileSdk = libs.versions.compileSdk.get().toInteger()
+    buildToolsVersion = libs.versions.buildTools.get()
+
+    defaultConfig {
+        applicationId = "com.google.android.music"
+        minSdk = libs.versions.minSdk.get().toInteger()
+        targetSdk = libs.versions.targetSdk.get().toInteger()
+        versionCode = 82611
+        versionName = "8.22.8261-1.P"
+
+        multiDexEnabled = true
+        vectorDrawables.useSupportLibrary = true
+        testInstrumentationRunner = "android.support.test.runner.AndroidJUnitRunner"
+    }
+
+    // Required for 108 files importing org.apache.http.* on API 23+ bootclasspaths.
+    useLibrary "org.apache.http.legacy"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled = true
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled = false
+            shrinkResources = false
+        }
+        release {
+            // Release signing must be configured outside the repository; debug key only for local builds.
+            minifyEnabled = false
+            shrinkResources = false
+            // Snapshot PNGs (incl. 177 compiled 9-patches with npTc chunks) are already pre-crunched.
+            crunchPngs = false
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile "src/main/AndroidManifest.xml"
+
+            // Hand-written PlayPhoenix sources live under src/main/java; original
+            // JADX-decompiled sources stay in ../sources to keep diffs reviewable.
+            // Delegating library R.java aliases are registered per-variant via
+            // androidComponents below so the "**/R.java" exclude only filters ../sources.
+            java {
+                srcDirs = ["src/main/java", "../sources"]
+
+                // Exclude all 41 decompiled hardcoded-ID R.java files (replaced by AGP's
+                // com.google.android.music.R + generate<Variant>LibraryRAliases).
+                exclude "**/R.java"
+
+                // Exclude unused embedded JUnit/Hamcrest test classes (104 files; 0 app refs).
+                exclude "junit/**"
+                exclude "org/junit/**"
+                exclude "org/hamcrest/**"
+
+                // Exclude standalone vendor trees replaced by pinned Maven artifacts below
+                // (459 files total; see docs/PHASE_01_GRADLE_PORT.md for exact provenance).
+                // Note: ExoPlayer 1.5.16 (com/google/android/exoplayer/**) was JCenter-only
+                // and is absent from Maven Central and Google Maven, so it stays in-tree.
+                exclude "android/support/multidex/**"
+                exclude "javax/inject/**"
+                exclude "com/jakewharton/disklrucache/**"
+                exclude "com/squareup/okhttp/**"
+                exclude "okio/**"
+                exclude "org/codehaus/jackson/**"
+                exclude "com/fasterxml/jackson/**"
+                exclude "com/android/volley/**"
+                // Google IMA SDK v3 (3.1.3) and its exclusively embedded ProGuarded helpers
+                // (a/**, com/google/{a,b,c}/** = 203 files, incl. all 9 package-vs-class clashes).
+                exclude "a/**"
+                exclude "com/google/a/**"
+                exclude "com/google/b/**"
+                exclude "com/google/c/**"
+                exclude "com/google/ads/interactivemedia/**"
+            }
+
+            // Overlay materialized resources (ids.xml, layout aliases, declare-styleables)
+            // on top of the synced decoded snapshot resources (all 305 qualifier dirs,
+            // minus values/public.xml).
+            res.srcDirs = [decodedResDir, "src/main/res"]
+
+            // Map original assets directly without duplication.
+            assets.srcDirs = ["src/main/assets", "../resources/assets"]
+
+            // Only safe runtime classpath resources (protobuf ServiceLoader entry).
+            // Never include ../resources directly (contains CERT.*, classes*.dex, google.jks).
+            resources.srcDirs = ["src/main/resources"]
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                "META-INF/CERT.*",
+                "META-INF/MANIFEST.MF",
+                "META-INF/LICENSE*",
+                "META-INF/NOTICE*",
+                "META-INF/ASL2.0",
+                "**/*.jks",
+                "**/*.keystore",
+                "build-data.properties",
+                "android-support-multidex.version.txt",
+            ]
+        }
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = false
+            returnDefaultValues = true
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        String capName = variant.name.substring(0, 1).toUpperCase(Locale.ROOT) + variant.name.substring(1)
+        def aliasTask = tasks.register("generate${capName}LibraryRAliases", GenerateLibraryRAliasesTask) {
+            description = "Generates delegating library R.java aliases referencing com.google.android.music.R for ${variant.name}."
+            sourceRFiles.from(fileTree(rootProject.file("sources")) {
+                include "**/R.java"
+                exclude "com/google/android/music/R.java"
+            })
+            appNamespace.set("com.google.android.music")
+            sourcesRootPath.set(rootProject.file("sources").absolutePath)
+        }
+        variant.sources.java.addGeneratedSourceDirectory(aliasTask) { task ->
+            task.outputDir
+        }
+    }
+}
+
+afterEvaluate {
+    compilePlatformStubs.configure {
+        options.bootstrapClasspath = files(android.bootClasspath)
+    }
+
+    // Ensure syncDecodedResources finishes before any resource/lint/source task reads decodedResDir.
+    tasks.matching { t ->
+        (t.name.startsWith("merge") && t.name.contains("Resources")) ||
+        (t.name.startsWith("map") && t.name.contains("SourceSetPaths")) ||
+        (t.name.startsWith("generate") && t.name.contains("Resources")) ||
+        (t.name.startsWith("parse") && t.name.contains("LocalResources")) ||
+        (t.name.startsWith("package") && t.name.contains("Resources")) ||
+        (t.name.startsWith("extractDeepLinks"))
+    }.configureEach {
+        dependsOn(syncDecodedResources)
+    }
+
+    tasks.matching { t ->
+        t.name.startsWith("compile") && t.name.endsWith("JavaWithJavac")
+    }.configureEach {
+        dependsOn(packagePlatformStubsJar)
+        options.encoding = "UTF-8"
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring libs.desugar.jdk.libs
+
+    // Compile-only hidden runtime stubs (never packaged into APK).
+    compileOnly files(packagePlatformStubsJar)
+
+    // Pinned Maven replacements for standalone decompiled vendor libraries.
+    implementation libs.support.multidex
+    implementation libs.javax.inject
+    implementation libs.disklrucache
+    implementation libs.okhttp
+    implementation libs.okio
+    implementation libs.jackson1.core
+    implementation libs.jackson2.core
+    implementation libs.volley
+    implementation(libs.interactivemedia) {
+        // play-services-ads-identifier is already present in-tree under com.google.android.gms.
+        transitive = false
+    }
+
+    // JVM unit tests.
+    testImplementation libs.junit
+}

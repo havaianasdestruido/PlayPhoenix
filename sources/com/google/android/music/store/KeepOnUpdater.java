@@ -397,8 +397,7 @@ public class KeepOnUpdater {
                 contentResolver.notifyChange(MusicContent.DOWNLOAD_QUEUE_URI, (ContentObserver) null, false);
                 contentResolver.notifyChange(MusicContent.CONTENT_URI, null);
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             store.endWriteTxn(beginWriteTxn, z);
             throw th;
         }

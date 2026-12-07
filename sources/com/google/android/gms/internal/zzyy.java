@@ -289,7 +289,7 @@ public class zzyy implements zzzq {
     /* JADX INFO: Access modifiers changed from: private */
     public void zzxI() {
         while (!this.zzaMy.isEmpty()) {
-            zzb((zzyy) this.zzaMy.remove());
+            zzb(this.zzaMy.remove());
         }
         this.zzaMt.zzu((Bundle) null);
     }
@@ -453,7 +453,7 @@ public class zzyy implements zzzq {
 
     @Override // com.google.android.gms.internal.zzzq
     public <A extends Api.zzb, R extends Result, T extends zzyr.zza<R, A>> T zza(T t) {
-        if (this.zzaMw && zzd((zzyy) t)) {
+        if (this.zzaMw && zzd(t)) {
             return t;
         }
         if (isConnected()) {
@@ -486,11 +486,11 @@ public class zzyy implements zzzq {
     @Override // com.google.android.gms.internal.zzzq
     public <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T zzb(T t) {
         Api.zzc<A> zzwS = t.zzwS();
-        if (this.zzaMw && zzd((zzyy) t)) {
+        if (this.zzaMw && zzd(t)) {
             return t;
         }
         this.zzaMt.zzaNz.zzb(t);
-        return (T) this.zzaMq.get(zzwS).doWrite((zzyx<?>) t);
+        return (T) this.zzaMq.get(zzwS).doWrite(t);
     }
 
     @Override // com.google.android.gms.internal.zzzq

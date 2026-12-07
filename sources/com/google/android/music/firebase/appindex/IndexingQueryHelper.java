@@ -59,7 +59,7 @@ public class IndexingQueryHelper {
             return Collections.emptyList();
         }
         final ArrayList arrayList = new ArrayList();
-        queryTrackStatistics(localId, new CursorConsumer(arrayList, localId) { // from class: com.google.android.music.firebase.appindex.IndexingQueryHelper$$Lambda$0
+        queryTrackStatistics(localId, new CursorConsumer() { // from class: com.google.android.music.firebase.appindex.IndexingQueryHelper$$Lambda$0
             private final Collection arg$1;
             private final long arg$2;
 

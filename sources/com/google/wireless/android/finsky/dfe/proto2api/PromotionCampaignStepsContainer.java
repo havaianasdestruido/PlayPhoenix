@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PromotionCampaignStepsContainer extends GeneratedMessageLite<PromotionCampaignStepsContainer, Builder> implements PromotionCampaignStepsContainerOrBuilder {
+public final class PromotionCampaignStepsContainer extends GeneratedMessageLite<PromotionCampaignStepsContainer, PromotionCampaignStepsContainer.Builder> implements PromotionCampaignStepsContainerOrBuilder {
     private static final PromotionCampaignStepsContainer DEFAULT_INSTANCE;
     private static volatile Parser<PromotionCampaignStepsContainer> PARSER;
     private byte memoizedIsInitialized = 2;

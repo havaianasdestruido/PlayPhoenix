@@ -51,7 +51,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     @Override // android.support.v4.app.Fragment
     public void onAttach(Context context) {
         super.onAttach(context);
-        this.mNewReleaseGenresFetchRunnable = new GenreEntry.GenreFetcherRunnable(this, context, this, R.string.top_menu_new_releases) { // from class: com.google.android.music.ui.explore.NewReleasesFragment.1
+        this.mNewReleaseGenresFetchRunnable = new GenreEntry.GenreFetcherRunnable(context, this, R.string.top_menu_new_releases) { // from class: com.google.android.music.ui.explore.NewReleasesFragment.1
             @Override // com.google.android.music.ui.common.GenreEntry.GenreFetcherRunnable
             protected List<GenreRefJson> fetchGenres(Context context2) {
                 GetNewReleaseGenresResponseJson getNewReleaseGenresResponseJson;
@@ -79,7 +79,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected String getSelectedFilterTitle() {
+    public String getSelectedFilterTitle() {
         GenreEntry genreEntry = (GenreEntry) getCurrentFilter();
         if (genreEntry == null) {
             return null;
@@ -125,7 +125,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int[] getSegmentIds() {
+    public int[] getSegmentIds() {
         if (getPreferences().isEligibleForSubscription()) {
             return new int[]{302, 300, 301};
         }
@@ -133,7 +133,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected void notifyFilterCleared() {
+    public void notifyFilterCleared() {
         notifyFilterChanged((GenreEntry) null);
     }
 
@@ -221,7 +221,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected void configureRecyclerView() {
+    public void configureRecyclerView() {
         super.configureRecyclerView();
         GridLayoutManager gridLayoutManager = new GridLayoutManager(getActivity(), getScreenColumns(), 1, false);
         gridLayoutManager.setSpanSizeLookup(new NewReleaseSpanLookup(getSegmentedAdapter(), getScreenColumns()));
@@ -230,7 +230,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int getScreenColumns() {
+    public int getScreenColumns() {
         return this.mScreenColumns;
     }
 
@@ -280,7 +280,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
 
     /* loaded from: classes2.dex */
     private class NewReleasePhllConfigurator extends GenericRecyclerPhllConfigurator {
-        private NewReleasePhllConfigurator(final NewReleasesFragment this$0, BaseActivity activity) {
+        private NewReleasePhllConfigurator(BaseActivity activity) {
             super(activity);
         }
 

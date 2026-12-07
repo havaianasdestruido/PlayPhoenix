@@ -56,7 +56,7 @@ public class ManageDownloadsFragment extends MediaListRecyclerFragment {
     private final int PODCAST_DOWNLOADS_LIST_SEGMENT_ID = 102;
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int[] getSegmentIds() {
+    public int[] getSegmentIds() {
         return new int[]{100, 101, 102};
     }
 

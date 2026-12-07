@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class PriceChangeDialog extends GeneratedMessageLite<PriceChangeDialog, Builder> implements PriceChangeDialogOrBuilder {
+public final class PriceChangeDialog extends GeneratedMessageLite<PriceChangeDialog, PriceChangeDialog.Builder> implements PriceChangeDialogOrBuilder {
     private static final PriceChangeDialog DEFAULT_INSTANCE;
     private static volatile Parser<PriceChangeDialog> PARSER;
     private int bitField0_;

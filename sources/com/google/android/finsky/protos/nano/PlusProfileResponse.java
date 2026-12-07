@@ -119,7 +119,7 @@ public final class PlusProfileResponse extends ExtendableMessageNano<PlusProfile
                 OBSOLETE_PlusProfile oBSOLETE_PlusProfile = (OBSOLETE_PlusProfile) input.readMessageLite(OBSOLETE_PlusProfile.parser());
                 OBSOLETE_PlusProfile oBSOLETE_PlusProfile2 = this.plusProfile;
                 if (oBSOLETE_PlusProfile2 != null) {
-                    oBSOLETE_PlusProfile = oBSOLETE_PlusProfile2.toBuilder().mergeFrom((OBSOLETE_PlusProfile.Builder) oBSOLETE_PlusProfile).build();
+                    oBSOLETE_PlusProfile = oBSOLETE_PlusProfile2.toBuilder().mergeFrom(oBSOLETE_PlusProfile).build();
                 }
                 this.plusProfile = oBSOLETE_PlusProfile;
             } else if (readTag == 18) {

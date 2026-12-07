@@ -175,7 +175,7 @@ public final class CallToAction extends ExtendableMessageNano<CallToAction> {
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.buttonIcon;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2.toBuilder().mergeFrom(image).build();
                 }
                 this.buttonIcon = image;
             } else if (readTag == 34) {

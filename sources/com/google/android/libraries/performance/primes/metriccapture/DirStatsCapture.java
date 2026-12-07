@@ -39,14 +39,13 @@ public final class DirStatsCapture {
                     e = e;
                     PrimesLog.w("DirStatsCapture", "failure computing subtree size", e, new Object[0]);
                     return j;
-                } catch (SecurityException e2) {
-                    e = e2;
+                } catch (SecurityException e) {
                     PrimesLog.w("DirStatsCapture", "failure computing subtree size", e, new Object[0]);
                     return j;
                 }
             }
-        } catch (IOException | SecurityException e3) {
-            e = e3;
+        } catch (SecurityException e3) {
+            Exception e = e3;
             j = 0;
         }
         return j;
@@ -156,13 +155,13 @@ public final class DirStatsCapture {
         private long scanDir(Dir dir) throws IOException {
             long j;
             Throwable e;
-            File[] listFiles;
+            File[] listFiles = null;
             SystemHealthProto.PackageMetric.DirStats.Builder dirPath = SystemHealthProto.PackageMetric.DirStats.newBuilder().setDirPath(dir.relativeDir);
             long j2 = 0;
             j2 = 0;
             try {
                 listFiles = dir.getFile().listFiles();
-            } catch (IOException | SecurityException e2) {
+            } catch (SecurityException e2) {
                 j = j2;
                 e = e2;
             }
@@ -172,7 +171,7 @@ public final class DirStatsCapture {
                 j2 = 0;
                 while (j2 < length) {
                     try {
-                        File file = listFiles[j2];
+                        File file = listFiles[(int) j2];
                         if (!DirStatsCapture.isSymlink(file)) {
                             if (file.isFile()) {
                                 String relativePathToChild = dir.relativePathToChild(file.getName());

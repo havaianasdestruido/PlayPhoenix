@@ -74,9 +74,9 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return i;
     }
 
-    @Override // com.google.protobuf.Internal.ProtobufList
+    // @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Long> mutableCopyWithCapacity2(int capacity) {
+    public Internal.ProtobufList<Long> mutableCopyWithCapacity(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
         }
@@ -203,7 +203,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public Long remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         long[] jArr = this.array;

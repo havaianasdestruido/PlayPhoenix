@@ -124,7 +124,7 @@ public class zzg extends zzc implements ViewTreeObserver.OnGlobalLayoutListener,
             if (zzowVar.zzdO()) {
                 zzdbVar.zza(zzowVar.zzNu);
             } else {
-                zzowVar.zzNu.zzlA().zza(new zzqs.zzc(this) { // from class: com.google.android.gms.ads.internal.zzg.3
+                zzowVar.zzNu.zzlA().zza(new zzqs.zzc() { // from class: com.google.android.gms.ads.internal.zzg.3
                     @Override // com.google.android.gms.internal.zzqs.zzc
                     public void zzcq() {
                         zzdbVar.zza(zzowVar.zzNu);
@@ -195,7 +195,7 @@ public class zzg extends zzc implements ViewTreeObserver.OnGlobalLayoutListener,
                     };
                     zzqs zzlA = zzowVar2.zzNu != null ? zzowVar2.zzNu.zzlA() : null;
                     if (zzlA != null) {
-                        zzlA.zza(new zzqs.zze(this) { // from class: com.google.android.gms.ads.internal.zzg.2
+                        zzlA.zza(new zzqs.zze() { // from class: com.google.android.gms.ads.internal.zzg.2
                             @Override // com.google.android.gms.internal.zzqs.zze
                             public void zzcp() {
                                 if (zzowVar2.zzVJ) {

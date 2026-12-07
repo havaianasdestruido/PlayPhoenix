@@ -68,14 +68,14 @@ public interface zzv extends IInterface {
         /* JADX WARN: Type inference failed for: r0v8, types: [android.os.Bundle] */
         @Override // android.os.Binder
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
-            String[] createStringArray;
-            IBinder iBinder;
-            String str;
-            String str2;
-            String str3;
-            IBinder iBinder2;
+            String[] createStringArray = null;
+            IBinder iBinder = null;
+            String str = null;
+            String str2 = null;
+            String str3 = null;
+            Bundle iBinder2 = null;
             String str4;
-            String[] strArr;
+            Bundle strArr;
             String str5;
             if (i > 16777215) {
                 return super.onTransact(i, parcel, parcel2, i2);
@@ -95,11 +95,10 @@ public interface zzv extends IInterface {
                             if (i == 34) {
                                 str3 = parcel.readString();
                                 createStringArray = null;
-                                iBinder2 = createStringArray;
-                                iBinder = iBinder2;
-                                IBinder iBinder3 = iBinder;
-                                str = iBinder3;
-                                str2 = iBinder3;
+                                iBinder2 = null;
+                                iBinder = null;
+                                str = null;
+                                str2 = null;
                                 zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
                             } else if (i != 41 && i != 43 && i != 37 && i != 38) {
                                 switch (i) {
@@ -139,10 +138,9 @@ public interface zzv extends IInterface {
                                         str3 = parcel.readString();
                                         createStringArray = parcel.createStringArray();
                                         iBinder2 = null;
-                                        iBinder = iBinder2;
-                                        IBinder iBinder32 = iBinder;
-                                        str = iBinder32;
-                                        str2 = iBinder32;
+                                        iBinder = null;
+                                        str = null;
+                                        str2 = null;
                                         break;
                                     case 19:
                                         IBinder readStrongBinder = parcel.readStrongBinder();
@@ -165,11 +163,10 @@ public interface zzv extends IInterface {
                                     default:
                                         str3 = null;
                                         createStringArray = null;
-                                        iBinder2 = createStringArray;
-                                        iBinder = iBinder2;
-                                        IBinder iBinder322 = iBinder;
-                                        str = iBinder322;
-                                        str2 = iBinder322;
+                                        iBinder2 = null;
+                                        iBinder = null;
+                                        str = null;
+                                        str2 = null;
                                         break;
                                 }
                                 zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
@@ -184,7 +181,7 @@ public interface zzv extends IInterface {
                             iBinder2 = null;
                             iBinder = null;
                         }
-                        String str6 = iBinder;
+                        String str6 = null;
                         str = str6;
                         createStringArray = createStringArray2;
                         str3 = readString4;
@@ -196,18 +193,16 @@ public interface zzv extends IInterface {
                         str3 = null;
                         createStringArray = null;
                         iBinder = null;
-                        IBinder iBinder3222 = iBinder;
-                        str = iBinder3222;
-                        str2 = iBinder3222;
+                        str = null;
+                        str2 = null;
                         zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
                     }
                     str3 = null;
                     createStringArray = null;
-                    iBinder2 = createStringArray;
-                    iBinder = iBinder2;
-                    IBinder iBinder32222 = iBinder;
-                    str = iBinder32222;
-                    str2 = iBinder32222;
+                    iBinder2 = null;
+                    iBinder = null;
+                    str = null;
+                    str2 = null;
                     zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
                 } else {
                     String readString5 = parcel.readString();

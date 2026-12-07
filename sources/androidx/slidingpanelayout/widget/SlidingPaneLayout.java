@@ -27,6 +27,10 @@ import java.util.ArrayList;
 
 /* loaded from: classes.dex */
 public class SlidingPaneLayout extends ViewGroup {
+    public SlidingPaneLayout(android.content.Context c) {
+        super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
+    }
     private boolean mCanSlide;
     private int mCoveredFadeColor;
     private boolean mDisplayListReflectionLoaded;
@@ -485,6 +489,7 @@ public class SlidingPaneLayout extends ViewGroup {
                 return true;
             }
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // android.view.View

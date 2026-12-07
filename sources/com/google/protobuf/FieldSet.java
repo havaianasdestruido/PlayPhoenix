@@ -143,7 +143,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         if (value instanceof LazyField) {
             this.hasLazyField = true;
         }
-        this.fields.put((SmallSortedMap<T, Object>) descriptor, (T) value);
+        this.fields.put(descriptor, value);
     }
 
     public void addRepeatedField(final T descriptor, final Object value) {
@@ -155,7 +155,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         Object field = getField(descriptor);
         if (field == null) {
             list = new ArrayList();
-            this.fields.put((SmallSortedMap<T, Object>) descriptor, (T) list);
+            this.fields.put(descriptor, list);
         } else {
             list = (List) field;
         }
@@ -212,7 +212,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         T key = entry.getKey();
         if (key.getLiteJavaType() == WireFormat.JavaType.MESSAGE) {
             if (key.isRepeated()) {
-                for (MessageLite messageLite : (List) entry.getValue()) {
+                for (MessageLite messageLite : (List<MessageLite>) entry.getValue()) {
                     if (!messageLite.isInitialized()) {
                         return false;
                     }
@@ -277,11 +277,11 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
             for (Object obj : (List) value) {
                 ((List) field).add(cloneIfMutable(obj));
             }
-            this.fields.put((SmallSortedMap<T, Object>) key, (T) field);
+            this.fields.put(key, field);
         } else if (key.getLiteJavaType() == WireFormat.JavaType.MESSAGE) {
             Object field2 = getField(key);
             if (field2 == null) {
-                this.fields.put((SmallSortedMap<T, Object>) key, (T) cloneIfMutable(value));
+                this.fields.put(key, cloneIfMutable(value));
                 return;
             }
             if (field2 instanceof MutableMessageLite) {
@@ -289,9 +289,9 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
             } else {
                 build = key.internalMergeFrom(((MessageLite) field2).toBuilder(), (MessageLite) value).build();
             }
-            this.fields.put((SmallSortedMap<T, Object>) key, (T) build);
+            this.fields.put(key, build);
         } else {
-            this.fields.put((SmallSortedMap<T, Object>) key, (T) cloneIfMutable(value));
+            this.fields.put(key, cloneIfMutable(value));
         }
     }
 

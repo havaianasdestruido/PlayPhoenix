@@ -165,10 +165,6 @@ public abstract class MapCollections<K, V> {
         EntrySet() {
         }
 
-        @Override // java.util.Set, java.util.Collection
-        public /* bridge */ /* synthetic */ boolean add(Object obj) {
-            return add((Map.Entry) ((Map.Entry) obj));
-        }
 
         public boolean add(Map.Entry<K, V> entry) {
             throw new UnsupportedOperationException();
@@ -512,7 +508,7 @@ public abstract class MapCollections<K, V> {
             tArr = (T[]) ((Object[]) Array.newInstance(tArr.getClass().getComponentType(), colGetSize));
         }
         for (int i2 = 0; i2 < colGetSize; i2++) {
-            tArr[i2] = colGetEntry(i2, i);
+            tArr[i2] = (T) colGetEntry(i2, i);
         }
         if (tArr.length > colGetSize) {
             tArr[colGetSize] = null;

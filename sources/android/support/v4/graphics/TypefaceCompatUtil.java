@@ -28,8 +28,11 @@ public class TypefaceCompatUtil {
         String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
         for (int i = 0; i < 100; i++) {
             File file = new File(cacheDir, str + i);
-            if (file.createNewFile()) {
-                return file;
+            try {
+                if (file.createNewFile()) {
+                    return file;
+                }
+            } catch (IOException e) {
             }
         }
         return null;
@@ -115,12 +118,11 @@ public class TypefaceCompatUtil {
                     StrictMode.setThreadPolicy(allowThreadDiskWrites);
                     throw th;
                 }
-            } catch (IOException e2) {
-                e = e2;
+            } catch (IOException e) {
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        return false;
     }
 
     public static boolean copyToFile(File file, Resources resources, int i) {
@@ -135,8 +137,7 @@ public class TypefaceCompatUtil {
             boolean copyToFile = copyToFile(file, inputStream);
             closeQuietly(inputStream);
             return copyToFile;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             closeQuietly(inputStream);
             throw th;
         }

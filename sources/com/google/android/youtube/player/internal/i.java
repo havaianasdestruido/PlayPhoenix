@@ -66,7 +66,7 @@ public interface i extends IInterface {
 
         @Override // android.os.Binder
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
-            c.a.C0184a c0184a;
+            c c0184a;
             if (i != 1) {
                 if (i != 1598968902) {
                     return super.onTransact(i, parcel, parcel2, i2);
@@ -80,7 +80,7 @@ public interface i extends IInterface {
                 c0184a = null;
             } else {
                 IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.youtube.player.internal.IConnectionCallbacks");
-                c0184a = (queryLocalInterface == null || !(queryLocalInterface instanceof c)) ? new c.a.C0184a(readStrongBinder) : (c) queryLocalInterface;
+                c0184a = (queryLocalInterface == null || !(queryLocalInterface instanceof c)) ? (c) new c.a.C0184a(readStrongBinder) : (c) queryLocalInterface;
             }
             a(c0184a, parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null);
             parcel2.writeNoException();

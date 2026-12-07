@@ -46,7 +46,7 @@ public class zzlo extends zzlm {
     }
 
     @Override // com.google.android.gms.internal.zzlj
-    protected void zzU(int i) {
+    public void zzU(int i) {
         zziX();
         super.zzU(i);
     }

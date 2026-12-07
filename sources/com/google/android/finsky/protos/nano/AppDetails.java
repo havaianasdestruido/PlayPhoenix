@@ -1063,7 +1063,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     InstallDetails installDetails = (InstallDetails) input.readMessageLite(InstallDetails.parser());
                     InstallDetails installDetails2 = this.installDetails;
                     if (installDetails2 != null) {
-                        installDetails = installDetails2.toBuilder().mergeFrom((InstallDetails.Builder) installDetails).build();
+                        installDetails = installDetails2.toBuilder().mergeFrom(installDetails).build();
                     }
                     this.installDetails = installDetails;
                     break;
@@ -1071,7 +1071,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     TestingProgram testingProgram = (TestingProgram) input.readMessageLite(TestingProgram.parser());
                     TestingProgram testingProgram2 = this.testingProgram;
                     if (testingProgram2 != null) {
-                        testingProgram = testingProgram2.toBuilder().mergeFrom((TestingProgram.Builder) testingProgram).build();
+                        testingProgram = testingProgram2.toBuilder().mergeFrom(testingProgram).build();
                     }
                     this.testingProgram = testingProgram;
                     break;
@@ -1079,7 +1079,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     EarlyAccess earlyAccess = (EarlyAccess) input.readMessageLite(EarlyAccess.parser());
                     EarlyAccess earlyAccess2 = this.earlyAccess;
                     if (earlyAccess2 != null) {
-                        earlyAccess = earlyAccess2.toBuilder().mergeFrom((EarlyAccess.Builder) earlyAccess).build();
+                        earlyAccess = earlyAccess2.toBuilder().mergeFrom(earlyAccess).build();
                     }
                     this.earlyAccess = earlyAccess;
                     break;
@@ -1087,7 +1087,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     UserSpecificData userSpecificData = (UserSpecificData) input.readMessageLite(UserSpecificData.parser());
                     UserSpecificData userSpecificData2 = this.userSpecificData;
                     if (userSpecificData2 != null) {
-                        userSpecificData = userSpecificData2.toBuilder().mergeFrom((UserSpecificData.Builder) userSpecificData).build();
+                        userSpecificData = userSpecificData2.toBuilder().mergeFrom(userSpecificData).build();
                     }
                     this.userSpecificData = userSpecificData;
                     break;
@@ -1164,7 +1164,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PreregistrationRewards preregistrationRewards = (PreregistrationRewards) input.readMessageLite(PreregistrationRewards.parser());
                     PreregistrationRewards preregistrationRewards2 = this.preregistrationRewards;
                     if (preregistrationRewards2 != null) {
-                        preregistrationRewards = preregistrationRewards2.toBuilder().mergeFrom((PreregistrationRewards.Builder) preregistrationRewards).build();
+                        preregistrationRewards = preregistrationRewards2.toBuilder().mergeFrom(preregistrationRewards).build();
                     }
                     this.preregistrationRewards = preregistrationRewards;
                     break;
@@ -1218,7 +1218,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     InAppProductModule inAppProductModule = (InAppProductModule) input.readMessageLite(InAppProductModule.parser());
                     InAppProductModule inAppProductModule2 = this.inAppProductModule;
                     if (inAppProductModule2 != null) {
-                        inAppProductModule = inAppProductModule2.toBuilder().mergeFrom((InAppProductModule.Builder) inAppProductModule).build();
+                        inAppProductModule = inAppProductModule2.toBuilder().mergeFrom(inAppProductModule).build();
                     }
                     this.inAppProductModule = inAppProductModule;
                     break;
@@ -1234,7 +1234,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PlayPassMetadata playPassMetadata = (PlayPassMetadata) input.readMessageLite(PlayPassMetadata.parser());
                     PlayPassMetadata playPassMetadata2 = this.playPassMetadata;
                     if (playPassMetadata2 != null) {
-                        playPassMetadata = playPassMetadata2.toBuilder().mergeFrom((PlayPassMetadata.Builder) playPassMetadata).build();
+                        playPassMetadata = playPassMetadata2.toBuilder().mergeFrom(playPassMetadata).build();
                     }
                     this.playPassMetadata = playPassMetadata;
                     break;
@@ -1260,7 +1260,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo appHistoricalVersionInfo = (PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo) input.readMessageLite(PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo.parser());
                     PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo appHistoricalVersionInfo2 = this.historicalVersion;
                     if (appHistoricalVersionInfo2 != null) {
-                        appHistoricalVersionInfo = appHistoricalVersionInfo2.toBuilder().mergeFrom((PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo.Builder) appHistoricalVersionInfo).build();
+                        appHistoricalVersionInfo = appHistoricalVersionInfo2.toBuilder().mergeFrom(appHistoricalVersionInfo).build();
                     }
                     this.historicalVersion = appHistoricalVersionInfo;
                     break;
@@ -1268,7 +1268,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PhoneskyAppEditorialSynopsis.AppEditorialSynopsis appEditorialSynopsis = (PhoneskyAppEditorialSynopsis.AppEditorialSynopsis) input.readMessageLite(PhoneskyAppEditorialSynopsis.AppEditorialSynopsis.parser());
                     PhoneskyAppEditorialSynopsis.AppEditorialSynopsis appEditorialSynopsis2 = this.editorialSynopsis;
                     if (appEditorialSynopsis2 != null) {
-                        appEditorialSynopsis = appEditorialSynopsis2.toBuilder().mergeFrom((PhoneskyAppEditorialSynopsis.AppEditorialSynopsis.Builder) appEditorialSynopsis).build();
+                        appEditorialSynopsis = appEditorialSynopsis2.toBuilder().mergeFrom(appEditorialSynopsis).build();
                     }
                     this.editorialSynopsis = appEditorialSynopsis;
                     break;
@@ -1276,7 +1276,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PhoneskyInAppUpdateMetadata.InAppUpdateMetadata inAppUpdateMetadata = (PhoneskyInAppUpdateMetadata.InAppUpdateMetadata) input.readMessageLite(PhoneskyInAppUpdateMetadata.InAppUpdateMetadata.parser());
                     PhoneskyInAppUpdateMetadata.InAppUpdateMetadata inAppUpdateMetadata2 = this.inAppUpdateMetadata;
                     if (inAppUpdateMetadata2 != null) {
-                        inAppUpdateMetadata = inAppUpdateMetadata2.toBuilder().mergeFrom((PhoneskyInAppUpdateMetadata.InAppUpdateMetadata.Builder) inAppUpdateMetadata).build();
+                        inAppUpdateMetadata = inAppUpdateMetadata2.toBuilder().mergeFrom(inAppUpdateMetadata).build();
                     }
                     this.inAppUpdateMetadata = inAppUpdateMetadata;
                     break;

@@ -210,7 +210,7 @@ public final class ManageWearDownloadsOneDeviceFragment extends BaseFragment {
                 public void onClick(DialogInterface dialog, int which) {
                     ManageWearDownloadsOneDeviceFragment.this.mController.onUnpinConfirmed(listItem, checkBox.isChecked());
                 }
-            }).setNegativeButton(R.string.wear_manage_downloads_unpin_music_dialog_cancel, new DialogInterface.OnClickListener(this) { // from class: com.google.android.music.ui.wear.ManageWearDownloadsOneDeviceFragment.MyUi.1
+            }).setNegativeButton(R.string.wear_manage_downloads_unpin_music_dialog_cancel, new DialogInterface.OnClickListener() { // from class: com.google.android.music.ui.wear.ManageWearDownloadsOneDeviceFragment.MyUi.1
                 @Override // android.content.DialogInterface.OnClickListener
                 public void onClick(DialogInterface dialog, int which) {
                     dialog.dismiss();

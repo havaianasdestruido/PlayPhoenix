@@ -13,7 +13,7 @@ public final class Containers {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ContainerMetadata extends GeneratedMessageLite<ContainerMetadata, Builder> implements ContainerMetadataOrBuilder {
+    public static final class ContainerMetadata extends GeneratedMessageLite<ContainerMetadata, ContainerMetadata.Builder> implements ContainerMetadataOrBuilder {
         private static final ContainerMetadata DEFAULT_INSTANCE;
         private static volatile Parser<ContainerMetadata> PARSER;
         private int bitField0_;

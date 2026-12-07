@@ -79,18 +79,17 @@ public class PodcastUtils {
                 columnIndexableCursor = null;
             } catch (Throwable th) {
                 th = th;
-                context = 0;
-                IOUtils.safeClose(context);
+                IOUtils.safeClose((java.io.Closeable) null);
                 throw th;
             }
             try {
+                if (false) { throw (MusicUtils.QueryException) null; }
                 if (columnIndexableCursor.moveToFirst()) {
                     String string = columnIndexableCursor.getString("episode_series_id", (String) null);
                     IOUtils.safeClose(columnIndexableCursor);
                     return string;
                 }
-            } catch (MusicUtils.QueryException e2) {
-                e = e2;
+            } catch (MusicUtils.QueryException e) {
                 String valueOf = String.valueOf(episodeId);
                 Log.e("PodcastUtils", valueOf.length() != 0 ? "Unable to retrieve podcast series id for episode: ".concat(valueOf) : new String("Unable to retrieve podcast series id for episode: "), e);
                 IOUtils.safeClose(columnIndexableCursor);
@@ -98,10 +97,9 @@ public class PodcastUtils {
             }
             IOUtils.safeClose(columnIndexableCursor);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(context);
-            throw th;
+        } catch (Throwable th) {
+            IOUtils.safeClose((java.io.Closeable) null);
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 

@@ -1,0 +1,169 @@
+name: Android CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug:
+    name: Audit & Assemble Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Verify Phase 00 baseline immutability & resource generators
+        run: |
+          python3 scripts/phase00_audit.py
+          python3 scripts/generate_phase01_resources.py --check
+          python3 -m unittest discover -s tests -v
+
+      - name: Validate Gradle Wrapper JAR
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up pinned JDK 17 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up pinned Android SDK packages
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort | tail -n 1 || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::sdkmanager not found under $SDK_ROOT/cmdline-tools"
+            exit 1
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" \
+            "platforms;android-29" \
+            "build-tools;34.0.0" \
+            "platform-tools"
+
+      - name: Set up Gradle caching
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Print Gradle wrapper version
+        run: ./gradlew --no-daemon --version
+
+      - name: Assemble debug APK and run JVM unit tests
+        run: ./gradlew --no-daemon --console=plain :app:assembleDebug :app:testDebugUnitTest
+
+      - name: Inspect produced debug APK
+        if: success()
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK"
+          SIZE_BYTES="$(stat -c%s "$APK")"
+          APK_SHA256="$(sha256sum "$APK" | awk '{print $1}')"
+          echo "APK: $APK (${SIZE_BYTES} bytes, sha256=${APK_SHA256})"
+
+          BADGING="$("$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$APK")"
+          printf '%s\n' "$BADGING" | grep -E '^(package:|sdkVersion:|targetSdkVersion:|application-label:|launchable-activity:)' | head -n 15
+
+          # Verify signature is valid and uses local Android Debug key, not Google's upstream key.
+          CERTS="$("$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK")"
+          printf '%s\n' "$CERTS"
+          printf '%s\n' "$CERTS" | grep -q 'CN=Android Debug'
+
+          # Verify legacy keystore, upstream CERT.RSA, and compile-only platform stubs are absent.
+          python3 - "$APK" <<'PY'
+          import hashlib, struct, sys, zipfile
+
+          UPSTREAM_CERT_RSA_SHA256 = "d005b03afc212bac4280efd8a4786515a7c4acf0be6619fc08f4da3eaa1a6c34"
+          FORBIDDEN_STUBS = {
+              "Landroid/content/pm/IPackageStatsObserver;",
+              "Ldalvik/system/VMStack;",
+              "Llibcore/io/Memory;",
+              "Lsun/misc/Unsafe;",
+          }
+
+          def read_uleb128(data, pos):
+              result = shift = 0
+              while True:
+                  b = data[pos]; pos += 1
+                  result |= (b & 0x7F) << shift
+                  if (b & 0x80) == 0:
+                      return result, pos
+                  shift += 7
+
+          def dex_defined_classes(dex):
+              string_ids_size, string_ids_off = struct.unpack_from("<II", dex, 56)
+              type_ids_size, type_ids_off = struct.unpack_from("<II", dex, 64)
+              class_defs_size, class_defs_off = struct.unpack_from("<II", dex, 96)
+              def get_str(idx):
+                  off = struct.unpack_from("<I", dex, string_ids_off + idx * 4)[0]
+                  _utf16_len, p = read_uleb128(dex, off)
+                  end = dex.index(0, p)
+                  return dex[p:end].decode("utf-8", errors="replace")
+              out = set()
+              for i in range(class_defs_size):
+                  class_idx = struct.unpack_from("<I", dex, class_defs_off + i * 32)[0]
+                  desc_idx = struct.unpack_from("<I", dex, type_ids_off + class_idx * 4)[0]
+                  out.add(get_str(desc_idx))
+              return out
+
+          apk_path = sys.argv[1]
+          with zipfile.ZipFile(apk_path) as zf:
+              names = zf.namelist()
+              bad_files = [n for n in names if n.endswith((".jks", ".keystore"))]
+              assert not bad_files, f"Keystore files packaged in APK: {bad_files}"
+              if "META-INF/CERT.RSA" in names:
+                  h = hashlib.sha256(zf.read("META-INF/CERT.RSA")).hexdigest()
+                  assert h != UPSTREAM_CERT_RSA_SHA256, "Upstream Google CERT.RSA found in APK!"
+              dex_files = sorted(n for n in names if n.startswith("classes") and n.endswith(".dex"))
+              assert dex_files, "No classes*.dex found in APK!"
+              total_classes = 0
+              for df in dex_files:
+                  defined = dex_defined_classes(zf.read(df))
+                  total_classes += len(defined)
+                  leaked = FORBIDDEN_STUBS & defined
+                  assert not leaked, f"Compile-only stub classes leaked into {df}: {leaked}"
+              print(f"Verified APK: {len(names)} ZIP entries, {len(dex_files)} DEX files ({total_classes} class_defs), 0 leaked stubs/keystores.")
+          PY
+
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo "### Debug APK Inspection"
+              echo "- **Path:** \`$APK\`"
+              echo "- **Size:** \`${SIZE_BYTES}\` bytes"
+              echo "- **SHA-256:** \`${APK_SHA256}\`"
+              echo "- **Package:** \`$(printf '%s\n' "$BADGING" | grep '^package:' | head -n 1)\`"
+              echo "- **Launcher:** \`$(printf '%s\n' "$BADGING" | grep '^launchable-activity:' | head -n 1)\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload debug APK artifact
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playphoenix-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload unit test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-test-results
+          path: app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -180,8 +180,8 @@ public class StreamingHttpServer {
             Throwable th;
             DefaultHttpServerConnection defaultHttpServerConnection;
             Exception e;
-            DefaultHttpServerConnection defaultHttpServerConnection2 = StreamingHttpServer.this.mAllowedStreams;
-            this.mHandler = new StreamRequestHandler(defaultHttpServerConnection2);
+            this.mHandler = new StreamRequestHandler(StreamingHttpServer.this.mAllowedStreams);
+            DefaultHttpServerConnection defaultHttpServerConnection2 = null;
             try {
                 try {
                     defaultHttpServerConnection = new DefaultHttpServerConnection();
@@ -221,7 +221,7 @@ public class StreamingHttpServer {
             } catch (Throwable th3) {
                 th = th3;
                 closeConnection(defaultHttpServerConnection2);
-                throw th;
+                if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
             }
         }
 

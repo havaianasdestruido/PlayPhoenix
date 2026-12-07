@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class MembershipPromotion extends GeneratedMessageLite<MembershipPromotion, Builder> implements MembershipPromotionOrBuilder {
+public final class MembershipPromotion extends GeneratedMessageLite<MembershipPromotion, MembershipPromotion.Builder> implements MembershipPromotionOrBuilder {
     private static final MembershipPromotion DEFAULT_INSTANCE;
     private static volatile Parser<MembershipPromotion> PARSER;
     private int bitField0_;

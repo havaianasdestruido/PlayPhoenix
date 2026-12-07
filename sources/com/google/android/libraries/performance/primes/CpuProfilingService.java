@@ -325,8 +325,8 @@ public final class CpuProfilingService extends AbstractMetricService implements 
                 return bArr;
             }
             return new byte[0];
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 }

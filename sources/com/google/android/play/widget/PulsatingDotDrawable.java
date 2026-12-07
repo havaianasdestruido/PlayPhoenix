@@ -30,7 +30,7 @@ public class PulsatingDotDrawable extends Drawable implements Animatable {
 
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        int height;
+        int height = 0;
         int width = canvas.getWidth();
         float f = width;
         float height2 = canvas.getHeight();

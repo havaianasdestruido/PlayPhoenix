@@ -29,7 +29,7 @@ public class SsdpReader implements Runnable {
 
     @Override // java.lang.Runnable
     public void run() {
-        String str;
+        String str = null;
         DatagramPacket datagramPacket = new DatagramPacket(new byte[65536], 65536);
         while (!isDone()) {
             try {
