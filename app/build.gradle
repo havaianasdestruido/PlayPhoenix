@@ -76,6 +76,24 @@ abstract class SyncLegacyResourcesTask extends DefaultTask {
                 f.setText(sb.toString(), 'UTF-8')
             }
         }
+        // JADX decoded ARSC ATTR_MIN (0x01000001) on itemMaxLines as an invalid child <item>.
+        File attrsFile = new File(outRoot, 'values/attrs.xml')
+        if (attrsFile.isFile()) {
+            String attrsText = attrsFile.getText('UTF-8')
+            String brokenAttr = '<attr name="itemMaxLines" format="integer">\n        <item name="?0x1000001" value="1" />\n    </attr>'
+            if (attrsText.contains(brokenAttr)) {
+                attrsFile.setText(attrsText.replace(brokenAttr, '<attr name="itemMaxLines" format="integer" min="1" />'), 'UTF-8')
+            }
+        }
+        // Upstream Malay translation typo: single '%' after '%1$d' rejected by AAPT2 positional format check.
+        File msStrings = new File(outRoot, 'values-ms-rMY/strings.xml')
+        if (msStrings.isFile()) {
+            String msText = msStrings.getText('UTF-8')
+            String brokenStr = '<string name="play_percent_downloaded">%1$d% dimuat turun</string>'
+            if (msText.contains(brokenStr)) {
+                msStrings.setText(msText.replace(brokenStr, '<string name="play_percent_downloaded">%1$d%% dimuat turun</string>'), 'UTF-8')
+            }
+        }
     }
 }
 
