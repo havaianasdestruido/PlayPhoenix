@@ -1,0 +1,344 @@
+import java.util.regex.Matcher
+import java.util.regex.Pattern
+import javax.inject.Inject
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.FileSystemOperations
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.CacheableTask
+import org.gradle.api.tasks.IgnoreEmptyDirectories
+import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.SkipWhenEmpty
+import org.gradle.api.tasks.TaskAction
+
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+/**
+ * Incrementally mirrors resources/res/ (all 305 qualifier directories) into a
+ * generated resource directory while excluding resources/res/values/public.xml.
+ *
+ * The 296 standalone/enum IDs and the dropped `nowplaying_art_page` layout alias
+ * originally kept alive only by values/public.xml are materialized in
+ * app/src/main/res/ (verified by scripts/generate_gradle_overlays.py --check),
+ * allowing AAPT2 to own all 0x7f resource ID allocation without modifying the
+ * original decompilation tree in place.
+ */
+@CacheableTask
+abstract class SyncLegacyResourcesTask extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getSourceDir()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @Inject
+    abstract FileSystemOperations getFsOps()
+
+    @TaskAction
+    void syncResources() {
+        fsOps.sync { spec ->
+            spec.from(sourceDir)
+            spec.exclude('values/public.xml')
+            spec.into(outputDir)
+        }
+    }
+}
+
+/**
+ * Copies only vetted, non-signing runtime classpath resources from resources/
+ * into the app module. Intentionally excludes:
+ *   - META-INF/CERT.{RSA,SF}, META-INF/MANIFEST.MF (legacy Google v1 signature)
+ *   - classes.dex, classes2.dex (immutable reference DEX snapshots)
+ *   - com/google/api/client/googleapis/google.jks (legacy upstream keystore; Phase 00 M-06)
+ *   - build-data.properties (legacy GMS Core Blaze metadata)
+ *   - android-support-multidex.version.txt (supplied by Maven multidex AAR)
+ *   - org/codehaus/jackson/impl/VERSION.txt (supplied by Maven jackson-core-asl JAR)
+ *   - META-INF/services/com.fasterxml.jackson.core.JsonFactory (supplied by Maven jackson-core JAR)
+ */
+@CacheableTask
+abstract class SyncLegacyClasspathResourcesTask extends DefaultTask {
+    @InputFile
+    @PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract RegularFileProperty getProtobufSpiFile()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @Inject
+    abstract FileSystemOperations getFsOps()
+
+    @TaskAction
+    void syncClasspathResources() {
+        File targetDir = outputDir.dir('META-INF/services').get().asFile
+        fsOps.sync { spec ->
+            spec.from(protobufSpiFile)
+            spec.into(targetDir)
+        }
+    }
+}
+
+/**
+ * Generates compile-time forwarding R.java classes for the 40 legacy library
+ * namespaces whose sources remain in ../sources/ (e.g., com.google.android.play,
+ * com.google.android.libraries.bind, com.mobeta.android.dslv, and the Blaze-era
+ * android.support / androidx / com.google.android.material split).
+ *
+ * Every field delegates directly to AGP/AAPT2's freshly generated
+ * com.google.android.music.R.<type>.<name> constant so zero hardcoded 0x7f IDs
+ * survive and styleable int[] ordering matches AAPT2 at runtime.
+ */
+@CacheableTask
+abstract class GenerateLegacyRForwardersTask extends DefaultTask {
+    private static final Pattern PKG_PATTERN = Pattern.compile('^package\\s+([\\w.]+);$')
+    private static final Pattern INNER_CLASS_PATTERN = Pattern.compile('^public static final class (\\w+)\\s*\\{$')
+    private static final Pattern INT_FIELD_PATTERN = Pattern.compile('^public static final int (\\w+)\\s*=')
+    private static final Pattern INT_ARRAY_FIELD_PATTERN = Pattern.compile('^public static final int\\[\\] (\\w+)\\s*=')
+
+    @InputFiles
+    @SkipWhenEmpty
+    @IgnoreEmptyDirectories
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getLegacyRFiles()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @Inject
+    abstract FileSystemOperations getFsOps()
+
+    @TaskAction
+    void generate() {
+        File outRoot = outputDir.get().asFile
+        fsOps.delete { it.delete(outRoot) }
+        outRoot.mkdirs()
+
+        int count = 0
+        for (File src : legacyRFiles.files.sort { it.path }) {
+            String pkg = null
+            Map<String, List<String>> innerClasses = new LinkedHashMap<>()
+            String currentInner = null
+
+            src.eachLine('UTF-8') { String rawLine ->
+                String line = rawLine.trim()
+                if (pkg == null) {
+                    Matcher pm = PKG_PATTERN.matcher(line)
+                    if (pm.matches()) {
+                        pkg = pm.group(1)
+                        return
+                    }
+                }
+                Matcher cm = INNER_CLASS_PATTERN.matcher(line)
+                if (cm.matches()) {
+                    currentInner = cm.group(1)
+                    innerClasses.putIfAbsent(currentInner, new ArrayList<String>())
+                    return
+                }
+                if (currentInner != null) {
+                    if (line == '}') {
+                        currentInner = null
+                        return
+                    }
+                    Matcher am = INT_ARRAY_FIELD_PATTERN.matcher(line)
+                    if (am.find()) {
+                        String field = am.group(1)
+                        innerClasses.get(currentInner).add(
+                                "        public static final int[] ${field} = com.google.android.music.R.${currentInner}.${field};"
+                        )
+                        return
+                    }
+                    Matcher im = INT_FIELD_PATTERN.matcher(line)
+                    if (im.find()) {
+                        String field = im.group(1)
+                        innerClasses.get(currentInner).add(
+                                "        public static final int ${field} = com.google.android.music.R.${currentInner}.${field};"
+                        )
+                    }
+                }
+            }
+
+            if (pkg == null || pkg == 'com.google.android.music') {
+                continue
+            }
+
+            File pkgDir = new File(outRoot, pkg.replace('.', '/'))
+            pkgDir.mkdirs()
+            StringBuilder sb = new StringBuilder(4096)
+            sb.append('// Auto-generated by GenerateLegacyRForwardersTask — do not edit.\n')
+            sb.append("package ${pkg};\n\n")
+            sb.append('public final class R {\n')
+            sb.append('    private R() {}\n')
+            for (Map.Entry<String, List<String>> entry : innerClasses.entrySet()) {
+                sb.append("\n    public static final class ${entry.key} {\n")
+                sb.append("        private ${entry.key}() {}\n")
+                for (String decl : entry.value) {
+                    sb.append(decl).append('\n')
+                }
+                sb.append('    }\n')
+            }
+            sb.append('}\n')
+            new File(pkgDir, 'R.java').setText(sb.toString(), 'UTF-8')
+            count++
+        }
+        logger.lifecycle("Generated ${count} forwarding legacy R.java classes delegating to com.google.android.music.R")
+    }
+}
+
+android {
+    namespace = 'com.google.android.music'
+    compileSdk = libs.versions.compileSdk.get().toInteger()
+    buildToolsVersion = libs.versions.buildTools.get()
+
+    defaultConfig {
+        applicationId = 'com.google.android.music'
+        minSdk = libs.versions.minSdk.get().toInteger()
+        targetSdk = libs.versions.targetSdk.get().toInteger()
+        versionCode = 82611
+        versionName = '8.22.8261-1.P'
+
+        multiDexEnabled = true
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    // Required because 108 decompiled files import org.apache.http.* (removed from
+    // public bootclasspath at API 23; declared optional in AndroidManifest.xml).
+    useLibrary 'org.apache.http.legacy'
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled = true
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled = false
+            // Preserve compiled npTc nine-patch chunks already embedded inside the
+            // 177 decoded *.png nine-patch files from JADX.
+            crunchPngs = false
+        }
+        release {
+            minifyEnabled = false
+            crunchPngs = false
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'src/main/AndroidManifest.xml'
+            assets.srcDirs = ['src/main/assets', '../resources/assets']
+            // Overlay directory holds materialized values/ids.xml, values*/layouts.xml
+            // (nowplaying_art_page aliases), and values/attrs_styleables.xml.
+            // The 305 decoded qualifier dirs from ../resources/res are attached via
+            // SyncLegacyResourcesTask (excluding values/public.xml).
+            res.srcDirs = ['src/main/res']
+            java {
+                // Keep hand-written PlayPhoenix files in src/main/java separate from the
+                // decompiled baseline in ../sources.
+                srcDirs = ['src/main/java', '../sources']
+
+                // 1. All 41 decompiled R.java files -> replaced by AGP-generated
+                //    com.google.android.music.R + 40 forwarding R.java classes.
+                exclude '**/R.java'
+
+                // 2. Statically embedded open-source vendor trees replaced 1:1 by
+                //    pinned Maven artifacts declared in gradle/libs.versions.toml.
+                exclude 'android/support/multidex/**'   // com.android.support:multidex:1.0.3
+                exclude 'com/android/volley/**'         // com.android.volley:volley:1.2.1
+                exclude 'com/fasterxml/jackson/**'      // com.fasterxml.jackson.core:jackson-core:2.9.10
+                exclude 'com/jakewharton/disklrucache/**' // com.jakewharton:disklrucache:2.0.2
+                exclude 'com/squareup/okhttp/**'        // com.squareup.okhttp:okhttp:2.7.2
+                exclude 'javax/inject/**'               // javax.inject:javax.inject:1
+                exclude 'okio/**'                       // com.squareup.okio:okio:1.6.0
+                exclude 'org/codehaus/jackson/**'       // org.codehaus.jackson:jackson-core-asl:1.9.4
+
+                // 3. Unused JUnit/Hamcrest test framework classes embedded in the
+                //    release APK (0 non-test callers in sources/); provided via
+                //    testImplementation libs.junit instead.
+                exclude 'junit/**'
+                exclude 'org/junit/**'
+                exclude 'org/hamcrest/**'
+            }
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                    'com/google/api/client/googleapis/google.jks',
+                    'META-INF/CERT.RSA',
+                    'META-INF/CERT.SF',
+                    'build-data.properties',
+                    'android-support-multidex.version.txt',
+            ]
+        }
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = false
+        }
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        String capName = variant.name.capitalize()
+
+        def syncResTask = tasks.register("sync${capName}LegacyResources", SyncLegacyResourcesTask) {
+            sourceDir.set(layout.projectDirectory.dir('../resources/res'))
+        }
+        variant.sources.res.addGeneratedSourceDirectory(syncResTask) { it.outputDir }
+
+        def syncCpResTask = tasks.register("sync${capName}LegacyClasspathResources", SyncLegacyClasspathResourcesTask) {
+            protobufSpiFile.set(layout.projectDirectory.file('../resources/META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader'))
+        }
+        variant.sources.resources.addGeneratedSourceDirectory(syncCpResTask) { it.outputDir }
+
+        def genRTask = tasks.register("generate${capName}LegacyRForwarders", GenerateLegacyRForwardersTask) {
+            legacyRFiles.from(
+                    fileTree(dir: layout.projectDirectory.dir('../sources')) {
+                        include '**/R.java'
+                        exclude 'com/google/android/music/R.java'
+                    }
+            )
+        }
+        variant.sources.java.addGeneratedSourceDirectory(genRTask) { it.outputDir }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    coreLibraryDesugaring libs.desugar.jdk.libs
+
+    implementation libs.multidex
+    implementation libs.volley
+    implementation libs.jackson.core.v2
+    implementation libs.jackson.core.v1
+    implementation libs.disklrucache
+    implementation libs.okhttp2
+    implementation libs.okio
+    implementation libs.javax.inject
+
+    testImplementation libs.junit
+}

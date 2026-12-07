@@ -1,0 +1,38 @@
+# Pinned toolchain and Maven dependency versions for PlayPhoenix (Phase 01).
+# Provenance and license details are documented in docs/PHASE_01_GRADLE_PORT.md.
+
+[versions]
+agp = "8.2.2"
+compileSdk = "29"
+buildTools = "34.0.0"
+minSdk = "16"
+targetSdk = "28"
+desugarJdkLibs = "2.0.4"
+
+# Maven replacements for statically embedded open-source vendor packages in sources/
+multidex = "1.0.3"
+volley = "1.2.1"
+jacksonCore2 = "2.9.10"
+jacksonCore1 = "1.9.4"
+disklrucache = "2.0.2"
+okhttp2 = "2.7.2"
+okio = "1.6.0"
+javaxInject = "1"
+
+# JVM unit testing (replaces unused embedded junit/hamcrest classes in sources/)
+junit = "4.13.2"
+
+[libraries]
+desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
+multidex = { module = "com.android.support:multidex", version.ref = "multidex" }
+volley = { module = "com.android.volley:volley", version.ref = "volley" }
+jackson-core-v2 = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "jacksonCore2" }
+jackson-core-v1 = { module = "org.codehaus.jackson:jackson-core-asl", version.ref = "jacksonCore1" }
+disklrucache = { module = "com.jakewharton:disklrucache", version.ref = "disklrucache" }
+okhttp2 = { module = "com.squareup.okhttp:okhttp", version.ref = "okhttp2" }
+okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
+javax-inject = { module = "javax.inject:javax.inject", version.ref = "javaxInject" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

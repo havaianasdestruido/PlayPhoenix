@@ -1,0 +1,6 @@
+// Top-level build file for PlayPhoenix.
+// Module-specific Android configuration lives in app/build.gradle.
+// Toolchain and library versions are pinned in gradle/libs.versions.toml.
+plugins {
+    alias(libs.plugins.android.application) apply false
+}
