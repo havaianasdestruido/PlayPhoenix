@@ -116,6 +116,18 @@ abstract class SyncLegacyResourcesTask extends DefaultTask {
                     'UTF-8'
             )
         }
+
+        // 4. Replace raw enum literal `0x7fffffff` on layout_flmMargin* style items with
+        //    its declared enum name `undefined` (values/attrs.xml lines 1271-1291).
+        File baseStyles = new File(outRoot, 'values/styles.xml')
+        if (baseStyles.isFile()) {
+            String s = baseStyles.getText('UTF-8')
+            String updated = s.replaceAll('(<item name="layout_flmMargin[^"]*">)0x7fffffff(</item>)', '$1undefined$2')
+            if (updated == s) {
+                throw new IllegalStateException("Expected layout_flmMargin* 0x7fffffff pattern not found in ${baseStyles}")
+            }
+            baseStyles.setText(updated, 'UTF-8')
+        }
     }
 }
 
