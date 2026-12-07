@@ -68,33 +68,79 @@ jobs:
           set -o pipefail
           LOG="/tmp/gradle-build.log"
           if ! ./gradlew --no-daemon --console=plain :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "$LOG"; then
-            python3 - "$LOG" <<'PY'
+            mkdir -p /tmp/jc_test
+            SINGLE_OUT="$(javac -source 8 -target 8 -bootclasspath "$ANDROID_HOME/platforms/android-29/android.jar" -d /tmp/jc_test sources/androidx/mediarouter/media/MediaRouterJellybean.java 2>&1 || true)"
+            python3 - "$LOG" "$SINGLE_OUT" <<'PY'
           import collections, re, sys
           from pathlib import Path
           lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          single_out = sys.argv[2]
           def emit(level, msg):
               esc = msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
               print(f"::{level}::{esc[:3800]}")
-          tasks = [l for l in lines if l.startswith("> Task ")]
-          emit("notice", "Tasks tail:\n" + "\n".join(tasks[-25:]))
-          errs = [l for l in lines if "error:" in l or "FAILURE:" in l or "What went wrong:" in l or l.startswith("> ") or l.startswith("e: ")]
-          # Extract tail around FAILURE
-          tail = "\n".join(lines[-80:])
-          emit("error", "Log tail:\n" + tail)
-          java_errs = [l for l in lines if re.search(r'\.java:\d+: error:', l)]
-          if java_errs:
-              cats = collections.Counter(l.split("error:", 1)[1].strip().split(":")[0] for l in java_errs)
-              files = collections.Counter(l.split(".java:", 1)[0].split("/sources/")[-1].split("/app/")[-1] + ".java" for l in java_errs)
+          err_pat = re.compile(r'^(/.+?\.java):(\d+): error: (.+)$')
+          blocks = []
+          i = 0
+          while i < len(lines):
+              m = err_pat.match(lines[i])
+              if m:
+                  blk = [lines[i]]
+                  j = i + 1
+                  while j < len(lines) and not err_pat.match(lines[j]) and not lines[j].startswith("> Task ") and not re.match(r'^/.+?\.java:\d+: warning:', lines[j]) and not re.fullmatch(r'\d+ (errors?|warnings?)', lines[j].strip()) and len(blk) < 8:
+                      blk.append(lines[j])
+                      j += 1
+                  blocks.append((m.group(1), int(m.group(2)), m.group(3), blk))
+                  i = j
+              else:
+                  i += 1
+          if blocks:
+              cats = collections.Counter()
+              syms = collections.Counter()
+              incompat = collections.Counter()
+              pkgs = collections.Counter()
+              files = collections.Counter()
+              anon = []
+              for path, ln, msg, blk in blocks:
+                  rel = path.split("/sources/")[-1] if "/sources/" in path else path.split("/PlayPhoenix/")[-1]
+                  files[rel] += 1
+                  parts = rel.split("/")
+                  pkgs["/".join(parts[:4]) if len(parts) >= 4 else "/".join(parts[:-1])] += 1
+                  cats[msg.split(":")[0]] += 1
+                  if msg == "cannot find symbol":
+                      sym = next((b.strip() for b in blk if b.strip().startswith("symbol:")), "symbol: ?")
+                      loc = next((b.strip() for b in blk if b.strip().startswith("location:")), "")
+                      syms[sym] += 1
+                  elif msg.startswith("incompatible types"):
+                      incompat[msg] += 1
+                  elif "anonymous class implements interface" in msg and len(anon) < 20:
+                      anon.append(f"{rel}:{ln}: {blk[1].strip() if len(blk)>1 else ''}")
               total_line = next((l for l in reversed(lines) if re.fullmatch(r'\d+ errors?', l.strip())), "")
-              summary = f"Logged javac errors: {len(java_errs)} ({total_line}) across {len(files)} files\nTop categories:\n"
-              for k, v in cats.most_common(20):
-                  summary += f"  {v:4d}  {k}\n"
-              emit("error", summary)
-              emit("notice", "Top 25 error files:\n" + "\n".join(f"  {v:4d}  {k}" for k, v in files.most_common(25)))
-              emit("notice", "First 25 errors:\n" + "\n".join(e.replace("/home/runner/work/PlayPhoenix/PlayPhoenix/", "") for e in java_errs[:25]))
-              emit("notice", "Next 25 errors:\n" + "\n".join(e.replace("/home/runner/work/PlayPhoenix/PlayPhoenix/", "") for e in java_errs[25:50]))
-          elif errs:
-              emit("error", "Matched errors:\n" + "\n".join(errs[:40]))
+              emit("error", f"javac: {len(blocks)} errors ({total_line}) across {len(files)} files\nMediaRouterJellybean alone: {single_out or 'PASS'}\nTop 25 categories:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in cats.most_common(25)))
+              emit("notice", "Errors by package prefix (top 30):\n" + "\n".join(f"  {v:5d}  {k}" for k, v in pkgs.most_common(30)))
+              emit("notice", "Top 40 missing symbols:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in syms.most_common(40)))
+              emit("notice", "Top 25 incompatible types:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in incompat.most_common(25)))
+              samples = []
+              for target in ("NetworkMetric.java", "MediaRouterJellybean.java", "UnsafeUtil.java", "MusicUrl.java", "Store.java", "AbstractFuture.java", "Rpc.java"):
+                  hits = [b for b in blocks if b[0].endswith("/" + target)][:2]
+                  for p, ln, msg, blk in hits:
+                      samples.append("\n".join(x.replace("/home/runner/work/PlayPhoenix/PlayPhoenix/", "") for x in blk[:5]))
+              emit("notice", "Sample error blocks:\n" + "\n---\n".join(samples))
+              # Sample non-Object cannot find symbol
+              non_obj = []
+              seen = set()
+              for p, ln, msg, blk in blocks:
+                  if msg == "cannot find symbol":
+                      sym = next((b.strip() for b in blk if b.strip().startswith("symbol:")), "")
+                      if sym != "symbol:   class Object" and sym not in seen:
+                          seen.add(sym)
+                          rel = p.split("/sources/")[-1]
+                          non_obj.append(f"{rel}:{ln} -> {sym} | {next((b.strip() for b in blk if b.strip().startswith('location:')), '')}")
+                          if len(non_obj) >= 35:
+                              break
+              emit("notice", "Sample distinct non-Object missing symbols:\n" + "\n".join(non_obj))
+              emit("notice", "Sample anonymous-class-with-args:\n" + "\n".join(anon))
+          else:
+              emit("error", "Log tail:\n" + "\n".join(lines[-80:]))
           PY
             exit 1
           fi

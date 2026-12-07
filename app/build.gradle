@@ -328,7 +328,7 @@ afterEvaluate {
     }.configureEach {
         dependsOn(compilePlatformStubs)
         options.encoding = "UTF-8"
-        options.compilerArgs += ["-Xmaxerrs", "10000"]
+        options.compilerArgs += ["-Xmaxerrs", "50000"]
     }
 }
 
