@@ -120,7 +120,7 @@ public abstract class MediaListFragment extends BaseListFragment implements Load
     }
 
     private void initializeListView() {
-        FragmentActivity activity = getActivity();
+        FragmentActivity activity = (FragmentActivity) getActivity();
         if (this.mAsync) {
             MediaListCursorAdapter newAsyncCursorAdapter = newAsyncCursorAdapter(this.mMediaList.getCursor(activity, this.mProjection));
             this.mAdapter = newAsyncCursorAdapter;

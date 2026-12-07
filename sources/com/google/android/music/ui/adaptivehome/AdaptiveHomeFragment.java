@@ -99,7 +99,7 @@ public class AdaptiveHomeFragment extends BaseFragment {
         @Override // android.content.SharedPreferences.OnSharedPreferenceChangeListener
         public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
             if ("DisplayOptions".equals(key)) {
-                FragmentActivity activity = AdaptiveHomeFragment.this.getActivity();
+                FragmentActivity activity = (FragmentActivity) AdaptiveHomeFragment.this.getActivity();
                 if (!MusicUtils.isContextValid(activity)) {
                     return;
                 }

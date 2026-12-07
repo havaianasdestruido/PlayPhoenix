@@ -109,8 +109,9 @@ public class HelpFeedbackUtil {
                     throw th;
                 }
             } catch (FileNotFoundException e3) {
+                e = e3;
             } catch (IOException e4) {
-                e3 = e4;
+                e = e4;
             }
         } catch (Throwable th2) {
             th = th2;

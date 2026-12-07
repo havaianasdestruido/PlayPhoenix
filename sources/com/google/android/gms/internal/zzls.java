@@ -271,12 +271,10 @@ public class zzls implements Callable<zzow> {
             zzpf.w("Exception occurred while waiting for video to load", e2);
             return null;
         } catch (ExecutionException e3) {
-            e2 = e3;
-            zzpf.w("Exception occurred while waiting for video to load", e2);
+            zzpf.w("Exception occurred while waiting for video to load", e3);
             return null;
         } catch (TimeoutException e4) {
-            e2 = e4;
-            zzpf.w("Exception occurred while waiting for video to load", e2);
+            zzpf.w("Exception occurred while waiting for video to load", e4);
             return null;
         }
     }

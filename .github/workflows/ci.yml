@@ -109,16 +109,52 @@ jobs:
                    '\n'.join(f'{c:5d}  {k}' for k, c in cats.most_common(45)))
               emit('error', 'Top 45 cannot-find-symbol targets',
                    '\n'.join(f'{c:5d}  {k}' for k, c in syms.most_common(45)))
-              seen_msgs = []
-              for msg, _ in cats.most_common(25):
+              # Pack ALL errors compactly across notice (10) + warning (8) + error (4) annotations
+              compact = []
+              for i in err_idxs:
+                  l = lines[i]
+                  f_part, rest = (l.split(': error:', 1) + [''])[:2]
+                  if '/sources/' in f_part:
+                      f_part = f_part.split('/sources/', 1)[1]
+                  elif '/syncDebugImaSdkSources/' in f_part:
+                      f_part = 'IMA/' + f_part.split('/syncDebugImaSdkSources/com/google/ads/interactivemedia/v3/', 1)[-1]
+                  f_part = (f_part
+                      .replace('com/google/android/music/', 'M/')
+                      .replace('com/google/android/gms/internal/', 'GI/')
+                      .replace('com/google/android/gms/', 'G/')
+                      .replace('com/google/android/', 'CGA/')
+                      .replace('android/support/v4/', 'S4/')
+                      .replace('android/support/v7/', 'S7/')
+                      .replace('androidx/', 'X/'))
+                  msg = rest.strip()
                   if msg == 'cannot find symbol':
-                      continue
-                  hit = next((i for i in err_idxs if re.sub(r'^.*?: error:\s*', '', lines[i]) == msg), None)
-                  if hit is not None:
-                      short = lines[hit].split('/PlayPhoenix/', 1)[-1]
-                      seen_msgs.append(short + '\n' + '\n'.join(lines[hit+1:hit+4]))
-              emit('error', 'Samples of top error categories (1-12)', '\n---\n'.join(seen_msgs[:12]))
-              emit('error', 'Samples of top error categories (13-24)', '\n---\n'.join(seen_msgs[12:24]))
+                      sym = next((lines[j].strip().replace('symbol:', '').strip() for j in range(i+1, min(i+5, len(lines))) if lines[j].strip().startswith('symbol:')), '')
+                      msg = 'NFS:' + re.sub(r'\s+', ' ', sym)
+                  else:
+                      msg = (msg
+                          .replace('incompatible types: ', 'IT:')
+                          .replace(' cannot be converted to ', '->')
+                          .replace('anonymous class implements interface; cannot have arguments', 'ANON_IFACE')
+                          .replace('method does not override or implement a method from a supertype', 'BAD_OVR')
+                          .replace('not an enclosing class: ', 'NO_ENC:'))
+                  compact.append(f'{f_part}|{msg}')
+              # Split compact lines into chunks whose URL-encoded length <= 3800
+              chunks, cur, cur_len = [], [], 0
+              for cl in compact:
+                  el = len(cl.replace('%', '%25')) + 3
+                  if cur and cur_len + el > 3750:
+                      chunks.append('\n'.join(cur))
+                      cur, cur_len = [cl], el
+                  else:
+                      cur.append(cl)
+                      cur_len += el
+              if cur:
+                  chunks.append('\n'.join(cur))
+              slots = [('notice', f'E{k+1}/{len(chunks)}') for k in range(10)] + \
+                      [('warning', f'E{k+11}/{len(chunks)}') for k in range(8)] + \
+                      [('error', f'E{k+19}/{len(chunks)}') for k in range(4)]
+              for (lvl, ttl), ch in zip(slots, chunks):
+                  emit(lvl, ttl, ch)
           else:
               emit('error', 'Log tail', '\n'.join(lines[-80:]))
           PY

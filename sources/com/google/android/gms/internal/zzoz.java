@@ -155,7 +155,7 @@ public class zzoz implements zzdg.zzb, zzph.zzb {
                 bundle2.putBundle(str2, this.zzWp.get(str2).toBundle());
             }
             bundle.putBundle("slots", bundle2);
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+            ArrayList<Parcelable> arrayList = new ArrayList<>();
             Iterator<zzox> it = this.zzWo.iterator();
             while (it.hasNext()) {
                 arrayList.add(it.next().toBundle());

@@ -69,8 +69,9 @@ public abstract class UpstreamSender implements Callable<UpstreamSender.Upstream
                         Log.v(str2, sb2.toString());
                     }
                 } catch (InterruptedException e2) {
+                    e = e2;
                 } catch (RuntimeException e3) {
-                    e2 = e3;
+                    e = e3;
                 } catch (Throwable th) {
                     th = th;
                 }
@@ -88,18 +89,16 @@ public abstract class UpstreamSender implements Callable<UpstreamSender.Upstream
         } catch (InterruptedException e4) {
             throw new SoftSyncException("Upstream sender thread interrupted.  Bailing. ", e4);
         } catch (RuntimeException e5) {
-            e4 = e5;
-            String valueOf = String.valueOf(e4.getLocalizedMessage());
+            String valueOf = String.valueOf(e5.getLocalizedMessage());
             String concat = valueOf.length() != 0 ? "Upstream sender thread threw an unknown error.  Bailing. ".concat(valueOf) : new String("Upstream sender thread threw an unknown error.  Bailing. ");
-            Log.wtf(this.mTag, concat, e4);
-            throw new HardSyncException(concat, e4);
+            Log.wtf(this.mTag, concat, e5);
+            throw new HardSyncException(concat, e5);
         } catch (Throwable th3) {
-            th = th3;
             z = false;
             if (z) {
                 this.mQueue.kill();
             }
-            throw th;
+            throw th3;
         }
     }
 }

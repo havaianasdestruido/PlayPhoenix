@@ -386,7 +386,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
         public void sendAccessibilityEvent(View host, int eventType) {
             if (eventType == 32768 || eventType == 128 || eventType == 8) {
                 long progress = (NowPlayingControllerFragment.this.mDuration * NowPlayingControllerFragment.this.mProgress.getProgress()) / NowPlayingControllerFragment.this.mProgress.getMax();
-                FragmentActivity activity = NowPlayingControllerFragment.this.getActivity();
+                FragmentActivity activity = (FragmentActivity) NowPlayingControllerFragment.this.getActivity();
                 if (activity == null) {
                     return;
                 }

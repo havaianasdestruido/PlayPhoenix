@@ -25,7 +25,7 @@ public class AddToPlaylistFragment extends PlaylistDialogFragment implements Loa
     final PlaylistDialogFragment.NewPlaylistClickListener mNewPlaylistListener = new PlaylistDialogFragment.NewPlaylistClickListener() { // from class: com.google.android.music.ui.dialogs.AddToPlaylistFragment.1
         @Override // com.google.android.music.ui.dialogs.PlaylistDialogFragment.NewPlaylistClickListener
         public void onNewPlaylistClicked() {
-            FragmentActivity activity = AddToPlaylistFragment.this.getActivity();
+            FragmentActivity activity = (FragmentActivity) AddToPlaylistFragment.this.getActivity();
             ModifyPlaylistFragment newPlaylistDialog = ModifyPlaylistFragment.newPlaylistDialog(AddToPlaylistFragment.this.mSongsToAdd, !UIStateManager.getInstance(activity).getPrefs().hasStreamingAccount());
             newPlaylistDialog.show(activity.getSupportFragmentManager(), "ModifyPlaylistFragment");
             FragmentUtils.copyTargetFragment(AddToPlaylistFragment.this, newPlaylistDialog);

@@ -158,7 +158,7 @@ public final class b {
         }
         if (!cls.isInterface()) {
             while (cls != Object.class) {
-                Class<? super Object> superclass = cls.getSuperclass();
+                Class<?> superclass = cls.getSuperclass();
                 if (superclass == cls2) {
                     return cls.getGenericSuperclass();
                 }

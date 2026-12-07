@@ -95,6 +95,11 @@ public class ResultReceiver implements Parcelable {
         }
     }
 
+    protected ResultReceiver() {
+        this.mLocal = false;
+        this.mHandler = null;
+    }
+
     ResultReceiver(Parcel parcel) {
         this.mReceiver = IResultReceiver.Stub.asInterface(parcel.readStrongBinder());
     }

@@ -643,8 +643,7 @@ public abstract class zzf<T extends IInterface> {
         } catch (SecurityException e3) {
             throw e3;
         } catch (RuntimeException e4) {
-            e2 = e4;
-            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e2);
+            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e4);
             zza(8, (IBinder) null, (Bundle) null, this.zzaRw.get());
         }
     }

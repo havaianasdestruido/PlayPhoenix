@@ -190,7 +190,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
             zzwxVar.zzaGE = str;
             synchronized (zzwx.zzaGR) {
                 if (zzwxVar.zzaGP != null) {
-                    zzwxVar.zzaGP.setResult(new zza(new Status(0), applicationMetadata, str, str2, z));
+                    zzwxVar.zzaGP.setResult(new zzwx.zza(new Status(0), applicationMetadata, str, str2, z));
                     zzwxVar.zzaGP = null;
                 }
             }
@@ -265,7 +265,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
             }
             synchronized (zzwx.zzaGR) {
                 if (zzwxVar.zzaGP != null) {
-                    zzwxVar.zzaGP.setResult(new zza(new Status(i)));
+                    zzwxVar.zzaGP.setResult(new zzwx.zza(new Status(i)));
                     zzwxVar.zzaGP = null;
                 }
             }
@@ -394,7 +394,7 @@ public class zzwx extends com.google.android.gms.common.internal.zzl<zzxd> {
     private void zzb(zzyr.zzb<Cast.ApplicationConnectionResult> zzbVar) {
         synchronized (zzaGR) {
             if (this.zzaGP != null) {
-                this.zzaGP.setResult(new zza(new Status(2002)));
+                this.zzaGP.setResult(new zzwx.zza(new Status(2002)));
             }
             this.zzaGP = zzbVar;
         }

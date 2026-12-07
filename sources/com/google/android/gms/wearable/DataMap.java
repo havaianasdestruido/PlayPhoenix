@@ -114,7 +114,7 @@ public class DataMap {
                             if (zzl != 4) {
                                 return;
                             }
-                            ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>();
+                            ArrayList<Parcelable> arrayList2 = new ArrayList<>();
                             Iterator<String> it = arrayList.iterator();
                             while (it.hasNext()) {
                                 arrayList2.add(((DataMap) it.next()).toBundle());

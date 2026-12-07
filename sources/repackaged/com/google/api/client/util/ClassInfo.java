@@ -163,7 +163,7 @@ public final class ClassInfo {
         Field[] declaredFields;
         IdentityHashMap<String, FieldInfo> identityHashMap;
         this.clazz = clazz;
-        Class<? super Object> superclass = clazz.getSuperclass();
+        Class<?> superclass = clazz.getSuperclass();
         IdentityHashMap<String, FieldInfo> identityHashMap2 = new IdentityHashMap<>();
         if (superclass != null && (identityHashMap = of(superclass).keyNameToFieldInfoMap) != null) {
             identityHashMap2.putAll(identityHashMap);

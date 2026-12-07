@@ -40,7 +40,7 @@ public abstract class zzcgg {
         return bArr;
     }
 
-    protected int computeSerializedSize() {
+    public int computeSerializedSize() {
         return 0;
     }
 

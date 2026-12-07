@@ -55,7 +55,7 @@ public class Data {
         T t = (T) NULL_CACHE.get(cls);
         if (t == null) {
             synchronized (NULL_CACHE) {
-                t = NULL_CACHE.get(cls);
+                t = (T) NULL_CACHE.get(cls);
                 if (t == null) {
                     int i = 0;
                     if (cls.isArray()) {

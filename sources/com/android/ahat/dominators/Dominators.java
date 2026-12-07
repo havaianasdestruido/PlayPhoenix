@@ -161,7 +161,7 @@ public class Dominators<Node> {
         long j2 = 1;
         long j3 = 1;
         while (!arrayDeque2.isEmpty()) {
-            Link link = (Link) arrayDeque2.pop();
+            Link<Node> link = (Link<Node>) arrayDeque2.pop();
             if (link.dst == null) {
                 link.srcS.maxReachableId = j3 - j2;
                 this.progress.advance();

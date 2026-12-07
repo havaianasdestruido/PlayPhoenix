@@ -77,7 +77,7 @@ public class PodcastEpisodeDetailsFragment extends DialogFragment implements Vie
     }
 
     private void loadEpisode(final String episodeId) {
-        final FragmentActivity activity = getActivity();
+        final FragmentActivity activity = (FragmentActivity) getActivity();
         MusicUtils.runAsyncWithCallback(new AsyncRunner() { // from class: com.google.android.music.ui.dialogs.PodcastEpisodeDetailsFragment.1
             private Cursor mCursor = null;
 

@@ -51,7 +51,7 @@ public final class MediaRouteProviderDescriptor {
         List<MediaRouteDescriptor> list = this.mRoutes;
         if (list != null && !list.isEmpty()) {
             int size = this.mRoutes.size();
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>(size);
+            ArrayList<Parcelable> arrayList = new ArrayList<>(size);
             for (int i = 0; i < size; i++) {
                 arrayList.add(this.mRoutes.get(i).asBundle());
             }

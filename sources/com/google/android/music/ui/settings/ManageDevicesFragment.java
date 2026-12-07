@@ -331,7 +331,7 @@ public class ManageDevicesFragment extends BaseListFragment {
         @Override // android.view.View.OnClickListener
         public void onClick(View v) {
             String string;
-            FragmentActivity activity = ManageDevicesFragment.this.getActivity();
+            FragmentActivity activity = (FragmentActivity) ManageDevicesFragment.this.getActivity();
             DeviceInfoViewHolder deviceInfoViewHolder = (DeviceInfoViewHolder) v.getTag();
             final String str = deviceInfoViewHolder.mDeviceId;
             final String str2 = deviceInfoViewHolder.mDisplayName;

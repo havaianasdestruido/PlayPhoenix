@@ -540,8 +540,9 @@ public class MusicApiClientImpl implements MusicApiClient {
                     throw th;
                 }
             } catch (InvalidDataException e3) {
+                e = e3;
             } catch (ConflictException e4) {
-                e3 = e4;
+                e = e4;
             }
         } catch (Throwable th2) {
             th = th2;

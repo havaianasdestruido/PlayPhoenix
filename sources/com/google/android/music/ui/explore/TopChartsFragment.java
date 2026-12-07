@@ -345,7 +345,7 @@ public class TopChartsFragment extends ToolbarFilterRecyclerFragment<GenreEntry>
         private TopChartsTracksAdapter(TopChartsFragment fragment) {
             super(fragment.getActivity());
             this.mFragment = fragment;
-            FragmentActivity activity = fragment.getActivity();
+            FragmentActivity activity = (FragmentActivity) fragment.getActivity();
             this.mActivity = activity;
             this.mResources = activity.getResources();
             this.mContextMenuDelegate = new DocumentMenuHandler.DocumentContextMenuDelegate(fragment);

@@ -224,8 +224,9 @@ public class ExploreContentProviderHelper {
                 Log.w("MusicExploreCPHelper", "Incomplete data");
                 return null;
             } catch (IOException e3) {
+                e = e3;
             } catch (InterruptedException e4) {
-                e3 = e4;
+                e = e4;
             }
         }
         return musicGenresResponse;

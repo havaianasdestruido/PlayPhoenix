@@ -131,7 +131,7 @@ public abstract class MediaListGridFragment extends GridFragment implements Load
     }
 
     private void initializeGridView() {
-        FragmentActivity activity = getActivity();
+        FragmentActivity activity = (FragmentActivity) getActivity();
         if (this.mAsync) {
             MediaListCursorAdapter newAsyncCursorAdapter = newAsyncCursorAdapter(this.mMediaList.getCursor(activity, this.mProjection));
             this.mAdapter = newAsyncCursorAdapter;

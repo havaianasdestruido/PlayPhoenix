@@ -623,68 +623,44 @@ public class RemoteDeviceManager implements Handler.Callback, SsdpListener {
             Log.v("DIAL:RemoteDeviceMgr", valueOf.length() != 0 ? "Getting device description from ".concat(valueOf) : new String("Getting device description from "));
         }
         HttpClient newHttpClient = newHttpClient(context);
-        HttpResponse httpResponse3 = null;
+        HttpUriRequest httpGet = null;
+        HttpResponse execute = null;
         try {
-            httpResponse = new HttpGet(new URI(firstHeaderValue));
-            try {
-                HttpResponse execute = newHttpClient.execute(httpResponse);
-                if (execute == null) {
-                    String valueOf2 = String.valueOf(firstHeaderValue);
-                    Log.e("DIAL:RemoteDeviceMgr", valueOf2.length() != 0 ? "Error getting device description from ".concat(valueOf2) : new String("Error getting device description from "));
-                    releaseResponse(httpResponse, execute);
-                    return false;
-                }
-                if (LOGV) {
-                    String valueOf3 = String.valueOf(firstHeaderValue);
-                    Log.v("DIAL:RemoteDeviceMgr", valueOf3.length() != 0 ? "Got device description response from ".concat(valueOf3) : new String("Got device description response from "));
-                }
-                StatusLine statusLine = execute.getStatusLine();
-                if (statusLine == null) {
-                    String valueOf4 = String.valueOf(firstHeaderValue);
-                    Log.e("DIAL:RemoteDeviceMgr", valueOf4.length() != 0 ? "Invalid status line in device description HTTP response from ".concat(valueOf4) : new String("Invalid status line in device description HTTP response from "));
-                    releaseResponse(httpResponse, execute);
-                    return false;
-                }
-                int statusCode = statusLine.getStatusCode();
-                if (statusCode == 200) {
-                    setRemoteDeviceInfoFromHttpResponse(usn, message, execute, deviceBuilder);
-                    releaseResponse(httpResponse, execute);
-                    return true;
-                }
-                StringBuilder sb = new StringBuilder(String.valueOf(firstHeaderValue).length() + 63);
-                sb.append("Device description HTTP request failed for ");
-                sb.append(firstHeaderValue);
-                sb.append(" Status: ");
-                sb.append(statusCode);
-                Log.e("DIAL:RemoteDeviceMgr", sb.toString());
-                releaseResponse(httpResponse, execute);
+            httpGet = new HttpGet(new URI(firstHeaderValue));
+            execute = newHttpClient.execute(httpGet);
+            if (execute == null) {
+                String valueOf2 = String.valueOf(firstHeaderValue);
+                Log.e("DIAL:RemoteDeviceMgr", valueOf2.length() != 0 ? "Error getting device description from ".concat(valueOf2) : new String("Error getting device description from "));
                 return false;
-            } catch (Exception e) {
-                e = e;
-                httpResponse2 = null;
-                httpResponse3 = httpResponse;
-                try {
-                    String valueOf5 = String.valueOf(firstHeaderValue);
-                    Log.e("DIAL:RemoteDeviceMgr", valueOf5.length() != 0 ? "Fatal error while getting device description from ".concat(valueOf5) : new String("Fatal error while getting device description from "), e);
-                    releaseResponse(httpResponse3, httpResponse2);
-                    return false;
-                } catch (Throwable th) {
-                    th = th;
-                    httpResponse = httpResponse3;
-                    httpResponse3 = httpResponse2;
-                    releaseResponse(httpResponse, httpResponse3);
-                    throw th;
-                }
-            } catch (Throwable th) {
-                releaseResponse(httpResponse, httpResponse3);
-                throw th;
             }
-        } catch (Exception e2) {
-            e = e2;
-            httpResponse2 = null;
-        } catch (Throwable th3) {
-            th = th3;
-            httpResponse = null;
+            if (LOGV) {
+                String valueOf3 = String.valueOf(firstHeaderValue);
+                Log.v("DIAL:RemoteDeviceMgr", valueOf3.length() != 0 ? "Got device description response from ".concat(valueOf3) : new String("Got device description response from "));
+            }
+            StatusLine statusLine = execute.getStatusLine();
+            if (statusLine == null) {
+                String valueOf4 = String.valueOf(firstHeaderValue);
+                Log.e("DIAL:RemoteDeviceMgr", valueOf4.length() != 0 ? "Invalid status line in device description HTTP response from ".concat(valueOf4) : new String("Invalid status line in device description HTTP response from "));
+                return false;
+            }
+            int statusCode = statusLine.getStatusCode();
+            if (statusCode == 200) {
+                setRemoteDeviceInfoFromHttpResponse(usn, message, execute, deviceBuilder);
+                return true;
+            }
+            StringBuilder sb = new StringBuilder(String.valueOf(firstHeaderValue).length() + 63);
+            sb.append("Device description HTTP request failed for ");
+            sb.append(firstHeaderValue);
+            sb.append(" Status: ");
+            sb.append(statusCode);
+            Log.e("DIAL:RemoteDeviceMgr", sb.toString());
+            return false;
+        } catch (Exception e) {
+            String valueOf5 = String.valueOf(firstHeaderValue);
+            Log.e("DIAL:RemoteDeviceMgr", valueOf5.length() != 0 ? "Fatal error while getting device description from ".concat(valueOf5) : new String("Fatal error while getting device description from "), e);
+            return false;
+        } finally {
+            releaseResponse(httpGet, execute);
         }
     }
 

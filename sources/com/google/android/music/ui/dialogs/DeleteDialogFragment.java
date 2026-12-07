@@ -146,7 +146,7 @@ public class DeleteDialogFragment extends DialogFragment {
 
     @Override // android.support.v4.app.DialogFragment
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        final FragmentActivity activity = getActivity();
+        final FragmentActivity activity = (FragmentActivity) getActivity();
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
         builder.setTitle(this.mDialogTitle);
         builder.setMessage(this.mMessage);

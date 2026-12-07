@@ -82,7 +82,7 @@ public class zzox {
             bundle.putLong("tload", this.zzWa);
             bundle.putLong("pcc", this.zzWb);
             bundle.putLong("tfetch", this.zzVY);
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+            ArrayList<Parcelable> arrayList = new ArrayList<>();
             Iterator<zza> it = this.zzVV.iterator();
             while (it.hasNext()) {
                 arrayList.add(it.next().toBundle());

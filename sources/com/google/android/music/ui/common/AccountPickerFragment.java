@@ -266,7 +266,7 @@ public class AccountPickerFragment extends Fragment implements AccountSwitchWarn
 
     /* JADX INFO: Access modifiers changed from: private */
     public void addAccountClick() {
-        FragmentActivity activity = getActivity();
+        FragmentActivity activity = (FragmentActivity) getActivity();
         Bundle bundle = new Bundle();
         bundle.putBoolean("allowSkip", true);
         AccountManager.get(activity).addAccount("com.google", "sj", null, bundle, activity, new AccountManagerCallback<Bundle>() { // from class: com.google.android.music.ui.common.AccountPickerFragment.5

@@ -141,9 +141,8 @@ public final class ExoPlayerImplInternal implements Handler.Callback {
             stopInternal();
             return true;
         } catch (RuntimeException e3) {
-            e2 = e3;
-            Log.e("ExoPlayerImplInternal", "Internal runtime error.", e2);
-            this.eventHandler.obtainMessage(4, new ExoPlaybackException(e2, true)).sendToTarget();
+            Log.e("ExoPlayerImplInternal", "Internal runtime error.", e3);
+            this.eventHandler.obtainMessage(4, new ExoPlaybackException(e3, true)).sendToTarget();
             stopInternal();
             return true;
         }

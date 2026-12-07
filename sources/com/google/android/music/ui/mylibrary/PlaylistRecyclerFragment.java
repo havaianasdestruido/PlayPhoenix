@@ -55,7 +55,7 @@ public class PlaylistRecyclerFragment extends MediaListRecyclerFragment {
             createEmptyScreen.configureButtonView(R.string.empty_screen_create_playlist_button, new View.OnClickListener() { // from class: com.google.android.music.ui.mylibrary.PlaylistRecyclerFragment.1
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    FragmentActivity activity = PlaylistRecyclerFragment.this.getActivity();
+                    FragmentActivity activity = (FragmentActivity) PlaylistRecyclerFragment.this.getActivity();
                     ModifyPlaylistFragment.newPlaylistDialog(null, !UIStateManager.getInstance(activity).getPrefs().hasStreamingAccount()).show(activity.getSupportFragmentManager(), "ModifyPlaylistFragment");
                 }
             });

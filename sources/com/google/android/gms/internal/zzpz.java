@@ -95,7 +95,7 @@ public class zzpz {
             /* JADX WARN: Type inference failed for: r0v0, types: [com.google.android.gms.internal.zzpz$1$1] */
             @Override // com.google.android.gms.internal.zzpz.zza
             public void zzt(final String str3) {
-                new Thread(this) { // from class: com.google.android.gms.internal.zzpz.1.1
+                new Thread() { // from class: com.google.android.gms.internal.zzpz.1.1
                     @Override // java.lang.Thread, java.lang.Runnable
                     public void run() {
                         new zzqb().zzt(str3);

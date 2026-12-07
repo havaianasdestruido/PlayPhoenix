@@ -16,7 +16,7 @@ public interface zzcfc {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             int i = this.type;
             if (i != 0) {
@@ -101,7 +101,7 @@ public interface zzcfc {
             }
 
             @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-            protected int computeSerializedSize() {
+            public int computeSerializedSize() {
                 int computeSerializedSize = super.computeSerializedSize();
                 String str = this.packageName;
                 if (str != null && !str.equals("")) {
@@ -212,7 +212,7 @@ public interface zzcfc {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             long j = this.EI;
             if (j != 0) {
@@ -463,7 +463,7 @@ public interface zzcfc {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             int i = this.type;
             if (i != 0) {
@@ -546,7 +546,7 @@ public interface zzcfc {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int[] iArr;
             int computeSerializedSize = super.computeSerializedSize();
             int i = this.type;
@@ -875,7 +875,7 @@ public interface zzcfc {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             int i = this.type;
             if (i != 0) {

@@ -215,8 +215,7 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return null;
                 } catch (InterruptedException e4) {
-                    e3 = e4;
-                    Log.w("MusicCast", "Unable to fetch cast token from server!", e3);
+                    Log.w("MusicCast", "Unable to fetch cast token from server!", e4);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return null;
                 }

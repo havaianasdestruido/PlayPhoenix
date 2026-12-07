@@ -555,7 +555,7 @@ public abstract class MediaRouteProviderService extends Service {
                 return;
             }
             int keyAt = this.mControllers.keyAt(indexOfValue);
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+            ArrayList<Parcelable> arrayList = new ArrayList<>();
             for (MediaRouteProvider.DynamicGroupRouteController.DynamicRouteDescriptor dynamicRouteDescriptor : collection) {
                 arrayList.add(dynamicRouteDescriptor.toBundle());
             }

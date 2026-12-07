@@ -41,7 +41,7 @@ public class CreatePlaylistShortcutDialogFragment extends PlaylistDialogFragment
     @Override // android.support.v4.app.DialogFragment, android.content.DialogInterface.OnDismissListener
     public void onDismiss(DialogInterface dialog) {
         super.onDismiss(dialog);
-        FragmentActivity activity = getActivity();
+        FragmentActivity activity = (FragmentActivity) getActivity();
         if (activity != null) {
             activity.finish();
         }

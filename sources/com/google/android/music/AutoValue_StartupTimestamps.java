@@ -164,73 +164,73 @@ final class AutoValue_StartupTimestamps extends StartupTimestamps {
         private Integer startupType;
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder startupType(int startupType) {
+        public StartupTimestamps.Builder startupType(int startupType) {
             this.startupType = Integer.valueOf(startupType);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder musicApplicationOnCreateBeginTime(long musicApplicationOnCreateBeginTime) {
+        public StartupTimestamps.Builder musicApplicationOnCreateBeginTime(long musicApplicationOnCreateBeginTime) {
             this.musicApplicationOnCreateBeginTime = Long.valueOf(musicApplicationOnCreateBeginTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder musicApplicationOnCreateEndTime(long musicApplicationOnCreateEndTime) {
+        public StartupTimestamps.Builder musicApplicationOnCreateEndTime(long musicApplicationOnCreateEndTime) {
             this.musicApplicationOnCreateEndTime = Long.valueOf(musicApplicationOnCreateEndTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder homeActivityOnCreateBeginTime(long homeActivityOnCreateBeginTime) {
+        public StartupTimestamps.Builder homeActivityOnCreateBeginTime(long homeActivityOnCreateBeginTime) {
             this.homeActivityOnCreateBeginTime = Long.valueOf(homeActivityOnCreateBeginTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder homeActivityOnResumeEndTime(long homeActivityOnResumeEndTime) {
+        public StartupTimestamps.Builder homeActivityOnResumeEndTime(long homeActivityOnResumeEndTime) {
             this.homeActivityOnResumeEndTime = Long.valueOf(homeActivityOnResumeEndTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder materialMainstageOnCreateViewBeginTime(long materialMainstageOnCreateViewBeginTime) {
+        public StartupTimestamps.Builder materialMainstageOnCreateViewBeginTime(long materialMainstageOnCreateViewBeginTime) {
             this.materialMainstageOnCreateViewBeginTime = Long.valueOf(materialMainstageOnCreateViewBeginTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder materialMainstageOnResumeEndTime(long materialMainstageOnResumeEndTime) {
+        public StartupTimestamps.Builder materialMainstageOnResumeEndTime(long materialMainstageOnResumeEndTime) {
             this.materialMainstageOnResumeEndTime = Long.valueOf(materialMainstageOnResumeEndTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder materialMainstageSituationsRenderedTime(long materialMainstageSituationsRenderedTime) {
+        public StartupTimestamps.Builder materialMainstageSituationsRenderedTime(long materialMainstageSituationsRenderedTime) {
             this.materialMainstageSituationsRenderedTime = Long.valueOf(materialMainstageSituationsRenderedTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder adaptiveHomeOnCreateViewBeginTime(long adaptiveHomeOnCreateViewBeginTime) {
+        public StartupTimestamps.Builder adaptiveHomeOnCreateViewBeginTime(long adaptiveHomeOnCreateViewBeginTime) {
             this.adaptiveHomeOnCreateViewBeginTime = Long.valueOf(adaptiveHomeOnCreateViewBeginTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder adaptiveHomeOnResumeEndTime(long adaptiveHomeOnResumeEndTime) {
+        public StartupTimestamps.Builder adaptiveHomeOnResumeEndTime(long adaptiveHomeOnResumeEndTime) {
             this.adaptiveHomeOnResumeEndTime = Long.valueOf(adaptiveHomeOnResumeEndTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps.Builder adaptiveHomeRenderedTime(long adaptiveHomeRenderedTime) {
+        public StartupTimestamps.Builder adaptiveHomeRenderedTime(long adaptiveHomeRenderedTime) {
             this.adaptiveHomeRenderedTime = Long.valueOf(adaptiveHomeRenderedTime);
             return this;
         }
 
         @Override // com.google.android.music.StartupTimestamps.Builder
-        StartupTimestamps build() {
+        public StartupTimestamps build() {
             String concat = this.startupType == null ? String.valueOf("").concat(" startupType") : "";
             if (this.musicApplicationOnCreateBeginTime == null) {
                 concat = String.valueOf(concat).concat(" musicApplicationOnCreateBeginTime");

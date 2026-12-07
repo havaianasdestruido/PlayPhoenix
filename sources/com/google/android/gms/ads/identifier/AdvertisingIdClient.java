@@ -178,7 +178,7 @@ public class AdvertisingIdClient {
             return;
         }
         final String uri = zza(info, z, th).toString();
-        new Thread(this) { // from class: com.google.android.gms.ads.identifier.AdvertisingIdClient.1
+        new Thread() { // from class: com.google.android.gms.ads.identifier.AdvertisingIdClient.1
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
                 new com.google.android.gms.ads.identifier.zza().zzt(uri);

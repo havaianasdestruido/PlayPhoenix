@@ -61,7 +61,7 @@ public class AddToPlaylistDialogActivity extends LifecycleLoggedFragmentActivity
         @Override // android.support.v4.app.Fragment
         public void onActivityResult(int requestCode, int result, Intent intent) {
             super.onActivityResult(requestCode, result, intent);
-            FragmentActivity activity = getActivity();
+            FragmentActivity activity = (FragmentActivity) getActivity();
             if (activity != null && requestCode == 362541) {
                 activity.finish();
             }

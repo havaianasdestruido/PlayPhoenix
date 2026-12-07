@@ -119,12 +119,10 @@ public final class zzmx extends zzmo.zza {
             zzpf.w("Exception caught while resolving future", e2);
             return null;
         } catch (ExecutionException e3) {
-            e2 = e3;
-            zzpf.w("Exception caught while resolving future", e2);
+            zzpf.w("Exception caught while resolving future", e3);
             return null;
         } catch (TimeoutException e4) {
-            e2 = e4;
-            zzpf.w("Exception caught while resolving future", e2);
+            zzpf.w("Exception caught while resolving future", e4);
             return null;
         }
     }
