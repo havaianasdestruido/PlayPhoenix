@@ -7,6 +7,7 @@ import android.os.Looper;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.auth.api.signin.internal.zzk;
 import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.internal.zzgx;
 import com.google.android.gms.common.api.Scope;
 
 /* loaded from: classes.dex */
@@ -30,7 +31,7 @@ public class zzd extends com.google.android.gms.common.internal.zzl<zzk> {
     @Override // com.google.android.gms.common.internal.zzf
     /* renamed from: zzaZ */
     public zzk zzh(IBinder iBinder) {
-        return zzk.zza.zzbb(iBinder);
+        return com.google.android.gms.auth.api.signin.internal.zzk.zza.zzbb(iBinder);
     }
 
     @Override // com.google.android.gms.common.internal.zzf

@@ -49,7 +49,7 @@ public class a<T> {
     }
 
     public final boolean equals(Object obj) {
-        return (obj instanceof a) && b.a(this.b, ((a) obj).b);
+        return (obj instanceof a) && com.google.ads.interactivemedia.v3.a.b2.b.a(this.b, ((a) obj).b);
     }
 
     public final String toString() {

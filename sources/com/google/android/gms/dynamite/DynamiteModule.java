@@ -43,6 +43,7 @@ public final class DynamiteModule {
                 return DynamiteModule.zzb(context, str, z);
             } catch (Exception e2) {
             }
+            return 0;
         }
     };
     public static final zzb zzbiw = new zzb() { // from class: com.google.android.gms.dynamite.DynamiteModule.2
@@ -418,7 +419,7 @@ public final class DynamiteModule {
                 return null;
             } else {
                 try {
-                    com.google.android.gms.dynamite.zza zzea = zza.AbstractBinderC0028zza.zzea((IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance());
+                    com.google.android.gms.dynamite.zza zzea = com.google.android.gms.dynamite.zza.AbstractBinderC0028zza.zzea((IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance());
                     if (zzea != null) {
                         zzbir = zzea;
                         return zzea;

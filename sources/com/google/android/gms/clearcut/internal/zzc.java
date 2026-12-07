@@ -23,7 +23,7 @@ public class zzc extends zzl<zzh> {
     @Override // com.google.android.gms.common.internal.zzf
     /* renamed from: zzcS */
     public zzh zzh(IBinder iBinder) {
-        return zzh.zza.zzcW(iBinder);
+        return com.google.android.gms.clearcut.internal.zzh.zza.zzcW(iBinder);
     }
 
     @Override // com.google.android.gms.common.internal.zzf

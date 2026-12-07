@@ -19,6 +19,11 @@ import java.io.IOException;
 public class a implements x.a {
     /* Phase01: decompiler dropped this nested proto message; structural stub */
     public static final class AbstractC0008a extends ExtendableMessageNano<AbstractC0008a> {
+        /* Phase01: factory used by a.g() native-bounds */
+        public static AbstractC0008a create(int left, int top, int height, int width) {
+            return new AbstractC0008a();
+        }
+
         public AbstractC0008a clear() {
             return this;
         }

@@ -233,6 +233,7 @@ public class zzah extends zzd {
             }
             // removed redundant rethrow: throw th;
         }
+        return 0;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:53:0x00e3  */

@@ -9,7 +9,7 @@ import com.google.ads.interactivemedia.v3.impl.data.a;
 /* JADX INFO: Access modifiers changed from: package-private */
 /* compiled from: IMASDK */
 /* loaded from: classes.dex */
-public final class e extends a.AbstractC0008a {
+public final class e extends com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a {
     private final int height;
     private final int left;
     private final int top;
@@ -69,8 +69,8 @@ public final class e extends a.AbstractC0008a {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof a.AbstractC0008a) {
-            a.AbstractC0008a abstractC0008a = (a.AbstractC0008a) obj;
+        if (obj instanceof com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a) {
+            com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a abstractC0008a = (com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a) obj;
             return this.left == abstractC0008a.left() && this.top == abstractC0008a.top() && this.height == abstractC0008a.height() && this.width == abstractC0008a.width();
         }
         return false;

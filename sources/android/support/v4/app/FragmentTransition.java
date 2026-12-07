@@ -439,10 +439,10 @@ public class FragmentTransition {
                 FragmentTransition.callSharedElementStartEnd(fragment, fragment2, z, captureInSharedElements, false);
                 Object obj5 = obj4;
                 if (obj5 != null) {
-                    FragmentTransitionImpl.this.swapSharedElementTargets(obj5, arrayList, arrayList2);
+                    fragmentTransitionImpl.swapSharedElementTargets(obj5, arrayList, arrayList2);
                     View inEpicenterView = FragmentTransition.getInEpicenterView(captureInSharedElements, fragmentContainerTransition, obj, z);
                     if (inEpicenterView != null) {
-                        FragmentTransitionImpl.this.getBoundsOnScreen(inEpicenterView, rect2);
+                        fragmentTransitionImpl.getBoundsOnScreen(inEpicenterView, rect2);
                     }
                 }
             }

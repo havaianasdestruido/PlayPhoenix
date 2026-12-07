@@ -355,7 +355,7 @@ public final class b {
         }
 
         public boolean equals(Object obj) {
-            return (obj instanceof ParameterizedType) && b.a((Type) this, (Type) ((ParameterizedType) obj));
+            return (obj instanceof ParameterizedType) && com.google.ads.interactivemedia.v3.a.b2.b.a((Type) this, (Type) ((ParameterizedType) obj));
         }
 
         public int hashCode() {
@@ -447,7 +447,7 @@ public final class b {
         }
 
         public boolean equals(Object obj) {
-            return (obj instanceof WildcardType) && b.a((Type) this, (Type) ((WildcardType) obj));
+            return (obj instanceof WildcardType) && com.google.ads.interactivemedia.v3.a.b2.b.a((Type) this, (Type) ((WildcardType) obj));
         }
 
         public int hashCode() {

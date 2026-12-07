@@ -277,11 +277,11 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
             for (Object obj : (List) value) {
                 ((List) field).add(cloneIfMutable(obj));
             }
-            this.fields.put((SmallSortedMap<T, Object>) key, (T) field);
+            this.fields.put(key, (T) field);
         } else if (key.getLiteJavaType() == WireFormat.JavaType.MESSAGE) {
             Object field2 = getField(key);
             if (field2 == null) {
-                this.fields.put((SmallSortedMap<T, Object>) key, (T) cloneIfMutable(value));
+                this.fields.put(key, (T) cloneIfMutable(value));
                 return;
             }
             if (field2 instanceof MutableMessageLite) {
@@ -289,9 +289,9 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
             } else {
                 build = key.internalMergeFrom(((MessageLite) field2).toBuilder(), (MessageLite) value).build();
             }
-            this.fields.put((SmallSortedMap<T, Object>) key, (T) build);
+            this.fields.put(key, (T) build);
         } else {
-            this.fields.put((SmallSortedMap<T, Object>) key, (T) cloneIfMutable(value));
+            this.fields.put(key, (T) cloneIfMutable(value));
         }
     }
 

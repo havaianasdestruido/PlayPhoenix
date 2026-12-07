@@ -435,7 +435,7 @@ public abstract class zzf<T extends IInterface> {
             if (this.zzaRr != i) {
                 return false;
             }
-            zza(i2, (int) t);
+            zza(i2, t);
             return true;
         }
     }

@@ -11,14 +11,14 @@ final class d extends com.google.ads.interactivemedia.v3.impl.data.a {
     private final String appState;
     private final String eventId;
     private final long nativeTime;
-    private final a.AbstractC0008a nativeViewBounds;
+    private final com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a nativeViewBounds;
     private final boolean nativeViewHidden;
-    private final a.AbstractC0008a nativeViewVisibleBounds;
+    private final com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a nativeViewVisibleBounds;
     private final double nativeVolume;
     private final String queryId;
     private final String vastEvent;
 
-    private d(String str, String str2, String str3, String str4, long j, double d, boolean z, a.AbstractC0008a abstractC0008a, a.AbstractC0008a abstractC0008a2) {
+    private d(String str, String str2, String str3, String str4, long j, double d, boolean z, com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a abstractC0008a, com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a abstractC0008a2) {
         if (str == null) {
             throw new NullPointerException("Null queryId");
         }
@@ -84,12 +84,12 @@ final class d extends com.google.ads.interactivemedia.v3.impl.data.a {
     }
 
     @Override // com.google.ads.interactivemedia.v3.impl.data.a
-    public a.AbstractC0008a nativeViewBounds() {
+    public com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a nativeViewBounds() {
         return this.nativeViewBounds;
     }
 
     @Override // com.google.ads.interactivemedia.v3.impl.data.a
-    public a.AbstractC0008a nativeViewVisibleBounds() {
+    public com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a nativeViewVisibleBounds() {
         return this.nativeViewVisibleBounds;
     }
 
@@ -195,9 +195,9 @@ final class d extends com.google.ads.interactivemedia.v3.impl.data.a {
         private String appState;
         private String eventId;
         private Long nativeTime;
-        private a.AbstractC0008a nativeViewBounds;
+        private com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a nativeViewBounds;
         private Boolean nativeViewHidden;
-        private a.AbstractC0008a nativeViewVisibleBounds;
+        private com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a nativeViewVisibleBounds;
         private Double nativeVolume;
         private String queryId;
         private String vastEvent;
@@ -261,13 +261,13 @@ final class d extends com.google.ads.interactivemedia.v3.impl.data.a {
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeViewBounds(a.AbstractC0008a abstractC0008a) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeViewBounds(com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a abstractC0008a) {
             this.nativeViewBounds = abstractC0008a;
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeViewVisibleBounds(a.AbstractC0008a abstractC0008a) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeViewVisibleBounds(com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a abstractC0008a) {
             this.nativeViewVisibleBounds = abstractC0008a;
             return this;
         }

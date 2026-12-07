@@ -29,7 +29,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
     private boolean f;
     private float g;
     private String h;
-    private b i;
+    private SkipState i;
     private com.google.ads.interactivemedia.v3.impl.a2.b j;
     private d k;
     private com.google.ads.interactivemedia.v3.impl.a2.a l;
