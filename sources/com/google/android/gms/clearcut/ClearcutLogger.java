@@ -64,7 +64,7 @@ public final class ClearcutLogger {
         private final zzcgl.zzd zzaJa;
         private boolean zzaJb;
 
-        private LogEventBuilder(ClearcutLogger clearcutLogger, byte[] bArr) {
+        private LogEventBuilder(byte[] bArr) {
             this(bArr, (MessageProducer) null);
         }
 

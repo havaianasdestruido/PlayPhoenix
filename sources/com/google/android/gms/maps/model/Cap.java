@@ -25,7 +25,7 @@ public class Cap extends com.google.android.gms.common.internal.safeparcel.zza {
         this(i, zzgA(iBinder), f);
     }
 
-    private Cap(int i, BitmapDescriptor bitmapDescriptor, Float f) {
+    protected Cap(int i, BitmapDescriptor bitmapDescriptor, Float f) {
         boolean z = true;
         boolean z2 = f != null && f.floatValue() > 0.0f;
         if (i == 3 && (bitmapDescriptor == null || !z2)) {

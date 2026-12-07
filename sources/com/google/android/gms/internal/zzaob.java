@@ -111,7 +111,7 @@ public class zzaob extends com.google.android.gms.common.internal.zzl<zzaog> {
 
     @Override // com.google.android.gms.common.internal.zzf
     public void zza(zzaog zzaogVar) {
-        super.zza((zzaob) zzaogVar);
+        super.zza(zzaogVar);
         this.zzaNm.zzw(zzwi());
     }
 
@@ -133,7 +133,7 @@ public class zzaob extends com.google.android.gms.common.internal.zzl<zzaog> {
         final zzaoa zzaoaVar = new zzaoa() { // from class: com.google.android.gms.internal.zzaob.2
             @Override // com.google.android.gms.internal.zzaoa, com.google.android.gms.internal.zzaoe
             public void zzz(final byte[] bArr) throws RemoteException {
-                zzaob.this.zza(new zzf.zze<DroidGuardResultsCallback>(droidGuardResultsCallback2) { // from class: com.google.android.gms.internal.zzaob.2.1
+                zzaob.this.zza(zzaob.this.new zze<DroidGuardResultsCallback>(droidGuardResultsCallback2) { // from class: com.google.android.gms.internal.zzaob.2.1
                     {
                         zzaob zzaobVar = zzaob.this;
                     }

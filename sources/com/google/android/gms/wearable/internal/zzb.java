@@ -16,7 +16,7 @@ final class zzb<T> extends zzm<Status> {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
     public interface zza<T> {
-        void zza(zzcv zzcvVar, zzyr.com.google.android.gms.internal.zzyr.zzb<Status> zzbVar, T t, zzzw<T> zzzwVar) throws RemoteException;
+        void zza(zzcv zzcvVar, com.google.android.gms.internal.zzyr.zzb<Status> zzbVar, T t, zzzw<T> zzzwVar) throws RemoteException;
     }
 
     private zzb(GoogleApiClient googleApiClient, T t, zzzw<T> zzzwVar, zza<T> zzaVar) {
@@ -28,7 +28,7 @@ final class zzb<T> extends zzm<Status> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <T> PendingResult<Status> zza(GoogleApiClient googleApiClient, zza<T> zzaVar, T t) {
-        return googleApiClient.zza(new zzb(googleApiClient, t, googleApiClient.zzu(t), zzaVar));
+        return googleApiClient.zza(new com.google.android.gms.wearable.internal.zzb(googleApiClient, t, googleApiClient.zzu(t), zzaVar));
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

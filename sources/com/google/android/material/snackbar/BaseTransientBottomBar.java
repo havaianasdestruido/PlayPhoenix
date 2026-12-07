@@ -664,7 +664,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         @Override // android.view.ViewGroup, android.view.View
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
-            OnAttachStateChangeListener onAttachStateChangeListener = this.onAttachStateChangeListener;
+            BaseTransientBottomBar.OnAttachStateChangeListener onAttachStateChangeListener = this.onAttachStateChangeListener;
             if (onAttachStateChangeListener != null) {
                 onAttachStateChangeListener.onViewAttachedToWindow(this);
             }
@@ -674,7 +674,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         @Override // android.view.ViewGroup, android.view.View
         protected void onDetachedFromWindow() {
             super.onDetachedFromWindow();
-            OnAttachStateChangeListener onAttachStateChangeListener = this.onAttachStateChangeListener;
+            BaseTransientBottomBar.OnAttachStateChangeListener onAttachStateChangeListener = this.onAttachStateChangeListener;
             if (onAttachStateChangeListener != null) {
                 onAttachStateChangeListener.onViewDetachedFromWindow(this);
             }

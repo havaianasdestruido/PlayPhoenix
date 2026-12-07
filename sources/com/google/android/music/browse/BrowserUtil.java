@@ -1326,6 +1326,7 @@ public class BrowserUtil {
         String string2 = cursor.getString("series_title");
         String string3 = cursor.getString("series_author");
         MediaId newPodcastSeriesMediaId = MediaId.newPodcastSeriesMediaId(string2, string);
+        Uri r5 = null;
         if (!options.includeArt) {
             artDescriptor = null;
         } else {

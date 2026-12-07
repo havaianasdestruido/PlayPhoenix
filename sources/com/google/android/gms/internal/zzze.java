@@ -26,11 +26,11 @@ public class zzze implements zzzi {
             return;
         }
         boolean z = zzc instanceof com.google.android.gms.common.internal.zzal;
-        Api.zzg zzgVar = zzc;
+        Api.zzb zzgVar = zzc;
         if (z) {
             zzgVar = ((com.google.android.gms.common.internal.zzal) zzc).zzAh();
         }
-        zzaVar.zzb((zzyr.zza<? extends Result, A>) zzgVar);
+        ((zzyr.zza) zzaVar).zzb(zzgVar);
     }
 
     @Override // com.google.android.gms.internal.zzzi

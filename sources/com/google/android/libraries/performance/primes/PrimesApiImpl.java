@@ -124,7 +124,7 @@ final class PrimesApiImpl implements PrimesApi {
         return oneOffRunnable(new Runnable() { // from class: com.google.android.libraries.performance.primes.PrimesApiImpl.1
             @Override // java.lang.Runnable
             public void run() {
-                PrimesApiImpl.scheduleInitialization(initExecutor, primesApiImpl, initTask);
+                PrimesApiImpl.scheduleInitialization(initExecutor, PrimesApiImpl.this, initTask);
                 if (shutdownInitExecutor) {
                     initExecutor.shutdown();
                 }

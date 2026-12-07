@@ -191,6 +191,7 @@ public class zzpj {
     }
 
     private Bitmap zzr(View view) {
+        Bitmap r0 = null;
         try {
             boolean isDrawingCacheEnabled = view.isDrawingCacheEnabled();
             view.setDrawingCacheEnabled(true);

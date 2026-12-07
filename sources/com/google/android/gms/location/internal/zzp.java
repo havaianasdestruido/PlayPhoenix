@@ -23,7 +23,7 @@ public class zzp implements Parcelable.Creator<zzo> {
     /* renamed from: zzka */
     public zzo createFromParcel(Parcel parcel) {
         int zzdA = zzb.zzdA(parcel);
-        List<zzc> arrayList = zzo.zzbEM;
+        java.util.List<zzc> arrayList = zzo.zzbEM;
         LocationRequest locationRequest = null;
         String str = null;
         boolean z = false;

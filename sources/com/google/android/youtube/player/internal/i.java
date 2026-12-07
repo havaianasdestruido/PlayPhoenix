@@ -66,7 +66,7 @@ public interface i extends IInterface {
 
         @Override // android.os.Binder
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
-            c.a.C0184a c0184a;
+            c c0184a;
             if (i != 1) {
                 if (i != 1598968902) {
                     return super.onTransact(i, parcel, parcel2, i2);

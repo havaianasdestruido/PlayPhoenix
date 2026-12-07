@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.os.IBinder;
 import android.os.Looper;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.com.google.android.gms.auth.api.signin.internal.zzk;
+import com.google.android.gms.auth.api.signin.internal.zzk;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.Scope;
 
@@ -50,7 +50,7 @@ public class zzd extends com.google.android.gms.common.internal.zzl<com.google.a
 
     @Override // com.google.android.gms.common.internal.zzf, com.google.android.gms.common.api.Api.zze
     public Intent zzqQ() {
-        return zze.zza(getContext(), this.zzamN);
+        return com.google.android.gms.auth.api.signin.internal.zze.zza(getContext(), this.zzamN);
     }
 
     public GoogleSignInOptions zzqR() {

@@ -152,7 +152,7 @@ public final class ImageManager {
                     imageManager.zzaQu.put(this.mUri, Long.valueOf(SystemClock.elapsedRealtime()));
                     zzaVar.zza(ImageManager.this.mContext, ImageManager.this.zzaQr, false);
                 }
-                if (!(zzaVar instanceof zza.zzc)) {
+                if (!(zzaVar instanceof com.google.android.gms.common.images.zza.zzc)) {
                     ImageManager.this.zzaQs.remove(zzaVar);
                 }
             }

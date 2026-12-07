@@ -390,7 +390,7 @@ public class AlertController {
     }
 
     private void setScrollIndicators(ViewGroup viewGroup, View view, int i, int i2) {
-        final View findViewById = this.mWindow.findViewById(R.id.scrollIndicatorUp);
+        View findViewById = this.mWindow.findViewById(R.id.scrollIndicatorUp);
         View findViewById2 = this.mWindow.findViewById(R.id.scrollIndicatorDown);
         if (Build.VERSION.SDK_INT >= 23) {
             ViewCompat.setScrollIndicators(view, i, i2);

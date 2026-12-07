@@ -68,7 +68,8 @@ public interface HttpDataSource extends UriDataSource {
                 r3.contentType = r4
                 return
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.google.android.exoplayer.upstream.HttpDataSource.InvalidContentTypeException.<init>(java.lang.String, com.google.android.exoplayer.upstream.DataSpec):void");
+            super("Invalid content type: " + r4, r5, 1);
+            this.contentType = r4;
         }
     }
 
@@ -98,7 +99,9 @@ public interface HttpDataSource extends UriDataSource {
                 r2.headerFields = r4
                 return
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.google.android.exoplayer.upstream.HttpDataSource.InvalidResponseCodeException.<init>(int, java.util.Map, com.google.android.exoplayer.upstream.DataSpec):void");
+            super("Response code: " + r3, r5, 1);
+            this.responseCode = r3;
+            this.headerFields = r4;
         }
     }
 }

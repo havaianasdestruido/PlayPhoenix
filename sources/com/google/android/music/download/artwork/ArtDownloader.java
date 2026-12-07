@@ -297,7 +297,6 @@ public class ArtDownloader {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void handleDownload(final String remoteUrl, int requestedSize, boolean isPrefetch) {
-            boolean r6 = false;
         ArtDownloadRequest artDownloadRequest;
         if (LOGV) {
             String valueOf = String.valueOf(remoteUrl);
@@ -402,6 +401,7 @@ public class ArtDownloader {
         int max = Math.max(requestFromProgress.getBucketedSize(), progress.getRequestSizeFulfilled());
         try {
             int i = AnonymousClass5.$SwitchMap$com$google$android$music$download$DownloadState$State[state.ordinal()];
+            boolean r6 = false;
             if (i != 1) {
                 if (i == 2) {
                     this.mArtCacheManager.requestDelete(requestFromProgress);

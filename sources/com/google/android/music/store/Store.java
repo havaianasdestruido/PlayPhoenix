@@ -2190,11 +2190,11 @@ public class Store extends BaseStore {
             return null;
         }
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
+        boolean r10 = false;
         try {
             columnIndexableCursor = beginWriteTxn.query("ARTWORK_CACHE", new String[]{"LocalLocation", "LocalLocationStorageType", "BucketedSize", "VolumeUUID"}, "RemoteLocation=?", new String[]{remoteUrl}, (String) null, (String) null, (String) null);
             if (columnIndexableCursor != null) {
-                boolean r10 = false;
-        try {
+                try {
                     if (columnIndexableCursor.moveToFirst()) {
                         str = columnIndexableCursor.getString(0);
                         i = columnIndexableCursor.getInt(1);

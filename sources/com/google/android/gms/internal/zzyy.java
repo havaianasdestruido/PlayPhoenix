@@ -289,7 +289,7 @@ public class zzyy implements zzzq {
     /* JADX INFO: Access modifiers changed from: private */
     public void zzxI() {
         while (!this.zzaMy.isEmpty()) {
-            zzb((zzyy) this.zzaMy.remove());
+            zzb(this.zzaMy.remove());
         }
         this.zzaMt.zzu((Bundle) null);
     }

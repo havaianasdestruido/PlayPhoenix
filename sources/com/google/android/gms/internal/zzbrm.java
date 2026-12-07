@@ -74,13 +74,13 @@ public class zzbrm implements UdcApi {
         protected zza zzcFA;
 
         /* loaded from: classes.dex */
-        protected final class zza extends zza {
+        protected final class zza extends zzbrm.zza {
             protected zza() {
             }
 
             @Override // com.google.android.gms.internal.zzbrm.zza, com.google.android.gms.internal.zzbrk
             public void zze(Status status, List<SettingState> list) {
-                zzb.this.zzb((zzb) new zzbrp(status, list));
+                zzb.this.zzb(new zzbrp(status, list));
             }
         }
 
@@ -144,7 +144,7 @@ public class zzbrm implements UdcApi {
         return googleApiClient.zza(new zze<UdcApi.UdcCacheResult>(googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
             @Override // com.google.android.gms.internal.zzbrm.zze
             protected void zza(Context context, zzbrl zzbrlVar) throws RemoteException {
-                zzbrlVar.zza(new zza() { // from class: com.google.android.gms.internal.zzbrm.5.1
+                zzbrlVar.zza(new zzbrm.zza() { // from class: com.google.android.gms.internal.zzbrm.5.1
                     @Override // com.google.android.gms.internal.zzbrm.zza, com.google.android.gms.internal.zzbrk
                     public void zza(Status status, UdcCacheResponse udcCacheResponse) {
                         zzb(new zzbrn(status, udcCacheResponse));
