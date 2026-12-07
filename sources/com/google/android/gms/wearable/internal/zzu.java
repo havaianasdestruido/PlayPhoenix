@@ -174,7 +174,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzft */
             public Channel.GetInputStreamResult createFailedResult(Status status) {
-                return new zza(status, null);
+                return new zzu.zza(status, null);
             }
         });
     }
@@ -196,7 +196,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfu */
             public Channel.GetOutputStreamResult createFailedResult(Status status) {
-                return new zzb(status, null);
+                return new zzu.zzb(status, null);
             }
         });
     }

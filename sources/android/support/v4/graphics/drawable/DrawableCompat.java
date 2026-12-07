@@ -137,17 +137,17 @@ public final class DrawableCompat {
 
     public static Drawable wrap(Drawable drawable) {
         if (Build.VERSION.SDK_INT >= 23) {
-            return (T) drawable;
+            return drawable;
         }
         if (Build.VERSION.SDK_INT >= 21) {
             if (!(drawable instanceof TintAwareDrawable)) {
                 return new WrappedDrawableApi21(drawable);
             }
-            return (T) drawable;
+            return drawable;
         } else if (!(drawable instanceof TintAwareDrawable)) {
             return new WrappedDrawableApi14(drawable);
         } else {
-            return (T) drawable;
+            return drawable;
         }
     }
 

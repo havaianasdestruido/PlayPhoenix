@@ -68,7 +68,7 @@ public class zzpq {
                 @Override // java.lang.Runnable
                 public void run() {
                     try {
-                        zzb.this.zzaF.zzb(zza.get());
+                        zzb.this.zzaF.zzb((T) zza.get());
                     } catch (Exception e) {
                         zzpf.e("Error occured while dispatching http response in getter.", e);
                         com.google.android.gms.ads.internal.zzw.zzdb().zza(e, "HttpGetter.deliverResponse.1");
@@ -81,7 +81,7 @@ public class zzpq {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public class zzc<T> extends zzqe<T> implements zzn.zzb<T> {
-        private zzc(zzpq zzpqVar) {
+        private zzc() {
         }
 
         @Override // com.google.android.gms.internal.zzn.zzb
@@ -107,7 +107,7 @@ public class zzpq {
 
     public zzqh<String> zza(int i, final String str, final Map<String, String> map, final byte[] bArr) {
         final zzc zzcVar = new zzc();
-        zzXU.zze(new zzac(this, i, str, zzcVar, new zzn.zza() { // from class: com.google.android.gms.internal.zzpq.2
+        zzXU.zze(new zzac(i, str, zzcVar, new zzn.zza() { // from class: com.google.android.gms.internal.zzpq.2
             @Override // com.google.android.gms.internal.zzn.zza
             public void zze(zzs zzsVar) {
                 String str2 = str;

@@ -44,9 +44,9 @@ public class QueryCall {
 
     /* loaded from: classes.dex */
     public static class zza extends zzbex<Response, zzbfy> {
-        private final zzb zzcqn;
+        private final QueryCall.zzb zzcqn;
 
-        public zza(zzb zzbVar, GoogleApiClient googleApiClient) {
+        public zza(QueryCall.zzb zzbVar, GoogleApiClient googleApiClient) {
             super(SearchIndex.QUERIES_API, googleApiClient);
             this.zzcqn = zzbVar;
         }
@@ -54,7 +54,7 @@ public class QueryCall {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzbex
         public void zza(zzbfy zzbfyVar) throws RemoteException {
-            zzbfyVar.zzVV().zza(this.zzcqn, new zzbga(this, Response.class));
+            zzbfyVar.zzVV().zza(this.zzcqn, new zzbga((zzyr.zzb) this, Response.class));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */

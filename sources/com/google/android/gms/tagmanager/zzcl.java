@@ -149,7 +149,7 @@ public class zzcl {
         this.zzcvW = new HashSet(zzcVar.zzZM());
         this.zzctb = dataLayer;
         this.zzcvQ = zzaeVar;
-        this.zzcvU = new zzm().zza(1048576, new zzm.zza<zzbph.zza, zzbt<zzak.zza>>(this) { // from class: com.google.android.gms.tagmanager.zzcl.1
+        this.zzcvU = new zzm().zza(1048576, new zzm.zza<zzbph.zza, zzbt<zzak.zza>>() { // from class: com.google.android.gms.tagmanager.zzcl.1
             @Override // com.google.android.gms.tagmanager.zzm.zza
             /* renamed from: zza */
             public int sizeOf(zzbph.zza zzaVar3, zzbt<zzak.zza> zzbtVar) {
@@ -173,7 +173,7 @@ public class zzcl {
         zzc(new zzac());
         zzc(new EqualsPredicate());
         zzc(new zzai());
-        zzc(new zzaj());
+        zzc(new com.google.android.gms.tagmanager.zzaj());
         zzc(new zzbb());
         zzc(new zzbc());
         zzc(new zzcb());

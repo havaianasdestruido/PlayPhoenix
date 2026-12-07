@@ -385,6 +385,7 @@ public class ArtDownloader {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void handleUpdateProgress(ArtDownloadProgress progress) {
+        boolean r6 = false;
         if (LOGV) {
             String valueOf = String.valueOf(progress);
             StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 4);
@@ -411,7 +412,6 @@ public class ArtDownloader {
                     sb2.append(valueOf2);
                     throw new IllegalArgumentException(sb2.toString());
                 }
-            boolean r6 = false;
             } else if (this.mActiveLowMemRequests.contains(remoteUrl)) {
                 if (isInLowMemoryCache(remoteUrl, requestFromProgress.getBucketedSize()) || insertIntoLowMemCache(requestFromProgress)) {
                     r6 = true;

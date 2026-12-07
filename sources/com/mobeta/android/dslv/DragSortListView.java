@@ -722,28 +722,26 @@ public class DragSortListView extends ListView {
     public class LiftAnimator extends SmoothAnimator {
         private float mFinalDragDeltaY;
         private float mInitDragDeltaY;
-        final /* synthetic */ DragSortListView this$0;
 
         public LiftAnimator(float smoothness, int duration) {
             super(smoothness, duration);
-            this.this$0 = DragSortListView.this;
         }
 
         @Override // com.mobeta.android.dslv.DragSortListView.SmoothAnimator
         public void onStart() {
-            this.mInitDragDeltaY = this.this$0.mDragDeltaY;
-            this.mFinalDragDeltaY = this.this$0.mFloatViewHeightHalf;
+            this.mInitDragDeltaY = DragSortListView.this.mDragDeltaY;
+            this.mFinalDragDeltaY = DragSortListView.this.mFloatViewHeightHalf;
         }
 
         @Override // com.mobeta.android.dslv.DragSortListView.SmoothAnimator
         public void onUpdate(float frac, float smoothFrac) {
-            if (this.this$0.mDragState != 4) {
+            if (DragSortListView.this.mDragState != 4) {
                 cancel();
                 return;
             }
-            this.this$0.mDragDeltaY = (int) ((this.mFinalDragDeltaY * smoothFrac) + ((1.0f - smoothFrac) * this.mInitDragDeltaY));
-            this.this$0.mFloatLoc.y = this.this$0.mY - this.this$0.mDragDeltaY;
-            this.this$0.doDragFloatView(true);
+            DragSortListView.this.mDragDeltaY = (int) ((this.mFinalDragDeltaY * smoothFrac) + ((1.0f - smoothFrac) * this.mInitDragDeltaY));
+            DragSortListView.this.mFloatLoc.y = DragSortListView.this.mY - DragSortListView.this.mDragDeltaY;
+            DragSortListView.this.doDragFloatView(true);
         }
     }
 

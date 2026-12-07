@@ -177,7 +177,7 @@ public class zzls implements Callable<zzow> {
                 }
             };
             zzbVar.zzQH = zzhyVar;
-            this.zzGC.zza(new zzlr.zza(this) { // from class: com.google.android.gms.internal.zzls.4
+            this.zzGC.zza(new zzlr.zza() { // from class: com.google.android.gms.internal.zzls.4
                 @Override // com.google.android.gms.internal.zzlr.zza
                 public void zze(zzje zzjeVar) {
                     zzjeVar.zza("/nativeAdCustomClick", zzhyVar);
@@ -444,7 +444,7 @@ public class zzls implements Callable<zzow> {
         } else {
             arrayList.add(zza(optJSONObject, "image", false, false));
         }
-        return zzqg.zza(zzqg.zzo(arrayList), new zzqg.zza<List<zzgp>, zzgn>(this) { // from class: com.google.android.gms.internal.zzls.5
+        return zzqg.zza(zzqg.zzo(arrayList), new zzqg.zza<List<zzgp>, zzgn>() { // from class: com.google.android.gms.internal.zzls.5
             @Override // com.google.android.gms.internal.zzqg.zza
             /* renamed from: zzj */
             public zzgn apply(List<zzgp> list) {

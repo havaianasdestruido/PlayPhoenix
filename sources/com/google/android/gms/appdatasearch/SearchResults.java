@@ -40,7 +40,7 @@ public class SearchResults extends com.google.android.gms.common.internal.safepa
         }
 
         private zza zzbN(String str) {
-            HashMap hashMap = this.zzahO.zzahS[SearchResults.this.zzahC[this.zzahP]];
+            java.util.Map hashMap = this.zzahO.zzahS[SearchResults.this.zzahC[this.zzahP]];
             if (hashMap == null) {
                 Map[] mapArr = this.zzahO.zzahS;
                 int i = SearchResults.this.zzahC[this.zzahP];

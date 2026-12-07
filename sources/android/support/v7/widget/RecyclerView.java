@@ -3978,7 +3978,6 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                     } else {
                         z = false;
                     }
-                    boolean r1 = false;
                     if (!z) {
                         addViewHolderToRecycledViewPool(viewHolder, true);
                         r1 = true;

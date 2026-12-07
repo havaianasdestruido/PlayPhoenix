@@ -237,6 +237,7 @@ public class AdvertisingIdClient {
             if (this.mContext == null || this.zzsl == null) {
                 return;
             }
+            Throwable e = null;
             try {
                 if (this.zzsn) {
                     com.google.android.gms.common.stats.zza.zzAu().zza(this.mContext, this.zzsl);

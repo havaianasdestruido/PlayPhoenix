@@ -74,12 +74,12 @@ public class DataLayer {
 
         /* loaded from: classes.dex */
         public interface zza {
-            void zzae(List<zza> list);
+            void zzae(List<DataLayer.zza> list);
         }
 
         void zza(zza zzaVar);
 
-        void zza(List<zza> list, long j);
+        void zza(List<DataLayer.zza> list, long j);
 
         void zzjJ(String str);
     }
@@ -132,7 +132,7 @@ public class DataLayer {
 
     private void zzXs() {
         this.zzctR.zza(new zzc.zza() { // from class: com.google.android.gms.tagmanager.DataLayer.2
-            public void zzae(List<zza> list) {
+            public void zzae(List<DataLayer.zza> list) {
                 for (zza zzaVar : list) {
                     DataLayer dataLayer = DataLayer.this;
                     dataLayer.zzaf(dataLayer.zzr(zzaVar.zzBp, zzaVar.mValue));
@@ -214,7 +214,7 @@ public class DataLayer {
                 return null;
             }
             i++;
-            map2 = map2.get(str);
+            map2 = (Map<String, Object>) map2.get(str);
         }
         return map2;
     }

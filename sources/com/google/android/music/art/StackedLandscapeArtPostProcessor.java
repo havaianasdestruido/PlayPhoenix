@@ -94,7 +94,7 @@ class StackedLandscapeArtPostProcessor extends BaseArtPostProcessor {
             }
             obj = null;
         }
-        return new Pair<Bitmap, Bitmap>(result, (Bitmap) obj);
+        return new Pair<Bitmap, android.support.v7.graphics.Palette>(result, (android.support.v7.graphics.Palette) obj);
     }
 
     @Override // com.google.android.music.art.BaseArtPostProcessor, com.google.android.music.art.ArtPostProcessor

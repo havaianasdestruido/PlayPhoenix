@@ -63,12 +63,12 @@ public class zzb extends com.google.android.gms.common.api.zzd<Api.ApiOptions.No
         public void zza(zzc zzcVar) throws RemoteException {
             zza zzaVar = new zza() { // from class: com.google.android.gms.clearcut.internal.zzb.zzd.1
                 public void zzI(Status status) {
-                    zzd.this.zzb((zzd) status);
+                    zzd.this.zzb(status);
                 }
             };
             try {
-                zzb.zza(this.zzaJD);
-                zzcVar.zza(zzaVar, this.zzaJD);
+                com.google.android.gms.clearcut.internal.zzb.zza(this.zzaJD);
+                zzcVar.zza((zzg) zzaVar, this.zzaJD);
             } catch (RuntimeException e) {
                 Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
                 zzP(new Status(10, "MessageProducer"));
@@ -84,7 +84,7 @@ public class zzb extends com.google.android.gms.common.api.zzd<Api.ApiOptions.No
     }
 
     zzb(Context context) {
-        super(context, ClearcutLogger.API, (Api.ApiOptions) null, new zzym());
+        super(context, ClearcutLogger.API, (Api.ApiOptions.NoOptions) null, new zzym());
     }
 
     static void zza(LogEventParcelable logEventParcelable) {

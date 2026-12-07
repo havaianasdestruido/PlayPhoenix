@@ -42,6 +42,7 @@ public class BoundImageView extends AppCompatImageView implements Bound {
 
     @Override // com.google.android.libraries.bind.data.Bound
     public void updateBoundData(Data data) {
+        boolean r3 = false;
         this.boundHelper.updateBoundData(data);
         Data.Key<Uri> key = this.bindImageUriKey;
         Drawable drawable = null;
@@ -63,7 +64,6 @@ public class BoundImageView extends AppCompatImageView implements Bound {
             if (obj2 instanceof Drawable) {
                 this.currentDrawableRef = null;
                 drawable = (Drawable) obj2;
-            boolean r3 = true;
             } else if (obj2 instanceof Number) {
                 int intValue = ((Number) obj2).intValue();
                 if (Util.objectsEqual(this.currentDrawableRef, Integer.valueOf(intValue))) {

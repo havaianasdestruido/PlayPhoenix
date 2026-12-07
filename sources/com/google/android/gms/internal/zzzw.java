@@ -79,7 +79,7 @@ public final class zzzw<L> {
             return;
         }
         try {
-            zzcVar.zzw(obj);
+            ((zzc) zzcVar).zzw(obj);
         } catch (RuntimeException e) {
             zzcVar.zzxO();
             throw e;

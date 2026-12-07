@@ -157,7 +157,7 @@ public class IFLWidgetProvider extends LifecycleLoggedAppWidgetProvider {
                 boolean canUseRadio = IFLWidgetProvider.canUseRadio(context, intent);
                 IFLWidgetProvider.setLoadingIndicatorVisibility(context, canUseRadio);
                 if (canUseRadio) {
-                    LifecycleLoggedBroadcastReceiver lifecycleLoggedBroadcastReceiver = new LifecycleLoggedBroadcastReceiver(this) { // from class: com.google.android.music.homewidgets.IFLWidgetProvider.IFLWidgetActionReceiver.1
+                    LifecycleLoggedBroadcastReceiver lifecycleLoggedBroadcastReceiver = new LifecycleLoggedBroadcastReceiver() { // from class: com.google.android.music.homewidgets.IFLWidgetProvider.IFLWidgetActionReceiver.1
                         @Override // com.google.android.music.lifecycle.LifecycleLoggedBroadcastReceiver, android.content.BroadcastReceiver
                         public void onReceive(Context context2, Intent intent2) {
                             super.onReceive(context2, intent2);

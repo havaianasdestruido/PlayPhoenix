@@ -40,6 +40,8 @@ import java.util.List;
 
 /* loaded from: classes.dex */
 public class FloatingActionButton extends VisibilityAwareImageButton implements TintableBackgroundView, TintableImageSourceView, CoordinatorLayout.AttachedBehavior, Shapeable {
+    public FloatingActionButton(android.content.Context context) { super(context); }
+    public FloatingActionButton(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private static final int DEF_STYLE_RES = R.style.Widget_Design_FloatingActionButton;
     private ColorStateList backgroundTint;
     private PorterDuff.Mode backgroundTintMode;

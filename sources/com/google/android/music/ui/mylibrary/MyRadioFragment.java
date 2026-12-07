@@ -129,7 +129,7 @@ public class MyRadioFragment extends MediaListRecyclerFragment {
             } else {
                 string = getString(R.string.radio_my_stations_title);
             }
-            this.mMyStationsAdapter = new RadioRecyclerAdapter(this, string, this.mContextMenuDelegate, 102);
+            this.mMyStationsAdapter = new RadioRecyclerAdapter(string, this.mContextMenuDelegate, 102);
         }
         return this.mMyStationsAdapter;
     }
@@ -142,7 +142,7 @@ public class MyRadioFragment extends MediaListRecyclerFragment {
             } else {
                 string = getString(R.string.radio_recent_stations_title);
             }
-            RadioRecyclerAdapter radioRecyclerAdapter = new RadioRecyclerAdapter(this, string, this.mContextMenuDelegate, 101);
+            RadioRecyclerAdapter radioRecyclerAdapter = new RadioRecyclerAdapter(string, this.mContextMenuDelegate, 101);
             this.mRecentStationsAdapter = radioRecyclerAdapter;
             radioRecyclerAdapter.setSegmentParameters(0, 4);
         }

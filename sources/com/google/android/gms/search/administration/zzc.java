@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.internal.safeparcel.zzb;
 
 /* loaded from: classes.dex */
 public class zzc implements Parcelable.Creator<zzb> {

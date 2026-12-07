@@ -119,7 +119,7 @@ public final class zzao {
             return zzb(zzcgg.zzf(zzb(4096L)), str);
         }
         zzag.zzf zzfVar = new zzag.zzf();
-        zzfVar.zzcz = new byte[zza2.size()];
+        zzfVar.zzcz = new byte[zza2.size()][];
         Iterator<byte[]> it = zza2.iterator();
         int i = 0;
         while (it.hasNext()) {

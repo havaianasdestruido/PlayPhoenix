@@ -175,9 +175,9 @@ public class zza extends zzd {
                 try {
                     openFileInput.close();
                 } catch (FileNotFoundException e2) {
-                    e = e2;
+                    Object _e2 = e2;
                 } catch (IOException e3) {
-                    e = e3;
+                    Object _e3 = e3;
                     str = str2;
                     zzd("Error reading Hash file, deleting it", e);
                     getContext().deleteFile(e);
@@ -188,7 +188,7 @@ public class zza extends zzd {
             }
         } catch (FileNotFoundException e4) {
         } catch (IOException e5) {
-            e = e5;
+            Object _e5 = e5;
         }
         return str;
     }

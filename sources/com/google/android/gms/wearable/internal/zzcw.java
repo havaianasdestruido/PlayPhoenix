@@ -62,7 +62,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zza */
             public void zzw(NodeApi.ConnectedNodesListener connectedNodesListener) {
-                connectedNodesListener.onConnectedNodes(list);
+                connectedNodesListener.onConnectedNodes((List<Node>) (List<?>) list);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc

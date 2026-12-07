@@ -38,6 +38,7 @@ public final class ImageManager {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public final class ImageReceiver extends ResultReceiver {
+        ImageReceiver(android.os.Handler h) { super(h); }
         private final Uri mUri;
         private final ArrayList<com.google.android.gms.common.images.zza> zzaQv;
         final /* synthetic */ ImageManager zzaQw;
@@ -151,7 +152,7 @@ public final class ImageManager {
                     imageManager.zzaQu.put(this.mUri, Long.valueOf(SystemClock.elapsedRealtime()));
                     zzaVar.zza(ImageManager.this.mContext, ImageManager.this.zzaQr, false);
                 }
-                if (!(zzaVar instanceof zza.zzc)) {
+                if (!(zzaVar instanceof com.google.android.gms.common.images.zza.zzc)) {
                     ImageManager.this.zzaQs.remove(zzaVar);
                 }
             }
@@ -169,7 +170,7 @@ public final class ImageManager {
                     ImageManager.this.mHandler.post(this);
                     return;
                 } else if (z) {
-                    ImageManager.this.zzaQq.put(new zza.C0019zza(this.mUri), this.mBitmap);
+                    ImageManager.this.zzaQq.put(new com.google.android.gms.common.images.zza.C0019zza(this.mUri), this.mBitmap);
                 }
             }
             ImageReceiver imageReceiver = (ImageReceiver) ImageManager.this.zzaQt.remove(this.mUri);

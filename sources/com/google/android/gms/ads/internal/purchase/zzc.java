@@ -167,7 +167,7 @@ public class zzc extends zzpe implements ServiceConnection {
                 break;
             }
         } while (!hashMap.isEmpty());
-        for (String str5 : hashMap.keySet()) {
+        for (String str5 : ((java.util.Map<String, ?>) hashMap).keySet()) {
             this.zzPh.zza((zzf) hashMap.get(str5));
         }
     }

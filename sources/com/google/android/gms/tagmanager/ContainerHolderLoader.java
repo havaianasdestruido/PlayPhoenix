@@ -109,7 +109,7 @@ public class ContainerHolderLoader extends zzyt<ContainerHolder> {
                         containerHolderLoader = ContainerHolderLoader.this;
                         zzb = ContainerHolderLoader.this.createFailedResult(Status.zzaLf);
                     }
-                    containerHolderLoader.zzb((ContainerHolderLoader) zzb);
+                    containerHolderLoader.zzb(zzb);
                 }
             }
             ContainerHolderLoader.this.zzaP(ContainerHolderLoader.this.zzctt.getRetryPeriodMilliseconds());
@@ -232,7 +232,7 @@ public class ContainerHolderLoader extends zzyt<ContainerHolder> {
             this.zzctw.zza(container);
         }
         if (!isReady() && this.zzctB.zzb(container)) {
-            zzb((ContainerHolderLoader) this.zzctw);
+            zzb(this.zzctw);
         }
     }
 

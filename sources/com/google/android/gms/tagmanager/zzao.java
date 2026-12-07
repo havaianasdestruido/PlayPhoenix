@@ -72,7 +72,7 @@ class zzao extends Thread implements zzan {
             public void run() {
                 if (zzao.this.zzcuD == null) {
                     zzcq zzYt = zzcq.zzYt();
-                    zzYt.zza(zzao.this.mContext, this);
+                    zzYt.zza(zzao.this.mContext, zzao.this);
                     zzao.this.zzcuD = zzYt.zzYw();
                 }
                 zzao.this.zzcuD.zzg(j, str);

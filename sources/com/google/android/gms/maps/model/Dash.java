@@ -2,6 +2,7 @@ package com.google.android.gms.maps.model;
 
 /* loaded from: classes.dex */
 public final class Dash extends PatternItem {
+    public Dash(float len) { super(0, len); }
     public final float length;
 
     @Override // com.google.android.gms.maps.model.PatternItem

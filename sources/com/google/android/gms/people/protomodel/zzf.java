@@ -29,7 +29,7 @@ public class zzf implements Parcelable.Creator<FetchBackUpDeviceContactInfoRespo
             } else if (zzgg != 2) {
                 com.google.android.gms.common.internal.safeparcel.zzb.zzb(parcel, zzdz);
             } else {
-                arrayList = com.google.android.gms.common.internal.safeparcel.zzb.zzc(parcel, zzdz, zzb.CREATOR);
+                arrayList = com.google.android.gms.common.internal.safeparcel.zzb.zzc(parcel, zzdz, com.google.android.gms.people.protomodel.zzb.CREATOR);
             }
         }
         if (parcel.dataPosition() == zzdA) {
