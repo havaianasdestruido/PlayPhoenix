@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated deterministically by scripts/generate_phase01_resources.py.
+     Do not edit by hand; update the generator and re-run. -->
+<!-- Retains the 14 styles unique to resources/res/values-ldrtl/styles.xml.
+     The 14 overlapping styles are strict supersets in values-ldrtl-v17/styles.xml
+     (AAPT2 implicitly attaches -v17 to -ldrtl). -->
+<resources>
+    <style name="PlayAdLabel" parent="@style/PlayAdLabelBaseline">
+        <item name="android:textSize">@dimen/play_ad_label_text_size</item>
+    </style>
+    <style name="PlayDetailTitle" parent="@style/PlayMediumPlainText">
+        <item name="android:textSize">@dimen/play_details_title_size</item>
+        <item name="android:textColor">@color/play_primary_text</item>
+    </style>
+    <style name="PlayDrawerProfileNameText" parent="@style/PlayMediumPlainText">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/play_white</item>
+    </style>
+    <style name="PlayDrawerSelectedText" parent="@style/PlayDrawerBaseText">
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">#eeeeee</item>
+        <item name="android:foreground">@drawable/play_highlight_overlay_light</item>
+    </style>
+    <style name="PlayMediumBoldText" parent="@style/PlayGridBoldText" />
+    <style name="PlayMediumPlainText" parent="@style/PlayPlainText" />
+    <style name="PlayPopupSelector" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@style/PlayPopupSelectorAnimation</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowSoftInputMode">adjustResize|stateUnchanged</item>
+    </style>
+    <style name="PlayPopupSelectorAnimation" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/play_popup_selector_open</item>
+        <item name="android:windowExitAnimation">@anim/play_popup_selector_close</item>
+    </style>
+    <style name="PlaySearchBoxIdleText" parent="">
+        <item name="android:paddingTop">@dimen/play_search_plate_idle_text_top_padding</item>
+        <item name="android:paddingBottom">@dimen/play_search_plate_idle_text_bottom_padding</item>
+        <item name="android:scaleType">fitEnd</item>
+    </style>
+    <style name="PlaySearchPlate.SearchText" parent="@style/PlaySearchPlate.SearchTextBase">
+        <item name="android:textCursorDrawable">@drawable/play_search_cursor</item>
+    </style>
+    <style name="PlaySearchPlateActionButton" parent="">
+        <item name="android:padding">12dp</item>
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+    </style>
+    <style name="PlaySearchSuggestionText" parent="">
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/play_fg_primary</item>
+        <item name="android:ellipsize">middle</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:singleLine">true</item>
+    </style>
+    <style name="PlaySearchSuggestionText.Query" parent="@style/PlaySearchSuggestionText">
+        <item name="android:textColor">@color/play_fg_tertiary</item>
+    </style>
+    <style name="PlaySearchSuggestionText.Suggested" parent="@style/PlaySearchSuggestionText">
+        <item name="android:textColor">@color/play_fg_primary</item>
+    </style>
+</resources>

@@ -38,6 +38,10 @@ abstract class SyncLegacyResourcesTask extends DefaultTask {
         fsOps.sync { spec ->
             spec.from(sourceDir)
             spec.exclude('values/public.xml')
+            // AAPT2 canonicalizes values-ldrtl -> values-ldrtl-v17; the 14 overlapping styles
+            // are strict supersets in values-ldrtl-v17/styles.xml and the 14 unique styles are
+            // preserved in app/src/main/res/values-ldrtl-v17/styles_ldrtl_dedup.xml.
+            spec.exclude('values-ldrtl/styles.xml')
             spec.into(outputDir)
         }
     }

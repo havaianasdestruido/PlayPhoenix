@@ -22,11 +22,14 @@ import csv
 from pathlib import Path
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_ONLY_TSV = REPO_ROOT / "docs" / "phase00" / "public_only_symbols.tsv"
 MUSIC_R_JAVA = REPO_ROOT / "sources" / "com" / "google" / "android" / "music" / "R.java"
 ORIG_MANIFEST = REPO_ROOT / "resources" / "AndroidManifest.xml"
+LDRTL_STYLES = REPO_ROOT / "resources" / "res" / "values-ldrtl" / "styles.xml"
+LDRTL_V17_STYLES = REPO_ROOT / "resources" / "res" / "values-ldrtl-v17" / "styles.xml"
 APP_MAIN = REPO_ROOT / "app" / "src" / "main"
 
 HEADER_COMMENT = (
@@ -208,6 +211,55 @@ def build_agp_manifest() -> str:
     return "".join(out_lines)
 
 
+def build_ldrtl_non_overlapping_styles() -> str:
+    """Preserves the 14 styles defined only in values-ldrtl/styles.xml.
+
+    AGP/AAPT2 canonicalizes values-ldrtl to values-ldrtl-v17 (layout direction
+    was introduced in API 17). The 14 overlapping styles in values-ldrtl-v17
+    are strict supersets of those in values-ldrtl (verified here at generation
+    time), so SyncLegacyResourcesTask excludes values-ldrtl/styles.xml and this
+    file retains the 14 non-overlapping styles with zero resource loss.
+    """
+    v0_root = ET.parse(LDRTL_STYLES).getroot()
+    v17_root = ET.parse(LDRTL_V17_STYLES).getroot()
+    v17_map = {el.attrib["name"]: el for el in v17_root}
+
+    lines = [
+        '<?xml version="1.0" encoding="utf-8"?>\n',
+        HEADER_COMMENT,
+        "<!-- Retains the 14 styles unique to resources/res/values-ldrtl/styles.xml.\n"
+        "     The 14 overlapping styles are strict supersets in values-ldrtl-v17/styles.xml\n"
+        "     (AAPT2 implicitly attaches -v17 to -ldrtl). -->\n",
+        "<resources>\n",
+    ]
+    kept = 0
+    for el in v0_root:
+        name = el.attrib["name"]
+        if name in v17_map:
+            s0 = {(c.attrib["name"], c.text or "") for c in el}
+            s17 = {(c.attrib["name"], c.text or "") for c in v17_map[name]}
+            if not s0.issubset(s17) or el.attrib.get("parent") != v17_map[name].attrib.get("parent"):
+                raise RuntimeError(
+                    f"values-ldrtl-v17 style {name} is not a strict superset of values-ldrtl"
+                )
+            continue
+        parent = el.attrib.get("parent", "")
+        if len(el) == 0:
+            lines.append(f'    <style name="{name}" parent="{parent}" />\n')
+        else:
+            lines.append(f'    <style name="{name}" parent="{parent}">\n')
+            for child in el:
+                cname = child.attrib["name"]
+                ctext = child.text or ""
+                lines.append(f'        <item name="{cname}">{ctext}</item>\n')
+            lines.append("    </style>\n")
+        kept += 1
+    if kept != 14:
+        raise RuntimeError(f"Expected 14 non-overlapping values-ldrtl styles, got {kept}")
+    lines.append("</resources>\n")
+    return "".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -219,6 +271,9 @@ def main() -> int:
 
     expected = build_public_only_files()
     expected[APP_MAIN / "res" / "values" / "styleables.xml"] = build_styleables_xml()
+    expected[APP_MAIN / "res" / "values-ldrtl-v17" / "styles_ldrtl_dedup.xml"] = (
+        build_ldrtl_non_overlapping_styles()
+    )
     expected[APP_MAIN / "AndroidManifest.xml"] = build_agp_manifest()
 
     if args.check:
