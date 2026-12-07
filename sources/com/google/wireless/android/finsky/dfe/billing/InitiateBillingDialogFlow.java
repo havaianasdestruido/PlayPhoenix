@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class InitiateBillingDialogFlow extends GeneratedMessageLite<InitiateBillingDialogFlow, Builder> implements InitiateBillingDialogFlowOrBuilder {
+public final class InitiateBillingDialogFlow extends GeneratedMessageLite<InitiateBillingDialogFlow, InitiateBillingDialogFlow.Builder> implements InitiateBillingDialogFlowOrBuilder {
     private static final InitiateBillingDialogFlow DEFAULT_INSTANCE;
     private static volatile Parser<InitiateBillingDialogFlow> PARSER;
     private int bitField0_;

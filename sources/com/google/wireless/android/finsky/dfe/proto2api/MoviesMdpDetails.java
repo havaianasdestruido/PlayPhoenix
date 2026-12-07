@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class MoviesMdpDetails extends GeneratedMessageLite<MoviesMdpDetails, Builder> implements MoviesMdpDetailsOrBuilder {
+public final class MoviesMdpDetails extends GeneratedMessageLite<MoviesMdpDetails, MoviesMdpDetails.Builder> implements MoviesMdpDetailsOrBuilder {
     private static final MoviesMdpDetails DEFAULT_INSTANCE;
     private static volatile Parser<MoviesMdpDetails> PARSER;
     private int bitField0_;

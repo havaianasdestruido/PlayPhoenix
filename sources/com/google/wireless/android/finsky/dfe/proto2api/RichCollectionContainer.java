@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RichCollectionContainer extends GeneratedMessageLite<RichCollectionContainer, Builder> implements RichCollectionContainerOrBuilder {
+public final class RichCollectionContainer extends GeneratedMessageLite<RichCollectionContainer, RichCollectionContainer.Builder> implements RichCollectionContainerOrBuilder {
     private static final RichCollectionContainer DEFAULT_INSTANCE;
     private static volatile Parser<RichCollectionContainer> PARSER;
 

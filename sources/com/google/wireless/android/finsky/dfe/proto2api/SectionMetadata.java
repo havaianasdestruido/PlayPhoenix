@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SectionMetadata extends GeneratedMessageLite<SectionMetadata, Builder> implements SectionMetadataOrBuilder {
+public final class SectionMetadata extends GeneratedMessageLite<SectionMetadata, SectionMetadata.Builder> implements SectionMetadataOrBuilder {
     private static final SectionMetadata DEFAULT_INSTANCE;
     private static volatile Parser<SectionMetadata> PARSER;
 

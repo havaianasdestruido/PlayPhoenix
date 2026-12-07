@@ -15,7 +15,7 @@ public final class SmallTextFooterV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SmallTextFooterDescriptor extends GeneratedMessageLite<SmallTextFooterDescriptor, Builder> implements SmallTextFooterDescriptorOrBuilder {
+    public static final class SmallTextFooterDescriptor extends GeneratedMessageLite<SmallTextFooterDescriptor, SmallTextFooterDescriptor.Builder> implements SmallTextFooterDescriptorOrBuilder {
         private static final SmallTextFooterDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<SmallTextFooterDescriptor> PARSER;
         private Internal.ProtobufList<ActionableTextV1Proto.ActionableText> content_ = emptyProtobufList();

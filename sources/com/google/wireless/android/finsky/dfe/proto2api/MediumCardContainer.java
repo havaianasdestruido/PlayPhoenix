@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MediumCardContainer extends GeneratedMessageLite<MediumCardContainer, Builder> implements MediumCardContainerOrBuilder {
+public final class MediumCardContainer extends GeneratedMessageLite<MediumCardContainer, MediumCardContainer.Builder> implements MediumCardContainerOrBuilder {
     private static final MediumCardContainer DEFAULT_INSTANCE;
     private static volatile Parser<MediumCardContainer> PARSER;
 

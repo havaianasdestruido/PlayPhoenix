@@ -8,7 +8,7 @@ import com.google.wireless.android.finsky.dfe.billing.DialogViewPaint;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class DialogTextProperties extends GeneratedMessageLite<DialogTextProperties, Builder> implements DialogTextPropertiesOrBuilder {
+public final class DialogTextProperties extends GeneratedMessageLite<DialogTextProperties, DialogTextProperties.Builder> implements DialogTextPropertiesOrBuilder {
     private static final DialogTextProperties DEFAULT_INSTANCE;
     private static volatile Parser<DialogTextProperties> PARSER;
     private int bitField0_;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DistinguishedAdContainer extends GeneratedMessageLite<DistinguishedAdContainer, Builder> implements DistinguishedAdContainerOrBuilder {
+public final class DistinguishedAdContainer extends GeneratedMessageLite<DistinguishedAdContainer, DistinguishedAdContainer.Builder> implements DistinguishedAdContainerOrBuilder {
     private static final DistinguishedAdContainer DEFAULT_INSTANCE;
     private static volatile Parser<DistinguishedAdContainer> PARSER;
 

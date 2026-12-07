@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LargeMoviesCardClusterContainer extends GeneratedMessageLite<LargeMoviesCardClusterContainer, Builder> implements LargeMoviesCardClusterContainerOrBuilder {
+public final class LargeMoviesCardClusterContainer extends GeneratedMessageLite<LargeMoviesCardClusterContainer, LargeMoviesCardClusterContainer.Builder> implements LargeMoviesCardClusterContainerOrBuilder {
     private static final LargeMoviesCardClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<LargeMoviesCardClusterContainer> PARSER;
 

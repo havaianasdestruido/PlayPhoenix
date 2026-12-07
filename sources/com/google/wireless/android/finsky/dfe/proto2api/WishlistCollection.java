@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WishlistCollection extends GeneratedMessageLite<WishlistCollection, Builder> implements WishlistCollectionOrBuilder {
+public final class WishlistCollection extends GeneratedMessageLite<WishlistCollection, WishlistCollection.Builder> implements WishlistCollectionOrBuilder {
     private static final WishlistCollection DEFAULT_INSTANCE;
     private static volatile Parser<WishlistCollection> PARSER;
 

@@ -15,7 +15,7 @@ public final class NumberedDescriptionSectionV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NumberedDescriptionSection extends GeneratedMessageLite<NumberedDescriptionSection, Builder> implements NumberedDescriptionSectionOrBuilder {
+    public static final class NumberedDescriptionSection extends GeneratedMessageLite<NumberedDescriptionSection, NumberedDescriptionSection.Builder> implements NumberedDescriptionSectionOrBuilder {
         private static final NumberedDescriptionSection DEFAULT_INSTANCE;
         private static volatile Parser<NumberedDescriptionSection> PARSER;
         private ColorV1Proto.Color numberBackgroundColor_;

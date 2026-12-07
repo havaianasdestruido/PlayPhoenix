@@ -7,7 +7,7 @@ import com.google.wireless.android.finsky.dfe.billing.proto2api.PurchaseHistoryD
 import com.google.wireless.android.finsky.dfe.video.proto2api.VideoAnnotations;
 
 /* loaded from: classes2.dex */
-public final class Annotations extends GeneratedMessageLite<Annotations, Builder> implements AnnotationsOrBuilder {
+public final class Annotations extends GeneratedMessageLite<Annotations, Annotations.Builder> implements AnnotationsOrBuilder {
     private static final Annotations DEFAULT_INSTANCE;
     private static volatile Parser<Annotations> PARSER;
     private Badge badgeForContentRating_;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LoyaltySignupTiersContainer extends GeneratedMessageLite<LoyaltySignupTiersContainer, Builder> implements LoyaltySignupTiersContainerOrBuilder {
+public final class LoyaltySignupTiersContainer extends GeneratedMessageLite<LoyaltySignupTiersContainer, LoyaltySignupTiersContainer.Builder> implements LoyaltySignupTiersContainerOrBuilder {
     private static final LoyaltySignupTiersContainer DEFAULT_INSTANCE;
     private static volatile Parser<LoyaltySignupTiersContainer> PARSER;
 

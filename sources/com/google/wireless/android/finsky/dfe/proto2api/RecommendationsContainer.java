@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RecommendationsContainer extends GeneratedMessageLite<RecommendationsContainer, Builder> implements RecommendationsContainerOrBuilder {
+public final class RecommendationsContainer extends GeneratedMessageLite<RecommendationsContainer, RecommendationsContainer.Builder> implements RecommendationsContainerOrBuilder {
     private static final RecommendationsContainer DEFAULT_INSTANCE;
     private static volatile Parser<RecommendationsContainer> PARSER;
 

@@ -12,7 +12,7 @@ public final class PhoneskyAppHistoricalVersionInfo {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AppHistoricalVersionInfo extends GeneratedMessageLite<AppHistoricalVersionInfo, Builder> implements AppHistoricalVersionInfoOrBuilder {
+    public static final class AppHistoricalVersionInfo extends GeneratedMessageLite<AppHistoricalVersionInfo, AppHistoricalVersionInfo.Builder> implements AppHistoricalVersionInfoOrBuilder {
         private static final AppHistoricalVersionInfo DEFAULT_INSTANCE;
         private static volatile Parser<AppHistoricalVersionInfo> PARSER;
 

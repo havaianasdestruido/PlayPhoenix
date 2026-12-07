@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyAppsRecentlyUpdatedContainer extends GeneratedMessageLite<MyAppsRecentlyUpdatedContainer, Builder> implements MyAppsRecentlyUpdatedContainerOrBuilder {
+public final class MyAppsRecentlyUpdatedContainer extends GeneratedMessageLite<MyAppsRecentlyUpdatedContainer, MyAppsRecentlyUpdatedContainer.Builder> implements MyAppsRecentlyUpdatedContainerOrBuilder {
     private static final MyAppsRecentlyUpdatedContainer DEFAULT_INSTANCE;
     private static volatile Parser<MyAppsRecentlyUpdatedContainer> PARSER;
 

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MiniCategoriesContainer extends GeneratedMessageLite<MiniCategoriesContainer, Builder> implements MiniCategoriesContainerOrBuilder {
+public final class MiniCategoriesContainer extends GeneratedMessageLite<MiniCategoriesContainer, MiniCategoriesContainer.Builder> implements MiniCategoriesContainerOrBuilder {
     private static final MiniCategoriesContainer DEFAULT_INSTANCE;
     private static volatile Parser<MiniCategoriesContainer> PARSER;
 

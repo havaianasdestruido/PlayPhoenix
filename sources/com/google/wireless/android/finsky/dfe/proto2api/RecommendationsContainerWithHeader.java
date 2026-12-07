@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RecommendationsContainerWithHeader extends GeneratedMessageLite<RecommendationsContainerWithHeader, Builder> implements RecommendationsContainerWithHeaderOrBuilder {
+public final class RecommendationsContainerWithHeader extends GeneratedMessageLite<RecommendationsContainerWithHeader, RecommendationsContainerWithHeader.Builder> implements RecommendationsContainerWithHeaderOrBuilder {
     private static final RecommendationsContainerWithHeader DEFAULT_INSTANCE;
     private static volatile Parser<RecommendationsContainerWithHeader> PARSER;
     private int bitField0_;

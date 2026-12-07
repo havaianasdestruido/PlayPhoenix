@@ -21,7 +21,7 @@ public final class GridCollectionV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GridCollection extends GeneratedMessageLite<GridCollection, Builder> implements GridCollectionOrBuilder {
+    public static final class GridCollection extends GeneratedMessageLite<GridCollection, GridCollection.Builder> implements GridCollectionOrBuilder {
         private static final GridCollection DEFAULT_INSTANCE;
         private static volatile Parser<GridCollection> PARSER;
         private Internal.ProtobufList<GridCollectionSupportedRenderers> renderers_ = emptyProtobufList();
@@ -119,7 +119,7 @@ public final class GridCollectionV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GridCollectionSupportedRenderers extends GeneratedMessageLite<GridCollectionSupportedRenderers, Builder> implements GridCollectionSupportedRenderersOrBuilder {
+    public static final class GridCollectionSupportedRenderers extends GeneratedMessageLite<GridCollectionSupportedRenderers, GridCollectionSupportedRenderers.Builder> implements GridCollectionSupportedRenderersOrBuilder {
         private static final GridCollectionSupportedRenderers DEFAULT_INSTANCE;
         private static volatile Parser<GridCollectionSupportedRenderers> PARSER;
         private int contentCase_;

@@ -13,7 +13,7 @@ public final class ModulePageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ModulePage extends GeneratedMessageLite<ModulePage, Builder> implements ModulePageOrBuilder {
+    public static final class ModulePage extends GeneratedMessageLite<ModulePage, ModulePage.Builder> implements ModulePageOrBuilder {
         private static final ModulePage DEFAULT_INSTANCE;
         private static volatile Parser<ModulePage> PARSER;
         private ModuleV1Proto.Module module_;

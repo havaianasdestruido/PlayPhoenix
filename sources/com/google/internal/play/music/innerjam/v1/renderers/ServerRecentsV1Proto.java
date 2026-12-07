@@ -13,7 +13,7 @@ public final class ServerRecentsV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ServerRecents extends GeneratedMessageLite<ServerRecents, Builder> implements ServerRecentsOrBuilder {
+    public static final class ServerRecents extends GeneratedMessageLite<ServerRecents, ServerRecents.Builder> implements ServerRecentsOrBuilder {
         private static final ServerRecents DEFAULT_INSTANCE;
         private static volatile Parser<ServerRecents> PARSER;
         private SquarePlayableCardV1Proto.SquarePlayableCardList squarePlayableCardList_;

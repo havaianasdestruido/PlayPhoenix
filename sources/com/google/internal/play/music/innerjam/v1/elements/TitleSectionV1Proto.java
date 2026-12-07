@@ -13,7 +13,7 @@ public final class TitleSectionV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TitleSection extends GeneratedMessageLite<TitleSection, Builder> implements TitleSectionOrBuilder {
+    public static final class TitleSection extends GeneratedMessageLite<TitleSection, TitleSection.Builder> implements TitleSectionOrBuilder {
         private static final TitleSection DEFAULT_INSTANCE;
         private static volatile Parser<TitleSection> PARSER;
         private Object subtitleType_;

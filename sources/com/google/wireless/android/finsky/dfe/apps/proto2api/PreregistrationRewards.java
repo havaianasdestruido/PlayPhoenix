@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PreregistrationRewards extends GeneratedMessageLite<PreregistrationRewards, Builder> implements PreregistrationRewardsOrBuilder {
+public final class PreregistrationRewards extends GeneratedMessageLite<PreregistrationRewards, PreregistrationRewards.Builder> implements PreregistrationRewardsOrBuilder {
     private static final PreregistrationRewards DEFAULT_INSTANCE;
     private static volatile Parser<PreregistrationRewards> PARSER;
     private int bitField0_;

@@ -13,7 +13,7 @@ public final class ConnectionTypeProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ConnectionType extends GeneratedMessageLite<ConnectionType, Builder> implements ConnectionTypeOrBuilder {
+    public static final class ConnectionType extends GeneratedMessageLite<ConnectionType, ConnectionType.Builder> implements ConnectionTypeOrBuilder {
         private static final ConnectionType DEFAULT_INSTANCE;
         private static volatile Parser<ConnectionType> PARSER;
 

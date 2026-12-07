@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SearchTextMessageContainer extends GeneratedMessageLite<SearchTextMessageContainer, Builder> implements SearchTextMessageContainerOrBuilder {
+public final class SearchTextMessageContainer extends GeneratedMessageLite<SearchTextMessageContainer, SearchTextMessageContainer.Builder> implements SearchTextMessageContainerOrBuilder {
     private static final SearchTextMessageContainer DEFAULT_INSTANCE;
     private static volatile Parser<SearchTextMessageContainer> PARSER;
     private byte memoizedIsInitialized = 2;

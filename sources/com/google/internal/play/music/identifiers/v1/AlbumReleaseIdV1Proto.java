@@ -16,7 +16,7 @@ public final class AlbumReleaseIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AlbumReleaseId extends GeneratedMessageLite<AlbumReleaseId, Builder> implements AlbumReleaseIdOrBuilder {
+    public static final class AlbumReleaseId extends GeneratedMessageLite<AlbumReleaseId, AlbumReleaseId.Builder> implements AlbumReleaseIdOrBuilder {
         private static final AlbumReleaseId DEFAULT_INSTANCE;
         private static volatile Parser<AlbumReleaseId> PARSER;
         private int typeCase_ = 0;
@@ -169,7 +169,7 @@ public final class AlbumReleaseIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CatalogAlbumReleaseId extends GeneratedMessageLite<CatalogAlbumReleaseId, Builder> implements CatalogAlbumReleaseIdOrBuilder {
+    public static final class CatalogAlbumReleaseId extends GeneratedMessageLite<CatalogAlbumReleaseId, CatalogAlbumReleaseId.Builder> implements CatalogAlbumReleaseIdOrBuilder {
         private static final CatalogAlbumReleaseId DEFAULT_INSTANCE;
         private static volatile Parser<CatalogAlbumReleaseId> PARSER;
         private String metajamCompactKey_ = "";

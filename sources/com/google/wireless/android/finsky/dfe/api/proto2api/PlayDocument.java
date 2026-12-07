@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class PlayDocument extends GeneratedMessageLite<PlayDocument, Builder> implements PlayDocumentOrBuilder {
+public final class PlayDocument extends GeneratedMessageLite<PlayDocument, PlayDocument.Builder> implements PlayDocumentOrBuilder {
     private static final PlayDocument DEFAULT_INSTANCE;
     private static volatile Parser<PlayDocument> PARSER;
     private int bitField0_;

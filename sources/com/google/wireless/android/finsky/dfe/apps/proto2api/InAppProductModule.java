@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class InAppProductModule extends GeneratedMessageLite<InAppProductModule, Builder> implements InAppProductModuleOrBuilder {
+public final class InAppProductModule extends GeneratedMessageLite<InAppProductModule, InAppProductModule.Builder> implements InAppProductModuleOrBuilder {
     private static final InAppProductModule DEFAULT_INSTANCE;
     private static volatile Parser<InAppProductModule> PARSER;
 

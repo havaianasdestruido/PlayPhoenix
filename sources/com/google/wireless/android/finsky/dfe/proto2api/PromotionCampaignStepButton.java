@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PromotionCampaignStepButton extends GeneratedMessageLite<PromotionCampaignStepButton, Builder> implements PromotionCampaignStepButtonOrBuilder {
+public final class PromotionCampaignStepButton extends GeneratedMessageLite<PromotionCampaignStepButton, PromotionCampaignStepButton.Builder> implements PromotionCampaignStepButtonOrBuilder {
     private static final PromotionCampaignStepButton DEFAULT_INSTANCE;
     private static volatile Parser<PromotionCampaignStepButton> PARSER;
     private int bitField0_;

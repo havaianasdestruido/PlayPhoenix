@@ -7,7 +7,7 @@ import com.google.protobuf.WireFormat;
 import com.google.protos.proto2.bridge.MessageSet;
 
 /* loaded from: classes2.dex */
-public final class Bundle extends GeneratedMessageLite<Bundle, Builder> implements BundleOrBuilder {
+public final class Bundle extends GeneratedMessageLite<Bundle, Bundle.Builder> implements BundleOrBuilder {
     private static final Bundle DEFAULT_INSTANCE;
     private static volatile Parser<Bundle> PARSER;
     public static final GeneratedMessageLite.GeneratedExtension<MessageSet, Bundle> messageSetExtension;

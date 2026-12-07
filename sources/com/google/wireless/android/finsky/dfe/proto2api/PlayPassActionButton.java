@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayPassActionButton extends GeneratedMessageLite<PlayPassActionButton, Builder> implements PlayPassActionButtonOrBuilder {
+public final class PlayPassActionButton extends GeneratedMessageLite<PlayPassActionButton, PlayPassActionButton.Builder> implements PlayPassActionButtonOrBuilder {
     private static final PlayPassActionButton DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassActionButton> PARSER;
     private Link actionButtonLink_;

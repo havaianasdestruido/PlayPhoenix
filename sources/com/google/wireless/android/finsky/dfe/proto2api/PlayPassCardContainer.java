@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class PlayPassCardContainer extends GeneratedMessageLite<PlayPassCardContainer, Builder> implements PlayPassCardContainerOrBuilder {
+public final class PlayPassCardContainer extends GeneratedMessageLite<PlayPassCardContainer, PlayPassCardContainer.Builder> implements PlayPassCardContainerOrBuilder {
     private static final PlayPassCardContainer DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassCardContainer> PARSER;
     private int bitField0_;

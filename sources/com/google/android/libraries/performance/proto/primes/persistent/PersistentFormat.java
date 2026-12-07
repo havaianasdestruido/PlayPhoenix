@@ -14,7 +14,7 @@ public final class PersistentFormat {
     }
 
     /* loaded from: classes.dex */
-    public static final class BatterySnapshot extends GeneratedMessageLite<BatterySnapshot, Builder> implements BatterySnapshotOrBuilder {
+    public static final class BatterySnapshot extends GeneratedMessageLite<BatterySnapshot, BatterySnapshot.Builder> implements BatterySnapshotOrBuilder {
         private static final BatterySnapshot DEFAULT_INSTANCE;
         private static volatile Parser<BatterySnapshot> PARSER;
         private int bitField0_;

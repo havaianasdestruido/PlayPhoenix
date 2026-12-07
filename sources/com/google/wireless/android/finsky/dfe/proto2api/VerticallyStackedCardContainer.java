@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class VerticallyStackedCardContainer extends GeneratedMessageLite<VerticallyStackedCardContainer, Builder> implements VerticallyStackedCardContainerOrBuilder {
+public final class VerticallyStackedCardContainer extends GeneratedMessageLite<VerticallyStackedCardContainer, VerticallyStackedCardContainer.Builder> implements VerticallyStackedCardContainerOrBuilder {
     private static final VerticallyStackedCardContainer DEFAULT_INSTANCE;
     private static volatile Parser<VerticallyStackedCardContainer> PARSER;
 

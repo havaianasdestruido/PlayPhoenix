@@ -75,7 +75,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SystemHealthMetric extends GeneratedMessageLite<SystemHealthMetric, Builder> implements SystemHealthMetricOrBuilder {
+    public static final class SystemHealthMetric extends GeneratedMessageLite<SystemHealthMetric, SystemHealthMetric.Builder> implements SystemHealthMetricOrBuilder {
         private static final SystemHealthMetric DEFAULT_INSTANCE;
         private static volatile Parser<SystemHealthMetric> PARSER;
         private AccountableComponent accountableComponent_;
@@ -597,7 +597,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AccountableComponent extends GeneratedMessageLite<AccountableComponent, Builder> implements AccountableComponentOrBuilder {
+    public static final class AccountableComponent extends GeneratedMessageLite<AccountableComponent, AccountableComponent.Builder> implements AccountableComponentOrBuilder {
         private static final AccountableComponent DEFAULT_INSTANCE;
         private static volatile Parser<AccountableComponent> PARSER;
         private int bitField0_;
@@ -686,7 +686,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TimerMetric extends GeneratedMessageLite<TimerMetric, Builder> implements TimerMetricOrBuilder {
+    public static final class TimerMetric extends GeneratedMessageLite<TimerMetric, TimerMetric.Builder> implements TimerMetricOrBuilder {
         private static final TimerMetric DEFAULT_INSTANCE;
         private static volatile Parser<TimerMetric> PARSER;
         private int bitField0_;
@@ -775,7 +775,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ApplicationInfo extends GeneratedMessageLite<ApplicationInfo, Builder> implements ApplicationInfoOrBuilder {
+    public static final class ApplicationInfo extends GeneratedMessageLite<ApplicationInfo, ApplicationInfo.Builder> implements ApplicationInfoOrBuilder {
         private static final ApplicationInfo DEFAULT_INSTANCE;
         private static volatile Parser<ApplicationInfo> PARSER;
         private int bitField0_;
@@ -974,7 +974,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CrashMetric extends GeneratedMessageLite<CrashMetric, Builder> implements CrashMetricOrBuilder {
+    public static final class CrashMetric extends GeneratedMessageLite<CrashMetric, CrashMetric.Builder> implements CrashMetricOrBuilder {
         private static final CrashMetric DEFAULT_INSTANCE;
         private static volatile Parser<CrashMetric> PARSER;
         private int bitField0_;
@@ -1200,7 +1200,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MemoryLeakMetric extends GeneratedMessageLite<MemoryLeakMetric, Builder> implements MemoryLeakMetricOrBuilder {
+    public static final class MemoryLeakMetric extends GeneratedMessageLite<MemoryLeakMetric, MemoryLeakMetric.Builder> implements MemoryLeakMetricOrBuilder {
         private static final MemoryLeakMetric DEFAULT_INSTANCE;
         private static volatile Parser<MemoryLeakMetric> PARSER;
         private Internal.ProtobufList<ObjectInfo> objectInfo_ = emptyProtobufList();
@@ -1290,7 +1290,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ObjectInfo extends GeneratedMessageLite<ObjectInfo, Builder> implements ObjectInfoOrBuilder {
+    public static final class ObjectInfo extends GeneratedMessageLite<ObjectInfo, ObjectInfo.Builder> implements ObjectInfoOrBuilder {
         private static final ObjectInfo DEFAULT_INSTANCE;
         private static volatile Parser<ObjectInfo> PARSER;
         private int bitField0_;
@@ -1420,7 +1420,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PrimesStats extends GeneratedMessageLite<PrimesStats, Builder> implements PrimesStatsOrBuilder {
+    public static final class PrimesStats extends GeneratedMessageLite<PrimesStats, PrimesStats.Builder> implements PrimesStatsOrBuilder {
         private static final PrimesStats DEFAULT_INSTANCE;
         private static volatile Parser<PrimesStats> PARSER;
         private int bitField0_;
@@ -1504,7 +1504,7 @@ public final class SystemHealthProto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class PrimesDebugMessage extends GeneratedMessageLite<PrimesDebugMessage, Builder> implements PrimesDebugMessageOrBuilder {
+        public static final class PrimesDebugMessage extends GeneratedMessageLite<PrimesDebugMessage, PrimesDebugMessage.Builder> implements PrimesDebugMessageOrBuilder {
             private static final PrimesDebugMessage DEFAULT_INSTANCE;
             private static volatile Parser<PrimesDebugMessage> PARSER;
             private int bitField0_;
@@ -1672,7 +1672,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PackageMetric extends GeneratedMessageLite<PackageMetric, Builder> implements PackageMetricOrBuilder {
+    public static final class PackageMetric extends GeneratedMessageLite<PackageMetric, PackageMetric.Builder> implements PackageMetricOrBuilder {
         private static final PackageMetric DEFAULT_INSTANCE;
         private static volatile Parser<PackageMetric> PARSER;
         private int bitField0_;
@@ -1694,7 +1694,7 @@ public final class SystemHealthProto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DirStats extends GeneratedMessageLite<DirStats, Builder> implements DirStatsOrBuilder {
+        public static final class DirStats extends GeneratedMessageLite<DirStats, DirStats.Builder> implements DirStatsOrBuilder {
             private static final DirStats DEFAULT_INSTANCE;
             private static volatile Parser<DirStats> PARSER;
             private int bitField0_;
@@ -2051,7 +2051,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class JankMetric extends GeneratedMessageLite<JankMetric, Builder> implements JankMetricOrBuilder {
+    public static final class JankMetric extends GeneratedMessageLite<JankMetric, JankMetric.Builder> implements JankMetricOrBuilder {
         private static final JankMetric DEFAULT_INSTANCE;
         private static volatile Parser<JankMetric> PARSER;
         private int bitField0_;
@@ -2198,7 +2198,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class HistogramBucket extends GeneratedMessageLite<HistogramBucket, Builder> implements HistogramBucketOrBuilder {
+    public static final class HistogramBucket extends GeneratedMessageLite<HistogramBucket, HistogramBucket.Builder> implements HistogramBucketOrBuilder {
         private static final HistogramBucket DEFAULT_INSTANCE;
         private static volatile Parser<HistogramBucket> PARSER;
         private int bitField0_;
@@ -2300,7 +2300,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MagicEyeMetric extends GeneratedMessageLite<MagicEyeMetric, Builder> implements MagicEyeMetricOrBuilder {
+    public static final class MagicEyeMetric extends GeneratedMessageLite<MagicEyeMetric, MagicEyeMetric.Builder> implements MagicEyeMetricOrBuilder {
         private static final MagicEyeMetric DEFAULT_INSTANCE;
         private static volatile Parser<MagicEyeMetric> PARSER;
         private int appStateEvent_;
@@ -2436,7 +2436,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DeviceInfo extends GeneratedMessageLite<DeviceInfo, Builder> implements DeviceInfoOrBuilder {
+    public static final class DeviceInfo extends GeneratedMessageLite<DeviceInfo, DeviceInfo.Builder> implements DeviceInfoOrBuilder {
         private static final DeviceInfo DEFAULT_INSTANCE;
         private static volatile Parser<DeviceInfo> PARSER;
         private long availableDiskSizeKb_;
@@ -2525,7 +2525,7 @@ public final class SystemHealthProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class StrictModeViolationMetric extends GeneratedMessageLite<StrictModeViolationMetric, Builder> implements StrictModeViolationMetricOrBuilder {
+    public static final class StrictModeViolationMetric extends GeneratedMessageLite<StrictModeViolationMetric, StrictModeViolationMetric.Builder> implements StrictModeViolationMetricOrBuilder {
         private static final StrictModeViolationMetric DEFAULT_INSTANCE;
         private static volatile Parser<StrictModeViolationMetric> PARSER;
         private int bitField0_;

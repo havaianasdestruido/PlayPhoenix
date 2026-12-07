@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SubscriptionAction extends GeneratedMessageLite<SubscriptionAction, Builder> implements SubscriptionActionOrBuilder {
+public final class SubscriptionAction extends GeneratedMessageLite<SubscriptionAction, SubscriptionAction.Builder> implements SubscriptionActionOrBuilder {
     private static final SubscriptionAction DEFAULT_INSTANCE;
     private static volatile Parser<SubscriptionAction> PARSER;
     private int bitField0_;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RelatedQueriesContainer extends GeneratedMessageLite<RelatedQueriesContainer, Builder> implements RelatedQueriesContainerOrBuilder {
+public final class RelatedQueriesContainer extends GeneratedMessageLite<RelatedQueriesContainer, RelatedQueriesContainer.Builder> implements RelatedQueriesContainerOrBuilder {
     private static final RelatedQueriesContainer DEFAULT_INSTANCE;
     private static volatile Parser<RelatedQueriesContainer> PARSER;
 

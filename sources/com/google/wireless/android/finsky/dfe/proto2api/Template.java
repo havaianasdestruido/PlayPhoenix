@@ -11,7 +11,7 @@ import com.google.wireless.android.finsky.dfe.assist.cards.templates.proto2api.G
 import com.google.wireless.android.finsky.dfe.assist.cards.templates.proto2api.GenericIllustration;
 
 /* loaded from: classes2.dex */
-public final class Template extends GeneratedMessageLite<Template, Builder> implements TemplateOrBuilder {
+public final class Template extends GeneratedMessageLite<Template, Template.Builder> implements TemplateOrBuilder {
     private static final Template DEFAULT_INSTANCE;
     private static volatile Parser<Template> PARSER;
     private ActionBanner actionBanner_;

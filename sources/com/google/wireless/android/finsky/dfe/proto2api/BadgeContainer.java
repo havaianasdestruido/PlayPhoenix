@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class BadgeContainer extends GeneratedMessageLite<BadgeContainer, Builder> implements BadgeContainerOrBuilder {
+public final class BadgeContainer extends GeneratedMessageLite<BadgeContainer, BadgeContainer.Builder> implements BadgeContainerOrBuilder {
     private static final BadgeContainer DEFAULT_INSTANCE;
     private static volatile Parser<BadgeContainer> PARSER;
     private byte memoizedIsInitialized = 2;

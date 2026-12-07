@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class Visibility extends GeneratedMessageLite<Visibility, Builder> implements VisibilityOrBuilder {
+public final class Visibility extends GeneratedMessageLite<Visibility, Visibility.Builder> implements VisibilityOrBuilder {
     private static final Visibility DEFAULT_INSTANCE;
     private static volatile Parser<Visibility> PARSER;
     private AppInstalledCondition appInstalledCondition_;

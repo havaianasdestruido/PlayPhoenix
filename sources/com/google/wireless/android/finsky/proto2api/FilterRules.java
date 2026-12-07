@@ -31,7 +31,7 @@ public final class FilterRules {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Rule extends GeneratedMessageLite<Rule, Builder> implements RuleOrBuilder {
+    public static final class Rule extends GeneratedMessageLite<Rule, Rule.Builder> implements RuleOrBuilder {
         private static final Rule DEFAULT_INSTANCE;
         private static volatile Parser<Rule> PARSER;
         private int bitField0_;
@@ -256,7 +256,7 @@ public final class FilterRules {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FilterEvaluationInfo extends GeneratedMessageLite<FilterEvaluationInfo, Builder> implements FilterEvaluationInfoOrBuilder {
+    public static final class FilterEvaluationInfo extends GeneratedMessageLite<FilterEvaluationInfo, FilterEvaluationInfo.Builder> implements FilterEvaluationInfoOrBuilder {
         private static final FilterEvaluationInfo DEFAULT_INSTANCE;
         private static volatile Parser<FilterEvaluationInfo> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -320,7 +320,7 @@ public final class FilterRules {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AvailabilityProblem extends GeneratedMessageLite<AvailabilityProblem, Builder> implements AvailabilityProblemOrBuilder {
+    public static final class AvailabilityProblem extends GeneratedMessageLite<AvailabilityProblem, AvailabilityProblem.Builder> implements AvailabilityProblemOrBuilder {
         private static final AvailabilityProblem DEFAULT_INSTANCE;
         private static volatile Parser<AvailabilityProblem> PARSER;
 
@@ -382,7 +382,7 @@ public final class FilterRules {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AvailabilityIssue extends GeneratedMessageLite<AvailabilityIssue, Builder> implements AvailabilityIssueOrBuilder {
+    public static final class AvailabilityIssue extends GeneratedMessageLite<AvailabilityIssue, AvailabilityIssue.Builder> implements AvailabilityIssueOrBuilder {
         private static final AvailabilityIssue DEFAULT_INSTANCE;
         private static volatile Parser<AvailabilityIssue> PARSER;
 
@@ -444,7 +444,7 @@ public final class FilterRules {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Availability extends GeneratedMessageLite<Availability, Builder> implements AvailabilityOrBuilder {
+    public static final class Availability extends GeneratedMessageLite<Availability, Availability.Builder> implements AvailabilityOrBuilder {
         private static final Availability DEFAULT_INSTANCE;
         private static volatile Parser<Availability> PARSER;
         private MessageSet backendAvailability_;
@@ -565,7 +565,7 @@ public final class FilterRules {
         }
 
         /* loaded from: classes2.dex */
-        public static final class PerDeviceAvailabilityRestriction extends GeneratedMessageLite<PerDeviceAvailabilityRestriction, Builder> implements PerDeviceAvailabilityRestrictionOrBuilder {
+        public static final class PerDeviceAvailabilityRestriction extends GeneratedMessageLite<PerDeviceAvailabilityRestriction, PerDeviceAvailabilityRestriction.Builder> implements PerDeviceAvailabilityRestrictionOrBuilder {
             private static final PerDeviceAvailabilityRestriction DEFAULT_INSTANCE;
             private static volatile Parser<PerDeviceAvailabilityRestriction> PARSER;
             private long androidId_;

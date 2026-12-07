@@ -7,7 +7,7 @@ import com.google.wireless.android.finsky.dfe.proto2api.BadgeLocation;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class Badge extends GeneratedMessageLite<Badge, Builder> implements BadgeOrBuilder {
+public final class Badge extends GeneratedMessageLite<Badge, Badge.Builder> implements BadgeOrBuilder {
     private static final Badge DEFAULT_INSTANCE;
     private static volatile Parser<Badge> PARSER;
     private static final Internal.ListAdapter.Converter<Integer, BadgeLocation.Id> badgeLocation_converter_ = new Internal.ListAdapter.Converter<Integer, BadgeLocation.Id>() { // from class: com.google.wireless.android.finsky.dfe.proto2api.Badge.1

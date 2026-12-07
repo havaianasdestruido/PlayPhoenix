@@ -16,17 +16,17 @@ public final class PlayMusicLogClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlaylogMusicClientExtension extends GeneratedMessageLite<PlaylogMusicClientExtension, Builder> implements PlaylogMusicClientExtensionOrBuilder {
+    public static final class PlaylogMusicClientExtension extends GeneratedMessageLite<PlaylogMusicClientExtension, PlaylogMusicClientExtension.Builder> implements PlaylogMusicClientExtensionOrBuilder {
         private static final PlaylogMusicClientExtension DEFAULT_INSTANCE;
         private static volatile Parser<PlaylogMusicClientExtension> PARSER;
 
         /* loaded from: classes2.dex */
-        public static final class ActivityEventInfo extends GeneratedMessageLite<ActivityEventInfo, Builder> implements ActivityEventInfoOrBuilder {
+        public static final class ActivityEventInfo extends GeneratedMessageLite<ActivityEventInfo, ActivityEventInfo.Builder> implements ActivityEventInfoOrBuilder {
             private static final ActivityEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<ActivityEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class ActivityEventDropped extends GeneratedMessageLite<ActivityEventDropped, Builder> implements ActivityEventDroppedOrBuilder {
+            public static final class ActivityEventDropped extends GeneratedMessageLite<ActivityEventDropped, ActivityEventDropped.Builder> implements ActivityEventDroppedOrBuilder {
                 private static final ActivityEventDropped DEFAULT_INSTANCE;
                 private static volatile Parser<ActivityEventDropped> PARSER;
                 private int bitField0_;
@@ -290,7 +290,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class AndroidDebugEventInfo extends GeneratedMessageLite<AndroidDebugEventInfo, Builder> implements AndroidDebugEventInfoOrBuilder {
+        public static final class AndroidDebugEventInfo extends GeneratedMessageLite<AndroidDebugEventInfo, AndroidDebugEventInfo.Builder> implements AndroidDebugEventInfoOrBuilder {
             private static final AndroidDebugEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<AndroidDebugEventInfo> PARSER;
             private int androidDebugEventType_;
@@ -442,7 +442,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class AndroidGpmApiUseInfo extends GeneratedMessageLite<AndroidGpmApiUseInfo, Builder> implements AndroidGpmApiUseInfoOrBuilder {
+        public static final class AndroidGpmApiUseInfo extends GeneratedMessageLite<AndroidGpmApiUseInfo, AndroidGpmApiUseInfo.Builder> implements AndroidGpmApiUseInfoOrBuilder {
             private static final AndroidGpmApiUseInfo DEFAULT_INSTANCE;
             private static volatile Parser<AndroidGpmApiUseInfo> PARSER;
 
@@ -504,7 +504,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class CallingPackageInfo extends GeneratedMessageLite<CallingPackageInfo, Builder> implements CallingPackageInfoOrBuilder {
+            public static final class CallingPackageInfo extends GeneratedMessageLite<CallingPackageInfo, CallingPackageInfo.Builder> implements CallingPackageInfoOrBuilder {
                 private static final CallingPackageInfo DEFAULT_INSTANCE;
                 private static volatile Parser<CallingPackageInfo> PARSER;
                 private int bitField0_;
@@ -713,7 +713,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class ContentProviderEventInfo extends GeneratedMessageLite<ContentProviderEventInfo, Builder> implements ContentProviderEventInfoOrBuilder {
+            public static final class ContentProviderEventInfo extends GeneratedMessageLite<ContentProviderEventInfo, ContentProviderEventInfo.Builder> implements ContentProviderEventInfoOrBuilder {
                 private static final ContentProviderEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<ContentProviderEventInfo> PARSER;
                 private int bitField0_;
@@ -869,12 +869,12 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class MediaBrowserEventInfo extends GeneratedMessageLite<MediaBrowserEventInfo, Builder> implements MediaBrowserEventInfoOrBuilder {
+            public static final class MediaBrowserEventInfo extends GeneratedMessageLite<MediaBrowserEventInfo, MediaBrowserEventInfo.Builder> implements MediaBrowserEventInfoOrBuilder {
                 private static final MediaBrowserEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<MediaBrowserEventInfo> PARSER;
 
                 /* loaded from: classes2.dex */
-                public static final class BrowseTreeInfo extends GeneratedMessageLite<BrowseTreeInfo, Builder> implements BrowseTreeInfoOrBuilder {
+                public static final class BrowseTreeInfo extends GeneratedMessageLite<BrowseTreeInfo, BrowseTreeInfo.Builder> implements BrowseTreeInfoOrBuilder {
                     private static final BrowseTreeInfo DEFAULT_INSTANCE;
                     private static volatile Parser<BrowseTreeInfo> PARSER;
                     private int bitField0_;
@@ -1087,7 +1087,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class MediaSessionEventInfo extends GeneratedMessageLite<MediaSessionEventInfo, Builder> implements MediaSessionEventInfoOrBuilder {
+            public static final class MediaSessionEventInfo extends GeneratedMessageLite<MediaSessionEventInfo, MediaSessionEventInfo.Builder> implements MediaSessionEventInfoOrBuilder {
                 private static final MediaSessionEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<MediaSessionEventInfo> PARSER;
                 private int bitField0_;
@@ -1323,7 +1323,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class AudioAdEventInfo extends GeneratedMessageLite<AudioAdEventInfo, Builder> implements AudioAdEventInfoOrBuilder {
+        public static final class AudioAdEventInfo extends GeneratedMessageLite<AudioAdEventInfo, AudioAdEventInfo.Builder> implements AudioAdEventInfoOrBuilder {
             private static final AudioAdEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<AudioAdEventInfo> PARSER;
             private int bitField0_;
@@ -1508,7 +1508,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class CastUserActionEventInfo extends GeneratedMessageLite<CastUserActionEventInfo, Builder> implements CastUserActionEventInfoOrBuilder {
+        public static final class CastUserActionEventInfo extends GeneratedMessageLite<CastUserActionEventInfo, CastUserActionEventInfo.Builder> implements CastUserActionEventInfoOrBuilder {
             private static final CastUserActionEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<CastUserActionEventInfo> PARSER;
 
@@ -1582,7 +1582,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DatabaseResetEventInfo extends GeneratedMessageLite<DatabaseResetEventInfo, Builder> implements DatabaseResetEventInfoOrBuilder {
+        public static final class DatabaseResetEventInfo extends GeneratedMessageLite<DatabaseResetEventInfo, DatabaseResetEventInfo.Builder> implements DatabaseResetEventInfoOrBuilder {
             private static final DatabaseResetEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<DatabaseResetEventInfo> PARSER;
 
@@ -1648,7 +1648,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DebugEventInfo extends GeneratedMessageLite<DebugEventInfo, Builder> implements DebugEventInfoOrBuilder {
+        public static final class DebugEventInfo extends GeneratedMessageLite<DebugEventInfo, DebugEventInfo.Builder> implements DebugEventInfoOrBuilder {
             private static final DebugEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<DebugEventInfo> PARSER;
 
@@ -1710,7 +1710,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class ErrorInfo extends GeneratedMessageLite<ErrorInfo, Builder> implements ErrorInfoOrBuilder {
+            public static final class ErrorInfo extends GeneratedMessageLite<ErrorInfo, ErrorInfo.Builder> implements ErrorInfoOrBuilder {
                 private static final ErrorInfo DEFAULT_INSTANCE;
                 private static volatile Parser<ErrorInfo> PARSER;
 
@@ -1826,7 +1826,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DisplayAdEventInfo extends GeneratedMessageLite<DisplayAdEventInfo, Builder> implements DisplayAdEventInfoOrBuilder {
+        public static final class DisplayAdEventInfo extends GeneratedMessageLite<DisplayAdEventInfo, DisplayAdEventInfo.Builder> implements DisplayAdEventInfoOrBuilder {
             private static final DisplayAdEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<DisplayAdEventInfo> PARSER;
             private int bitField0_;
@@ -2119,7 +2119,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class GcmEventInfo extends GeneratedMessageLite<GcmEventInfo, Builder> implements GcmEventInfoOrBuilder {
+        public static final class GcmEventInfo extends GeneratedMessageLite<GcmEventInfo, GcmEventInfo.Builder> implements GcmEventInfoOrBuilder {
             private static final GcmEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<GcmEventInfo> PARSER;
 
@@ -2177,7 +2177,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class OperationInfo extends GeneratedMessageLite<OperationInfo, Builder> implements OperationInfoOrBuilder {
+            public static final class OperationInfo extends GeneratedMessageLite<OperationInfo, OperationInfo.Builder> implements OperationInfoOrBuilder {
                 private static final OperationInfo DEFAULT_INSTANCE;
                 private static volatile Parser<OperationInfo> PARSER;
                 private int bitField0_;
@@ -2452,7 +2452,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class GiftEventInfo extends GeneratedMessageLite<GiftEventInfo, Builder> implements GiftEventInfoOrBuilder {
+        public static final class GiftEventInfo extends GeneratedMessageLite<GiftEventInfo, GiftEventInfo.Builder> implements GiftEventInfoOrBuilder {
             private static final GiftEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<GiftEventInfo> PARSER;
 
@@ -2518,7 +2518,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class InnerjamEventInfo extends GeneratedMessageLite<InnerjamEventInfo, Builder> implements InnerjamEventInfoOrBuilder {
+        public static final class InnerjamEventInfo extends GeneratedMessageLite<InnerjamEventInfo, InnerjamEventInfo.Builder> implements InnerjamEventInfoOrBuilder {
             private static final InnerjamEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<InnerjamEventInfo> PARSER;
 
@@ -2584,7 +2584,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class InternalFeedback extends GeneratedMessageLite<InternalFeedback, Builder> implements InternalFeedbackOrBuilder {
+            public static final class InternalFeedback extends GeneratedMessageLite<InternalFeedback, InternalFeedback.Builder> implements InternalFeedbackOrBuilder {
                 private static final InternalFeedback DEFAULT_INSTANCE;
                 private static volatile Parser<InternalFeedback> PARSER;
 
@@ -2696,7 +2696,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class InnerjamRequestTriggerInfo extends GeneratedMessageLite<InnerjamRequestTriggerInfo, Builder> implements InnerjamRequestTriggerInfoOrBuilder {
+        public static final class InnerjamRequestTriggerInfo extends GeneratedMessageLite<InnerjamRequestTriggerInfo, InnerjamRequestTriggerInfo.Builder> implements InnerjamRequestTriggerInfoOrBuilder {
             private static final InnerjamRequestTriggerInfo DEFAULT_INSTANCE;
             private static volatile Parser<InnerjamRequestTriggerInfo> PARSER;
             private int bitField0_;
@@ -3029,12 +3029,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class LatencyEventInfo extends GeneratedMessageLite<LatencyEventInfo, Builder> implements LatencyEventInfoOrBuilder {
+        public static final class LatencyEventInfo extends GeneratedMessageLite<LatencyEventInfo, LatencyEventInfo.Builder> implements LatencyEventInfoOrBuilder {
             private static final LatencyEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<LatencyEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class AndroidAdaptiveHomeLauncherStartupLatency extends GeneratedMessageLite<AndroidAdaptiveHomeLauncherStartupLatency, Builder> implements AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder {
+            public static final class AndroidAdaptiveHomeLauncherStartupLatency extends GeneratedMessageLite<AndroidAdaptiveHomeLauncherStartupLatency, AndroidAdaptiveHomeLauncherStartupLatency.Builder> implements AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder {
                 private static final AndroidAdaptiveHomeLauncherStartupLatency DEFAULT_INSTANCE;
                 private static volatile Parser<AndroidAdaptiveHomeLauncherStartupLatency> PARSER;
                 private int bitField0_;
@@ -3058,7 +3058,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Timestamps extends GeneratedMessageLite<Timestamps, Builder> implements TimestampsOrBuilder {
+                public static final class Timestamps extends GeneratedMessageLite<Timestamps, Timestamps.Builder> implements TimestampsOrBuilder {
                     private static final Timestamps DEFAULT_INSTANCE;
                     private static volatile Parser<Timestamps> PARSER;
                     private long adaptiveHomeOnCreateViewBeginMillis_;
@@ -3277,7 +3277,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class AndroidListenNowLauncherStartupLatency extends GeneratedMessageLite<AndroidListenNowLauncherStartupLatency, Builder> implements AndroidListenNowLauncherStartupLatencyOrBuilder {
+            public static final class AndroidListenNowLauncherStartupLatency extends GeneratedMessageLite<AndroidListenNowLauncherStartupLatency, AndroidListenNowLauncherStartupLatency.Builder> implements AndroidListenNowLauncherStartupLatencyOrBuilder {
                 private static final AndroidListenNowLauncherStartupLatency DEFAULT_INSTANCE;
                 private static volatile Parser<AndroidListenNowLauncherStartupLatency> PARSER;
                 private int bitField0_;
@@ -3301,7 +3301,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Timestamps extends GeneratedMessageLite<Timestamps, Builder> implements TimestampsOrBuilder {
+                public static final class Timestamps extends GeneratedMessageLite<Timestamps, Timestamps.Builder> implements TimestampsOrBuilder {
                     private static final Timestamps DEFAULT_INSTANCE;
                     private static volatile Parser<Timestamps> PARSER;
                     private int bitField0_;
@@ -3520,7 +3520,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class AudioAdSessionLatency extends GeneratedMessageLite<AudioAdSessionLatency, Builder> implements AudioAdSessionLatencyOrBuilder {
+            public static final class AudioAdSessionLatency extends GeneratedMessageLite<AudioAdSessionLatency, AudioAdSessionLatency.Builder> implements AudioAdSessionLatencyOrBuilder {
                 private static final AudioAdSessionLatency DEFAULT_INSTANCE;
                 private static volatile Parser<AudioAdSessionLatency> PARSER;
 
@@ -3536,7 +3536,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Context extends GeneratedMessageLite<Context, Builder> implements ContextOrBuilder {
+                public static final class Context extends GeneratedMessageLite<Context, Context.Builder> implements ContextOrBuilder {
                     private static final Context DEFAULT_INSTANCE;
                     private static volatile Parser<Context> PARSER;
 
@@ -3747,7 +3747,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class WebAppStartLatency extends GeneratedMessageLite<WebAppStartLatency, Builder> implements WebAppStartLatencyOrBuilder {
+            public static final class WebAppStartLatency extends GeneratedMessageLite<WebAppStartLatency, WebAppStartLatency.Builder> implements WebAppStartLatencyOrBuilder {
                 private static final WebAppStartLatency DEFAULT_INSTANCE;
                 private static volatile Parser<WebAppStartLatency> PARSER;
 
@@ -3859,7 +3859,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class MediaStoreMismatchRecoveryEventInfo extends GeneratedMessageLite<MediaStoreMismatchRecoveryEventInfo, Builder> implements MediaStoreMismatchRecoveryEventInfoOrBuilder {
+        public static final class MediaStoreMismatchRecoveryEventInfo extends GeneratedMessageLite<MediaStoreMismatchRecoveryEventInfo, MediaStoreMismatchRecoveryEventInfo.Builder> implements MediaStoreMismatchRecoveryEventInfoOrBuilder {
             private static final MediaStoreMismatchRecoveryEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<MediaStoreMismatchRecoveryEventInfo> PARSER;
             private int bitField0_;
@@ -4003,7 +4003,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class MemorySnapshotInfo extends GeneratedMessageLite<MemorySnapshotInfo, Builder> implements MemorySnapshotInfoOrBuilder {
+        public static final class MemorySnapshotInfo extends GeneratedMessageLite<MemorySnapshotInfo, MemorySnapshotInfo.Builder> implements MemorySnapshotInfoOrBuilder {
             private static final MemorySnapshotInfo DEFAULT_INSTANCE;
             private static volatile Parser<MemorySnapshotInfo> PARSER;
 
@@ -4073,7 +4073,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class NotificationEventInfo extends GeneratedMessageLite<NotificationEventInfo, Builder> implements NotificationEventInfoOrBuilder {
+        public static final class NotificationEventInfo extends GeneratedMessageLite<NotificationEventInfo, NotificationEventInfo.Builder> implements NotificationEventInfoOrBuilder {
             private static final NotificationEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<NotificationEventInfo> PARSER;
 
@@ -4089,7 +4089,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class ClickedInfo extends GeneratedMessageLite<ClickedInfo, Builder> implements ClickedInfoOrBuilder {
+            public static final class ClickedInfo extends GeneratedMessageLite<ClickedInfo, ClickedInfo.Builder> implements ClickedInfoOrBuilder {
                 private static final ClickedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<ClickedInfo> PARSER;
 
@@ -4105,7 +4105,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class ClickAction extends GeneratedMessageLite<ClickAction, Builder> implements ClickActionOrBuilder {
+                public static final class ClickAction extends GeneratedMessageLite<ClickAction, ClickAction.Builder> implements ClickActionOrBuilder {
                     private static final ClickAction DEFAULT_INSTANCE;
                     private static volatile Parser<ClickAction> PARSER;
                     private int bitField0_;
@@ -4259,7 +4259,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class ClickActionDetails extends GeneratedMessageLite<ClickActionDetails, Builder> implements ClickActionDetailsOrBuilder {
+                public static final class ClickActionDetails extends GeneratedMessageLite<ClickActionDetails, ClickActionDetails.Builder> implements ClickActionDetailsOrBuilder {
                     private static final ClickActionDetails DEFAULT_INSTANCE;
                     private static volatile Parser<ClickActionDetails> PARSER;
                     private int actionDetailCase_;
@@ -4391,7 +4391,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class DismissedInfo extends GeneratedMessageLite<DismissedInfo, Builder> implements DismissedInfoOrBuilder {
+            public static final class DismissedInfo extends GeneratedMessageLite<DismissedInfo, DismissedInfo.Builder> implements DismissedInfoOrBuilder {
                 private static final DismissedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<DismissedInfo> PARSER;
                 private int bitField0_;
@@ -4543,7 +4543,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class FetchedNotificationInfo extends GeneratedMessageLite<FetchedNotificationInfo, Builder> implements FetchedNotificationInfoOrBuilder {
+            public static final class FetchedNotificationInfo extends GeneratedMessageLite<FetchedNotificationInfo, FetchedNotificationInfo.Builder> implements FetchedNotificationInfoOrBuilder {
                 private static final FetchedNotificationInfo DEFAULT_INSTANCE;
                 private static volatile Parser<FetchedNotificationInfo> PARSER;
                 private int bitField0_;
@@ -4867,7 +4867,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class UnsupportedNotificationInfo extends GeneratedMessageLite<UnsupportedNotificationInfo, Builder> implements UnsupportedNotificationInfoOrBuilder {
+            public static final class UnsupportedNotificationInfo extends GeneratedMessageLite<UnsupportedNotificationInfo, UnsupportedNotificationInfo.Builder> implements UnsupportedNotificationInfoOrBuilder {
                 private static final UnsupportedNotificationInfo DEFAULT_INSTANCE;
                 private static volatile Parser<UnsupportedNotificationInfo> PARSER;
                 private int bitField0_;
@@ -5061,7 +5061,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class PinningEventInfo extends GeneratedMessageLite<PinningEventInfo, Builder> implements PinningEventInfoOrBuilder {
+        public static final class PinningEventInfo extends GeneratedMessageLite<PinningEventInfo, PinningEventInfo.Builder> implements PinningEventInfoOrBuilder {
             private static final PinningEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<PinningEventInfo> PARSER;
 
@@ -5127,7 +5127,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PinningStatusDetails extends GeneratedMessageLite<PinningStatusDetails, Builder> implements PinningStatusDetailsOrBuilder {
+            public static final class PinningStatusDetails extends GeneratedMessageLite<PinningStatusDetails, PinningStatusDetails.Builder> implements PinningStatusDetailsOrBuilder {
                 private static final PinningStatusDetails DEFAULT_INSTANCE;
                 private static volatile Parser<PinningStatusDetails> PARSER;
 
@@ -5239,7 +5239,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class PlaybackLatencyEventInfo extends GeneratedMessageLite<PlaybackLatencyEventInfo, Builder> implements PlaybackLatencyEventInfoOrBuilder {
+        public static final class PlaybackLatencyEventInfo extends GeneratedMessageLite<PlaybackLatencyEventInfo, PlaybackLatencyEventInfo.Builder> implements PlaybackLatencyEventInfoOrBuilder {
             private static final PlaybackLatencyEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<PlaybackLatencyEventInfo> PARSER;
             private int bitField0_;
@@ -5498,7 +5498,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class SyncEventInfo extends GeneratedMessageLite<SyncEventInfo, Builder> implements SyncEventInfoOrBuilder {
+        public static final class SyncEventInfo extends GeneratedMessageLite<SyncEventInfo, SyncEventInfo.Builder> implements SyncEventInfoOrBuilder {
             private static final SyncEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<SyncEventInfo> PARSER;
 
@@ -5514,7 +5514,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class FeedSyncInfo extends GeneratedMessageLite<FeedSyncInfo, Builder> implements FeedSyncInfoOrBuilder {
+            public static final class FeedSyncInfo extends GeneratedMessageLite<FeedSyncInfo, FeedSyncInfo.Builder> implements FeedSyncInfoOrBuilder {
                 private static final FeedSyncInfo DEFAULT_INSTANCE;
                 private static volatile Parser<FeedSyncInfo> PARSER;
                 private int bitField0_;
@@ -5799,7 +5799,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class VideoAdEventInfo extends GeneratedMessageLite<VideoAdEventInfo, Builder> implements VideoAdEventInfoOrBuilder {
+        public static final class VideoAdEventInfo extends GeneratedMessageLite<VideoAdEventInfo, VideoAdEventInfo.Builder> implements VideoAdEventInfoOrBuilder {
             private static final VideoAdEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<VideoAdEventInfo> PARSER;
             private int bitField0_;
@@ -6188,7 +6188,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class WoodstockSessionInfo extends GeneratedMessageLite<WoodstockSessionInfo, Builder> implements WoodstockSessionInfoOrBuilder {
+        public static final class WoodstockSessionInfo extends GeneratedMessageLite<WoodstockSessionInfo, WoodstockSessionInfo.Builder> implements WoodstockSessionInfoOrBuilder {
             private static final WoodstockSessionInfo DEFAULT_INSTANCE;
             private static volatile Parser<WoodstockSessionInfo> PARSER;
 
@@ -7022,7 +7022,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class ContainerId extends GeneratedMessageLite<ContainerId, Builder> implements ContainerIdOrBuilder {
+        public static final class ContainerId extends GeneratedMessageLite<ContainerId, ContainerId.Builder> implements ContainerIdOrBuilder {
             private static final ContainerId DEFAULT_INSTANCE;
             private static volatile Parser<ContainerId> PARSER;
             private int bitField0_;
@@ -7277,7 +7277,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Container extends GeneratedMessageLite<Container, Builder> implements ContainerOrBuilder {
+        public static final class Container extends GeneratedMessageLite<Container, Container.Builder> implements ContainerOrBuilder {
             private static final Container DEFAULT_INSTANCE;
             private static volatile Parser<Container> PARSER;
 
@@ -7539,7 +7539,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class RadioSeed extends GeneratedMessageLite<RadioSeed, Builder> implements RadioSeedOrBuilder {
+        public static final class RadioSeed extends GeneratedMessageLite<RadioSeed, RadioSeed.Builder> implements RadioSeedOrBuilder {
             private static final RadioSeed DEFAULT_INSTANCE;
             private static volatile Parser<RadioSeed> PARSER;
             private int bitField0_;
@@ -7713,7 +7713,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DetailPageInfo extends GeneratedMessageLite<DetailPageInfo, Builder> implements DetailPageInfoOrBuilder {
+        public static final class DetailPageInfo extends GeneratedMessageLite<DetailPageInfo, DetailPageInfo.Builder> implements DetailPageInfoOrBuilder {
             private static final DetailPageInfo DEFAULT_INSTANCE;
             private static volatile Parser<DetailPageInfo> PARSER;
 
@@ -7775,7 +7775,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Card extends GeneratedMessageLite<Card, Builder> implements CardOrBuilder {
+        public static final class Card extends GeneratedMessageLite<Card, Card.Builder> implements CardOrBuilder {
             private static final Card DEFAULT_INSTANCE;
             private static volatile Parser<Card> PARSER;
 
@@ -7833,7 +7833,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class CardsCollection extends GeneratedMessageLite<CardsCollection, Builder> implements CardsCollectionOrBuilder {
+            public static final class CardsCollection extends GeneratedMessageLite<CardsCollection, CardsCollection.Builder> implements CardsCollectionOrBuilder {
                 private static final CardsCollection DEFAULT_INSTANCE;
                 private static volatile Parser<CardsCollection> PARSER;
                 private int bitField0_;
@@ -7981,7 +7981,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Intent extends GeneratedMessageLite<Intent, Builder> implements IntentOrBuilder {
+        public static final class Intent extends GeneratedMessageLite<Intent, Intent.Builder> implements IntentOrBuilder {
             private static final Intent DEFAULT_INSTANCE;
             private static volatile Parser<Intent> PARSER;
             private int bitField0_;
@@ -8175,7 +8175,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class PlayerEventInfo extends GeneratedMessageLite<PlayerEventInfo, Builder> implements PlayerEventInfoOrBuilder {
+        public static final class PlayerEventInfo extends GeneratedMessageLite<PlayerEventInfo, PlayerEventInfo.Builder> implements PlayerEventInfoOrBuilder {
             private static final PlayerEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<PlayerEventInfo> PARSER;
 
@@ -8264,7 +8264,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SideloadedTrackInfo extends GeneratedMessageLite<SideloadedTrackInfo, Builder> implements SideloadedTrackInfoOrBuilder {
+            public static final class SideloadedTrackInfo extends GeneratedMessageLite<SideloadedTrackInfo, SideloadedTrackInfo.Builder> implements SideloadedTrackInfoOrBuilder {
                 private static final SideloadedTrackInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SideloadedTrackInfo> PARSER;
                 private int bitField0_;
@@ -8332,7 +8332,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class SideloadedMetadata extends GeneratedMessageLite<SideloadedMetadata, Builder> implements SideloadedMetadataOrBuilder {
+                public static final class SideloadedMetadata extends GeneratedMessageLite<SideloadedMetadata, SideloadedMetadata.Builder> implements SideloadedMetadataOrBuilder {
                     private static final SideloadedMetadata DEFAULT_INSTANCE;
                     private static volatile Parser<SideloadedMetadata> PARSER;
                     private int bitField0_;
@@ -8520,7 +8520,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PlayInfo extends GeneratedMessageLite<PlayInfo, Builder> implements PlayInfoOrBuilder {
+            public static final class PlayInfo extends GeneratedMessageLite<PlayInfo, PlayInfo.Builder> implements PlayInfoOrBuilder {
                 private static final PlayInfo DEFAULT_INSTANCE;
                 private static volatile Parser<PlayInfo> PARSER;
 
@@ -8636,7 +8636,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SeekInfo extends GeneratedMessageLite<SeekInfo, Builder> implements SeekInfoOrBuilder {
+            public static final class SeekInfo extends GeneratedMessageLite<SeekInfo, SeekInfo.Builder> implements SeekInfoOrBuilder {
                 private static final SeekInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SeekInfo> PARSER;
                 private int bitField0_;
@@ -8729,7 +8729,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PlaybackErrorInfo extends GeneratedMessageLite<PlaybackErrorInfo, Builder> implements PlaybackErrorInfoOrBuilder {
+            public static final class PlaybackErrorInfo extends GeneratedMessageLite<PlaybackErrorInfo, PlaybackErrorInfo.Builder> implements PlaybackErrorInfoOrBuilder {
                 private static final PlaybackErrorInfo DEFAULT_INSTANCE;
                 private static volatile Parser<PlaybackErrorInfo> PARSER;
                 private int bitField0_;
@@ -8875,7 +8875,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class RatingInfo extends GeneratedMessageLite<RatingInfo, Builder> implements RatingInfoOrBuilder {
+            public static final class RatingInfo extends GeneratedMessageLite<RatingInfo, RatingInfo.Builder> implements RatingInfoOrBuilder {
                 private static final RatingInfo DEFAULT_INSTANCE;
                 private static volatile Parser<RatingInfo> PARSER;
 
@@ -8987,7 +8987,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class LoadingInfo extends GeneratedMessageLite<LoadingInfo, Builder> implements LoadingInfoOrBuilder {
+            public static final class LoadingInfo extends GeneratedMessageLite<LoadingInfo, LoadingInfo.Builder> implements LoadingInfoOrBuilder {
                 private static final LoadingInfo DEFAULT_INSTANCE;
                 private static volatile Parser<LoadingInfo> PARSER;
 
@@ -9099,7 +9099,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class QueueEventInfo extends GeneratedMessageLite<QueueEventInfo, Builder> implements QueueEventInfoOrBuilder {
+        public static final class QueueEventInfo extends GeneratedMessageLite<QueueEventInfo, QueueEventInfo.Builder> implements QueueEventInfoOrBuilder {
             private static final QueueEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<QueueEventInfo> PARSER;
 
@@ -9165,7 +9165,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class StationGetFeedMaxInfo extends GeneratedMessageLite<StationGetFeedMaxInfo, Builder> implements StationGetFeedMaxInfoOrBuilder {
+            public static final class StationGetFeedMaxInfo extends GeneratedMessageLite<StationGetFeedMaxInfo, StationGetFeedMaxInfo.Builder> implements StationGetFeedMaxInfoOrBuilder {
                 private static final StationGetFeedMaxInfo DEFAULT_INSTANCE;
                 private static volatile Parser<StationGetFeedMaxInfo> PARSER;
 
@@ -9277,7 +9277,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class NavigationEventInfo extends GeneratedMessageLite<NavigationEventInfo, Builder> implements NavigationEventInfoOrBuilder {
+        public static final class NavigationEventInfo extends GeneratedMessageLite<NavigationEventInfo, NavigationEventInfo.Builder> implements NavigationEventInfoOrBuilder {
             private static final NavigationEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<NavigationEventInfo> PARSER;
 
@@ -9522,7 +9522,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class DurableDeepLinkInfo extends GeneratedMessageLite<DurableDeepLinkInfo, Builder> implements DurableDeepLinkInfoOrBuilder {
+            public static final class DurableDeepLinkInfo extends GeneratedMessageLite<DurableDeepLinkInfo, DurableDeepLinkInfo.Builder> implements DurableDeepLinkInfoOrBuilder {
                 private static final DurableDeepLinkInfo DEFAULT_INSTANCE;
                 private static volatile Parser<DurableDeepLinkInfo> PARSER;
                 private int bitField0_;
@@ -9616,7 +9616,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class NavbarItemClickedInfo extends GeneratedMessageLite<NavbarItemClickedInfo, Builder> implements NavbarItemClickedInfoOrBuilder {
+            public static final class NavbarItemClickedInfo extends GeneratedMessageLite<NavbarItemClickedInfo, NavbarItemClickedInfo.Builder> implements NavbarItemClickedInfoOrBuilder {
                 private static final NavbarItemClickedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<NavbarItemClickedInfo> PARSER;
                 private int bitField0_;
@@ -9696,7 +9696,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SearchInfo extends GeneratedMessageLite<SearchInfo, Builder> implements SearchInfoOrBuilder {
+            public static final class SearchInfo extends GeneratedMessageLite<SearchInfo, SearchInfo.Builder> implements SearchInfoOrBuilder {
                 private static final SearchInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SearchInfo> PARSER;
 
@@ -9766,7 +9766,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class ExplicitSearchQueryInfo extends GeneratedMessageLite<ExplicitSearchQueryInfo, Builder> implements ExplicitSearchQueryInfoOrBuilder {
+                public static final class ExplicitSearchQueryInfo extends GeneratedMessageLite<ExplicitSearchQueryInfo, ExplicitSearchQueryInfo.Builder> implements ExplicitSearchQueryInfoOrBuilder {
                     private static final ExplicitSearchQueryInfo DEFAULT_INSTANCE;
                     private static volatile Parser<ExplicitSearchQueryInfo> PARSER;
                     private int bitField0_;
@@ -9847,7 +9847,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class SuggestionInfo extends GeneratedMessageLite<SuggestionInfo, Builder> implements SuggestionInfoOrBuilder {
+                public static final class SuggestionInfo extends GeneratedMessageLite<SuggestionInfo, SuggestionInfo.Builder> implements SuggestionInfoOrBuilder {
                     private static final SuggestionInfo DEFAULT_INSTANCE;
                     private static volatile Parser<SuggestionInfo> PARSER;
 
@@ -10085,7 +10085,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class YouTubeVideoWatchedInfo extends GeneratedMessageLite<YouTubeVideoWatchedInfo, Builder> implements YouTubeVideoWatchedInfoOrBuilder {
+            public static final class YouTubeVideoWatchedInfo extends GeneratedMessageLite<YouTubeVideoWatchedInfo, YouTubeVideoWatchedInfo.Builder> implements YouTubeVideoWatchedInfoOrBuilder {
                 private static final YouTubeVideoWatchedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<YouTubeVideoWatchedInfo> PARSER;
                 private int bitField0_;
@@ -10166,7 +10166,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SoundSearchInfo extends GeneratedMessageLite<SoundSearchInfo, Builder> implements SoundSearchInfoOrBuilder {
+            public static final class SoundSearchInfo extends GeneratedMessageLite<SoundSearchInfo, SoundSearchInfo.Builder> implements SoundSearchInfoOrBuilder {
                 private static final SoundSearchInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SoundSearchInfo> PARSER;
                 private int bitField0_;
@@ -10314,7 +10314,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class UpsellClickedInfo extends GeneratedMessageLite<UpsellClickedInfo, Builder> implements UpsellClickedInfoOrBuilder {
+            public static final class UpsellClickedInfo extends GeneratedMessageLite<UpsellClickedInfo, UpsellClickedInfo.Builder> implements UpsellClickedInfoOrBuilder {
                 private static final UpsellClickedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<UpsellClickedInfo> PARSER;
                 private int bitField0_;
@@ -10463,7 +10463,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class AutoplayEventInfo extends GeneratedMessageLite<AutoplayEventInfo, Builder> implements AutoplayEventInfoOrBuilder {
+            public static final class AutoplayEventInfo extends GeneratedMessageLite<AutoplayEventInfo, AutoplayEventInfo.Builder> implements AutoplayEventInfoOrBuilder {
                 private static final AutoplayEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<AutoplayEventInfo> PARSER;
 
@@ -10575,7 +10575,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PreviewPlayerEventInfo extends GeneratedMessageLite<PreviewPlayerEventInfo, Builder> implements PreviewPlayerEventInfoOrBuilder {
+            public static final class PreviewPlayerEventInfo extends GeneratedMessageLite<PreviewPlayerEventInfo, PreviewPlayerEventInfo.Builder> implements PreviewPlayerEventInfoOrBuilder {
                 private static final PreviewPlayerEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<PreviewPlayerEventInfo> PARSER;
                 private int bitField0_;
@@ -10715,7 +10715,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PlaylistInteractionInfo extends GeneratedMessageLite<PlaylistInteractionInfo, Builder> implements PlaylistInteractionInfoOrBuilder {
+            public static final class PlaylistInteractionInfo extends GeneratedMessageLite<PlaylistInteractionInfo, PlaylistInteractionInfo.Builder> implements PlaylistInteractionInfoOrBuilder {
                 private static final PlaylistInteractionInfo DEFAULT_INSTANCE;
                 private static volatile Parser<PlaylistInteractionInfo> PARSER;
 
@@ -10827,7 +10827,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class SignupEventInfo extends GeneratedMessageLite<SignupEventInfo, Builder> implements SignupEventInfoOrBuilder {
+        public static final class SignupEventInfo extends GeneratedMessageLite<SignupEventInfo, SignupEventInfo.Builder> implements SignupEventInfoOrBuilder {
             private static final SignupEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<SignupEventInfo> PARSER;
 
@@ -10901,7 +10901,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class OfferTemplateInfo extends GeneratedMessageLite<OfferTemplateInfo, Builder> implements OfferTemplateInfoOrBuilder {
+            public static final class OfferTemplateInfo extends GeneratedMessageLite<OfferTemplateInfo, OfferTemplateInfo.Builder> implements OfferTemplateInfoOrBuilder {
                 private static final OfferTemplateInfo DEFAULT_INSTANCE;
                 private static volatile Parser<OfferTemplateInfo> PARSER;
 
@@ -11081,7 +11081,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class OfferInfo extends GeneratedMessageLite<OfferInfo, Builder> implements OfferInfoOrBuilder {
+                public static final class OfferInfo extends GeneratedMessageLite<OfferInfo, OfferInfo.Builder> implements OfferInfoOrBuilder {
                     private static final OfferInfo DEFAULT_INSTANCE;
                     private static volatile Parser<OfferInfo> PARSER;
                     private int bitField0_;
@@ -11239,7 +11239,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class DeviceSignupPageViewInfo extends GeneratedMessageLite<DeviceSignupPageViewInfo, Builder> implements DeviceSignupPageViewInfoOrBuilder {
+            public static final class DeviceSignupPageViewInfo extends GeneratedMessageLite<DeviceSignupPageViewInfo, DeviceSignupPageViewInfo.Builder> implements DeviceSignupPageViewInfoOrBuilder {
                 private static final DeviceSignupPageViewInfo DEFAULT_INSTANCE;
                 private static volatile Parser<DeviceSignupPageViewInfo> PARSER;
 
@@ -11375,7 +11375,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class WebSignupPageViewInfo extends GeneratedMessageLite<WebSignupPageViewInfo, Builder> implements WebSignupPageViewInfoOrBuilder {
+            public static final class WebSignupPageViewInfo extends GeneratedMessageLite<WebSignupPageViewInfo, WebSignupPageViewInfo.Builder> implements WebSignupPageViewInfoOrBuilder {
                 private static final WebSignupPageViewInfo DEFAULT_INSTANCE;
                 private static volatile Parser<WebSignupPageViewInfo> PARSER;
 
@@ -11502,7 +11502,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SubscriptionCancellationInfo extends GeneratedMessageLite<SubscriptionCancellationInfo, Builder> implements SubscriptionCancellationInfoOrBuilder {
+            public static final class SubscriptionCancellationInfo extends GeneratedMessageLite<SubscriptionCancellationInfo, SubscriptionCancellationInfo.Builder> implements SubscriptionCancellationInfoOrBuilder {
                 private static final SubscriptionCancellationInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SubscriptionCancellationInfo> PARSER;
                 private int bitField0_;
@@ -11677,7 +11677,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class CurrentOfferInfo extends GeneratedMessageLite<CurrentOfferInfo, Builder> implements CurrentOfferInfoOrBuilder {
+            public static final class CurrentOfferInfo extends GeneratedMessageLite<CurrentOfferInfo, CurrentOfferInfo.Builder> implements CurrentOfferInfoOrBuilder {
                 private static final CurrentOfferInfo DEFAULT_INSTANCE;
                 private static volatile Parser<CurrentOfferInfo> PARSER;
                 private int bitField0_;
@@ -11888,7 +11888,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class UploadEventInfo extends GeneratedMessageLite<UploadEventInfo, Builder> implements UploadEventInfoOrBuilder {
+        public static final class UploadEventInfo extends GeneratedMessageLite<UploadEventInfo, UploadEventInfo.Builder> implements UploadEventInfoOrBuilder {
             private static final UploadEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<UploadEventInfo> PARSER;
 
@@ -11950,7 +11950,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DownloadEventInfo extends GeneratedMessageLite<DownloadEventInfo, Builder> implements DownloadEventInfoOrBuilder {
+        public static final class DownloadEventInfo extends GeneratedMessageLite<DownloadEventInfo, DownloadEventInfo.Builder> implements DownloadEventInfoOrBuilder {
             private static final DownloadEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<DownloadEventInfo> PARSER;
             private int bitField0_;
@@ -12374,7 +12374,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class DownloadPacketLatencyInfo extends GeneratedMessageLite<DownloadPacketLatencyInfo, Builder> implements DownloadPacketLatencyInfoOrBuilder {
+            public static final class DownloadPacketLatencyInfo extends GeneratedMessageLite<DownloadPacketLatencyInfo, DownloadPacketLatencyInfo.Builder> implements DownloadPacketLatencyInfoOrBuilder {
                 private static final DownloadPacketLatencyInfo DEFAULT_INSTANCE;
                 private static volatile Parser<DownloadPacketLatencyInfo> PARSER;
                 private int bitField0_;
@@ -12937,7 +12937,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class TimingEventInfo extends GeneratedMessageLite<TimingEventInfo, Builder> implements TimingEventInfoOrBuilder {
+        public static final class TimingEventInfo extends GeneratedMessageLite<TimingEventInfo, TimingEventInfo.Builder> implements TimingEventInfoOrBuilder {
             private static final TimingEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<TimingEventInfo> PARSER;
             private int bitField0_;
@@ -13217,7 +13217,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class CastEventInfo extends GeneratedMessageLite<CastEventInfo, Builder> implements CastEventInfoOrBuilder {
+        public static final class CastEventInfo extends GeneratedMessageLite<CastEventInfo, CastEventInfo.Builder> implements CastEventInfoOrBuilder {
             private static final CastEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<CastEventInfo> PARSER;
 
@@ -13279,7 +13279,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class CastSenderEventInfo extends GeneratedMessageLite<CastSenderEventInfo, Builder> implements CastSenderEventInfoOrBuilder {
+        public static final class CastSenderEventInfo extends GeneratedMessageLite<CastSenderEventInfo, CastSenderEventInfo.Builder> implements CastSenderEventInfoOrBuilder {
             private static final CastSenderEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<CastSenderEventInfo> PARSER;
 
@@ -13299,7 +13299,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SmartSpeakerStatus extends GeneratedMessageLite<SmartSpeakerStatus, Builder> implements SmartSpeakerStatusOrBuilder {
+            public static final class SmartSpeakerStatus extends GeneratedMessageLite<SmartSpeakerStatus, SmartSpeakerStatus.Builder> implements SmartSpeakerStatusOrBuilder {
                 private static final SmartSpeakerStatus DEFAULT_INSTANCE;
                 private static volatile Parser<SmartSpeakerStatus> PARSER;
                 private int bitField0_;
@@ -13401,7 +13401,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class TrackInfo extends GeneratedMessageLite<TrackInfo, Builder> implements TrackInfoOrBuilder {
+            public static final class TrackInfo extends GeneratedMessageLite<TrackInfo, TrackInfo.Builder> implements TrackInfoOrBuilder {
                 private static final TrackInfo DEFAULT_INSTANCE;
                 private static volatile Parser<TrackInfo> PARSER;
                 private int bitField0_;
@@ -13969,7 +13969,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Status extends GeneratedMessageLite<Status, Builder> implements StatusOrBuilder {
+            public static final class Status extends GeneratedMessageLite<Status, Status.Builder> implements StatusOrBuilder {
                 private static final Status DEFAULT_INSTANCE;
                 private static volatile Parser<Status> PARSER;
                 private int bitField0_;
@@ -14071,7 +14071,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class RouteInfo extends GeneratedMessageLite<RouteInfo, Builder> implements RouteInfoOrBuilder {
+            public static final class RouteInfo extends GeneratedMessageLite<RouteInfo, RouteInfo.Builder> implements RouteInfoOrBuilder {
                 private static final RouteInfo DEFAULT_INSTANCE;
                 private static volatile Parser<RouteInfo> PARSER;
                 private int bitField0_;

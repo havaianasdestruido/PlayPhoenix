@@ -19,7 +19,7 @@ public final class IconTextButtonV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class IconTextButtonDescriptor extends GeneratedMessageLite<IconTextButtonDescriptor, Builder> implements IconTextButtonDescriptorOrBuilder {
+    public static final class IconTextButtonDescriptor extends GeneratedMessageLite<IconTextButtonDescriptor, IconTextButtonDescriptor.Builder> implements IconTextButtonDescriptorOrBuilder {
         private static final IconTextButtonDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<IconTextButtonDescriptor> PARSER;
         private ColorV1Proto.Color backgroundColor_;

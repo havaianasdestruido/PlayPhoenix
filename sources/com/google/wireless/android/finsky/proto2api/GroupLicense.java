@@ -15,7 +15,7 @@ public final class GroupLicense {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GroupLicenseInfo extends GeneratedMessageLite<GroupLicenseInfo, Builder> implements GroupLicenseInfoOrBuilder {
+    public static final class GroupLicenseInfo extends GeneratedMessageLite<GroupLicenseInfo, GroupLicenseInfo.Builder> implements GroupLicenseInfoOrBuilder {
         private static final GroupLicenseInfo DEFAULT_INSTANCE;
         private static volatile Parser<GroupLicenseInfo> PARSER;
         public static final GeneratedMessageLite.GeneratedExtension<MessageSet, GroupLicenseInfo> messageSetExtension;

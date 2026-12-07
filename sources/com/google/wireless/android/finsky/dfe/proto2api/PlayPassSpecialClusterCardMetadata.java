@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayPassSpecialClusterCardMetadata extends GeneratedMessageLite<PlayPassSpecialClusterCardMetadata, Builder> implements PlayPassSpecialClusterCardMetadataOrBuilder {
+public final class PlayPassSpecialClusterCardMetadata extends GeneratedMessageLite<PlayPassSpecialClusterCardMetadata, PlayPassSpecialClusterCardMetadata.Builder> implements PlayPassSpecialClusterCardMetadataOrBuilder {
     private static final PlayPassSpecialClusterCardMetadata DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassSpecialClusterCardMetadata> PARSER;
     private byte memoizedIsInitialized = 2;

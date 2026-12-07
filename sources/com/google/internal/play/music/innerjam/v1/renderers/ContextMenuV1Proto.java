@@ -20,7 +20,7 @@ public final class ContextMenuV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ContextMenuDescriptor extends GeneratedMessageLite<ContextMenuDescriptor, Builder> implements ContextMenuDescriptorOrBuilder {
+    public static final class ContextMenuDescriptor extends GeneratedMessageLite<ContextMenuDescriptor, ContextMenuDescriptor.Builder> implements ContextMenuDescriptorOrBuilder {
         private static final ContextMenuDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<ContextMenuDescriptor> PARSER;
         private Internal.ProtobufList<ContextMenuItemDescriptor> items_ = emptyProtobufList();
@@ -126,7 +126,7 @@ public final class ContextMenuV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ContextMenuItemDescriptor extends GeneratedMessageLite<ContextMenuItemDescriptor, Builder> implements ContextMenuItemDescriptorOrBuilder {
+    public static final class ContextMenuItemDescriptor extends GeneratedMessageLite<ContextMenuItemDescriptor, ContextMenuItemDescriptor.Builder> implements ContextMenuItemDescriptorOrBuilder {
         private static final ContextMenuItemDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<ContextMenuItemDescriptor> PARSER;
         private ActionListV1Proto.Action clickAction_;

@@ -13,7 +13,7 @@ public final class SharedProtos {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SharedEnums extends GeneratedMessageLite<SharedEnums, Builder> implements SharedEnumsOrBuilder {
+    public static final class SharedEnums extends GeneratedMessageLite<SharedEnums, SharedEnums.Builder> implements SharedEnumsOrBuilder {
         private static final SharedEnums DEFAULT_INSTANCE;
         private static volatile Parser<SharedEnums> PARSER;
 

@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class CrossSellBundles extends GeneratedMessageLite<CrossSellBundles, Builder> implements CrossSellBundlesOrBuilder {
+public final class CrossSellBundles extends GeneratedMessageLite<CrossSellBundles, CrossSellBundles.Builder> implements CrossSellBundlesOrBuilder {
     private static final CrossSellBundles DEFAULT_INSTANCE;
     private static volatile Parser<CrossSellBundles> PARSER;
     private int bitField0_;

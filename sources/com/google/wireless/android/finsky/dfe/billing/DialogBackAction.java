@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogBackAction extends GeneratedMessageLite<DialogBackAction, Builder> implements DialogBackActionOrBuilder {
+public final class DialogBackAction extends GeneratedMessageLite<DialogBackAction, DialogBackAction.Builder> implements DialogBackActionOrBuilder {
     private static final DialogBackAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogBackAction> PARSER;
     private DialogAction action_;

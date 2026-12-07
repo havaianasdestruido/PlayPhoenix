@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyAppsLowStorageAlertContainer extends GeneratedMessageLite<MyAppsLowStorageAlertContainer, Builder> implements MyAppsLowStorageAlertContainerOrBuilder {
+public final class MyAppsLowStorageAlertContainer extends GeneratedMessageLite<MyAppsLowStorageAlertContainer, MyAppsLowStorageAlertContainer.Builder> implements MyAppsLowStorageAlertContainerOrBuilder {
     private static final MyAppsLowStorageAlertContainer DEFAULT_INSTANCE;
     private static volatile Parser<MyAppsLowStorageAlertContainer> PARSER;
 

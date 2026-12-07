@@ -7,7 +7,7 @@ import com.google.wireless.android.finsky.dfe.assist.cards.proto2api.AssistCardB
 import com.google.wireless.android.finsky.dfe.assist.cards.proto2api.TextGroup;
 
 /* loaded from: classes2.dex */
-public final class GenericData extends GeneratedMessageLite<GenericData, Builder> implements GenericDataOrBuilder {
+public final class GenericData extends GeneratedMessageLite<GenericData, GenericData.Builder> implements GenericDataOrBuilder {
     private static final GenericData DEFAULT_INSTANCE;
     private static volatile Parser<GenericData> PARSER;
     private AssistCard assistCard_;

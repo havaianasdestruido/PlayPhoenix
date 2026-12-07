@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LinkActionParams extends GeneratedMessageLite<LinkActionParams, Builder> implements LinkActionParamsOrBuilder {
+public final class LinkActionParams extends GeneratedMessageLite<LinkActionParams, LinkActionParams.Builder> implements LinkActionParamsOrBuilder {
     private static final LinkActionParams DEFAULT_INSTANCE;
     private static volatile Parser<LinkActionParams> PARSER;
 

@@ -12,7 +12,7 @@ public final class AllKnownExperiments {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AllKnownExperimentsResponse extends GeneratedMessageLite<AllKnownExperimentsResponse, Builder> implements AllKnownExperimentsResponseOrBuilder {
+    public static final class AllKnownExperimentsResponse extends GeneratedMessageLite<AllKnownExperimentsResponse, AllKnownExperimentsResponse.Builder> implements AllKnownExperimentsResponseOrBuilder {
         private static final AllKnownExperimentsResponse DEFAULT_INSTANCE;
         private static volatile Parser<AllKnownExperimentsResponse> PARSER;
 
