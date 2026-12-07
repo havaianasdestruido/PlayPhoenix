@@ -48,7 +48,10 @@ jobs:
           ./gradlew --no-daemon --stacktrace :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
           build_status=${PIPESTATUS[0]}
           if [[ "$build_status" -ne 0 ]]; then
-            grep -E 'error:|AAPT: error|What went wrong:' "$RUNNER_TEMP/gradle-build.log" | head -n 40 | while IFS= read -r message; do
+            {
+              grep -E 'error:|AAPT: error|Execution failed|Could not resolve|Caused by:' "$RUNNER_TEMP/gradle-build.log" | head -n 30
+              awk '/^\* What went wrong:/{capture=1; count=0} capture && count++ < 30 {print}' "$RUNNER_TEMP/gradle-build.log"
+            } | head -n 50 | while IFS= read -r message; do
               echo "::error::$message"
             done
           fi
