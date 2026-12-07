@@ -522,9 +522,6 @@ androidComponents {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    if (project.hasProperty('javacMaxErrs')) {
-        options.compilerArgs += ['-Xmaxerrs', project.property('javacMaxErrs').toString(), '-XDcompilePolicy=simple', '-XDshould-stop.ifError=FLOW']
-    }
 }
 
 dependencies {
