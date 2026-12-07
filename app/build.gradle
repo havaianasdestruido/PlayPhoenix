@@ -36,8 +36,8 @@ android {
             java.exclude 'com/google/android/music/R.java'
             java.exclude 'junit/**', 'org/junit/**', 'org/hamcrest/**'
             res.srcDirs = ['../resources/res']
-            if (providers.gradleProperty('diagSkipPhase01Ids').isPresent()) {
-                res.exclude 'values/phase01_public_ids.xml'
+            if (providers.gradleProperty('diagSkipPhase01Styles').isPresent()) {
+                res.exclude 'values/phase01_app_styleables.xml'
             }
             assets.srcDirs = ['../resources/assets']
         }

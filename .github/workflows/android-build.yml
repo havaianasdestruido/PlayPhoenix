@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          ./gradlew --no-daemon --stacktrace -PdiagSkipPhase01Ids :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
+          ./gradlew --no-daemon --stacktrace -PdiagSkipPhase01Styles :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
           build_status=${PIPESTATUS[0]}
           if [[ "$build_status" -ne 0 ]]; then
             {
