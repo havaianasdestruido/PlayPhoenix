@@ -203,7 +203,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public Long remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         long[] jArr = this.array;

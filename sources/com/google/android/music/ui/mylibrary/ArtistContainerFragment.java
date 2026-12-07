@@ -763,5 +763,6 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 }

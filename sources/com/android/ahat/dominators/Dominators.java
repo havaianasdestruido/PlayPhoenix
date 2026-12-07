@@ -250,7 +250,7 @@ public class Dominators<Node> {
                         }
                     }
                 }
-                i++;
+                // unreachable: i++;
             }
             for (int i3 = 0; i3 < nodeSet.size; i3++) {
                 NodeS nodeS8 = nodeSet.nodes[i3];

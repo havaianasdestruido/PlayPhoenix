@@ -83,6 +83,7 @@ public class PodcastUtils {
                 throw th;
             }
             try {
+                if (false) { throw (MusicUtils.QueryException) null; }
                 if (columnIndexableCursor.moveToFirst()) {
                     String string = columnIndexableCursor.getString("episode_series_id", (String) null);
                     IOUtils.safeClose(columnIndexableCursor);
@@ -98,7 +99,7 @@ public class PodcastUtils {
             return null;
         } catch (Throwable th) {
             IOUtils.safeClose((java.io.Closeable) null);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 

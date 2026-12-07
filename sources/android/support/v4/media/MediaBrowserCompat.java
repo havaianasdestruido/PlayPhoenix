@@ -352,7 +352,7 @@ public final class MediaBrowserCompat {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
     public static class MediaBrowserImplBase implements MediaBrowserImpl, MediaBrowserServiceCallbackImpl {
-        final ConnectionCallback mCallback;
+        ConnectionCallback mCallback = null;
         Messenger mCallbacksMessenger;
         final Context mContext;
         private Bundle mExtras;
@@ -967,7 +967,7 @@ public final class MediaBrowserCompat {
             super((android.os.Parcel) null);
 
         }
-        private final ItemCallback mCallback;
+        private ItemCallback mCallback;
         private final String mMediaId;
 
         @Override // android.support.v4.os.ResultReceiver
@@ -1028,7 +1028,7 @@ public final class MediaBrowserCompat {
             super((android.os.Parcel) null);
 
         }
-        private final String mAction;
+        private String mAction;
         private final CustomActionCallback mCallback;
         private final Bundle mExtras;
 

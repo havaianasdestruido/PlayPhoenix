@@ -1216,7 +1216,7 @@ public class MusicFile extends Syncable {
     }
 
     public static void deleteByLocalId(Context context, long localId) {
-        SQLiteStatement compileDeleteByLocalIdStatement;
+        SQLiteStatement compileDeleteByLocalIdStatement = null;
         Store store = Store.getInstance(context);
         DatabaseWrapper beginWriteTxn = store.beginWriteTxn();
         SQLiteStatement sQLiteStatement = null;

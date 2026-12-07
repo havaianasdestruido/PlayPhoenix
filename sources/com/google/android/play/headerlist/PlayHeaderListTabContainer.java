@@ -164,7 +164,7 @@ public class PlayHeaderListTabContainer extends LinearLayout {
 
     @Override // android.widget.LinearLayout, android.view.View
     protected void onDraw(Canvas canvas) {
-        View childAt;
+        View childAt = null;
         if (getChildCount() > 0 && this.mIndexForSelection < getChildCount()) {
             getUnderlineEdges(getChildAt(this.mIndexForSelection), sSelectedLeftRight);
             if (this.mSelectionOffset > 0.0f && this.mIndexForSelection < getChildCount() - 1) {

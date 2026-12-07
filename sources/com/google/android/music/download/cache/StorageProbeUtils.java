@@ -183,12 +183,12 @@ public class StorageProbeUtils {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static Set<DiscoveredLocation> getLocationsWithMountService(Context context) {
-        int i;
-        Object mountService;
-        Method method;
-        Method method2;
-        Method method3;
-        Object invoke;
+        int i = 0;
+        Object mountService = null;
+        Method method = null;
+        Method method2 = null;
+        Method method3 = null;
+        Object invoke = null;
         Method method4;
         DiscoveredLocation discoveredLocation;
         Context context2 = context;

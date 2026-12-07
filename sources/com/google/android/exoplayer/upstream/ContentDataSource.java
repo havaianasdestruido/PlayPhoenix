@@ -66,14 +66,15 @@ public final class ContentDataSource implements UriDataSource {
         if (j == 0) {
             return -1;
         }
-        if (j != -1) {
-            try {
+        int read;
+        try {
+            if (j != -1) {
                 readLength = (int) Math.min(j, readLength);
-            } catch (IOException e) {
-                throw new ContentDataSourceException(e);
             }
+            read = this.inputStream.read(buffer, offset, readLength);
+        } catch (IOException e) {
+            throw new ContentDataSourceException(e);
         }
-        int read = this.inputStream.read(buffer, offset, readLength);
         if (read > 0) {
             long j2 = this.bytesRemaining;
             if (j2 != -1) {

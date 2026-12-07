@@ -509,6 +509,7 @@ public abstract class BasePlayQueue implements PlayQueue {
             }
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -657,6 +658,7 @@ public abstract class BasePlayQueue implements PlayQueue {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private ContainerDescriptor getContainerAndUpdatePlayState(int position, boolean shouldUpdate) {
@@ -937,6 +939,7 @@ public abstract class BasePlayQueue implements PlayQueue {
             databaseWrapper = beginWriteTxn;
             basePlayQueue = this;
         }
+        throw new AssertionError("Unreachable");
     }
 
     protected PlayQueueAddResult playNext(ContainerDescriptor descriptor, Cursor tracksCursor, boolean shuffleContainer, int currentQueuePlayPosition) {
@@ -1293,6 +1296,7 @@ public abstract class BasePlayQueue implements PlayQueue {
             cursor = null;
             cursor2 = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private synchronized boolean appendUpdatedContainerItems(DatabaseWrapper db, Cursor existingItemsCursor, Cursor musicCursor, long queueContainerId, long startItemOrder, long startItemUnshuffledOrder, boolean isShuffleMode) {
@@ -1473,6 +1477,7 @@ public abstract class BasePlayQueue implements PlayQueue {
         } catch (Throwable th) {
             columnIndexableCursor = columnIndexableCursor3;
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -1778,6 +1783,7 @@ public abstract class BasePlayQueue implements PlayQueue {
         } catch (Throwable th) {
             columnIndexableCursor = playQueueCursor;
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.music.store.PlayQueue

@@ -49,6 +49,7 @@ class zzr extends FunctionCallImplementation {
             sb2.append(valueOf);
             sb = sb2.toString();
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.gms.tagmanager.FunctionCallImplementation

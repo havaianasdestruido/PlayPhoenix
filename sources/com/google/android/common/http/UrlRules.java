@@ -114,8 +114,8 @@ public class UrlRules {
     }
 
     public static synchronized UrlRules getRules(ContentResolver contentResolver) {
-        String substring;
-        String value;
+        String substring = null;
+        String value = null;
         synchronized (UrlRules.class) {
             Object versionToken = Gservices.getVersionToken(contentResolver);
             if (versionToken == sCachedVersionToken) {
@@ -133,14 +133,14 @@ public class UrlRules {
                 try {
                     substring = entry.getKey().substring(4);
                     value = entry.getValue();
+                    if (value != null && value.length() != 0) {
+                        if (Log.isLoggable("UrlRules", 2)) {
+                            Log.v("UrlRules", "  Rule " + substring + ": " + value);
+                        }
+                        arrayList.add(new Rule(substring, value));
+                    }
                 } catch (RuleFormatException e) {
                     Log.e("UrlRules", "Invalid rule from Gservices", e);
-                }
-                if (value != null && value.length() != 0) {
-                    if (Log.isLoggable("UrlRules", 2)) {
-                        Log.v("UrlRules", "  Rule " + substring + ": " + value);
-                    }
-                    arrayList.add(new Rule(substring, value));
                 }
             }
             sCachedRules = new UrlRules((Rule[]) arrayList.toArray(new Rule[arrayList.size()]));

@@ -65,7 +65,7 @@ public abstract class RefreshTask implements Runnable {
         final String simpleName;
         Snapshot snapshot;
         DataChange dataChange;
-        List<Data> freshData;
+        List<Data> freshData = null;
         DataList dataList = this.dataList;
         if ((dataList instanceof FilteredDataList) && ((FilteredDataList) dataList).filter != null) {
             simpleName = ((FilteredDataList) this.dataList).filter.getClass().getName();

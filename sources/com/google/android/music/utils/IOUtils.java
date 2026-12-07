@@ -67,6 +67,7 @@ public final class IOUtils {
         } catch (Throwable th) {
             byteArrayOutputStream = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     public static String getFileExtension(File file) {

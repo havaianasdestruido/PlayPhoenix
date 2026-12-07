@@ -81,7 +81,7 @@ public class zzjs implements zzjk {
     private zzjq zzf(List<zzqh<zzjq>> list) {
         zzjq zzjqVar;
         zzjq zzjqVar2;
-        zzjy zzjyVar;
+        zzjy zzjyVar = null;
         synchronized (this.zzrU) {
             if (this.zzLh) {
                 return new zzjq(-1);
@@ -93,33 +93,23 @@ public class zzjs implements zzjk {
             int i = -1;
             for (zzqh<zzjq> zzqhVar2 : list) {
                 long currentTimeMillis = com.google.android.gms.ads.internal.zzw.zzdd().currentTimeMillis();
-                if (j2 == 0) {
-                    try {
-                        try {
-                        } catch (RemoteException | InterruptedException | ExecutionException | TimeoutException e) {
-                            zzpf.w("Exception while processing an adapter; continuing with other adapters", e);
-                        }
-                        if (zzqhVar2.isDone()) {
-                            zzjqVar = zzqhVar2.get();
-                            zzjqVar2 = zzjqVar;
-                            this.zzLj.add(zzjqVar2);
-                            if (zzjqVar2 != null && zzjqVar2.zzKW == 0 && (zzjyVar = zzjqVar2.zzLb) != null && zzjyVar.zzhj() > i) {
-                                i = zzjyVar.zzhj();
-                                zzqhVar = zzqhVar2;
-                                zzjqVar3 = zzjqVar2;
-                            }
-                        }
-                    } finally {
-                        Math.max(j2 - (com.google.android.gms.ads.internal.zzw.zzdd().currentTimeMillis() - currentTimeMillis), 0L);
+                try {
+                    if (zzqhVar2.isDone()) {
+                        zzjqVar = zzqhVar2.get();
+                    } else {
+                        zzjqVar = zzqhVar2.get(j2, TimeUnit.MILLISECONDS);
                     }
-                }
-                zzjqVar = zzqhVar2.get(j2, TimeUnit.MILLISECONDS);
-                zzjqVar2 = zzjqVar;
-                this.zzLj.add(zzjqVar2);
-                if (zzjqVar2 != null) {
-                    i = zzjyVar.zzhj();
-                    zzqhVar = zzqhVar2;
-                    zzjqVar3 = zzjqVar2;
+                    zzjqVar2 = zzjqVar;
+                    this.zzLj.add(zzjqVar2);
+                    if (zzjqVar2 != null && zzjqVar2.zzKW == 0 && (zzjyVar = zzjqVar2.zzLb) != null && zzjyVar.zzhj() > i) {
+                        i = zzjyVar.zzhj();
+                        zzqhVar = zzqhVar2;
+                        zzjqVar3 = zzjqVar2;
+                    }
+                } catch (RemoteException | InterruptedException | ExecutionException | TimeoutException e) {
+                    zzpf.w("Exception while processing an adapter; continuing with other adapters", e);
+                } finally {
+                    j2 = Math.max(j2 - (com.google.android.gms.ads.internal.zzw.zzdd().currentTimeMillis() - currentTimeMillis), 0L);
                 }
             }
             zza(zzqhVar);

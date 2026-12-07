@@ -156,6 +156,7 @@ public class ContentDiskCache {
             return null;
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public synchronized <T extends MessageLite> T getProtoLite(String key, T defaultInstance) {

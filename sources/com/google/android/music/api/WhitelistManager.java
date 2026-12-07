@@ -162,6 +162,7 @@ public class WhitelistManager {
             return false;
         }
         try {
+            if (false) { throw (CertificateException) null; }
             try {
                 try {
                     byte[] digest = MessageDigest.getInstance("SHA1").digest(((X509Certificate) CertificateFactory.getInstance("X509").generateCertificate(new ByteArrayInputStream(packageInfo.signatures[0].toByteArray()))).getEncoded());

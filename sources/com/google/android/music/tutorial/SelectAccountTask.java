@@ -304,17 +304,15 @@ public class SelectAccountTask {
 
         /* JADX INFO: Access modifiers changed from: private */
         public OffersResponseJson getOffersForAccount(MusicCloud cloudClient, Account account, boolean redeemOffers) {
-            if (redeemOffers) {
-                try {
-                    if (this.mCoupon != null) {
-                        return cloudClient.getOffersForAccountAndRedeemCoupon(account, this.mCoupon, SelectAccountTask.this.mSignupNavigationContext.getNavigationOrigin());
-                    }
-                } catch (Exception e) {
-                    Log.e("SelectAccountTask", "getOffersFailed", e);
-                    return null;
+            try {
+                if (redeemOffers && this.mCoupon != null) {
+                    return cloudClient.getOffersForAccountAndRedeemCoupon(account, this.mCoupon, SelectAccountTask.this.mSignupNavigationContext.getNavigationOrigin());
                 }
+                return cloudClient.getOffersForAccount(account, SelectAccountTask.this.mSignupNavigationContext.getNavigationOrigin());
+            } catch (Exception e) {
+                Log.e("SelectAccountTask", "getOffersFailed", e);
+                return null;
             }
-            return cloudClient.getOffersForAccount(account, SelectAccountTask.this.mSignupNavigationContext.getNavigationOrigin());
         }
 
         private void pickBestAccountFromEntitlements(final Account[] accounts, final EntitlementStatusJson[] allEntitlements) {

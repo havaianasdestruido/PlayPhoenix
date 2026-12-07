@@ -28,8 +28,11 @@ public class TypefaceCompatUtil {
         String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
         for (int i = 0; i < 100; i++) {
             File file = new File(cacheDir, str + i);
-            if (file.createNewFile()) {
-                return file;
+            try {
+                if (file.createNewFile()) {
+                    return file;
+                }
+            } catch (IOException e) {
             }
         }
         return null;
@@ -114,6 +117,7 @@ public class TypefaceCompatUtil {
                     closeQuietly(fileOutputStream);
                     StrictMode.setThreadPolicy(allowThreadDiskWrites);
                     throw th;
+                    throw new AssertionError("Unreachable");
                 }
             } catch (IOException e) {
             }

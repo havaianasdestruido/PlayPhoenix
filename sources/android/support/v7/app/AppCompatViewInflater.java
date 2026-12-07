@@ -323,21 +323,17 @@ public class AppCompatViewInflater {
     private View createViewByPrefix(Context context, String str, String str2) throws ClassNotFoundException, InflateException {
         String str3;
         Constructor<? extends View> constructor = sConstructorMap.get(str);
-        if (constructor == null) {
-            if (str2 != null) {
-                try {
-                    str3 = str2 + str;
-                } catch (Exception e) {
-                    return null;
-                }
-            } else {
-                str3 = str;
+        try {
+            if (constructor == null) {
+                str3 = str2 != null ? str2 + str : str;
+                constructor = Class.forName(str3, false, context.getClassLoader()).asSubclass(View.class).getConstructor(sConstructorSignature);
+                sConstructorMap.put(str, constructor);
             }
-            constructor = Class.forName(str3, false, context.getClassLoader()).asSubclass(View.class).getConstructor(sConstructorSignature);
-            sConstructorMap.put(str, constructor);
+            constructor.setAccessible(true);
+            return constructor.newInstance(this.mConstructorArgs);
+        } catch (Exception e) {
+            return null;
         }
-        constructor.setAccessible(true);
-        return constructor.newInstance(this.mConstructorArgs);
     }
 
     private static Context themifyContext(Context context, AttributeSet attributeSet, boolean z, boolean z2) {
@@ -389,7 +385,7 @@ public class AppCompatViewInflater {
         }
 
         private void resolveMethod(Context context, String str) {
-            int id;
+            int id = 0;
             String str2;
             Method method;
             while (context != null) {

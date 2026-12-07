@@ -48,7 +48,7 @@ public class zzag {
 
     private static void zzc(DataLayer dataLayer, zzaj.zzd zzdVar) {
         zzaj.zzc[] zzcVarArr;
-        String str;
+        String str = null;
         for (zzaj.zzc zzcVar : zzdVar.zzkA) {
             if (zzcVar.zzaA == null) {
                 str = "GaExperimentRandom: No key";

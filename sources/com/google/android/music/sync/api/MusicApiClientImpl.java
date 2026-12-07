@@ -482,6 +482,7 @@ public class MusicApiClientImpl implements MusicApiClient {
                 MethodExecutionResult createAndExecuteMethod = createAndExecuteMethod(httpRequestCreator, account, musicUrl.toString());
                 inputStream = createAndExecuteMethod.mInputStream;
                 try {
+                    if (false) { throw (ConflictException) null; }
                     String str3 = createAndExecuteMethod.mEtag;
                     if (inputStream != null) {
                         if (itemInstance instanceof Track) {
@@ -545,6 +546,7 @@ public class MusicApiClientImpl implements MusicApiClient {
         } catch (Throwable th) {
             inputStream = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.music.sync.api.MusicApiClient

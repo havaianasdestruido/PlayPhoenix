@@ -207,6 +207,7 @@ public class WorkTypeConverters {
                                 objectOutputStream.writeBoolean(next.shouldTriggerForDescendants());
                             } else {
                                 try {
+                                    if (false) { throw (IOException) null; }
                                     break;
                                 } catch (IOException e) {
                                     ThrowableExtension.printStackTrace(e);
@@ -255,6 +256,7 @@ public class WorkTypeConverters {
         } catch (Throwable th) {
             objectOutputStream = objectOutputStream2;
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX WARN: Removed duplicated region for block: B:55:0x005c A[EXC_TOP_SPLITTER, SYNTHETIC] */

@@ -55,6 +55,7 @@ public final class KeepOnRadioUtils {
             MusicPreferences musicPreferences = MusicPreferences.getMusicPreferences(context, obj);
             try {
                 try {
+                    if (false) { throw (IOException) null; }
                     try {
                         try {
                             Account streamingAccount = musicPreferences.getStreamingAccount();
@@ -227,6 +228,7 @@ public final class KeepOnRadioUtils {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private static void addMusicIdsOfCachedSubmittedRadioSongs(DatabaseWrapper db, long radioStationId, ArrayList<Long> musicIds) {

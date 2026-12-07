@@ -96,7 +96,7 @@ public class InfiniteProgressBarSpinner extends Drawable implements Animatable {
 
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        float f;
+        float f = 0.0f;
         if (!getBounds().isEmpty()) {
             if (!isVisible() && !this.mFadeOutAnimator.isRunning()) {
                 return;

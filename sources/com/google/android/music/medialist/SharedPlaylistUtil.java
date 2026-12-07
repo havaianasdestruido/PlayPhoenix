@@ -29,6 +29,7 @@ public class SharedPlaylistUtil {
                 throw th;
             }
             try {
+                if (false) { throw (MusicUtils.QueryException) null; }
                 if (!columnIndexableCursor.moveToFirst()) {
                     Log.e("SharedPlaylistUtil", "Failed to get shared playlist - cursor is empty");
                     IOUtils.safeClose(columnIndexableCursor);
@@ -44,7 +45,7 @@ public class SharedPlaylistUtil {
             }
         } catch (Throwable th) {
             IOUtils.safeClose((java.io.Closeable) null);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 }

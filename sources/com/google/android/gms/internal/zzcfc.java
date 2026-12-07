@@ -352,7 +352,7 @@ public interface zzcfc {
         @Override // com.google.android.gms.internal.zzcgg
         /* renamed from: zzaz */
         public zzb mergeFrom(zzcfx zzcfxVar) throws IOException {
-            zzcgg zzcggVar;
+            zzcgg zzcggVar = null;
             while (true) {
                 int zzamJ = zzcfxVar.zzamJ();
                 if (zzamJ == 0) {
@@ -777,7 +777,7 @@ public interface zzcfc {
                             this.priority = zzamN2;
                             break;
                         }
-                        break;
+                        // unreachable: break;
                     case 34:
                         this.EQ = zzcfxVar.readString();
                         break;

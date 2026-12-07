@@ -386,6 +386,7 @@ public class zzw implements com.google.android.gms.internal.zzb {
             }
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.gms.internal.zzb

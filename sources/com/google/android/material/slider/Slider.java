@@ -71,11 +71,11 @@ public class Slider extends View {
     /* renamed from: com.google.android.material.slider.Slider$1  reason: invalid class name */
     /* loaded from: classes.dex */
     public class AnonymousClass1 implements View.OnFocusChangeListener {
-        final /* synthetic */ Slider this$0;
+
 
         @Override // android.view.View.OnFocusChangeListener
         public void onFocusChange(View v, boolean hasFocus) {
-            this.this$0.invalidate();
+            Slider.this.invalidate();
         }
     }
 
@@ -289,7 +289,7 @@ public class Slider extends View {
     }
 
     private void drawTrack(Canvas canvas, int width, int top) {
-        int i;
+        int i = 0;
         float f = this.trackSidePadding + (this.thumbPosition * width);
         if (f < i + width) {
             float f2 = top;

@@ -54,7 +54,7 @@ public final class TextFormatEscaper {
                             sb.append((char) ((byteAt & 7) + 48));
                             break;
                         }
-                        break;
+                        // unreachable: break;
                 }
             } else {
                 sb.append("\\\\");

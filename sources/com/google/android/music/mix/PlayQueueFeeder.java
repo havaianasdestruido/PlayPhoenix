@@ -69,12 +69,12 @@ public class PlayQueueFeeder extends LoggableHandler {
 
     /* loaded from: classes2.dex */
     private static class MixRequestData {
-        public final boolean canStream;
-        public final boolean isInitialRequest;
-        public final Listener listener;
-        public final MixDescriptor mix;
-        public final List<ContentIdentifier> recentlyPlayed;
-        public final boolean useFastFirstTrack;
+        public boolean canStream;
+        public boolean isInitialRequest;
+        public Listener listener;
+        public MixDescriptor mix;
+        public List<ContentIdentifier> recentlyPlayed;
+        public boolean useFastFirstTrack;
     }
 
     /* loaded from: classes2.dex */
@@ -315,7 +315,7 @@ public class PlayQueueFeeder extends LoggableHandler {
         RadioFeedResponse radioFeed;
         String str;
         List<Track> list;
-        String str2;
+        String str2 = null;
         int contentFilter = this.mMusicPreferences.getContentFilter();
         boolean z = mix.getType() == MixDescriptor.Type.LUCKY_RADIO;
         if (isInitialRequest) {
@@ -576,6 +576,7 @@ public class PlayQueueFeeder extends LoggableHandler {
                 RadioEditStationsResponse createRadioStation = this.mCloudClient.createRadioStation(syncableRadioStation, includeFeed, maxSize, contentFilter, mix.getSearchEntryContext());
                 if (RadioEditStationsResponse.validateResponse(createRadioStation)) {
                     try {
+                        if (false) { throw (IOException) null; }
                         if (createRadioStation.mMutateResponses != null && createRadioStation.mMutateResponses.size() != 0) {
                             RadioEditStationsResponse.MutateResponse mutateResponse = createRadioStation.mMutateResponses.get(0);
                             if (ConfigUtils.isWoodstockUser()) {
@@ -673,6 +674,7 @@ public class PlayQueueFeeder extends LoggableHandler {
         } catch (IOException e) {
             pair = pair2;
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX INFO: Access modifiers changed from: private */

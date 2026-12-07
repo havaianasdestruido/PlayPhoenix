@@ -221,7 +221,7 @@ public class StreamingHttpServer {
             } catch (Throwable th3) {
                 th = th3;
                 closeConnection(defaultHttpServerConnection2);
-                throw th;
+                if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
             }
         }
 

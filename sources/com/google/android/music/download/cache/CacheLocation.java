@@ -87,7 +87,7 @@ public final class CacheLocation {
     }
 
     public UUID createVolumeIdIfMissing() {
-        OutputStreamWriter outputStreamWriter;
+        OutputStreamWriter outputStreamWriter = null;
         synchronized (UUID_LOCK) {
             UUID volumeId = getVolumeId();
             if (volumeId != null) {
@@ -119,7 +119,7 @@ public final class CacheLocation {
                     return randomUUID;
                 } catch (Throwable th) {
                     IOUtils.safeClose(outputStreamWriter);
-                    throw th;
+                    if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
                 }
             }
             throw new UnsupportedOperationException("Directory needs to be created before attempting to add a volume ID to it");

@@ -67,10 +67,11 @@ public class zzlq extends zzpe {
         if (zzowVar == null) {
             zzowVar = zzW(i);
         }
+        final zzow finalZzowVar = zzowVar;
         zzpj.zzXk.post(new Runnable() { // from class: com.google.android.gms.internal.zzlq.1
             @Override // java.lang.Runnable
             public void run() {
-                zzlq.this.zzPD.zzb(zzowVar);
+                zzlq.this.zzPD.zzb(finalZzowVar);
             }
         });
     }

@@ -68,12 +68,12 @@ public interface zzv extends IInterface {
         /* JADX WARN: Type inference failed for: r0v8, types: [android.os.Bundle] */
         @Override // android.os.Binder
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
-            String[] createStringArray;
-            IBinder iBinder;
-            String str;
-            String str2;
-            String str3;
-            Bundle iBinder2;
+            String[] createStringArray = null;
+            IBinder iBinder = null;
+            String str = null;
+            String str2 = null;
+            String str3 = null;
+            Bundle iBinder2 = null;
             String str4;
             Bundle strArr;
             String str5;

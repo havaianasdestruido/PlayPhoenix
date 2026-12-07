@@ -441,6 +441,7 @@ public final class MusicContent extends MusicContentApi {
             } catch (Throwable th) {
                 columnIndexableCursor = null;
             }
+            throw new AssertionError("Unreachable");
         }
 
         public static Uri getPlaylistTracksUri(final long playlistId, final String shareToken, final int type) {
@@ -849,6 +850,7 @@ public final class MusicContent extends MusicContentApi {
             } catch (Throwable th) {
                 columnIndexableCursor = null;
             }
+            throw new AssertionError("Unreachable");
         }
 
         public static String getTrackMetajamIdFromLockerId(Context context, String trackLockerId) {
@@ -874,6 +876,7 @@ public final class MusicContent extends MusicContentApi {
                 return null;
             } catch (Throwable th) {
             }
+            throw new AssertionError("Unreachable");
         }
 
         public static boolean isLockerTrackStation(MixDescriptor.Type type, String id) {

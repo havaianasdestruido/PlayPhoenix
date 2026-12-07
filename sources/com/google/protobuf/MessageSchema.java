@@ -2149,7 +2149,7 @@ public final class MessageSchema<T> implements Schema<T> {
     }
 
     private int parseRepeatedField(T message, byte[] data, int position, int limit, int tag, int number, int wireType, int bufferPosition, long typeAndOffset, int fieldType, long fieldOffset, ArrayDecoders.Registers registers) throws IOException {
-        int decodeVarint32List;
+        int decodeVarint32List = 0;
         Internal.ProtobufList protobufList = (Internal.ProtobufList) UNSAFE.getObject(message, fieldOffset);
         if (!protobufList.isModifiable()) {
             int size = protobufList.size();
@@ -2482,21 +2482,21 @@ public final class MessageSchema<T> implements Schema<T> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public int parseProto2Message(T message, byte[] data, int position, int limit, int endGroup, ArrayDecoders.Registers registers) throws IOException {
-        Unsafe unsafe;
+        Unsafe unsafe = null;
         int i;
         MessageSchema<T> messageSchema;
-        int i2;
+        int i2 = 0;
         int i3;
         int i4;
         T t;
         byte b;
         int i5;
         int positionForFieldNumber;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
+        int i6 = 0;
+        int i7 = 0;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
         ArrayDecoders.Registers registers2;
         int i11;
         int i12;
@@ -2871,7 +2871,7 @@ public final class MessageSchema<T> implements Schema<T> {
                                         break;
                                     }
                                 }
-                                break;
+                                // unreachable: break;
                             case 15:
                                 i12 = i11;
                                 i13 = i28;
@@ -3112,6 +3112,9 @@ public final class MessageSchema<T> implements Schema<T> {
                     unsafe2 = unsafe;
                 }
             }
+            if (false) {
+                break;
+            }
         }
         if (i3 == -1) {
             t = message;
@@ -3143,10 +3146,10 @@ public final class MessageSchema<T> implements Schema<T> {
         byte b;
         int i;
         int positionForFieldNumber;
-        int i2;
-        int i3;
-        Unsafe unsafe;
-        int i4;
+        int i2 = 0;
+        int i3 = 0;
+        Unsafe unsafe = null;
+        int i4 = 0;
         int i5;
         MessageSchema<T> messageSchema = this;
         T t = message;

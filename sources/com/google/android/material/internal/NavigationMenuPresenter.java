@@ -36,7 +36,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
     LayoutInflater layoutInflater;
     MenuBuilder menu;
     private NavigationMenuView menuView;
-    final View.OnClickListener onClickListener;
+    View.OnClickListener onClickListener;
     private int overScrollMode;
     int paddingSeparator;
     int textAppearance;
@@ -272,8 +272,8 @@ public class NavigationMenuPresenter implements MenuPresenter {
     /* loaded from: classes.dex */
     public class NavigationMenuAdapter extends RecyclerView.Adapter<ViewHolder> {
         private MenuItemImpl checkedItem;
-        private final ArrayList<NavigationMenuItem> items;
-        final /* synthetic */ NavigationMenuPresenter this$0;
+        private ArrayList<NavigationMenuItem> items;
+
         private boolean updateSuspended;
 
         @Override // android.support.v7.widget.RecyclerView.Adapter
@@ -310,15 +310,15 @@ public class NavigationMenuPresenter implements MenuPresenter {
                 if (viewType != 1) {
                     if (viewType != 2) {
                         if (viewType == 3) {
-                            return new HeaderViewHolder(this.this$0.headerLayout);
+                            return new HeaderViewHolder(NavigationMenuPresenter.this.headerLayout);
                         }
                         return null;
                     }
-                    return new SeparatorViewHolder(this.this$0.layoutInflater, parent);
+                    return new SeparatorViewHolder(NavigationMenuPresenter.this.layoutInflater, parent);
                 }
-                return new SubheaderViewHolder(this.this$0.layoutInflater, parent);
+                return new SubheaderViewHolder(NavigationMenuPresenter.this.layoutInflater, parent);
             }
-            return new NormalViewHolder(this.this$0.layoutInflater, parent, this.this$0.onClickListener);
+            return new NormalViewHolder(NavigationMenuPresenter.this.layoutInflater, parent, NavigationMenuPresenter.this.onClickListener);
         }
 
         @Override // android.support.v7.widget.RecyclerView.Adapter
@@ -337,22 +337,22 @@ public class NavigationMenuPresenter implements MenuPresenter {
                 }
             }
             NavigationMenuItemView navigationMenuItemView = (NavigationMenuItemView) holder.itemView;
-            navigationMenuItemView.setIconTintList(this.this$0.iconTintList);
-            if (this.this$0.textAppearanceSet) {
-                navigationMenuItemView.setTextAppearance(this.this$0.textAppearance);
+            navigationMenuItemView.setIconTintList(NavigationMenuPresenter.this.iconTintList);
+            if (NavigationMenuPresenter.this.textAppearanceSet) {
+                navigationMenuItemView.setTextAppearance(NavigationMenuPresenter.this.textAppearance);
             }
-            if (this.this$0.textColor != null) {
-                navigationMenuItemView.setTextColor(this.this$0.textColor);
+            if (NavigationMenuPresenter.this.textColor != null) {
+                navigationMenuItemView.setTextColor(NavigationMenuPresenter.this.textColor);
             }
-            ViewCompat.setBackground(navigationMenuItemView, this.this$0.itemBackground != null ? this.this$0.itemBackground.getConstantState().newDrawable() : null);
+            ViewCompat.setBackground(navigationMenuItemView, NavigationMenuPresenter.this.itemBackground != null ? NavigationMenuPresenter.this.itemBackground.getConstantState().newDrawable() : null);
             NavigationMenuTextItem navigationMenuTextItem = (NavigationMenuTextItem) this.items.get(position);
             navigationMenuItemView.setNeedsEmptyIcon(navigationMenuTextItem.needsEmptyIcon);
-            navigationMenuItemView.setHorizontalPadding(this.this$0.itemHorizontalPadding);
-            navigationMenuItemView.setIconPadding(this.this$0.itemIconPadding);
-            if (this.this$0.hasCustomItemIconSize) {
-                navigationMenuItemView.setIconSize(this.this$0.itemIconSize);
+            navigationMenuItemView.setHorizontalPadding(NavigationMenuPresenter.this.itemHorizontalPadding);
+            navigationMenuItemView.setIconPadding(NavigationMenuPresenter.this.itemIconPadding);
+            if (NavigationMenuPresenter.this.hasCustomItemIconSize) {
+                navigationMenuItemView.setIconSize(NavigationMenuPresenter.this.itemIconSize);
             }
-            navigationMenuItemView.setMaxLines(this.this$0.itemMaxLines);
+            navigationMenuItemView.setMaxLines(NavigationMenuPresenter.this.itemMaxLines);
             navigationMenuItemView.initialize(navigationMenuTextItem.getMenuItem(), 0);
         }
 
@@ -373,12 +373,12 @@ public class NavigationMenuPresenter implements MenuPresenter {
                 this.updateSuspended = true;
                 this.items.clear();
                 this.items.add(new NavigationMenuHeaderItem());
-                int size = this.this$0.menu.getVisibleItems().size();
+                int size = NavigationMenuPresenter.this.menu.getVisibleItems().size();
                 int i = -1;
                 boolean z = false;
                 int i2 = 0;
                 for (int i3 = 0; i3 < size; i3++) {
-                    MenuItemImpl menuItemImpl = this.this$0.menu.getVisibleItems().get(i3);
+                    MenuItemImpl menuItemImpl = NavigationMenuPresenter.this.menu.getVisibleItems().get(i3);
                     if (menuItemImpl.isChecked()) {
                         setCheckedItem(menuItemImpl);
                     }
@@ -389,7 +389,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
                         SubMenu subMenu = menuItemImpl.getSubMenu();
                         if (subMenu.hasVisibleItems()) {
                             if (i3 != 0) {
-                                this.items.add(new NavigationMenuSeparatorItem(this.this$0.paddingSeparator, 0));
+                                this.items.add(new NavigationMenuSeparatorItem(NavigationMenuPresenter.this.paddingSeparator, 0));
                             }
                             this.items.add(new NavigationMenuTextItem(menuItemImpl));
                             int size2 = this.items.size();
@@ -423,7 +423,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
                                 z = z3;
                             } else {
                                 i2++;
-                                this.items.add(new NavigationMenuSeparatorItem(this.this$0.paddingSeparator, this.this$0.paddingSeparator));
+                                this.items.add(new NavigationMenuSeparatorItem(NavigationMenuPresenter.this.paddingSeparator, NavigationMenuPresenter.this.paddingSeparator));
                                 z = z3;
                             }
                         } else if (!z && menuItemImpl.getIcon() != null) {

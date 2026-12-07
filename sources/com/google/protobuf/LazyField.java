@@ -5,7 +5,7 @@ import java.util.Map;
 
 /* loaded from: classes2.dex */
 public class LazyField extends LazyFieldLite {
-    private final MessageLite defaultInstance;
+    private MessageLite defaultInstance;
 
     public MessageLite getValue() {
         return getValue(this.defaultInstance);

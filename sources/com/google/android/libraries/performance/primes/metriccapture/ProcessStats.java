@@ -101,7 +101,7 @@ public final class ProcessStats {
     }
 
     private static String getProcessNameFromProcFile(int pid) {
-        BufferedReader bufferedReader;
+        BufferedReader bufferedReader = null;
         String str = null;
         str = null;
         str = null;

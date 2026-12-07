@@ -154,8 +154,8 @@ public class GPlusShareActivity extends LifecycleLoggedActivity {
         }
 
         private SharePreviewResponse createShareUrl() {
-            HttpResponse execute;
-            int statusCode;
+            HttpResponse execute = null;
+            int statusCode = 0;
             GPlusShareActivity gPlusShareActivity = GPlusShareActivity.this;
             MusicAuthInfo musicAuthInfo = new MusicAuthInfo(gPlusShareActivity);
             String valueOf = String.valueOf(Gservices.getLong(GPlusShareActivity.this.getApplicationContext().getContentResolver(), "android_id", 0L));
@@ -170,34 +170,33 @@ public class GPlusShareActivity extends LifecycleLoggedActivity {
                     httpGet.addHeader("X-Device-ID", valueOf);
                     execute = newMusicHttpClient.execute(httpGet);
                     statusCode = execute.getStatusLine().getStatusCode();
+                    if (statusCode >= 200 && statusCode < 300) {
+                        SharePreviewResponse parseFromJsonInputStream = SharePreviewResponse.parseFromJsonInputStream(execute.getEntity().getContent());
+                        if (GPlusShareActivity.LOGV) {
+                            String valueOf2 = String.valueOf(parseFromJsonInputStream.mUrl);
+                            Log.i("GPlusShareMusic", valueOf2.length() != 0 ? "Got share url: ".concat(valueOf2) : new String("Got share url: "));
+                        }
+                        return parseFromJsonInputStream;
+                    }
+                    StringBuilder sb = new StringBuilder(45);
+                    sb.append("Got invalid response from server: ");
+                    sb.append(statusCode);
+                    Log.w("GPlusShareMusic", sb.toString());
+                    BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(execute.getEntity().getContent()));
+                    while (true) {
+                        String readLine = bufferedReader.readLine();
+                        if (readLine == null) {
+                            break;
+                        }
+                        String valueOf3 = String.valueOf(readLine);
+                        Log.i("GPlusShareMusic", valueOf3.length() != 0 ? "Response: ".concat(valueOf3) : new String("Response: "));
+                    }
+                    bufferedReader.close();
                 } catch (AuthenticatorException e) {
                     Log.e("GPlusShareMusic", e.getMessage(), e);
                 } catch (IOException e2) {
                     Log.e("GPlusShareMusic", e2.getMessage(), e2);
                 }
-                if (statusCode >= 200 && statusCode < 300) {
-                    SharePreviewResponse parseFromJsonInputStream = SharePreviewResponse.parseFromJsonInputStream(execute.getEntity().getContent());
-                    if (GPlusShareActivity.LOGV) {
-                        String valueOf2 = String.valueOf(parseFromJsonInputStream.mUrl);
-                        Log.i("GPlusShareMusic", valueOf2.length() != 0 ? "Got share url: ".concat(valueOf2) : new String("Got share url: "));
-                    }
-                    return parseFromJsonInputStream;
-                }
-                StringBuilder sb = new StringBuilder(45);
-                sb.append("Got invalid response from server: ");
-                sb.append(statusCode);
-                Log.w("GPlusShareMusic", sb.toString());
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(execute.getEntity().getContent()));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    String valueOf3 = String.valueOf(readLine);
-                    Log.i("GPlusShareMusic", valueOf3.length() != 0 ? "Response: ".concat(valueOf3) : new String("Response: "));
-                }
-                bufferedReader.close();
-                newMusicHttpClient.close();
                 return null;
             } finally {
                 newMusicHttpClient.close();

@@ -172,5 +172,6 @@ public class MediaSessionUtil {
         } catch (Throwable th) {
             cursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 }

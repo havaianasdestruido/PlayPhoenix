@@ -283,6 +283,7 @@ public class MusicUtils {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private static Pair<String, String> getFirstTrackMetajamIdAndArt(Context context, NautilusSongList nautilusList) {
@@ -312,6 +313,7 @@ public class MusicUtils {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     public static MixDescriptor getSongListRadioMixDescriptor(Context context, SongList songList) {
@@ -885,10 +887,11 @@ public class MusicUtils {
         if (!notifyOnDelete) {
             playlistItemUri = MusicContent.addNotifyParam(playlistItemUri);
         }
+        final Uri finalPlaylistItemUri = playlistItemUri;
         AsyncWorkers.runAsync(AsyncWorkers.getUIBackgroundWorker(), new Runnable() { // from class: com.google.android.music.utils.MusicUtils.6
             @Override // java.lang.Runnable
             public void run() {
-                if (contentResolver.delete(playlistItemUri, null, null) == 0) {
+                if (contentResolver.delete(finalPlaylistItemUri, null, null) == 0) {
                     Log.w("MusicUtils", "Could not remove item from playlist");
                 }
             }

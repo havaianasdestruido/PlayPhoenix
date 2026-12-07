@@ -136,7 +136,7 @@ final class H265Reader extends ElementaryStreamReader {
     private static MediaFormat parseMediaFormat(NalUnitTargetBuffer vps, NalUnitTargetBuffer sps, NalUnitTargetBuffer pps) {
         int i;
         int i2;
-        float f;
+        float f = 0.0f;
         byte[] bArr = new byte[vps.nalLength + sps.nalLength + pps.nalLength];
         System.arraycopy(vps.nalData, 0, bArr, 0, vps.nalLength);
         System.arraycopy(sps.nalData, 0, bArr, vps.nalLength, sps.nalLength);

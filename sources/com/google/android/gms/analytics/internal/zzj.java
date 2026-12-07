@@ -734,6 +734,7 @@ public class zzj extends zzd implements Closeable {
             }
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public void zzz(long j) {

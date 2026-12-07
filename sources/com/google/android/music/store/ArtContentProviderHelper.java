@@ -97,6 +97,7 @@ public class ArtContentProviderHelper {
         try {
             parcelFileDescriptorArr = ParcelFileDescriptor.createPipe();
             try {
+                if (false) { throw (IOException) null; }
                 final ParcelFileDescriptor.AutoCloseOutputStream autoCloseOutputStream = new ParcelFileDescriptor.AutoCloseOutputStream(parcelFileDescriptorArr[1]);
                 AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable() { // from class: com.google.android.music.store.ArtContentProviderHelper.2
                     @Override // java.lang.Runnable

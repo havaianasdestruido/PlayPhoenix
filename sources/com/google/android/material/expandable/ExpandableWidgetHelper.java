@@ -9,7 +9,7 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 public final class ExpandableWidgetHelper {
     private boolean expanded;
     private int expandedComponentIdHint;
-    private final View widget;
+    private View widget;
 
     public Bundle onSaveInstanceState() {
         Bundle bundle = new Bundle();

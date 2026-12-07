@@ -169,20 +169,18 @@ class MusicDownstreamReader extends DownstreamReader {
                 syncablePlaylistEntry = null;
                 track = null;
             }
-            if (track != null) {
-                try {
+            try {
+                if (track != null) {
                     this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(track, null));
-                } catch (ClosableBlockingQueue.QueueClosedException e2) {
-                    if (Log.isLoggable("MusicSyncAdapter", 2)) {
-                        Log.v("MusicSyncAdapter", "Failed to put an entry into the merge queue.  Bailing.");
-                        return;
-                    }
-                    return;
-                } catch (InterruptedException e3) {
-                    throw new SoftSyncException("Interrupted while putting into merge queue: ", e3);
                 }
+                this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(serverEntity, syncablePlaylistEntry));
+            } catch (ClosableBlockingQueue.QueueClosedException e2) {
+                if (Log.isLoggable("MusicSyncAdapter", 2)) {
+                    Log.v("MusicSyncAdapter", "Failed to put an entry into the merge queue.  Bailing.");
+                }
+            } catch (InterruptedException e3) {
+                throw new SoftSyncException("Interrupted while putting into merge queue: ", e3);
             }
-            this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(serverEntity, syncablePlaylistEntry));
         } finally {
             this.mStore.endRead(beginRead);
         }

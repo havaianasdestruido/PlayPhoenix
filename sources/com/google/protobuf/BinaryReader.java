@@ -1089,7 +1089,7 @@ abstract class BinaryReader implements Reader {
                                 try {
                                     if (!skipField()) {
                                         throw new InvalidProtocolBufferException("Unable to parse map entry.");
-                                        break;
+                                        // unreachable: break;
                                     }
                                 } catch (InvalidProtocolBufferException.InvalidWireTypeException e) {
                                     if (!skipField()) {

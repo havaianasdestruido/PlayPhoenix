@@ -5107,7 +5107,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
         }
 
         public static int getChildMeasureSpec(int i, int i2, int i3, int i4, boolean z) {
-            int i5;
+            int i5 = 0;
             int i6 = i - i3;
             int i7 = 0;
             int max = Math.max(0, i6);

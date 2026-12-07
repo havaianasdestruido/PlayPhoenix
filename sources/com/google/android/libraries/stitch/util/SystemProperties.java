@@ -6,14 +6,14 @@ import java.lang.reflect.Method;
 
 /* loaded from: classes.dex */
 public final class SystemProperties {
-    private static final Method sGetIntMethod;
-    private static final Method sGetLongMethod;
-    private static final Method sGetStringMethod;
+    private static Method sGetIntMethod;
+    private static Method sGetLongMethod;
+    private static Method sGetStringMethod;
 
     static {
         Method method;
         Method method2;
-        Class<?> cls;
+        Class<?> cls = null;
         Method method3 = null;
         try {
             cls = Class.forName("android.os.SystemProperties");

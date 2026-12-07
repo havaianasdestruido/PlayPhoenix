@@ -115,6 +115,7 @@ public class MetajamLookupHelper {
                 throw th;
             }
             try {
+                if (false) { throw (MusicUtils.QueryException) null; }
                 Result transformTrackFromServerCursor = transformTrackFromServerCursor(columnIndexableCursor, metajamId);
                 if (transformTrackFromServerCursor == null) {
                     String valueOf = String.valueOf(metajamId);
@@ -132,7 +133,7 @@ public class MetajamLookupHelper {
             }
         } catch (Throwable th) {
             IOUtils.safeClose(null);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 
@@ -149,6 +150,7 @@ public class MetajamLookupHelper {
         }
         ColumnIndexableCursor columnIndexableCursor = null;
         try {
+            if (false) { throw (MusicUtils.QueryException) null; }
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(this.mContext, AlbumContract.getNautilusAlbumsUri(metajamId), REMOTE_ALBUM_COLS, null, null, null);
             } catch (MusicUtils.QueryException e) {
@@ -185,6 +187,7 @@ public class MetajamLookupHelper {
         }
         ColumnIndexableCursor columnIndexableCursor = null;
         try {
+            if (false) { throw (MusicUtils.QueryException) null; }
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(this.mContext, ArtistContract.getNautilusArtistsUri(metajamId), REMOTE_ARTIST_COLS, null, null, null);
             } catch (MusicUtils.QueryException e) {
@@ -273,6 +276,7 @@ public class MetajamLookupHelper {
         }
         ColumnIndexableCursor columnIndexableCursor = null;
         try {
+            if (false) { throw (MusicUtils.QueryException) null; }
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(this.mContext, MusicContent.RadioStations.getRadioStationAnnotationUri(openMetajamItemInfo.getItemId(), typeFromMetajamId), CURATED_STATION_COLS, null, null, null);
             } catch (MusicUtils.QueryException e) {
@@ -337,6 +341,7 @@ public class MetajamLookupHelper {
                 throw th;
             }
             try {
+                if (false) { throw (MusicUtils.QueryException) null; }
                 Result transformTrackCursor = transformTrackCursor(columnIndexableCursor, sourceId);
                 if (transformTrackCursor == null) {
                     this.mOpenMetajamItemCallback.onTrackError();
@@ -352,7 +357,7 @@ public class MetajamLookupHelper {
             }
         } catch (Throwable th) {
             IOUtils.safeClose(null);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 
@@ -367,6 +372,7 @@ public class MetajamLookupHelper {
         }
         ColumnIndexableCursor columnIndexableCursor = null;
         try {
+            if (false) { throw (MusicUtils.QueryException) null; }
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(this.mContext, MusicContent.RadioStations.getRadioStationAnnotationUri(openMetajamItemInfo.getItemId(), MusicContent.RadioStations.getTypeFromMetajamId(openMetajamItemInfo.getItemId())), RADIO_STATION_COLS, null, null, null);
             } catch (MusicUtils.QueryException e) {
@@ -400,6 +406,7 @@ public class MetajamLookupHelper {
                 throw th;
             }
             try {
+                if (false) { throw (MusicUtils.QueryException) null; }
                 Result transformPodcastSeriesCursor = transformPodcastSeriesCursor(columnIndexableCursor, metajamId);
                 if (transformPodcastSeriesCursor == null) {
                     String valueOf = String.valueOf(metajamId);
@@ -419,7 +426,7 @@ public class MetajamLookupHelper {
             }
         } catch (Throwable th) {
             IOUtils.safeClose(null);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 
@@ -436,6 +443,7 @@ public class MetajamLookupHelper {
                 throw th;
             }
             try {
+                if (false) { throw (MusicUtils.QueryException) null; }
                 Result transformSituationCursor = transformSituationCursor(columnIndexableCursor, metajamId);
                 if (transformSituationCursor == null) {
                     this.mOpenMetajamItemCallback.onSituationError();
@@ -451,7 +459,7 @@ public class MetajamLookupHelper {
             }
         } catch (Throwable th) {
             IOUtils.safeClose(null);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 

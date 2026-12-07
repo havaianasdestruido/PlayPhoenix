@@ -114,6 +114,7 @@ public class HelpFeedbackUtil {
         } catch (Throwable th) {
             fileInputStream = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private static Account getAccount() {

@@ -104,5 +104,6 @@ public class SharedPreviewClient {
             Log.e("SharedPreviewClient", "Exception: ", e2);
             return null;
         }
+        throw new AssertionError("Unreachable");
     }
 }

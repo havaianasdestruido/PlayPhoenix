@@ -82,7 +82,7 @@ public class zznm extends zznp.zza {
 
     @Override // com.google.android.gms.internal.zznp
     public void zzg(IObjectWrapper iObjectWrapper) {
-        Context context;
+        Context context = null;
         synchronized (this.zzrU) {
             if (iObjectWrapper == null) {
                 context = null;

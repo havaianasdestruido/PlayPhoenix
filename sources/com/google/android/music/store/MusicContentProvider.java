@@ -1115,7 +1115,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
     @Override // com.google.android.music.provider.LazyInitializedContentProvider
     protected Uri insertImpl(Uri uri, ContentValues values) {
         boolean isNautilusId;
-        Uri insert;
+        Uri insert = null;
         long createPlaylist;
         checkWritePermission();
         Optional<DelegatedContentProvider> delegatedContentProvider = getDelegatedContentProvider(uri);
@@ -1168,6 +1168,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                     insert = null;
                 } else {
                     try {
+                        if (false) { throw (FileNotFoundException) null; }
                         insert = MusicContent.Playlists.Members.getPlaylistItemUri(parseLong, appendPlaylistItem);
                     } catch (FileNotFoundException e) {
                         e = e;
@@ -1708,12 +1709,12 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
         PackageManager packageManager = getContext().getPackageManager();
         for (String str : packages) {
             try {
+                if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) {
+                    return true;
+                }
             } catch (PackageManager.NameNotFoundException e) {
                 String valueOf = String.valueOf(str);
                 Log.w("MusicContentProvider", valueOf.length() != 0 ? "Could not find ApplicationInfo for package: ".concat(valueOf) : new String("Could not find ApplicationInfo for package: "));
-            }
-            if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) {
-                return true;
             }
         }
         return false;

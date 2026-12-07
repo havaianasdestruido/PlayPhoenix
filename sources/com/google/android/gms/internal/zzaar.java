@@ -103,7 +103,7 @@ public class zzaar {
     }
 
     public void release() {
-        int i;
+        int i = 0;
         zzyt[] zzytVarArr = (zzyt[]) this.zzaPf.toArray(zzaPe);
         int length = zzytVarArr.length;
         while (i < length) {

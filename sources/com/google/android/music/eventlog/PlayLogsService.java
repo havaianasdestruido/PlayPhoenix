@@ -56,7 +56,7 @@ public class PlayLogsService extends LifecycleLoggedService {
 
         @Override // android.os.Handler
         public void handleMessage(Message msg) {
-            PlayLoggingClient.ActiveExperiments parseFrom;
+            PlayLoggingClient.ActiveExperiments parseFrom = null;
             Bundle data = msg.getData();
             byte[] byteArray = data.getByteArray("activeExperiments");
             byte[] byteArray2 = data.getByteArray("musicClientEvent");
@@ -78,7 +78,7 @@ public class PlayLogsService extends LifecycleLoggedService {
                 Log.e("PlayLogsService", "error parsing music client event. bailing... ");
                 return;
             }
-            parseFrom = null;
+            // unreachable: parseFrom = null;
         }
     }
 }

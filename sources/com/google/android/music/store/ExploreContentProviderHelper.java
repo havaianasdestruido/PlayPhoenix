@@ -206,6 +206,8 @@ public class ExploreContentProviderHelper {
                 MusicGenresResponseJson exploreGenres = client.getExploreGenres(parentGenreId);
                 if (exploreGenres != null) {
                     try {
+                        if (false) { throw (IOException) null; }
+                        if (false) { throw (InterruptedException) null; }
                         if (exploreGenres.mGenres != null && !exploreGenres.mGenres.isEmpty() && exploreGenres.mGenres.get(0).mId != null) {
                             contentCache.putMusicGenresResponse(parentGenreId, exploreGenres);
                             return exploreGenres;

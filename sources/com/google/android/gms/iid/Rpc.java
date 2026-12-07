@@ -124,6 +124,7 @@ public class Rpc {
         } catch (UnsupportedEncodingException e) {
             str = "Unable to encode string";
         }
+        throw new AssertionError("Unreachable");
     }
 
     private static boolean zza(PackageManager packageManager) {

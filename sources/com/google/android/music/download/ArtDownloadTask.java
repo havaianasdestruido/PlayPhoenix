@@ -86,14 +86,6 @@ public class ArtDownloadTask extends BaseDownloadTask<ArtDownloadRequest, ArtDow
                 }
             }
             return performDownload;
-        } catch (IOException e) {
-            logIOExceptionEvent();
-            if (LOGV) {
-                String valueOf = String.valueOf(e.getMessage());
-                Log.w("ArtDownloadTask", valueOf.length() != 0 ? "Art download failed because of IO Error: ".concat(valueOf) : new String("Art download failed because of IO Error: "));
-            }
-            getDownloadRequest().getFileLocation().getFullPath().delete();
-            throw e;
         } catch (HttpResponseException e2) {
             int statusCode = e2.getStatusCode();
             logHttpErrorEvent(statusCode);
@@ -107,6 +99,14 @@ public class ArtDownloadTask extends BaseDownloadTask<ArtDownloadRequest, ArtDow
                 Log.w("ArtDownloadTask", sb.toString());
             }
             return 1;
+        } catch (IOException e) {
+            logIOExceptionEvent();
+            if (LOGV) {
+                String valueOf = String.valueOf(e.getMessage());
+                Log.w("ArtDownloadTask", valueOf.length() != 0 ? "Art download failed because of IO Error: ".concat(valueOf) : new String("Art download failed because of IO Error: "));
+            }
+            getDownloadRequest().getFileLocation().getFullPath().delete();
+            throw e;
         }
     }
 

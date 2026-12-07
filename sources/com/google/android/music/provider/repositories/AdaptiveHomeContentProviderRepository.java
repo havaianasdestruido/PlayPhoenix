@@ -51,6 +51,7 @@ public class AdaptiveHomeContentProviderRepository {
             }
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public InnerjamScreen getAdaptiveHomeModuleByToken(ClientContextV1Proto.ClientType clientType, String moduleToken, String version) {
@@ -73,6 +74,7 @@ public class AdaptiveHomeContentProviderRepository {
             }
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public boolean invalidateAdaptiveHome(ClientContextV1Proto.ClientType clientType) {

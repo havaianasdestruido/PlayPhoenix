@@ -17,8 +17,8 @@ public class CustomFormatter extends Formatter {
 
     @Override // java.util.logging.Formatter
     public String format(LogRecord r) {
-        StringWriter stringWriter;
-        PrintWriter printWriter;
+        StringWriter stringWriter = null;
+        PrintWriter printWriter = null;
         String str = sLevelMap.get(r.getLevel());
         if (str == null) {
             str = "";

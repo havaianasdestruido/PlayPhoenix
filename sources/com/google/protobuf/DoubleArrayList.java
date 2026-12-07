@@ -198,7 +198,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public Double remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         double[] dArr = this.array;

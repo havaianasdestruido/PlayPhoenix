@@ -489,6 +489,7 @@ public class SlidingPaneLayout extends ViewGroup {
                 return true;
             }
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // android.view.View

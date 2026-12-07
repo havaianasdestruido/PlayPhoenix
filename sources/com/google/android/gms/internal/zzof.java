@@ -154,6 +154,7 @@ public class zzof extends zzpe implements zzoe {
         for (int i = 0; i < this.zzVo.size(); i++) {
             try {
                 try {
+                    if (false) { throw (InterruptedException) null; }
                     try {
                         this.zzVo.get(i).get();
                         synchronized (this.zzrU) {

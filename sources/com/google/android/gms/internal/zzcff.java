@@ -115,7 +115,7 @@ public final class zzcff extends zzcfz<zzcff> {
     @Override // com.google.android.gms.internal.zzcgg
     /* renamed from: zzaG */
     public zzcff mergeFrom(zzcfx zzcfxVar) throws IOException {
-        int zzBw;
+        int zzBw = 0;
         while (true) {
             int zzamJ = zzcfxVar.zzamJ();
             if (zzamJ == 0) {

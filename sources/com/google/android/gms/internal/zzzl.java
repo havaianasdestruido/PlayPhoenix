@@ -474,7 +474,7 @@ public class zzzl implements Handler.Callback {
     }
 
     private void zza(zzyp zzypVar) {
-        ConnectionResult connectionResult;
+        ConnectionResult connectionResult = null;
         for (zzyn<?> zzynVar : zzypVar.zzxl()) {
             zza<?> zzaVar = this.zzaMq.get(zzynVar);
             if (zzaVar == null) {

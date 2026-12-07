@@ -364,6 +364,7 @@ public class InnerjamProtoParser {
             columnIndexableCursor = null;
         }
         try {
+            if (false) { throw (MusicUtils.QueryException) null; }
             if (columnIndexableCursor.moveToPosition(max)) {
                 int i = 0;
                 while (true) {
@@ -463,8 +464,9 @@ public class InnerjamProtoParser {
         } catch (Throwable th) {
             columnIndexableCursor = null;
             IOUtils.safeClose(columnIndexableCursor);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
+        throw new AssertionError("Unreachable");
     }
 
     private void copyRecentCursorRowIntoDocumentCursor(Cursor recentCursor, String logToken, String pageToken, int pagePos, int itemPosInPage) {

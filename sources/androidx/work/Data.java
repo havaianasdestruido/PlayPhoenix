@@ -70,6 +70,7 @@ public final class Data {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         ObjectOutputStream objectOutputStream2 = null;
         try {
+            if (false) { throw (IOException) null; }
             try {
                 objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                 try {
@@ -130,6 +131,7 @@ public final class Data {
             }
         } catch (IOException e) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     /* JADX WARN: Removed duplicated region for block: B:53:0x004f A[EXC_TOP_SPLITTER, SYNTHETIC] */

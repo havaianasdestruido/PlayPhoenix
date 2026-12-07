@@ -51,6 +51,7 @@ public class PodcastEpisodeDatabaseRepository {
             return null;
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public com.google.android.music.cloudclient.PodcastEpisode getEpisode(DatabaseWrapper db, String episodeMetajamId) {
@@ -75,6 +76,7 @@ public class PodcastEpisodeDatabaseRepository {
             return null;
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public com.google.android.music.cloudclient.PodcastEpisode getByMusicId(Long musicId) {
@@ -99,6 +101,7 @@ public class PodcastEpisodeDatabaseRepository {
             return episodeFromCursor;
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     public List<Long> tryToInsertOrUpdatePodcastEpisodes(int sourceAccount, List<com.google.android.music.cloudclient.PodcastEpisode> episodes) {

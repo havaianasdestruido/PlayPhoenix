@@ -370,7 +370,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
             Log.w("SuggestionsAdapter", "Icon not found: " + uri + ", " + e3.getMessage());
             return null;
         }
-        return null;
+        // unreachable: return null;
     }
 
     private Drawable checkIconCache(String str) {

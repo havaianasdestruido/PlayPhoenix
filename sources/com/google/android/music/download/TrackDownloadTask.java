@@ -114,8 +114,14 @@ public class TrackDownloadTask extends BaseDownloadTask<TrackDownloadRequest, Tr
     protected int download() throws InterruptedException {
         try {
             try {
+                if (false) { throw (UnsupportedAudioTypeException) null; }
+                if (false) { throw (SocketTimeoutException) null; }
                 try {
+                    if (false) { throw (WoodstockMissingSessionTokenException) null; }
+                    if (false) { throw (InterruptedIOException) null; }
                     try {
+                        if (false) { throw (ServiceUnavailableException) null; }
+                        if (false) { throw (HttpResponseException) null; }
                         try {
                             if (this.LOGV) {
                                 String valueOf = String.valueOf(getDownloadRequest());

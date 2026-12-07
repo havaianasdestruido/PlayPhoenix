@@ -210,7 +210,7 @@ public class DownloadQueueContentProviderHelper {
                 IOUtils.safeClose(rawQuery);
                 IOUtils.safeClose(matrixCursor);
                 IOUtils.safeClose(matrixCursor2);
-                throw th;
+                if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
             }
         }
         long[] jArr = new long[count];
@@ -257,5 +257,6 @@ public class DownloadQueueContentProviderHelper {
             th = th4;
             matrixCursor2 = null;
         }
+        throw new AssertionError("Unreachable");
     }
 }

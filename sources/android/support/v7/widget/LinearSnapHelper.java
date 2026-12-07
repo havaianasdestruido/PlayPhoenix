@@ -30,7 +30,7 @@ public class LinearSnapHelper extends SnapHelper {
         int itemCount;
         View findSnapView;
         int position;
-        int i3;
+        int i3 = 0;
         PointF computeScrollVectorForPosition;
         int i4;
         int i5;

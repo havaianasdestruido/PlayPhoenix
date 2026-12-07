@@ -81,6 +81,7 @@ public abstract class UpstreamSender implements Callable<UpstreamSender.Upstream
             Log.v(this.mTag, "Upstream sender: Queue empty.  Exiting. ");
         }
         try {
+            if (false) { throw (InterruptedException) null; }
             uploadEvents();
             return upstreamSenderResult;
         } catch (InterruptedException e) {

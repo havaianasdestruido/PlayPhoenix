@@ -137,7 +137,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
             } catch (IOException e5) {
                 Log.w(str);
             }
-            throw th;
+            throw new RuntimeException(th);
         }
     }
 
@@ -240,5 +240,6 @@ public class zzcj implements ContainerHolderLoader.zzf {
             sb4.append(i);
             sb = sb4.toString();
         }
+        throw new AssertionError("Unreachable");
     }
 }

@@ -16,7 +16,7 @@ public class UrlSpanUtils {
     SelfishUrlSpan(String url) {
         super(url);
     }
-        private final Listener listener;
+        private Listener listener;
 
         @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
         public void onClick(View view) {

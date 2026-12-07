@@ -314,8 +314,8 @@ public final class DynamiteModule {
     }
 
     public static int zzb(Context context, String str, boolean z) {
-        Class<?> loadClass;
-        Field declaredField;
+        Class<?> loadClass = null;
+        Field declaredField = null;
         Boolean bool;
         synchronized (DynamiteModule.class) {
             Boolean bool2 = zzbiq;
@@ -323,6 +323,40 @@ public final class DynamiteModule {
                 try {
                     loadClass = context.getApplicationContext().getClassLoader().loadClass(DynamiteLoaderClassLoader.class.getName());
                     declaredField = loadClass.getDeclaredField("sClassLoader");
+                    synchronized (loadClass) {
+                        ClassLoader classLoader = (ClassLoader) declaredField.get(null);
+                        if (classLoader != null) {
+                            if (classLoader != ClassLoader.getSystemClassLoader()) {
+                                try {
+                                    zza(classLoader);
+                                } catch (zza e2) {
+                                }
+                                bool = Boolean.TRUE;
+                            } else {
+                                bool = Boolean.FALSE;
+                            }
+                        } else if ("com.google.android.gms".equals(context.getApplicationContext().getPackageName())) {
+                            declaredField.set(null, ClassLoader.getSystemClassLoader());
+                            bool = Boolean.FALSE;
+                        } else {
+                            try {
+                                int zzd = zzd(context, str, z);
+                                if (zzbiu != null && !zzbiu.isEmpty()) {
+                                    ClassLoader zzEX = zzEX();
+                                    zza(zzEX);
+                                    declaredField.set(null, zzEX);
+                                    zzbiq = Boolean.TRUE;
+                                    return zzd;
+                                }
+                                return zzd;
+                            } catch (zza e3) {
+                                declaredField.set(null, ClassLoader.getSystemClassLoader());
+                                bool = Boolean.FALSE;
+                            }
+                        }
+                        bool2 = bool;
+                        zzbiq = bool2;
+                    }
                 } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException e) {
                     String valueOf = String.valueOf(e);
                     StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 30);
@@ -330,38 +364,6 @@ public final class DynamiteModule {
                     sb.append(valueOf);
                     Log.w("DynamiteModule", sb.toString());
                     bool2 = Boolean.FALSE;
-                }
-                synchronized (loadClass) {
-                    ClassLoader classLoader = (ClassLoader) declaredField.get(null);
-                    if (classLoader != null) {
-                        if (classLoader != ClassLoader.getSystemClassLoader()) {
-                            try {
-                                zza(classLoader);
-                            } catch (zza e2) {
-                            }
-                            bool = Boolean.TRUE;
-                            bool2 = bool;
-                            zzbiq = bool2;
-                        }
-                    } else if ("com.google.android.gms".equals(context.getApplicationContext().getPackageName())) {
-                        declaredField.set(null, ClassLoader.getSystemClassLoader());
-                    } else {
-                        try {
-                            int zzd = zzd(context, str, z);
-                            if (zzbiu != null && !zzbiu.isEmpty()) {
-                                ClassLoader zzEX = zzEX();
-                                zza(zzEX);
-                                declaredField.set(null, zzEX);
-                                zzbiq = Boolean.TRUE;
-                                return zzd;
-                            }
-                            return zzd;
-                        } catch (zza e3) {
-                            declaredField.set(null, ClassLoader.getSystemClassLoader());
-                        }
-                    }
-                    bool = Boolean.FALSE;
-                    bool2 = bool;
                     zzbiq = bool2;
                 }
             }

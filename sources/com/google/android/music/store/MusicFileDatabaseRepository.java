@@ -211,6 +211,7 @@ public class MusicFileDatabaseRepository {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     public int updateRatingBySongId(long songId, int rating, long timestampMicrosec) {

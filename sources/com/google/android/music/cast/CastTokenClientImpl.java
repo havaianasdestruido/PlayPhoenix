@@ -187,6 +187,7 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
         newArrayList.add(new BasicNameValuePair("remote_endpoint_id", remoteEndpointId));
         String str = null;
         try {
+            if (false) { throw (UnsupportedEncodingException) null; }
             try {
                 ((HttpPost) httpPost).setEntity(new UrlEncodedFormEntity(newArrayList));
                 try {
@@ -208,6 +209,7 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
                     throw th;
                 }
                 try {
+                    if (false) { throw (InterruptedException) null; }
                     String extractToken = extractToken(httpPost, httpResponse);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return extractToken;
@@ -228,6 +230,7 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
             Log.w("MusicCast", "Could not encode params -- should not happen!", e5);
             return null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.music.cast.CastTokenClient

@@ -75,5 +75,6 @@ public class CircularCropPostProcessor extends BaseArtPostProcessor {
             return new Pair<>(result, null);
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 }

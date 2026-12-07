@@ -265,6 +265,7 @@ public class DfeRequest<T extends MessageNano> extends Request<PlayResponse.Play
             PlayCommonLog.w("IOException while manually unzipping request.", new Object[0]);
             return null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private PlayResponse.PlayResponseWrapper parseWrapperAndVerifyFromBytes(NetworkResponse response, String signatureResponse) throws InvalidProtocolBufferNanoException, DfeResponseVerifier.DfeResponseVerifierException {

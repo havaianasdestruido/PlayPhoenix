@@ -44,7 +44,7 @@ public class MessagesCloudRepository {
     }
 
     public Optional<Message> getNextMessage(MessageSlot slot, List<MessageType> types) {
-        Message fromProto;
+        Message fromProto = null;
         try {
             InnerJamApiV1Proto.MessageSlotResponse messageSlotResponse = getMessageSlotResponse(slot, types);
             Set<String> innerjamDismissalKeys = this.mDismissalsDatabaseRepository.getInnerjamDismissalKeys();

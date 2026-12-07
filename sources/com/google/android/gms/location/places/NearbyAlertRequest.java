@@ -19,7 +19,7 @@ public final class NearbyAlertRequest extends com.google.android.gms.common.inte
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public NearbyAlertRequest(int i, int i2, int i3, PlaceFilter placeFilter, NearbyAlertFilter nearbyAlertFilter, boolean z, int i4, int i5) {
-        NearbyAlertFilter createNearbyAlertFilterWithPlaceTypes;
+        NearbyAlertFilter createNearbyAlertFilterWithPlaceTypes = null;
         this.mPriority = 110;
         this.mVersionCode = i;
         this.zzbDm = i2;
@@ -34,8 +34,9 @@ public final class NearbyAlertRequest extends com.google.android.gms.common.inte
                     NearbyAlertFilter.createNearbyAlertFilterWithPlaceIds(placeFilter.getPlaceIds());
                 }
                 this.zzbFq = createNearbyAlertFilterWithPlaceTypes;
+            } else {
+                this.zzbFq = null;
             }
-            this.zzbFq = null;
         }
         this.zzbFp = null;
         this.zzbFr = z;

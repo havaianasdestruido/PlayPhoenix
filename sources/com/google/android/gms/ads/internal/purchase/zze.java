@@ -36,31 +36,32 @@ public class zze extends zzla.zza implements ServiceConnection {
 
     @Override // com.google.android.gms.internal.zzla
     public void onActivityResult(int i, int i2, Intent intent) {
-        int zzd;
+        int zzd = 0;
         if (i == 1001) {
             boolean z = false;
             try {
                 try {
                     zzd = zzw.zzdl().zzd(intent);
+                    if (i2 == -1) {
+                        zzw.zzdl();
+                        if (zzd == 0) {
+                            if (this.zzPj.zza(this.zzPs, i2, intent)) {
+                                z = true;
+                            }
+                            this.zzPp.recordPlayBillingResolution(zzd);
+                            this.mActivity.finish();
+                            zza(this.zzPp.getProductId(), z, i2, intent);
+                            return;
+                        }
+                    }
+                    this.zzPh.zza(this.zzPq);
+                    this.zzPp.recordPlayBillingResolution(zzd);
+                    this.mActivity.finish();
+                    zza(this.zzPp.getProductId(), z, i2, intent);
                 } catch (RemoteException e) {
                     zzpf.w("Fail to process purchase result.");
                     this.mActivity.finish();
                 }
-                if (i2 == -1) {
-                    zzw.zzdl();
-                    if (zzd == 0) {
-                        if (this.zzPj.zza(this.zzPs, i2, intent)) {
-                            z = true;
-                        }
-                        this.zzPp.recordPlayBillingResolution(zzd);
-                        this.mActivity.finish();
-                        zza(this.zzPp.getProductId(), z, i2, intent);
-                    }
-                }
-                this.zzPh.zza(this.zzPq);
-                this.zzPp.recordPlayBillingResolution(zzd);
-                this.mActivity.finish();
-                zza(this.zzPp.getProductId(), z, i2, intent);
             } finally {
                 this.zzPs = null;
             }

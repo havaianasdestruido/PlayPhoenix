@@ -19,9 +19,9 @@ public final class LogSiteStats {
 
     /* loaded from: classes2.dex */
     static final class RateLimitPeriod {
-        private final int n;
+        private int n;
         private int skipCount;
-        private final TimeUnit unit;
+        private TimeUnit unit;
 
         /* JADX INFO: Access modifiers changed from: private */
         public long toNanos() {

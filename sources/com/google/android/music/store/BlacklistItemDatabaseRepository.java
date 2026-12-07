@@ -140,6 +140,7 @@ public class BlacklistItemDatabaseRepository {
         } catch (Throwable th) {
             z = false;
         }
+        throw new AssertionError("Unreachable");
     }
 
     public boolean blacklistSeries(Account account, String seriesMetajamId, int reason) {
@@ -179,6 +180,7 @@ public class BlacklistItemDatabaseRepository {
         } else {
             throw new IllegalArgumentException("Trying to blacklist a series without series id");
         }
+        throw new AssertionError("Unreachable");
     }
 
     public boolean blacklistPodlist(Account account, String podlistMetajamId, int reason) {
@@ -218,6 +220,7 @@ public class BlacklistItemDatabaseRepository {
         } else {
             throw new IllegalArgumentException("Trying to blacklist a series without series id");
         }
+        throw new AssertionError("Unreachable");
     }
 
     public boolean blacklistRadio(Account account, String radioRemoteId, String radioSeedId, int radioSeedType, int reason) {
@@ -263,5 +266,6 @@ public class BlacklistItemDatabaseRepository {
         } else {
             throw new IllegalArgumentException("Trying to blacklist a radio station without radio seed id/type");
         }
+        throw new AssertionError("Unreachable");
     }
 }

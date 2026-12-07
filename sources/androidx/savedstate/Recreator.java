@@ -40,7 +40,7 @@ public final class Recreator implements GenericLifecycleObserver {
     }
 
     private void reflectiveNew(String str) {
-        Class cls;
+        Class cls = null;
         try {
             try {
                 Constructor declaredConstructor = Class.forName(str, false, Recreator.class.getClassLoader()).asSubclass(SavedStateRegistry.AutoRecreated.class).getDeclaredConstructor(new Class[0]);

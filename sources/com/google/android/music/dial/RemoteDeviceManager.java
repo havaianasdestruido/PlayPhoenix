@@ -684,6 +684,7 @@ public class RemoteDeviceManager implements Handler.Callback, SsdpListener {
         } catch (Throwable th) {
             httpResponse = null;
         }
+        throw new AssertionError("Unreachable");
     }
 
     private static void setRemoteDeviceInfoFromHttpResponse(String usn, SsdpMessage message, HttpResponse response, RemoteDeviceInfo.Builder deviceBuilder) throws XmlPullParserException, IOException {

@@ -279,8 +279,9 @@ public class DiskCache implements Cache {
         } catch (Throwable th) {
             snapshot = null;
             IOUtils.safeClose(snapshot);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.music.cache.Cache
@@ -298,6 +299,7 @@ public class DiskCache implements Cache {
                     return null;
                 }
                 try {
+                    if (false) { throw (IOException) null; }
                     inputStream = snapshot.getInputStream(0);
                 } catch (IOException e) {
                     e = e;
@@ -329,6 +331,7 @@ public class DiskCache implements Cache {
             }
         } catch (Throwable th) {
         }
+        throw new AssertionError("Unreachable");
     }
 
     @Override // com.google.android.music.cache.Cache
