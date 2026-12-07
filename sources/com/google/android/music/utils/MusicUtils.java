@@ -183,7 +183,6 @@ public class MusicUtils {
 
     public static void query(final Context context, final Uri uri, final String[] projection, final String selection, final String[] selectionArgs, final String sortOrder, final boolean shouldFilter, final boolean shouldIncludeExternal, final QueryCallback cb) {
         final Handler handler = new Handler();
-        final Uri finalPlaylistItemUri = playlistItemUri;
         AsyncWorkers.runAsync(AsyncWorkers.getUIBackgroundWorker(), new Runnable() { // from class: com.google.android.music.utils.MusicUtils.2
             @Override // java.lang.Runnable
             public void run() {
@@ -888,6 +887,7 @@ public class MusicUtils {
         if (!notifyOnDelete) {
             playlistItemUri = MusicContent.addNotifyParam(playlistItemUri);
         }
+        final Uri finalPlaylistItemUri = playlistItemUri;
         AsyncWorkers.runAsync(AsyncWorkers.getUIBackgroundWorker(), new Runnable() { // from class: com.google.android.music.utils.MusicUtils.6
             @Override // java.lang.Runnable
             public void run() {
