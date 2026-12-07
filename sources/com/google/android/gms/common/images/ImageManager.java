@@ -38,7 +38,7 @@ public final class ImageManager {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public final class ImageReceiver extends ResultReceiver {
-        ImageReceiver(android.os.Handler handler) { super(handler); }
+        ImageReceiver(android.os.Handler handler) { super(handler); this.zzaQw = ImageManager.this; }
         private Uri mUri;
         private ArrayList<com.google.android.gms.common.images.zza> zzaQv;
         final /* synthetic */ ImageManager zzaQw;
