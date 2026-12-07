@@ -118,11 +118,9 @@ public class ContentDiskCache {
                     str2 = "error closing output file";
                     Log.wtf(str, str2, e);
                 }
-            } catch (IOException e5) {
-                e = e5;
+            } catch (IOException e) {
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -158,8 +156,7 @@ public class ContentDiskCache {
                 }
             }
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

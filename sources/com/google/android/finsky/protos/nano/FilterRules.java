@@ -10,7 +10,6 @@ import com.google.protobuf.nano.WireFormatNano;
 import com.google.protos.proto2.bridge.MessageSet;
 import com.google.wireless.android.finsky.proto2api.Common;
 import com.google.wireless.android.finsky.proto2api.FamilySharingState;
-import com.google.wireless.android.finsky.proto2api.FilterRules;
 import com.google.wireless.android.finsky.proto2api.Ownership;
 import java.io.IOException;
 
@@ -19,22 +18,22 @@ public abstract class FilterRules {
 
     /* loaded from: classes.dex */
     public static final class Availability extends ExtendableMessageNano<Availability> {
-        public FilterRules.AvailabilityProblem[] availabilityProblem;
+        public com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[] availabilityProblem;
         private boolean availableIfOwned_;
         public MessageSet backendAvailability;
         private int bitField0_;
         public Common.FamilyShareability familyShareability;
         public FamilySharingState familySharingState;
-        public FilterRules.FilterEvaluationInfo filterInfo;
+        public com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo filterInfo;
         private boolean hidden_;
         public Common.Install[] install;
-        public FilterRules.AvailabilityIssue issue;
+        public com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue issue;
         private Integer offerType_;
         public Ownership.OwnershipInfo ownershipInfo;
-        public FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestriction;
+        public com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestriction;
         private long purchaseTimeMillis_;
         private Integer restriction_;
-        public FilterRules.Rule rule;
+        public com.google.wireless.android.finsky.proto2api.FilterRules.Rule rule;
 
         public Availability() {
             clear();
@@ -42,8 +41,8 @@ public abstract class FilterRules {
 
         public Availability clear() {
             this.bitField0_ = 0;
-            this.restriction_ = FilterRules.Availability.AvailabilityRestriction.AVAILABLE == null ? null : Integer.valueOf(FilterRules.Availability.AvailabilityRestriction.AVAILABLE.getNumber());
-            this.availabilityProblem = new FilterRules.AvailabilityProblem[0];
+            this.restriction_ = com.google.wireless.android.finsky.proto2api.FilterRules.Availability.AvailabilityRestriction.AVAILABLE == null ? null : Integer.valueOf(com.google.wireless.android.finsky.proto2api.FilterRules.Availability.AvailabilityRestriction.AVAILABLE.getNumber());
+            this.availabilityProblem = new com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[0];
             this.availableIfOwned_ = false;
             this.issue = null;
             this.offerType_ = Common.OfferType.Id.PURCHASE == null ? null : Integer.valueOf(Common.OfferType.Id.PURCHASE.getNumber());
@@ -55,7 +54,7 @@ public abstract class FilterRules {
             this.purchaseTimeMillis_ = 0L;
             this.rule = null;
             this.backendAvailability = null;
-            this.perDeviceAvailabilityRestriction = new FilterRules.Availability.PerDeviceAvailabilityRestriction[0];
+            this.perDeviceAvailabilityRestriction = new com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[0];
             this.filterInfo = null;
             this.unknownFieldData = null;
             this.cachedSize = -1;
@@ -69,7 +68,7 @@ public abstract class FilterRules {
             if (o instanceof Availability) {
                 Availability availability = (Availability) o;
                 if ((this.bitField0_ & 1) == (availability.bitField0_ & 1) && this.restriction_ == availability.restriction_ && InternalNano.equals(this.availabilityProblem, availability.availabilityProblem) && (this.bitField0_ & 2) == (availability.bitField0_ & 2) && this.availableIfOwned_ == availability.availableIfOwned_) {
-                    FilterRules.AvailabilityIssue availabilityIssue = this.issue;
+                    com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue availabilityIssue = this.issue;
                     if (availabilityIssue == null) {
                         if (availability.issue != null) {
                             return false;
@@ -104,7 +103,7 @@ public abstract class FilterRules {
                                 return false;
                             }
                             if ((this.bitField0_ & 16) == (availability.bitField0_ & 16) && this.purchaseTimeMillis_ == availability.purchaseTimeMillis_) {
-                                FilterRules.Rule rule = this.rule;
+                                com.google.wireless.android.finsky.proto2api.FilterRules.Rule rule = this.rule;
                                 if (rule == null) {
                                     if (availability.rule != null) {
                                         return false;
@@ -121,7 +120,7 @@ public abstract class FilterRules {
                                     return false;
                                 }
                                 if (InternalNano.equals(this.perDeviceAvailabilityRestriction, availability.perDeviceAvailabilityRestriction)) {
-                                    FilterRules.FilterEvaluationInfo filterEvaluationInfo = this.filterInfo;
+                                    com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo filterEvaluationInfo = this.filterInfo;
                                     if (filterEvaluationInfo == null) {
                                         if (availability.filterInfo != null) {
                                             return false;
@@ -154,7 +153,7 @@ public abstract class FilterRules {
                 hashCode = (hashCode * 31) + num.intValue();
             }
             int hashCode2 = (((hashCode * 31) + InternalNano.hashCode(this.availabilityProblem)) * 31) + (this.availableIfOwned_ ? 1231 : 1237);
-            FilterRules.AvailabilityIssue availabilityIssue = this.issue;
+            com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue availabilityIssue = this.issue;
             int i = 0;
             int hashCode3 = (hashCode2 * 31) + (availabilityIssue == null ? 0 : availabilityIssue.hashCode());
             Integer num2 = this.offerType_;
@@ -170,11 +169,11 @@ public abstract class FilterRules {
             int hashCode6 = familyShareability == null ? 0 : familyShareability.hashCode();
             long j = this.purchaseTimeMillis_;
             int i3 = ((i2 + hashCode6) * 31) + ((int) (j ^ (j >>> 32)));
-            FilterRules.Rule rule = this.rule;
+            com.google.wireless.android.finsky.proto2api.FilterRules.Rule rule = this.rule;
             int hashCode7 = (i3 * 31) + (rule == null ? 0 : rule.hashCode());
             MessageSet messageSet = this.backendAvailability;
             int hashCode8 = (((hashCode7 * 31) + (messageSet == null ? 0 : messageSet.hashCode())) * 31) + InternalNano.hashCode(this.perDeviceAvailabilityRestriction);
-            FilterRules.FilterEvaluationInfo filterEvaluationInfo = this.filterInfo;
+            com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo filterEvaluationInfo = this.filterInfo;
             int hashCode9 = ((hashCode8 * 31) + (filterEvaluationInfo == null ? 0 : filterEvaluationInfo.hashCode())) * 31;
             if (this.unknownFieldData != null && !this.unknownFieldData.isEmpty()) {
                 i = this.unknownFieldData.hashCode();
@@ -192,20 +191,20 @@ public abstract class FilterRules {
             if ((this.bitField0_ & 4) != 0 && (num = this.offerType_) != null) {
                 output.writeInt32(6, num.intValue());
             }
-            FilterRules.Rule rule = this.rule;
+            com.google.wireless.android.finsky.proto2api.FilterRules.Rule rule = this.rule;
             if (rule != null) {
                 output.writeMessageLite(7, rule);
             }
-            FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr = this.perDeviceAvailabilityRestriction;
+            com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr = this.perDeviceAvailabilityRestriction;
             int i = 0;
             if (perDeviceAvailabilityRestrictionArr != null && perDeviceAvailabilityRestrictionArr.length > 0) {
                 int i2 = 0;
                 while (true) {
-                    FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr2 = this.perDeviceAvailabilityRestriction;
+                    com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr2 = this.perDeviceAvailabilityRestriction;
                     if (i2 >= perDeviceAvailabilityRestrictionArr2.length) {
                         break;
                     }
-                    FilterRules.Availability.PerDeviceAvailabilityRestriction perDeviceAvailabilityRestriction = perDeviceAvailabilityRestrictionArr2[i2];
+                    com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction perDeviceAvailabilityRestriction = perDeviceAvailabilityRestrictionArr2[i2];
                     if (perDeviceAvailabilityRestriction != null) {
                         output.writeGroupLite(9, perDeviceAvailabilityRestriction);
                     }
@@ -230,7 +229,7 @@ public abstract class FilterRules {
                     i3++;
                 }
             }
-            FilterRules.FilterEvaluationInfo filterEvaluationInfo = this.filterInfo;
+            com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo filterEvaluationInfo = this.filterInfo;
             if (filterEvaluationInfo != null) {
                 output.writeMessageLite(16, filterEvaluationInfo);
             }
@@ -238,14 +237,14 @@ public abstract class FilterRules {
             if (ownershipInfo != null) {
                 output.writeMessageLite(17, ownershipInfo);
             }
-            FilterRules.AvailabilityProblem[] availabilityProblemArr = this.availabilityProblem;
+            com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[] availabilityProblemArr = this.availabilityProblem;
             if (availabilityProblemArr != null && availabilityProblemArr.length > 0) {
                 while (true) {
-                    FilterRules.AvailabilityProblem[] availabilityProblemArr2 = this.availabilityProblem;
+                    com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[] availabilityProblemArr2 = this.availabilityProblem;
                     if (i >= availabilityProblemArr2.length) {
                         break;
                     }
-                    FilterRules.AvailabilityProblem availabilityProblem = availabilityProblemArr2[i];
+                    com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem availabilityProblem = availabilityProblemArr2[i];
                     if (availabilityProblem != null) {
                         output.writeMessageLite(18, availabilityProblem);
                     }
@@ -270,7 +269,7 @@ public abstract class FilterRules {
             if ((this.bitField0_ & 16) != 0) {
                 output.writeInt64(25, this.purchaseTimeMillis_);
             }
-            FilterRules.AvailabilityIssue availabilityIssue = this.issue;
+            com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue availabilityIssue = this.issue;
             if (availabilityIssue != null) {
                 output.writeMessageLite(26, availabilityIssue);
             }
@@ -289,21 +288,21 @@ public abstract class FilterRules {
             if ((this.bitField0_ & 4) != 0 && (num = this.offerType_) != null) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(6, num.intValue());
             }
-            FilterRules.Rule rule = this.rule;
+            com.google.wireless.android.finsky.proto2api.FilterRules.Rule rule = this.rule;
             if (rule != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(7, rule);
             }
-            FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr = this.perDeviceAvailabilityRestriction;
+            com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr = this.perDeviceAvailabilityRestriction;
             int i = 0;
             if (perDeviceAvailabilityRestrictionArr != null && perDeviceAvailabilityRestrictionArr.length > 0) {
                 int i2 = computeSerializedSize;
                 int i3 = 0;
                 while (true) {
-                    FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr2 = this.perDeviceAvailabilityRestriction;
+                    com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr2 = this.perDeviceAvailabilityRestriction;
                     if (i3 >= perDeviceAvailabilityRestrictionArr2.length) {
                         break;
                     }
-                    FilterRules.Availability.PerDeviceAvailabilityRestriction perDeviceAvailabilityRestriction = perDeviceAvailabilityRestrictionArr2[i3];
+                    com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction perDeviceAvailabilityRestriction = perDeviceAvailabilityRestrictionArr2[i3];
                     if (perDeviceAvailabilityRestriction != null) {
                         i2 += CodedOutputStream.computeGroupSize(9, perDeviceAvailabilityRestriction);
                     }
@@ -331,7 +330,7 @@ public abstract class FilterRules {
                 }
                 computeSerializedSize = i4;
             }
-            FilterRules.FilterEvaluationInfo filterEvaluationInfo = this.filterInfo;
+            com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo filterEvaluationInfo = this.filterInfo;
             if (filterEvaluationInfo != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(16, filterEvaluationInfo);
             }
@@ -339,14 +338,14 @@ public abstract class FilterRules {
             if (ownershipInfo != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(17, ownershipInfo);
             }
-            FilterRules.AvailabilityProblem[] availabilityProblemArr = this.availabilityProblem;
+            com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[] availabilityProblemArr = this.availabilityProblem;
             if (availabilityProblemArr != null && availabilityProblemArr.length > 0) {
                 while (true) {
-                    FilterRules.AvailabilityProblem[] availabilityProblemArr2 = this.availabilityProblem;
+                    com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[] availabilityProblemArr2 = this.availabilityProblem;
                     if (i >= availabilityProblemArr2.length) {
                         break;
                     }
-                    FilterRules.AvailabilityProblem availabilityProblem = availabilityProblemArr2[i];
+                    com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem availabilityProblem = availabilityProblemArr2[i];
                     if (availabilityProblem != null) {
                         computeSerializedSize += CodedOutputStream.computeMessageSize(18, availabilityProblem);
                     }
@@ -371,7 +370,7 @@ public abstract class FilterRules {
             if ((this.bitField0_ & 16) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeInt64Size(25, this.purchaseTimeMillis_);
             }
-            FilterRules.AvailabilityIssue availabilityIssue = this.issue;
+            com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue availabilityIssue = this.issue;
             if (availabilityIssue != null) {
                 return computeSerializedSize + CodedOutputStream.computeMessageSize(26, availabilityIssue);
             }
@@ -455,29 +454,29 @@ public abstract class FilterRules {
                                 continue;
                         }
                     case 58:
-                        FilterRules.Rule rule = (FilterRules.Rule) input.readMessageLite(FilterRules.Rule.parser());
-                        FilterRules.Rule rule2 = this.rule;
+                        com.google.wireless.android.finsky.proto2api.FilterRules.Rule rule = (com.google.wireless.android.finsky.proto2api.FilterRules.Rule) input.readMessageLite(com.google.wireless.android.finsky.proto2api.FilterRules.Rule.parser());
+                        com.google.wireless.android.finsky.proto2api.FilterRules.Rule rule2 = this.rule;
                         if (rule2 != null) {
-                            rule = rule2.toBuilder().mergeFrom((FilterRules.Rule.Builder) rule).build();
+                            rule = rule2.toBuilder().mergeFrom(rule).build();
                         }
                         this.rule = rule;
                         break;
                     case 75:
                         int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(input, 75);
-                        FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr = this.perDeviceAvailabilityRestriction;
+                        com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr = this.perDeviceAvailabilityRestriction;
                         int length = perDeviceAvailabilityRestrictionArr == null ? 0 : perDeviceAvailabilityRestrictionArr.length;
                         int i = repeatedFieldArrayLength + length;
-                        FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr2 = new FilterRules.Availability.PerDeviceAvailabilityRestriction[i];
+                        com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[] perDeviceAvailabilityRestrictionArr2 = new com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction[i];
                         if (length != 0) {
                             System.arraycopy(this.perDeviceAvailabilityRestriction, 0, perDeviceAvailabilityRestrictionArr2, 0, length);
                         }
-                        Parser<FilterRules.Availability.PerDeviceAvailabilityRestriction> parser = FilterRules.Availability.PerDeviceAvailabilityRestriction.parser();
+                        Parser<com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction> parser = com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction.parser();
                         while (length < i - 1) {
-                            perDeviceAvailabilityRestrictionArr2[length] = (FilterRules.Availability.PerDeviceAvailabilityRestriction) input.readGroupLite(parser, 9);
+                            perDeviceAvailabilityRestrictionArr2[length] = (com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction) input.readGroupLite(parser, 9);
                             input.readTag();
                             length++;
                         }
-                        perDeviceAvailabilityRestrictionArr2[length] = (FilterRules.Availability.PerDeviceAvailabilityRestriction) input.readGroupLite(parser, 9);
+                        perDeviceAvailabilityRestrictionArr2[length] = (com.google.wireless.android.finsky.proto2api.FilterRules.Availability.PerDeviceAvailabilityRestriction) input.readGroupLite(parser, 9);
                         this.perDeviceAvailabilityRestriction = perDeviceAvailabilityRestrictionArr2;
                         break;
                     case 104:
@@ -503,10 +502,10 @@ public abstract class FilterRules {
                         this.install = installArr2;
                         break;
                     case 130:
-                        FilterRules.FilterEvaluationInfo filterEvaluationInfo = (FilterRules.FilterEvaluationInfo) input.readMessageLite(FilterRules.FilterEvaluationInfo.parser());
-                        FilterRules.FilterEvaluationInfo filterEvaluationInfo2 = this.filterInfo;
+                        com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo filterEvaluationInfo = (com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo) input.readMessageLite(com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo.parser());
+                        com.google.wireless.android.finsky.proto2api.FilterRules.FilterEvaluationInfo filterEvaluationInfo2 = this.filterInfo;
                         if (filterEvaluationInfo2 != null) {
-                            filterEvaluationInfo = filterEvaluationInfo2.toBuilder().mergeFrom((FilterRules.FilterEvaluationInfo.Builder) filterEvaluationInfo).build();
+                            filterEvaluationInfo = filterEvaluationInfo2.toBuilder().mergeFrom(filterEvaluationInfo).build();
                         }
                         this.filterInfo = filterEvaluationInfo;
                         break;
@@ -514,26 +513,26 @@ public abstract class FilterRules {
                         Ownership.OwnershipInfo ownershipInfo = (Ownership.OwnershipInfo) input.readMessageLite(Ownership.OwnershipInfo.parser());
                         Ownership.OwnershipInfo ownershipInfo2 = this.ownershipInfo;
                         if (ownershipInfo2 != null) {
-                            ownershipInfo = ownershipInfo2.toBuilder().mergeFrom((Ownership.OwnershipInfo.Builder) ownershipInfo).build();
+                            ownershipInfo = ownershipInfo2.toBuilder().mergeFrom(ownershipInfo).build();
                         }
                         this.ownershipInfo = ownershipInfo;
                         break;
                     case 146:
                         int repeatedFieldArrayLength3 = WireFormatNano.getRepeatedFieldArrayLength(input, 146);
-                        FilterRules.AvailabilityProblem[] availabilityProblemArr = this.availabilityProblem;
+                        com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[] availabilityProblemArr = this.availabilityProblem;
                         int length3 = availabilityProblemArr == null ? 0 : availabilityProblemArr.length;
                         int i3 = repeatedFieldArrayLength3 + length3;
-                        FilterRules.AvailabilityProblem[] availabilityProblemArr2 = new FilterRules.AvailabilityProblem[i3];
+                        com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[] availabilityProblemArr2 = new com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem[i3];
                         if (length3 != 0) {
                             System.arraycopy(this.availabilityProblem, 0, availabilityProblemArr2, 0, length3);
                         }
-                        Parser<FilterRules.AvailabilityProblem> parser3 = FilterRules.AvailabilityProblem.parser();
+                        Parser<com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem> parser3 = com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem.parser();
                         while (length3 < i3 - 1) {
-                            availabilityProblemArr2[length3] = (FilterRules.AvailabilityProblem) input.readMessageLite(parser3);
+                            availabilityProblemArr2[length3] = (com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem) input.readMessageLite(parser3);
                             input.readTag();
                             length3++;
                         }
-                        availabilityProblemArr2[length3] = (FilterRules.AvailabilityProblem) input.readMessageLite(parser3);
+                        availabilityProblemArr2[length3] = (com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityProblem) input.readMessageLite(parser3);
                         this.availabilityProblem = availabilityProblemArr2;
                         break;
                     case 154:
@@ -552,7 +551,7 @@ public abstract class FilterRules {
                         FamilySharingState familySharingState = (FamilySharingState) input.readMessageLite(FamilySharingState.parser());
                         FamilySharingState familySharingState2 = this.familySharingState;
                         if (familySharingState2 != null) {
-                            familySharingState = familySharingState2.toBuilder().mergeFrom((FamilySharingState.Builder) familySharingState).build();
+                            familySharingState = familySharingState2.toBuilder().mergeFrom(familySharingState).build();
                         }
                         this.familySharingState = familySharingState;
                         break;
@@ -560,7 +559,7 @@ public abstract class FilterRules {
                         Common.FamilyShareability familyShareability = (Common.FamilyShareability) input.readMessageLite(Common.FamilyShareability.parser());
                         Common.FamilyShareability familyShareability2 = this.familyShareability;
                         if (familyShareability2 != null) {
-                            familyShareability = familyShareability2.toBuilder().mergeFrom((Common.FamilyShareability.Builder) familyShareability).build();
+                            familyShareability = familyShareability2.toBuilder().mergeFrom(familyShareability).build();
                         }
                         this.familyShareability = familyShareability;
                         break;
@@ -569,10 +568,10 @@ public abstract class FilterRules {
                         this.bitField0_ |= 16;
                         break;
                     case 210:
-                        FilterRules.AvailabilityIssue availabilityIssue = (FilterRules.AvailabilityIssue) input.readMessageLite(FilterRules.AvailabilityIssue.parser());
-                        FilterRules.AvailabilityIssue availabilityIssue2 = this.issue;
+                        com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue availabilityIssue = (com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue) input.readMessageLite(com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue.parser());
+                        com.google.wireless.android.finsky.proto2api.FilterRules.AvailabilityIssue availabilityIssue2 = this.issue;
                         if (availabilityIssue2 != null) {
-                            availabilityIssue = availabilityIssue2.toBuilder().mergeFrom((FilterRules.AvailabilityIssue.Builder) availabilityIssue).build();
+                            availabilityIssue = availabilityIssue2.toBuilder().mergeFrom(availabilityIssue).build();
                         }
                         this.issue = availabilityIssue;
                         break;

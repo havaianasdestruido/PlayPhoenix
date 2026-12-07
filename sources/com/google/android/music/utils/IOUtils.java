@@ -64,8 +64,7 @@ public final class IOUtils {
             sb.append("Stream is too large to cache. Exceeds ");
             sb.append(max);
             throw new IOException(sb.toString());
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             byteArrayOutputStream = null;
         }
     }

@@ -164,8 +164,7 @@ public final class zzmq extends com.google.android.gms.common.internal.safeparce
                 IOUtils.closeQuietly(autoCloseOutputStream);
                 return null;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (IOException e) {
             autoCloseOutputStream = null;
         }
     }

@@ -115,11 +115,9 @@ public class TypefaceCompatUtil {
                     StrictMode.setThreadPolicy(allowThreadDiskWrites);
                     throw th;
                 }
-            } catch (IOException e2) {
-                e = e2;
+            } catch (IOException e) {
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

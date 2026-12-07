@@ -56,7 +56,7 @@ public class KeepOnTableHelper {
         try {
             columnIndexableCursor = databaseWrapper.query("KEEPON", FULL_PROJECTION);
             while (columnIndexableCursor.moveToNext()) {
-                builder.add((ImmutableList.Builder) getKeepOnItemFromFullProjectionCursor(columnIndexableCursor));
+                builder.add(getKeepOnItemFromFullProjectionCursor(columnIndexableCursor));
             }
             IOUtils.safeClose(columnIndexableCursor);
             return builder.build();
@@ -87,7 +87,7 @@ public class KeepOnTableHelper {
             sb3.append(")");
             columnIndexableCursor = databaseWrapper.query("KEEPON", strArr, sb3.toString(), null);
             while (columnIndexableCursor.moveToNext()) {
-                builder.add((ImmutableList.Builder) getKeepOnItemFromFullProjectionCursor(columnIndexableCursor));
+                builder.add(getKeepOnItemFromFullProjectionCursor(columnIndexableCursor));
             }
             IOUtils.safeClose(columnIndexableCursor);
             return builder.build();

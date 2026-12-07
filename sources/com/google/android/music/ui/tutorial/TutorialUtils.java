@@ -270,7 +270,7 @@ public class TutorialUtils {
     public static void activateNautilusAndFinishTutorial(final TutorialActivity tutorialActivity) {
         ConfigSyncListener activateNautilusAndStartSync = activateNautilusAndStartSync(tutorialActivity);
         if (activateNautilusAndStartSync != null) {
-            activateNautilusAndStartSync.listenWithTimeout(new ConfigSyncListener.OnSyncCompleteCallback(tutorialActivity) { // from class: com.google.android.music.ui.tutorial.TutorialUtils$$Lambda$0
+            activateNautilusAndStartSync.listenWithTimeout(new ConfigSyncListener.OnSyncCompleteCallback() { // from class: com.google.android.music.ui.tutorial.TutorialUtils$$Lambda$0
                 private final TutorialActivity arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */

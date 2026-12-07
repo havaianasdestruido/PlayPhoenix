@@ -33,7 +33,7 @@ public class LocalMessageRepository {
         while (it.hasNext()) {
             Optional<LocalMessage> build = it.next().build(context);
             if (build.isPresent()) {
-                builder.add((ImmutableList.Builder) build.get());
+                builder.add(build.get());
             }
         }
         return builder.build();

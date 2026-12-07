@@ -115,7 +115,7 @@ public final class LiveOpsImageCard extends ExtendableMessageNano<LiveOpsImageCa
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.eventImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2.toBuilder().mergeFrom(image).build();
                 }
                 this.eventImage = image;
             }

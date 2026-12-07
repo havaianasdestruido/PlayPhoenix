@@ -200,8 +200,7 @@ public class zzu implements DataLayer.zzc {
             }
         } catch (IOException e5) {
             objectOutputStream = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

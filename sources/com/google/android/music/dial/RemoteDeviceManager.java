@@ -675,16 +675,13 @@ public class RemoteDeviceManager implements Handler.Callback, SsdpListener {
                     releaseResponse(httpResponse, httpResponse3);
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 releaseResponse(httpResponse, httpResponse3);
                 throw th;
             }
-        } catch (Exception e2) {
-            e = e2;
+        } catch (Exception e) {
             httpResponse2 = null;
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             httpResponse = null;
         }
     }

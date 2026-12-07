@@ -323,14 +323,14 @@ public class MediaSessionManager implements MusicPlaybackService.Listener {
     private void setMediaSessionQueueAsync() {
         final boolean isInCloudQueueMode = this.mPlaybackManager.isInCloudQueueMode();
         final boolean isWoodstockMode = this.mState.isWoodstockMode();
-        AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), MSG_QUEUE_UPDATE, new Runnable(this, isInCloudQueueMode, isWoodstockMode) { // from class: com.google.android.music.playback2.MediaSessionManager$$Lambda$0
+        AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), MSG_QUEUE_UPDATE, new Runnable() { // from class: com.google.android.music.playback2.MediaSessionManager$$Lambda$0
             private final MediaSessionManager arg$1;
             private final boolean arg$2;
             private final boolean arg$3;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MediaSessionManager.this;
                 this.arg$2 = isInCloudQueueMode;
                 this.arg$3 = isWoodstockMode;
             }

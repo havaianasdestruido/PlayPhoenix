@@ -762,7 +762,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
 
     private void setExclusionRectsForSeekBar() {
         final int dimensionPixelSize = getResources().getDimensionPixelSize(R.dimen.gesture_exclusion_box_size);
-        this.mProgress.addOnLayoutChangeListener(new View.OnLayoutChangeListener(dimensionPixelSize) { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment$$Lambda$0
+        this.mProgress.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment$$Lambda$0
             private final int arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

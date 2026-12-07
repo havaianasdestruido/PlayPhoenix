@@ -100,12 +100,10 @@ public final class GoogleSettingsContract {
                             query.close();
                         }
                         return null;
-                    } catch (SQLException e2) {
-                        e = e2;
+                    } catch (SQLException e) {
                         str2 = null;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                 }
             }
         }

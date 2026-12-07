@@ -731,11 +731,9 @@ public class zzj extends zzd implements Closeable {
                     }
                     throw th;
                 }
-            } catch (SQLiteException e2) {
-                e = e2;
+            } catch (SQLiteException e) {
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

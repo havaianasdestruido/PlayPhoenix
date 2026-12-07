@@ -109,13 +109,11 @@ public class HelpFeedbackUtil {
                     IOUtils.safeClose(fileInputStream);
                     throw th;
                 }
-            } catch (FileNotFoundException e3) {
-                e = e3;
+            } catch (FileNotFoundException e) {
             } catch (IOException e4) {
                 e = e4;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             fileInputStream = null;
         }
     }

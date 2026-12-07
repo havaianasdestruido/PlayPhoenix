@@ -25,7 +25,7 @@ Outputs (all checked in for reviewability and verified with --check):
       Restores the JADX-dropped layout alias `nowplaying_art_page` with its
       exact ARSC per-configuration targets.
   - app/src/main/res/values/attrs_styleables.xml
-      Reconstructs all 145 <declare-styleable> blocks (referencing existing
+      Reconstructs all 148 <declare-styleable> blocks (referencing existing
       global attrs and 139 public android:* framework attrs) from the 27
       decompiled R.java files so AGP/AAPT2 generates com.google.android.music.R.styleable.
   - app/src/main/resources/META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader
@@ -217,7 +217,7 @@ def build_ids_and_layout_aliases() -> dict[str, str]:
 
 
 def build_styleables_xml() -> str:
-    """Reconstruct all 145 <declare-styleable> blocks from decompiled R.java files."""
+    """Reconstruct all 148 <declare-styleable> blocks from decompiled R.java files."""
     pub_text = PUBLIC_XML.read_text(encoding="utf-8", errors="replace")
     pub_attrs = {
         int(m.group(2), 16): m.group(1) for m in PUB_ATTR_RE.finditer(pub_text)
@@ -244,6 +244,8 @@ def build_styleables_xml() -> str:
             m.group(1): [x.strip() for x in m.group(2).split(",") if x.strip()]
             for m in ARR_RE.finditer(body)
         }
+        for m in re.finditer(r"public static final int\[\]\s+(\w+)\s*=\s*new int\[0\];", body):
+            arrs.setdefault(m.group(1), [])
         arr_names_sorted = sorted(arrs.keys(), key=len, reverse=True)
         idxs: dict[tuple[str, int], str] = {}
         for m in IDX_RE.finditer(body):

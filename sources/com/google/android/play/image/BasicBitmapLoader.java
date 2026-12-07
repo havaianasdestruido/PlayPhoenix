@@ -244,13 +244,13 @@ public class BasicBitmapLoader implements BitmapLoader {
             return basicBitmapContainer;
         }
         this.mTentativeGcRunner.onAllocatingSoon(requestWidth * requestHeight * 2);
-        ImageRequest createImageRequest = createImageRequest(imageRequestData, new Response.Listener(this, imageRequestData) { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$0
+        ImageRequest createImageRequest = createImageRequest(imageRequestData, new Response.Listener() { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$0
             private final BasicBitmapLoader arg$1;
             private final BasicBitmapLoader.ImageRequestData arg$2;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BasicBitmapLoader.this;
                 this.arg$2 = imageRequestData;
             }
 
@@ -262,9 +262,13 @@ public class BasicBitmapLoader implements BitmapLoader {
             private final BasicBitmapLoader arg$1;
             private final String arg$2;
 
+            /* JADX INFO: Access modifiers changed fronew Response.ErrorListener() { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$1
+            private final BasicBitmapLoader arg$1;
+            private final String arg$2;
+
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BasicBitmapLoader.this;
                 this.arg$2 = sizeAdjustedUrl;
             }
 
@@ -348,13 +352,13 @@ public class BasicBitmapLoader implements BitmapLoader {
     }
 
     private void directlyDeliverResponse(final RequestListenerWrapper wrapper) {
-        this.mHandler.post(new Runnable(this, wrapper) { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$2
+        this.mHandler.post(new Runnable() { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$2
             private final BasicBitmapLoader arg$1;
             private final RequestListenerWrapper arg$2;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BasicBitmapLoader.this;
                 this.arg$2 = wrapper;
             }
 

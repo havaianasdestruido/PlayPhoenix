@@ -126,10 +126,20 @@ jobs:
                       if len(cat_samples) >= 30:
                           break
               emit("notice", "Category samples:\n" + "\n".join(cat_samples))
-              # Any errors in IMA callers
+              # Any errors in IMA callers + VideoAdPlayer signatures
               ima_errs = [f"{p.split('/sources/')[-1]}:{ln}: {msg}" for p, ln, msg, _ in blocks if "/ads/" in p or "VideoFragment" in p or "VideoPlayerController" in p][:20]
               if ima_errs:
-                  emit("notice", "IMA/ads caller errors:\n" + "\n".join(ima_errs))
+                  import glob, subprocess
+                  jars = glob.glob("/home/runner/.gradle/caches/modules-2/files-2.1/com.google.ads.interactivemedia.v3/interactivemedia/3.14.0/*/*.jar")
+                  jp = ""
+                  if jars:
+                      r = subprocess.run(["javap", "-cp", jars[0],
+                                          "com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer",
+                                          "com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer$VideoAdPlayerCallback",
+                                          "com.google.ads.interactivemedia.v3.api.player.AdMediaInfo"],
+                                         capture_output=True, text=True)
+                      jp = "\n" + r.stdout
+                  emit("notice", "IMA/ads caller errors:\n" + "\n".join(ima_errs) + jp)
           else:
               emit("error", "Log tail:\n" + "\n".join(lines[-80:]))
           PY

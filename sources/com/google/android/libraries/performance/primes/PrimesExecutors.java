@@ -31,7 +31,7 @@ public class PrimesExecutors {
         final ListeningScheduledExecutorService primesExecutorService = threadsConfigurations.getPrimesExecutorService();
         final int primesMetricExecutorPriority = threadsConfigurations.getPrimesMetricExecutorPriority();
         final int primesMetricExecutorPoolSize = threadsConfigurations.getPrimesMetricExecutorPoolSize();
-        return Suppliers.memoize(new Supplier(primesExecutorService, primesMetricExecutorPriority, primesMetricExecutorPoolSize) { // from class: com.google.android.libraries.performance.primes.PrimesExecutors$$Lambda$0
+        return Suppliers.memoize(new Supplier() { // from class: com.google.android.libraries.performance.primes.PrimesExecutors$$Lambda$0
             private final ListeningScheduledExecutorService arg$1;
             private final int arg$2;
             private final int arg$3;
@@ -199,13 +199,13 @@ public class PrimesExecutors {
 
         @Override // java.util.concurrent.ThreadFactory
         public Thread newThread(final Runnable runnable) {
-            Runnable runnable2 = new Runnable(this, runnable) { // from class: com.google.android.libraries.performance.primes.PrimesExecutors$PrimesThreadFactory$$Lambda$0
+            Runnable runnable2 = new Runnable() { // from class: com.google.android.libraries.performance.primes.PrimesExecutors$PrimesThreadFactory$$Lambda$0
                 private final PrimesExecutors.PrimesThreadFactory arg$1;
                 private final Runnable arg$2;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = PrimesExecutors.PrimesThreadFactory.this;
                     this.arg$2 = runnable;
                 }
 

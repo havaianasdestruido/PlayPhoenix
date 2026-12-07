@@ -340,7 +340,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     DownloadEventInfo downloadEventInfo = (DownloadEventInfo) input.readMessageLite(DownloadEventInfo.parser());
                     DownloadEventInfo downloadEventInfo2 = this.downloadEvent;
                     if (downloadEventInfo2 != null) {
-                        downloadEventInfo = downloadEventInfo2.toBuilder().mergeFrom((DownloadEventInfo.Builder) downloadEventInfo).build();
+                        downloadEventInfo = downloadEventInfo2.toBuilder().mergeFrom(downloadEventInfo).build();
                     }
                     this.downloadEvent = downloadEventInfo;
                     break;
@@ -368,7 +368,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.UploadEventInfo uploadEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.UploadEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.UploadEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.UploadEventInfo uploadEventInfo2 = this.uploadEvent;
                     if (uploadEventInfo2 != null) {
-                        uploadEventInfo = uploadEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.UploadEventInfo.Builder) uploadEventInfo).build();
+                        uploadEventInfo = uploadEventInfo2.toBuilder().mergeFrom(uploadEventInfo).build();
                     }
                     this.uploadEvent = uploadEventInfo;
                     break;
@@ -382,7 +382,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo downloadEventInfo3 = (PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo downloadEventInfo4 = this.downloadEventGws;
                     if (downloadEventInfo4 != null) {
-                        downloadEventInfo3 = downloadEventInfo4.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder) downloadEventInfo3).build();
+                        downloadEventInfo3 = downloadEventInfo4.toBuilder().mergeFrom(downloadEventInfo3).build();
                     }
                     this.downloadEventGws = downloadEventInfo3;
                     break;
@@ -393,7 +393,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.CastEventInfo castEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.CastEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.CastEventInfo castEventInfo2 = this.castEventInfo;
                     if (castEventInfo2 != null) {
-                        castEventInfo = castEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastEventInfo.Builder) castEventInfo).build();
+                        castEventInfo = castEventInfo2.toBuilder().mergeFrom(castEventInfo).build();
                     }
                     this.castEventInfo = castEventInfo;
                     break;
@@ -407,7 +407,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.WoodstockSessionInfo woodstockSessionInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.WoodstockSessionInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.WoodstockSessionInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.WoodstockSessionInfo woodstockSessionInfo2 = this.woodstockSessionInfo;
                     if (woodstockSessionInfo2 != null) {
-                        woodstockSessionInfo = woodstockSessionInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.WoodstockSessionInfo.Builder) woodstockSessionInfo).build();
+                        woodstockSessionInfo = woodstockSessionInfo2.toBuilder().mergeFrom(woodstockSessionInfo).build();
                     }
                     this.woodstockSessionInfo = woodstockSessionInfo;
                     break;
@@ -439,7 +439,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo timingEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo timingEventInfo2 = this.timingEventInfo;
                     if (timingEventInfo2 != null) {
-                        timingEventInfo = timingEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo.Builder) timingEventInfo).build();
+                        timingEventInfo = timingEventInfo2.toBuilder().mergeFrom(timingEventInfo).build();
                     }
                     this.timingEventInfo = timingEventInfo;
                     break;
@@ -447,7 +447,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.GiftEventInfo giftEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.GiftEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.GiftEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.GiftEventInfo giftEventInfo2 = this.giftEvent;
                     if (giftEventInfo2 != null) {
-                        giftEventInfo = giftEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.GiftEventInfo.Builder) giftEventInfo).build();
+                        giftEventInfo = giftEventInfo2.toBuilder().mergeFrom(giftEventInfo).build();
                     }
                     this.giftEvent = giftEventInfo;
                     break;
@@ -461,7 +461,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.DatabaseResetEventInfo databaseResetEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.DatabaseResetEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.DatabaseResetEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.DatabaseResetEventInfo databaseResetEventInfo2 = this.databaseResetEventInfo;
                     if (databaseResetEventInfo2 != null) {
-                        databaseResetEventInfo = databaseResetEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.DatabaseResetEventInfo.Builder) databaseResetEventInfo).build();
+                        databaseResetEventInfo = databaseResetEventInfo2.toBuilder().mergeFrom(databaseResetEventInfo).build();
                     }
                     this.databaseResetEventInfo = databaseResetEventInfo;
                     break;
@@ -475,7 +475,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo playbackLatencyEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo playbackLatencyEventInfo2 = this.playbackLatencyEventInfo;
                     if (playbackLatencyEventInfo2 != null) {
-                        playbackLatencyEventInfo = playbackLatencyEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo.Builder) playbackLatencyEventInfo).build();
+                        playbackLatencyEventInfo = playbackLatencyEventInfo2.toBuilder().mergeFrom(playbackLatencyEventInfo).build();
                     }
                     this.playbackLatencyEventInfo = playbackLatencyEventInfo;
                     break;
@@ -507,7 +507,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo innerjamRequestTriggerInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo innerjamRequestTriggerInfo2 = this.innerjamRequestTriggerInfo;
                     if (innerjamRequestTriggerInfo2 != null) {
-                        innerjamRequestTriggerInfo = innerjamRequestTriggerInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo.Builder) innerjamRequestTriggerInfo).build();
+                        innerjamRequestTriggerInfo = innerjamRequestTriggerInfo2.toBuilder().mergeFrom(innerjamRequestTriggerInfo).build();
                     }
                     this.innerjamRequestTriggerInfo = innerjamRequestTriggerInfo;
                     break;
@@ -521,7 +521,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.CastUserActionEventInfo castUserActionEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.CastUserActionEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastUserActionEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.CastUserActionEventInfo castUserActionEventInfo2 = this.castUserActionEventInfo;
                     if (castUserActionEventInfo2 != null) {
-                        castUserActionEventInfo = castUserActionEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastUserActionEventInfo.Builder) castUserActionEventInfo).build();
+                        castUserActionEventInfo = castUserActionEventInfo2.toBuilder().mergeFrom(castUserActionEventInfo).build();
                     }
                     this.castUserActionEventInfo = castUserActionEventInfo;
                     break;
@@ -529,7 +529,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo mediaStoreMismatchRecoveryEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo.parser());
                     PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo mediaStoreMismatchRecoveryEventInfo2 = this.mediastoreRecoveryEventInfo;
                     if (mediaStoreMismatchRecoveryEventInfo2 != null) {
-                        mediaStoreMismatchRecoveryEventInfo = mediaStoreMismatchRecoveryEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo.Builder) mediaStoreMismatchRecoveryEventInfo).build();
+                        mediaStoreMismatchRecoveryEventInfo = mediaStoreMismatchRecoveryEventInfo2.toBuilder().mergeFrom(mediaStoreMismatchRecoveryEventInfo).build();
                     }
                     this.mediastoreRecoveryEventInfo = mediaStoreMismatchRecoveryEventInfo;
                     break;

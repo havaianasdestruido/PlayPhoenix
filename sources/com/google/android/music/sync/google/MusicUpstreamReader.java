@@ -548,8 +548,7 @@ public class MusicUpstreamReader extends UpstreamReader {
             IOUtils.safeClose(cursor);
             this.mStore.endRead(beginRead);
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             cursor = null;
         }
     }
@@ -578,8 +577,7 @@ public class MusicUpstreamReader extends UpstreamReader {
             IOUtils.safeClose(columnIndexableCursor);
             this.mStore.endRead(beginRead);
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }

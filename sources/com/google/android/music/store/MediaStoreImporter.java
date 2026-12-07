@@ -667,8 +667,7 @@ public class MediaStoreImporter {
                                     }
                                     IOUtils.safeClose(columnIndexableCursor2);
                                 }
-                            } catch (Throwable th4) {
-                                th = th4;
+                            } catch (Throwable th) {
                                 columnIndexableCursor2 = query2;
                             }
                         } else {
@@ -895,15 +894,13 @@ public class MediaStoreImporter {
                     }
                 }
                 z = mediaStoreItemCursor.isAfterLast();
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 z = false;
                 IOUtils.safeClose(valueOf);
                 this.mStore.endWriteTxn(beginWriteTxn, z);
                 throw th;
             }
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             z = false;
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z);

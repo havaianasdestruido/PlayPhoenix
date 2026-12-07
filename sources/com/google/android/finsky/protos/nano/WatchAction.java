@@ -5,7 +5,6 @@ import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.dfe.video.proto2api.WatchAction;
 import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
@@ -43,7 +42,7 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
         this.bitField0_ = 0;
         this.appId_ = "";
         this.uri_ = "";
-        this.restriction_ = WatchAction.WatchRestriction.UNKNOWN == null ? null : Integer.valueOf(WatchAction.WatchRestriction.UNKNOWN.getNumber());
+        this.restriction_ = com.google.wireless.android.finsky.dfe.video.proto2api.WatchAction.WatchRestriction.UNKNOWN == null ? null : Integer.valueOf(com.google.wireless.android.finsky.dfe.video.proto2api.WatchAction.WatchRestriction.UNKNOWN.getNumber());
         this.availabilityEndDateSecond_ = 0L;
         this.link = null;
         this.icon = null;
@@ -249,7 +248,7 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.icon;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2.toBuilder().mergeFrom(image).build();
                     }
                     this.icon = image;
                     break;
@@ -257,7 +256,7 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
                     Common.Image image3 = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image4 = this.logo;
                     if (image4 != null) {
-                        image3 = image4.toBuilder().mergeFrom((Common.Image.Builder) image3).build();
+                        image3 = image4.toBuilder().mergeFrom(image3).build();
                     }
                     this.logo = image3;
                     break;

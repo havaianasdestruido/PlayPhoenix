@@ -399,8 +399,7 @@ public class RadioContainerLookupRunner implements AsyncRunner {
             }
             IOUtils.safeClose(columnIndexableCursor);
             return metadata;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }

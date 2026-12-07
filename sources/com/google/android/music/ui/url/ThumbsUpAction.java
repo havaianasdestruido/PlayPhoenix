@@ -18,7 +18,7 @@ public class ThumbsUpAction implements MusicUrlAction {
             input.getOpenMetajamItemCallback().onLookupError();
             return MusicUrlActionResult.newAllowActivityToFinish();
         }
-        MusicUtils.runAsync(new Runnable(input, lastPathSegment) { // from class: com.google.android.music.ui.url.ThumbsUpAction$$Lambda$0
+        MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.ui.url.ThumbsUpAction$$Lambda$0
             private final MusicUrlActionContext arg$1;
             private final String arg$2;
 

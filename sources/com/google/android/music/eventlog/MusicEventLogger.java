@@ -278,8 +278,7 @@ public class MusicEventLogger {
                     Log.e("MusicLogger", "Error in creating PlayEventLogger", e);
                     return playEventLoggerWrapper;
                 }
-            } catch (Exception e2) {
-                e = e2;
+            } catch (Exception e) {
             }
         } else {
             return playEventLoggerWrapper;

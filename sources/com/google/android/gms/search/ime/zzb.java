@@ -3,7 +3,6 @@ package com.google.android.gms.search.ime;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.internal.safeparcel.zzb;
 import com.google.android.gms.search.ime.GetCorpusHandlesRegisteredForIMECall;
 
 /* loaded from: classes.dex */
@@ -39,7 +38,7 @@ public class zzb implements Parcelable.Creator<GetCorpusHandlesRegisteredForIMEC
         StringBuilder sb = new StringBuilder(37);
         sb.append("Overread allowed size end=");
         sb.append(zzdA);
-        throw new zzb.zza(sb.toString(), parcel);
+        throw new com.google.android.gms.common.internal.safeparcel.zzb.zza(sb.toString(), parcel);
     }
 
     @Override // android.os.Parcelable.Creator

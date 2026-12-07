@@ -137,8 +137,7 @@ public class BlacklistItemDatabaseRepository {
             }
             this.mStore.endWriteTxn(beginWriteTxn, z);
             return z;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             z = false;
         }
     }
@@ -175,8 +174,7 @@ public class BlacklistItemDatabaseRepository {
                 }
                 this.mStore.endWriteTxn(beginWriteTxn, z2);
                 return z2;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
             }
         } else {
             throw new IllegalArgumentException("Trying to blacklist a series without series id");
@@ -215,8 +213,7 @@ public class BlacklistItemDatabaseRepository {
                 }
                 this.mStore.endWriteTxn(beginWriteTxn, z2);
                 return z2;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
             }
         } else {
             throw new IllegalArgumentException("Trying to blacklist a series without series id");
@@ -261,8 +258,7 @@ public class BlacklistItemDatabaseRepository {
                 }
                 this.mStore.endWriteTxn(beginWriteTxn, z2);
                 return z2;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
             }
         } else {
             throw new IllegalArgumentException("Trying to blacklist a radio station without radio seed id/type");

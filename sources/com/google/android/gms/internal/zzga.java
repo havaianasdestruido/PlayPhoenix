@@ -108,8 +108,7 @@ public class zzga {
             } catch (IOException e4) {
                 e = e4;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

@@ -87,7 +87,7 @@ public abstract class RefreshTask implements Runnable {
                 dataChange = new DataChange(e);
             } catch (Throwable th) {
                 LOGD.w(th, "DataList unable to refresh due to unknown error.", new Object[0]);
-                AsyncUtil.mainThreadHandler().post(new Runnable(simpleName, th) { // from class: com.google.android.libraries.bind.data.RefreshTask$$Lambda$0
+                AsyncUtil.mainThreadHandler().post(new Runnable() { // from class: com.google.android.libraries.bind.data.RefreshTask$$Lambda$0
                     private final String arg$1;
                     private final Throwable arg$2;
 

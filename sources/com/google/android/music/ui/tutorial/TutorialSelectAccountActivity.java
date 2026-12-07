@@ -289,14 +289,14 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
     /* JADX INFO: Access modifiers changed from: private */
     public void authenticationFailed(final int title, final int message) {
         Log.e("MusicAccountSelect", "authenticationFailed");
-        runOnUiThread(new Runnable(this, title, message) { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$0
+        runOnUiThread(new Runnable() { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$0
             private final TutorialSelectAccountActivity arg$1;
             private final int arg$2;
             private final int arg$3;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = TutorialSelectAccountActivity.this;
                 this.arg$2 = title;
                 this.arg$3 = message;
             }

@@ -114,8 +114,7 @@ public class TypefaceCompatBaseImpl {
             }
         } catch (IOException e2) {
             inputStream = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

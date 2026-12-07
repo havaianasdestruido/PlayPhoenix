@@ -46,7 +46,7 @@ public class ClientConfigurationManager {
     }
 
     private ClientConfiguration getConfigurationByPackageWithWildcard(final String packageName) {
-        Optional firstMatch = FluentIterable.from(this.mClients.keySet()).filter(ClientConfigurationManager$$Lambda$0.$instance).firstMatch(new Predicate(packageName) { // from class: com.google.android.music.browse.config.ClientConfigurationManager$$Lambda$1
+        Optional firstMatch = FluentIterable.from(this.mClients.keySet()).filter(ClientConfigurationManager$$Lambda$0.$instance).firstMatch(new Predicate() { // from class: com.google.android.music.browse.config.ClientConfigurationManager$$Lambda$1
             private final String arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

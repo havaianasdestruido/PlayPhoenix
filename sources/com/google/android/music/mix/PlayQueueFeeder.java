@@ -670,8 +670,7 @@ public class PlayQueueFeeder extends LoggableHandler {
                 Log.w("PlayQueueFeeder", "Interrupted while creating radio station");
                 return null;
             }
-        } catch (IOException e3) {
-            e = e3;
+        } catch (IOException e) {
             pair = pair2;
         }
     }

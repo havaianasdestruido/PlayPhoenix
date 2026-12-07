@@ -1005,7 +1005,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     Containers.ContainerMetadata containerMetadata = (Containers.ContainerMetadata) input.readMessageLite(Containers.ContainerMetadata.parser());
                     Containers.ContainerMetadata containerMetadata2 = this.containerMetadata;
                     if (containerMetadata2 != null) {
-                        containerMetadata = containerMetadata2.toBuilder().mergeFrom((Containers.ContainerMetadata.Builder) containerMetadata).build();
+                        containerMetadata = containerMetadata2.toBuilder().mergeFrom(containerMetadata).build();
                     }
                     this.containerMetadata = containerMetadata;
                     break;
@@ -1019,7 +1019,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     Rating.AggregateRating aggregateRating = (Rating.AggregateRating) input.readMessageLite(Rating.AggregateRating.parser());
                     Rating.AggregateRating aggregateRating2 = this.aggregateRating;
                     if (aggregateRating2 != null) {
-                        aggregateRating = aggregateRating2.toBuilder().mergeFrom((Rating.AggregateRating.Builder) aggregateRating).build();
+                        aggregateRating = aggregateRating2.toBuilder().mergeFrom(aggregateRating).build();
                     }
                     this.aggregateRating = aggregateRating;
                     break;
@@ -1065,7 +1065,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     DocDetails.ProductDetails productDetails = (DocDetails.ProductDetails) input.readMessageLite(DocDetails.ProductDetails.parser());
                     DocDetails.ProductDetails productDetails2 = this.productDetails;
                     if (productDetails2 != null) {
-                        productDetails = productDetails2.toBuilder().mergeFrom((DocDetails.ProductDetails.Builder) productDetails).build();
+                        productDetails = productDetails2.toBuilder().mergeFrom(productDetails).build();
                     }
                     this.productDetails = productDetails;
                     break;
@@ -1167,7 +1167,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     CrossSellBundles crossSellBundles = (CrossSellBundles) input.readMessageLite(CrossSellBundles.parser());
                     CrossSellBundles crossSellBundles2 = this.crossSellBundles;
                     if (crossSellBundles2 != null) {
-                        crossSellBundles = crossSellBundles2.toBuilder().mergeFrom((CrossSellBundles.Builder) crossSellBundles).build();
+                        crossSellBundles = crossSellBundles2.toBuilder().mergeFrom(crossSellBundles).build();
                     }
                     this.crossSellBundles = crossSellBundles;
                     break;
@@ -1175,7 +1175,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     PlayPassRibbon playPassRibbon = (PlayPassRibbon) input.readMessageLite(PlayPassRibbon.parser());
                     PlayPassRibbon playPassRibbon2 = this.playPassRibbon;
                     if (playPassRibbon2 != null) {
-                        playPassRibbon = playPassRibbon2.toBuilder().mergeFrom((PlayPassRibbon.Builder) playPassRibbon).build();
+                        playPassRibbon = playPassRibbon2.toBuilder().mergeFrom(playPassRibbon).build();
                     }
                     this.playPassRibbon = playPassRibbon;
                     break;
@@ -1244,7 +1244,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     KidsQualityStatus kidsQualityStatus = (KidsQualityStatus) input.readMessageLite(KidsQualityStatus.parser());
                     KidsQualityStatus kidsQualityStatus2 = this.kidsQualityStatus;
                     if (kidsQualityStatus2 != null) {
-                        kidsQualityStatus = kidsQualityStatus2.toBuilder().mergeFrom((KidsQualityStatus.Builder) kidsQualityStatus).build();
+                        kidsQualityStatus = kidsQualityStatus2.toBuilder().mergeFrom(kidsQualityStatus).build();
                     }
                     this.kidsQualityStatus = kidsQualityStatus;
                     break;

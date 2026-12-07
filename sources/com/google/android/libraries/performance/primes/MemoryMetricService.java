@@ -93,7 +93,7 @@ public final class MemoryMetricService extends AbstractMetricService {
         if (!shouldRecord()) {
             return Futures.immediateFuture(null);
         }
-        return Futures.submitAsync(new AsyncCallable(this, metricExtension, customEventName, eventCode, isEventNameConstant, activityName) { // from class: com.google.android.libraries.performance.primes.MemoryMetricService$$Lambda$7
+        return Futures.submitAsync(new AsyncCallable() { // from class: com.google.android.libraries.performance.primes.MemoryMetricService$$Lambda$7
             private final MemoryMetricService arg$1;
             private final ExtensionMetric.MetricExtension arg$2;
             private final String arg$3;
@@ -103,7 +103,7 @@ public final class MemoryMetricService extends AbstractMetricService {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MemoryMetricService.this;
                 this.arg$2 = metricExtension;
                 this.arg$3 = customEventName;
                 this.arg$4 = eventCode;

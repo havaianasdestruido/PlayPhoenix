@@ -142,8 +142,7 @@ public class AdvertisingIdClient {
             } else {
                 z = false;
             }
-        } catch (Exception e2) {
-            e = e2;
+        } catch (Exception e) {
             z = false;
         }
         advertisingIdClient = new AdvertisingIdClient(context, -1L, z);

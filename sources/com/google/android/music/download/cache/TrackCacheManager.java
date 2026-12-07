@@ -404,8 +404,7 @@ public class TrackCacheManager extends BaseCacheManager<TrackDownloadProgress, T
             IOUtils.safeClose(columnIndexableCursor);
             this.mStore.endRead(beginRead);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }

@@ -112,7 +112,7 @@ public final class BatteryMetricService extends AbstractMetricService implements
     }
 
     private ListenableFuture<Void> captureAndLog(final BatteryMetric.BatteryStatsDiff.SampleInfo sampleInfo, final String customEventName, final boolean isEventNameConstant) {
-        return Futures.submitAsync(new AsyncCallable(this, sampleInfo, customEventName, isEventNameConstant) { // from class: com.google.android.libraries.performance.primes.BatteryMetricService$$Lambda$6
+        return Futures.submitAsync(new AsyncCallable() { // from class: com.google.android.libraries.performance.primes.BatteryMetricService$$Lambda$6
             private final BatteryMetricService arg$1;
             private final BatteryMetric.BatteryStatsDiff.SampleInfo arg$2;
             private final String arg$3;
@@ -120,7 +120,7 @@ public final class BatteryMetricService extends AbstractMetricService implements
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = BatteryMetricService.this;
                 this.arg$2 = sampleInfo;
                 this.arg$3 = customEventName;
                 this.arg$4 = isEventNameConstant;

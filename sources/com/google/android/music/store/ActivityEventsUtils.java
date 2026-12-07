@@ -432,8 +432,7 @@ public class ActivityEventsUtils {
                 Log.e("MusicActivityEvents", "cleanupOldEvents: Failed to get count");
                 IOUtils.safeClose(columnIndexableCursor);
                 return false;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 columnIndexableCursor = null;
             }
         }
@@ -774,8 +773,7 @@ public class ActivityEventsUtils {
             IOUtils.safeClose(columnIndexableCursor);
             store.endRead(beginRead);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }

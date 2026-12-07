@@ -116,7 +116,7 @@ public abstract class PlaySystemHealthMetricProto {
                     SystemHealthProto.SystemHealthMetric systemHealthMetric = (SystemHealthProto.SystemHealthMetric) input.readMessageLite(SystemHealthProto.SystemHealthMetric.parser());
                     SystemHealthProto.SystemHealthMetric systemHealthMetric2 = this.systemHealthMetric;
                     if (systemHealthMetric2 != null) {
-                        systemHealthMetric = systemHealthMetric2.toBuilder().mergeFrom((SystemHealthProto.SystemHealthMetric.Builder) systemHealthMetric).build();
+                        systemHealthMetric = systemHealthMetric2.toBuilder().mergeFrom(systemHealthMetric).build();
                     }
                     this.systemHealthMetric = systemHealthMetric;
                 } else if (readTag != 16) {

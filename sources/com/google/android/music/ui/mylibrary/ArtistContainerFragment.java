@@ -166,8 +166,7 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
                     return false;
                 }
                 this.mAlbumList = new NautilusArtistAlbumList(this.mArtistMetajamId, this.mArtistName);
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 columnIndexableCursor = null;
             }
         } else if (albumList == null) {
@@ -198,8 +197,7 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
                                 }
                                 this.mArtistMetajamId = string;
                             }
-                        } catch (Throwable th3) {
-                            th = th3;
+                        } catch (Throwable th) {
                             columnIndexableCursor2 = query;
                             IOUtils.safeClose(columnIndexableCursor2);
                             throw th;
@@ -209,8 +207,7 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
                     if (!TextUtils.isEmpty(this.mArtistMetajamId)) {
                         this.mNautilusArtistSongList = new NautilusArtistSongList(this.mArtistMetajamId, this.mArtistName);
                     }
-                } catch (Throwable th4) {
-                    th = th4;
+                } catch (Throwable th) {
                 }
             }
             this.mArtistSongList = new ArtistSongList(this.mArtistId, this.mArtistName, 0, true);
@@ -763,8 +760,7 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
             }
             IOUtils.safeClose(columnIndexableCursor);
             return metadata;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }

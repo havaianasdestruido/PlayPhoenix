@@ -135,7 +135,7 @@ public final class IarcDecideBadge extends ExtendableMessageNano<IarcDecideBadge
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.standardImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2.toBuilder().mergeFrom(image).build();
                 }
                 this.standardImage = image;
             } else if (readTag == 18) {

@@ -4,7 +4,6 @@ import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.proto2api.UserSettingDirtyData;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
@@ -31,7 +30,7 @@ public final class UserSettingDirtyData extends ExtendableMessageNano<UserSettin
 
     public UserSettingDirtyData clear() {
         this.bitField0_ = 0;
-        this.type_ = UserSettingDirtyData.Type.UNDEFINED == null ? null : Integer.valueOf(UserSettingDirtyData.Type.UNDEFINED.getNumber());
+        this.type_ = com.google.wireless.android.finsky.proto2api.UserSettingDirtyData.Type.UNDEFINED == null ? null : Integer.valueOf(com.google.wireless.android.finsky.proto2api.UserSettingDirtyData.Type.UNDEFINED.getNumber());
         this.consistencyTokens = null;
         this.unknownFieldData = null;
         this.cachedSize = -1;

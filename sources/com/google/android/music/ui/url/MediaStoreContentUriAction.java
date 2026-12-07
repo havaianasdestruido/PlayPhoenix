@@ -49,7 +49,7 @@ public class MediaStoreContentUriAction implements MusicUrlAction {
             return MusicUrlActionResult.newAllowActivityToFinish();
         }
         final String str3 = pathSegments.get(pathSegments.size() - 4);
-        MusicUtils.runAsync(new Runnable(this, input, str3, str2, lastPathSegment, str, match, uri) { // from class: com.google.android.music.ui.url.MediaStoreContentUriAction$$Lambda$0
+        MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.ui.url.MediaStoreContentUriAction$$Lambda$0
             private final MediaStoreContentUriAction arg$1;
             private final MusicUrlActionContext arg$2;
             private final String arg$3;
@@ -61,7 +61,7 @@ public class MediaStoreContentUriAction implements MusicUrlAction {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MediaStoreContentUriAction.this;
                 this.arg$2 = input;
                 this.arg$3 = str3;
                 this.arg$4 = str2;

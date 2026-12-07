@@ -108,8 +108,7 @@ public class zzjt implements zzjk {
                                 throw th;
                             }
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
+                    } catch (Throwable th) {
                         obj = obj2;
                         throw th;
                     }

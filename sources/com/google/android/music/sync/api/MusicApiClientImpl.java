@@ -540,13 +540,11 @@ public class MusicApiClientImpl implements MusicApiClient {
                     Closeables.closeQuietly(inputStream);
                     throw th;
                 }
-            } catch (InvalidDataException e3) {
-                e = e3;
+            } catch (InvalidDataException e) {
             } catch (ConflictException e4) {
                 e = e4;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             inputStream = null;
         }
     }

@@ -229,21 +229,21 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.purchaseDetailsImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2.toBuilder().mergeFrom(image).build();
                 }
                 this.purchaseDetailsImage = image;
             } else if (readTag == 82) {
                 PurchaseOrderAction purchaseOrderAction = (PurchaseOrderAction) input.readMessageLite(PurchaseOrderAction.parser());
                 PurchaseOrderAction purchaseOrderAction2 = this.primaryAction;
                 if (purchaseOrderAction2 != null) {
-                    purchaseOrderAction = purchaseOrderAction2.toBuilder().mergeFrom((PurchaseOrderAction.Builder) purchaseOrderAction).build();
+                    purchaseOrderAction = purchaseOrderAction2.toBuilder().mergeFrom(purchaseOrderAction).build();
                 }
                 this.primaryAction = purchaseOrderAction;
             } else if (readTag == 90) {
                 PurchaseOrderAction purchaseOrderAction3 = (PurchaseOrderAction) input.readMessageLite(PurchaseOrderAction.parser());
                 PurchaseOrderAction purchaseOrderAction4 = this.secondaryAction;
                 if (purchaseOrderAction4 != null) {
-                    purchaseOrderAction3 = purchaseOrderAction4.toBuilder().mergeFrom((PurchaseOrderAction.Builder) purchaseOrderAction3).build();
+                    purchaseOrderAction3 = purchaseOrderAction4.toBuilder().mergeFrom(purchaseOrderAction3).build();
                 }
                 this.secondaryAction = purchaseOrderAction3;
             } else if (readTag != 98) {

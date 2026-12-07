@@ -135,7 +135,7 @@ public final class InlineMiniTopChartsContainer extends ExtendableMessageNano<In
                 SelectOptions selectOptions = (SelectOptions) input.readMessageLite(SelectOptions.parser());
                 SelectOptions selectOptions2 = this.categorySelection;
                 if (selectOptions2 != null) {
-                    selectOptions = selectOptions2.toBuilder().mergeFrom((SelectOptions.Builder) selectOptions).build();
+                    selectOptions = selectOptions2.toBuilder().mergeFrom(selectOptions).build();
                 }
                 this.categorySelection = selectOptions;
             } else if (readTag == 32) {

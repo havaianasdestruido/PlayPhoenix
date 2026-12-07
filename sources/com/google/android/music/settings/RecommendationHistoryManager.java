@@ -46,7 +46,7 @@ public class RecommendationHistoryManager {
 
     private void notifyUiThread(Context context, final OnDeleteHistoryResult listener, final int status) {
         if (listener != null) {
-            MusicUtils.runOnUiThread(new Runnable(listener, status) { // from class: com.google.android.music.settings.RecommendationHistoryManager$$Lambda$0
+            MusicUtils.runOnUiThread(new Runnable() { // from class: com.google.android.music.settings.RecommendationHistoryManager$$Lambda$0
                 private final RecommendationHistoryManager.OnDeleteHistoryResult arg$1;
                 private final int arg$2;
 

@@ -35,13 +35,13 @@ final class PrimesListeningScheduledExecutorService implements ListeningSchedule
     }
 
     private Runnable wrap(final Runnable runnable) {
-        return new Runnable(this, runnable) { // from class: com.google.android.libraries.performance.primes.PrimesListeningScheduledExecutorService$$Lambda$0
+        return new Runnable() { // from class: com.google.android.libraries.performance.primes.PrimesListeningScheduledExecutorService$$Lambda$0
             private final PrimesListeningScheduledExecutorService arg$1;
             private final Runnable arg$2;
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = PrimesListeningScheduledExecutorService.this;
                 this.arg$2 = runnable;
             }
 

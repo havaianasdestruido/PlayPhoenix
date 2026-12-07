@@ -614,8 +614,7 @@ public class Store extends BaseStore {
                 throw new FileNotFoundException(sb4.toString());
             }
             return contentIdentifier;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -867,8 +866,7 @@ public class Store extends BaseStore {
             }
             IOUtils.safeClose(columnIndexableCursor);
             endRead(beginRead);
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }
@@ -1656,8 +1654,7 @@ public class Store extends BaseStore {
             IOUtils.safeClose(columnIndexableCursor);
             endWriteTxn(beginWriteTxn, z);
             return new Pair<>(Boolean.valueOf(z), Long.valueOf(j));
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }
@@ -2235,8 +2232,7 @@ public class Store extends BaseStore {
             IOUtils.safeClose(columnIndexableCursor);
             endWriteTxn(beginWriteTxn, r10);
             return new ArtFileInfo(str, i, i2, uUIDFromString);
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }
@@ -2392,8 +2388,7 @@ public class Store extends BaseStore {
             IOUtils.safeClose(query);
             endRead(beginRead);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -2594,8 +2589,7 @@ public class Store extends BaseStore {
             endRead(beginRead);
             IOUtils.safeClose(query);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -4053,8 +4047,7 @@ public class Store extends BaseStore {
                                                 columnIndexableCursor = columnIndexableCursor3;
                                                 str2 = str7;
                                             }
-                                        } catch (Throwable th2) {
-                                            th = th2;
+                                        } catch (Throwable th) {
                                         }
                                     } else {
                                         str = str6;
@@ -4069,13 +4062,11 @@ public class Store extends BaseStore {
                                         contentValues3 = contentValues;
                                         i = 1;
                                         str5 = str2;
-                                    } catch (Throwable th3) {
-                                        th = th3;
+                                    } catch (Throwable th) {
                                         IOUtils.safeClose(columnIndexableCursor);
                                         throw th;
                                     }
-                                } catch (Throwable th4) {
-                                    th = th4;
+                                } catch (Throwable th) {
                                     columnIndexableCursor = columnIndexableCursor3;
                                 }
                             }
@@ -4085,8 +4076,7 @@ public class Store extends BaseStore {
                         Store.deleteFilesRecursively(file);
                         IOUtils.safeClose(columnIndexableCursor2);
                     }
-                } catch (Throwable th5) {
-                    th = th5;
+                } catch (Throwable th) {
                     columnIndexableCursor = query;
                 }
             }
@@ -4273,8 +4263,7 @@ public class Store extends BaseStore {
                             th = th;
                             throw th;
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
+                    } catch (Throwable th) {
                         columnIndexableCursor = query;
                     }
                 }
@@ -5156,8 +5145,7 @@ public class Store extends BaseStore {
             endRead(beginRead);
             IOUtils.safeClose(query);
             return string;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -5494,13 +5482,11 @@ public class Store extends BaseStore {
                     getContext().getContentResolver().notifyChange(MusicContent.RadioStations.CONTENT_URI, (ContentObserver) null, false);
                     getContext().getContentResolver().notifyChange(MusicContent.Recent.CONTENT_URI, (ContentObserver) null, false);
                 }
-            } catch (RuntimeException e2) {
-                e = e2;
+            } catch (RuntimeException e) {
                 j = -1;
             }
             return j;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -6240,8 +6226,7 @@ public class Store extends BaseStore {
                                     } else {
                                         columnIndexableCursor = columnIndexableCursor2;
                                     }
-                                } catch (Throwable th2) {
-                                    th = th2;
+                                } catch (Throwable th) {
                                     columnIndexableCursor = columnIndexableCursor2;
                                     IOUtils.safeClose(compileUpdateStatement);
                                     IOUtils.safeClose(compileInsertStatement);
@@ -6270,8 +6255,7 @@ public class Store extends BaseStore {
                             i = 5;
                             i3 = 6;
                             c2 = 1;
-                        } catch (Throwable th3) {
-                            th = th3;
+                        } catch (Throwable th) {
                             columnIndexableCursor = columnIndexableCursor2;
                         }
                     }
@@ -6281,8 +6265,7 @@ public class Store extends BaseStore {
                     IOUtils.safeClose(compileInsertStatement);
                     IOUtils.safeClose(columnIndexableCursor);
                 }
-            } catch (Throwable th4) {
-                th = th4;
+            } catch (Throwable th) {
                 columnIndexableCursor = query;
             }
         }

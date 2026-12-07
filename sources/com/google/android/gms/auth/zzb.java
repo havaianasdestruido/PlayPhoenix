@@ -3,7 +3,6 @@ package com.google.android.gms.auth;
 import android.accounts.Account;
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.common.internal.safeparcel.zzb;
 
 /* loaded from: classes.dex */
 public class zzb implements Parcelable.Creator<AccountChangeEventsRequest> {
@@ -46,7 +45,7 @@ public class zzb implements Parcelable.Creator<AccountChangeEventsRequest> {
         StringBuilder sb = new StringBuilder(37);
         sb.append("Overread allowed size end=");
         sb.append(zzdA);
-        throw new zzb.zza(sb.toString(), parcel);
+        throw new com.google.android.gms.common.internal.safeparcel.zzb.zza(sb.toString(), parcel);
     }
 
     @Override // android.os.Parcelable.Creator

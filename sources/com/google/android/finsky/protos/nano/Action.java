@@ -260,14 +260,14 @@ public final class Action extends ExtendableMessageNano<Action> {
                 DismissalAction dismissalAction = (DismissalAction) input.readMessageLite(DismissalAction.parser());
                 DismissalAction dismissalAction2 = this.dismissalAction;
                 if (dismissalAction2 != null) {
-                    dismissalAction = dismissalAction2.toBuilder().mergeFrom((DismissalAction.Builder) dismissalAction).build();
+                    dismissalAction = dismissalAction2.toBuilder().mergeFrom(dismissalAction).build();
                 }
                 this.dismissalAction = dismissalAction;
             } else if (readTag == 26) {
                 EnableAutoUpdateAction enableAutoUpdateAction = (EnableAutoUpdateAction) input.readMessageLite(EnableAutoUpdateAction.parser());
                 EnableAutoUpdateAction enableAutoUpdateAction2 = this.enableAutoUpdate;
                 if (enableAutoUpdateAction2 != null) {
-                    enableAutoUpdateAction = enableAutoUpdateAction2.toBuilder().mergeFrom((EnableAutoUpdateAction.Builder) enableAutoUpdateAction).build();
+                    enableAutoUpdateAction = enableAutoUpdateAction2.toBuilder().mergeFrom(enableAutoUpdateAction).build();
                 }
                 this.enableAutoUpdate = enableAutoUpdateAction;
                 this.oneof_type_ = 1;
@@ -275,7 +275,7 @@ public final class Action extends ExtendableMessageNano<Action> {
                 OpenAppAction openAppAction = (OpenAppAction) input.readMessageLite(OpenAppAction.parser());
                 OpenAppAction openAppAction2 = this.openApp;
                 if (openAppAction2 != null) {
-                    openAppAction = openAppAction2.toBuilder().mergeFrom((OpenAppAction.Builder) openAppAction).build();
+                    openAppAction = openAppAction2.toBuilder().mergeFrom(openAppAction).build();
                 }
                 this.openApp = openAppAction;
                 this.oneof_type_ = 2;
@@ -283,7 +283,7 @@ public final class Action extends ExtendableMessageNano<Action> {
                 RemovePhotosAction removePhotosAction = (RemovePhotosAction) input.readMessageLite(RemovePhotosAction.parser());
                 RemovePhotosAction removePhotosAction2 = this.removePhotos;
                 if (removePhotosAction2 != null) {
-                    removePhotosAction = removePhotosAction2.toBuilder().mergeFrom((RemovePhotosAction.Builder) removePhotosAction).build();
+                    removePhotosAction = removePhotosAction2.toBuilder().mergeFrom(removePhotosAction).build();
                 }
                 this.removePhotos = removePhotosAction;
                 this.oneof_type_ = 3;
@@ -291,7 +291,7 @@ public final class Action extends ExtendableMessageNano<Action> {
                 BuyAppAction buyAppAction = (BuyAppAction) input.readMessageLite(BuyAppAction.parser());
                 BuyAppAction buyAppAction2 = this.buyApp;
                 if (buyAppAction2 != null) {
-                    buyAppAction = buyAppAction2.toBuilder().mergeFrom((BuyAppAction.Builder) buyAppAction).build();
+                    buyAppAction = buyAppAction2.toBuilder().mergeFrom(buyAppAction).build();
                 }
                 this.buyApp = buyAppAction;
                 this.oneof_type_ = 4;
@@ -303,7 +303,7 @@ public final class Action extends ExtendableMessageNano<Action> {
                 AcquireMultipleAppsAction acquireMultipleAppsAction = (AcquireMultipleAppsAction) input.readMessageLite(AcquireMultipleAppsAction.parser());
                 AcquireMultipleAppsAction acquireMultipleAppsAction2 = this.acquireMultipleApps;
                 if (acquireMultipleAppsAction2 != null) {
-                    acquireMultipleAppsAction = acquireMultipleAppsAction2.toBuilder().mergeFrom((AcquireMultipleAppsAction.Builder) acquireMultipleAppsAction).build();
+                    acquireMultipleAppsAction = acquireMultipleAppsAction2.toBuilder().mergeFrom(acquireMultipleAppsAction).build();
                 }
                 this.acquireMultipleApps = acquireMultipleAppsAction;
                 this.oneof_type_ = 5;

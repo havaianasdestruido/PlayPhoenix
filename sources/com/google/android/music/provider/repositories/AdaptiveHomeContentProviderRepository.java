@@ -49,8 +49,7 @@ public class AdaptiveHomeContentProviderRepository {
                 IOUtils.safeClose(cursor);
                 throw th;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -72,8 +71,7 @@ public class AdaptiveHomeContentProviderRepository {
                 IOUtils.safeClose(cursor);
                 throw th;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
