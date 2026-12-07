@@ -190,7 +190,7 @@ public class Json {
                     if (customizeParser != null && field != null) {
                         obj = customizeParser.newInstanceForArray(destination, field);
                     }
-                    if (obj == 0) {
+                    if (obj == null) {
                         obj = ClassInfo.newCollectionInstance(fieldClass);
                     }
                     parseArray(parser, obj, ClassInfo.getCollectionParameter(field), customizeParser);

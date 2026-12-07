@@ -37,7 +37,7 @@ public class zzyr {
 
         public final void zzP(Status status) {
             com.google.android.gms.common.internal.zzac.zzb(!status.isSuccess(), "Failed result must not be success");
-            zzb(zzb(status));
+            zzb(zzbCreateFailed(status));
         }
 
         protected abstract void zza(A a2) throws RemoteException;

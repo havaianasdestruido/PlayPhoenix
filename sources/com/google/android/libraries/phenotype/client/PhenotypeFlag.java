@@ -20,14 +20,14 @@ public abstract class PhenotypeFlag<T> {
     final Factory factory;
     final String name;
     private static final Object setContextLock = new Object();
-    private static Context context = null;
+    static Context context = null;
     private static boolean testMode = false;
     private static final AtomicInteger globalVersion = new AtomicInteger();
 
     abstract T convertValue(Object o);
 
     /* synthetic */ PhenotypeFlag(Factory factory, String str, Object obj, AnonymousClass1 anonymousClass1) {
-        this(factory, str, obj);
+        this(factory, str, (T) obj);
     }
 
     public static void init(Context ctx) {

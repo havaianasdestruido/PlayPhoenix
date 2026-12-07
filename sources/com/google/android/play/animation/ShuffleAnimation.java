@@ -36,7 +36,7 @@ public class ShuffleAnimation {
         float width2 = (view.getWidth() * SQRT_2) / 2.0f;
         view.setTranslationY(directionUp ? container.getHeight() : 0.0f);
         view.setRotation(directionUp ? 16.0f : 0.0f);
-        long min = Math.min((directionUp ? 250L : 350L) + Math.max(0L, (height * ((float) 350)) + (width * ((float) 150))), 500L);
+        long min = Math.min((directionUp ? 250L : 350L) + Math.max(0L, (long) ((height * ((float) 350)) + (width * ((float) 150)))), 500L);
         ViewPropertyAnimator animate = view.animate();
         animate.cancel();
         animate.translationY(directionUp ? 0.0f : container.getHeight() + width2).rotation(directionUp ? 0.0f : 16.0f).setDuration(min);

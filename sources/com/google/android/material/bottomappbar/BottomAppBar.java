@@ -30,6 +30,9 @@ import java.util.List;
 
 /* loaded from: classes.dex */
 public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedBehavior {
+    public BottomAppBar(android.content.Context c) {
+        super(c);
+    }
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_BottomAppBar;
     private int animatingModeChangeCounter;
     private ArrayList<AnimationListener> animationListeners;

@@ -194,7 +194,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback {
             }
             TrackRenderer trackRenderer2 = trackRendererArr2[i2];
             int trackCount = trackRenderer2.getTrackCount();
-            MediaFormat[] mediaFormatArr = new MediaFormat[trackCount][];
+            MediaFormat[] mediaFormatArr = new MediaFormat[trackCount];
             for (int i3 = 0; i3 < trackCount; i3++) {
                 mediaFormatArr[i3] = trackRenderer2.getFormat(i3);
             }

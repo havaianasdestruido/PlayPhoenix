@@ -224,7 +224,7 @@ public final class zzcfy {
                     i = ((charAt >>> 6) & 63) | 128;
                 }
                 byteBuffer.put((byte) i);
-                c = (charAt & '?') | 128;
+                c = (char) ((charAt & '?') | 128);
             }
             byteBuffer.put((byte) c);
             i2++;

@@ -615,7 +615,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawable implement
     }
 
     @Override // android.support.v7.graphics.drawable.StateListDrawable, android.support.v7.graphics.drawable.DrawableContainer
-    void setConstantState(DrawableContainer.DrawableContainerState drawableContainerState) {
+    public void setConstantState(DrawableContainer.DrawableContainerState drawableContainerState) {
         super.setConstantState(drawableContainerState);
         if (drawableContainerState instanceof AnimatedStateListState) {
             this.mState = (AnimatedStateListState) drawableContainerState;

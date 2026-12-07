@@ -7,6 +7,9 @@ import android.widget.FrameLayout;
 
 /* loaded from: classes.dex */
 public class ScrimInsetsFrameLayout extends FrameLayout {
+    public ScrimInsetsFrameLayout(android.content.Context c) {
+        super(c);
+    }
     private boolean drawBottomInsetForeground;
     private boolean drawTopInsetForeground;
     Drawable insetForeground;

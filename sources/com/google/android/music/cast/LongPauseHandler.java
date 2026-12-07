@@ -14,7 +14,7 @@ public class LongPauseHandler {
     private final Runnable mRunnable = new Runnable() { // from class: com.google.android.music.cast.LongPauseHandler.1
         @Override // java.lang.Runnable
         public void run() {
-            LongPausemHandler.handleLongPause();
+            LongPauseHandler.this.handleLongPause();
         }
     };
     private boolean mIsActive = false;

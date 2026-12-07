@@ -108,7 +108,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
                 @Override // com.google.android.gms.internal.zzxj
                 public void zzH(long j) {
                     RemoteMediaPlayer.zzb zzbVar = RemoteMediaPlayer.zzb.this;
-                    zzbVar.zzb(zzbVar.zzb(new Status(2103)));
+                    zzbVar.zzb(zzbVar.zzbCreateFailed(new Status(2103)));
                 }
 
                 @Override // com.google.android.gms.internal.zzxj
@@ -126,7 +126,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzy */
-        public MediaChannelResult zzb(final Status status) {
+        public MediaChannelResult zzbCreateFailed(final Status status) {
             return new MediaChannelResult() { // from class: com.google.android.gms.cast.RemoteMediaPlayer.zzb.2
                 @Override // com.google.android.gms.common.api.Result
                 public Status getStatus() {

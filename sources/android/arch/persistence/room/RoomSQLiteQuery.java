@@ -40,7 +40,7 @@ public class RoomSQLiteQuery implements SupportSQLiteProgram, SupportSQLiteQuery
         this.mLongBindings = new long[i2];
         this.mDoubleBindings = new double[i2];
         this.mStringBindings = new String[i2];
-        this.mBlobBindings = new byte[i2];
+        this.mBlobBindings = new byte[i2][];
     }
 
     void init(String str, int i) {

@@ -250,7 +250,7 @@ public class InnerjamProtoParser {
             i4++;
         }
         int i5 = 0;
-        for (FullBleedModuleV1Proto.FullBleedModule fullBleedModule2 : arrayList2) {
+        for (FullBleedModuleV1Proto.FullBleedModule fullBleedModule2 : (Iterable<FullBleedModuleV1Proto.FullBleedModule>) (Iterable) (arrayList2)) {
             List<InnerjamCluster> parseFullBleedModule = parseFullBleedModule(fullBleedModule2, i5, responseFetchTime);
             int intValue = ((Integer) hashMap2.get(fullBleedModule2)).intValue();
             if (parseFullBleedModule.isEmpty()) {

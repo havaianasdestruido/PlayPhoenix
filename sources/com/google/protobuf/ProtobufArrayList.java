@@ -21,7 +21,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
     }
 
     ProtobufArrayList() {
-        this(new Object[10], 0);
+        this((E[]) new Object[10], 0);
     }
 
     private ProtobufArrayList(E[] array, int size) {

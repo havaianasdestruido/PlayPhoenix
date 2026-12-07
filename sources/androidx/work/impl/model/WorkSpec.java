@@ -117,7 +117,7 @@ public class WorkSpec {
 
     public long calculateNextRunTime() {
         if (isBackedOff()) {
-            return this.periodStartTime + Math.min(18000000L, this.backoffPolicy == BackoffPolicy.LINEAR ? this.backoffDelayDuration * this.runAttemptCount : Math.scalb((float) this.backoffDelayDuration, this.runAttemptCount - 1));
+            return this.periodStartTime + Math.min(18000000L, this.backoffPolicy == BackoffPolicy.LINEAR ? this.backoffDelayDuration * this.runAttemptCount : (long) Math.scalb((float) this.backoffDelayDuration, this.runAttemptCount - 1));
         }
         if (isPeriodic()) {
             long currentTimeMillis = System.currentTimeMillis();

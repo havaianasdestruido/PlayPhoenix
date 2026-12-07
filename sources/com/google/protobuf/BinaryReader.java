@@ -1101,7 +1101,7 @@ abstract class BinaryReader implements Reader {
                             obj = readField(metadata.keyType, null, null);
                         }
                     } else {
-                        target.put(obj, obj2);
+                        target.put((K) obj, (V) obj2);
                         return;
                     }
                 }

@@ -367,7 +367,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         if (obj == NULL) {
             return null;
         }
-        return obj;
+        return (V) (obj);
     }
 
     @Override // java.util.concurrent.Future

@@ -71,7 +71,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         if (this.futures.isEmpty()) {
             handleAllCompleted();
         } else if (this.allMustSucceed) {
-            final int i = 0;
+            int i = 0;
             UnmodifiableIterator<? extends ListenableFuture<? extends InputT>> it = this.futures.iterator();
             while (it.hasNext()) {
                 final ListenableFuture<? extends InputT> next = it.next();

@@ -1903,7 +1903,7 @@ public final class MessageSchema<T> implements Schema<T> {
 
     private <K, V> void writeMapHelper(Writer writer, int number, Object mapField, int pos) throws IOException {
         if (mapField != null) {
-            writer.writeMap(number, this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos)), this.mapFieldSchema.forMapData(mapField));
+            writer.writeMap(number, (MapEntryLite.Metadata) this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos)), this.mapFieldSchema.forMapData(mapField));
         }
     }
 
@@ -2258,7 +2258,7 @@ public final class MessageSchema<T> implements Schema<T> {
                 if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
                     unknownFieldSetLite = null;
                 }
-                UnknownFieldSetLite unknownFieldSetLite2 = (UnknownFieldSetLite) SchemaUtil.filterUnknownEnumList(number, (List<Integer>) protobufList, getEnumFieldVerifier(bufferPosition), unknownFieldSetLite, (UnknownFieldSchema<UT, UnknownFieldSetLite>) this.unknownFieldSchema);
+                UnknownFieldSetLite unknownFieldSetLite2 = (UnknownFieldSetLite) SchemaUtil.filterUnknownEnumList(number, (List<Integer>) protobufList, getEnumFieldVerifier(bufferPosition), unknownFieldSetLite, (UnknownFieldSchema<UnknownFieldSetLite, UnknownFieldSetLite>) this.unknownFieldSchema);
                 if (unknownFieldSetLite2 != null) {
                     generatedMessageLite.unknownFields = unknownFieldSetLite2;
                 }
@@ -3122,10 +3122,10 @@ public final class MessageSchema<T> implements Schema<T> {
         }
         UnknownFieldSetLite unknownFieldSetLite = null;
         for (int i37 = messageSchema.checkInitializedCount; i37 < messageSchema.repeatedFieldOffsetStart; i37++) {
-            unknownFieldSetLite = (UnknownFieldSetLite) messageSchema.filterMapUnknownEnumValues(t, messageSchema.intArray[i37], unknownFieldSetLite, messageSchema.unknownFieldSchema);
+            unknownFieldSetLite = (UnknownFieldSetLite) messageSchema.filterMapUnknownEnumValues(t, messageSchema.intArray[i37], unknownFieldSetLite, (UnknownFieldSchema) messageSchema.unknownFieldSchema);
         }
         if (unknownFieldSetLite != null) {
-            messageSchema.unknownFieldSchema.setBuilderToMessage(t, unknownFieldSetLite);
+            ((UnknownFieldSchema) messageSchema.unknownFieldSchema).setBuilderToMessage(t, unknownFieldSetLite);
         }
         if (i == 0) {
             if (i2 != limit) {
@@ -3570,7 +3570,7 @@ public final class MessageSchema<T> implements Schema<T> {
             UnsafeUtil.putObject(message, offset, newMapField);
             object = newMapField;
         }
-        reader.readMap(this.mapFieldSchema.forMutableMapData(object), this.mapFieldSchema.forMapMetadata(mapDefaultEntry), extensionRegistry);
+        reader.readMap((Map) this.mapFieldSchema.forMutableMapData(object), (MapEntryLite.Metadata) this.mapFieldSchema.forMapMetadata(mapDefaultEntry), extensionRegistry);
     }
 
     private final <UT, UB> UB filterMapUnknownEnumValues(Object message, int pos, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
@@ -3595,9 +3595,9 @@ public final class MessageSchema<T> implements Schema<T> {
                 if (unknownFields == null) {
                     unknownFields = unknownFieldSchema.newBuilder();
                 }
-                ByteString.CodedBuilder newCodedBuilder = ByteString.newCodedBuilder(MapEntryLite.computeSerializedSize(forMapMetadata, next.getKey(), next.getValue()));
+                ByteString.CodedBuilder newCodedBuilder = ByteString.newCodedBuilder(MapEntryLite.computeSerializedSize((MapEntryLite.Metadata) forMapMetadata, next.getKey(), next.getValue()));
                 try {
-                    MapEntryLite.writeTo(newCodedBuilder.getCodedOutput(), forMapMetadata, next.getKey(), next.getValue());
+                    MapEntryLite.writeTo(newCodedBuilder.getCodedOutput(), (MapEntryLite.Metadata) forMapMetadata, next.getKey(), next.getValue());
                     unknownFieldSchema.addLengthDelimited(unknownFields, number, newCodedBuilder.build());
                     it.remove();
                 } catch (IOException e) {
@@ -3693,7 +3693,7 @@ public final class MessageSchema<T> implements Schema<T> {
             if (schema == null) {
                 schema = Protobuf.getInstance().schemaFor((Class) obj.getClass());
             }
-            boolean isInitialized = schema.isInitialized(obj);
+            boolean isInitialized = (T) (((Schema) schema).isInitialized(obj));
             schema = schema;
             if (!isInitialized) {
                 return false;

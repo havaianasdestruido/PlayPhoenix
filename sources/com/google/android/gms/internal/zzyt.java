@@ -309,7 +309,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
     public final void zzQ(Status status) {
         synchronized (this.zzaLL) {
             if (!isReady()) {
-                zzb(zzb(status));
+                zzb(zzbCreateFailed(status));
                 this.zzaLS = true;
             }
         }
@@ -332,7 +332,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public abstract R zzb(Status status);
+    public abstract R zzbCreateFailed(Status status);
 
     public final void zzb(R r) {
         synchronized (this.zzaLL) {

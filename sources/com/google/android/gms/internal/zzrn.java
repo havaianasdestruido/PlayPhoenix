@@ -39,7 +39,7 @@ public final class zzrn implements UsageReportingApi {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */
-        public Status zzb(Status status) {
+        public Status zzbCreateFailed(Status status) {
             return status;
         }
     }

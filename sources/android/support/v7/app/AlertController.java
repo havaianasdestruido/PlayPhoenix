@@ -375,7 +375,7 @@ public class AlertController {
                 view2 = this.mScrollView;
             }
             if (view2 != null) {
-                setScrollIndicators(resolvePanel2, view2, z2 | (z3 ? 2 : 0), 3);
+                setScrollIndicators(resolvePanel2, view2, (z2 ? 1 : 0) | (z3 ? 2 : 0), 3);
             }
         }
         ListView listView2 = this.mListView;
@@ -390,7 +390,7 @@ public class AlertController {
     }
 
     private void setScrollIndicators(ViewGroup viewGroup, View view, int i, int i2) {
-        final View findViewById = this.mWindow.findViewById(R.id.scrollIndicatorUp);
+        View findViewById = this.mWindow.findViewById(R.id.scrollIndicatorUp);
         View findViewById2 = this.mWindow.findViewById(R.id.scrollIndicatorDown);
         if (Build.VERSION.SDK_INT >= 23) {
             ViewCompat.setScrollIndicators(view, i, i2);
@@ -403,7 +403,7 @@ public class AlertController {
             }
             return;
         }
-        final View view2 = null;
+        View view2 = null;
         if (findViewById != null && (i & 1) == 0) {
             viewGroup.removeView(findViewById);
             findViewById = null;

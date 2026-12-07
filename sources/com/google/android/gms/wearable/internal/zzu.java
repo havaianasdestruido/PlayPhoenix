@@ -104,7 +104,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
                 zzcvVar.zza(zzbVar, channelListener, zzzwVar, str, intentFilterArr);
             }
 
-            @Override // com.google.android.gms.wearable.internal.zzb.zza
+            // @Override // com.google.android.gms.wearable.internal.zzb.zza
             public /* bridge */ /* synthetic */ void zza(zzcv zzcvVar, zzyr.zzb zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
                 zza2(zzcvVar, (zzyr.zzb<Status>) zzbVar, channelListener, zzzwVar);
             }
@@ -128,7 +128,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzd */
-            public Status zzb(Status status) {
+            public Status zzbCreateFailed(Status status) {
                 return status;
             }
         });
@@ -146,7 +146,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzd */
-            public Status zzb(Status status) {
+            public Status zzbCreateFailed(Status status) {
                 return status;
             }
         });
@@ -174,8 +174,8 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzft */
-            public Channel.GetInputStreamResult zzb(Status status) {
-                return new zza(status, null);
+            public Channel.GetInputStreamResult zzbCreateFailed(Status status) {
+                return new zzu.zza(status, null);
             }
         });
     }
@@ -196,7 +196,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfu */
-            public Channel.GetOutputStreamResult zzb(Status status) {
+            public Channel.GetOutputStreamResult zzbCreateFailed(Status status) {
                 return new zzu.zzb(status, null);
             }
         });

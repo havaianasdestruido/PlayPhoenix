@@ -128,7 +128,7 @@ public final class MessageLiteToString {
                 printField(buffer, indent, name, obj);
             }
         } else if (object instanceof Map) {
-            for (Map.Entry entry : ((Map) object).entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (((Map) object).entrySet())) {
                 printField(buffer, indent, name, entry);
             }
         } else {

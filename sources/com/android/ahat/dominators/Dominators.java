@@ -166,7 +166,7 @@ public class Dominators<Node> {
                 link.srcS.maxReachableId = j3 - j2;
                 this.progress.advance();
             } else {
-                NodeS nodeS2 = (NodeS) this.graph.getDominatorsComputationState(link.dst);
+                NodeS nodeS2 = (Node) ((NodeS) this.graph.getDominatorsComputationState(link.dst));
                 if (nodeS2 == null) {
                     NodeS nodeS3 = new NodeS();
                     this.graph.setDominatorsComputationState(link.dst, nodeS3);
@@ -180,7 +180,7 @@ public class Dominators<Node> {
                     nodeS3.oldDomS = link.srcS;
                     nodeS3.depth = link.srcS.depth + j2;
                     arrayDeque2.push(new Link(nodeS3));
-                    for (Node node2 : this.graph.getReferencesForDominators(link.dst)) {
+                    for (Node node2 : (Iterable<Node>) (Iterable) (this.graph.getReferencesForDominators(link.dst))) {
                         arrayDeque2.push(new Link(nodeS3, node2));
                     }
                     j3 = j4;

@@ -17,7 +17,7 @@ public class FragmentManagerViewModel extends ViewModel {
     private static final ViewModelProvider.Factory FACTORY = new ViewModelProvider.Factory() { // from class: android.support.v4.app.FragmentManagerViewModel.1
         @Override // android.arch.lifecycle.ViewModelProvider.Factory
         public <T extends ViewModel> T create(Class<T> cls) {
-            return new FragmentManagerViewModel(true);
+            return (T) (new FragmentManagerViewModel(true));
         }
     };
     private final boolean mStateAutomaticallySaved;

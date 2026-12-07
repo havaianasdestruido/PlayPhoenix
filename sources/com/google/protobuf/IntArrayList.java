@@ -76,7 +76,7 @@ public final class IntArrayList extends AbstractProtobufList<Integer> implements
 
     // @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Integer> mutableCopyWithCapacity2(int capacity) {
+    public Internal.ProtobufList<Integer> mutableCopyWithCapacity(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
         }

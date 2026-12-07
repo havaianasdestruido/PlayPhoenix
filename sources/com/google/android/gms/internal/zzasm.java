@@ -87,14 +87,14 @@ public class zzasm implements Reporting {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzasl zzaslVar) throws RemoteException {
-                zzb(new zza(Status.zzaLc, zzaslVar.zzg(account)));
+                zzb(new zzasm.zza(Status.zzaLc, zzaslVar.zzg(account)));
             }
 
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzcy */
-            public Reporting.ReportingStateResult zzb(Status status) {
-                return new zza(status, null);
+            public Reporting.ReportingStateResult zzbCreateFailed(Status status) {
+                return new zzasm.zza(status, null);
             }
         });
     }

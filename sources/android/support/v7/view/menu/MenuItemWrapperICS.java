@@ -452,7 +452,7 @@ public class MenuItemWrapperICS extends BaseMenuWrapper implements MenuItem {
             this.mInner.refreshVisibility();
         }
 
-        @Override // android.support.v4.view.ActionProvider
+        // @Override // android.support.v4.view.ActionProvider
         public void setVisibilityListener(ActionProvider.VisibilityListener visibilityListener) {
             this.mListener = visibilityListener;
             this.mInner.setVisibilityListener(visibilityListener != null ? this : null);

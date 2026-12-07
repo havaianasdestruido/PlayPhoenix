@@ -14,7 +14,7 @@ public class CreateArtistShuffleActivity extends CreateEphemeralMixActivity {
     MusicPreferences mMusicPreferences;
 
     @Override // com.google.android.music.ui.CreateEphemeralMixActivity, com.google.android.music.lifecycle.LifecycleLoggedActivity, android.app.Activity
-    protected void onCreate(Bundle savedInstanceState) {
+    public void onCreate(Bundle savedInstanceState) {
         injectDependencies();
         super.onCreate(savedInstanceState);
     }

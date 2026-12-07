@@ -12,7 +12,7 @@ public class WorkManagerTaskExecutor implements TaskExecutor {
     private final Executor mMainThreadExecutor = new Executor() { // from class: androidx.work.impl.utils.taskexecutor.WorkManagerTaskExecutor.1
         @Override // java.util.concurrent.Executor
         public void execute(Runnable runnable) {
-            WorkManagerTaskmMainThreadExecutor.postToMainThread(runnable);
+            WorkManagerTaskExecutor.this.postToMainThread(runnable);
         }
     };
 

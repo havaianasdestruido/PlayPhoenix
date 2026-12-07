@@ -251,7 +251,7 @@ public abstract class FastJsonResponse {
     /* JADX INFO: Access modifiers changed from: protected */
     /* JADX WARN: Multi-variable type inference failed */
     public <O, I> I getOriginalValue(Field<I, O> field, Object obj) {
-        return ((Field) field).zzaTw != null ? field.convertBack(obj) : obj;
+        return (O) (((Field) field).zzaTw != null ? field.convertBack(obj) : obj);
     }
 
     protected abstract Object getValueObject(String str);

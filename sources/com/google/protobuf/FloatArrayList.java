@@ -72,7 +72,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
 
     // @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Float> mutableCopyWithCapacity2(int capacity) {
+    public Internal.ProtobufList<Float> mutableCopyWithCapacity(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
         }

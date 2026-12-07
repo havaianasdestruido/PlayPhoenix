@@ -41,7 +41,7 @@ public class AddToLibraryHelper {
         }
 
         public void showAnyMessageAsToast(final Context context) {
-            final String errorMessage = getErrorMessage();
+            String errorMessage = getErrorMessage();
             if (errorMessage == null) {
                 errorMessage = getInformationalMessage();
             }

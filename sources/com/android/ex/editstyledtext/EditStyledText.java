@@ -50,6 +50,9 @@ import java.util.Iterator;
 
 /* loaded from: classes.dex */
 public class EditStyledText extends EditText {
+    public EditStyledText(android.content.Context c) {
+        super(c);
+    }
     private static final NoCopySpan.Concrete SELECTING = new NoCopySpan.Concrete();
     private static CharSequence STR_CLEARSTYLES;
     private static CharSequence STR_HORIZONTALLINE;
@@ -1302,6 +1305,9 @@ public class EditStyledText extends EditText {
 
         /* loaded from: classes.dex */
         public static class RescalableImageSpan extends ImageSpan {
+    public RescalableImageSpan(android.graphics.drawable.Drawable d) {
+        super(d);
+    }
             private final int MAXWIDTH;
             Uri mContentUri;
             private Context mContext;

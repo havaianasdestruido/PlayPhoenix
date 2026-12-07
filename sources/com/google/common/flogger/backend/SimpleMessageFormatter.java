@@ -59,10 +59,10 @@ public final class SimpleMessageFormatter extends MessageBuilder<StringBuilder> 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r1v3, types: [java.lang.String] */
     public static String safeToString(Object value) {
-        if (value != 0) {
+        if (value != null) {
             try {
                 value = toString(value);
-                return value;
+                return (String) (value);
             } catch (RuntimeException e) {
                 return getErrorString(value, e);
             }

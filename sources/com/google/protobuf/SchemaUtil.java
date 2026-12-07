@@ -633,7 +633,7 @@ public final class SchemaUtil {
                 if (enumMap.findValueByNumber(intValue2) == null) {
                     Object storeUnknownEnum = storeUnknownEnum(number, intValue2, ub, unknownFieldSchema);
                     it.remove();
-                    ub = storeUnknownEnum;
+                    ub = (UB) (storeUnknownEnum);
                 }
             }
         }
@@ -673,7 +673,7 @@ public final class SchemaUtil {
                 if (!enumVerifier.isInRange(intValue2)) {
                     Object storeUnknownEnum = storeUnknownEnum(number, intValue2, ub, unknownFieldSchema);
                     it.remove();
-                    ub = storeUnknownEnum;
+                    ub = (UB) (storeUnknownEnum);
                 }
             }
         }

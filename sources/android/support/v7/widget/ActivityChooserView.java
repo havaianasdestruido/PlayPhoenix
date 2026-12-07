@@ -24,6 +24,9 @@ import android.widget.TextView;
 
 /* loaded from: classes.dex */
 public class ActivityChooserView extends ViewGroup {
+    public ActivityChooserView(android.content.Context c) {
+        super(c);
+    }
     private final View mActivityChooserContent;
     final ActivityChooserViewAdapter mAdapter;
     private final Callbacks mCallbacks;

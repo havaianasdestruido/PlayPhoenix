@@ -47,8 +47,8 @@ public final class zzq implements ChannelApi {
 
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfs */
-            public ChannelApi.OpenChannelResult zzb(Status status) {
-                return new zza(status, null);
+            public ChannelApi.OpenChannelResult zzbCreateFailed(Status status) {
+                return new zzq.zza(status, null);
             }
         });
     }

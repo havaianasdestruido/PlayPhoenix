@@ -17,6 +17,9 @@ import androidx.viewpager2.adapter.StatefulAdapter;
 
 /* loaded from: classes.dex */
 public final class ViewPager2 extends ViewGroup {
+    public ViewPager2(android.content.Context c) {
+        super(c);
+    }
     static boolean sFeatureEnhancedA11yEnabled = true;
     AccessibilityProvider mAccessibilityProvider;
     int mCurrentItem;

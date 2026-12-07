@@ -238,7 +238,7 @@ public class LoaderManagerImpl extends LoaderManager {
         private static final ViewModelProvider.Factory FACTORY = new ViewModelProvider.Factory() { // from class: android.support.v4.app.LoaderManagerImpl.LoaderViewModel.1
             @Override // android.arch.lifecycle.ViewModelProvider.Factory
             public <T extends ViewModel> T create(Class<T> cls) {
-                return new LoaderViewModel();
+                return (T) (new LoaderViewModel());
             }
         };
         private SparseArrayCompat<LoaderInfo> mLoaders = new SparseArrayCompat<>();

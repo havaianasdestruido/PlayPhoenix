@@ -26,6 +26,7 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
 
     static {
         AtomicHelper synchronizedHelper;
+        Throwable th = null;
         try {
             synchronizedHelper = new SafeAtomicHelper(AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Thread.class, "thread"), AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Waiter.class, "next"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Waiter.class, "waiters"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Listener.class, "listeners"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Object.class, "value"));
             th = null;
@@ -289,7 +290,7 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         if (obj == NULL) {
             return null;
         }
-        return obj;
+        return (V) (obj);
     }
 
     @Override // java.util.concurrent.Future

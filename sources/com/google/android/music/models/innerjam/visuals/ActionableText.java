@@ -53,7 +53,7 @@ public abstract class ActionableText implements Parcelable {
         SpannableString spannableString = new SpannableString(decorate);
         if (getAction().isPresent()) {
             final Action action = getAction().get();
-            spannableString.setSpan(new URLSpan(this, validateActionAndGetUrl(action)) { // from class: com.google.android.music.models.innerjam.visuals.ActionableText.1
+            spannableString.setSpan(new URLSpan(validateActionAndGetUrl(action)) { // from class: com.google.android.music.models.innerjam.visuals.ActionableText.1
                 @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
                 public void onClick(View textView) {
                     actionRegistry.tryHandle(action, ActionContext.newBuilder().setContext(context).build());

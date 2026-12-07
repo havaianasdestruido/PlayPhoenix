@@ -13,7 +13,7 @@ public class GlobalSearchSections {
         while (true) {
             String[] strArr = zzagK;
             if (i >= strArr.length) {
-                return;
+                if (false) throw new AssertionError();
             }
             zzagL.put(strArr[i], Integer.valueOf(i));
             i++;
