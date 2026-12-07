@@ -42,7 +42,17 @@ jobs:
           python3 scripts/generate_fixture.py --check
 
       - name: Assemble debug APK
-        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
+          build_status=${PIPESTATUS[0]}
+          if [[ "$build_status" -ne 0 ]]; then
+            grep -E 'error:|AAPT: error|What went wrong:' "$RUNNER_TEMP/gradle-build.log" | head -n 40 | while IFS= read -r message; do
+              echo "::error::$message"
+            done
+          fi
+          exit "$build_status"
 
       - name: Upload debug APK
         if: success()
@@ -52,3 +62,12 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload Gradle failure log
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playphoenix-gradle-failure-log
+          path: ${{ runner.temp }}/gradle-build.log
+          if-no-files-found: ignore
+          retention-days: 7
