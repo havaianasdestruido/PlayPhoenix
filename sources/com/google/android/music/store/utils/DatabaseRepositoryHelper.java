@@ -71,7 +71,7 @@ public class DatabaseRepositoryHelper<T> {
         try {
             ImmutableList.Builder builder = new ImmutableList.Builder();
             for (T t : items) {
-                builder.add((ImmutableList.Builder) Long.valueOf(databaseWrapper.insert(this.mTableName, this.mToContentValuesMapper.map(t))));
+                builder.add((Object) Long.valueOf(databaseWrapper.insert(this.mTableName, this.mToContentValuesMapper.map(t))));
             }
             z = true;
             return builder.build();
@@ -92,7 +92,7 @@ public class DatabaseRepositoryHelper<T> {
             for (T t : items) {
                 ContentValues map = this.mToContentValuesMapper.map(t);
                 map.put(this.mIdColumnName, this.mIdExtractor.getIdAsString(t));
-                builder.add((ImmutableList.Builder) Long.valueOf(databaseWrapper.replace(this.mTableName, null, map)));
+                builder.add((Object) Long.valueOf(databaseWrapper.replace(this.mTableName, null, map)));
             }
             z = true;
             return builder.build();
@@ -117,7 +117,7 @@ public class DatabaseRepositoryHelper<T> {
                 if (t == null) {
                     throw new NullPointerException("Null item in deletion list");
                 }
-                builder.add((ImmutableList.Builder) Boolean.valueOf(databaseWrapper.delete(this.mTableName, String.format("%s = ?", this.mIdColumnName), new String[]{this.mIdExtractor.getIdAsString(t)}) != 0));
+                builder.add((Object) Boolean.valueOf(databaseWrapper.delete(this.mTableName, String.format("%s = ?", this.mIdColumnName), new String[]{this.mIdExtractor.getIdAsString(t)}) != 0));
             }
         } catch (Throwable th) {
             th = th;
@@ -126,8 +126,7 @@ public class DatabaseRepositoryHelper<T> {
             ImmutableList build = builder.build();
             databaseWrapper.endTransaction(true);
             return build;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             z = true;
             databaseWrapper.endTransaction(z);
             throw th;

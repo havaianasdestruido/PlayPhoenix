@@ -93,7 +93,7 @@ public class Queue implements Executor {
 
             @Override // java.util.concurrent.ThreadFactory
             public Thread newThread(final Runnable r) {
-                Runnable runnable = new Runnable(this) { // from class: com.google.android.libraries.bind.async.Queue.1.1
+                Runnable runnable = new Runnable() { // from class: com.google.android.libraries.bind.async.Queue.1.1
                     @Override // java.lang.Runnable
                     public void run() {
                         Process.setThreadPriority(10);

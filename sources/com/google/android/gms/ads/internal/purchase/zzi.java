@@ -100,7 +100,7 @@ public class zzi {
     }
 
     public void zzv(final Context context) {
-        zzpj.zzb(new Runnable(this) { // from class: com.google.android.gms.ads.internal.purchase.zzi.1
+        zzpj.zzb(new Runnable() { // from class: com.google.android.gms.ads.internal.purchase.zzi.1
             @Override // java.lang.Runnable
             public void run() {
                 ServiceConnection serviceConnection = new ServiceConnection() { // from class: com.google.android.gms.ads.internal.purchase.zzi.1.1

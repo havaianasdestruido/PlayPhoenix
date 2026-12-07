@@ -231,7 +231,7 @@ public class PlayDrawerLayout extends DrawerLayout implements DrawerLayout.Drawe
         this.mDockedActionView = textView;
         textView.setVisibility(8);
         if (Build.VERSION.SDK_INT >= 21) {
-            this.mDrawerRoot.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener(this) { // from class: com.google.android.play.drawer.PlayDrawerLayout.1
+            this.mDrawerRoot.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: com.google.android.play.drawer.PlayDrawerLayout.1
                 @Override // android.view.View.OnApplyWindowInsetsListener
                 public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
                     return insets.consumeSystemWindowInsets();
@@ -279,7 +279,7 @@ public class PlayDrawerLayout extends DrawerLayout implements DrawerLayout.Drawe
                 this.mDockedActionView.setTextColor(dockedAction.textColor.intValue());
             }
             this.mDockedActionView.setText(dockedAction.actionText);
-            this.mDockedActionView.setOnClickListener(new View.OnClickListener(this) { // from class: com.google.android.play.drawer.PlayDrawerLayout.2
+            this.mDockedActionView.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.play.drawer.PlayDrawerLayout.2
                 @Override // android.view.View.OnClickListener
                 public void onClick(View v) {
                     dockedAction.actionSelectedRunnable.run();

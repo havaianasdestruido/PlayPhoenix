@@ -248,7 +248,7 @@ public class PodcastEpisodeDatabaseRepository {
             columnIndexableCursor = this.mDatabaseWrapperProvider.getDatabaseWrapper().query(false, "PODCAST_EPISODE", com.google.android.music.cloudclient.PodcastEpisode.getColumns(), str, new String[]{podcastSeries.mSeriesId}, (String) null, (String) null, str2, (String) null);
             if (columnIndexableCursor != null && columnIndexableCursor.moveToFirst()) {
                 while (!columnIndexableCursor.isAfterLast()) {
-                    builder.add((ImmutableList.Builder) com.google.android.music.cloudclient.PodcastEpisode.episodeFromCursor(columnIndexableCursor));
+                    builder.add((Object) com.google.android.music.cloudclient.PodcastEpisode.episodeFromCursor(columnIndexableCursor));
                     columnIndexableCursor.moveToNext();
                 }
             }

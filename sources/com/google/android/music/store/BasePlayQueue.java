@@ -461,8 +461,7 @@ public abstract class BasePlayQueue implements PlayQueue {
                         return playQueueAddResult2;
                     }
                     createShuffledCursor = Store.createShuffledCursor(tracksCursor, 0, i2);
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     databaseWrapper = beginWriteTxn;
                     sQLiteStatement2 = sQLiteStatement;
                     z = false;
@@ -488,8 +487,7 @@ public abstract class BasePlayQueue implements PlayQueue {
                         i4 = i10;
                         try {
                             sprinkleIntoQueue(databaseWrapper, i4, i9, false);
-                        } catch (Throwable th3) {
-                            th = th3;
+                        } catch (Throwable th) {
                             sQLiteStatement2 = sQLiteStatement;
                             this.mStore.endWriteTxn(databaseWrapper, z);
                             IOUtils.safeClose(sQLiteStatement2);

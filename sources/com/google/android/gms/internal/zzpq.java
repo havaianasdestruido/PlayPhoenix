@@ -107,7 +107,7 @@ public class zzpq {
 
     public zzqh<String> zza(int i, final String str, final Map<String, String> map, final byte[] bArr) {
         final zzc zzcVar = new zzc();
-        zzXU.zze(new zzac(this, i, str, zzcVar, new zzn.zza(this) { // from class: com.google.android.gms.internal.zzpq.2
+        zzXU.zze(new zzac(this, i, str, zzcVar, new zzn.zza() { // from class: com.google.android.gms.internal.zzpq.2
             @Override // com.google.android.gms.internal.zzn.zza
             public void zze(zzs zzsVar) {
                 String str2 = str;

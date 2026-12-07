@@ -26,7 +26,7 @@ public class zzpx {
     public void zzaa(final Context context) {
         if (TextUtils.isEmpty(this.zzIp)) {
             final Context remoteContext = GooglePlayServicesUtilLight.getRemoteContext(context);
-            this.zzIp = (String) zzpw.zzb(new Callable<String>(this) { // from class: com.google.android.gms.internal.zzpx.1
+            this.zzIp = (String) zzpw.zzb(new Callable<String>() { // from class: com.google.android.gms.internal.zzpx.1
                 @Override // java.util.concurrent.Callable
                 /* renamed from: zzcj */
                 public String call() {

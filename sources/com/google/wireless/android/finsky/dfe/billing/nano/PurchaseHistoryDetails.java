@@ -229,21 +229,21 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
                 com.google.wireless.android.finsky.proto2api.Common.Image image = (com.google.wireless.android.finsky.proto2api.Common.Image) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.Image.parser());
                 com.google.wireless.android.finsky.proto2api.Common.Image image2 = this.purchaseDetailsImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((com.google.wireless.android.finsky.proto2api.Common.Image.Builder) image).build();
+                    image = image2.toBuilder().mergeFrom(image).build();
                 }
                 this.purchaseDetailsImage = image;
             } else if (readTag == 82) {
                 PurchaseOrderAction purchaseOrderAction = (PurchaseOrderAction) input.readMessageLite(PurchaseOrderAction.parser());
                 PurchaseOrderAction purchaseOrderAction2 = this.primaryAction;
                 if (purchaseOrderAction2 != null) {
-                    purchaseOrderAction = purchaseOrderAction2.toBuilder().mergeFrom((PurchaseOrderAction.Builder) purchaseOrderAction).build();
+                    purchaseOrderAction = purchaseOrderAction2.toBuilder().mergeFrom(purchaseOrderAction).build();
                 }
                 this.primaryAction = purchaseOrderAction;
             } else if (readTag == 90) {
                 PurchaseOrderAction purchaseOrderAction3 = (PurchaseOrderAction) input.readMessageLite(PurchaseOrderAction.parser());
                 PurchaseOrderAction purchaseOrderAction4 = this.secondaryAction;
                 if (purchaseOrderAction4 != null) {
-                    purchaseOrderAction3 = purchaseOrderAction4.toBuilder().mergeFrom((PurchaseOrderAction.Builder) purchaseOrderAction3).build();
+                    purchaseOrderAction3 = purchaseOrderAction4.toBuilder().mergeFrom(purchaseOrderAction3).build();
                 }
                 this.secondaryAction = purchaseOrderAction3;
             } else if (readTag != 98) {
@@ -254,7 +254,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
                 MessageSet messageSet = (MessageSet) input.readMessageLite(MessageSet.parser());
                 MessageSet messageSet2 = this.purchasedBundle;
                 if (messageSet2 != null) {
-                    messageSet = (MessageSet) ((MessageSet.Builder) ((MessageSet.Builder) messageSet2.toBuilder()).mergeFrom((MessageSet.Builder) messageSet)).build();
+                    messageSet = (MessageSet) ((MessageSet.Builder) ((MessageSet.Builder) messageSet2.toBuilder()).mergeFrom(messageSet)).build();
                 }
                 this.purchasedBundle = messageSet;
             }

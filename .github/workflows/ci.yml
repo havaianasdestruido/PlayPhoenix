@@ -83,6 +83,7 @@ jobs:
               syms = collections.Counter()
               buckets = collections.Counter()
               files = set()
+              file_counts = collections.Counter()
               for i in err_idxs:
                   l = lines[i]
                   f = l.split(':', 1)[0]
@@ -90,6 +91,7 @@ jobs:
                       f = 'sources/' + f.split('/sources/', 1)[1]
                   elif '/app/build/' in f:
                       f = 'app/build/' + f.split('/app/build/', 1)[1]
+                  file_counts[f] += 1
                   files.add(f)
                   parts = f.split('/')
                   b = '/'.join(parts[1:5]) if parts[0] == 'sources' else parts[0]
@@ -101,71 +103,22 @@ jobs:
                       syms[sym] += 1
               emit('error', f'Summary: {len(err_idxs)} errors in {len(files)} files (buckets)',
                    '\n'.join(f'{c:5d}  {k}' for k, c in buckets.most_common(40)))
-              emit('error', 'Top error messages',
-                   '\n'.join(f'{c:5d}  {k}' for k, c in cats.most_common(40)))
-              emit('error', 'Top cannot-find-symbol targets',
+              emit('error', 'Top 50 error files',
+                   '\n'.join(f'{c:4d}  {k}' for k, c in file_counts.most_common(50)))
+              emit('error', 'Top 45 error messages',
+                   '\n'.join(f'{c:5d}  {k}' for k, c in cats.most_common(45)))
+              emit('error', 'Top 45 cannot-find-symbol targets',
                    '\n'.join(f'{c:5d}  {k}' for k, c in syms.most_common(45)))
-              emit('error', 'First 16 errors (full blocks)',
-                   '\n---\n'.join('\n'.join(lines[i:i+4]) for i in err_idxs[:16]))
-              non_obj = []
-              for i in err_idxs:
-                  blk = '\n'.join(lines[i:i+4])
-                  if 'class Object' not in blk and 'method getClass()' not in blk and 'symbol: class Builder' not in blk and 'symbol:   class Builder' not in blk:
-                      non_obj.append(blk)
-                      if len(non_obj) >= 14:
-                          break
-              emit('error', 'First 14 non-Object/Builder errors', '\n---\n'.join(non_obj))
-              first_obj = next((i for i in err_idxs if 'symbol:   class Object' in '\n'.join(lines[i:i+4]) or 'symbol: class Object' in '\n'.join(lines[i:i+4])), None)
-              if first_obj is not None:
-                  emit('error', f'Context before first Object error (line {first_obj})',
-                       '\n'.join(lines[max(0, first_obj-40):first_obj+6]))
-              else:
-                  emit('error', 'Object errors', 'ZERO Object errors!')
-              # If symbol: class Object still appears, pinpoint exact classpath/args/source trigger!
-              import subprocess, os
-              if first_obj is not None and os.path.exists('/tmp/javac_srcs.txt'):
-                  bcp = Path('/tmp/javac_bcp.txt').read_text().strip()
-                  cp = Path('/tmp/javac_cp.txt').read_text().strip()
-                  args_txt = Path('/tmp/javac_args.txt').read_text().strip()
-                  srcs = [s for s in Path('/tmp/javac_srcs.txt').read_text().splitlines() if s.strip()]
-                  os.makedirs('/tmp/probe_out', exist_ok=True)
-                  rs = os.path.abspath('sources/com/google/android/gms/common/api/ResultStore.java')
-                  def has_obj_err(file_list, use_cp=True):
-                      Path('/tmp/probe_list.txt').write_text('\n'.join(file_list))
-                      cmd = ['javac', '-source', '8', '-target', '8', '-encoding', 'UTF-8', '-Xmaxerrs', '50', '-d', '/tmp/probe_out']
-                      if bcp: cmd += ['-bootclasspath', bcp]
-                      if use_cp and cp: cmd += ['-classpath', cp]
-                      cmd += ['@/tmp/probe_list.txt']
-                      r = subprocess.run(cmd, capture_output=True, text=True)
-                      return ('symbol:   class Object' in r.stderr or 'symbol: class Object' in r.stderr), r.returncode, r.stderr[:400]
-                  t_cp = has_obj_err([rs], True)
-                  t_all_small = has_obj_err(srcs[:20], True)
-                  msg = f'bcp={bcp}\nargs={args_txt}\ncp_count={len(cp.split(":"))}\nsrcs={len(srcs)}\nrs_with_cp={t_cp[:2]} {t_cp[2]!r}\nfirst20={t_all_small[:2]}\n'
-                  if not t_cp[0]:
-                      # Try exact Gradle all-files check (fast -Xmaxerrs 200) -> check if half-split reproduces!
-                      cand = [s for s in srcs if s != rs]
-                      Path('/tmp/probe_list.txt').write_text('\n'.join(srcs))
-                      cmd = ['javac', '-source', '8', '-target', '8', '-encoding', 'UTF-8', '-Xmaxerrs', '2000', '-proc:none', '-d', '/tmp/probe_out']
-                      if bcp: cmd += ['-bootclasspath', bcp]
-                      if cp: cmd += ['-classpath', cp]
-                      cmd += ['@/tmp/probe_list.txt']
-                      ra = subprocess.run(cmd, capture_output=True, text=True)
-                      msg += f'standalone_all_has_obj={("class Object" in ra.stderr)} rc={ra.returncode} err_count={ra.stderr.count(": error:")}\n'
-                      if 'class Object' in ra.stderr:
-                          # Find first top-level dir bucket that triggers Object error with rs
-                          lo, hi = 0, len(cand)
-                          while hi - lo > 1 and (hi - lo) > 0:
-                              mid = (lo + hi) // 2
-                              Path('/tmp/probe_list.txt').write_text('\n'.join([rs] + cand[lo:mid]))
-                              rh = subprocess.run(cmd, capture_output=True, text=True)
-                              if 'symbol:   class Object' in rh.stderr or 'symbol: class Object' in rh.stderr:
-                                  hi = mid
-                              else:
-                                  lo = mid
-                          msg += f'bisect_culprit={cand[lo] if lo < len(cand) else "none"} (lo={lo}, hi={hi})\n'
-                  else:
-                      msg += f'CP_POISONS_OBJECT! cp={cp[:1200]}\n'
-                  emit('error', 'Object error probe', msg)
+              seen_msgs = []
+              for msg, _ in cats.most_common(25):
+                  if msg == 'cannot find symbol':
+                      continue
+                  hit = next((i for i in err_idxs if re.sub(r'^.*?: error:\s*', '', lines[i]) == msg), None)
+                  if hit is not None:
+                      short = lines[hit].split('/PlayPhoenix/', 1)[-1]
+                      seen_msgs.append(short + '\n' + '\n'.join(lines[hit+1:hit+4]))
+              emit('error', 'Samples of top error categories (1-12)', '\n---\n'.join(seen_msgs[:12]))
+              emit('error', 'Samples of top error categories (13-24)', '\n---\n'.join(seen_msgs[12:24]))
           else:
               emit('error', 'Log tail', '\n'.join(lines[-80:]))
           PY

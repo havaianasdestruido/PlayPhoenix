@@ -463,8 +463,7 @@ public class Store extends BaseStore {
                         endRead(beginRead);
                         return pair;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     IOUtils.safeClose(columnIndexableCursor);
                     endRead(beginRead);
                     throw th;
@@ -1213,8 +1212,7 @@ public class Store extends BaseStore {
             IOUtils.safeClose(query);
             endRead(beginRead);
             return 0L;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = query;
             IOUtils.safeClose(columnIndexableCursor);
             endRead(beginRead);
@@ -1235,8 +1233,7 @@ public class Store extends BaseStore {
             columnIndexableCursor.getCount();
             endRead(beginRead);
             return columnIndexableCursor;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
             endRead(beginRead);
             throw th;
@@ -1260,8 +1257,7 @@ public class Store extends BaseStore {
             columnIndexableCursor.getCount();
             endRead(beginRead);
             return columnIndexableCursor;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
             endRead(beginRead);
             throw th;
@@ -1816,7 +1812,7 @@ public class Store extends BaseStore {
                 }
             }
             endWriteTxn(beginWriteTxn, true);
-            AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable(this) { // from class: com.google.android.music.store.Store.2
+            AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable() { // from class: com.google.android.music.store.Store.2
                 @Override // java.lang.Runnable
                 public void run() {
                     for (String str2 : newHashSet) {
@@ -2531,8 +2527,7 @@ public class Store extends BaseStore {
                 RecentItemsManager.addModifiedPlaylist(getContext(), playlistId);
             }
             return appendItems;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             databaseWrapper = beginWriteTxn;
             store = this;
             store.endWriteTxn(databaseWrapper, false);
@@ -2612,8 +2607,7 @@ public class Store extends BaseStore {
                     if (columnIndexableCursor.moveToFirst() && !columnIndexableCursor.isNull(0)) {
                         str = columnIndexableCursor.getString(0);
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     IOUtils.safeClose(columnIndexableCursor);
                     throw th;
                 }
@@ -4069,8 +4063,7 @@ public class Store extends BaseStore {
                                         contentValues3 = contentValues;
                                         i = 1;
                                         str5 = str2;
-                                    } catch (Throwable th3) {
-                                        th = th3;
+                                    } catch (Throwable th) {
                                         IOUtils.safeClose(columnIndexableCursor);
                                         throw th;
                                     }
@@ -5045,8 +5038,7 @@ public class Store extends BaseStore {
                 try {
                     strArr[0] = Long.toString(listIdByShareToken);
                     databaseWrapper = beginWriteTxn;
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     databaseWrapper = beginWriteTxn;
                     endWriteTxn(databaseWrapper, z);
                     throw th;
@@ -5056,8 +5048,7 @@ public class Store extends BaseStore {
                     ContentValues contentValues = new ContentValues();
                     contentValues.put("ListType", (Integer) 71);
                     databaseWrapper.update("LISTS", contentValues, "Id=?", strArr);
-                } catch (Throwable th3) {
-                    th = th3;
+                } catch (Throwable th) {
                     endWriteTxn(databaseWrapper, z);
                     throw th;
                 }
@@ -5075,8 +5066,7 @@ public class Store extends BaseStore {
                 RecentItemsManager.addFollowedPlaylist(getContext(), listIdByShareToken);
             }
             return listIdByShareToken;
-        } catch (Throwable th4) {
-            th = th4;
+        } catch (Throwable th) {
             databaseWrapper = databaseWrapper2;
             z = false;
             endWriteTxn(databaseWrapper, z);
@@ -5316,8 +5306,7 @@ public class Store extends BaseStore {
                 IOUtils.safeClose(null);
                 return j;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
             throw th;
         }
@@ -5553,8 +5542,7 @@ public class Store extends BaseStore {
             endWriteTxn(beginWriteTxn, z);
             MusicPreferences.releaseMusicPreferences(obj);
             return addRadioBySeedIdAndType;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             endWriteTxn(beginWriteTxn, false);
             MusicPreferences.releaseMusicPreferences(obj);
             throw th;
@@ -6240,8 +6228,7 @@ public class Store extends BaseStore {
                                     } else {
                                         columnIndexableCursor = columnIndexableCursor2;
                                     }
-                                } catch (Throwable th2) {
-                                    th = th2;
+                                } catch (Throwable th) {
                                     columnIndexableCursor = columnIndexableCursor2;
                                     IOUtils.safeClose(compileUpdateStatement);
                                     IOUtils.safeClose(compileInsertStatement);

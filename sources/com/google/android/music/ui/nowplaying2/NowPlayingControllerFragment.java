@@ -159,7 +159,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
     private boolean mIsRadioMode = false;
     private boolean mLockNowPlayingScreen = false;
     private long mPosOverride = -1;
-    private final Animation.AnimationListener mQueueSlideDownAnimationListener = new Animation.AnimationListener(this) { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.1
+    private final Animation.AnimationListener mQueueSlideDownAnimationListener = new Animation.AnimationListener() { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.1
         @Override // android.view.animation.Animation.AnimationListener
         public void onAnimationEnd(Animation arg0) {
         }
@@ -214,7 +214,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
             }
         }
     };
-    private AdapterView.OnItemClickListener mQueueItemClickListener = new AdapterView.OnItemClickListener(this) { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.4
+    private AdapterView.OnItemClickListener mQueueItemClickListener = new AdapterView.OnItemClickListener() { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.4
         @Override // android.widget.AdapterView.OnItemClickListener
         public void onItemClick(AdapterView<?> lv, View view, int position, long id) {
             if (lv instanceof BaseTrackListView) {
@@ -762,7 +762,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
 
     private void setExclusionRectsForSeekBar() {
         final int dimensionPixelSize = getResources().getDimensionPixelSize(R.dimen.gesture_exclusion_box_size);
-        this.mProgress.addOnLayoutChangeListener(new View.OnLayoutChangeListener(dimensionPixelSize) { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment$$Lambda$0
+        this.mProgress.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment$$Lambda$0
             private final int arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -944,7 +944,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
     }
 
     private void enableScrubber(final boolean isEnabled) {
-        this.mProgress.setOnTouchListener(new View.OnTouchListener(this) { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.11
+        this.mProgress.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.11
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View v, MotionEvent event) {
                 return !isEnabled;

@@ -599,7 +599,7 @@ public abstract class Common {
                         com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms = (com.google.wireless.android.finsky.proto2api.Common.RentalTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.RentalTerms.parser());
                         com.google.wireless.android.finsky.proto2api.Common.RentalTerms rentalTerms2 = this.rentalTerms;
                         if (rentalTerms2 != null) {
-                            rentalTerms = rentalTerms2.toBuilder().mergeFrom((com.google.wireless.android.finsky.proto2api.Common.RentalTerms.Builder) rentalTerms).build();
+                            rentalTerms = rentalTerms2.toBuilder().mergeFrom(rentalTerms).build();
                         }
                         this.rentalTerms = rentalTerms;
                         break;
@@ -628,7 +628,7 @@ public abstract class Common {
                         com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.parser());
                         com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms2 = this.subscriptionTerms;
                         if (subscriptionTerms2 != null) {
-                            subscriptionTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) subscriptionTerms2.toBuilder()).mergeFrom((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) subscriptionTerms)).build();
+                            subscriptionTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) subscriptionTerms2.toBuilder()).mergeFrom(subscriptionTerms)).build();
                         }
                         this.subscriptionTerms = subscriptionTerms;
                         break;
@@ -682,7 +682,7 @@ public abstract class Common {
                         com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms.parser());
                         com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms subscriptionContentTerms2 = this.subscriptionContentTerms;
                         if (subscriptionContentTerms2 != null) {
-                            subscriptionContentTerms = subscriptionContentTerms2.toBuilder().mergeFrom((com.google.wireless.android.finsky.proto2api.Common.SubscriptionContentTerms.Builder) subscriptionContentTerms).build();
+                            subscriptionContentTerms = subscriptionContentTerms2.toBuilder().mergeFrom(subscriptionContentTerms).build();
                         }
                         this.subscriptionContentTerms = subscriptionContentTerms;
                         break;
@@ -698,7 +698,7 @@ public abstract class Common {
                         com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms = (com.google.wireless.android.finsky.proto2api.Common.LicenseTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.LicenseTerms.parser());
                         com.google.wireless.android.finsky.proto2api.Common.LicenseTerms licenseTerms2 = this.licenseTerms;
                         if (licenseTerms2 != null) {
-                            licenseTerms = licenseTerms2.toBuilder().mergeFrom((com.google.wireless.android.finsky.proto2api.Common.LicenseTerms.Builder) licenseTerms).build();
+                            licenseTerms = licenseTerms2.toBuilder().mergeFrom(licenseTerms).build();
                         }
                         this.licenseTerms = licenseTerms;
                         break;
@@ -710,7 +710,7 @@ public abstract class Common {
                         com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherOfferTerms = (com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms.parser());
                         com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms voucherOfferTerms2 = this.voucherTerms;
                         if (voucherOfferTerms2 != null) {
-                            voucherOfferTerms = voucherOfferTerms2.toBuilder().mergeFrom((com.google.wireless.android.finsky.proto2api.Common.VoucherOfferTerms.Builder) voucherOfferTerms).build();
+                            voucherOfferTerms = voucherOfferTerms2.toBuilder().mergeFrom(voucherOfferTerms).build();
                         }
                         this.voucherTerms = voucherOfferTerms;
                         break;

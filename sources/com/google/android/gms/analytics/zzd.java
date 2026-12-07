@@ -22,7 +22,7 @@ public final class zzd implements zzi {
     @Override // com.google.android.gms.analytics.zzi
     public void zzb(zze zzeVar) {
         ArrayList<zzf> arrayList = new ArrayList(zzeVar.zzmI());
-        Collections.sort(arrayList, new Comparator<zzf>(this) { // from class: com.google.android.gms.analytics.zzd.1
+        Collections.sort(arrayList, new Comparator<zzf>() { // from class: com.google.android.gms.analytics.zzd.1
             @Override // java.util.Comparator
             /* renamed from: zza */
             public int compare(zzf zzfVar, zzf zzfVar2) {

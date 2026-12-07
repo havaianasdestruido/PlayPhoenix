@@ -101,7 +101,7 @@ public abstract class InnerjamScreen {
             documentsCursor.moveToPosition(innerjamItem.getCursorIndex());
             InnerjamDocument document = InnerjamDocumentBuilder.getDocument(context, documentsCursor);
             if (document != null) {
-                builder.add((ImmutableList.Builder) document);
+                builder.add((Object) document);
             }
         }
         return builder.build();

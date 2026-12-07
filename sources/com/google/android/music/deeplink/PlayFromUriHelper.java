@@ -19,7 +19,7 @@ public class PlayFromUriHelper {
     }
 
     public void processUri(final Context context, final Uri uri, final MusicPreferences musicPreferences, final OpenMetajamItemCallback openMetajamItemCallback, final Callback callback, final boolean playWhenReady) {
-        MusicUtils.runAsync(new Runnable(this) { // from class: com.google.android.music.deeplink.PlayFromUriHelper.1
+        MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.deeplink.PlayFromUriHelper.1
             @Override // java.lang.Runnable
             public void run() {
                 Optional<UrlPlayAction.Result> handleUri = new PlayableMusicUrlHandler(context).handleUri(uri, UrlPlayAction.Input.newBuilder().setOpenMetajamItemCallback(openMetajamItemCallback).setContext(context).setMusicPreferences(musicPreferences).setPlayWhenReady(playWhenReady).build());

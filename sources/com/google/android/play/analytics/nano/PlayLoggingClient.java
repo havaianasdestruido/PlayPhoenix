@@ -301,7 +301,7 @@ public abstract class PlayLoggingClient {
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo.parser());
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo2 = this.clientInfo;
                         if (clientInfo2 != null) {
-                            clientInfo = clientInfo2.toBuilder().mergeFrom((com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo.Builder) clientInfo).build();
+                            clientInfo = clientInfo2.toBuilder().mergeFrom(clientInfo).build();
                         }
                         this.clientInfo = clientInfo;
                         break;
@@ -1565,7 +1565,7 @@ public abstract class PlayLoggingClient {
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus.parser());
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus deviceStatus2 = this.deviceStatus;
                         if (deviceStatus2 != null) {
-                            deviceStatus = deviceStatus2.toBuilder().mergeFrom((com.google.wireless.android.play.logging.proto.PlayLoggingClient.DeviceStatus.Builder) deviceStatus).build();
+                            deviceStatus = deviceStatus2.toBuilder().mergeFrom(deviceStatus).build();
                         }
                         this.deviceStatus = deviceStatus;
                         break;
@@ -2004,7 +2004,7 @@ public abstract class PlayLoggingClient {
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments activeExperiments = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments.parser());
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments activeExperiments2 = this.exp;
                         if (activeExperiments2 != null) {
-                            activeExperiments = activeExperiments2.toBuilder().mergeFrom((com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments.Builder) activeExperiments).build();
+                            activeExperiments = activeExperiments2.toBuilder().mergeFrom(activeExperiments).build();
                         }
                         this.exp = activeExperiments;
                         break;
@@ -2046,7 +2046,7 @@ public abstract class PlayLoggingClient {
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo.parser());
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo clientInfo2 = this.clientInfo;
                         if (clientInfo2 != null) {
-                            clientInfo = clientInfo2.toBuilder().mergeFrom((com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo.Builder) clientInfo).build();
+                            clientInfo = clientInfo2.toBuilder().mergeFrom(clientInfo).build();
                         }
                         this.clientInfo = clientInfo;
                         break;
@@ -2510,7 +2510,7 @@ public abstract class PlayLoggingClient {
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo.parser());
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo networkInfo2 = this.networkInfo;
                         if (networkInfo2 != null) {
-                            networkInfo = networkInfo2.toBuilder().mergeFrom((com.google.wireless.android.play.logging.proto.PlayLoggingClient.NetworkInfo.Builder) networkInfo).build();
+                            networkInfo = networkInfo2.toBuilder().mergeFrom(networkInfo).build();
                         }
                         this.networkInfo = networkInfo;
                         break;
@@ -2518,7 +2518,7 @@ public abstract class PlayLoggingClient {
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = (com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo) input.readMessageLite(com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo.parser());
                         com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo2 = this.playPassSubscriptionInfo;
                         if (playPassSubscriptionInfo2 != null) {
-                            playPassSubscriptionInfo = playPassSubscriptionInfo2.toBuilder().mergeFrom((com.google.wireless.android.play.logging.proto.PlayLoggingClient.PlayPassSubscriptionInfo.Builder) playPassSubscriptionInfo).build();
+                            playPassSubscriptionInfo = playPassSubscriptionInfo2.toBuilder().mergeFrom(playPassSubscriptionInfo).build();
                         }
                         this.playPassSubscriptionInfo = playPassSubscriptionInfo;
                         break;

@@ -683,7 +683,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
             return;
         }
         this.mStartupReceiverEnabled = true;
-        MusicUtils.runOnUiThread(new Runnable(this) { // from class: com.google.android.music.download.AbstractSchedulingService$$Lambda$0
+        MusicUtils.runOnUiThread(new Runnable() { // from class: com.google.android.music.download.AbstractSchedulingService$$Lambda$0
             private final AbstractSchedulingService arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -712,7 +712,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
             return;
         }
         this.mStartupReceiverEnabled = false;
-        MusicUtils.runOnUiThread(new Runnable(this) { // from class: com.google.android.music.download.AbstractSchedulingService$$Lambda$1
+        MusicUtils.runOnUiThread(new Runnable() { // from class: com.google.android.music.download.AbstractSchedulingService$$Lambda$1
             private final AbstractSchedulingService arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

@@ -52,7 +52,7 @@ public class SubscriptionCancellationReasonsDialogFactory {
                 SubscriptionCancellationReasonsDialogFactory subscriptionCancellationReasonsDialogFactory3 = SubscriptionCancellationReasonsDialogFactory.this;
                 subscriptionCancellationReasonsDialogFactory3.enableContinueButton(subscriptionCancellationReasonsDialogFactory3.mActivity, button, true);
             }
-        }).setNegativeButton(R.string.cancel_nautilus_reasons_dialog_dismiss, new DialogInterface.OnClickListener(this) { // from class: com.google.android.music.ui.dialogs.SubscriptionCancellationReasonsDialogFactory.2
+        }).setNegativeButton(R.string.cancel_nautilus_reasons_dialog_dismiss, new DialogInterface.OnClickListener() { // from class: com.google.android.music.ui.dialogs.SubscriptionCancellationReasonsDialogFactory.2
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {
                 dialogInterface.dismiss();
@@ -76,7 +76,7 @@ public class SubscriptionCancellationReasonsDialogFactory {
         parent.hide();
         final View inflate = LayoutInflater.from(context).inflate(R.layout.cancel_nautilus_other_reason, (ViewGroup) null);
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle(R.string.cancel_nautilus_other_reason_title).setNegativeButton(R.string.cancel_nautilus_other_reason_back, new DialogInterface.OnClickListener(this) { // from class: com.google.android.music.ui.dialogs.SubscriptionCancellationReasonsDialogFactory.5
+        builder.setTitle(R.string.cancel_nautilus_other_reason_title).setNegativeButton(R.string.cancel_nautilus_other_reason_back, new DialogInterface.OnClickListener() { // from class: com.google.android.music.ui.dialogs.SubscriptionCancellationReasonsDialogFactory.5
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialog, int i) {
                 dialog.dismiss();
@@ -94,7 +94,7 @@ public class SubscriptionCancellationReasonsDialogFactory {
         builder.setView(inflate);
         final AlertDialog create = builder.create();
         EditText editText = (EditText) inflate.findViewById(R.id.other_input);
-        editText.setOnFocusChangeListener(new View.OnFocusChangeListener(this) { // from class: com.google.android.music.ui.dialogs.SubscriptionCancellationReasonsDialogFactory.6
+        editText.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: com.google.android.music.ui.dialogs.SubscriptionCancellationReasonsDialogFactory.6
             @Override // android.view.View.OnFocusChangeListener
             public void onFocusChange(View v, boolean hasFocus) {
                 if (hasFocus) {
@@ -104,7 +104,7 @@ public class SubscriptionCancellationReasonsDialogFactory {
         });
         final TextView textView = (TextView) inflate.findViewById(R.id.other_char_count);
         textView.setText(context.getResources().getString(R.string.cancel_nautilus_other_reason_char_count, 0, 300));
-        editText.addTextChangedListener(new TextWatcher(this) { // from class: com.google.android.music.ui.dialogs.SubscriptionCancellationReasonsDialogFactory.7
+        editText.addTextChangedListener(new TextWatcher() { // from class: com.google.android.music.ui.dialogs.SubscriptionCancellationReasonsDialogFactory.7
             @Override // android.text.TextWatcher
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }

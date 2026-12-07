@@ -135,8 +135,7 @@ public class TypefaceCompatUtil {
             boolean copyToFile = copyToFile(file, inputStream);
             closeQuietly(inputStream);
             return copyToFile;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             closeQuietly(inputStream);
             throw th;
         }

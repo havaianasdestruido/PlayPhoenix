@@ -221,7 +221,7 @@ public final class PreFetch extends ExtendableMessageNano<PreFetch> {
                 PrefetchCacheKeyInfo prefetchCacheKeyInfo = (PrefetchCacheKeyInfo) input.readMessageLite(PrefetchCacheKeyInfo.parser());
                 PrefetchCacheKeyInfo prefetchCacheKeyInfo2 = this.prefetchCacheKeyInfo;
                 if (prefetchCacheKeyInfo2 != null) {
-                    prefetchCacheKeyInfo = prefetchCacheKeyInfo2.toBuilder().mergeFrom((PrefetchCacheKeyInfo.Builder) prefetchCacheKeyInfo).build();
+                    prefetchCacheKeyInfo = prefetchCacheKeyInfo2.toBuilder().mergeFrom(prefetchCacheKeyInfo).build();
                 }
                 this.prefetchCacheKeyInfo = prefetchCacheKeyInfo;
             }

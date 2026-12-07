@@ -52,7 +52,7 @@ public final class StrictModeService extends AbstractMetricService implements Pr
     @Override // com.google.android.libraries.performance.primes.PrimesStartupListener
     public void onPrimesInitialize() {
         StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder().detectAll().penaltyListener(getListeningScheduledExecutorService(), this.onVmViolation).build());
-        ThreadUtil.postOnUiThread(new Runnable(this) { // from class: com.google.android.libraries.performance.primes.StrictModeService$$Lambda$0
+        ThreadUtil.postOnUiThread(new Runnable() { // from class: com.google.android.libraries.performance.primes.StrictModeService$$Lambda$0
             private final StrictModeService arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

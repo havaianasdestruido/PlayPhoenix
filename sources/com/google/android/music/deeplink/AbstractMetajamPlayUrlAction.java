@@ -20,7 +20,7 @@ public abstract class AbstractMetajamPlayUrlAction extends UrlPlayAction {
 
     /* JADX INFO: Access modifiers changed from: protected */
     public AbstractMetajamPlayUrlAction(boolean lockerOnly) {
-        this.mOnLaunchTutorialCallback = new MetajamLookupHelper.OnLaunchTutorialCallback(this) { // from class: com.google.android.music.deeplink.AbstractMetajamPlayUrlAction.1
+        this.mOnLaunchTutorialCallback = new MetajamLookupHelper.OnLaunchTutorialCallback() { // from class: com.google.android.music.deeplink.AbstractMetajamPlayUrlAction.1
             @Override // com.google.android.music.utils.MetajamLookupHelper.OnLaunchTutorialCallback
             public boolean onLaunchTutorialToTryNautilusWithMetajamIdDestination() {
                 return false;

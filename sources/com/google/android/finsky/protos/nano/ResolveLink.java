@@ -960,7 +960,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.DirectPurchase directPurchase = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.DirectPurchase) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.DirectPurchase.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.DirectPurchase directPurchase2 = this.directPurchase;
                         if (directPurchase2 != null) {
-                            directPurchase = directPurchase2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.DirectPurchase.Builder) directPurchase).build();
+                            directPurchase = directPurchase2.toBuilder().mergeFrom(directPurchase).build();
                         }
                         this.directPurchase = directPurchase;
                         break;
@@ -972,7 +972,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.RedeemGiftCard redeemGiftCard = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.RedeemGiftCard) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.RedeemGiftCard.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.RedeemGiftCard redeemGiftCard2 = this.redeemGiftCard;
                         if (redeemGiftCard2 != null) {
-                            redeemGiftCard = redeemGiftCard2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.RedeemGiftCard.Builder) redeemGiftCard).build();
+                            redeemGiftCard = redeemGiftCard2.toBuilder().mergeFrom(redeemGiftCard).build();
                         }
                         this.redeemGiftCard = redeemGiftCard;
                         break;
@@ -984,7 +984,7 @@ public abstract class ResolveLink {
                         Common.Docid docid = (Common.Docid) input.readMessageLite(Common.Docid.parser());
                         Common.Docid docid2 = this.docid;
                         if (docid2 != null) {
-                            docid = docid2.toBuilder().mergeFrom((Common.Docid.Builder) docid).build();
+                            docid = docid2.toBuilder().mergeFrom(docid).build();
                         }
                         this.docid = docid;
                         break;
@@ -1064,7 +1064,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyCreation familyCreation = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyCreation) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyCreation.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyCreation familyCreation2 = this.familyCreation;
                         if (familyCreation2 != null) {
-                            familyCreation = familyCreation2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyCreation.Builder) familyCreation).build();
+                            familyCreation = familyCreation2.toBuilder().mergeFrom(familyCreation).build();
                         }
                         this.familyCreation = familyCreation;
                         break;
@@ -1072,7 +1072,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyManagement familyManagement = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyManagement) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyManagement.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyManagement familyManagement2 = this.familyManagement;
                         if (familyManagement2 != null) {
-                            familyManagement = familyManagement2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyManagement.Builder) familyManagement).build();
+                            familyManagement = familyManagement2.toBuilder().mergeFrom(familyManagement).build();
                         }
                         this.familyManagement = familyManagement;
                         break;
@@ -1080,7 +1080,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyRemoteEscalation familyRemoteEscalation = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyRemoteEscalation) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyRemoteEscalation.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyRemoteEscalation familyRemoteEscalation2 = this.familyRemoteEscalation;
                         if (familyRemoteEscalation2 != null) {
-                            familyRemoteEscalation = familyRemoteEscalation2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.FamilyRemoteEscalation.Builder) familyRemoteEscalation).build();
+                            familyRemoteEscalation = familyRemoteEscalation2.toBuilder().mergeFrom(familyRemoteEscalation).build();
                         }
                         this.familyRemoteEscalation = familyRemoteEscalation;
                         break;
@@ -1088,7 +1088,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.PlayPassBenefits playPassBenefits = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.PlayPassBenefits) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.PlayPassBenefits.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.PlayPassBenefits playPassBenefits2 = this.playpassBenefits;
                         if (playPassBenefits2 != null) {
-                            playPassBenefits = playPassBenefits2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.PlayPassBenefits.Builder) playPassBenefits).build();
+                            playPassBenefits = playPassBenefits2.toBuilder().mergeFrom(playPassBenefits).build();
                         }
                         this.playpassBenefits = playPassBenefits;
                         break;
@@ -1096,7 +1096,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateContactEmail updateContactEmail = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateContactEmail) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateContactEmail.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateContactEmail updateContactEmail2 = this.updateContactEmail;
                         if (updateContactEmail2 != null) {
-                            updateContactEmail = updateContactEmail2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateContactEmail.Builder) updateContactEmail).build();
+                            updateContactEmail = updateContactEmail2.toBuilder().mergeFrom(updateContactEmail).build();
                         }
                         this.updateContactEmail = updateContactEmail;
                         break;
@@ -1130,7 +1130,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UninstallManagerDestination uninstallManagerDestination = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UninstallManagerDestination) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UninstallManagerDestination.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UninstallManagerDestination uninstallManagerDestination2 = this.uninstallManagerDestination;
                         if (uninstallManagerDestination2 != null) {
-                            uninstallManagerDestination = uninstallManagerDestination2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UninstallManagerDestination.Builder) uninstallManagerDestination).build();
+                            uninstallManagerDestination = uninstallManagerDestination2.toBuilder().mergeFrom(uninstallManagerDestination).build();
                         }
                         this.uninstallManagerDestination = uninstallManagerDestination;
                         break;
@@ -1142,7 +1142,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.MyAppsLink myAppsLink = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.MyAppsLink) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.MyAppsLink.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.MyAppsLink myAppsLink2 = this.myAppsLink;
                         if (myAppsLink2 != null) {
-                            myAppsLink = myAppsLink2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.MyAppsLink.Builder) myAppsLink).build();
+                            myAppsLink = myAppsLink2.toBuilder().mergeFrom(myAppsLink).build();
                         }
                         this.myAppsLink = myAppsLink;
                         break;
@@ -1158,7 +1158,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ReactivateSubscription reactivateSubscription = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ReactivateSubscription) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ReactivateSubscription.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ReactivateSubscription reactivateSubscription2 = this.reactivateSubscription;
                         if (reactivateSubscription2 != null) {
-                            reactivateSubscription = reactivateSubscription2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ReactivateSubscription.Builder) reactivateSubscription).build();
+                            reactivateSubscription = reactivateSubscription2.toBuilder().mergeFrom(reactivateSubscription).build();
                         }
                         this.reactivateSubscription = reactivateSubscription;
                         break;
@@ -1166,7 +1166,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.CancelSubscription cancelSubscription = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.CancelSubscription) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.CancelSubscription.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.CancelSubscription cancelSubscription2 = this.cancelSubscription;
                         if (cancelSubscription2 != null) {
-                            cancelSubscription = cancelSubscription2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.CancelSubscription.Builder) cancelSubscription).build();
+                            cancelSubscription = cancelSubscription2.toBuilder().mergeFrom(cancelSubscription).build();
                         }
                         this.cancelSubscription = cancelSubscription;
                         break;
@@ -1174,7 +1174,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ConfirmSubscriptionPriceChange confirmSubscriptionPriceChange = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ConfirmSubscriptionPriceChange) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ConfirmSubscriptionPriceChange.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ConfirmSubscriptionPriceChange confirmSubscriptionPriceChange2 = this.confirmSubscriptionPriceChange;
                         if (confirmSubscriptionPriceChange2 != null) {
-                            confirmSubscriptionPriceChange = confirmSubscriptionPriceChange2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.ConfirmSubscriptionPriceChange.Builder) confirmSubscriptionPriceChange).build();
+                            confirmSubscriptionPriceChange = confirmSubscriptionPriceChange2.toBuilder().mergeFrom(confirmSubscriptionPriceChange).build();
                         }
                         this.confirmSubscriptionPriceChange = confirmSubscriptionPriceChange;
                         break;
@@ -1186,7 +1186,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateSubscriptionInstrument updateSubscriptionInstrument = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateSubscriptionInstrument) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateSubscriptionInstrument.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateSubscriptionInstrument updateSubscriptionInstrument2 = this.updateSubscriptionInstrument;
                         if (updateSubscriptionInstrument2 != null) {
-                            updateSubscriptionInstrument = updateSubscriptionInstrument2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.UpdateSubscriptionInstrument.Builder) updateSubscriptionInstrument).build();
+                            updateSubscriptionInstrument = updateSubscriptionInstrument2.toBuilder().mergeFrom(updateSubscriptionInstrument).build();
                         }
                         this.updateSubscriptionInstrument = updateSubscriptionInstrument;
                         break;
@@ -1198,7 +1198,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.SettingsLink settingsLink = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.SettingsLink) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.SettingsLink.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.SettingsLink settingsLink2 = this.settingsLink;
                         if (settingsLink2 != null) {
-                            settingsLink = settingsLink2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.SettingsLink.Builder) settingsLink).build();
+                            settingsLink = settingsLink2.toBuilder().mergeFrom(settingsLink).build();
                         }
                         this.settingsLink = settingsLink;
                         break;
@@ -1206,7 +1206,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyHome loyaltyHome = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyHome) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyHome.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyHome loyaltyHome2 = this.loyaltyHome;
                         if (loyaltyHome2 != null) {
-                            loyaltyHome = loyaltyHome2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyHome.Builder) loyaltyHome).build();
+                            loyaltyHome = loyaltyHome2.toBuilder().mergeFrom(loyaltyHome).build();
                         }
                         this.loyaltyHome = loyaltyHome;
                         break;
@@ -1218,7 +1218,7 @@ public abstract class ResolveLink {
                         InitiateAcquire initiateAcquire = (InitiateAcquire) input.readMessageLite(InitiateAcquire.parser());
                         InitiateAcquire initiateAcquire2 = this.initiateAcquire;
                         if (initiateAcquire2 != null) {
-                            initiateAcquire = initiateAcquire2.toBuilder().mergeFrom((InitiateAcquire.Builder) initiateAcquire).build();
+                            initiateAcquire = initiateAcquire2.toBuilder().mergeFrom(initiateAcquire).build();
                         }
                         this.initiateAcquire = initiateAcquire;
                         break;
@@ -1226,7 +1226,7 @@ public abstract class ResolveLink {
                         InitiateBillingDialogFlow initiateBillingDialogFlow = (InitiateBillingDialogFlow) input.readMessageLite(InitiateBillingDialogFlow.parser());
                         InitiateBillingDialogFlow initiateBillingDialogFlow2 = this.initiateBillingDialogFlow;
                         if (initiateBillingDialogFlow2 != null) {
-                            initiateBillingDialogFlow = initiateBillingDialogFlow2.toBuilder().mergeFrom((InitiateBillingDialogFlow.Builder) initiateBillingDialogFlow).build();
+                            initiateBillingDialogFlow = initiateBillingDialogFlow2.toBuilder().mergeFrom(initiateBillingDialogFlow).build();
                         }
                         this.initiateBillingDialogFlow = initiateBillingDialogFlow;
                         break;
@@ -1234,7 +1234,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.AndroidChurnEligibleDevicesLink androidChurnEligibleDevicesLink = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.AndroidChurnEligibleDevicesLink) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.AndroidChurnEligibleDevicesLink.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.AndroidChurnEligibleDevicesLink androidChurnEligibleDevicesLink2 = this.androidChurnEligibleDevicesLink;
                         if (androidChurnEligibleDevicesLink2 != null) {
-                            androidChurnEligibleDevicesLink = androidChurnEligibleDevicesLink2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.AndroidChurnEligibleDevicesLink.Builder) androidChurnEligibleDevicesLink).build();
+                            androidChurnEligibleDevicesLink = androidChurnEligibleDevicesLink2.toBuilder().mergeFrom(androidChurnEligibleDevicesLink).build();
                         }
                         this.androidChurnEligibleDevicesLink = androidChurnEligibleDevicesLink;
                         break;
@@ -1242,7 +1242,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyPointsHistory loyaltyPointsHistory = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyPointsHistory) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyPointsHistory.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyPointsHistory loyaltyPointsHistory2 = this.loyaltyPointsHistory;
                         if (loyaltyPointsHistory2 != null) {
-                            loyaltyPointsHistory = loyaltyPointsHistory2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyPointsHistory.Builder) loyaltyPointsHistory).build();
+                            loyaltyPointsHistory = loyaltyPointsHistory2.toBuilder().mergeFrom(loyaltyPointsHistory).build();
                         }
                         this.loyaltyPointsHistory = loyaltyPointsHistory;
                         break;
@@ -1258,7 +1258,7 @@ public abstract class ResolveLink {
                         PromotionCampaignRewardDetail promotionCampaignRewardDetail = (PromotionCampaignRewardDetail) input.readMessageLite(PromotionCampaignRewardDetail.parser());
                         PromotionCampaignRewardDetail promotionCampaignRewardDetail2 = this.campaignRewardDetail;
                         if (promotionCampaignRewardDetail2 != null) {
-                            promotionCampaignRewardDetail = promotionCampaignRewardDetail2.toBuilder().mergeFrom((PromotionCampaignRewardDetail.Builder) promotionCampaignRewardDetail).build();
+                            promotionCampaignRewardDetail = promotionCampaignRewardDetail2.toBuilder().mergeFrom(promotionCampaignRewardDetail).build();
                         }
                         this.campaignRewardDetail = promotionCampaignRewardDetail;
                         break;
@@ -1295,7 +1295,7 @@ public abstract class ResolveLink {
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyRewardPackagePage loyaltyRewardPackagePage = (com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyRewardPackagePage) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyRewardPackagePage.parser());
                         com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyRewardPackagePage loyaltyRewardPackagePage2 = this.loyaltyRewardPackagePage;
                         if (loyaltyRewardPackagePage2 != null) {
-                            loyaltyRewardPackagePage = loyaltyRewardPackagePage2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.ResolveLink.LoyaltyRewardPackagePage.Builder) loyaltyRewardPackagePage).build();
+                            loyaltyRewardPackagePage = loyaltyRewardPackagePage2.toBuilder().mergeFrom(loyaltyRewardPackagePage).build();
                         }
                         this.loyaltyRewardPackagePage = loyaltyRewardPackagePage;
                         break;
@@ -1307,7 +1307,7 @@ public abstract class ResolveLink {
                         PhoneskyItemIdWithVariant.ItemIdWithVariant itemIdWithVariant = (PhoneskyItemIdWithVariant.ItemIdWithVariant) input.readMessageLite(PhoneskyItemIdWithVariant.ItemIdWithVariant.parser());
                         PhoneskyItemIdWithVariant.ItemIdWithVariant itemIdWithVariant2 = this.itemIdWithVariant;
                         if (itemIdWithVariant2 != null) {
-                            itemIdWithVariant = itemIdWithVariant2.toBuilder().mergeFrom((PhoneskyItemIdWithVariant.ItemIdWithVariant.Builder) itemIdWithVariant).build();
+                            itemIdWithVariant = itemIdWithVariant2.toBuilder().mergeFrom(itemIdWithVariant).build();
                         }
                         this.itemIdWithVariant = itemIdWithVariant;
                         break;
@@ -1315,7 +1315,7 @@ public abstract class ResolveLink {
                         PhoneskyLink.PlayPassPreviewHome playPassPreviewHome = (PhoneskyLink.PlayPassPreviewHome) input.readMessageLite(PhoneskyLink.PlayPassPreviewHome.parser());
                         PhoneskyLink.PlayPassPreviewHome playPassPreviewHome2 = this.playPassPreviewHome;
                         if (playPassPreviewHome2 != null) {
-                            playPassPreviewHome = playPassPreviewHome2.toBuilder().mergeFrom((PhoneskyLink.PlayPassPreviewHome.Builder) playPassPreviewHome).build();
+                            playPassPreviewHome = playPassPreviewHome2.toBuilder().mergeFrom(playPassPreviewHome).build();
                         }
                         this.playPassPreviewHome = playPassPreviewHome;
                         break;
@@ -1323,7 +1323,7 @@ public abstract class ResolveLink {
                         PhoneskyLink.AddFormOfPaymentLink addFormOfPaymentLink = (PhoneskyLink.AddFormOfPaymentLink) input.readMessageLite(PhoneskyLink.AddFormOfPaymentLink.parser());
                         PhoneskyLink.AddFormOfPaymentLink addFormOfPaymentLink2 = this.addFormOfPaymentLink;
                         if (addFormOfPaymentLink2 != null) {
-                            addFormOfPaymentLink = addFormOfPaymentLink2.toBuilder().mergeFrom((PhoneskyLink.AddFormOfPaymentLink.Builder) addFormOfPaymentLink).build();
+                            addFormOfPaymentLink = addFormOfPaymentLink2.toBuilder().mergeFrom(addFormOfPaymentLink).build();
                         }
                         this.addFormOfPaymentLink = addFormOfPaymentLink;
                         break;
@@ -1331,7 +1331,7 @@ public abstract class ResolveLink {
                         PhoneskyLink.VideoCriticReviewsLink videoCriticReviewsLink = (PhoneskyLink.VideoCriticReviewsLink) input.readMessageLite(PhoneskyLink.VideoCriticReviewsLink.parser());
                         PhoneskyLink.VideoCriticReviewsLink videoCriticReviewsLink2 = this.videoCriticReviewsLink;
                         if (videoCriticReviewsLink2 != null) {
-                            videoCriticReviewsLink = videoCriticReviewsLink2.toBuilder().mergeFrom((PhoneskyLink.VideoCriticReviewsLink.Builder) videoCriticReviewsLink).build();
+                            videoCriticReviewsLink = videoCriticReviewsLink2.toBuilder().mergeFrom(videoCriticReviewsLink).build();
                         }
                         this.videoCriticReviewsLink = videoCriticReviewsLink;
                         break;
@@ -1339,7 +1339,7 @@ public abstract class ResolveLink {
                         PhoneskyLink.AdClickPing adClickPing = (PhoneskyLink.AdClickPing) input.readMessageLite(PhoneskyLink.AdClickPing.parser());
                         PhoneskyLink.AdClickPing adClickPing2 = this.adClickPing;
                         if (adClickPing2 != null) {
-                            adClickPing = adClickPing2.toBuilder().mergeFrom((PhoneskyLink.AdClickPing.Builder) adClickPing).build();
+                            adClickPing = adClickPing2.toBuilder().mergeFrom(adClickPing).build();
                         }
                         this.adClickPing = adClickPing;
                         break;

@@ -724,6 +724,11 @@ public class DragSortListView extends ListView {
         private float mInitDragDeltaY;
         final /* synthetic */ DragSortListView this$0;
 
+        public LiftAnimator(float smoothness, int duration) {
+            super(smoothness, duration);
+            this.this$0 = DragSortListView.this;
+        }
+
         @Override // com.mobeta.android.dslv.DragSortListView.SmoothAnimator
         public void onStart() {
             this.mInitDragDeltaY = this.this$0.mDragDeltaY;

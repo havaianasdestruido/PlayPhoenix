@@ -23,7 +23,7 @@ public class SharedPreferencesConfigBackend implements ConfigBackend {
             Map<String, ?> all = this.mSharedPreferences.getAll();
             ImmutableList.Builder builder = new ImmutableList.Builder();
             for (Map.Entry<String, ?> entry : all.entrySet()) {
-                builder.add((ImmutableList.Builder) makeConfigEntry(entry.getKey(), entry.getValue()));
+                builder.add((Object) makeConfigEntry(entry.getKey(), entry.getValue()));
             }
             build = builder.build();
         }

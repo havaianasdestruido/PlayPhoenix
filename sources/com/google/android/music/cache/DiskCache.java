@@ -277,8 +277,7 @@ public class DiskCache implements Cache {
         } catch (IOException e2) {
             e = e2;
             snapshot = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             snapshot = null;
             IOUtils.safeClose(snapshot);
             throw th;

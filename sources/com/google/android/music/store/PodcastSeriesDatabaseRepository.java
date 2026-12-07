@@ -72,8 +72,7 @@ public class PodcastSeriesDatabaseRepository {
             boolean z2 = z & (this.mPodcastEpisodeDatabaseRepository.tryToInsertOrUpdatePodcastEpisodes(databaseWrapper, sourceAccount, series.mEpisodes).size() == series.mEpisodes.size());
             databaseWrapper.endTransaction(z2);
             return z2;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             databaseWrapper.endTransaction(z);
             throw th;
         }
@@ -96,8 +95,7 @@ public class PodcastSeriesDatabaseRepository {
             boolean z2 = z & (this.mPodcastEpisodeDatabaseRepository.tryToInsertOrUpdatePodcastEpisodes(databaseWrapper, sourceAccount, series.mEpisodes).size() == series.mEpisodes.size());
             databaseWrapper.endTransaction(z2);
             return z2;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             databaseWrapper.endTransaction(z);
             throw th;
         }

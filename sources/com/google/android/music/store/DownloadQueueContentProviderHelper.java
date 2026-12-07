@@ -203,8 +203,7 @@ public class DownloadQueueContentProviderHelper {
         } else {
             try {
                 count = rawQuery.getCount();
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 matrixCursor = null;
                 matrixCursor2 = null;
                 IOUtils.safeClose(rawQuery);
@@ -241,8 +240,7 @@ public class DownloadQueueContentProviderHelper {
                             }
                         }
                         matrixCursor2.addRow(arrayList);
-                    } catch (Throwable th3) {
-                        th = th3;
+                    } catch (Throwable th) {
                         IOUtils.safeClose(rawQuery);
                         IOUtils.safeClose(matrixCursor);
                         IOUtils.safeClose(matrixCursor2);

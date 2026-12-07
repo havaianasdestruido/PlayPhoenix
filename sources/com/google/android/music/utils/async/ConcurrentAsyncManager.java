@@ -49,7 +49,7 @@ public class ConcurrentAsyncManager {
 
     public void runAsync(final ConcurrentAsyncRunner runner) {
         final CallerTracker callerTracker = new CallerTracker();
-        LISTENING_EXECUTOR_SERVICE.execute(new Runnable(this) { // from class: com.google.android.music.utils.async.ConcurrentAsyncManager.1
+        LISTENING_EXECUTOR_SERVICE.execute(new Runnable() { // from class: com.google.android.music.utils.async.ConcurrentAsyncManager.1
             @Override // java.lang.Runnable
             public void run() {
                 Process.setThreadPriority(10);

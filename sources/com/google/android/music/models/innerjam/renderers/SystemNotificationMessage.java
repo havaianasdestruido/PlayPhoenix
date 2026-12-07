@@ -46,11 +46,11 @@ public abstract class SystemNotificationMessage implements Parcelable {
         String str;
         ImmutableList.Builder builder = new ImmutableList.Builder();
         for (IconTextButtonV1Proto.IconTextButtonDescriptor iconTextButtonDescriptor : systemNotificationMessageProto.getButtonsList()) {
-            builder.add((ImmutableList.Builder) IconTextButtonDescriptor.fromProto(iconTextButtonDescriptor));
+            builder.add((Object) IconTextButtonDescriptor.fromProto(iconTextButtonDescriptor));
         }
         ImmutableList.Builder builder2 = new ImmutableList.Builder();
         for (ActionListV1Proto.Action action : systemNotificationMessageProto.getBodyClickActionsList()) {
-            builder2.add((ImmutableList.Builder) Action.fromProto(action));
+            builder2.add((Object) Action.fromProto(action));
         }
         if (systemNotificationMessageProto.hasThumbnailImageReference()) {
             str = systemNotificationMessageProto.getThumbnailImageReference().getUrl();

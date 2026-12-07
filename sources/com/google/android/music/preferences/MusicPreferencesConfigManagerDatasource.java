@@ -107,7 +107,7 @@ public class MusicPreferencesConfigManagerDatasource implements MusicPreferences
         if (extraTask == null) {
             optional = absent;
         } else {
-            optional = Optional.of(new ConfigManager.OperationCallback(this) { // from class: com.google.android.music.preferences.MusicPreferencesConfigManagerDatasource.2
+            optional = Optional.of(new ConfigManager.OperationCallback() { // from class: com.google.android.music.preferences.MusicPreferencesConfigManagerDatasource.2
                 @Override // com.google.android.music.config.ConfigManager.OperationCallback
                 public void onCompleted() {
                     extraTask.run();

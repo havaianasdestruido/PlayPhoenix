@@ -49,7 +49,7 @@ public class ContainerPlayHeaderListLayout extends MusicPlayHeaderListLayout {
     }
 
     private void addOnScrollListener() {
-        setOnScrollListener(new AbsListView.OnScrollListener(this) { // from class: com.google.android.music.ui.ContainerPlayHeaderListLayout.1
+        setOnScrollListener(new AbsListView.OnScrollListener() { // from class: com.google.android.music.ui.ContainerPlayHeaderListLayout.1
             private Map<Integer, Integer> mListViewItemHeights = new HashMap();
 
             @Override // android.widget.AbsListView.OnScrollListener

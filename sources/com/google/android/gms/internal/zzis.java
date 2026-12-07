@@ -25,7 +25,7 @@ class zzis {
     public void zza(final zzit zzitVar) {
         Handler handler = zzpj.zzXk;
         for (final zza zzaVar : this.zztA) {
-            handler.post(new Runnable(this) { // from class: com.google.android.gms.internal.zzis.7
+            handler.post(new Runnable() { // from class: com.google.android.gms.internal.zzis.7
                 @Override // java.lang.Runnable
                 public void run() {
                     try {

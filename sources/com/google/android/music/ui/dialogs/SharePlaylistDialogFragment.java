@@ -59,7 +59,7 @@ public class SharePlaylistDialogFragment extends DialogFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void makePublicAndShare(final Context context, final Document document) {
-        MusicUtils.runAsyncWithCallback(new AsyncRunner(this) { // from class: com.google.android.music.ui.dialogs.SharePlaylistDialogFragment.3
+        MusicUtils.runAsyncWithCallback(new AsyncRunner() { // from class: com.google.android.music.ui.dialogs.SharePlaylistDialogFragment.3
             int res;
 
             @Override // com.google.android.music.utils.async.AsyncRunner

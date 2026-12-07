@@ -18,7 +18,7 @@ public final class DefaultNodeApiWrapper implements NodeApiWrapper {
 
     @Override // com.google.android.music.wear.util.NodeApiWrapper
     public void getConnectedNodesWithCapabilityAsync(String capability, final NodeApiWrapper.GetConnectedNodesCallback callback) {
-        Wearable.CapabilityApi.getCapability(this.mGoogleApiClient, capability, 1).setResultCallback(new ResultCallback<CapabilityApi.GetCapabilityResult>(this) { // from class: com.google.android.music.wear.util.DefaultNodeApiWrapper.1
+        Wearable.CapabilityApi.getCapability(this.mGoogleApiClient, capability, 1).setResultCallback(new ResultCallback<CapabilityApi.GetCapabilityResult>() { // from class: com.google.android.music.wear.util.DefaultNodeApiWrapper.1
             @Override // com.google.android.gms.common.api.ResultCallback
             public void onResult(CapabilityApi.GetCapabilityResult result) {
                 if (result.getStatus().isSuccess()) {

@@ -17,7 +17,7 @@ public class MediaStoreImportHelperPlugin extends BaseApplicationLifecyclePlugin
             MediaStoreImportHelper.Receiver receiver = new MediaStoreImportHelper.Receiver(application);
             this.mMediaStoreImportReceiver = receiver;
             receiver.register();
-            AsyncWorkers.getBackendServiceWorker().postDelayed(new Runnable(this) { // from class: com.google.android.music.plugins.MediaStoreImportHelperPlugin.1
+            AsyncWorkers.getBackendServiceWorker().postDelayed(new Runnable() { // from class: com.google.android.music.plugins.MediaStoreImportHelperPlugin.1
                 @Override // java.lang.Runnable
                 public void run() {
                     Factory.getMediaStoreImportHelper(application).requestImport(false);

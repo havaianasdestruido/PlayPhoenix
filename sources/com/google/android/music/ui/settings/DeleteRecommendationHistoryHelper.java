@@ -16,7 +16,7 @@ public class DeleteRecommendationHistoryHelper {
     }
 
     public AlertDialog confirmDeleteRecommendations(final Context context, final RecommendationHistoryManager.OnDeleteHistoryResult listener) {
-        DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener(this, listener, context) { // from class: com.google.android.music.ui.settings.DeleteRecommendationHistoryHelper$$Lambda$0
+        DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() { // from class: com.google.android.music.ui.settings.DeleteRecommendationHistoryHelper$$Lambda$0
             private final DeleteRecommendationHistoryHelper arg$1;
             private final RecommendationHistoryManager.OnDeleteHistoryResult arg$2;
             private final Context arg$3;
@@ -39,7 +39,7 @@ public class DeleteRecommendationHistoryHelper {
     /* JADX INFO: Access modifiers changed from: package-private */
     public final /* synthetic */ void lambda$confirmDeleteRecommendations$1$DeleteRecommendationHistoryHelper(final RecommendationHistoryManager.OnDeleteHistoryResult onDeleteHistoryResult, final Context context, DialogInterface dialogInterface, int i) {
         if (i == -1) {
-            MusicUtils.runAsync(new Runnable(this, onDeleteHistoryResult, context) { // from class: com.google.android.music.ui.settings.DeleteRecommendationHistoryHelper$$Lambda$1
+            MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.ui.settings.DeleteRecommendationHistoryHelper$$Lambda$1
                 private final DeleteRecommendationHistoryHelper arg$1;
                 private final RecommendationHistoryManager.OnDeleteHistoryResult arg$2;
                 private final Context arg$3;

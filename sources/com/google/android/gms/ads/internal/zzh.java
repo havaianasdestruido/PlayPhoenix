@@ -62,7 +62,7 @@ public class zzh {
                         }
                     }
                 };
-                zzpj.zzXk.post(new Runnable(this) { // from class: com.google.android.gms.ads.internal.zzh.2
+                zzpj.zzXk.post(new Runnable() { // from class: com.google.android.gms.ads.internal.zzh.2
                     @Override // java.lang.Runnable
                     public void run() {
                         zzd.zzgX().zza(new zzqk.zzc<zzje>() { // from class: com.google.android.gms.ads.internal.zzh.2.1

@@ -218,8 +218,7 @@ public class StreamingHttpServer {
                     closeConnection(defaultHttpServerConnection);
                 }
                 closeConnection(defaultHttpServerConnection);
-            } catch (Throwable th3) {
-                th = th3;
+            } catch (Throwable th) {
                 closeConnection(defaultHttpServerConnection2);
                 throw th;
             }

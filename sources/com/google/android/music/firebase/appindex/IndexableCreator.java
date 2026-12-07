@@ -136,7 +136,7 @@ public class IndexableCreator {
     }
 
     private void addIndexablesForTrack(final Long localId, final Set<Indexable> result) {
-        this.queryHelper.queryTrack(localId, new IndexingQueryHelper.CursorConsumer(this, result, localId) { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$0
+        this.queryHelper.queryTrack(localId, new IndexingQueryHelper.CursorConsumer() { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$0
             private final IndexableCreator arg$1;
             private final Set arg$2;
             private final Long arg$3;
@@ -169,7 +169,7 @@ public class IndexableCreator {
     }
 
     private void addIndexablesToPlaylist(final Long localId, final Set<Indexable> result) {
-        this.queryHelper.queryPlaylist(localId, new IndexingQueryHelper.CursorConsumer(this, result, localId) { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$1
+        this.queryHelper.queryPlaylist(localId, new IndexingQueryHelper.CursorConsumer() { // from class: com.google.android.music.firebase.appindex.IndexableCreator$$Lambda$1
             private final IndexableCreator arg$1;
             private final Set arg$2;
             private final Long arg$3;

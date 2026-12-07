@@ -242,21 +242,21 @@ public final class SubscriptionAction extends ExtendableMessageNano<Subscription
                 CancellationDialog cancellationDialog = (CancellationDialog) input.readMessageLite(CancellationDialog.parser());
                 CancellationDialog cancellationDialog2 = this.cancellationDialog;
                 if (cancellationDialog2 != null) {
-                    cancellationDialog = cancellationDialog2.toBuilder().mergeFrom((CancellationDialog.Builder) cancellationDialog).build();
+                    cancellationDialog = cancellationDialog2.toBuilder().mergeFrom(cancellationDialog).build();
                 }
                 this.cancellationDialog = cancellationDialog;
             } else if (readTag == 42) {
                 ReactivationDialog reactivationDialog = (ReactivationDialog) input.readMessageLite(ReactivationDialog.parser());
                 ReactivationDialog reactivationDialog2 = this.reactivationDialog;
                 if (reactivationDialog2 != null) {
-                    reactivationDialog = reactivationDialog2.toBuilder().mergeFrom((ReactivationDialog.Builder) reactivationDialog).build();
+                    reactivationDialog = reactivationDialog2.toBuilder().mergeFrom(reactivationDialog).build();
                 }
                 this.reactivationDialog = reactivationDialog;
             } else if (readTag == 50) {
                 ManageDialog manageDialog = (ManageDialog) input.readMessageLite(ManageDialog.parser());
                 ManageDialog manageDialog2 = this.manageDialog;
                 if (manageDialog2 != null) {
-                    manageDialog = manageDialog2.toBuilder().mergeFrom((ManageDialog.Builder) manageDialog).build();
+                    manageDialog = manageDialog2.toBuilder().mergeFrom(manageDialog).build();
                 }
                 this.manageDialog = manageDialog;
             } else if (readTag != 58) {
@@ -267,7 +267,7 @@ public final class SubscriptionAction extends ExtendableMessageNano<Subscription
                 PriceChangeDialog priceChangeDialog = (PriceChangeDialog) input.readMessageLite(PriceChangeDialog.parser());
                 PriceChangeDialog priceChangeDialog2 = this.priceChangeDialog;
                 if (priceChangeDialog2 != null) {
-                    priceChangeDialog = priceChangeDialog2.toBuilder().mergeFrom((PriceChangeDialog.Builder) priceChangeDialog).build();
+                    priceChangeDialog = priceChangeDialog2.toBuilder().mergeFrom(priceChangeDialog).build();
                 }
                 this.priceChangeDialog = priceChangeDialog;
             }

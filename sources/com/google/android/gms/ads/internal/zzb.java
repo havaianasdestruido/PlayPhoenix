@@ -129,7 +129,7 @@ public abstract class zzb extends zza implements com.google.android.gms.ads.inte
         });
         String zzkj = zzoyVar != null ? zzoyVar.zzkj() : null;
         final zzqe zzqeVar = new zzqe();
-        zza3.zzc(new Runnable(this) { // from class: com.google.android.gms.ads.internal.zzb.4
+        zza3.zzc(new Runnable() { // from class: com.google.android.gms.ads.internal.zzb.4
             @Override // java.lang.Runnable
             public void run() {
                 boolean z3 = false;

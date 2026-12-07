@@ -198,8 +198,7 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
                                 }
                                 this.mArtistMetajamId = string;
                             }
-                        } catch (Throwable th3) {
-                            th = th3;
+                        } catch (Throwable th) {
                             columnIndexableCursor2 = query;
                             IOUtils.safeClose(columnIndexableCursor2);
                             throw th;

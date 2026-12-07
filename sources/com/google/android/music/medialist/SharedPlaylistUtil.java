@@ -44,8 +44,7 @@ public class SharedPlaylistUtil {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(context);
             throw th;
         }

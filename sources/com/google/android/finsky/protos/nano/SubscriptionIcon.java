@@ -119,7 +119,7 @@ public final class SubscriptionIcon extends ExtendableMessageNano<SubscriptionIc
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.icon;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2.toBuilder().mergeFrom(image).build();
                 }
                 this.icon = image;
             } else if (readTag == 18) {

@@ -299,7 +299,7 @@ public class ErrorInfo {
         int positiveButtonResId = getPositiveButtonResId();
         final int positiveButtonActionUri = getPositiveButtonActionUri();
         if (positiveButtonResId != -1) {
-            builder.setPositiveButton(positiveButtonResId, new DialogInterface.OnClickListener(this) { // from class: com.google.android.music.playback.ErrorInfo.1
+            builder.setPositiveButton(positiveButtonResId, new DialogInterface.OnClickListener() { // from class: com.google.android.music.playback.ErrorInfo.1
                 @Override // android.content.DialogInterface.OnClickListener
                 public void onClick(DialogInterface dialog, int which) {
                     int i2 = positiveButtonActionUri;
@@ -343,7 +343,7 @@ public class ErrorInfo {
             i = -1;
         }
         if (neutralButtonResId != -1) {
-            builder.setNeutralButton(neutralButtonResId, new DialogInterface.OnClickListener(this) { // from class: com.google.android.music.playback.ErrorInfo.2
+            builder.setNeutralButton(neutralButtonResId, new DialogInterface.OnClickListener() { // from class: com.google.android.music.playback.ErrorInfo.2
                 @Override // android.content.DialogInterface.OnClickListener
                 public void onClick(DialogInterface dialog, int which) {
                     if (i != -1) {
@@ -356,7 +356,7 @@ public class ErrorInfo {
                 }
             });
         }
-        builder.setOnCancelListener(new DialogInterface.OnCancelListener(this) { // from class: com.google.android.music.playback.ErrorInfo.3
+        builder.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: com.google.android.music.playback.ErrorInfo.3
             @Override // android.content.DialogInterface.OnCancelListener
             public void onCancel(DialogInterface dialog) {
                 OnErrorAlertDismissed onErrorAlertDismissed = dismissedListener;

@@ -22,10 +22,10 @@ public class ConfigDatabaseRepository {
 
     static {
         ImmutableSet.Builder builder = new ImmutableSet.Builder();
-        builder.add((ImmutableSet.Builder) "id");
-        builder.add((ImmutableSet.Builder) PublicContentProviderConstants.Account.NAME_COLUMN);
-        builder.add((ImmutableSet.Builder) PublicContentProviderConstants.Account.TYPE_COLUMN);
-        builder.add((ImmutableSet.Builder) "Value");
+        builder.add((Object) "id");
+        builder.add((Object) PublicContentProviderConstants.Account.NAME_COLUMN);
+        builder.add((Object) PublicContentProviderConstants.Account.TYPE_COLUMN);
+        builder.add((Object) "Value");
         VALID_COLUMNS_CONFIG_TABLE = builder.build();
     }
 

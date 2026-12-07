@@ -391,8 +391,7 @@ public class InnerjamProtoParser {
         } catch (MusicUtils.QueryException e2) {
             IOUtils.safeClose(columnIndexableCursor);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
             throw th;
         }
@@ -407,9 +406,9 @@ public class InnerjamProtoParser {
         long minimumUnpropagatedPlayTime = this.mActivityEventsUtils.getMinimumUnpropagatedPlayTime(Store.computeAccountHash(this.mAccount));
         long min = minimumUnpropagatedPlayTime != -1 ? Math.min(responseFetchTime, minimumUnpropagatedPlayTime) : responseFetchTime;
         HashSet hashSet = new HashSet();
-        ImmutableList.Builder add = ImmutableList.builder().add((ImmutableList.Builder) "ItemDate");
+        ImmutableList.Builder add = ImmutableList.builder().add((Object) "ItemDate");
         for (String str : this.mProjection) {
-            add.add((ImmutableList.Builder) str);
+            add.add((Object) str);
         }
         try {
             columnIndexableCursor = MusicUtils.safeQuery(this.mContext, MusicContent.Recent.CONTENT_URI, (String[]) add.build().toArray(new String[0]), null, null, null);
@@ -462,8 +461,7 @@ public class InnerjamProtoParser {
         } catch (MusicUtils.QueryException e2) {
             e = e2;
             columnIndexableCursor = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
             IOUtils.safeClose(columnIndexableCursor);
             throw th;

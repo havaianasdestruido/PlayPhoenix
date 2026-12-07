@@ -176,8 +176,7 @@ public abstract class AbstractSyncAdapter extends LoggingThreadedSyncAdapter {
                 }
                 MusicPreferences.releaseMusicPreferences(obj2);
                 onSyncEnd(account, this.mContext, newHashMap, true);
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 z = true;
                 MusicPreferences.releaseMusicPreferences(obj2);
                 onSyncEnd(account, this.mContext, newHashMap, z);

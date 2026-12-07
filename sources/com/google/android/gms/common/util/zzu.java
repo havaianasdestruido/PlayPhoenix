@@ -43,8 +43,7 @@ public class zzu {
             StrictMode.setThreadPolicy(allowThreadDiskReads);
             str = bufferedReader.readLine().trim();
         } catch (IOException e2) {
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             bufferedReader2 = bufferedReader;
             IOUtils.closeQuietly(bufferedReader2);
             throw th;

@@ -208,8 +208,7 @@ public final class DataSyncer implements Callable<DataSyncer.Result> {
                             Utils.closeQuietly(closeable);
                             throw th;
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
+                    } catch (Throwable th) {
                         closeable = null;
                         inputStream = inputStream2;
                         Utils.closeQuietly(inputStream);

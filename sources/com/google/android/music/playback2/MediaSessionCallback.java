@@ -823,7 +823,7 @@ public class MediaSessionCallback extends MediaSessionCompat.Callback implements
 
     /* JADX INFO: Access modifiers changed from: private */
     public void playSongListOrMixDescriptor(final SongList songList, final MixDescriptor mix, final boolean playWhenReady) {
-        MusicUtils.runAsync(new Runnable(this, songList, mix, playWhenReady) { // from class: com.google.android.music.playback2.MediaSessionCallback$$Lambda$0
+        MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.playback2.MediaSessionCallback$$Lambda$0
             private final MediaSessionCallback arg$1;
             private final SongList arg$2;
             private final MixDescriptor arg$3;

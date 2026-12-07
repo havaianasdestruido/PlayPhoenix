@@ -867,7 +867,7 @@ public final class DefaultWearMusicDataProvider implements WearMusicDataProvider
         try {
             ImmutableSet.Builder builder = ImmutableSet.builder();
             while (cursor.moveToNext()) {
-                builder.add((ImmutableSet.Builder) cursor.getString(0));
+                builder.add((Object) cursor.getString(0));
             }
             return builder.build();
         } finally {

@@ -203,7 +203,7 @@ public class NowPlayingCompanionAdsView extends BaseAdsView {
         if (!TextUtils.isEmpty(ConfigUtils.getUpsellPrerollVideoCta(context))) {
             this.mUpsellButton.setText(ConfigUtils.getUpsellPrerollVideoCta(context));
         }
-        this.mUpsellButton.setOnClickListener(new View.OnClickListener(this) { // from class: com.google.android.music.ui.ads.NowPlayingCompanionAdsView.2
+        this.mUpsellButton.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.music.ui.ads.NowPlayingCompanionAdsView.2
             @Override // android.view.View.OnClickListener
             public void onClick(View v) {
                 TutorialUtils.launchUpsell((Activity) context, SignupNavigationContext.UPSELL_AUDIO_AD_COMPANION, false);
@@ -276,7 +276,7 @@ public class NowPlayingCompanionAdsView extends BaseAdsView {
                         NowPlayingCompanionAdsView.this.mAdView.setImageBitmap(response);
                     }
                 }
-            }, 0, 0, ImageView.ScaleType.FIT_XY, Bitmap.Config.ARGB_8888, new Response.ErrorListener(this) { // from class: com.google.android.music.ui.ads.NowPlayingCompanionAdsView.5
+            }, 0, 0, ImageView.ScaleType.FIT_XY, Bitmap.Config.ARGB_8888, new Response.ErrorListener() { // from class: com.google.android.music.ui.ads.NowPlayingCompanionAdsView.5
                 @Override // com.android.volley.Response.ErrorListener
                 public void onErrorResponse(VolleyError error) {
                     Log.e("CompanionAdsView", "Error retrieving companion", error);

@@ -118,8 +118,7 @@ public final class CacheLocation {
                         return randomUUID;
                     }
                     return randomUUID;
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     IOUtils.safeClose(outputStreamWriter);
                     throw th;
                 }

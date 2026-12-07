@@ -85,7 +85,7 @@ public class WoodstockManager {
             this.sessionToken = sessionToken;
             ImmutableList.Builder builder = ImmutableList.builder();
             for (Long l : skipHistory) {
-                builder.add((ImmutableList.Builder) l.toString());
+                builder.add((Object) l.toString());
             }
             this.skipHistory = builder.build();
             this.numberOfSkipsAllowed = numberOfSkipsAllowed;
@@ -94,7 +94,7 @@ public class WoodstockManager {
             this.secondsAheadAllowedForNonPrefetch = secondsAheadAllowedForNonPrefetch;
             ImmutableSet.Builder builder2 = ImmutableSet.builder();
             for (String str : soundAds) {
-                builder2.add((ImmutableSet.Builder) str);
+                builder2.add((Object) str);
             }
             this.soundAds = builder2.build();
         }

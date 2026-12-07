@@ -261,7 +261,7 @@ public final class Link extends ExtendableMessageNano<Link> {
                 ResolvedInstantApp resolvedInstantApp = (ResolvedInstantApp) input.readMessageLite(ResolvedInstantApp.parser());
                 ResolvedInstantApp resolvedInstantApp2 = this.resolvedInstantApp;
                 if (resolvedInstantApp2 != null) {
-                    resolvedInstantApp = resolvedInstantApp2.toBuilder().mergeFrom((ResolvedInstantApp.Builder) resolvedInstantApp).build();
+                    resolvedInstantApp = resolvedInstantApp2.toBuilder().mergeFrom(resolvedInstantApp).build();
                 }
                 this.resolvedInstantApp = resolvedInstantApp;
             }

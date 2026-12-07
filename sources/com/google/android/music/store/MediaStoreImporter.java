@@ -652,13 +652,11 @@ public class MediaStoreImporter {
                                             try {
                                                 this.mStore.endWriteTxn(databaseWrapper, true);
                                                 this.mResolver.notifyChange(GenreContract.CONTENT_URI, (ContentObserver) null, false);
-                                            } catch (Throwable th2) {
-                                                th = th2;
+                                            } catch (Throwable th) {
                                                 IOUtils.safeClose(columnIndexableCursor2);
                                                 throw th;
                                             }
-                                        } catch (Throwable th3) {
-                                            th = th3;
+                                        } catch (Throwable th) {
                                             this.mStore.endWriteTxn(databaseWrapper, false);
                                             throw th;
                                         }
@@ -938,8 +936,7 @@ public class MediaStoreImporter {
                                 z5 = true;
                                 this.mUpdatedPlaylistCount++;
                             }
-                        } catch (Throwable th4) {
-                            th = th4;
+                        } catch (Throwable th) {
                             IOUtils.safeClose(cursor);
                             throw th;
                         }
@@ -968,8 +965,7 @@ public class MediaStoreImporter {
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z5);
             this.mResolver.notifyChange(musicStorePlaylistId == null ? MusicContent.Playlists.CONTENT_URI : MusicContent.Playlists.getPlaylistUri(musicStorePlaylistId.longValue()), contentObserver, z4);
-        } catch (Throwable th7) {
-            th = th7;
+        } catch (Throwable th) {
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z);
             throw th;

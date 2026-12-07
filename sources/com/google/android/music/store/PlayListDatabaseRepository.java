@@ -833,8 +833,7 @@ public class PlayListDatabaseRepository {
                     i2 = i5;
                     i7 = 0;
                     i8 = 1;
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     IOUtils.safeClose(sQLiteStatement);
                     throw th;
                 }

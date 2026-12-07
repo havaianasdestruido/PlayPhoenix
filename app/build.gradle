@@ -245,7 +245,7 @@ abstract class SyncImaSdkTask extends DefaultTask {
                 newPkg : r[1],
                 oldDir : r[0].replace('.', '/') + '/',
                 newDir : r[1].replace('.', '/') + '/',
-                refPat : Pattern.compile("(\\bnew\\s+)?(?<![.\\w])" + Pattern.quote(r[0]) + "\\.(" + r[2] + ")\\b(\\s*\\(?)"),
+                refPat : Pattern.compile("(\\bnew\\s+|@)?(?<![.\\w])" + Pattern.quote(r[0]) + "\\.(" + r[2] + ")\\b(\\s*\\(?)"),
             ]
         }
         Closure<String> rewriteCode = { String code ->
@@ -524,14 +524,6 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     if (project.hasProperty('javacMaxErrs')) {
         options.compilerArgs += ['-Xmaxerrs', project.property('javacMaxErrs').toString()]
-        doFirst {
-            if (name == 'compileDebugJavaWithJavac') {
-                new File('/tmp/javac_cp.txt').setText(classpath.files.collect { it.absolutePath }.join(':'), 'UTF-8')
-                new File('/tmp/javac_bcp.txt').setText((options.bootstrapClasspath?.files ?: []).collect { it.absolutePath }.join(':'), 'UTF-8')
-                new File('/tmp/javac_args.txt').setText((options.compilerArgs ?: []).join('\n'), 'UTF-8')
-                new File('/tmp/javac_srcs.txt').setText(source.files.collect { it.absolutePath }.sort().join('\n'), 'UTF-8')
-            }
-        }
     }
 }
 

@@ -52,7 +52,7 @@ public final class MetricRecorder {
     }
 
     private void recordInBackground(final String customEventName, final boolean isEventNameConstant, final SystemHealthProto.SystemHealthMetric message, final ExtensionMetric.MetricExtension metricExtension, final String accountableComponentName) {
-        this.executorServiceSupplier.get().submit(new Runnable(this, customEventName, isEventNameConstant, message, metricExtension, accountableComponentName) { // from class: com.google.android.libraries.performance.primes.MetricRecorder$$Lambda$0
+        this.executorServiceSupplier.get().submit(new Runnable() { // from class: com.google.android.libraries.performance.primes.MetricRecorder$$Lambda$0
             private final MetricRecorder arg$1;
             private final String arg$2;
             private final boolean arg$3;

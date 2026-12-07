@@ -30,7 +30,7 @@ public class AnalysisExperimentsManager {
                 experimentIdsToLog = "";
             }
             for (String str : experimentIdsToLog.split(",")) {
-                builder.add((ImmutableSet.Builder) Integer.valueOf(Integer.parseInt(str)));
+                builder.add((Object) Integer.valueOf(Integer.parseInt(str)));
             }
             this.mIdsOfActiveExperiments = builder.build();
         } catch (NumberFormatException e) {

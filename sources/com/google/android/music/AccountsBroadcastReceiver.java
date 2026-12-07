@@ -16,7 +16,7 @@ public class AccountsBroadcastReceiver extends LifecycleLoggedBroadcastReceiver 
             return;
         }
         final BroadcastReceiver.PendingResult goAsync = goAsync();
-        MusicUtils.runAsync(new Runnable(this) { // from class: com.google.android.music.AccountsBroadcastReceiver.1
+        MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.AccountsBroadcastReceiver.1
             @Override // java.lang.Runnable
             public void run() {
                 try {
