@@ -23,7 +23,7 @@ The helper supports `--check` to verify that committed generated XML matches its
 
 ## CI and commands
 
-The `Android debug build` workflow sets up Temurin 17, Python 3.12, API 29, build-tools 34.0.0, runs the non-strict Phase 00 audit, fixture and resource-materialization checks, unit tests, and `:app:assembleDebug`, then uploads `app-debug.apk`.
+The `Android debug build` workflow sets up Temurin 17 and Python 3.12, verifies that the GitHub-hosted runner's preinstalled Android SDK includes API 29, build-tools 34.0.0, and platform-tools, runs the non-strict Phase 00 audit, fixture and resource-materialization checks, unit tests, and `:app:assembleDebug`, then uploads `app-debug.apk`. It does not download Android command-line tools from external hosts.
 
 ```sh
 python3 scripts/phase00_audit.py

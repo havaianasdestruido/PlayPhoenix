@@ -29,11 +29,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install pinned Android SDK packages
+      - name: Verify preinstalled Android SDK packages
         run: |
-          echo "ANDROID_HOME=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-unset}}"
-          command -v sdkmanager
-          sdkmanager --install 'platforms;android-29' 'build-tools;34.0.0' 'platform-tools'
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "Android SDK: ${sdk_root}"
+          test -d "${sdk_root}/platforms/android-29"
+          test -d "${sdk_root}/build-tools/34.0.0"
+          test -x "${sdk_root}/platform-tools/adb"
 
       - name: Verify baseline and Phase 01 resource materialization
         run: |
