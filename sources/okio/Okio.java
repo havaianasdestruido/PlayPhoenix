@@ -35,7 +35,7 @@ public final class Okio {
             public void write(Buffer buffer, long j) throws IOException {
                 Util.checkOffsetAndCount(buffer.size, 0L, j);
                 while (j > 0) {
-                    Timeout.this.throwIfReached();
+                    timeout.throwIfReached();
                     Segment segment = buffer.head;
                     int min = (int) Math.min(j, segment.limit - segment.pos);
                     outputStream.write(segment.data, segment.pos, min);
@@ -62,7 +62,7 @@ public final class Okio {
 
             @Override // okio.Sink
             public Timeout timeout() {
-                return Timeout.this;
+                return timeout;
             }
 
             public String toString() {
@@ -98,7 +98,7 @@ public final class Okio {
                     return 0L;
                 } else {
                     try {
-                        Timeout.this.throwIfReached();
+                        timeout.throwIfReached();
                         Segment writableSegment = buffer.writableSegment(1);
                         int read = inputStream.read(writableSegment.data, writableSegment.limit, (int) Math.min(j, 8192 - writableSegment.limit));
                         if (read == -1) {
@@ -124,7 +124,7 @@ public final class Okio {
 
             @Override // okio.Source
             public Timeout timeout() {
-                return Timeout.this;
+                return timeout;
             }
 
             public String toString() {

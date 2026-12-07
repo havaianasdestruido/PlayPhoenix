@@ -19,7 +19,7 @@ public class OfflineModeEmptyFragment extends Fragment {
         createDefaultEmptyScreen.configureImageView(R.drawable.ic_grey_offline_48px);
         createDefaultEmptyScreen.configureTextView(R.string.empty_screen_content_not_available_text);
         createDefaultEmptyScreen.configureSubTextView(R.string.empty_screen_content_not_available_sub_text);
-        createDefaultEmptyScreen.configureButtonView(R.string.empty_screen_offline_button, new View.OnClickListener(this) { // from class: com.google.android.music.ui.OfflineModeEmptyFragment.1
+        createDefaultEmptyScreen.configureButtonView(R.string.empty_screen_offline_button, new View.OnClickListener() { // from class: com.google.android.music.ui.OfflineModeEmptyFragment.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 UIStateManager.getInstance().getPrefs().setDownloadOnlyMode(false);

@@ -37,7 +37,10 @@ public class NetworkDispatcher extends Thread {
         Process.setThreadPriority(10);
         while (true) {
             try {
-                processRequest();
+                try {
+                    processRequest();
+                } catch (VolleyError e2) {
+                }
             } catch (InterruptedException e) {
                 if (this.mQuit) {
                     Thread.currentThread().interrupt();
@@ -48,15 +51,16 @@ public class NetworkDispatcher extends Thread {
         }
     }
 
-    private void processRequest() throws InterruptedException {
+    private void processRequest() throws InterruptedException, VolleyError {
+
         processRequest(this.mQueue.take());
     }
 
-    void processRequest(Request<?> request) {
+    void processRequest(Request<?> request)  throws VolleyError {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         request.sendEvent(3);
         try {
-            try {
+            {
                 try {
                     request.addMarker("network-queue-take");
                 } catch (Exception e) {
@@ -66,11 +70,11 @@ public class NetworkDispatcher extends Thread {
                     this.mDelivery.postError(request, volleyError);
                     request.notifyListenerResponseNotUsable();
                 }
-            } catch (VolleyError e2) {
-                e2.setNetworkTimeMs(SystemClock.elapsedRealtime() - elapsedRealtime);
-                parseAndDeliverNetworkError(request, e2);
-                request.notifyListenerResponseNotUsable();
             }
+                // e2.setNetworkTimeMs(SystemClock.elapsedRealtime() - elapsedRealtime);
+                // parseAndDeliverNetworkError(request, e2);
+                // request.notifyListenerResponseNotUsable();
+            // }
             if (request.isCanceled()) {
                 request.finish("network-discard-cancelled");
                 request.notifyListenerResponseNotUsable();

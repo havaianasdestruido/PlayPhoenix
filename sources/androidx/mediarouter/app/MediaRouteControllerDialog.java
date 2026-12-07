@@ -43,7 +43,7 @@ import android.widget.ListAdapter;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import androidx.mediarouter.R;
+import com.google.android.music.R;
 import androidx.mediarouter.app.OverlayListView;
 import androidx.mediarouter.media.MediaRouteSelector;
 import androidx.mediarouter.media.MediaRouter;
@@ -169,7 +169,7 @@ public class MediaRouteControllerDialog extends AlertDialog {
             r1.setMediaSession(r3)
             android.content.Context r3 = r1.mContext
             android.content.res.Resources r3 = r3.getResources()
-            int r0 = androidx.mediarouter.R.dimen.mr_controller_volume_group_list_padding_top
+            int r0 = com.google.android.music.R.dimen.mr_controller_volume_group_list_padding_top
             int r3 = r3.getDimensionPixelSize(r0)
             r1.mVolumeGroupListPaddingTop = r3
             android.content.Context r3 = r1.mContext
@@ -180,10 +180,10 @@ public class MediaRouteControllerDialog extends AlertDialog {
             int r3 = android.os.Build.VERSION.SDK_INT
             r0 = 21
             if (r3 < r0) goto L72
-            int r3 = androidx.mediarouter.R.interpolator.mr_linear_out_slow_in
+            int r3 = com.google.android.music.R.interpolator.mr_linear_out_slow_in
             android.view.animation.Interpolator r3 = android.view.animation.AnimationUtils.loadInterpolator(r2, r3)
             r1.mLinearOutSlowInInterpolator = r3
-            int r3 = androidx.mediarouter.R.interpolator.mr_fast_out_slow_in
+            int r3 = com.google.android.music.R.interpolator.mr_fast_out_slow_in
             android.view.animation.Interpolator r2 = android.view.animation.AnimationUtils.loadInterpolator(r2, r3)
             r1.mFastOutSlowInInterpolator = r2
         L72:

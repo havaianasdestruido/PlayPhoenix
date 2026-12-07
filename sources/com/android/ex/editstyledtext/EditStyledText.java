@@ -51,6 +51,9 @@ import java.util.Iterator;
 /* loaded from: classes.dex */
 public class EditStyledText extends EditText {
     private static final NoCopySpan.Concrete SELECTING = new NoCopySpan.Concrete();
+        public EditStyledText(android.content.Context context) {
+            super(context);
+        }
     private static CharSequence STR_CLEARSTYLES;
     private static CharSequence STR_HORIZONTALLINE;
     private static CharSequence STR_PASTE;
@@ -472,7 +475,7 @@ public class EditStyledText extends EditText {
         private int mState;
         private boolean mTextIsFinishedFlag;
         private boolean mWaitInputFlag;
-        final /* synthetic */ EditStyledText this$0;
+        /* synthetic */ EditStyledText this$0 = null;
 
         public void onAction(int mode) {
             onAction(mode, true);
@@ -1059,7 +1062,7 @@ public class EditStyledText extends EditText {
     private class StyledTextConverter {
         private EditStyledText mEST;
         private StyledTextHtmlConverter mHtml;
-        final /* synthetic */ EditStyledText this$0;
+        /* synthetic */ EditStyledText this$0 = null;
 
         public void setStyledTextHtmlConverter(StyledTextHtmlConverter html) {
             this.mHtml = html;
@@ -1142,7 +1145,9 @@ public class EditStyledText extends EditText {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public static class SoftKeyReceiver extends ResultReceiver {
-        EditStyledText mEST;
+        public SoftKeyReceiver(android.os.Handler handler) {
+            super();
+        }
         int mNewEnd;
         int mNewStart;
 
@@ -1297,6 +1302,9 @@ public class EditStyledText extends EditText {
 
         /* loaded from: classes.dex */
         public static class RescalableImageSpan extends ImageSpan {
+        public RescalableImageSpan(android.content.Context context) {
+            super(context);
+        }
             private final int MAXWIDTH;
             Uri mContentUri;
             private Context mContext;

@@ -5,7 +5,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.os.Build;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.view.ViewConfiguration;
 
 /* loaded from: classes.dex */

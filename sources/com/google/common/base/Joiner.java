@@ -69,6 +69,9 @@ public class Joiner {
     /* loaded from: classes2.dex */
     class AnonymousClass1 extends Joiner {
         final /* synthetic */ Joiner this$0;
+        public AnonymousClass1(String separator) {
+            super(separator);
+        }
         final /* synthetic */ String val$nullText;
 
         @Override // com.google.common.base.Joiner

@@ -6,7 +6,7 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.os.Parcelable;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.menu.MenuBuilder;
 import android.support.v7.view.menu.MenuView;
 import android.support.v7.widget.ActionMenuView;

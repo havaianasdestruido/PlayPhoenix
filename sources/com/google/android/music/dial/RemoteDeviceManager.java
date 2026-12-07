@@ -605,7 +605,7 @@ public class RemoteDeviceManager implements Handler.Callback, SsdpListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static boolean getDescriptionFromDevice(Context context, String usn, SsdpMessage message, RemoteDeviceInfo.Builder deviceBuilder) {
-        HttpResponse httpResponse;
+        HttpGet httpResponse;
         HttpResponse httpResponse2;
         if (!Utils.getSsdpDeviceDescriptionFetchEnabled(context)) {
             if (LOGV) {
@@ -666,25 +666,22 @@ public class RemoteDeviceManager implements Handler.Callback, SsdpListener {
                 try {
                     String valueOf5 = String.valueOf(firstHeaderValue);
                     Log.e("DIAL:RemoteDeviceMgr", valueOf5.length() != 0 ? "Fatal error while getting device description from ".concat(valueOf5) : new String("Fatal error while getting device description from "), e);
-                    releaseResponse(httpResponse3, httpResponse2);
+                    releaseResponse(httpResponse2, httpResponse3);
                     return false;
                 } catch (Throwable th) {
                     th = th;
                     httpResponse = httpResponse3;
                     httpResponse3 = httpResponse2;
-                    releaseResponse(httpResponse, httpResponse3);
+                    releaseResponse(httpResponse3, httpResponse);
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
-                releaseResponse(httpResponse, httpResponse3);
-                throw th;
+                releaseResponse(httpResponse3, httpResponse);
+                throw th2;
             }
         } catch (Exception e2) {
-            e = e2;
             httpResponse2 = null;
         } catch (Throwable th3) {
-            th = th3;
             httpResponse = null;
         }
     }

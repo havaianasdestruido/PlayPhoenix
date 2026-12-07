@@ -1,5 +1,7 @@
 package com.google.android.music.ui.innerjam.actionhandlers;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Activity;
 import com.google.android.music.eventlog.MusicEventLogger;
 import com.google.android.music.innerjam.actions.ActionContext;
@@ -14,7 +16,6 @@ import com.google.android.music.purchase.Finsky;
 import com.google.android.music.tutorial.FamilyIntentUtils;
 import com.google.android.music.ui.tutorial.TutorialUtils;
 import com.google.internal.play.music.innerjam.v1.elements.PurchaseOptionV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class SubscriptionPurchaseOptionActionHandler extends BaseActionHandler {

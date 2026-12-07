@@ -16,7 +16,7 @@ public final class PodcastSeriesIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PodcastSeriesId extends GeneratedMessageLite<PodcastSeriesId, Builder> implements PodcastSeriesIdOrBuilder {
+    public static final class PodcastSeriesId extends GeneratedMessageLite<PodcastSeriesId, PodcastSeriesId.Builder> implements PodcastSeriesIdOrBuilder {
         private static final PodcastSeriesId DEFAULT_INSTANCE;
         private static volatile Parser<PodcastSeriesId> PARSER;
         private int typeCase_ = 0;
@@ -59,7 +59,7 @@ public final class PodcastSeriesIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<PodcastSeriesId, Builder> implements PodcastSeriesIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<PodcastSeriesId, PodcastSeriesId.Builder> implements PodcastSeriesIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -152,7 +152,7 @@ public final class PodcastSeriesIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CatalogPodcastSeriesId extends GeneratedMessageLite<CatalogPodcastSeriesId, Builder> implements CatalogPodcastSeriesIdOrBuilder {
+    public static final class CatalogPodcastSeriesId extends GeneratedMessageLite<CatalogPodcastSeriesId, CatalogPodcastSeriesId.Builder> implements CatalogPodcastSeriesIdOrBuilder {
         private static final CatalogPodcastSeriesId DEFAULT_INSTANCE;
         private static volatile Parser<CatalogPodcastSeriesId> PARSER;
         private String metajamCompactKey_ = "";
@@ -165,7 +165,7 @@ public final class PodcastSeriesIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CatalogPodcastSeriesId, Builder> implements CatalogPodcastSeriesIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CatalogPodcastSeriesId, CatalogPodcastSeriesId.Builder> implements CatalogPodcastSeriesIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

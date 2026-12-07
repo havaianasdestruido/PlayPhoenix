@@ -86,8 +86,9 @@ public final class CacheLocation {
         return null;
     }
 
-    public UUID createVolumeIdIfMissing() {
-        OutputStreamWriter outputStreamWriter;
+    public UUID createVolumeIdIfMissing()  throws Throwable {
+        IOException e = null;
+        OutputStreamWriter outputStreamWriter = null;
         synchronized (UUID_LOCK) {
             UUID volumeId = getVolumeId();
             if (volumeId != null) {
@@ -98,8 +99,8 @@ public final class CacheLocation {
                 try {
                     try {
                         outputStreamWriter = new OutputStreamWriter(new FileOutputStream(new File(this.mPath, "._playmusicid").getCanonicalFile()), "UTF-8");
-                    } catch (IOException e) {
-                        e = e;
+                    } catch (IOException e_caught) {
+                        e_caught = e_caught;
                         outputStreamWriter = null;
                     } catch (Throwable th) {
                         th = th;
@@ -111,17 +112,15 @@ public final class CacheLocation {
                         outputStreamWriter.write(randomUUID.toString());
                         IOUtils.safeClose(outputStreamWriter);
                     } catch (IOException e2) {
-                        e = e2;
                         Log.e("CacheLocation", String.format("Unable to write volume ID file at path: %s, got %s", new File(this.mPath, "._playmusicid"), e));
                         IOUtils.safeClose(outputStreamWriter);
                         randomUUID = null;
                         return randomUUID;
                     }
                     return randomUUID;
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (final Throwable th2) {
                     IOUtils.safeClose(outputStreamWriter);
-                    throw th;
+                    throw th2;
                 }
             }
             throw new UnsupportedOperationException("Directory needs to be created before attempting to add a volume ID to it");

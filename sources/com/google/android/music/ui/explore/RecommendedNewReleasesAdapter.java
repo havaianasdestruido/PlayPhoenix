@@ -1,5 +1,7 @@
 package com.google.android.music.ui.explore;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.database.Cursor;
 import android.support.v7.widget.RecyclerView;
@@ -10,7 +12,6 @@ import com.google.android.music.ui.UIStateManager;
 import com.google.android.music.ui.cardlib.layout.PlayCardView;
 import com.google.android.music.ui.common.MediaListRecyclerAdapter;
 import com.google.android.music.ui.common.ViewTypes;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class RecommendedNewReleasesAdapter extends MediaListRecyclerAdapter {

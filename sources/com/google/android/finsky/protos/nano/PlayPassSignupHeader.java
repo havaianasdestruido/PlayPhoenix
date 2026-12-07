@@ -1,4 +1,6 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.PlayPassHeaderBenefitsSection;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.Parser;
@@ -7,24 +9,52 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.PlayPassHeaderBenefitsSection;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PlayPassSignupHeader extends ExtendableMessageNano<PlayPassSignupHeader> {
-    private PlayPassActionButton activationButton;
-    public PlayPassHeaderBenefitsSection[] benefitsSection;
-    private int bitField0_;
-    public String[] descriptionHtml;
-    private String footerHtml_;
-    public Common.Image image;
+    public com.google.android.finsky.protos.nano.PlayPassActionButton activationButton;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlayPassHeaderBenefitsSection[] benefitsSection;
+
+    public java.lang.String[] descriptionHtml;
+
+    public java.lang.String footerHtml_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image image;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlayPassHeaderBenefitsSection[] secondBenefitsSection;
+
+    public com.google.android.finsky.protos.nano.PlayPassActionButton signupButton;
+
+    public java.lang.String supplementalText_;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image video;
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private int oneof_button_ = -1;
-    public PlayPassHeaderBenefitsSection[] secondBenefitsSection;
-    private PlayPassActionButton signupButton;
-    private String supplementalText_;
-    private String title_;
-    public Common.Image video;
 
     public PlayPassSignupHeader() {
         clear();
@@ -289,7 +319,7 @@ public final class PlayPassSignupHeader extends ExtendableMessageNano<PlayPassSi
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.image;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2;
                     }
                     this.image = image;
                     break;
@@ -358,7 +388,7 @@ public final class PlayPassSignupHeader extends ExtendableMessageNano<PlayPassSi
                     Common.Image image3 = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image4 = this.video;
                     if (image4 != null) {
-                        image3 = image4.toBuilder().mergeFrom((Common.Image.Builder) image3).build();
+                        image3 = image4;
                     }
                     this.video = image3;
                     break;

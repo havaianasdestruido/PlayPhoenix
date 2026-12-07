@@ -1,4 +1,5 @@
 package com.google.android.material.textfield;
+import com.google.android.music.R;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -1148,10 +1149,10 @@ public class TextInputLayout extends LinearLayout {
             r4 = move-exception
         L1e:
             if (r0 == 0) goto L32
-            int r4 = com.google.android.material.textfield.R.style.TextAppearance_AppCompat_Caption
+            int r4 = com.google.android.music.R.style.TextAppearance_AppCompat_Caption
             android.support.v4.widget.TextViewCompat.setTextAppearance(r3, r4)
             android.content.Context r4 = r2.getContext()
-            int r0 = com.google.android.material.textfield.R.color.design_error
+            int r0 = com.google.android.music.R.color.design_error
             int r4 = android.support.v4.content.ContextCompat.getColor(r4, r0)
             r3.setTextColor(r4)
         L32:

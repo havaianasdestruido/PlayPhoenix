@@ -1,5 +1,7 @@
 package com.google.android.music.ui.tutorial;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -30,7 +32,6 @@ import com.google.android.music.tutorial.SelectAccountTask;
 import com.google.android.music.ui.common.AccountPickerFragment;
 import com.google.android.music.ui.utils.FragmentUtils;
 import com.google.android.music.utils.TypefaceUtil;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class TutorialTryNautilusSinglePageActivity extends TutorialActivity implements SelectAccountTask.Callbacks, AccountPickerFragment.AccountChangedCallback {

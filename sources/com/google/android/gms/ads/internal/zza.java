@@ -1,5 +1,9 @@
 package com.google.android.gms.ads.internal;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.os.Debug;
 import android.os.RemoteException;
 import android.text.TextUtils;
@@ -51,7 +55,7 @@ import java.util.concurrent.CountDownLatch;
 
 @zzlz
 /* loaded from: classes.dex */
-public abstract class zza extends zzew.zza implements com.google.android.gms.ads.internal.overlay.zzq, zzea, zzhu, zzll.zza, zzma.zza, zzpb {
+public abstract class zza extends zzew.zza implements com.google.android.gms.ads.internal.overlay.zzq, zzea, zzhu, zzll.zza, zzma.zza, zzpb{
     protected zzgg zzsG;
     protected zzge zzsH;
     protected zzge zzsI;
@@ -91,7 +95,7 @@ public abstract class zza extends zzew.zza implements com.google.android.gms.ads
                         return;
                     }
                 }
-                String concat = String.valueOf(zza.this.zzsL.zzqm.getPackageName()).concat("_adsTrace_");
+                String concat = String.valueOf(com.google.android.gms.ads.internal.zza.this.zzsL.zzqm.getPackageName()).concat("_adsTrace_");
                 try {
                     zzpf.d("Starting method tracing");
                     countDownLatch.countDown();
@@ -292,15 +296,18 @@ public abstract class zza extends zzew.zza implements com.google.android.gms.ads
         String str = "";
         int i = 1;
         if (zzojVar != null) {
-            try {
+            {
                 str = zzojVar.type;
                 i = zzojVar.zzVx;
-            } catch (RemoteException e) {
-                zzpf.w("Could not call RewardedVideoAdListener.onRewarded().", e);
-                return;
             }
+                // zzpf.w("Could not call RewardedVideoAdListener.onRewarded().", e);
+                // return;
+            // }
         }
-        this.zzsL.zzwc.zza(new zznl(str, i));
+        try {
+            this.zzsL.zzwc.zza(new zznl(str, i));
+        } catch (RemoteException e2) {
+        }
     }
 
     @Override // com.google.android.gms.internal.zzma.zza

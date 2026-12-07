@@ -7,7 +7,7 @@ import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
 import com.google.wireless.android.play.logging.proto.ConnectionTypeProto;
-import com.google.wireless.android.play.logging.proto.Metalog;
+import com.google.android.play.analytics.nano.Metalog;
 import java.io.IOException;
 
 /* loaded from: classes2.dex */
@@ -15,20 +15,43 @@ public abstract class Metalog {
 
     /* loaded from: classes2.dex */
     public static final class PlayMetalog extends ExtendableMessageNano<PlayMetalog> {
-        private int bitField0_;
-        public Metalog.PlayMetalog.Exception[] exceptions;
-        private long lastSuccessfulUploadServerTimestampMs_;
-        private int logDeletedFileCount_;
-        private int logDeletedSize_;
-        private int logDirectoryDeletedCount_;
-        private int logEventsAddedCount_;
-        private int logUploadSizeByte_;
-        private int maxBufferSize_;
-        private int successfulLogUploadRequestCount_;
-        private int unrecordedUploadAttemptsPostLimitCount_;
-        public LogsUploadAttempt[] uploadAttempts;
-        private int uploadSkippedNoLogsButPartialBufferCount_;
-        private int uploadSkippedNoLogsEmptyBufferCount_;
+        public com.google.android.play.analytics.nano.Metalog.PlayMetalog.Exception[] exceptions;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt[] uploadAttempts;
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+        public long lastSuccessfulUploadServerTimestampMs_;
+
+        public int logDeletedFileCount_;
+
+        public int logDeletedSize_;
+
+        public int logDirectoryDeletedCount_;
+
+        public int logEventsAddedCount_;
+
+        public int logUploadSizeByte_;
+
+        public int maxBufferSize_;
+
+        public int successfulLogUploadRequestCount_;
+
+
+        public int unrecordedUploadAttemptsPostLimitCount_;
+
+
+        public int uploadSkippedNoLogsButPartialBufferCount_;
+
+        public int uploadSkippedNoLogsEmptyBufferCount_;
+
+
+
 
         public PlayMetalog setLastSuccessfulUploadServerTimestampMs(long value) {
             this.bitField0_ |= 1;
@@ -523,20 +546,63 @@ public abstract class Metalog {
                 }
             }
         }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum Exception {
+            UNKNOWN(0);
+            private final int value;
+
+            Exception(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static Exception forNumber(int number) {
+                for (Exception e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
     }
 
     /* loaded from: classes2.dex */
     public static final class LogsUploadAttempt extends ExtendableMessageNano<LogsUploadAttempt> {
-        private static volatile LogsUploadAttempt[] _emptyArray;
-        private int bitField0_;
-        private Integer connectionType_;
-        public Metalog.LogsUploadAttempt.Exception[] exceptions;
-        public Metalog.LogsUploadAttempt.FlushReason[] flushReasons;
-        private int logFileCount_;
-        private int logSize_;
-        private int responseCode_;
-        private int tempBufferSize_;
-        private long uploadAttemptClientTimestampMs_;
+        private static volatile com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt[] _emptyArray;
+
+        public java.lang.Integer connectionType_;
+
+        public com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.Exception[] exceptions;
+
+        public com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.FlushReason[] flushReasons;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+
+
+        public int logFileCount_;
+
+        public int logSize_;
+
+        public int responseCode_;
+
+        public int tempBufferSize_;
+
+
+        public long uploadAttemptClientTimestampMs_;
+
+
+
 
         public static LogsUploadAttempt[] emptyArray() {
             if (_emptyArray == null) {
@@ -1019,6 +1085,52 @@ public abstract class Metalog {
                             return this;
                         }
                 }
+            }
+        }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum FlushReason {
+            UNKNOWN(0);
+            private final int value;
+
+            FlushReason(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static FlushReason forNumber(int number) {
+                for (FlushReason e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+        /* Phase01: decompiler dropped nested type; structural stub */
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum Exception {
+            UNKNOWN(0);
+            private final int value;
+
+            Exception(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static Exception forNumber(int number) {
+                for (Exception e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
             }
         }
     }

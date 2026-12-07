@@ -96,7 +96,6 @@ public class SharedPreviewClient {
                 MusicRequest.releaseResponse(httpGet, sendRequest);
                 return jsonResponse;
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (IOException e) {
             Log.e("SharedPreviewClient", "Exception: ", e);
@@ -105,5 +104,6 @@ public class SharedPreviewClient {
             Log.e("SharedPreviewClient", "Exception: ", e2);
             return null;
         }
+        return null;
     }
 }

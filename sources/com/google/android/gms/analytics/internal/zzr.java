@@ -31,6 +31,7 @@ public abstract class zzr<T extends zzq> extends zzc {
     }
 
     private T zza(XmlResourceParser xmlResourceParser) {
+        NumberFormatException e = null;
         String trim;
         String str;
         try {
@@ -57,10 +58,10 @@ public abstract class zzr<T extends zzq> extends zzc {
                         if (!TextUtils.isEmpty(attributeValue3) && !TextUtils.isEmpty(trim)) {
                             try {
                                 this.zzaeH.zze(attributeValue3, Boolean.parseBoolean(trim));
-                            } catch (NumberFormatException e) {
-                                e = e;
+                            } catch (NumberFormatException e_caught) {
+                                e_caught = e_caught;
                                 str = "Error parsing bool configuration value";
-                                zzc(str, trim, e);
+                                zzc(str, trim, e_caught);
                                 eventType = xmlResourceParser.next();
                             }
                         }
@@ -71,7 +72,6 @@ public abstract class zzr<T extends zzq> extends zzc {
                             try {
                                 this.zzaeH.zzd(attributeValue4, Integer.parseInt(trim));
                             } catch (NumberFormatException e2) {
-                                e = e2;
                                 str = "Error parsing int configuration value";
                                 zzc(str, trim, e);
                                 eventType = xmlResourceParser.next();

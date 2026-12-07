@@ -5,7 +5,7 @@ import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.widget.Button;
 import android.widget.FrameLayout;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.utils.PlayTouchDelegate;
 
 /* loaded from: classes2.dex */

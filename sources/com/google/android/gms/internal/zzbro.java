@@ -33,4 +33,5 @@ public class zzbro extends com.google.android.gms.common.internal.zzl<zzbrl> {
     public boolean zzzx() {
         return true;
     }
+    public void zza(zzgx zzgxVar) {  }
 }

@@ -1,5 +1,9 @@
 package com.google.android.gms.analytics.internal;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.os.Handler;
 import android.os.Looper;
 
@@ -90,4 +94,15 @@ abstract class zzu {
         }
         return Math.abs(this.zzadx.zznq().currentTimeMillis() - this.zzaeN);
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzb extends ExtendableMessageNano<zzb> {
+        public zzb clear() {
+            return this;
+        }
+
+        @Override
+        public zzb mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

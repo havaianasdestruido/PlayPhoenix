@@ -2,7 +2,7 @@ package android.support.v4.view;
 
 import android.os.Build;
 import android.os.Bundle;
-import android.support.compat.R;
+import com.google.android.music.R;
 import android.support.v4.view.accessibility.AccessibilityNodeInfoCompat;
 import android.support.v4.view.accessibility.AccessibilityNodeProviderCompat;
 import android.text.style.ClickableSpan;

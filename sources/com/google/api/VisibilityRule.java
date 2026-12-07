@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class VisibilityRule extends GeneratedMessageLite<VisibilityRule, Builder> implements VisibilityRuleOrBuilder {
+public final class VisibilityRule extends GeneratedMessageLite<VisibilityRule, VisibilityRule.Builder> implements VisibilityRuleOrBuilder {
     private static final VisibilityRule DEFAULT_INSTANCE;
     private static volatile Parser<VisibilityRule> PARSER;
 
@@ -12,7 +12,7 @@ public final class VisibilityRule extends GeneratedMessageLite<VisibilityRule, B
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<VisibilityRule, Builder> implements VisibilityRuleOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<VisibilityRule, VisibilityRule.Builder> implements VisibilityRuleOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

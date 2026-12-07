@@ -49,8 +49,8 @@ abstract class MaxFreeSpaceDeletionStrategy extends BaseDeletionStrategy {
             IOUtils.safeClose(cursor);
             return space < getFileSystem().getFreeSpace(cacheLocation.getPath());
         } catch (Throwable th2) {
-            th = th2;
             cursor = null;
         }
+        return false;
     }
 }

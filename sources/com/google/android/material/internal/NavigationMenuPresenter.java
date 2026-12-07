@@ -1,4 +1,5 @@
 package com.google.android.material.internal;
+import com.google.android.music.R;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -36,7 +37,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
     LayoutInflater layoutInflater;
     MenuBuilder menu;
     private NavigationMenuView menuView;
-    final View.OnClickListener onClickListener;
+    View.OnClickListener onClickListener = null;
     private int overScrollMode;
     int paddingSeparator;
     int textAppearance;
@@ -272,8 +273,8 @@ public class NavigationMenuPresenter implements MenuPresenter {
     /* loaded from: classes.dex */
     public class NavigationMenuAdapter extends RecyclerView.Adapter<ViewHolder> {
         private MenuItemImpl checkedItem;
-        private final ArrayList<NavigationMenuItem> items;
-        final /* synthetic */ NavigationMenuPresenter this$0;
+        private ArrayList<NavigationMenuItem> items = null;
+        /* synthetic */ NavigationMenuPresenter this$0 = null;
         private boolean updateSuspended;
 
         @Override // android.support.v7.widget.RecyclerView.Adapter

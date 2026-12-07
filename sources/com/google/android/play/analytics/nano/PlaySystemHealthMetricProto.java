@@ -13,9 +13,21 @@ public abstract class PlaySystemHealthMetricProto {
 
     /* loaded from: classes2.dex */
     public static final class PlaySystemHealthMetric extends ExtendableMessageNano<PlaySystemHealthMetric> {
-        private int bitField0_;
-        private Integer endConnectionType_;
-        public SystemHealthProto.SystemHealthMetric systemHealthMetric;
+        public java.lang.Integer endConnectionType_;
+
+        public logs.proto.wireless.performance.mobile.SystemHealthProto.SystemHealthMetric systemHealthMetric;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+
+
+
+
 
         public PlaySystemHealthMetric setEndConnectionType(ConnectionTypeProto.ConnectionType.Id value) {
             this.endConnectionType_ = value == null ? null : Integer.valueOf(value.getNumber());

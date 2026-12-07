@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AvatarCardContainer extends GeneratedMessageLite<AvatarCardContainer, Builder> implements AvatarCardContainerOrBuilder {
+public final class AvatarCardContainer extends GeneratedMessageLite<AvatarCardContainer, AvatarCardContainer.Builder> implements AvatarCardContainerOrBuilder {
     private static final AvatarCardContainer DEFAULT_INSTANCE;
     private static volatile Parser<AvatarCardContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class AvatarCardContainer extends GeneratedMessageLite<AvatarCardCo
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AvatarCardContainer, Builder> implements AvatarCardContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AvatarCardContainer, AvatarCardContainer.Builder> implements AvatarCardContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

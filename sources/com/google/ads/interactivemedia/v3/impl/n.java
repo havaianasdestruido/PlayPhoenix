@@ -16,7 +16,7 @@ final class n extends ae.a {
     }
 
     @Override // com.google.ads.interactivemedia.v3.impl.ae.a
-    String TXXX() {
+    public String TXXX() {
         return this.TXXX;
     }
 

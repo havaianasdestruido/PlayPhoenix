@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AppInstalledCondition extends GeneratedMessageLite<AppInstalledCondition, Builder> implements AppInstalledConditionOrBuilder {
+public final class AppInstalledCondition extends GeneratedMessageLite<AppInstalledCondition, AppInstalledCondition.Builder> implements AppInstalledConditionOrBuilder {
     private static final AppInstalledCondition DEFAULT_INSTANCE;
     private static volatile Parser<AppInstalledCondition> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class AppInstalledCondition extends GeneratedMessageLite<AppInstall
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AppInstalledCondition, Builder> implements AppInstalledConditionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AppInstalledCondition, AppInstalledCondition.Builder> implements AppInstalledConditionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

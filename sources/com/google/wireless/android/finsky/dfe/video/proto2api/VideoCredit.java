@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class VideoCredit extends GeneratedMessageLite<VideoCredit, Builder> implements VideoCreditOrBuilder {
+public final class VideoCredit extends GeneratedMessageLite<VideoCredit, VideoCredit.Builder> implements VideoCreditOrBuilder {
     private static final VideoCredit DEFAULT_INSTANCE;
     private static volatile Parser<VideoCredit> PARSER;
     private int bitField0_;
@@ -81,7 +81,7 @@ public final class VideoCredit extends GeneratedMessageLite<VideoCredit, Builder
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<VideoCredit, Builder> implements VideoCreditOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<VideoCredit, VideoCredit.Builder> implements VideoCreditOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

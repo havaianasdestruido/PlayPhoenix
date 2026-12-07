@@ -11,7 +11,7 @@ import android.os.LocaleList;
 import android.support.v4.content.res.ResourcesCompat;
 import android.support.v4.widget.AutoSizeableTextView;
 import android.support.v4.widget.TextViewCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.text.method.PasswordTransformationMethod;
 import android.util.AttributeSet;
 import android.widget.TextView;

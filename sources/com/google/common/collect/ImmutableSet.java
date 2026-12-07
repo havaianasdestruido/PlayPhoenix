@@ -193,12 +193,6 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             return add((Builder<E>) element);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.Builder add(Object element) {
-            return add((Builder<E>) element);
-        }
-
         public Builder() {
             super(4);
         }

@@ -10,9 +10,19 @@ import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public final class Targets extends ExtendableMessageNano<Targets> {
-    private int bitField0_;
-    private byte[] signature_;
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+    public byte[] signature_;
+
     public long[] targetId;
+
+
+
+
 
     public Targets() {
         clear();

@@ -21,7 +21,7 @@ public final class CpuProfiling {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DeviceMetadata extends GeneratedMessageLite<DeviceMetadata, Builder> implements DeviceMetadataOrBuilder {
+    public static final class DeviceMetadata extends GeneratedMessageLite<DeviceMetadata, DeviceMetadata.Builder> implements DeviceMetadataOrBuilder {
         private static final DeviceMetadata DEFAULT_INSTANCE;
         private static volatile Parser<DeviceMetadata> PARSER;
         private DeviceState afterState_;
@@ -57,7 +57,7 @@ public final class CpuProfiling {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<DeviceMetadata, Builder> implements DeviceMetadataOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<DeviceMetadata, DeviceMetadata.Builder> implements DeviceMetadataOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -164,7 +164,7 @@ public final class CpuProfiling {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DeviceState extends GeneratedMessageLite<DeviceState, Builder> implements DeviceStateOrBuilder {
+    public static final class DeviceState extends GeneratedMessageLite<DeviceState, DeviceState.Builder> implements DeviceStateOrBuilder {
         private static final DeviceState DEFAULT_INSTANCE;
         private static volatile Parser<DeviceState> PARSER;
         private int bitField0_;
@@ -205,7 +205,7 @@ public final class CpuProfiling {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<DeviceState, Builder> implements DeviceStateOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<DeviceState, DeviceState.Builder> implements DeviceStateOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -279,7 +279,7 @@ public final class CpuProfiling {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CpuProfilingMetric extends GeneratedMessageLite<CpuProfilingMetric, Builder> implements CpuProfilingMetricOrBuilder {
+    public static final class CpuProfilingMetric extends GeneratedMessageLite<CpuProfilingMetric, CpuProfilingMetric.Builder> implements CpuProfilingMetricOrBuilder {
         private static final CpuProfilingMetric DEFAULT_INSTANCE;
         private static volatile Parser<CpuProfilingMetric> PARSER;
         private int bitField0_;
@@ -347,7 +347,7 @@ public final class CpuProfiling {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CpuProfilingMetric, Builder> implements CpuProfilingMetricOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CpuProfilingMetric, CpuProfilingMetric.Builder> implements CpuProfilingMetricOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class PlayPassPageHeader extends GeneratedMessageLite<PlayPassPageHeader, Builder> implements PlayPassPageHeaderOrBuilder {
+public final class PlayPassPageHeader extends GeneratedMessageLite<PlayPassPageHeader, PlayPassPageHeader.Builder> implements PlayPassPageHeaderOrBuilder {
     private static final PlayPassPageHeader DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassPageHeader> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class PlayPassPageHeader extends GeneratedMessageLite<PlayPassPageH
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassPageHeader, Builder> implements PlayPassPageHeaderOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassPageHeader, PlayPassPageHeader.Builder> implements PlayPassPageHeaderOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

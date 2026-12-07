@@ -9,11 +9,26 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class ServerCommands extends ExtendableMessageNano<ServerCommands> {
-    private int bitField0_;
-    private boolean clearCache_;
-    private String displayErrorMessage_;
-    private String logErrorStacktrace_;
-    public UserSettingDirtyData[] userSettingDirtyData;
+    public java.lang.String displayErrorMessage_;
+
+    public java.lang.String logErrorStacktrace_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.android.finsky.protos.nano.UserSettingDirtyData[] userSettingDirtyData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+    public boolean clearCache_;
+
+
+
+
+
+
+
 
     public boolean getClearCache() {
         return this.clearCache_;

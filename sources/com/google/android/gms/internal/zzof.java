@@ -186,7 +186,7 @@ public class zzof extends zzpe implements zzoe {
                             continue;
                         }
                     }
-                } catch (InterruptedException e3) {
+            } catch (Throwable th) {
                     Thread.currentThread().interrupt();
                     synchronized (this.zzrU) {
                         String str6 = this.zzVp.get(i);

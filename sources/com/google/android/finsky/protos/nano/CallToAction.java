@@ -1,22 +1,42 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class CallToAction extends ExtendableMessageNano<CallToAction> {
     private static volatile CallToAction[] _emptyArray;
-    private int bitField0_;
-    public Common.Image buttonIcon;
-    private String buttonText_;
-    private String dismissalUrl_;
-    public Link link;
-    private Integer type_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image buttonIcon;
+
+    public java.lang.String buttonText_;
+
+    public java.lang.String dismissalUrl_;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public java.lang.Integer type_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
 
     public static CallToAction[] emptyArray() {
         if (_emptyArray == null) {
@@ -26,7 +46,6 @@ public final class CallToAction extends ExtendableMessageNano<CallToAction> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public CallToAction() {
@@ -175,7 +194,7 @@ public final class CallToAction extends ExtendableMessageNano<CallToAction> {
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.buttonIcon;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.buttonIcon = image;
             } else if (readTag == 34) {

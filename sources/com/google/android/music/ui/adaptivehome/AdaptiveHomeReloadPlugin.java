@@ -1,5 +1,7 @@
 package com.google.android.music.ui.adaptivehome;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
@@ -11,7 +13,6 @@ import com.google.android.music.utils.Clock;
 import com.google.android.music.utils.async.ContextAwareRunnable;
 import com.google.common.base.Preconditions;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 

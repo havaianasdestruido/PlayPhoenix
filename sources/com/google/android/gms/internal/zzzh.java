@@ -320,7 +320,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
                 @Override // com.google.android.gms.common.api.GoogleApiClient.ConnectionCallbacks
                 public void onConnectionSuspended(int i) {
                 }
-            }).addOnConnectionFailedListener(new GoogleApiClient.OnConnectionFailedListener(this) { // from class: com.google.android.gms.internal.zzzh.3
+            }).addOnConnectionFailedListener(new GoogleApiClient.OnConnectionFailedListener() { // from class: com.google.android.gms.internal.zzzh.3
                 @Override // com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
                 public void onConnectionFailed(ConnectionResult connectionResult) {
                     zzaalVar.zzb((zzaal) new Status(8));
@@ -541,8 +541,8 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
 
     @Override // com.google.android.gms.common.api.GoogleApiClient
     public void zzb(zzaaq zzaaqVar) {
-        String str;
-        Exception exc;
+        String str = null;
+        Exception exc = null;
         this.zzaMk.lock();
         try {
             if (this.zzaNy == null) {

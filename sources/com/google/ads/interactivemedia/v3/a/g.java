@@ -20,7 +20,7 @@ public final class g {
     private boolean o;
 
     /* renamed from: a  reason: collision with root package name */
-    private com.google.ads.interactivemedia.v3.a.b.d f102a = com.google.ads.interactivemedia.v3.a.b.d.f73a;
+    private com.google.ads.interactivemedia.v3.a.b2.d f102a = com.google.ads.interactivemedia.v3.a.b2.d.f73a;
     private u b = u.DEFAULT;
     private e c = d.IDENTITY;
     private final Map<Type, h<?>> d = new HashMap();
@@ -37,15 +37,15 @@ public final class g {
 
     public g a(Type type, Object obj) {
         boolean z = obj instanceof s;
-        com.google.ads.interactivemedia.v3.a.b.a.a(z || (obj instanceof k) || (obj instanceof h) || (obj instanceof w));
+        com.google.ads.interactivemedia.v3.a.b2.a.a(z || (obj instanceof k) || (obj instanceof h) || (obj instanceof w));
         if (obj instanceof h) {
             this.d.put(type, (h) obj);
         }
         if (z || (obj instanceof k)) {
-            this.e.add(v.b(com.google.ads.interactivemedia.v3.a.c.a.a(type), obj));
+            this.e.add(v.b(com.google.ads.interactivemedia.v3.a.c2.a.a(type), obj));
         }
         if (obj instanceof w) {
-            this.e.add(com.google.ads.interactivemedia.v3.a.b.a.m.a(com.google.ads.interactivemedia.v3.a.c.a.a(type), (w) obj));
+            this.e.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.a(com.google.ads.interactivemedia.v3.a.c2.a.a(type), (w) obj));
         }
         return this;
     }
@@ -73,8 +73,8 @@ public final class g {
         } else {
             return;
         }
-        list.add(v.a(com.google.ads.interactivemedia.v3.a.c.a.b(Date.class), aVar));
-        list.add(v.a(com.google.ads.interactivemedia.v3.a.c.a.b(Timestamp.class), aVar));
-        list.add(v.a(com.google.ads.interactivemedia.v3.a.c.a.b(java.sql.Date.class), aVar));
+        list.add(v.a(com.google.ads.interactivemedia.v3.a.c2.a.b(Date.class), aVar));
+        list.add(v.a(com.google.ads.interactivemedia.v3.a.c2.a.b(Timestamp.class), aVar));
+        list.add(v.a(com.google.ads.interactivemedia.v3.a.c2.a.b(java.sql.Date.class), aVar));
     }
 }

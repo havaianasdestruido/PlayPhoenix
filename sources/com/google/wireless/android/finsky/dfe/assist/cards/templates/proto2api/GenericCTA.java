@@ -8,7 +8,7 @@ import com.google.wireless.android.finsky.dfe.assist.cards.proto2api.AssistCardI
 import com.google.wireless.android.finsky.dfe.assist.cards.proto2api.TextGroup;
 
 /* loaded from: classes2.dex */
-public final class GenericCTA extends GeneratedMessageLite<GenericCTA, Builder> implements GenericCTAOrBuilder {
+public final class GenericCTA extends GeneratedMessageLite<GenericCTA, GenericCTA.Builder> implements GenericCTAOrBuilder {
     private static final GenericCTA DEFAULT_INSTANCE;
     private static volatile Parser<GenericCTA> PARSER;
     private AssistCard assistCard_;
@@ -22,7 +22,7 @@ public final class GenericCTA extends GeneratedMessageLite<GenericCTA, Builder> 
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<GenericCTA, Builder> implements GenericCTAOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<GenericCTA, GenericCTA.Builder> implements GenericCTAOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

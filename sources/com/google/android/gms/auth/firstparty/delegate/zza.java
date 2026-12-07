@@ -1,5 +1,9 @@
 package com.google.android.gms.auth.firstparty.delegate;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.accounts.Account;
 import android.accounts.AccountAuthenticatorResponse;
 import android.os.Bundle;
@@ -73,4 +77,15 @@ public class zza implements Parcelable.Creator<ConfirmCredentialsWorkflowRequest
     public ConfirmCredentialsWorkflowRequest[] newArray(int i) {
         return new ConfirmCredentialsWorkflowRequest[i];
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class C0019zza extends ExtendableMessageNano<C0019zza> {
+        public C0019zza clear() {
+            return this;
+        }
+
+        @Override
+        public C0019zza mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

@@ -8,7 +8,7 @@ import android.net.Uri;
 import android.support.v7.content.res.AppCompatResources;
 import android.support.v7.widget.AppCompatImageView;
 import android.util.AttributeSet;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.data.Bound;
 import com.google.android.libraries.bind.data.BoundHelper;
 import com.google.android.libraries.bind.data.Data;
@@ -42,6 +42,7 @@ public class BoundImageView extends AppCompatImageView implements Bound {
 
     @Override // com.google.android.libraries.bind.data.Bound
     public void updateBoundData(Data data) {
+        boolean r3 = false;
         this.boundHelper.updateBoundData(data);
         Data.Key<Uri> key = this.bindImageUriKey;
         Drawable drawable = null;

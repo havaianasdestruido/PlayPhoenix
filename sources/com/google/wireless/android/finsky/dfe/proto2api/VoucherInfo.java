@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class VoucherInfo extends GeneratedMessageLite<VoucherInfo, Builder> implements VoucherInfoOrBuilder {
+public final class VoucherInfo extends GeneratedMessageLite<VoucherInfo, VoucherInfo.Builder> implements VoucherInfoOrBuilder {
     private static final VoucherInfo DEFAULT_INSTANCE;
     private static volatile Parser<VoucherInfo> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class VoucherInfo extends GeneratedMessageLite<VoucherInfo, Builder
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<VoucherInfo, Builder> implements VoucherInfoOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<VoucherInfo, VoucherInfo.Builder> implements VoucherInfoOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

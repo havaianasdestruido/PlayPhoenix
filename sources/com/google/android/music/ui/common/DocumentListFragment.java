@@ -1,5 +1,7 @@
 package com.google.android.music.ui.common;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.os.Bundle;
 import android.support.v7.widget.RecyclerView;
 import android.view.View;
@@ -18,7 +20,6 @@ import com.google.android.music.ui.cardlib.model.DocumentClickHandler;
 import com.google.android.music.ui.cardlib.model.DocumentMenuHandler;
 import com.google.android.music.ui.common.SegmentedRecyclerAdapter;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.ArrayList;
 import java.util.List;
 

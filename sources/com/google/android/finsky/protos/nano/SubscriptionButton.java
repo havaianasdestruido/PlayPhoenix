@@ -11,12 +11,31 @@ import java.util.Arrays;
 /* loaded from: classes.dex */
 public final class SubscriptionButton extends ExtendableMessageNano<SubscriptionButton> {
     private static volatile SubscriptionButton[] _emptyArray;
-    private int bitField0_;
-    private String contentDescription_;
-    private String disabledMessage_;
-    public Link link;
-    private byte[] serverLogsCookie_;
-    private String text_;
+
+    public java.lang.String contentDescription_;
+
+    public java.lang.String disabledMessage_;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public java.lang.String text_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+    public byte[] serverLogsCookie_;
+
+
+
+
+
 
     public static SubscriptionButton[] emptyArray() {
         if (_emptyArray == null) {
@@ -26,7 +45,6 @@ public final class SubscriptionButton extends ExtendableMessageNano<Subscription
                 }
             }
         }
-        return _emptyArray;
     }
 
     public SubscriptionButton() {

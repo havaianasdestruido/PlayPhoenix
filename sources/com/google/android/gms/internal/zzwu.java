@@ -14,11 +14,11 @@ public abstract class zzwu<R extends Result> extends zzyr.zza<R, zzwx> {
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-    public /* synthetic */ void setResult(Object obj) {
+    public void setResult(R obj) {
         super.zzb((zzwu<R>) ((Result) obj));
     }
 
     public void zzfq(int i) {
-        zzb((zzwu<R>) zzb(new Status(i)));
+        zzb((zzwu<R>) zzbS(new Status(i)));
     }
 }

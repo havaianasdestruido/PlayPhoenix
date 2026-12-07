@@ -1,5 +1,7 @@
 package com.google.android.music.sync.google.gcm;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.app.AlarmManager;
 import android.app.Notification;
@@ -28,7 +30,6 @@ import com.google.android.music.sync.google.gcm.message.DeviceGroupNotificationL
 import com.google.android.music.utils.DebugUtils;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.util.Date;
 import java.util.Random;

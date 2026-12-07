@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class Advertisement extends GeneratedMessageLite<Advertisement, Builder> implements AdvertisementOrBuilder {
+public final class Advertisement extends GeneratedMessageLite<Advertisement, Advertisement.Builder> implements AdvertisementOrBuilder {
     private static final Advertisement DEFAULT_INSTANCE;
     private static volatile Parser<Advertisement> PARSER;
 
@@ -12,7 +12,7 @@ public final class Advertisement extends GeneratedMessageLite<Advertisement, Bui
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<Advertisement, Builder> implements AdvertisementOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<Advertisement, Advertisement.Builder> implements AdvertisementOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

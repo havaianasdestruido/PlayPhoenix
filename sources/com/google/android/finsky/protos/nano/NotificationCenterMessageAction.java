@@ -7,9 +7,21 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class NotificationCenterMessageAction extends ExtendableMessageNano<NotificationCenterMessageAction> {
-    public NotificationCenterMessageActionParams actionParams;
-    private int bitField0_;
-    private String title_;
+    public com.google.android.finsky.protos.nano.NotificationCenterMessageActionParams actionParams;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
 
     public NotificationCenterMessageAction() {
         clear();

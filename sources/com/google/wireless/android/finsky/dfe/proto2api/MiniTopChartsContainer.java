@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MiniTopChartsContainer extends GeneratedMessageLite<MiniTopChartsContainer, Builder> implements MiniTopChartsContainerOrBuilder {
+public final class MiniTopChartsContainer extends GeneratedMessageLite<MiniTopChartsContainer, MiniTopChartsContainer.Builder> implements MiniTopChartsContainerOrBuilder {
     private static final MiniTopChartsContainer DEFAULT_INSTANCE;
     private static volatile Parser<MiniTopChartsContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class MiniTopChartsContainer extends GeneratedMessageLite<MiniTopCh
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MiniTopChartsContainer, Builder> implements MiniTopChartsContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MiniTopChartsContainer, MiniTopChartsContainer.Builder> implements MiniTopChartsContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

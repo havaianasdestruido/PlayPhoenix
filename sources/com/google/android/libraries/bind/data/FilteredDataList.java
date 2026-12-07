@@ -10,10 +10,10 @@ import java.util.List;
 public class FilteredDataList extends DataList {
     private static final Logd LOGD = Logd.get(FilteredDataList.class);
     private int currentSourceDataVersion;
-    private final int[] equalityFields;
-    protected final Filter filter;
-    private final DataObserver refreshObserver;
-    protected final DataList sourceList;
+    private int[] equalityFields = null;
+    protected Filter filter = null;
+    private DataObserver refreshObserver = null;
+    protected DataList sourceList = null;
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.android.libraries.bind.data.DataList

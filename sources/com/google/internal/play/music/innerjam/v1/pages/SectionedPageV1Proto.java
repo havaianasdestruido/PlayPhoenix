@@ -16,7 +16,7 @@ public final class SectionedPageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SectionedPage extends GeneratedMessageLite<SectionedPage, Builder> implements SectionedPageOrBuilder {
+    public static final class SectionedPage extends GeneratedMessageLite<SectionedPage, SectionedPage.Builder> implements SectionedPageOrBuilder {
         private static final SectionedPage DEFAULT_INSTANCE;
         private static volatile Parser<SectionedPage> PARSER;
         private Internal.ProtobufList<SectionedPageModuleV1Proto.SectionedPageModule> modules_ = emptyProtobufList();
@@ -41,7 +41,7 @@ public final class SectionedPageV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<SectionedPage, Builder> implements SectionedPageOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<SectionedPage, SectionedPage.Builder> implements SectionedPageOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

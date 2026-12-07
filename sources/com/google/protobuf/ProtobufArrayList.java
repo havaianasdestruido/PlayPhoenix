@@ -55,7 +55,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public void add(int index, E element) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         if (index < 0 || index > (i = this.size)) {
             throw new IndexOutOfBoundsException(makeOutOfBoundsExceptionMessage(index));
@@ -82,7 +82,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public E remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         E[] eArr = this.array;

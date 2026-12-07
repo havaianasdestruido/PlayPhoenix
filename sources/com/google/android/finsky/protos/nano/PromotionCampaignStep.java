@@ -1,24 +1,46 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignStep;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignStep;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PromotionCampaignStep extends ExtendableMessageNano<PromotionCampaignStep> {
     private static volatile PromotionCampaignStep[] _emptyArray;
-    private int bitField0_;
-    public PromotionCampaignStepButton button;
-    private Integer completionStage_;
-    private String contentHtml_;
-    public Common.Image image;
-    private String subtitle_;
-    private String title_;
+
+    public com.google.android.finsky.protos.nano.PromotionCampaignStepButton button;
+
+    public java.lang.Integer completionStage_;
+
+    public java.lang.String contentHtml_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image image;
+
+    public java.lang.String subtitle_;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
 
     public static PromotionCampaignStep[] emptyArray() {
         if (_emptyArray == null) {
@@ -28,7 +50,6 @@ public final class PromotionCampaignStep extends ExtendableMessageNano<Promotion
                 }
             }
         }
-        return _emptyArray;
     }
 
     public PromotionCampaignStep() {
@@ -176,7 +197,7 @@ public final class PromotionCampaignStep extends ExtendableMessageNano<Promotion
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.image;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.image = image;
             } else if (readTag == 50) {

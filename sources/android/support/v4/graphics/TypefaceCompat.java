@@ -67,7 +67,11 @@ public class TypefaceCompat {
     }
 
     public static Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) {
-        Typeface createFromResourcesFontFile = sTypefaceCompatImpl.createFromResourcesFontFile(context, resources, i, str, i2);
+        Typeface createFromResourcesFontFile = null;
+        try {
+            createFromResourcesFontFile = sTypefaceCompatImpl.createFromResourcesFontFile(context, resources, i, str, i2);
+        } catch (IOException e2) {
+        }
         if (createFromResourcesFontFile != null) {
             sTypefaceCache.put(createResourceUid(resources, i, i2), createFromResourcesFontFile);
         }

@@ -1,5 +1,7 @@
 package com.google.android.music.playback2.players;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.text.TextUtils;
 import com.google.android.music.cast.CastUtilsV2;
@@ -8,7 +10,6 @@ import com.google.android.music.mix.WoodstockManager;
 import com.google.android.music.playback.PlaybackJustification;
 import com.google.android.music.playback2.PlayQueueItem;
 import com.google.android.music.playback2.remote.RemotePlaybackClient2;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.PrintWriter;
 
 /* loaded from: classes2.dex */

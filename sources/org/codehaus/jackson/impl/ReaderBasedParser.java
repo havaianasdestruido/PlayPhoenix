@@ -525,28 +525,9 @@ public final class ReaderBasedParser extends JsonParserBase {
         	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
         	at jadx.core.dex.visitors.InitCodeVariables.visit(InitCodeVariables.java:29)
         */
-    protected final org.codehaus.jackson.JsonToken parseNumberText(
-    /*  JADX ERROR: JadxRuntimeException in pass: InitCodeVariables
-        jadx.core.utils.exceptions.JadxRuntimeException: Several immutable types in one variable: [int, char], vars: [r13v0 ??, r13v1 ??, r13v23 ??]
-        	at jadx.core.dex.visitors.InitCodeVariables.setCodeVarType(InitCodeVariables.java:107)
-        	at jadx.core.dex.visitors.InitCodeVariables.setCodeVar(InitCodeVariables.java:83)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVar(InitCodeVariables.java:74)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVar(InitCodeVariables.java:57)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
-        */
-    /*  JADX ERROR: Method generation error
-        jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r13v0 ??
-        	at jadx.core.dex.instructions.args.SSAVar.getCodeVar(SSAVar.java:227)
-        	at jadx.core.codegen.MethodGen.addMethodArguments(MethodGen.java:222)
-        	at jadx.core.codegen.MethodGen.addDefinition(MethodGen.java:167)
-        	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:372)
-        	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:306)
-        	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:272)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
-        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-        	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-        */
+    protected final org.codehaus.jackson.JsonToken parseNumberText(int i) throws IOException, JsonParseException {
+        throw new UnsupportedOperationException("PHASE01_PLACEHOLDER: org.codehaus.jackson.impl.ReaderBasedParser.parseNumberText body was not decompiled (JADX InitCodeVariables failure); reconstruct from classes2.dex in Phase 02");
+    }
 
     private final JsonToken parseNumberText2(boolean z) throws IOException, JsonParseException {
         int i;
@@ -735,28 +716,9 @@ public final class ReaderBasedParser extends JsonParserBase {
         	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
         	at jadx.core.dex.visitors.InitCodeVariables.visit(InitCodeVariables.java:29)
         */
-    protected org.codehaus.jackson.JsonToken _handleInvalidNumberStart(
-    /*  JADX ERROR: JadxRuntimeException in pass: InitCodeVariables
-        jadx.core.utils.exceptions.JadxRuntimeException: Several immutable types in one variable: [int, char], vars: [r9v0 ??, r9v1 ??, r9v5 ??]
-        	at jadx.core.dex.visitors.InitCodeVariables.setCodeVarType(InitCodeVariables.java:107)
-        	at jadx.core.dex.visitors.InitCodeVariables.setCodeVar(InitCodeVariables.java:83)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVar(InitCodeVariables.java:74)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVar(InitCodeVariables.java:57)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
-        */
-    /*  JADX ERROR: Method generation error
-        jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r9v0 ??
-        	at jadx.core.dex.instructions.args.SSAVar.getCodeVar(SSAVar.java:227)
-        	at jadx.core.codegen.MethodGen.addMethodArguments(MethodGen.java:222)
-        	at jadx.core.codegen.MethodGen.addDefinition(MethodGen.java:167)
-        	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:372)
-        	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:306)
-        	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:272)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
-        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-        	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-        */
+    protected org.codehaus.jackson.JsonToken _handleInvalidNumberStart(int i, boolean z) throws IOException, JsonParseException {
+        throw new UnsupportedOperationException("PHASE01_PLACEHOLDER: org.codehaus.jackson.impl.ReaderBasedParser._handleInvalidNumberStart body was not decompiled (JADX InitCodeVariables failure); reconstruct from classes2.dex in Phase 02");
+    }
 
     protected final String _parseFieldName(int i) throws IOException, JsonParseException {
         if (i != 34) {

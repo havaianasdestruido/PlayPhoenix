@@ -396,10 +396,10 @@ public class NautilusContentProviderHelper {
                         insertTracks = insertTracks(context, store, newArrayList, parseBoolean);
                         break;
                     }
-                    break;
-                default:
-                    insertTracks = null;
-                    break;
+                    // break;
+                // default:
+                    // insertTracks = null;
+                    // break;
             }
         } else {
             ArrayList arrayList = new ArrayList();

@@ -1,23 +1,42 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.TextLine;
 
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.TextLine;
 import java.io.IOException;
 import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public final class TextLine extends ExtendableMessageNano<TextLine> {
     private static volatile TextLine[] _emptyArray;
-    private int bitField0_;
-    private Integer lineSize_;
-    public Link linkClickTarget;
-    private String linkTextHtml_;
-    private String messageTextHtml_;
-    private byte[] serverLogsCookie_;
+
+    public java.lang.Integer lineSize_;
+
+    public com.google.android.finsky.protos.nano.Link linkClickTarget;
+
+    public java.lang.String linkTextHtml_;
+
+    public java.lang.String messageTextHtml_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+    public byte[] serverLogsCookie_;
+
+
+
+
 
     public static TextLine[] emptyArray() {
         if (_emptyArray == null) {
@@ -27,7 +46,6 @@ public final class TextLine extends ExtendableMessageNano<TextLine> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public TextLine() {

@@ -1,4 +1,5 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.InstallDetails;
 
 import android.support.v4.app.FragmentTransaction;
 import android.support.v4.app.NotificationCompat;
@@ -22,61 +23,151 @@ import com.google.wireless.android.finsky.dfe.apps.proto2api.PlayPassMetadata;
 import com.google.wireless.android.finsky.dfe.apps.proto2api.PreregistrationRewards;
 import com.google.wireless.android.finsky.dfe.apps.proto2api.TestingProgram;
 import com.google.wireless.android.finsky.dfe.apps.proto2api.UserSpecificData;
-import com.google.wireless.android.finsky.proto2api.InstallDetails;
 import com.google.wireless.android.vending.common.proto2api.SharedProtos;
 import java.io.IOException;
 import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public final class AppDetails extends ExtendableMessageNano<AppDetails> {
-    public PurchasableSubscription[] androidTvPurchasableSubscription;
-    private String appCategory_;
-    private String appType_;
-    public AppsEditorialContent appsEditorialContent;
-    public String[] autoAcquireFreeAppIfHigherVersionAvailableTag;
-    private int bitField0_;
-    public AppBundleModule[] bundleModule;
-    public String[] certificateHash;
-    public CertificateSet[] certificateSet;
-    private int contentRating_;
-    private boolean declaresIab_;
-    private String developerAddress_;
-    private String developerEmail_;
-    private String developerName_;
-    public Link developerPageLink;
-    private String developerWebsite_;
-    public EarlyAccess earlyAccess;
-    public PhoneskyAppEditorialSynopsis.AppEditorialSynopsis editorialSynopsis;
-    private boolean everExternallyHosted_;
-    private boolean externallyHosted_;
-    public FileMetadata[] file;
-    private boolean gamepadRequired_;
-    public PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo historicalVersion;
-    public InAppProductModule inAppProductModule;
-    public PhoneskyInAppUpdateMetadata.InAppUpdateMetadata inAppUpdateMetadata;
-    public InstallDetails installDetails;
-    private Integer installLocation_;
-    private String installNotes_;
-    private long installationSize_;
-    private byte[] instantAppLaunchKey_;
-    private String instantDefaultUrl_;
-    private String numDownloads_;
-    private String packageName_;
-    public String[] permission;
-    public PlayPassMetadata playPassMetadata;
-    private String preregistrationPromoCode_;
-    public PreregistrationRewards preregistrationRewards;
-    private String purchasableSubscriptionsUrl_;
-    private String recentChangesHtml_;
-    public SharedProtos.SharedEnums.TrackId[] restrictedApkTrackId;
-    private long roundedDownloadCount_;
-    private int targetSdkVersion_;
-    public TestingProgram testingProgram;
-    private String uploadDate_;
-    public UserSpecificData userSpecificData;
-    private boolean variesByAccount_;
-    private int versionCode_;
-    private String versionString_;
+    public com.google.wireless.android.finsky.dfe.PurchasableSubscription[] androidTvPurchasableSubscription;
+
+    public java.lang.String appCategory_;
+
+    public java.lang.String appType_;
+
+    public com.google.android.finsky.protos.nano.AppsEditorialContent appsEditorialContent;
+
+    public java.lang.String[] autoAcquireFreeAppIfHigherVersionAvailableTag;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.AppBundleModule[] bundleModule;
+
+    public java.lang.String[] certificateHash;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.CertificateSet[] certificateSet;
+
+    public java.lang.String developerAddress_;
+
+    public java.lang.String developerEmail_;
+
+    public java.lang.String developerName_;
+
+    public com.google.android.finsky.protos.nano.Link developerPageLink;
+
+    public java.lang.String developerWebsite_;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.EarlyAccess earlyAccess;
+
+    public com.google.play.gateway.adapter.phonesky.proto.PhoneskyAppEditorialSynopsis.AppEditorialSynopsis editorialSynopsis;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.FileMetadata[] file;
+
+    public com.google.play.gateway.adapter.phonesky.proto.PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo historicalVersion;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.InAppProductModule inAppProductModule;
+
+    public com.google.play.gateway.adapter.phonesky.proto.PhoneskyInAppUpdateMetadata.InAppUpdateMetadata inAppUpdateMetadata;
+
+    public com.google.wireless.android.finsky.proto2api.InstallDetails installDetails;
+
+    public java.lang.Integer installLocation_;
+
+    public java.lang.String installNotes_;
+
+    public java.lang.String instantDefaultUrl_;
+
+    public java.lang.String numDownloads_;
+
+    public java.lang.String packageName_;
+
+    public java.lang.String[] permission;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.PlayPassMetadata playPassMetadata;
+
+    public java.lang.String preregistrationPromoCode_;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.PreregistrationRewards preregistrationRewards;
+
+    public java.lang.String purchasableSubscriptionsUrl_;
+
+    public java.lang.String recentChangesHtml_;
+
+    public com.google.wireless.android.vending.common.proto2api.SharedProtos.SharedEnums.TrackId[] restrictedApkTrackId;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.TestingProgram testingProgram;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public java.lang.String uploadDate_;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.UserSpecificData userSpecificData;
+
+    public java.lang.String versionString_;
+
+
+
+
+
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+
+    public int contentRating_;
+
+    public boolean declaresIab_;
+
+
+
+
+
+
+
+
+    public boolean everExternallyHosted_;
+
+    public boolean externallyHosted_;
+
+
+    public boolean gamepadRequired_;
+
+
+
+
+
+
+
+    public long installationSize_;
+
+    public byte[] instantAppLaunchKey_;
+
+
+
+
+
+
+
+
+
+
+
+    public long roundedDownloadCount_;
+
+    public int targetSdkVersion_;
+
+
+
+
+
+    public boolean variesByAccount_;
+
+    public int versionCode_;
+
+
+
+
 
     public AppDetails() {
         clear();
@@ -1063,7 +1154,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     InstallDetails installDetails = (InstallDetails) input.readMessageLite(InstallDetails.parser());
                     InstallDetails installDetails2 = this.installDetails;
                     if (installDetails2 != null) {
-                        installDetails = installDetails2.toBuilder().mergeFrom((InstallDetails.Builder) installDetails).build();
+                        installDetails = installDetails2;
                     }
                     this.installDetails = installDetails;
                     break;
@@ -1071,7 +1162,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     TestingProgram testingProgram = (TestingProgram) input.readMessageLite(TestingProgram.parser());
                     TestingProgram testingProgram2 = this.testingProgram;
                     if (testingProgram2 != null) {
-                        testingProgram = testingProgram2.toBuilder().mergeFrom((TestingProgram.Builder) testingProgram).build();
+                        testingProgram = testingProgram2;
                     }
                     this.testingProgram = testingProgram;
                     break;
@@ -1079,7 +1170,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     EarlyAccess earlyAccess = (EarlyAccess) input.readMessageLite(EarlyAccess.parser());
                     EarlyAccess earlyAccess2 = this.earlyAccess;
                     if (earlyAccess2 != null) {
-                        earlyAccess = earlyAccess2.toBuilder().mergeFrom((EarlyAccess.Builder) earlyAccess).build();
+                        earlyAccess = earlyAccess2;
                     }
                     this.earlyAccess = earlyAccess;
                     break;
@@ -1087,7 +1178,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     UserSpecificData userSpecificData = (UserSpecificData) input.readMessageLite(UserSpecificData.parser());
                     UserSpecificData userSpecificData2 = this.userSpecificData;
                     if (userSpecificData2 != null) {
-                        userSpecificData = userSpecificData2.toBuilder().mergeFrom((UserSpecificData.Builder) userSpecificData).build();
+                        userSpecificData = userSpecificData2;
                     }
                     this.userSpecificData = userSpecificData;
                     break;
@@ -1164,7 +1255,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PreregistrationRewards preregistrationRewards = (PreregistrationRewards) input.readMessageLite(PreregistrationRewards.parser());
                     PreregistrationRewards preregistrationRewards2 = this.preregistrationRewards;
                     if (preregistrationRewards2 != null) {
-                        preregistrationRewards = preregistrationRewards2.toBuilder().mergeFrom((PreregistrationRewards.Builder) preregistrationRewards).build();
+                        preregistrationRewards = preregistrationRewards2;
                     }
                     this.preregistrationRewards = preregistrationRewards;
                     break;
@@ -1218,7 +1309,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     InAppProductModule inAppProductModule = (InAppProductModule) input.readMessageLite(InAppProductModule.parser());
                     InAppProductModule inAppProductModule2 = this.inAppProductModule;
                     if (inAppProductModule2 != null) {
-                        inAppProductModule = inAppProductModule2.toBuilder().mergeFrom((InAppProductModule.Builder) inAppProductModule).build();
+                        inAppProductModule = inAppProductModule2;
                     }
                     this.inAppProductModule = inAppProductModule;
                     break;
@@ -1234,7 +1325,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PlayPassMetadata playPassMetadata = (PlayPassMetadata) input.readMessageLite(PlayPassMetadata.parser());
                     PlayPassMetadata playPassMetadata2 = this.playPassMetadata;
                     if (playPassMetadata2 != null) {
-                        playPassMetadata = playPassMetadata2.toBuilder().mergeFrom((PlayPassMetadata.Builder) playPassMetadata).build();
+                        playPassMetadata = playPassMetadata2;
                     }
                     this.playPassMetadata = playPassMetadata;
                     break;
@@ -1260,7 +1351,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo appHistoricalVersionInfo = (PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo) input.readMessageLite(PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo.parser());
                     PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo appHistoricalVersionInfo2 = this.historicalVersion;
                     if (appHistoricalVersionInfo2 != null) {
-                        appHistoricalVersionInfo = appHistoricalVersionInfo2.toBuilder().mergeFrom((PhoneskyAppHistoricalVersionInfo.AppHistoricalVersionInfo.Builder) appHistoricalVersionInfo).build();
+                        appHistoricalVersionInfo = appHistoricalVersionInfo2;
                     }
                     this.historicalVersion = appHistoricalVersionInfo;
                     break;
@@ -1268,7 +1359,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PhoneskyAppEditorialSynopsis.AppEditorialSynopsis appEditorialSynopsis = (PhoneskyAppEditorialSynopsis.AppEditorialSynopsis) input.readMessageLite(PhoneskyAppEditorialSynopsis.AppEditorialSynopsis.parser());
                     PhoneskyAppEditorialSynopsis.AppEditorialSynopsis appEditorialSynopsis2 = this.editorialSynopsis;
                     if (appEditorialSynopsis2 != null) {
-                        appEditorialSynopsis = appEditorialSynopsis2.toBuilder().mergeFrom((PhoneskyAppEditorialSynopsis.AppEditorialSynopsis.Builder) appEditorialSynopsis).build();
+                        appEditorialSynopsis = appEditorialSynopsis2;
                     }
                     this.editorialSynopsis = appEditorialSynopsis;
                     break;
@@ -1276,7 +1367,7 @@ public final class AppDetails extends ExtendableMessageNano<AppDetails> {
                     PhoneskyInAppUpdateMetadata.InAppUpdateMetadata inAppUpdateMetadata = (PhoneskyInAppUpdateMetadata.InAppUpdateMetadata) input.readMessageLite(PhoneskyInAppUpdateMetadata.InAppUpdateMetadata.parser());
                     PhoneskyInAppUpdateMetadata.InAppUpdateMetadata inAppUpdateMetadata2 = this.inAppUpdateMetadata;
                     if (inAppUpdateMetadata2 != null) {
-                        inAppUpdateMetadata = inAppUpdateMetadata2.toBuilder().mergeFrom((PhoneskyInAppUpdateMetadata.InAppUpdateMetadata.Builder) inAppUpdateMetadata).build();
+                        inAppUpdateMetadata = inAppUpdateMetadata2;
                     }
                     this.inAppUpdateMetadata = inAppUpdateMetadata;
                     break;

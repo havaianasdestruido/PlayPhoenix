@@ -1,5 +1,9 @@
 package com.google.ads.interactivemedia.v3.impl;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import com.google.ads.interactivemedia.v3.api.AdError;
 import com.google.ads.interactivemedia.v3.api.AdErrorEvent;
 
@@ -32,4 +36,15 @@ public class c implements AdErrorEvent {
     public Object getUserRequestContext() {
         return this.b;
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class a extends ExtendableMessageNano<a> {
+        public a clear() {
+            return this;
+        }
+
+        @Override
+        public a mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

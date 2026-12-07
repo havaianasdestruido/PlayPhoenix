@@ -97,12 +97,13 @@ public class MusicAuthInfo implements AuthInfo {
     }
 
     public String getAuthTokenForGcm(Account account) {
+        IOException e = null;
         Preconditions.checkNotNull(account, "Account must not be null");
         try {
             return GoogleAuthUtil.getTokenWithNotification(this.mContext, account.name, "oauth2:https://www.googleapis.com/auth/gcm", (Bundle) null);
-        } catch (UserRecoverableNotifiedException e) {
-            e = e;
-            String valueOf = String.valueOf(e);
+        } catch (UserRecoverableNotifiedException e_caught) {
+            e_caught = e_caught;
+            String valueOf = String.valueOf(e_caught);
             StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 36);
             sb.append("exception while getting auth token: ");
             sb.append(valueOf);
@@ -116,8 +117,7 @@ public class MusicAuthInfo implements AuthInfo {
             Log.e("MusicAuthInfo", sb2.toString());
             return null;
         } catch (IOException e3) {
-            e = e3;
-            String valueOf3 = String.valueOf(e);
+            String valueOf3 = String.valueOf(e3);
             StringBuilder sb3 = new StringBuilder(String.valueOf(valueOf3).length() + 36);
             sb3.append("exception while getting auth token: ");
             sb3.append(valueOf3);

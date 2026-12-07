@@ -6,7 +6,7 @@ import com.google.wireless.android.finsky.dfe.billing.DialogIconTextCombinationC
 import com.google.wireless.android.finsky.dfe.billing.DialogViewProperties;
 
 /* loaded from: classes2.dex */
-public final class ModuloContentComponent extends GeneratedMessageLite<ModuloContentComponent, Builder> implements ModuloContentComponentOrBuilder {
+public final class ModuloContentComponent extends GeneratedMessageLite<ModuloContentComponent, ModuloContentComponent.Builder> implements ModuloContentComponentOrBuilder {
     private static final ModuloContentComponent DEFAULT_INSTANCE;
     private static volatile Parser<ModuloContentComponent> PARSER;
     private int bitField0_;
@@ -21,7 +21,7 @@ public final class ModuloContentComponent extends GeneratedMessageLite<ModuloCon
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ModuloContentComponent, Builder> implements ModuloContentComponentOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ModuloContentComponent, ModuloContentComponent.Builder> implements ModuloContentComponentOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

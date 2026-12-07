@@ -4,7 +4,7 @@ import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Color;
-import android.support.compat.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.util.StateSet;

@@ -433,7 +433,6 @@ public class ActivityEventsUtils {
                 IOUtils.safeClose(columnIndexableCursor);
                 return false;
             } catch (Throwable th2) {
-                th = th2;
                 columnIndexableCursor = null;
             }
         }
@@ -775,9 +774,9 @@ public class ActivityEventsUtils {
             store.endRead(beginRead);
             return null;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     private static void removeFile(Context context, ContentIdentifier trackId) {

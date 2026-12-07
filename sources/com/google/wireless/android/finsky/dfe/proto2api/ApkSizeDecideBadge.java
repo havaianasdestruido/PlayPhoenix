@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ApkSizeDecideBadge extends GeneratedMessageLite<ApkSizeDecideBadge, Builder> implements ApkSizeDecideBadgeOrBuilder {
+public final class ApkSizeDecideBadge extends GeneratedMessageLite<ApkSizeDecideBadge, ApkSizeDecideBadge.Builder> implements ApkSizeDecideBadgeOrBuilder {
     private static final ApkSizeDecideBadge DEFAULT_INSTANCE;
     private static volatile Parser<ApkSizeDecideBadge> PARSER;
 
@@ -12,7 +12,7 @@ public final class ApkSizeDecideBadge extends GeneratedMessageLite<ApkSizeDecide
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ApkSizeDecideBadge, Builder> implements ApkSizeDecideBadgeOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ApkSizeDecideBadge, ApkSizeDecideBadge.Builder> implements ApkSizeDecideBadgeOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -1,7 +1,7 @@
 package android.support.v4.view;
 
 import android.os.Build;
-import android.support.compat.R;
+import com.google.android.music.R;
 import android.view.ViewGroup;
 
 /* loaded from: classes.dex */

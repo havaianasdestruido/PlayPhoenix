@@ -9,8 +9,7 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.support.v4.graphics.drawable.DrawableCompat;
-import android.support.v7.appcompat.R;
-
+import com.google.android.music.R;
 /* loaded from: classes.dex */
 public class DrawerArrowDrawable extends Drawable {
     private static final float ARROW_HEAD_ANGLE = (float) Math.toRadians(45.0d);
@@ -85,7 +84,7 @@ public class DrawerArrowDrawable extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        float f;
+        float f = 0.0f;
         Rect bounds = getBounds();
         int i = this.mDirection;
         boolean z = false;

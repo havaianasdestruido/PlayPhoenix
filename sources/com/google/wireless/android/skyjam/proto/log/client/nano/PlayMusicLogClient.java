@@ -7,7 +7,7 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
 import java.io.IOException;
 
 /* loaded from: classes2.dex */
@@ -15,14 +15,34 @@ public abstract class PlayMusicLogClient {
 
     /* loaded from: classes2.dex */
     public static abstract class PlaylogMusicClientExtension extends ExtendableMessageNano<PlaylogMusicClientExtension> {
+        public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension DEFAULT_INSTANCE;
+
+        public com.google.protobuf.Parser PARSER;
+
+
+
+
+
 
         /* loaded from: classes2.dex */
         public static final class Container extends ExtendableMessageNano<Container> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId containerId;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType containerType;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId containerId;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType containerType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container.LibraryView libraryView;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container.PlaylistType playlistType;
+
+            public int cachedSize;
+
+
+
+
+
+
+
             public Boolean isWoodstock = null;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.Container.LibraryView libraryView;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.Container.PlaylistType playlistType;
 
             public Container() {
                 this.cachedSize = -1;
@@ -171,16 +191,144 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum ContainerType {
+                ALBUM(0),
+                ARTIST(1),
+                BROWSE_CATEGORY(2),
+                CURATED_RADIO(3),
+                EPHEMERAL_INSTANT_MIX(4),
+                GENRE(5),
+                MY_LIBRARY(6),
+                PLAYLIST(7),
+                PODCAST_EPISODE(8),
+                PODCAST_PODLIST(9),
+                PODCAST_SERIES(10),
+                RADIO(11),
+                SEARCH_TRACKS(12),
+                SITUATION(13),
+                SUB_SITUATION(14),
+                TOP_ALL_ACCESS_TRACKS(15),
+                TRACK(16),
+                UNKNOWN_CONTAINER_TYPE(17),
+                VIDEO(18);
+                private final int value;
+
+                ContainerType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static ContainerType forNumber(int number) {
+                    for (ContainerType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum PlaylistType {
+                CACHED_MUSIC_PLAYLIST(0),
+                FOLLOWED_PLAYLIST(1),
+                RECENTLY_ADDED_PLAYLIST(2),
+                SHARED_WITH_ME_PLAYLIST(3),
+                SOUND_SEARCH_PLAYLIST(4),
+                STORE_PLAYLIST(5),
+                THUMBS_UP_PLAYLIST(6),
+                UNKNOWN_PLAYLIST_TYPE(7),
+                USER_CREATED_PLAYLIST(8);
+                private final int value;
+
+                PlaylistType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static PlaylistType forNumber(int number) {
+                    for (PlaylistType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum LibraryView {
+                ALBUM_VIEW(0),
+                ALL_SONGS(1),
+                ARTIST_VIEW(2),
+                GENRE_VIEW(3),
+                SONGS_SUBSCRIPTION(4),
+                SONGS_UPLOADED_PURCHASED(5),
+                UNKNOWN_LIBRARY_VIEW(6);
+                private final int value;
+
+                LibraryView(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static LibraryView forNumber(int number) {
+                    for (LibraryView e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class Card extends ExtendableMessageNano<Card> {
-            private static volatile Card[] _emptyArray;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection collection;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.DetailPageInfo parentDetailPage;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.Reason reason;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.Section section;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.Card.Size size;
+            private static volatile com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card[] _emptyArray;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection collection;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DetailPageInfo parentDetailPage;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Reason reason;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Section section;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card.Size size;
+
+
+
+            public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
             public Container container = null;
             public Integer position = null;
             public String distilledContextToken = null;
@@ -418,17 +566,108 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class CardsCollectionOrBuilder extends ExtendableMessageNano<CardsCollectionOrBuilder> {
+                public CardsCollectionOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public CardsCollectionOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum Size {
+                LARGE(0),
+                MEDIUM(1),
+                SMALL(2),
+                UNKNOWN_CARD_SIZE(3);
+                private final int value;
+
+                Size(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static Size forNumber(int number) {
+                    for (Size e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class CardsCollection extends ExtendableMessageNano<CardsCollection> {
+                public CardsCollection clear() {
+                    return this;
+                }
+                @Override
+                public CardsCollection mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class PlayerEventInfo extends ExtendableMessageNano<PlayerEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.Controller controller;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.LoadingInfo loadingInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlaybackErrorInfo playbackErrorInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType playerEventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SeekInfo seekInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo trackSideloadedInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Controller controller;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.LoadingInfo loadingInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlaybackErrorInfo playbackErrorInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType playerEventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SeekInfo seekInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo trackSideloadedInfo;
+
+
+
+            public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             public String trackMetajamId = null;
             public String trackLockerId = null;
             public Boolean isRemote = null;
@@ -442,8 +681,20 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class PlayInfo extends ExtendableMessageNano<PlayInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayInfo.PlaybackReason playbackReason;
-                public PlayMusicLogClient.PlaylogMusicClientExtension.Storage storage;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayInfo.PlaybackReason playbackReason;
+
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Storage storage;
+
+                public int cachedSize;
+
+
+
+
+
+
+
+
+
                 public Boolean explicitPlay = null;
                 public Container container = null;
                 public Integer trackLengthPlayedSec = null;
@@ -578,10 +829,57 @@ public abstract class PlayMusicLogClient {
                         }
                     }
                 }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum PlaybackReason {
+                    AUDIO_AD(0),
+                    AUTOPLAY(1),
+                    AUTO_NEXT(2),
+                    AUTO_SKIP_ERROR(3),
+                    FIRST_IN_CONTAINER(4),
+                    UNKNOWN(5),
+                    USER_EXPLICIT(6),
+                    USER_NEXT(7);
+                    private final int value;
+
+                    PlaybackReason(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static PlaybackReason forNumber(int number) {
+                        for (PlaybackReason e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
             }
 
             /* loaded from: classes2.dex */
             public static final class StopInfo extends ExtendableMessageNano<StopInfo> {
+                public int cachedSize;
+
+
+
+
+
+
+
                 public Boolean explicitStop = null;
                 public Integer timePlayedSinceStartMillis = null;
                 public Container container = null;
@@ -675,6 +973,12 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class SkipForwardInfo extends ExtendableMessageNano<SkipForwardInfo> {
+                public int cachedSize;
+
+
+
+
+
                 public Integer playbackPositionMillis = null;
                 public Integer timePlayedSinceStartMillis = null;
                 public Container container = null;
@@ -746,8 +1050,14 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class RatingInfo extends ExtendableMessageNano<RatingInfo> {
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.RatingInfo.Rating rating;
+
+                public int cachedSize;
+
+
+
+
                 public Container container = null;
-                public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.RatingInfo.Rating rating;
 
                 public RatingInfo() {
                     this.cachedSize = -1;
@@ -807,6 +1117,43 @@ public abstract class PlayMusicLogClient {
                             }
                             input.readMessage(this.container);
                         }
+                    }
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum Rating {
+                    FIVE_STARS(0),
+                    FOUR_STARS(1),
+                    ONE_STAR(2),
+                    THREE_STARS(3),
+                    TWO_STARS(4),
+                    UNKNOWN(5);
+                    private final int value;
+
+                    Rating(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static Rating forNumber(int number) {
+                        for (Rating e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
                     }
                 }
             }
@@ -1126,12 +1473,264 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SideloadedTrackInfo extends ExtendableMessageNano<SideloadedTrackInfo> {
+                public SideloadedTrackInfo clear() {
+                    return this;
+                }
+
+                @Override
+                public SideloadedTrackInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum MetajamMatchStatus {
+                    UNSYNCED(0);
+                    private final int value;
+
+                    MetajamMatchStatus(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static MetajamMatchStatus forNumber(int number) {
+                        for (MetajamMatchStatus e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class MetajamMatchStatusVerifier extends ExtendableMessageNano<MetajamMatchStatusVerifier> {
+                        public MetajamMatchStatusVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public MetajamMatchStatusVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class SideloadedMetadataOrBuilder extends ExtendableMessageNano<SideloadedMetadataOrBuilder> {
+                    public SideloadedMetadataOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public SideloadedMetadataOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class SideloadedMetadata extends ExtendableMessageNano<SideloadedMetadata> {
+                    public SideloadedMetadata clear() {
+                        return this;
+                    }
+                    @Override
+                    public SideloadedMetadata mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class LoadingInfoOrBuilder extends ExtendableMessageNano<LoadingInfoOrBuilder> {
+                public LoadingInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public LoadingInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PlayInfoOrBuilder extends ExtendableMessageNano<PlayInfoOrBuilder> {
+                public PlayInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public PlayInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PlaybackErrorInfoOrBuilder extends ExtendableMessageNano<PlaybackErrorInfoOrBuilder> {
+                public PlaybackErrorInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public PlaybackErrorInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum PlayerEventType {
+                ERROR(0),
+                LOADING(1),
+                PLAY(2),
+                RATING(3),
+                SEEK(4),
+                SKIP_FORWARD(5),
+                STOP(6),
+                UNKNOWN_PLAYER_EVENT_TYPE(7);
+                private final int value;
+
+                PlayerEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static PlayerEventType forNumber(int number) {
+                    for (PlayerEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class RatingInfoOrBuilder extends ExtendableMessageNano<RatingInfoOrBuilder> {
+                public RatingInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public RatingInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SeekInfoOrBuilder extends ExtendableMessageNano<SeekInfoOrBuilder> {
+                public SeekInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public SeekInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SideloadedTrackInfoOrBuilder extends ExtendableMessageNano<SideloadedTrackInfoOrBuilder> {
+                public SideloadedTrackInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public SideloadedTrackInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class LoadingInfo extends ExtendableMessageNano<LoadingInfo> {
+                public LoadingInfo clear() {
+                    return this;
+                }
+                @Override
+                public LoadingInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PlaybackErrorInfo extends ExtendableMessageNano<PlaybackErrorInfo> {
+                public PlaybackErrorInfo clear() {
+                    return this;
+                }
+                @Override
+                public PlaybackErrorInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SeekInfo extends ExtendableMessageNano<SeekInfo> {
+                public SeekInfo clear() {
+                    return this;
+                }
+                @Override
+                public SeekInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class QueueEventInfo extends ExtendableMessageNano<QueueEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.QueueEventType queueEventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationGetFeedMaxInfo stationGetFeedMaxInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.QueueEventType queueEventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationGetFeedMaxInfo stationGetFeedMaxInfo;
+
+            public int cachedSize;
+
+
+
+
+
+
+
             public SingleTrackRemovedInfo singleTrackRemovedInfo = null;
             public MultipleTracksRemovedInfo multipleTracksRemovedInfo = null;
             public TracksAddedInfo tracksAddedInfo = null;
@@ -1139,6 +1738,11 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class SingleTrackRemovedInfo extends ExtendableMessageNano<SingleTrackRemovedInfo> {
+                public int cachedSize;
+
+
+
+
                 public String removedTrackId = null;
                 public Container container = null;
 
@@ -1199,6 +1803,11 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class MultipleTracksRemovedInfo extends ExtendableMessageNano<MultipleTracksRemovedInfo> {
+                public int cachedSize;
+
+
+
+
                 public Integer numTracksRemoved = null;
                 public Container container = null;
 
@@ -1259,6 +1868,12 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class TracksAddedInfo extends ExtendableMessageNano<TracksAddedInfo> {
+                public int cachedSize;
+
+
+
+
+
                 public Container container = null;
                 public Boolean explicitAdd = null;
                 public String[] radioTrackId = WireFormatNano.EMPTY_STRING_ARRAY;
@@ -1371,6 +1986,10 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class StationRefreshedInfo extends ExtendableMessageNano<StationRefreshedInfo> {
+                public int cachedSize;
+
+
+
                 public Container container = null;
 
                 public StationRefreshedInfo() {
@@ -1532,17 +2151,107 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum QueueEventType {
+                MULTIPLE_TRACKS_REMOVED(0),
+                SINGLE_TRACK_REMOVED(1),
+                STATION_GET_FEED_MAX(2),
+                STATION_REFRESHED(3),
+                TRACKS_ADDED(4),
+                UNKNOWN_QUEUE_EVENT_TYPE(5);
+                private final int value;
+
+                QueueEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static QueueEventType forNumber(int number) {
+                    for (QueueEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class StationGetFeedMaxInfoOrBuilder extends ExtendableMessageNano<StationGetFeedMaxInfoOrBuilder> {
+                public StationGetFeedMaxInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public StationGetFeedMaxInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class StationGetFeedMaxInfo extends ExtendableMessageNano<StationGetFeedMaxInfo> {
+                public StationGetFeedMaxInfo clear() {
+                    return this;
+                }
+                @Override
+                public StationGetFeedMaxInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class NavigationEventInfo extends ExtendableMessageNano<NavigationEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo navbarItemClickedInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType navigationEventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PlaylistInteractionInfo playlistInteractionInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo previewPlayerEventInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo soundSearchInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo upsellClickedInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo youtubeVideoWatchedInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo navbarItemClickedInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType navigationEventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PlaylistInteractionInfo playlistInteractionInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo previewPlayerEventInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo soundSearchInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo upsellClickedInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo youtubeVideoWatchedInfo;
+
+
+
+            public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
             public AppStartedInfo appStartedInfo = null;
             public ListenNowCardsFetchInfo listenNowCardsFetchInfo = null;
             public SearchInfo searchInfo = null;
@@ -1553,8 +2262,17 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class AppStartedInfo extends ExtendableMessageNano<AppStartedInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.DurableDeepLinkInfo durableDeepLinkInfo;
-                public PlayMusicLogClient.PlaylogMusicClientExtension.Intent intent;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.DurableDeepLinkInfo durableDeepLinkInfo;
+
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Intent intent;
+
+                public int cachedSize;
+
+
+
+
+
+
                 public String url = null;
                 public Boolean firstAppStart = null;
 
@@ -1642,6 +2360,11 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class ListenNowCardsFetchInfo extends ExtendableMessageNano<ListenNowCardsFetchInfo> {
+                public int cachedSize;
+
+
+
+
                 public Card[] card = Card.emptyArray();
                 public Boolean continuous = null;
 
@@ -1737,17 +2460,39 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class SearchInfo extends ExtendableMessageNano<SearchInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo explicitSearchQueryInfo;
-                public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType searchEventType;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo explicitSearchQueryInfo;
+
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType searchEventType;
+
+                public int cachedSize;
+
+
+
+
+
+
                 public String searchQuery = null;
                 public Integer searchResultCount = null;
                 public SuggestionInfo suggestionClickedInfo = null;
 
                 /* loaded from: classes2.dex */
                 public static final class SuggestionInfo extends ExtendableMessageNano<SuggestionInfo> {
-                    public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.EntitySuggestionAction entitySuggestionAction;
-                    public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionCategory suggestionCategory;
-                    public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionSource suggestionSource;
+                    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.EntitySuggestionAction entitySuggestionAction;
+
+                    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionCategory suggestionCategory;
+
+                    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionSource suggestionSource;
+
+                    public int cachedSize;
+
+
+
+
+
+
+
+
+
                     public String originalQuery = null;
                     public String suggestedQuery = null;
                     public Integer suggestionPos = null;
@@ -1877,6 +2622,89 @@ public abstract class PlayMusicLogClient {
                             }
                         }
                     }
+                    /* Phase01: decompiler dropped enum; rebuilt from dex */
+                    public enum EntitySuggestionAction {
+                        DIRECT_CLICK(0),
+                        PLAY(1),
+                        UNKNOWN_ACTION(2);
+                        private final int value;
+
+                        EntitySuggestionAction(int value) {
+                            this.value = value;
+                        }
+
+                        public int getNumber() {
+                            return this.value;
+                        }
+
+                        public static EntitySuggestionAction forNumber(int number) {
+                            for (EntitySuggestionAction e : values()) {
+                                if (e.getNumber() == number) {
+                                    return e;
+                                }
+                            }
+                            return null;
+                        }
+                    }
+                    /* Phase01: decompiler dropped enum; rebuilt from dex */
+                    public enum SuggestionSource {
+                        HISTORY(0),
+                        MY_LIBRARY(1),
+                        POPULAR_FROM_SERVER(2),
+                        UNKNOWN_SUGGESTION_SOURCE(3);
+                        private final int value;
+
+                        SuggestionSource(int value) {
+                            this.value = value;
+                        }
+
+                        public int getNumber() {
+                            return this.value;
+                        }
+
+                        public static SuggestionSource forNumber(int number) {
+                            for (SuggestionSource e : values()) {
+                                if (e.getNumber() == number) {
+                                    return e;
+                                }
+                            }
+                            return null;
+                        }
+                    }
+                    /* Phase01: decompiler dropped enum; rebuilt from dex */
+                    public enum SuggestionCategory {
+                        ENTITY_SUGGESTION(0),
+                        QUERY_SUGGESTION(1),
+                        UNKNOWN_SUGGESTION_CATEGORY(2);
+                        private final int value;
+
+                        SuggestionCategory(int value) {
+                            this.value = value;
+                        }
+
+                        public int getNumber() {
+                            return this.value;
+                        }
+
+                        public static SuggestionCategory forNumber(int number) {
+                            for (SuggestionCategory e : values()) {
+                                if (e.getNumber() == number) {
+                                    return e;
+                                }
+                            }
+                            return null;
+                        }
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
                 }
 
                 public SearchInfo() {
@@ -1974,10 +2802,91 @@ public abstract class PlayMusicLogClient {
                         }
                     }
                 }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum SearchEventType {
+                    EXPLICIT_SEARCH_QUERY(0),
+                    SEARCH_BAR_SELECTED(1),
+                    SEARCH_RESULTS_SHOWN(2),
+                    SEARCH_SUGGESTION_CLICKED(3),
+                    TOP_CHARTS_ICING_REFERRAL(4),
+                    UNKNOWN_SEARCH_EVENT_TYPE(5);
+                    private final int value;
+
+                    SearchEventType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static SearchEventType forNumber(int number) {
+                        for (SearchEventType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ExplicitSearchQueryInfoOrBuilder extends ExtendableMessageNano<ExplicitSearchQueryInfoOrBuilder> {
+                    public ExplicitSearchQueryInfoOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public ExplicitSearchQueryInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class SuggestionInfoOrBuilder extends ExtendableMessageNano<SuggestionInfoOrBuilder> {
+                    public SuggestionInfoOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public SuggestionInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ExplicitSearchQueryInfo extends ExtendableMessageNano<ExplicitSearchQueryInfo> {
+                    public ExplicitSearchQueryInfo clear() {
+                        return this;
+                    }
+                    @Override
+                    public ExplicitSearchQueryInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
             }
 
             /* loaded from: classes2.dex */
             public static final class ListenNowCardClickedInfo extends ExtendableMessageNano<ListenNowCardClickedInfo> {
+                public int cachedSize;
+
+
+
                 public Card card = null;
 
                 public ListenNowCardClickedInfo() {
@@ -2027,6 +2936,11 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class CardsImpressionInfo extends ExtendableMessageNano<CardsImpressionInfo> {
+                public int cachedSize;
+
+
+
+
                 public Card[] card = Card.emptyArray();
                 public Boolean continuous = null;
 
@@ -2122,7 +3036,14 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class CardClickedInfo extends ExtendableMessageNano<CardClickedInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.ClickedOption clickedOption;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.ClickedOption clickedOption;
+
+                public int cachedSize;
+
+
+
+
+
                 public Card card = null;
                 public Boolean directClick = null;
 
@@ -2227,7 +3148,14 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class AutoplayEventInfo extends ExtendableMessageNano<AutoplayEventInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AutoplayEventInfo.AutoplayEventType autoplayEventType;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AutoplayEventInfo.AutoplayEventType autoplayEventType;
+
+
+                public int cachedSize;
+
+
+
+
                 public String metajamId = null;
                 public Container container = null;
 
@@ -2308,6 +3236,44 @@ public abstract class PlayMusicLogClient {
                             }
                             input.readMessage(this.container);
                         }
+                    }
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum AutoplayEventType {
+                    AUTOPLAY_BAR_SHOWN(0),
+                    AUTOPLAY_DISABLED(1),
+                    AUTOPLAY_ENABLED(2),
+                    AUTOPLAY_PAUSE_BUTTON_CLICKED(3),
+                    AUTOPLAY_PLAY_BUTTON_CLICKED(4),
+                    AUTOPLAY_SETTINGS_CLICKED(5),
+                    UNKNOWN_AUTOPLAY_EVENT_TYPE(6);
+                    private final int value;
+
+                    AutoplayEventType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static AutoplayEventType forNumber(int number) {
+                        for (AutoplayEventType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
                     }
                 }
             }
@@ -2577,28 +3543,486 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SoundSearchInfo extends ExtendableMessageNano<SoundSearchInfo> {
+                public SoundSearchInfo clear() {
+                    return this;
+                }
+
+                @Override
+                public SoundSearchInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum SoundSearchOutcome {
+                    CANCELED(0),
+                    COMPLETED_WITH_MATCH(1),
+                    COMPLETED_WITH_NO_MATCH(2),
+                    FAILED(3),
+                    UNKNOWN_SOUND_SEARCH_OUTCOME(4);
+                    private final int value;
+
+                    SoundSearchOutcome(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static SoundSearchOutcome forNumber(int number) {
+                        for (SoundSearchOutcome e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class SoundSearchOutcomeVerifier extends ExtendableMessageNano<SoundSearchOutcomeVerifier> {
+                        public SoundSearchOutcomeVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public SoundSearchOutcomeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum ClickedOption {
+                ADD_TO_MY_LIBRARY(0),
+                ADD_TO_PLAYLIST(1),
+                ADD_TO_QUEUE(2),
+                BUY(3),
+                DELETE(4),
+                DOWNLOAD(5),
+                EDIT_ALBUM(6),
+                EDIT_PLAYLIST(7),
+                GO_TO_ALBUM(8),
+                GO_TO_ARTIST(9),
+                NOT_INTERESTED(10),
+                PLAY_ICON(11),
+                PLAY_NEXT(12),
+                REMOVE_FROM_MY_LIBRARY(13),
+                REMOVE_FROM_QUEUE(14),
+                SHARE(15),
+                SHOP_ARTIST(16),
+                SHUFFLE(17),
+                SHUFFLE_ARTIST(18),
+                START_RADIO(19),
+                START_WS_INSTANT_MIX(20),
+                SUBSCRIBE_TO_PLAYLIST(21),
+                UNKNOWN_CLICKED_OPTION(22),
+                UNSUBSCRIBE_FROM_PLAYLIST(23),
+                WATCH_VIDEO(24);
+                private final int value;
+
+                ClickedOption(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static ClickedOption forNumber(int number) {
+                    for (ClickedOption e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum NavigationEventType {
+                APP_STARTED(0),
+                AUTOPLAY_EVENT(1),
+                CARDS_IMPRESSION(2),
+                CARD_CLICKED(3),
+                DEVICE_RADIO_PAGE_VIEW(4),
+                EXPLORE_PAGE_VIEW(5),
+                LISTEN_NOW_CARDS_FETCH(6),
+                LISTEN_NOW_CARD_CLICKED(7),
+                MAIN_SECTION_PAGE_VIEW(8),
+                NAVBAR_ITEM_CLICKED(9),
+                OPENED_LEFT_NAVBAR(10),
+                PLAYLIST_INTERACTION(11),
+                PREVIEW_PLAYER_EVENT(12),
+                SEARCH(13),
+                SOUND_SEARCH(14),
+                TOGGLED_ON_DEVICE(15),
+                UNKNOWN_NAVIGATION_EVENT_TYPE(16),
+                UPSELL_CLICKED(17),
+                WEB_RADIO_PAGE_VIEW(18),
+                YOUTUBE_VIDEO_WATCHED(19);
+                private final int value;
+
+                NavigationEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static NavigationEventType forNumber(int number) {
+                    for (NavigationEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class UpsellClickedInfo extends ExtendableMessageNano<UpsellClickedInfo> {
+                public UpsellClickedInfo clear() {
+                    return this;
+                }
+
+                @Override
+                public UpsellClickedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum UpsellAction {
+                    DISMISSED(0),
+                    UNKNOWN_ACTION(1);
+                    private final int value;
+
+                    UpsellAction(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static UpsellAction forNumber(int number) {
+                        for (UpsellAction e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class UpsellActionVerifier extends ExtendableMessageNano<UpsellActionVerifier> {
+                        public UpsellActionVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public UpsellActionVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AutoplayEventInfoOrBuilder extends ExtendableMessageNano<AutoplayEventInfoOrBuilder> {
+                public AutoplayEventInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public AutoplayEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class DurableDeepLinkInfoOrBuilder extends ExtendableMessageNano<DurableDeepLinkInfoOrBuilder> {
+                public DurableDeepLinkInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public DurableDeepLinkInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class NavbarItemClickedInfoOrBuilder extends ExtendableMessageNano<NavbarItemClickedInfoOrBuilder> {
+                public NavbarItemClickedInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public NavbarItemClickedInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PlaylistInteractionInfoOrBuilder extends ExtendableMessageNano<PlaylistInteractionInfoOrBuilder> {
+                public PlaylistInteractionInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public PlaylistInteractionInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PreviewPlayerEventInfoOrBuilder extends ExtendableMessageNano<PreviewPlayerEventInfoOrBuilder> {
+                public PreviewPlayerEventInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public PreviewPlayerEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SearchInfoOrBuilder extends ExtendableMessageNano<SearchInfoOrBuilder> {
+                public SearchInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public SearchInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SoundSearchInfoOrBuilder extends ExtendableMessageNano<SoundSearchInfoOrBuilder> {
+                public SoundSearchInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public SoundSearchInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class UpsellClickedInfoOrBuilder extends ExtendableMessageNano<UpsellClickedInfoOrBuilder> {
+                public UpsellClickedInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public UpsellClickedInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class YouTubeVideoWatchedInfoOrBuilder extends ExtendableMessageNano<YouTubeVideoWatchedInfoOrBuilder> {
+                public YouTubeVideoWatchedInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public YouTubeVideoWatchedInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class DurableDeepLinkInfo extends ExtendableMessageNano<DurableDeepLinkInfo> {
+                public DurableDeepLinkInfo clear() {
+                    return this;
+                }
+                @Override
+                public DurableDeepLinkInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class NavbarItemClickedInfo extends ExtendableMessageNano<NavbarItemClickedInfo> {
+                public NavbarItemClickedInfo clear() {
+                    return this;
+                }
+                @Override
+                public NavbarItemClickedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PlaylistInteractionInfo extends ExtendableMessageNano<PlaylistInteractionInfo> {
+                public PlaylistInteractionInfo clear() {
+                    return this;
+                }
+                @Override
+                public PlaylistInteractionInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PreviewPlayerEventInfo extends ExtendableMessageNano<PreviewPlayerEventInfo> {
+                public PreviewPlayerEventInfo clear() {
+                    return this;
+                }
+                @Override
+                public PreviewPlayerEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum PreviewPlayerEventType {
+                    PREVIEW_PLAYER_APP_LOGO_CLICKED(0),
+                    PREVIEW_PLAYER_OPENED(1),
+                    UNKNOWN_PREVIEW_PLAYER_EVENT_TYPE(2);
+                    private final int value;
+
+                    PreviewPlayerEventType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static PreviewPlayerEventType forNumber(int number) {
+                        for (PreviewPlayerEventType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class PreviewPlayerEventTypeVerifier extends ExtendableMessageNano<PreviewPlayerEventTypeVerifier> {
+                        public PreviewPlayerEventTypeVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public PreviewPlayerEventTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class YouTubeVideoWatchedInfo extends ExtendableMessageNano<YouTubeVideoWatchedInfo> {
+                public YouTubeVideoWatchedInfo clear() {
+                    return this;
+                }
+                @Override
+                public YouTubeVideoWatchedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class SignupEventInfo extends ExtendableMessageNano<SignupEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo currentOfferInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SignupEventType signupEventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo subscriptionCancellationInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo currentOfferInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SignupEventType signupEventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo subscriptionCancellationInfo;
+
+            public int cachedSize;
+
+
+
+
+
+
             public DeviceSignupPageViewInfo deviceSignupPageViewInfo = null;
             public WebSignupPageViewInfo webSignupPageViewInfo = null;
 
             /* loaded from: classes2.dex */
             public static final class OfferTemplateInfo extends ExtendableMessageNano<OfferTemplateInfo> {
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.TemplateType type;
+
+                public int cachedSize;
+
+
+
+
                 public String id = null;
                 public OfferTemplateLinkInfo[] link = OfferTemplateLinkInfo.emptyArray();
-                public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.TemplateType type;
 
                 /* loaded from: classes2.dex */
                 public static final class OfferTemplateLinkInfo extends ExtendableMessageNano<OfferTemplateLinkInfo> {
-                    private static volatile OfferTemplateLinkInfo[] _emptyArray;
-                    public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo offerInfo;
+                    private static volatile com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo[] _emptyArray;
+
+                    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo offerInfo;
+
+                    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.LinkType type;
+
+
+                    public int cachedSize;
+
+
+
+
+
                     public String templateLinkId = null;
-                    public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.LinkType type;
 
                     public static OfferTemplateLinkInfo[] emptyArray() {
                         if (_emptyArray == null) {
@@ -2808,12 +4232,152 @@ public abstract class PlayMusicLogClient {
                         }
                     }
                 }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum TemplateType {
+                    DUAL_SHARED(0),
+                    ERROR(1),
+                    FAMILY(2),
+                    INDIVIDUAL(3),
+                    INDIVIDUAL_WITH_EXTRA(4),
+                    LIST_WITH_ACTION_BUTTON(5),
+                    UNKNOWN_TEMPLATE_TYPE(6);
+                    private final int value;
+
+                    TemplateType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static TemplateType forNumber(int number) {
+                        for (TemplateType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum LinkType {
+                    ACQUIRE(0),
+                    CONTACT_SUPPORT(1),
+                    DECLINE(2),
+                    HOMER(3),
+                    OFFER_TEMPLATE(4),
+                    UNICORN(5),
+                    UNKNOWN_LINK_TYPE(6);
+                    private final int value;
+
+                    LinkType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static LinkType forNumber(int number) {
+                        for (LinkType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum AcquireType {
+                    FOPLESS(0),
+                    PURCHASE(1),
+                    UNKNOWN_ACQUIRE_TYPE(2);
+                    private final int value;
+
+                    AcquireType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static AcquireType forNumber(int number) {
+                        for (AcquireType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class AcquireTypeVerifier extends ExtendableMessageNano<AcquireTypeVerifier> {
+                        public AcquireTypeVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public AcquireTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class OfferInfoOrBuilder extends ExtendableMessageNano<OfferInfoOrBuilder> {
+                    public OfferInfoOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public OfferInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class OfferInfo extends ExtendableMessageNano<OfferInfo> {
+                    public OfferInfo clear() {
+                        return this;
+                    }
+                    @Override
+                    public OfferInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
             }
 
             /* loaded from: classes2.dex */
             public static final class DeviceSignupPageViewInfo extends ExtendableMessageNano<DeviceSignupPageViewInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo.DeviceSignupStep deviceSignupStep;
-                public PlayMusicLogClient.PlaylogMusicClientExtension.SignupFlowEntryPoint signupFlowEntryPoint;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo.DeviceSignupStep deviceSignupStep;
+
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupFlowEntryPoint signupFlowEntryPoint;
+
+
+                public int cachedSize;
+
+
+
+
+
+
                 public OfferTemplateInfo signupOfferTemplateInfo = null;
                 public OfferTemplateInfo.OfferTemplateLinkInfo signupOfferLinkInfo = null;
 
@@ -2956,12 +4520,68 @@ public abstract class PlayMusicLogClient {
                         }
                     }
                 }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum DeviceSignupStep {
+                    ALL_ACCESS_ACTIVATED(0),
+                    CLICK_FREE_RADIO_WELCOME(1),
+                    DROP_OUT_NO_FREE_RADIO(2),
+                    DROP_OUT_TO_FREE_RADIO(3),
+                    FOPLESS_OFFER_ACTIVATED(4),
+                    IN_APP_BILLING(5),
+                    OTHER_WAYS_TO_PLAY(6),
+                    SELECT_ACCOUNT(7),
+                    SIGNUP_FINISHED(8),
+                    SIGNUP_LAUNCHED(9),
+                    SIGNUP_OFFER_LINK_CLICKED(10),
+                    SIGNUP_OFFER_TEMPLATE_SHOWN(11),
+                    TRY_PREMIUM(12),
+                    UNKNOWN_DEVICE_SIGNUP_STEP(13),
+                    WOODSTOCK_INFO(14);
+                    private final int value;
+
+                    DeviceSignupStep(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static DeviceSignupStep forNumber(int number) {
+                        for (DeviceSignupStep e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
             }
 
             /* loaded from: classes2.dex */
             public static final class WebSignupPageViewInfo extends ExtendableMessageNano<WebSignupPageViewInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.SignupFlowEntryPoint signupFlowEntryPoint;
-                public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.WebSignupPageViewInfo.WebSignupStep webSignupStep;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupFlowEntryPoint signupFlowEntryPoint;
+
+
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.WebSignupPageViewInfo.WebSignupStep webSignupStep;
+
+                public int cachedSize;
+
+
+
+
+
+
                 public OfferTemplateInfo signupOfferTemplateInfo = null;
                 public OfferTemplateInfo.OfferTemplateLinkInfo signupOfferLinkInfo = null;
 
@@ -3101,6 +4721,49 @@ public abstract class PlayMusicLogClient {
                         }
                     }
                 }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum WebSignupStep {
+                    ALL_ACCESS_ACTIVATED(0),
+                    SETUP_BASIC(1),
+                    SIGNUP_OFFER_LINK_CLICKED(2),
+                    SIGNUP_OFFER_TEMPLATE_SHOWN(3),
+                    SIGNUP_VIDEO_FINISHED(4),
+                    SIGNUP_VIDEO_STARTED(5),
+                    STANDARD_ACCOUNT_ACTIVATED(6),
+                    START_PAYMENT_FLOW(7),
+                    UNKNOWN_WEB_SIGNUP_STEP(8),
+                    UPGRADE(9),
+                    WELCOME(10),
+                    WOODSTOCK_WELCOME_FINISHED(11);
+                    private final int value;
+
+                    WebSignupStep(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static WebSignupStep forNumber(int number) {
+                        for (WebSignupStep e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
             }
 
             public SignupEventInfo() {
@@ -3206,24 +4869,287 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum SignupEventType {
+                DEVICE_SIGNUP_PAGE_VIEW(0),
+                SUBSCRIPTION_CANCELLATION(1),
+                UNKNOWN_SIGNUP_EVENT_TYPE(2),
+                WEB_SIGNUP_PAGE_VIEW(3);
+                private final int value;
+
+                SignupEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static SignupEventType forNumber(int number) {
+                    for (SignupEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SubscriptionCancellationInfo extends ExtendableMessageNano<SubscriptionCancellationInfo> {
+                public SubscriptionCancellationInfo clear() {
+                    return this;
+                }
+
+                @Override
+                public SubscriptionCancellationInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum CancellationReason {
+                    CANT_FIND_FEATURES(0),
+                    CANT_FIND_LIKED_MUSIC(1),
+                    EXPERIENCE_TECHNICAL_ISSUES(2),
+                    FREE_VERSION_ENOUGH(3),
+                    HAVE_FAMILY_SUBSCRIPTION(4),
+                    OTHER(5),
+                    PURCHASED_BY_MISTAKE(6),
+                    SWITCHING_TO_ANOTHER_APP(7),
+                    UNKNOWN_CANCELLATION_REASON(8),
+                    WANT_TO_SAVE_MONEY(9);
+                    private final int value;
+
+                    CancellationReason(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static CancellationReason forNumber(int number) {
+                        for (CancellationReason e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class CancellationReasonVerifier extends ExtendableMessageNano<CancellationReasonVerifier> {
+                        public CancellationReasonVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public CancellationReasonVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class CurrentOfferInfo extends ExtendableMessageNano<CurrentOfferInfo> {
+                public CurrentOfferInfo clear() {
+                    return this;
+                }
+
+                @Override
+                public CurrentOfferInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum CurrentOfferType {
+                    FOPLESS(0),
+                    FOPPED(1),
+                    GIFT(2),
+                    NONE(3),
+                    UNKNOWN(4);
+                    private final int value;
+
+                    CurrentOfferType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static CurrentOfferType forNumber(int number) {
+                        for (CurrentOfferType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class CurrentOfferTypeVerifier extends ExtendableMessageNano<CurrentOfferTypeVerifier> {
+                        public CurrentOfferTypeVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public CurrentOfferTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class CurrentOfferInfoOrBuilder extends ExtendableMessageNano<CurrentOfferInfoOrBuilder> {
+                public CurrentOfferInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public CurrentOfferInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class DeviceSignupPageViewInfoOrBuilder extends ExtendableMessageNano<DeviceSignupPageViewInfoOrBuilder> {
+                public DeviceSignupPageViewInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public DeviceSignupPageViewInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class OfferTemplateInfoOrBuilder extends ExtendableMessageNano<OfferTemplateInfoOrBuilder> {
+                public OfferTemplateInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public OfferTemplateInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SubscriptionCancellationInfoOrBuilder extends ExtendableMessageNano<SubscriptionCancellationInfoOrBuilder> {
+                public SubscriptionCancellationInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public SubscriptionCancellationInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class WebSignupPageViewInfoOrBuilder extends ExtendableMessageNano<WebSignupPageViewInfoOrBuilder> {
+                public WebSignupPageViewInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public WebSignupPageViewInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class CastSenderEventInfo extends ExtendableMessageNano<CastSenderEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status castApiStatus;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status castTokenServerResponse;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status connectionResult;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.EventState eventState;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.EventType eventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.LocalErrorType localErrorType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status playbackError;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.PlayerState playerState;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.ReceiverType receiverType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.RouteInfo routeInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SenderType senderType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SmartSpeakerStatus smartSpeakerResponse;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status smartSpeakerStatus;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.TrackInfo trackInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status castApiStatus;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status connectionResult;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.EventState eventState;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.EventType eventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.LocalErrorType localErrorType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status playbackError;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.PlayerState playerState;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.ReceiverType receiverType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.RouteInfo routeInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SmartSpeakerStatus smartSpeakerResponse;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.TrackInfo trackInfo;
+
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status castTokenServerResponse;
+
+
+
+
+
+
+
+
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SenderType senderType;
+
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status smartSpeakerStatus;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             public Integer version = null;
             public Integer connectionSuspendedCause = null;
             public String newPlayerStateValue = null;
@@ -3578,14 +5504,415 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum SenderType {
+                ANDROID(0),
+                IOS(1),
+                UNKNOWN_SENDER_TYPE(2),
+                WEB(3);
+                private final int value;
+
+                SenderType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static SenderType forNumber(int number) {
+                    for (SenderType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum EventState {
+                FAILED(0),
+                LOCAL_ERROR(1),
+                SENT(2),
+                SUCCEEDED(3),
+                UNKNOWN_EVENT_STATE(4);
+                private final int value;
+
+                EventState(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static EventState forNumber(int number) {
+                    for (EventState e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum EventType {
+                CAST_TOKEN_FETCH(0),
+                CONNECT_TO_RECEIVER(1),
+                FORCE_CREATE_SESSION(2),
+                JOIN_RECEIVER_APPLICATION(3),
+                JOIN_RECEIVER_SESSION(4),
+                LAUNCH_RECEIVER_APPLICATION(5),
+                LEAVE_RECEIVER_SESSION(6),
+                LOAD_QUEUE(7),
+                PAUSE(8),
+                PLAY(9),
+                RECEIVER_APPLICATION_DISCONNECTED(10),
+                REFRESH_QUEUE(11),
+                REMOTE_MEDIA_PLAYER_STATE_CHANGED(12),
+                RESET_QUEUE(13),
+                SEEK(14),
+                SKIP_TO_ITEM(15),
+                SMART_SPEAKER_GROUP_STATE_CHANGED(16),
+                TEAR_DOWN_SESSION(17),
+                UNKNOWN_EVENT_TYPE(18),
+                VOLUME_CHANGE(19),
+                WOODSTOCK_SKIP(20);
+                private final int value;
+
+                EventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static EventType forNumber(int number) {
+                    for (EventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum LocalErrorType {
+                INVALID_API_CLIENT(0),
+                JSON_EXCEPTION(1),
+                UNINITIALIZED_API_CLIENT(2),
+                UNKNOWN_LOCAL_ERROR_TYPE(3);
+                private final int value;
+
+                LocalErrorType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static LocalErrorType forNumber(int number) {
+                    for (LocalErrorType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum PlayerState {
+                BUFFERING(0),
+                IDLE_REASON_CANCELED(1),
+                IDLE_REASON_ERROR(2),
+                IDLE_REASON_FINISHED(3),
+                IDLE_REASON_INTERRUPTED(4),
+                IDLE_REASON_NONE(5),
+                NEW_PLAYER_STATE(6),
+                PAUSED(7),
+                PLAYING(8),
+                UNKNOWN_PLAYER_STATE(9);
+                private final int value;
+
+                PlayerState(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static PlayerState forNumber(int number) {
+                    for (PlayerState e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum ReceiverType {
+                CHROMECAST(0),
+                SMART_SPEAKER(1),
+                UNKNOWN_RECEIVER_TYPE(2);
+                private final int value;
+
+                ReceiverType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static ReceiverType forNumber(int number) {
+                    for (ReceiverType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class RouteInfoOrBuilder extends ExtendableMessageNano<RouteInfoOrBuilder> {
+                public RouteInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public RouteInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum SmartSpeakerStatusCode {
+                ERROR_SESSION_EVICTED(0),
+                ERROR_SESSION_IN_PROGRESS(1),
+                ERROR_SESSION_JOIN_FAILED(2),
+                ERROR_SESSION_MOVED(3),
+                ERROR_SESSION_TERMINATED(4),
+                GROUP_STATUS_GONE(5),
+                GROUP_STATUS_MOVED(6),
+                GROUP_STATUS_UPDATED(7),
+                SESSION_STATE_CONNECTED(8),
+                SOCKET_ERROR_IO(9),
+                SOCKET_ERROR_PEER_DISCONNECTED(10),
+                SOCKET_ERROR_PROTOCOL(11),
+                SOCKET_ERROR_SSL(12),
+                SOCKET_ERROR_TIMEOUT(13),
+                UNKNOWN_SMART_SPEAKER_STATUS_CODE(14),
+                UNRECOGNIZED_SMART_SPEAKER_STATUS(15);
+                private final int value;
+
+                SmartSpeakerStatusCode(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static SmartSpeakerStatusCode forNumber(int number) {
+                    for (SmartSpeakerStatusCode e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class SmartSpeakerStatusCodeVerifier extends ExtendableMessageNano<SmartSpeakerStatusCodeVerifier> {
+                    public SmartSpeakerStatusCodeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public SmartSpeakerStatusCodeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SmartSpeakerStatusOrBuilder extends ExtendableMessageNano<SmartSpeakerStatusOrBuilder> {
+                public SmartSpeakerStatusOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public SmartSpeakerStatusOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class StatusOrBuilder extends ExtendableMessageNano<StatusOrBuilder> {
+                public StatusOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public StatusOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class TrackInfoOrBuilder extends ExtendableMessageNano<TrackInfoOrBuilder> {
+                public TrackInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public TrackInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class RouteInfo extends ExtendableMessageNano<RouteInfo> {
+                public static Builder newBuilder() {
+                    return new Builder();
+                }
+                public String routeName;
+                public RouteInfo clear() {
+                    return this;
+                }
+                @Override
+                public RouteInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder setRouteName(String routeName) {
+                        return this;
+                    }
+                    public RouteInfo build() {
+                        return new RouteInfo();
+                    }
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SmartSpeakerStatus extends ExtendableMessageNano<SmartSpeakerStatus> {
+                public static Builder newBuilder() {
+                    return new Builder();
+                }
+                public String message;
+                public SmartSpeakerStatusCode code;
+                public SmartSpeakerStatus clear() {
+                    return this;
+                }
+                @Override
+                public SmartSpeakerStatus mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder setMessage(String message) {
+                        return this;
+                    }
+                    public Builder setCode(SmartSpeakerStatusCode code) {
+                        return this;
+                    }
+                    public SmartSpeakerStatus build() {
+                        return new SmartSpeakerStatus();
+                    }
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Status extends ExtendableMessageNano<Status> {
+                public static Builder newBuilder() {
+                    return new Builder();
+                }
+                public int code;
+                public String message;
+                public Status clear() {
+                    return this;
+                }
+                @Override
+                public Status mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder setCode(int code) {
+                        return this;
+                    }
+                    public Builder setMessage(String message) {
+                        return this;
+                    }
+                    public int getCode() {
+                        return this.code;
+                    }
+                    public Status build() {
+                        return new Status();
+                    }
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class TrackInfo extends ExtendableMessageNano<TrackInfo> {
+                public TrackInfo clear() {
+                    return this;
+                }
+                @Override
+                public TrackInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class AdEventInfo extends ExtendableMessageNano<AdEventInfo> {
-            private PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo audioAdEventInfo;
-            private PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo displayAdEventInfo;
-            private int oneof_ad_event_info_;
-            private PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo videoAdEventInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo audioAdEventInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo displayAdEventInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo videoAdEventInfo;
+
+
+            public int cachedSize;
+
+
+            public int oneof_ad_event_info_;
+
+
+
 
             public AdEventInfo setDisplayAdEventInfo(PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo value) {
                 if (value == null) {
@@ -3709,8 +6036,15 @@ public abstract class PlayMusicLogClient {
 
         /* loaded from: classes2.dex */
         public static final class ActivityEventInfo extends ExtendableMessageNano<ActivityEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped activityEventDropped;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventType activityEventType;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped activityEventDropped;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventType activityEventType;
+
+
+
+            public int cachedSize;
+
+
 
             public ActivityEventInfo() {
                 this.cachedSize = -1;
@@ -3774,14 +6108,124 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum EventType {
+                CANCELLATION(0),
+                MULTI_PLAY(1),
+                PLAY(2),
+                RATING(3),
+                SKIP(4),
+                UNKNOWN_EVENT_TYPE(5);
+                private final int value;
+
+                EventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static EventType forNumber(int number) {
+                    for (EventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+                public static final class EventTypeVerifier extends ExtendableMessageNano<EventTypeVerifier> {
+                    public EventTypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public EventTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum ActivityEventType {
+                ACTIVITY_EVENT_DROPPED(0),
+                UNKNOWN_ACTIVITY_EVENT_TYPE(1);
+                private final int value;
+
+                ActivityEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static ActivityEventType forNumber(int number) {
+                    for (ActivityEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ActivityEventDroppedOrBuilder extends ExtendableMessageNano<ActivityEventDroppedOrBuilder> {
+                public ActivityEventDroppedOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public ActivityEventDroppedOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ActivityEventDropped extends ExtendableMessageNano<ActivityEventDropped> {
+                public ActivityEventDropped clear() {
+                    return this;
+                }
+                @Override
+                public ActivityEventDropped mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class DebugEventInfo extends ExtendableMessageNano<DebugEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo androidDebugEventInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.DebugEventType debugEventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.ErrorInfo errorInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.MemorySnapshotInfo memorySnapshotInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo androidDebugEventInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.DebugEventType debugEventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.ErrorInfo errorInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.MemorySnapshotInfo memorySnapshotInfo;
+
+
+            public int cachedSize;
+
+
+
+
+
 
             public DebugEventInfo() {
                 this.cachedSize = -1;
@@ -3875,12 +6319,84 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum DebugEventType {
+                ANDROID_DEBUG_EVENT(0),
+                ERROR(1),
+                MEMORY_SNAPSHOT(2),
+                UNKNOWN_DEBUG_EVENT_TYPE(3);
+                private final int value;
+
+                DebugEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static DebugEventType forNumber(int number) {
+                    for (DebugEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ErrorInfoOrBuilder extends ExtendableMessageNano<ErrorInfoOrBuilder> {
+                public ErrorInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public ErrorInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ErrorInfo extends ExtendableMessageNano<ErrorInfo> {
+                public ErrorInfo clear() {
+                    return this;
+                }
+                @Override
+                public ErrorInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class GcmEventInfo extends ExtendableMessageNano<GcmEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.EventType eventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo operationInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.EventType eventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo operationInfo;
+
+            public int cachedSize;
+
+
+
+
 
             public GcmEventInfo() {
                 this.cachedSize = -1;
@@ -3944,21 +6460,176 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum EventType {
+                REGISTRATION(0),
+                UNKNOWN_EVENT(1),
+                UNREGISTRATION(2);
+                private final int value;
+
+                EventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static EventType forNumber(int number) {
+                    for (EventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class OperationInfoOrBuilder extends ExtendableMessageNano<OperationInfoOrBuilder> {
+                public OperationInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public OperationInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class OperationInfo extends ExtendableMessageNano<OperationInfo> {
+                public OperationInfo clear() {
+                    return this;
+                }
+                @Override
+                public OperationInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum GcmResult {
+                    FAILED_TO_GENERATE_INSTANCE_ID(0),
+                    GCM_OPERATION_FAILED(1),
+                    SUCCESS(2),
+                    UNKNOWN_GCM_RESULT(3);
+                    private final int value;
+
+                    GcmResult(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static GcmResult forNumber(int number) {
+                        for (GcmResult e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class GcmResultVerifier extends ExtendableMessageNano<GcmResultVerifier> {
+                        public GcmResultVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public GcmResultVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum InitiatingEvent {
+                    ACCOUNT_SWITCHED(0),
+                    APPLICATION_STARTED(1),
+                    INSTANCE_ID_INVALIDATED(2),
+                    PACKAGE_REPLACED(3),
+                    UNKNOWN_EVENT(4);
+                    private final int value;
+
+                    InitiatingEvent(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static InitiatingEvent forNumber(int number) {
+                        for (InitiatingEvent e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class InitiatingEventVerifier extends ExtendableMessageNano<InitiatingEventVerifier> {
+                        public InitiatingEventVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public InitiatingEventVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class NotificationEventInfo extends ExtendableMessageNano<NotificationEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo dismissedInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo fetchedNotificationInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State state;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.Type type;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo unsupportedNotificationInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo dismissedInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo fetchedNotificationInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State state;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.Type type;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo unsupportedNotificationInfo;
+
+            public int cachedSize;
+
+
+
+
+
+
+
+
             public String notificationId = null;
             public ClickedInfo clickedInfo = null;
 
             /* loaded from: classes2.dex */
             public static final class ClickedInfo extends ExtendableMessageNano<ClickedInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction clickAction;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction clickAction;
+
+                public int cachedSize;
+
+
+
+
                 public String pcampaignId = null;
 
                 public ClickedInfo() {
@@ -4013,6 +6684,111 @@ public abstract class PlayMusicLogClient {
                             }
                         } else {
                             this.pcampaignId = input.readString();
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ClickAction extends ExtendableMessageNano<ClickAction> {
+                    public ClickAction clear() {
+                        return this;
+                    }
+
+                    @Override
+                    public ClickAction mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    /* Phase01: decompiler dropped enum; rebuilt from dex */
+                    public enum ClickActionType {
+                        EXTERNAL_LINK(0),
+                        LINK(1),
+                        UNKNOWN_ACTION(2);
+                        private final int value;
+
+                        ClickActionType(int value) {
+                            this.value = value;
+                        }
+
+                        public int getNumber() {
+                            return this.value;
+                        }
+
+                        public static ClickActionType forNumber(int number) {
+                            for (ClickActionType e : values()) {
+                                if (e.getNumber() == number) {
+                                    return e;
+                                }
+                            }
+                            return null;
+                        }
+                        /* Phase01: decompiler dropped this nested proto message; structural stub */
+                        public static final class ClickActionTypeVerifier extends ExtendableMessageNano<ClickActionTypeVerifier> {
+                            public ClickActionTypeVerifier clear() {
+                                return this;
+                            }
+                            @Override
+                            public ClickActionTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                                return this;
+                            }
+                        }
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                    }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ClickActionDetailsOrBuilder extends ExtendableMessageNano<ClickActionDetailsOrBuilder> {
+                    public ClickActionDetailsOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public ClickActionDetailsOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ClickActionOrBuilder extends ExtendableMessageNano<ClickActionOrBuilder> {
+                    public ClickActionOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public ClickActionOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ClickActionDetails extends ExtendableMessageNano<ClickActionDetails> {
+                    public ClickActionDetails clear() {
+                        return this;
+                    }
+                    @Override
+                    public ClickActionDetails mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
                         }
                     }
                 }
@@ -4169,17 +6945,315 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum Type {
+                APP_UPDATE(0),
+                EE_PROMO(1),
+                FOPLESS_EXPIRING(2),
+                GENERIC(3),
+                PAYMENT_DECLINED(4),
+                UNKNOWN_TYPE(5),
+                WELCOME(6);
+                private final int value;
+
+                Type(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static Type forNumber(int number) {
+                    for (Type e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ClickedInfoOrBuilder extends ExtendableMessageNano<ClickedInfoOrBuilder> {
+                public ClickedInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public ClickedInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class DismissedInfoOrBuilder extends ExtendableMessageNano<DismissedInfoOrBuilder> {
+                public DismissedInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public DismissedInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class FetchedNotificationInfoOrBuilder extends ExtendableMessageNano<FetchedNotificationInfoOrBuilder> {
+                public FetchedNotificationInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public FetchedNotificationInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum State {
+                CLICKED(0),
+                DISMISSED(1),
+                FETCHED_NOTIFICATION(2),
+                RECEIVED_LIGHT_TICKLE(3),
+                SCHEDULED_TO_BE_SHOWN(4),
+                SHOWN(5),
+                UNKNOWN_STATE(6),
+                UNSUPPORTED_NOTIFICATION(7);
+                private final int value;
+
+                State(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static State forNumber(int number) {
+                    for (State e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class UnsupportedNotificationInfoOrBuilder extends ExtendableMessageNano<UnsupportedNotificationInfoOrBuilder> {
+                public UnsupportedNotificationInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public UnsupportedNotificationInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class DismissedInfo extends ExtendableMessageNano<DismissedInfo> {
+                public DismissedInfo clear() {
+                    return this;
+                }
+                @Override
+                public DismissedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum DismissedReason {
+                    CLICKED(0),
+                    DISMISSED(1),
+                    DISMISSED_REMOTELY(2),
+                    SETTINGS_OPT_OUT(3),
+                    UNKNOWN_DISMISSED_REASON(4);
+                    private final int value;
+
+                    DismissedReason(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static DismissedReason forNumber(int number) {
+                        for (DismissedReason e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class DismissedReasonVerifier extends ExtendableMessageNano<DismissedReasonVerifier> {
+                        public DismissedReasonVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public DismissedReasonVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class FetchedNotificationInfo extends ExtendableMessageNano<FetchedNotificationInfo> {
+                public FetchedNotificationInfo clear() {
+                    return this;
+                }
+                @Override
+                public FetchedNotificationInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum UnavailableReason {
+                    APP_VERSION_NOT_SUPPORTED(0),
+                    CONTROL_GROUP(1),
+                    DUPLICATED_NOTIFICATION(2),
+                    EXPIRED(3),
+                    IN_FREE_TRIAL(4),
+                    IN_SUBSCRIPTION_NOW(5),
+                    NOT_EXPIRING_SOON(6),
+                    NOT_FOP_DECLINED(7),
+                    NOT_IN_TARGET_LIST(8),
+                    NOT_WOODSTOCK_ELIGIBLE(9),
+                    SUBSCRIPTION_ACCOUNT_EXISTS(10),
+                    SUBSCRIPTION_NOT_FREE_TRIAL(11),
+                    SUBSCRIPTION_ORDER_NOT_ON_HOLD(12),
+                    UNKNOWN_NOTIFICATION_ID(13),
+                    UNKNOWN_REASON(14),
+                    UNSUPPORTED_DEVICE_TYPE(15),
+                    UNSUPPORTED_LOCALE(16);
+                    private final int value;
+
+                    UnavailableReason(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static UnavailableReason forNumber(int number) {
+                        for (UnavailableReason e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class UnavailableReasonVerifier extends ExtendableMessageNano<UnavailableReasonVerifier> {
+                        public UnavailableReasonVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public UnavailableReasonVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class UnsupportedNotificationInfo extends ExtendableMessageNano<UnsupportedNotificationInfo> {
+                public UnsupportedNotificationInfo clear() {
+                    return this;
+                }
+                @Override
+                public UnsupportedNotificationInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum Reason {
+                    EXPIRED(0),
+                    UNKNOWN_REASON(1),
+                    UNSUPPORTED_CLICK_ACTION(2),
+                    USER_OPT_OUT(3);
+                    private final int value;
+
+                    Reason(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static Reason forNumber(int number) {
+                        for (Reason e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class ReasonVerifier extends ExtendableMessageNano<ReasonVerifier> {
+                        public ReasonVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public ReasonVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class PinningEventInfo extends ExtendableMessageNano<PinningEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.EventType eventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.PinningStatusDetails pinningStatusDetails;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.EventType eventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.PinningStatusDetails pinningStatusDetails;
+
+            public int cachedSize;
+
+
+
+
+
             public PinDetails pinDetails = null;
             public UnpinDetails unpinDetails = null;
 
             /* loaded from: classes2.dex */
             public static final class PinDetails extends ExtendableMessageNano<PinDetails> {
+                public int cachedSize;
+
+
+
                 public Container container = null;
 
                 public PinDetails() {
@@ -4229,6 +7303,10 @@ public abstract class PlayMusicLogClient {
 
             /* loaded from: classes2.dex */
             public static final class UnpinDetails extends ExtendableMessageNano<UnpinDetails> {
+                public int cachedSize;
+
+
+
                 public Container container = null;
 
                 public UnpinDetails() {
@@ -4364,23 +7442,120 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum EventType {
+                PINNING_STATUS(0),
+                PIN_CONTAINER(1),
+                UNKNOWN_EVENT_TYPE(2),
+                UNPIN_ALL_CONTAINERS(3),
+                UNPIN_CONTAINER(4);
+                private final int value;
+
+                EventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static EventType forNumber(int number) {
+                    for (EventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PinningStatusDetailsOrBuilder extends ExtendableMessageNano<PinningStatusDetailsOrBuilder> {
+                public PinningStatusDetailsOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public PinningStatusDetailsOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PinningStatusDetails extends ExtendableMessageNano<PinningStatusDetails> {
+                public PinningStatusDetails clear() {
+                    return this;
+                }
+                @Override
+                public PinningStatusDetails mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class LatencyEventInfo extends ExtendableMessageNano<LatencyEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency androidAdaptiveHomeLauncherStartupLatency;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency androidListenNowLauncherStartupLatency;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency androidAdaptiveHomeLauncherStartupLatency;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency androidListenNowLauncherStartupLatency;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.LatencyEventType latencyEventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.WebAppStartLatency webAppStartLatency;
+
+
+
+
+            public int cachedSize;
+
+
+
             public AudioAdSessionLatency audioAdSessionLatency = null;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.LatencyEventType latencyEventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.WebAppStartLatency webAppStartLatency;
 
             /* loaded from: classes2.dex */
             public static final class AudioAdSessionLatency extends ExtendableMessageNano<AudioAdSessionLatency> {
+
+
+                public int cachedSize;
+
+
+
                 public Timestamps timestamps = null;
                 public Context context = null;
 
                 /* loaded from: classes2.dex */
                 public static final class Timestamps extends ExtendableMessageNano<Timestamps> {
+
+
+
+
+
+
+                    public int cachedSize;
+
+
+
+
+
+
+
                     public Long previousTrackEndMillis = null;
                     public Long playbackControlAcquireMillis = null;
                     public Long adStartMillis = null;
@@ -4493,8 +7668,19 @@ public abstract class PlayMusicLogClient {
 
                 /* loaded from: classes2.dex */
                 public static final class Context extends ExtendableMessageNano<Context> {
-                    public PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Context.AndroidMusicPlaybackMode androidMusicPlaybackMode;
-                    public PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult;
+                    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Context.AndroidMusicPlaybackMode androidMusicPlaybackMode;
+
+                    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult;
+
+
+
+
+
+
+                    public int cachedSize;
+
+
+
 
                     public Context() {
                         this.cachedSize = -1;
@@ -4573,6 +7759,40 @@ public abstract class PlayMusicLogClient {
                             }
                         }
                     }
+                    /* Phase01: decompiler dropped enum; rebuilt from dex */
+                    public enum AndroidMusicPlaybackMode {
+                        V1(0),
+                        V2_EXO_PLAYER_CONTROLLER(1),
+                        V2_MEDIA_PLAYER_CONTROLLER(2);
+                        private final int value;
+
+                        AndroidMusicPlaybackMode(int value) {
+                            this.value = value;
+                        }
+
+                        public int getNumber() {
+                            return this.value;
+                        }
+
+                        public static AndroidMusicPlaybackMode forNumber(int number) {
+                            for (AndroidMusicPlaybackMode e : values()) {
+                                if (e.getNumber() == number) {
+                                    return e;
+                                }
+                            }
+                            return null;
+                        }
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
                 }
 
                 public AudioAdSessionLatency() {
@@ -4629,6 +7849,26 @@ public abstract class PlayMusicLogClient {
                             }
                             input.readMessage(this.context);
                         }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ContextOrBuilder extends ExtendableMessageNano<ContextOrBuilder> {
+                    public ContextOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public ContextOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
                     }
                 }
             }
@@ -4738,12 +7978,218 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum LatencyEventType {
+                ANDROID_ADAPTIVE_HOME_LAUNCHER_STARTUP(0),
+                ANDROID_LISTEN_NOW_LAUNCHER_STARTUP(1),
+                AUDIO_AD_SESSION(2),
+                UNKNOWN_LATENCY_EVENT_TYPE(3),
+                WEB_APP_START(4);
+                private final int value;
+
+                LatencyEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static LatencyEventType forNumber(int number) {
+                    for (LatencyEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder extends ExtendableMessageNano<AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder> {
+                public AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AndroidListenNowLauncherStartupLatencyOrBuilder extends ExtendableMessageNano<AndroidListenNowLauncherStartupLatencyOrBuilder> {
+                public AndroidListenNowLauncherStartupLatencyOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public AndroidListenNowLauncherStartupLatencyOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AudioAdSessionLatencyOrBuilder extends ExtendableMessageNano<AudioAdSessionLatencyOrBuilder> {
+                public AudioAdSessionLatencyOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public AudioAdSessionLatencyOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class WebAppStartLatencyOrBuilder extends ExtendableMessageNano<WebAppStartLatencyOrBuilder> {
+                public WebAppStartLatencyOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public WebAppStartLatencyOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AndroidAdaptiveHomeLauncherStartupLatency extends ExtendableMessageNano<AndroidAdaptiveHomeLauncherStartupLatency> {
+                public AndroidAdaptiveHomeLauncherStartupLatency clear() {
+                    return this;
+                }
+                @Override
+                public AndroidAdaptiveHomeLauncherStartupLatency mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class TimestampsOrBuilder extends ExtendableMessageNano<TimestampsOrBuilder> {
+                    public TimestampsOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public TimestampsOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Timestamps extends ExtendableMessageNano<Timestamps> {
+                    public Timestamps clear() {
+                        return this;
+                    }
+                    @Override
+                    public Timestamps mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AndroidListenNowLauncherStartupLatency extends ExtendableMessageNano<AndroidListenNowLauncherStartupLatency> {
+                public AndroidListenNowLauncherStartupLatency clear() {
+                    return this;
+                }
+                @Override
+                public AndroidListenNowLauncherStartupLatency mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class TimestampsOrBuilder extends ExtendableMessageNano<TimestampsOrBuilder> {
+                    public TimestampsOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public TimestampsOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Timestamps extends ExtendableMessageNano<Timestamps> {
+                    public Timestamps clear() {
+                        return this;
+                    }
+                    @Override
+                    public Timestamps mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class WebAppStartLatency extends ExtendableMessageNano<WebAppStartLatency> {
+                public WebAppStartLatency clear() {
+                    return this;
+                }
+                @Override
+                public WebAppStartLatency mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class InnerjamEventInfo extends ExtendableMessageNano<InnerjamEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InnerjamEventType innerjamEventType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InternalFeedback internalFeedback;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InnerjamEventType innerjamEventType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InternalFeedback internalFeedback;
+
+            public int cachedSize;
+
+
+
+
+
+
+
             public String innerjamPageSessionId = null;
             public String logToken = null;
             public String distilledContextToken = null;
@@ -4840,11 +8286,85 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum InnerjamEventType {
+                INNERJAM_CLICK(0),
+                INNERJAM_DISMISS(1),
+                INNERJAM_IMPRESSION(2),
+                INTERNAL_FEEDBACK(3),
+                UNKNOWN_INNERJAM_EVENT_TYPE(4);
+                private final int value;
+
+                InnerjamEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static InnerjamEventType forNumber(int number) {
+                    for (InnerjamEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class InternalFeedbackOrBuilder extends ExtendableMessageNano<InternalFeedbackOrBuilder> {
+                public InternalFeedbackOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public InternalFeedbackOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class InternalFeedback extends ExtendableMessageNano<InternalFeedback> {
+                public InternalFeedback clear() {
+                    return this;
+                }
+                @Override
+                public InternalFeedback mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class SyncEventInfo extends ExtendableMessageNano<SyncEventInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo.SyncType syncType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo.SyncType syncType;
+
+            public int cachedSize;
+
+
+
+
+
             public Boolean onePushEnabled = null;
             public PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo.FeedSyncInfo[] feedSyncInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo.FeedSyncInfo[0];
 
@@ -4952,20 +8472,147 @@ public abstract class PlayMusicLogClient {
                     }
                 }
             }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class FeedSyncInfo extends ExtendableMessageNano<FeedSyncInfo> {
+                public FeedSyncInfo clear() {
+                    return this;
+                }
+
+                @Override
+                public FeedSyncInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum Feed {
+                    BLACKLIST_ITEMS(0),
+                    CLOUD_QUEUE_UPDATE(1),
+                    CONFIG(2),
+                    PLAYLISTS(3),
+                    PLAYLIST_ENTRIES(4),
+                    PLAYLIST_SOUND_SEARCH(5),
+                    PODCAST_EPISODE(6),
+                    PODCAST_SERIES(7),
+                    RADIO_STATIONS(8),
+                    TRACKS(9),
+                    UNKNOWN_FEED(10);
+                    private final int value;
+
+                    Feed(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static Feed forNumber(int number) {
+                        for (Feed e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class FeedVerifier extends ExtendableMessageNano<FeedVerifier> {
+                        public FeedVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public FeedVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum SyncType {
+                APP_START(0),
+                SCHEDULED_FULL_SYNC(1),
+                SYNC_TICKLE_INITIATED(2),
+                UNKNOWN_SYNC_TYPE(3),
+                USER_INITIATED_FULL_SYNC(4);
+                private final int value;
+
+                SyncType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static SyncType forNumber(int number) {
+                    for (SyncType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class FeedSyncInfoOrBuilder extends ExtendableMessageNano<FeedSyncInfoOrBuilder> {
+                public FeedSyncInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public FeedSyncInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
         public static final class AndroidGpmApiUseInfo extends ExtendableMessageNano<AndroidGpmApiUseInfo> {
-            public PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType androidGpmApiUseType;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo callingPackageInfo;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo contentProviderEventInfo;
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType androidGpmApiUseType;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo callingPackageInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo contentProviderEventInfo;
+
+            public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo mediaSessionEventInfo;
+
+
+            public int cachedSize;
+
+
+
+
+
             public MediaBrowserEventInfo mediaBrowserEventInfo = null;
-            public PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo mediaSessionEventInfo;
 
             /* loaded from: classes2.dex */
             public static final class MediaBrowserEventInfo extends ExtendableMessageNano<MediaBrowserEventInfo> {
-                public PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo browseTreeInfo;
-                public PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.MediaBrowserEventType mediaBrowserEventType;
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo browseTreeInfo;
+
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.MediaBrowserEventType mediaBrowserEventType;
+
+
+                public int cachedSize;
+
+
+
 
                 public MediaBrowserEventInfo() {
                     this.cachedSize = -1;
@@ -5027,6 +8674,71 @@ public abstract class PlayMusicLogClient {
                             }
                             this.browseTreeInfo = browseTreeInfo;
                         }
+                    }
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum MediaBrowserEventType {
+                    CONNECT(0),
+                    GET_ROOT(1),
+                    MEDIA_BROWSER_ACCESS_DENIED(2),
+                    UNKNOWN_MEDIA_BROWSER_EVENT_TYPE(3);
+                    private final int value;
+
+                    MediaBrowserEventType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static MediaBrowserEventType forNumber(int number) {
+                        for (MediaBrowserEventType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class BrowseTreeInfoOrBuilder extends ExtendableMessageNano<BrowseTreeInfoOrBuilder> {
+                    public BrowseTreeInfoOrBuilder clear() {
+                        return this;
+                    }
+                    @Override
+                    public BrowseTreeInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class BrowseTreeInfo extends ExtendableMessageNano<BrowseTreeInfo> {
+                    public BrowseTreeInfo clear() {
+                        return this;
+                    }
+                    @Override
+                    public BrowseTreeInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class Builder extends ExtendableMessageNano<Builder> {
+                        public Builder clear() {
+                            return this;
+                        }
+                        @Override
+                        public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
                     }
                 }
             }
@@ -5134,6 +8846,2133 @@ public abstract class PlayMusicLogClient {
                         }
                         this.contentProviderEventInfo = contentProviderEventInfo;
                     }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class CallingPackageInfo extends ExtendableMessageNano<CallingPackageInfo> {
+                public CallingPackageInfo clear() {
+                    return this;
+                }
+
+                @Override
+                public CallingPackageInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum CallingPackageId {
+                    ANDROID_AUTO(0),
+                    ANDROID_AUTO_EMBEDDED(1),
+                    ANDROID_AUTO_MEDIA_SIMULATOR(2),
+                    ANDROID_AUTO_TEAMFOOD(3),
+                    ANDROID_WEAR(4),
+                    BLUETOOTH(5),
+                    GOOGLE_HOME(6),
+                    GPM(7),
+                    GPM_EXPERIMENTAL(8),
+                    GSA(9),
+                    MUSIX_MATCH(10),
+                    RUNTASTIC(11),
+                    RUNTASTIC_PRO_APP(12),
+                    SAMSUNG_CAR_MODE(13),
+                    SAMSUNG_S_HEALTH(14),
+                    SAMSUNG_S_VOICE(15),
+                    UNKNOWN_CALLING_PACKAGE(16);
+                    private final int value;
+
+                    CallingPackageId(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static CallingPackageId forNumber(int number) {
+                        for (CallingPackageId e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class CallingPackageIdVerifier extends ExtendableMessageNano<CallingPackageIdVerifier> {
+                        public CallingPackageIdVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public CallingPackageIdVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+                }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum AndroidGpmApiUseType {
+                CONTENT_PROVIDER(0),
+                MEDIA_BROWSER(1),
+                MEDIA_SESSION(2),
+                UNKNOWN_ANDROID_GPM_API_USE_TYPE(3);
+                private final int value;
+
+                AndroidGpmApiUseType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static AndroidGpmApiUseType forNumber(int number) {
+                    for (AndroidGpmApiUseType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class CallingPackageInfoOrBuilder extends ExtendableMessageNano<CallingPackageInfoOrBuilder> {
+                public CallingPackageInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public CallingPackageInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ContentProviderEventInfoOrBuilder extends ExtendableMessageNano<ContentProviderEventInfoOrBuilder> {
+                public ContentProviderEventInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public ContentProviderEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class MediaBrowserEventInfoOrBuilder extends ExtendableMessageNano<MediaBrowserEventInfoOrBuilder> {
+                public MediaBrowserEventInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public MediaBrowserEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class MediaSessionEventInfoOrBuilder extends ExtendableMessageNano<MediaSessionEventInfoOrBuilder> {
+                public MediaSessionEventInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public MediaSessionEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ContentProviderEventInfo extends ExtendableMessageNano<ContentProviderEventInfo> {
+                public ContentProviderEventInfo clear() {
+                    return this;
+                }
+                @Override
+                public ContentProviderEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum ContentProviderEventType {
+                    GET_ACCOUNTS(0),
+                    GET_PREFERENCES(1),
+                    SET_ACCOUNT(2),
+                    SET_PREFERENCES(3),
+                    UNKNOWN(4),
+                    WHITELIST_ACCESS_DENIED(5);
+                    private final int value;
+
+                    ContentProviderEventType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static ContentProviderEventType forNumber(int number) {
+                        for (ContentProviderEventType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class ContentProviderEventTypeVerifier extends ExtendableMessageNano<ContentProviderEventTypeVerifier> {
+                        public ContentProviderEventTypeVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public ContentProviderEventTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class MediaSessionEventInfo extends ExtendableMessageNano<MediaSessionEventInfo> {
+                public MediaSessionEventInfo clear() {
+                    return this;
+                }
+                @Override
+                public MediaSessionEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped enum; rebuilt from dex */
+                public enum MediaSessionEventType {
+                    DESELECT_FOR_DOWNLOAD(0),
+                    MEDIA_SESSION_ACCESS_DENIED(1),
+                    PLAY_FROM_MEDIA_ID(2),
+                    PLAY_FROM_SEARCH(3),
+                    PODCAST_BACK(4),
+                    PODCAST_FWD(5),
+                    SAMSUNG_AVRCP(6),
+                    SELECT_FOR_DOWNLOAD(7),
+                    START_RADIO(8),
+                    THUMBS_DOWN(9),
+                    THUMBS_UP(10),
+                    TOGGLE_SHUFFLE(11),
+                    UNKNOWN_CUSTOM_ACTION(12),
+                    UNKNOWN_MEDIA_SESSION_EVENT_TYPE(13);
+                    private final int value;
+
+                    MediaSessionEventType(int value) {
+                        this.value = value;
+                    }
+
+                    public int getNumber() {
+                        return this.value;
+                    }
+
+                    public static MediaSessionEventType forNumber(int number) {
+                        for (MediaSessionEventType e : values()) {
+                            if (e.getNumber() == number) {
+                                return e;
+                            }
+                        }
+                        return null;
+                    }
+                    /* Phase01: decompiler dropped this nested proto message; structural stub */
+                    public static final class MediaSessionEventTypeVerifier extends ExtendableMessageNano<MediaSessionEventTypeVerifier> {
+                        public MediaSessionEventTypeVerifier clear() {
+                            return this;
+                        }
+                        @Override
+                        public MediaSessionEventTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                            return this;
+                        }
+                    }
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+        }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum Section {
+            BROWSE_STATIONS(0),
+            EXPLORE(1),
+            FAMILY_UPSELL(2),
+            GIFT(3),
+            INSTANT_MIXES(4),
+            LISTEN_NOW(5),
+            MY_LIBRARY(6),
+            NEW_RELEASES(7),
+            OFFER(8),
+            PLAYLISTS(9),
+            RADIO(10),
+            RECENTS(11),
+            SEARCH(12),
+            SHOP(13),
+            THRILLER(14),
+            TOP_CHARTS(15),
+            UNKNOWN_SECTION(16);
+            private final int value;
+
+            Section(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static Section forNumber(int number) {
+                for (Section e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum AudioPlayer {
+            ANDROID(0),
+            ANDROID_AAC_MEDIA_PLAYER(1),
+            ANDROID_AUDIO_ADS_PLAYER(2),
+            ANDROID_AUTO(3),
+            ANDROID_EXO_PLAYER(4),
+            ANDROID_MEDIA_PLAYER(5),
+            ANDROID_WEAR(6),
+            CAST_HTML5(7),
+            CAST_MSE(8),
+            CAST_PLAYER_HTML5(9),
+            FLASH_LOCKER(10),
+            FLASH_SUBSCRIPTION(11),
+            HTML5_LOCKER(12),
+            HTML5_SUBSCRIPTION(13),
+            IOS(14),
+            IOS_GPMAUDIOPLAYER(15),
+            MSE(16),
+            ROKU(17),
+            SONOS_CLOUD_QUEUE(18),
+            SONOS_NATIVE(19),
+            TYLIUM_MSE(20),
+            UNKNOWN_AUDIO_PLAYER(21),
+            WEB_CAST(22),
+            WEB_CAST_V2(23);
+            private final int value;
+
+            AudioPlayer(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static AudioPlayer forNumber(int number) {
+                for (AudioPlayer e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DownloadEventInfo extends ExtendableMessageNano<DownloadEventInfo> {
+            public DownloadEventInfo clear() {
+                return this;
+            }
+
+            @Override
+            public DownloadEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum DownloadContentType {
+                ART(0),
+                TRACK(1),
+                UNKNOWN_CONTENT_TYPE(2);
+                private final int value;
+
+                DownloadContentType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static DownloadContentType forNumber(int number) {
+                    for (DownloadContentType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class DownloadContentTypeVerifier extends ExtendableMessageNano<DownloadContentTypeVerifier> {
+                    public DownloadContentTypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public DownloadContentTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum DownloadEventType {
+                DOWNLOAD_FINISHED(0),
+                DOWNLOAD_SUCCEEDED(1),
+                FINAL_STREAMING_HOST(2),
+                FIRST_BUFFER_RECEIVED(3),
+                HTTP_ERROR(4),
+                HTTP_REQUEST(5),
+                HTTP_RESPONSE(6),
+                IO_EXCEPTION(7),
+                SERVICE_UNAVAILABLE(8),
+                UNKNOWN_EVENT_TYPE(9);
+                private final int value;
+
+                DownloadEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static DownloadEventType forNumber(int number) {
+                    for (DownloadEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class DownloadEventTypeVerifier extends ExtendableMessageNano<DownloadEventTypeVerifier> {
+                    public DownloadEventTypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public DownloadEventTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum DownloadOwnerType {
+                AUTO_CACHE(0),
+                BACKGROUND_DOWNLOAD(1),
+                KEEP_ON(2),
+                MPLAYBACK(3),
+                UNKNOWN_DOWNLOAD_OWNER_TYPE(4);
+                private final int value;
+
+                DownloadOwnerType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static DownloadOwnerType forNumber(int number) {
+                    for (DownloadOwnerType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class DownloadOwnerTypeVerifier extends ExtendableMessageNano<DownloadOwnerTypeVerifier> {
+                    public DownloadOwnerTypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public DownloadOwnerTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class DownloadPacketLatencyInfoOrBuilder extends ExtendableMessageNano<DownloadPacketLatencyInfoOrBuilder> {
+                public DownloadPacketLatencyInfoOrBuilder clear() {
+                    return this;
+                }
+                @Override
+                public DownloadPacketLatencyInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum NetworkSubtype {
+                CDMA(0),
+                EDGE(1),
+                EHRPD(2),
+                EVDO_0(3),
+                EVDO_A(4),
+                EVDO_B(5),
+                GPRS(6),
+                HSDPA(7),
+                HSPA(8),
+                HSPAP(9),
+                HSUPA(10),
+                IDEN(11),
+                LTE(12),
+                RTT(13),
+                UMTS(14),
+                UNKNOWN_NETWORK_SUBTYPE(15);
+                private final int value;
+
+                NetworkSubtype(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static NetworkSubtype forNumber(int number) {
+                    for (NetworkSubtype e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class NetworkSubtypeVerifier extends ExtendableMessageNano<NetworkSubtypeVerifier> {
+                    public NetworkSubtypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public NetworkSubtypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum NetworkType {
+                BLUETOOTH(0),
+                DUMMY(1),
+                ETHERNET(2),
+                MOBILE(3),
+                MOBILE_DUN(4),
+                MOBILE_HIPRI(5),
+                MOBILE_MMS(6),
+                MOBILE_SUPL(7),
+                UNKNOWN_NETWORK_TYPE(8),
+                WIFI(9),
+                WIMAX(10);
+                private final int value;
+
+                NetworkType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static NetworkType forNumber(int number) {
+                    for (NetworkType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class NetworkTypeVerifier extends ExtendableMessageNano<NetworkTypeVerifier> {
+                    public NetworkTypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public NetworkTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class DownloadPacketLatencyInfo extends ExtendableMessageNano<DownloadPacketLatencyInfo> {
+                public DownloadPacketLatencyInfo clear() {
+                    return this;
+                }
+                @Override
+                public DownloadPacketLatencyInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public Builder clear() {
+                        return this;
+                    }
+                    @Override
+                    public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum SignupFlowEntryPoint {
+            FROM_DRAWER(0),
+            FROM_LINK(1),
+            FROM_LISTEN_NOW(2),
+            FROM_SETTINGS(3),
+            NEW_USER(4),
+            UNKNOWN_SIGNUP_FLOW_ENTRY_POINT(5),
+            UPSELL_AUDIO_AD_COMPANION(6),
+            UPSELL_CHARTS(7),
+            UPSELL_DIALOG(8),
+            UPSELL_DOWNLOAD(9),
+            UPSELL_DRAWER(10),
+            UPSELL_DRAWER_DOWNLOAD(11),
+            UPSELL_DRX_AUDIO_ADS(12),
+            UPSELL_EMPTY_STATE(13),
+            UPSELL_HOME_BANNER(14),
+            UPSELL_LISTEN_NOW(15),
+            UPSELL_NEW_RELEASES(16),
+            UPSELL_NOW_PLAYING(17),
+            UPSELL_PREROLL_VIDEO(18),
+            UPSELL_PREVIOUS_SONG(19),
+            UPSELL_SEARCH(20),
+            UPSELL_SEARCH_RESULT(21),
+            UPSELL_SETTINGS(22),
+            UPSELL_SIGNED_OUT(23),
+            UPSELL_SKIP_LIMIT(24),
+            UPSELL_SKIP_LIMIT_1LEFT(25),
+            UPSELL_SKIP_LIMIT_2LEFT(26),
+            UPSELL_SONG_AUDIO_ADS(27),
+            UPSELL_THUMBS_UP(28),
+            UPSELL_TOP_CHARTS_ICING_REFERRAL(29);
+            private final int value;
+
+            SignupFlowEntryPoint(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static SignupFlowEntryPoint forNumber(int number) {
+                for (SignupFlowEntryPoint e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+            public static final class SignupFlowEntryPointVerifier extends ExtendableMessageNano<SignupFlowEntryPointVerifier> {
+                public SignupFlowEntryPointVerifier clear() {
+                    return this;
+                }
+                @Override
+                public SignupFlowEntryPointVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum Storage {
+            CACHED(0),
+            PINNED(1),
+            SIDE_LOADED(2),
+            STREAMED(3),
+            UNKNOWN_STORAGE(4);
+            private final int value;
+
+            Storage(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static Storage forNumber(int number) {
+                for (Storage e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+            public static final class StorageVerifier extends ExtendableMessageNano<StorageVerifier> {
+                public StorageVerifier clear() {
+                    return this;
+                }
+                @Override
+                public StorageVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum Reason {
+            HAVENT_HEARD_THIS_IN_A_WHILE(0),
+            PROMO(1),
+            RECENTLY_ADDED_TO_LIBRARY(2),
+            RECENTLY_PLAYED(3),
+            RECENTLY_PURCHASED(4),
+            RECOMMENDED_FOR_YOU(5),
+            SUGGESTED_NEW_RELEASE(6),
+            UNKNOWN_REASON(7),
+            YOUTUBE(8);
+            private final int value;
+
+            Reason(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static Reason forNumber(int number) {
+                for (Reason e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DetailPageInfo extends ExtendableMessageNano<DetailPageInfo> {
+            public DetailPageInfo clear() {
+                return this;
+            }
+
+            @Override
+            public DetailPageInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DisplayAdEventInfo extends ExtendableMessageNano<DisplayAdEventInfo> {
+            public DisplayAdEventInfo clear() {
+                return this;
+            }
+
+            @Override
+            public DisplayAdEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum ErrorCode {
+                ERROR_CODE_INTERNAL_ERROR(0),
+                ERROR_CODE_INVALID_REQUEST(1),
+                ERROR_CODE_NETWORK_ERROR(2),
+                ERROR_CODE_NO_FILL(3),
+                NO_ERROR_CODE(4),
+                UNKNOWN_ERROR_CODE(5);
+                private final int value;
+
+                ErrorCode(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static ErrorCode forNumber(int number) {
+                    for (ErrorCode e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ErrorCodeVerifier extends ExtendableMessageNano<ErrorCodeVerifier> {
+                    public ErrorCodeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public ErrorCodeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum Size {
+                BANNER(0),
+                FULL_BANNER(1),
+                LEADERBOARD(2),
+                MEDIUM_RECTANGLE(3),
+                UNKNOWN_SIZE(4);
+                private final int value;
+
+                Size(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static Size forNumber(int number) {
+                    for (Size e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class SizeVerifier extends ExtendableMessageNano<SizeVerifier> {
+                    public SizeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public SizeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum RenderResult {
+            AD_NOT_READY(0),
+            FAIL_TO_LOAD(1),
+            IMA_SDK_INIT_FAILED(2),
+            LOADED(3),
+            LOAD_TIMEOUT(4),
+            PLAYBACK_ERROR(5),
+            PLAYBACK_INTERRUPTED(6),
+            PLAYBACK_TIMEOUT(7),
+            PLAYED(8),
+            UNKNOWN_RENDER_RESULT(9),
+            USER_ABORT(10);
+            private final int value;
+
+            RenderResult(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static RenderResult forNumber(int number) {
+                for (RenderResult e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+            public static final class RenderResultVerifier extends ExtendableMessageNano<RenderResultVerifier> {
+                public RenderResultVerifier clear() {
+                    return this;
+                }
+                @Override
+                public RenderResultVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class AudioAdEventInfo extends ExtendableMessageNano<AudioAdEventInfo> {
+            public AudioAdEventInfo clear() {
+                return this;
+            }
+
+            @Override
+            public AudioAdEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class Intent extends ExtendableMessageNano<Intent> {
+            public Intent clear() {
+                return this;
+            }
+
+            @Override
+            public Intent mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum MediaFocus {
+                ALBUM(0),
+                ANYTHING(1),
+                ARTIST(2),
+                GENRE(3),
+                PLAYLIST(4),
+                TRACK(5),
+                UNKNOWN(6);
+                private final int value;
+
+                MediaFocus(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static MediaFocus forNumber(int number) {
+                    for (MediaFocus e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class MediaFocusVerifier extends ExtendableMessageNano<MediaFocusVerifier> {
+                    public MediaFocusVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public MediaFocusVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class MemorySnapshotInfo extends ExtendableMessageNano<MemorySnapshotInfo> {
+            public MemorySnapshotInfo clear() {
+                return this;
+            }
+
+            @Override
+            public MemorySnapshotInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class RadioSeed extends ExtendableMessageNano<RadioSeed> {
+            public RadioSeed clear() {
+                return this;
+            }
+
+            @Override
+            public RadioSeed mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class InnerjamRequestTriggerInfo extends ExtendableMessageNano<InnerjamRequestTriggerInfo> {
+            public InnerjamRequestTriggerInfo clear() {
+                return this;
+            }
+
+            @Override
+            public InnerjamRequestTriggerInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum BypassReason {
+                EXPIRED_DATA_ALLOWED(0),
+                TRIGGER_THROTTLED(1),
+                TTL_NOT_EXPIRED(2),
+                UNKNOWN_BYPASS_REASON(3);
+                private final int value;
+
+                BypassReason(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static BypassReason forNumber(int number) {
+                    for (BypassReason e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class BypassReasonVerifier extends ExtendableMessageNano<BypassReasonVerifier> {
+                    public BypassReasonVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public BypassReasonVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum TriggerResult {
+                ERROR(0),
+                NEW_CONTENT_RECEIVED(1),
+                NO_NEW_CONTENT(2),
+                TRIGGER_BYPASSED(3),
+                UNKNOWN_RESULT(4);
+                private final int value;
+
+                TriggerResult(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static TriggerResult forNumber(int number) {
+                    for (TriggerResult e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class TriggerResultVerifier extends ExtendableMessageNano<TriggerResultVerifier> {
+                    public TriggerResultVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public TriggerResultVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum TriggerType {
+                AUTO_RELOAD_CONTENT_INVALIDATED(0),
+                AUTO_RELOAD_EXPIRED_DATA_AUTOMATICALLY_REPLACED(1),
+                AUTO_RELOAD_EXPIRED_DATA_DETECTED(2),
+                CONTEXT_FENCE(3),
+                INVALIDATION_TICKLE(4),
+                IOS_BACKGROUND_FETCH(5),
+                PAGE_VIEW(6),
+                PERIODIC_POLL(7),
+                PREFLIGHT_REQUEST(8),
+                UNKNOWN_TRIGGER_TYPE(9),
+                USER_CLICKED_SHOW_LATEST(10),
+                USER_REFRESH(11);
+                private final int value;
+
+                TriggerType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static TriggerType forNumber(int number) {
+                    for (TriggerType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class TriggerTypeVerifier extends ExtendableMessageNano<TriggerTypeVerifier> {
+                    public TriggerTypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public TriggerTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class VideoAdEventInfo extends ExtendableMessageNano<VideoAdEventInfo> {
+            public VideoAdEventInfo clear() {
+                return this;
+            }
+
+            @Override
+            public VideoAdEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum ErrorCode {
+                ADSLOT_NOT_VISIBLE(0),
+                ADS_REQUEST_NETWORK_ERROR(1),
+                API_ERROR(2),
+                COMPANION_AD_LOADING_FAILED(3),
+                COMPANION_REQUIRED_ERROR(4),
+                CONTENT_PLAYHEAD_MISSING(5),
+                FAILED_LOADING_AD(6),
+                FAILED_TO_REQUEST_ADS(7),
+                INTERNAL_ERROR(8),
+                INVALID_ARGUMENTS(9),
+                IOS_RUNTIME_TOO_OLD(10),
+                NONLINEAR_DIMENSIONS_ERROR(11),
+                NO_ERROR_CODE(12),
+                OVERLAY_AD_LOADING_FAILED(13),
+                OVERLAY_AD_PLAYING_FAILED(14),
+                PLAYLIST_MALFORMED_RESPONSE(15),
+                PLAYLIST_NO_CONTENT_TRACKING(16),
+                REQUIRED_LISTENERS_NOT_ADDED(17),
+                SYSTEM_ERROR_IMA_SDK_INIT_FAIL_ADBLOCK(18),
+                SYSTEM_ERROR_IMA_SDK_INIT_FAIL_UNKNOWN_REASON(19),
+                UNKNOWN_AD_RESPONSE(20),
+                UNKNOWN_ERROR(21),
+                UNKNOWN_ERROR_CODE(22),
+                UNSUPPORTED_LOCALE(23),
+                VAST_ASSET_NOT_FOUND(24),
+                VAST_EMPTY_RESPONSE(25),
+                VAST_INVALID_URL(26),
+                VAST_LINEAR_ASSET_MISMATCH(27),
+                VAST_LOAD_TIMEOUT(28),
+                VAST_MALFORMED_RESPONSE(29),
+                VAST_MEDIA_LOAD_TIMEOUT(30),
+                VAST_NONLINEAR_ASSET_MISMATCH(31),
+                VAST_NO_ADS_AFTER_WRAPPER(32),
+                VAST_SCHEMA_VALIDATION_ERROR(33),
+                VAST_TOO_MANY_REDIRECTS(34),
+                VAST_TRAFFICKING_ERROR(35),
+                VAST_UNEXPECTED_DURATION_ERROR(36),
+                VAST_UNEXPECTED_LINEARITY(37),
+                VAST_UNSUPPORTED_VERSION(38),
+                VAST_WRAPPER_ERROR(39),
+                VIDEO_ELEMENT_REQUIRED(40),
+                VIDEO_ELEMENT_USED(41),
+                VIDEO_PLAY_ERROR(42);
+                private final int value;
+
+                ErrorCode(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static ErrorCode forNumber(int number) {
+                    for (ErrorCode e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class ErrorCodeVerifier extends ExtendableMessageNano<ErrorCodeVerifier> {
+                    public ErrorCodeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public ErrorCodeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum Size {
+                UNKNOWN_SIZE(0),
+                VIDEO_400X300(1),
+                VIDEO_640X480(2);
+                private final int value;
+
+                Size(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static Size forNumber(int number) {
+                    for (Size e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class SizeVerifier extends ExtendableMessageNano<SizeVerifier> {
+                    public SizeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public SizeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class TimingEventInfo extends ExtendableMessageNano<TimingEventInfo> {
+            public TimingEventInfo clear() {
+                return this;
+            }
+            @Override
+            public TimingEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum EventType {
+                AUDIO_START(0),
+                CAST_RECEIVER_MPLAY_REQUEST(1),
+                CAST_RECEIVER_PLAYING_OR_READY(2),
+                CAST_SENDER_CONNECT(3),
+                CAST_SENDER_GET_CAST_TOKEN(4),
+                CAST_SENDER_GET_QUEUE(5),
+                CAST_SENDER_LAUNCH_OR_JOIN_APP(6),
+                CAST_SENDER_LOAD(7),
+                CAST_SENDER_PLAY(8),
+                CAST_SENDER_RECEIVER_JOIN_SESSION(9),
+                CAST_SENDER_SELECT_ROUTE(10),
+                CAST_SENDER_SET_QUEUE_LOCAL(11),
+                CAST_SENDER_SET_QUEUE_REMOTE(12),
+                CAST_SENDER_SET_QUEUE_TOTAL(13),
+                PLAYER_REQUEST_PLAYBACK(14),
+                SKYJAMFE_FONT_DOWNLOAD_VIA_FONT_LOADER(15),
+                SKYJAMFE_FONT_DOWNLOAD_VIA_WINDOW_PERFORMANCE(16),
+                SKYJAMFE_STATIC_ASSET_CSS_DOWNLOAD(17),
+                SKYJAMFE_STATIC_ASSET_CSS_DOWNLOAD_SW(18),
+                SKYJAMFE_STATIC_ASSET_JS_DOWNLOAD(19),
+                SKYJAMFE_STATIC_ASSET_JS_DOWNLOAD_SW(20),
+                UI_REQUEST_PLAYBACK(21),
+                UNKNOWN_EVENT_TYPE(22),
+                WEB_MSE_PLAY(23);
+                private final int value;
+
+                EventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static EventType forNumber(int number) {
+                    for (EventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum TimingType {
+                AFTER(0),
+                BEFORE(1),
+                LATENCY(2),
+                UNKNOWN_TIMING_TYPE(3);
+                private final int value;
+
+                TimingType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static TimingType forNumber(int number) {
+                    for (TimingType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class ActivityEventInfoOrBuilder extends ExtendableMessageNano<ActivityEventInfoOrBuilder> {
+            public ActivityEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public ActivityEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum AdUnitPlatform {
+            DESKTOP(0),
+            MOBILE(1),
+            TABLET(2),
+            UNKNOWN_AD_UNIT_PLATFORM(3);
+            private final int value;
+
+            AdUnitPlatform(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static AdUnitPlatform forNumber(int number) {
+                for (AdUnitPlatform e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AdUnitPlatformVerifier extends ExtendableMessageNano<AdUnitPlatformVerifier> {
+                public AdUnitPlatformVerifier clear() {
+                    return this;
+                }
+                @Override
+                public AdUnitPlatformVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class AndroidDebugEventInfoOrBuilder extends ExtendableMessageNano<AndroidDebugEventInfoOrBuilder> {
+            public AndroidDebugEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public AndroidDebugEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class AndroidGpmApiUseInfoOrBuilder extends ExtendableMessageNano<AndroidGpmApiUseInfoOrBuilder> {
+            public AndroidGpmApiUseInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public AndroidGpmApiUseInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class AudioAdEventInfoOrBuilder extends ExtendableMessageNano<AudioAdEventInfoOrBuilder> {
+            public AudioAdEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public AudioAdEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class CardOrBuilder extends ExtendableMessageNano<CardOrBuilder> {
+            public CardOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public CardOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class CastEventInfoOrBuilder extends ExtendableMessageNano<CastEventInfoOrBuilder> {
+            public CastEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public CastEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class CastSenderEventInfoOrBuilder extends ExtendableMessageNano<CastSenderEventInfoOrBuilder> {
+            public CastSenderEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public CastSenderEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class CastUserActionEventInfoOrBuilder extends ExtendableMessageNano<CastUserActionEventInfoOrBuilder> {
+            public CastUserActionEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public CastUserActionEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class ContainerIdOrBuilder extends ExtendableMessageNano<ContainerIdOrBuilder> {
+            public ContainerIdOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public ContainerIdOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class ContainerOrBuilder extends ExtendableMessageNano<ContainerOrBuilder> {
+            public ContainerOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public ContainerOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum Controller {
+            ANDROID_AUTO_CONTROLLER(0),
+            CHROME_EXTENSION(1),
+            DEFAULT(2),
+            IOS_CARPLAY(3),
+            LOCKSCREEN(4),
+            NOTIFICATION_SHADE(5),
+            UNKNOWN_CONTROLLER(6),
+            WIDGET(7);
+            private final int value;
+
+            Controller(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static Controller forNumber(int number) {
+                for (Controller e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DatabaseResetEventInfoOrBuilder extends ExtendableMessageNano<DatabaseResetEventInfoOrBuilder> {
+            public DatabaseResetEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public DatabaseResetEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DebugEventInfoOrBuilder extends ExtendableMessageNano<DebugEventInfoOrBuilder> {
+            public DebugEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public DebugEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DetailPageInfoOrBuilder extends ExtendableMessageNano<DetailPageInfoOrBuilder> {
+            public DetailPageInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public DetailPageInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DisplayAdEventInfoOrBuilder extends ExtendableMessageNano<DisplayAdEventInfoOrBuilder> {
+            public DisplayAdEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public DisplayAdEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DownloadEventInfoOrBuilder extends ExtendableMessageNano<DownloadEventInfoOrBuilder> {
+            public DownloadEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public DownloadEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class GcmEventInfoOrBuilder extends ExtendableMessageNano<GcmEventInfoOrBuilder> {
+            public GcmEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public GcmEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class GiftEventInfoOrBuilder extends ExtendableMessageNano<GiftEventInfoOrBuilder> {
+            public GiftEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public GiftEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class InnerjamEventInfoOrBuilder extends ExtendableMessageNano<InnerjamEventInfoOrBuilder> {
+            public InnerjamEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public InnerjamEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class InnerjamRequestTriggerInfoOrBuilder extends ExtendableMessageNano<InnerjamRequestTriggerInfoOrBuilder> {
+            public InnerjamRequestTriggerInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public InnerjamRequestTriggerInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class IntentOrBuilder extends ExtendableMessageNano<IntentOrBuilder> {
+            public IntentOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public IntentOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class LatencyEventInfoOrBuilder extends ExtendableMessageNano<LatencyEventInfoOrBuilder> {
+            public LatencyEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public LatencyEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class MediaStoreMismatchRecoveryEventInfoOrBuilder extends ExtendableMessageNano<MediaStoreMismatchRecoveryEventInfoOrBuilder> {
+            public MediaStoreMismatchRecoveryEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public MediaStoreMismatchRecoveryEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class MemorySnapshotInfoOrBuilder extends ExtendableMessageNano<MemorySnapshotInfoOrBuilder> {
+            public MemorySnapshotInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public MemorySnapshotInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class NavigationEventInfoOrBuilder extends ExtendableMessageNano<NavigationEventInfoOrBuilder> {
+            public NavigationEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public NavigationEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class NotificationEventInfoOrBuilder extends ExtendableMessageNano<NotificationEventInfoOrBuilder> {
+            public NotificationEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public NotificationEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class PinningEventInfoOrBuilder extends ExtendableMessageNano<PinningEventInfoOrBuilder> {
+            public PinningEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public PinningEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class PlaybackLatencyEventInfoOrBuilder extends ExtendableMessageNano<PlaybackLatencyEventInfoOrBuilder> {
+            public PlaybackLatencyEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public PlaybackLatencyEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class PlayerEventInfoOrBuilder extends ExtendableMessageNano<PlayerEventInfoOrBuilder> {
+            public PlayerEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public PlayerEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class QueueEventInfoOrBuilder extends ExtendableMessageNano<QueueEventInfoOrBuilder> {
+            public QueueEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public QueueEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class RadioSeedOrBuilder extends ExtendableMessageNano<RadioSeedOrBuilder> {
+            public RadioSeedOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public RadioSeedOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class SignupEventInfoOrBuilder extends ExtendableMessageNano<SignupEventInfoOrBuilder> {
+            public SignupEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public SignupEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class SyncEventInfoOrBuilder extends ExtendableMessageNano<SyncEventInfoOrBuilder> {
+            public SyncEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public SyncEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class TimingEventInfoOrBuilder extends ExtendableMessageNano<TimingEventInfoOrBuilder> {
+            public TimingEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public TimingEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class UploadEventInfoOrBuilder extends ExtendableMessageNano<UploadEventInfoOrBuilder> {
+            public UploadEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public UploadEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum UserServiceLevel {
+            ALL_ACCESS(0),
+            BASIC(1),
+            NONE(2),
+            UNKNOWN_USER_SERVICE_LEVEL(3);
+            private final int value;
+
+            UserServiceLevel(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static UserServiceLevel forNumber(int number) {
+                for (UserServiceLevel e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class VideoAdEventInfoOrBuilder extends ExtendableMessageNano<VideoAdEventInfoOrBuilder> {
+            public VideoAdEventInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public VideoAdEventInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class WoodstockSessionInfoOrBuilder extends ExtendableMessageNano<WoodstockSessionInfoOrBuilder> {
+            public WoodstockSessionInfoOrBuilder clear() {
+                return this;
+            }
+            @Override
+            public WoodstockSessionInfoOrBuilder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class AndroidDebugEventInfo extends ExtendableMessageNano<AndroidDebugEventInfo> {
+            public AndroidDebugEventInfo clear() {
+                return this;
+            }
+            @Override
+            public AndroidDebugEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum AndroidDebugEventType {
+                GSA_GPM_ACCOUNT_SKEW(0),
+                SHARED_PLAYLIST_FREQUENT_UPDATE(1),
+                STORAGE_PERMISSIONS_PLAYBACK_ERROR(2),
+                SUBSCRIPTION_STATE_SKEW(3),
+                UNKNOWN_ANDROID_DEBUG_EVENT_TYPE(4);
+                private final int value;
+
+                AndroidDebugEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static AndroidDebugEventType forNumber(int number) {
+                    for (AndroidDebugEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class AndroidDebugEventTypeVerifier extends ExtendableMessageNano<AndroidDebugEventTypeVerifier> {
+                    public AndroidDebugEventTypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public AndroidDebugEventTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class Builder extends ExtendableMessageNano<Builder> {
+            public Builder clear() {
+                return this;
+            }
+            @Override
+            public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class CastEventInfo extends ExtendableMessageNano<CastEventInfo> {
+            public CastEventInfo clear() {
+                return this;
+            }
+            @Override
+            public CastEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class CastUserActionEventInfo extends ExtendableMessageNano<CastUserActionEventInfo> {
+            public CastUserActionEventInfo clear() {
+                return this;
+            }
+            @Override
+            public CastUserActionEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class ContainerId extends ExtendableMessageNano<ContainerId> {
+            public ContainerId clear() {
+                return this;
+            }
+            @Override
+            public ContainerId mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DatabaseResetEventInfo extends ExtendableMessageNano<DatabaseResetEventInfo> {
+            public DatabaseResetEventInfo clear() {
+                return this;
+            }
+            @Override
+            public DatabaseResetEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class GiftEventInfo extends ExtendableMessageNano<GiftEventInfo> {
+            public GiftEventInfo clear() {
+                return this;
+            }
+            @Override
+            public GiftEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class MediaStoreMismatchRecoveryEventInfo extends ExtendableMessageNano<MediaStoreMismatchRecoveryEventInfo> {
+            public MediaStoreMismatchRecoveryEventInfo clear() {
+                return this;
+            }
+            @Override
+            public MediaStoreMismatchRecoveryEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum RecoveryResult {
+                FAIL_IMPORTED_LESS_THAN_AVAILABLE(0),
+                SUCCESSFUL(1),
+                UNKNOWN_RESULT(2);
+                private final int value;
+
+                RecoveryResult(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static RecoveryResult forNumber(int number) {
+                    for (RecoveryResult e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class RecoveryResultVerifier extends ExtendableMessageNano<RecoveryResultVerifier> {
+                    public RecoveryResultVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public RecoveryResultVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class PlaybackLatencyEventInfo extends ExtendableMessageNano<PlaybackLatencyEventInfo> {
+            public PlaybackLatencyEventInfo clear() {
+                return this;
+            }
+            @Override
+            public PlaybackLatencyEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped enum; rebuilt from dex */
+            public enum PlaybackLatencyEventType {
+                ANDROID_EXO_PLAYER_CONTROLLER_SET_DATA_SOURCE_TO_START(0),
+                ANDROID_LAMP_SET_DATA_SOURCE_TO_START(1),
+                ANDROID_MEDIA_PLAYER_CONTROLLER_SET_DATA_SOURCE_TO_START(2),
+                BOTGUARD_EVALUATION(3),
+                DOWNLOAD_REDIRECTS(4),
+                DOWNLOAD_STREAM_AUTH_REQUEST(5),
+                DOWNLOAD_STREAM_TIME_TO_FIRST_BYTE(6),
+                DROIDGUARD_EVALUATION(7),
+                UNKNOWN_EVENT_TYPE(8),
+                WEB_MSE_PLAY_REQUEST_TO_START(9);
+                private final int value;
+
+                PlaybackLatencyEventType(int value) {
+                    this.value = value;
+                }
+
+                public int getNumber() {
+                    return this.value;
+                }
+
+                public static PlaybackLatencyEventType forNumber(int number) {
+                    for (PlaybackLatencyEventType e : values()) {
+                        if (e.getNumber() == number) {
+                            return e;
+                        }
+                    }
+                    return null;
+                }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class PlaybackLatencyEventTypeVerifier extends ExtendableMessageNano<PlaybackLatencyEventTypeVerifier> {
+                    public PlaybackLatencyEventTypeVerifier clear() {
+                        return this;
+                    }
+                    @Override
+                    public PlaybackLatencyEventTypeVerifier mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class UploadEventInfo extends ExtendableMessageNano<UploadEventInfo> {
+            public UploadEventInfo clear() {
+                return this;
+            }
+            @Override
+            public UploadEventInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class WoodstockSessionInfo extends ExtendableMessageNano<WoodstockSessionInfo> {
+            public WoodstockSessionInfo clear() {
+                return this;
+            }
+            @Override
+            public WoodstockSessionInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class Builder extends ExtendableMessageNano<Builder> {
+                public Builder clear() {
+                    return this;
+                }
+                @Override
+                public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
                 }
             }
         }

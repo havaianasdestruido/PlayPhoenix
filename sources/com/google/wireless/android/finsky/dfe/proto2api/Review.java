@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class Review extends GeneratedMessageLite<Review, Builder> implements ReviewOrBuilder {
+public final class Review extends GeneratedMessageLite<Review, Review.Builder> implements ReviewOrBuilder {
     private static final Review DEFAULT_INSTANCE;
     private static volatile Parser<Review> PARSER;
     private DocV2 author_;
@@ -18,7 +18,7 @@ public final class Review extends GeneratedMessageLite<Review, Builder> implemen
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<Review, Builder> implements ReviewOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<Review, Review.Builder> implements ReviewOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

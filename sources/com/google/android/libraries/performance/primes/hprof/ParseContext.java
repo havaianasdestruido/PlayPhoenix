@@ -33,7 +33,7 @@ public final class ParseContext {
         buffer.getLong();
         this.typeSizes = Hprofs.getTypesSizes(this.idSize);
         this.rootTagSizes = IntIntMap.getDefaultInstance();
-        Hprofs.addRootTagSizes(this.idSize, new Hprofs.RootTagSizeMapper(this) { // from class: com.google.android.libraries.performance.primes.hprof.ParseContext$$Lambda$0
+        Hprofs.addRootTagSizes(this.idSize, new Hprofs.RootTagSizeMapper() { // from class: com.google.android.libraries.performance.primes.hprof.ParseContext$$Lambda$0
             private final ParseContext arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -61,8 +61,7 @@ public final class ParseContext {
             fileInputStream = new FileInputStream(hprofFile);
             try {
                 fileChannel = fileInputStream.getChannel();
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th_c2) {
                 fileChannel = null;
             }
         } catch (Throwable th3) {
@@ -77,15 +76,14 @@ public final class ParseContext {
             }
             fileInputStream.close();
             return parseContext;
-        } catch (Throwable th4) {
-            th = th4;
+        } catch (Throwable th_c) {
             if (fileChannel != null) {
                 fileChannel.close();
             }
             if (fileInputStream != null) {
                 fileInputStream.close();
             }
-            throw th;
+            throw th_c;
         }
     }
 

@@ -367,7 +367,7 @@ public final class AudioTrack {
     }
 
     private void maybeSampleSyncParams() {
-        Method method;
+        Method method = null;
         long playbackHeadPositionUs = this.audioTrackUtil.getPlaybackHeadPositionUs();
         if (playbackHeadPositionUs == 0) {
             return;

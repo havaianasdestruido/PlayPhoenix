@@ -284,9 +284,8 @@ public class MusicRequest {
                     throw new HttpResponseException(statusCode, sb7.toString());
                 }
             } catch (Throwable th2) {
-                th = th2;
                 releaseResponse(httpRequestBase, httpResponse);
-                throw th;
+                throw th2;
             }
         }
         throw new InterruptedException();

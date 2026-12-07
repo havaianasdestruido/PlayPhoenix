@@ -51,6 +51,7 @@ class zzal extends FunctionCallImplementation {
             String valueOf2 = String.valueOf(zze2);
             concat = valueOf2.length() != 0 ? "Hash: unknown algorithm: ".concat(valueOf2) : new String("Hash: unknown algorithm: ");
         }
+        return null;
     }
 
     @Override // com.google.android.gms.tagmanager.FunctionCallImplementation

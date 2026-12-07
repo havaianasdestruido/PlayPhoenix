@@ -326,7 +326,7 @@ public final class CpuProfilingService extends AbstractMetricService implements 
             }
             return new byte[0];
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 }

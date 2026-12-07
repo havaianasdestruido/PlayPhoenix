@@ -17,7 +17,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import com.google.android.finsky.protos.nano.DocV2;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.drawer.PlayDrawerLayout;
 import com.google.android.play.image.BitmapLoader;
 import com.google.android.play.image.FifeImageView;

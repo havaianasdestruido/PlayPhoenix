@@ -2,7 +2,7 @@ package com.google.android.libraries.bind.experimental.card;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.widget.BindingFrameLayout;
 
 /* loaded from: classes.dex */

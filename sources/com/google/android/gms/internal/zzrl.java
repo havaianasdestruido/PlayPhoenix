@@ -33,4 +33,5 @@ public class zzrl extends com.google.android.gms.common.internal.zzl<zzri> {
     public zzri zzqe() throws DeadObjectException {
         return (zzri) zzzw();
     }
+    public void zza(zzgx zzgxVar) {  }
 }

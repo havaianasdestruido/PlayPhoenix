@@ -66,7 +66,7 @@ public class TrackDownloadRequest extends BaseDownloadRequest<TrackDownloadProgr
     }
 
     @Override // com.google.android.music.download.BaseDownloadRequest
-    protected boolean shouldUpgrade(BaseDownloadRequest newRequest) {
+    public boolean shouldUpgrade(BaseDownloadRequest newRequest) {
         return super.shouldUpgrade(newRequest) && this.mSeekMillis == ((TrackDownloadRequest) newRequest).getSeekMillis();
     }
 

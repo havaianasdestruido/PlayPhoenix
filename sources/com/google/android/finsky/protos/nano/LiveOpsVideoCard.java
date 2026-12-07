@@ -1,17 +1,30 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class LiveOpsVideoCard extends ExtendableMessageNano<LiveOpsVideoCard> {
-    public LiveOpsCommonInfo commonInfo;
-    public Common.Image eventVideo;
-    public Common.Image eventVideoThumbnail;
+    public com.google.android.finsky.protos.nano.LiveOpsCommonInfo commonInfo;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image eventVideo;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image eventVideoThumbnail;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
+
+
 
     public LiveOpsVideoCard() {
         clear();
@@ -131,7 +144,7 @@ public final class LiveOpsVideoCard extends ExtendableMessageNano<LiveOpsVideoCa
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.eventVideo;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.eventVideo = image;
             } else if (readTag != 26) {
@@ -142,7 +155,7 @@ public final class LiveOpsVideoCard extends ExtendableMessageNano<LiveOpsVideoCa
                 Common.Image image3 = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image4 = this.eventVideoThumbnail;
                 if (image4 != null) {
-                    image3 = image4.toBuilder().mergeFrom((Common.Image.Builder) image3).build();
+                    image3 = image4;
                 }
                 this.eventVideoThumbnail = image3;
             }

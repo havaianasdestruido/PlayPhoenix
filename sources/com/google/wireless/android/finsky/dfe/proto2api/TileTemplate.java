@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TileTemplate extends GeneratedMessageLite<TileTemplate, Builder> implements TileTemplateOrBuilder {
+public final class TileTemplate extends GeneratedMessageLite<TileTemplate, TileTemplate.Builder> implements TileTemplateOrBuilder {
     private static final TileTemplate DEFAULT_INSTANCE;
     private static volatile Parser<TileTemplate> PARSER;
 
@@ -12,7 +12,7 @@ public final class TileTemplate extends GeneratedMessageLite<TileTemplate, Build
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<TileTemplate, Builder> implements TileTemplateOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<TileTemplate, TileTemplate.Builder> implements TileTemplateOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

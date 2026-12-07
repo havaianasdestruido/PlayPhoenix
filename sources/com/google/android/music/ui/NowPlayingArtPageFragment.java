@@ -215,7 +215,7 @@ public class NowPlayingArtPageFragment extends BaseFragment {
                     }
                 }
             });
-            this.mAlbum.setOnTouchListener(new View.OnTouchListener(this) { // from class: com.google.android.music.ui.NowPlayingArtPageFragment.6
+            this.mAlbum.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.music.ui.NowPlayingArtPageFragment.6
                 @Override // android.view.View.OnTouchListener
                 public boolean onTouch(View v, MotionEvent event) {
                     return false;

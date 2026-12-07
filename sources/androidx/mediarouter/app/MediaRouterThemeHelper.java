@@ -13,8 +13,7 @@ import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
 import android.view.View;
 import android.widget.ProgressBar;
-import androidx.mediarouter.R;
-
+import com.google.android.music.R;
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
 public final class MediaRouterThemeHelper {
@@ -81,7 +80,7 @@ public final class MediaRouterThemeHelper {
     /* JADX INFO: Access modifiers changed from: package-private */
     public static Context createThemedDialogContext(Context context, int i, boolean z) {
         if (i == 0) {
-            i = getThemeResource(context, !z ? android.support.v7.appcompat.R.attr.dialogTheme : android.support.v7.appcompat.R.attr.alertDialogTheme);
+            i = getThemeResource(context, !z ? com.google.android.music.R.attr.dialogTheme : com.google.android.music.R.attr.alertDialogTheme);
         }
         ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, i);
         if (getThemeResource(contextThemeWrapper, R.attr.mediaRouteTheme) == 0) {
@@ -119,7 +118,7 @@ public final class MediaRouterThemeHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static int getControllerColor(Context context, int i) {
-        if (ColorUtils.calculateContrast(-1, getThemeColor(context, i, android.support.v7.appcompat.R.attr.colorPrimary)) >= 3.0d) {
+        if (ColorUtils.calculateContrast(-1, getThemeColor(context, i, com.google.android.music.R.attr.colorPrimary)) >= 3.0d) {
             return -1;
         }
         return -570425344;
@@ -127,9 +126,9 @@ public final class MediaRouterThemeHelper {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static int getButtonTextColor(Context context) {
-        int themeColor = getThemeColor(context, 0, android.support.v7.appcompat.R.attr.colorPrimary);
+        int themeColor = getThemeColor(context, 0, com.google.android.music.R.attr.colorPrimary);
         if (ColorUtils.calculateContrast(themeColor, getThemeColor(context, 0, 16842801)) < 3.0d) {
-            return getThemeColor(context, 0, android.support.v7.appcompat.R.attr.colorAccent);
+            return getThemeColor(context, 0, com.google.android.music.R.attr.colorAccent);
         }
         return themeColor;
     }
@@ -142,8 +141,8 @@ public final class MediaRouterThemeHelper {
     /* JADX INFO: Access modifiers changed from: package-private */
     public static void setMediaControlsBackgroundColor(Context context, View view, View view2, boolean z) {
         int i;
-        int themeColor = getThemeColor(context, 0, android.support.v7.appcompat.R.attr.colorPrimary);
-        int themeColor2 = getThemeColor(context, 0, android.support.v7.appcompat.R.attr.colorPrimaryDark);
+        int themeColor = getThemeColor(context, 0, com.google.android.music.R.attr.colorPrimary);
+        int themeColor2 = getThemeColor(context, 0, com.google.android.music.R.attr.colorPrimaryDark);
         if (z && getControllerColor(context, 0) == -570425344) {
             i = -1;
         } else {
@@ -189,7 +188,7 @@ public final class MediaRouterThemeHelper {
 
     private static boolean isLightTheme(Context context) {
         TypedValue typedValue = new TypedValue();
-        return context.getTheme().resolveAttribute(android.support.v7.appcompat.R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
+        return context.getTheme().resolveAttribute(com.google.android.music.R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
     }
 
     private static int getThemeColor(Context context, int i, int i2) {

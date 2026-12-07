@@ -37,14 +37,15 @@ public abstract class TestCase extends Assert implements Test {
     }
 
     public void runBare() throws Throwable {
+        Throwable th = null;
         setUp();
         try {
             runTest();
             try {
                 tearDown();
                 th = null;
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th4) {
+                th = th4;
             }
         } catch (Throwable th2) {
             th = th2;

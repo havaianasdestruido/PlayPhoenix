@@ -1,19 +1,33 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.LinkActionParams;
+import com.google.wireless.android.finsky.dfe.proto2api.SetSubscriptionInstrumentActionParams;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.dfe.proto2api.LinkActionParams;
-import com.google.wireless.android.finsky.dfe.proto2api.SetSubscriptionInstrumentActionParams;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class NotificationCenterMessageActionParams extends ExtendableMessageNano<NotificationCenterMessageActionParams> {
-    private Link link;
-    private LinkActionParams linkActionParams;
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LinkActionParams linkActionParams;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SetSubscriptionInstrumentActionParams setSubscriptionInstrumentActionParams;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
     private int oneof_action_params_ = -1;
-    private SetSubscriptionInstrumentActionParams setSubscriptionInstrumentActionParams;
 
     public NotificationCenterMessageActionParams() {
         clear();
@@ -152,7 +166,7 @@ public final class NotificationCenterMessageActionParams extends ExtendableMessa
                 SetSubscriptionInstrumentActionParams setSubscriptionInstrumentActionParams = (SetSubscriptionInstrumentActionParams) input.readMessageLite(SetSubscriptionInstrumentActionParams.parser());
                 SetSubscriptionInstrumentActionParams setSubscriptionInstrumentActionParams2 = this.setSubscriptionInstrumentActionParams;
                 if (setSubscriptionInstrumentActionParams2 != null) {
-                    setSubscriptionInstrumentActionParams = setSubscriptionInstrumentActionParams2.toBuilder().mergeFrom((SetSubscriptionInstrumentActionParams.Builder) setSubscriptionInstrumentActionParams).build();
+                    setSubscriptionInstrumentActionParams = setSubscriptionInstrumentActionParams2;
                 }
                 this.setSubscriptionInstrumentActionParams = setSubscriptionInstrumentActionParams;
                 this.oneof_action_params_ = 1;
@@ -164,7 +178,7 @@ public final class NotificationCenterMessageActionParams extends ExtendableMessa
                 LinkActionParams linkActionParams = (LinkActionParams) input.readMessageLite(LinkActionParams.parser());
                 LinkActionParams linkActionParams2 = this.linkActionParams;
                 if (linkActionParams2 != null) {
-                    linkActionParams = linkActionParams2.toBuilder().mergeFrom((LinkActionParams.Builder) linkActionParams).build();
+                    linkActionParams = linkActionParams2;
                 }
                 this.linkActionParams = linkActionParams;
                 this.oneof_action_params_ = 2;

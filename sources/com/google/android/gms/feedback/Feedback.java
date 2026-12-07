@@ -30,19 +30,19 @@ public final class Feedback {
         }
 
         @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
+        public void setResult(Status obj) {
             super.zzb((zza) ((Status) obj));
         }
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */
-        public Status zzb(Status status) {
+        public Status zzbS(Status status) {
             return status;
         }
     }
 
     public static PendingResult<Status> silentSendFeedback(GoogleApiClient googleApiClient, final FeedbackOptions feedbackOptions) {
-        return googleApiClient.zza((GoogleApiClient) new zza(googleApiClient) { // from class: com.google.android.gms.feedback.Feedback.8
+        return googleApiClient.zza(new zza(googleApiClient) { // from class: com.google.android.gms.feedback.Feedback.8
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzaoh zzaohVar) throws RemoteException {
@@ -53,7 +53,7 @@ public final class Feedback {
     }
 
     public static PendingResult<Status> startFeedback(GoogleApiClient googleApiClient, final FeedbackOptions feedbackOptions) {
-        return googleApiClient.zza((GoogleApiClient) new zza(googleApiClient) { // from class: com.google.android.gms.feedback.Feedback.6
+        return googleApiClient.zza(new zza(googleApiClient) { // from class: com.google.android.gms.feedback.Feedback.6
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzaoh zzaohVar) throws RemoteException {

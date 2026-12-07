@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PromotionCampaignRewardDetail extends GeneratedMessageLite<PromotionCampaignRewardDetail, Builder> implements PromotionCampaignRewardDetailOrBuilder {
+public final class PromotionCampaignRewardDetail extends GeneratedMessageLite<PromotionCampaignRewardDetail, PromotionCampaignRewardDetail.Builder> implements PromotionCampaignRewardDetailOrBuilder {
     private static final PromotionCampaignRewardDetail DEFAULT_INSTANCE;
     private static volatile Parser<PromotionCampaignRewardDetail> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class PromotionCampaignRewardDetail extends GeneratedMessageLite<Pr
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PromotionCampaignRewardDetail, Builder> implements PromotionCampaignRewardDetailOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PromotionCampaignRewardDetail, PromotionCampaignRewardDetail.Builder> implements PromotionCampaignRewardDetailOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

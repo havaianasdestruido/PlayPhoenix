@@ -1,5 +1,7 @@
 package com.google.android.music.ui.tutorial;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -23,7 +25,6 @@ import com.google.android.music.tutorial.SelectAccountTask;
 import com.google.android.music.ui.adaptivepages.AdaptivePageFragment;
 import com.google.internal.play.music.innerjam.v1.resources.OfferFlowResourceIdV1Proto;
 import com.google.internal.play.music.innerjam.v1.resources.ResourceIdV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class AdaptiveSignupActivity extends TutorialActivity implements AdaptivePageUiEventListener, SelectAccountTask.Callbacks {

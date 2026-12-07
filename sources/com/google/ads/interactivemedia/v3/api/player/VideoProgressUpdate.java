@@ -37,7 +37,7 @@ public final class VideoProgressUpdate {
     }
 
     public int hashCode() {
-        return d.a(Float.valueOf(this.currentTime), Float.valueOf(this.duration));
+        return (d.a(Float.valueOf(this.currentTime), Float.valueOf(this.duration))) ? 1 : 0;
     }
 
     public String toString() {

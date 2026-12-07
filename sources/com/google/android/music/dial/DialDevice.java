@@ -1,5 +1,7 @@
 package com.google.android.music.dial;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.net.Uri;
 import android.os.Handler;
@@ -23,7 +25,6 @@ import com.google.android.music.dial.model.SubscribeCommandJson;
 import com.google.android.music.eventlog.MusicEventLogger;
 import com.google.android.music.log.Log;
 import com.google.android.music.utils.DebugUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -622,7 +623,7 @@ public abstract class DialDevice implements Handler.Callback, WebSocket.Listener
     }
 
     private WebSocket setupSocket() {
-        WebSocket createWebSocket;
+        WebSocket createWebSocket = null;
         if (LOGV) {
             Log.v("DIAL:DialDevice", String.format("setupSocket %s", this.mRemoteDeviceInfo));
         }
@@ -652,7 +653,7 @@ public abstract class DialDevice implements Handler.Callback, WebSocket.Listener
                     Log.v("DIAL:DialDevice", String.format("Socket device: %s url: %s attempt: %d - already connected", this.mRemoteDeviceInfo, applicationUrl.toString(), Integer.valueOf(i)));
                 }
                 initializeConnection(createWebSocket);
-                return createWebSocket;
+                return createWebSocket = null;
             }
             if (LOGV) {
                 Log.v("DIAL:DialDevice", String.format("Socket device: %s url: %s attempt: %d - waiting for connection", this.mRemoteDeviceInfo, applicationUrl.toString(), Integer.valueOf(i)));
@@ -669,7 +670,7 @@ public abstract class DialDevice implements Handler.Callback, WebSocket.Listener
                         Log.v("DIAL:DialDevice", String.format("Socket device: %s url: %s attempt: %d - connected", this.mRemoteDeviceInfo, applicationUrl.toString(), Integer.valueOf(i)));
                     }
                     initializeConnection(createWebSocket);
-                    return createWebSocket;
+                    return createWebSocket = null;
                 }
                 if (LOGV) {
                     Log.v("DIAL:DialDevice", String.format("Socket device: %s url: %s attempt: %d - connect failed.  Retrying.", this.mRemoteDeviceInfo, applicationUrl.toString(), Integer.valueOf(i)));

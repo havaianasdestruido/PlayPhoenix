@@ -12,7 +12,7 @@ public final class PhoneskyAppEditorialSynopsis {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AppEditorialSynopsis extends GeneratedMessageLite<AppEditorialSynopsis, Builder> implements AppEditorialSynopsisOrBuilder {
+    public static final class AppEditorialSynopsis extends GeneratedMessageLite<AppEditorialSynopsis, AppEditorialSynopsis.Builder> implements AppEditorialSynopsisOrBuilder {
         private static final AppEditorialSynopsis DEFAULT_INSTANCE;
         private static volatile Parser<AppEditorialSynopsis> PARSER;
 
@@ -20,7 +20,7 @@ public final class PhoneskyAppEditorialSynopsis {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<AppEditorialSynopsis, Builder> implements AppEditorialSynopsisOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<AppEditorialSynopsis, AppEditorialSynopsis.Builder> implements AppEditorialSynopsisOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

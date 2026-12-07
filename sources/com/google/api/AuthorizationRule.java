@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AuthorizationRule extends GeneratedMessageLite<AuthorizationRule, Builder> implements AuthorizationRuleOrBuilder {
+public final class AuthorizationRule extends GeneratedMessageLite<AuthorizationRule, AuthorizationRule.Builder> implements AuthorizationRuleOrBuilder {
     private static final AuthorizationRule DEFAULT_INSTANCE;
     private static volatile Parser<AuthorizationRule> PARSER;
 
@@ -12,7 +12,7 @@ public final class AuthorizationRule extends GeneratedMessageLite<AuthorizationR
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AuthorizationRule, Builder> implements AuthorizationRuleOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AuthorizationRule, AuthorizationRule.Builder> implements AuthorizationRuleOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

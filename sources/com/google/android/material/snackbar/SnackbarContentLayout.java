@@ -1,4 +1,5 @@
 package com.google.android.material.snackbar;
+import com.google.android.music.R;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -79,10 +80,10 @@ public class SnackbarContentLayout extends LinearLayout implements ContentViewCa
             super.onMeasure(r8, r9)
         L18:
             android.content.res.Resources r0 = r7.getResources()
-            int r1 = com.google.android.material.snackbar.R.dimen.design_snackbar_padding_vertical_2lines
+            int r1 = com.google.android.music.R.dimen.design_snackbar_padding_vertical_2lines
             int r0 = r0.getDimensionPixelSize(r1)
             android.content.res.Resources r1 = r7.getResources()
-            int r2 = com.google.android.material.snackbar.R.dimen.design_snackbar_padding_vertical
+            int r2 = com.google.android.music.R.dimen.design_snackbar_padding_vertical
             int r1 = r1.getDimensionPixelSize(r2)
             android.widget.TextView r2 = r7.messageView
             android.text.Layout r2 = r2.getLayout()

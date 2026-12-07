@@ -115,7 +115,7 @@ public final class StreamAllocation {
             }
             throw new IllegalStateException("expected " + this.stream + " but was " + httpStream);
         }
-        deallocate(false, false, true);
+        // unreachable (Phase01): deallocate(false, false, true);
     }
 
     private RouteDatabase routeDatabase() {

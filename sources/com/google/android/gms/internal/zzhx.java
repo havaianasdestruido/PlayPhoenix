@@ -49,15 +49,16 @@ public final class zzhx {
     public static final zzhy zzHu = new zzhy() { // from class: com.google.android.gms.internal.zzhx.10
         @Override // com.google.android.gms.internal.zzhy
         public void zza(zzqr zzqrVar, Map<String, String> map) {
+            JSONException e = null;
             JSONObject jSONObject;
             String str;
-            String optString;
-            Intent intent;
+            String optString = null;
+            Intent intent = null;
             PackageManager packageManager = zzqrVar.getContext().getPackageManager();
-            try {
-            } catch (JSONException e) {
-                jSONObject = new JSONObject();
+            {
             }
+                // jSONObject = new JSONObject();
+            // }
             try {
                 JSONArray jSONArray = new JSONObject(map.get("data")).getJSONArray("intents");
                 JSONObject jSONObject2 = new JSONObject();
@@ -92,13 +93,11 @@ public final class zzhx {
                             }
                         }
                     } catch (JSONException e2) {
-                        e = e2;
                         str = "Error parsing the intent data.";
                     }
                     try {
                         jSONObject2.put(optString, packageManager.resolveActivity(intent, 65536) != null);
                     } catch (JSONException e3) {
-                        e = e3;
                         str = "Error constructing openable urls response.";
                         zzpf.e(str, e);
                     }

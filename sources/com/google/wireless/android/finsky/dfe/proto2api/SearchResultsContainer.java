@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SearchResultsContainer extends GeneratedMessageLite<SearchResultsContainer, Builder> implements SearchResultsContainerOrBuilder {
+public final class SearchResultsContainer extends GeneratedMessageLite<SearchResultsContainer, SearchResultsContainer.Builder> implements SearchResultsContainerOrBuilder {
     private static final SearchResultsContainer DEFAULT_INSTANCE;
     private static volatile Parser<SearchResultsContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class SearchResultsContainer extends GeneratedMessageLite<SearchRes
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<SearchResultsContainer, Builder> implements SearchResultsContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<SearchResultsContainer, SearchResultsContainer.Builder> implements SearchResultsContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

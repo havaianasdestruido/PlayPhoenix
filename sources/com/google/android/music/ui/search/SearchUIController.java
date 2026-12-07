@@ -1,5 +1,7 @@
 package com.google.android.music.ui.search;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -39,7 +41,6 @@ import com.google.android.play.search.PlaySearchListener;
 import com.google.android.play.search.PlaySearchSuggestionModel;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;

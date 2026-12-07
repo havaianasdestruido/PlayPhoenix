@@ -8,17 +8,17 @@ import java.util.Set;
 /* compiled from: IMASDK */
 /* loaded from: classes.dex */
 public class k implements AdsRenderingSettings {
-    @com.google.ads.interactivemedia.v3.a.a.c(a = "uiElements")
+    @com.google.ads.interactivemedia.v3.a.a2.c(a = "uiElements")
     private Set<UiElement> c;
-    @com.google.ads.interactivemedia.v3.a.a.c(a = "enablePreloading")
+    @com.google.ads.interactivemedia.v3.a.a2.c(a = "enablePreloading")
     private boolean d;
-    @com.google.ads.interactivemedia.v3.a.a.c(a = "bitrate")
+    @com.google.ads.interactivemedia.v3.a.a2.c(a = "bitrate")
 
     /* renamed from: a  reason: collision with root package name */
     private int f153a = -1;
-    @com.google.ads.interactivemedia.v3.a.a.c(a = "mimeTypes")
+    @com.google.ads.interactivemedia.v3.a.a2.c(a = "mimeTypes")
     private List<String> b = null;
-    @com.google.ads.interactivemedia.v3.a.a.c(a = "loadVideoTimeout")
+    @com.google.ads.interactivemedia.v3.a.a2.c(a = "loadVideoTimeout")
     private int e = -1;
     private boolean f = true;
 

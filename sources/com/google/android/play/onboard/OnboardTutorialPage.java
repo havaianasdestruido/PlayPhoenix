@@ -4,8 +4,7 @@ import android.content.Context;
 import android.util.AttributeSet;
 import com.google.android.libraries.bind.data.Data;
 import com.google.android.libraries.bind.widget.BindingFrameLayout;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class OnboardTutorialPage extends BindingFrameLayout implements OnboardPage {
     protected OnboardHostControl mHostControl;

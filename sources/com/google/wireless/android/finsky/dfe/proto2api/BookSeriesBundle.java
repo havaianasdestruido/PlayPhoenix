@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class BookSeriesBundle extends GeneratedMessageLite<BookSeriesBundle, Builder> implements BookSeriesBundleOrBuilder {
+public final class BookSeriesBundle extends GeneratedMessageLite<BookSeriesBundle, BookSeriesBundle.Builder> implements BookSeriesBundleOrBuilder {
     private static final BookSeriesBundle DEFAULT_INSTANCE;
     private static volatile Parser<BookSeriesBundle> PARSER;
     private int bitField0_;
@@ -17,7 +17,7 @@ public final class BookSeriesBundle extends GeneratedMessageLite<BookSeriesBundl
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<BookSeriesBundle, Builder> implements BookSeriesBundleOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<BookSeriesBundle, BookSeriesBundle.Builder> implements BookSeriesBundleOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

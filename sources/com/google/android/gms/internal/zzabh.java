@@ -27,7 +27,7 @@ public final class zzabh implements zzabg {
 
     @Override // com.google.android.gms.internal.zzabg
     public PendingResult<Status> zzi(GoogleApiClient googleApiClient) {
-        return googleApiClient.zzb((GoogleApiClient) new zzabi.zza(this, googleApiClient) { // from class: com.google.android.gms.internal.zzabh.1
+        return googleApiClient.zzb(new zzabi.zza(this, googleApiClient) { // from class: com.google.android.gms.internal.zzabh.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzabj zzabjVar) throws RemoteException {

@@ -2,12 +2,12 @@ package com.google.android.libraries.performance.primes;
 
 /* loaded from: classes.dex */
 public final class PrimesProfilingConfigurations {
-    private final boolean enabled;
-    private final int maxBufferSizeBytes;
-    private final int sampleDurationMs;
-    private final int sampleDurationSkewMs;
-    private final int sampleFrequencyMicro;
-    private final double samplesPerEpoch;
+    private boolean enabled = false;
+    private int maxBufferSizeBytes = 0;
+    private int sampleDurationMs = 0;
+    private int sampleDurationSkewMs = 0;
+    private int sampleFrequencyMicro = 0;
+    private double samplesPerEpoch = 0d;
 
     public boolean isEnabled() {
         return this.enabled;

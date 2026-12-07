@@ -1,5 +1,7 @@
 package com.google.android.music.api;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.content.ContentValues;
 import android.content.UriMatcher;
@@ -23,7 +25,6 @@ import com.google.android.music.utils.ConfigUtils;
 import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.MusicUtils;
 import com.google.android.music.utils.PrivacyUtil;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 

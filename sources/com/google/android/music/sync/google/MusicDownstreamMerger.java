@@ -1,5 +1,6 @@
 package com.google.android.music.sync.google;
 
+import java.io.IOException;
 import android.accounts.Account;
 import android.content.Context;
 import android.database.ContentObserver;
@@ -228,9 +229,10 @@ class MusicDownstreamMerger extends DownstreamMerger {
         }
 
         private boolean processMergeEntryImpl(SyncablePlaylistEntry serverEntry, SyncablePlaylistEntry clientEntry) {
+            IOException e = null;
             try {
-            } catch (InvalidDataException e) {
-                Log.e(this.mTag, "Unable to merge a playlist entry.  Skipping entry.", e);
+            } catch (InvalidDataException e_caught) {
+                Log.e(this.mTag, "Unable to merge a playlist entry.  Skipping entry.", e_caught);
                 return false;
             }
             if (serverEntry.mIsDeleted) {
@@ -513,8 +515,9 @@ class MusicDownstreamMerger extends DownstreamMerger {
         }
 
         private boolean processMergeRadioStationImpl(SyncableRadioStation serverRadioStation, SyncableRadioStation clientRadioStation) {
+            IOException e = null;
             try {
-            } catch (InvalidDataException e) {
+            } catch (InvalidDataException e2) {
                 Log.e(this.mTag, "Unable to merge a radio station.  Skipping.", e);
                 return false;
             }

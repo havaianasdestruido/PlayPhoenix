@@ -1,12 +1,13 @@
 package com.google.android.music.ui;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.database.Cursor;
 import android.view.View;
 import com.google.android.music.document.Document;
 import com.google.android.music.medialist.MediaList;
 import com.google.android.music.net.NetworkPolicyMonitor;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 class AllTracksListAdapter extends TrackListAdapter {

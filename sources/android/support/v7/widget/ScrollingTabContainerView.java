@@ -6,7 +6,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
 import android.support.v7.app.ActionBar;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.ActionBarPolicy;
 import android.support.v7.widget.LinearLayoutCompat;
 import android.text.TextUtils;

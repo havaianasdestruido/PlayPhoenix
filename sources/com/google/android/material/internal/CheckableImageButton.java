@@ -24,7 +24,7 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
     }
 
     public CheckableImageButton(Context context, AttributeSet attrs) {
-        this(context, attrs, android.support.v7.appcompat.R.attr.imageButtonStyle);
+        this(context, attrs, com.google.android.music.R.attr.imageButtonStyle);
     }
 
     public CheckableImageButton(Context context, AttributeSet attrs, int defStyleAttr) {

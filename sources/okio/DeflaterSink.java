@@ -87,8 +87,7 @@ public final class DeflaterSink implements Sink {
         Throwable th = null;
         try {
             finishDeflate();
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th_c) {
         }
         try {
             this.deflater.end();
@@ -106,7 +105,13 @@ public final class DeflaterSink implements Sink {
         }
         this.closed = true;
         if (th != null) {
-            Util.sneakyRethrow(th);
+            try {
+                try {
+            } catch (Exception e2) {
+            }
+                Util.sneakyRethrow(th);
+            } catch (Exception e2) {
+            }
         }
     }
 

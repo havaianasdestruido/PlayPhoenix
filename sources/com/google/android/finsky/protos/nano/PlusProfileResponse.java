@@ -1,18 +1,33 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.OBSOLETE_PlusProfile;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.dfe.proto2api.OBSOLETE_PlusProfile;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PlusProfileResponse extends ExtendableMessageNano<PlusProfileResponse> {
-    private int bitField0_;
-    private boolean isGplusUser_;
-    public DocV2 partialUserProfile;
-    public OBSOLETE_PlusProfile plusProfile;
+    public com.google.android.finsky.protos.nano.DocV2 partialUserProfile;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.OBSOLETE_PlusProfile plusProfile;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+    public boolean isGplusUser_;
+
+
+
+
+
+
+
 
     public PlusProfileResponse() {
         clear();
@@ -119,7 +134,7 @@ public final class PlusProfileResponse extends ExtendableMessageNano<PlusProfile
                 OBSOLETE_PlusProfile oBSOLETE_PlusProfile = (OBSOLETE_PlusProfile) input.readMessageLite(OBSOLETE_PlusProfile.parser());
                 OBSOLETE_PlusProfile oBSOLETE_PlusProfile2 = this.plusProfile;
                 if (oBSOLETE_PlusProfile2 != null) {
-                    oBSOLETE_PlusProfile = oBSOLETE_PlusProfile2.toBuilder().mergeFrom((OBSOLETE_PlusProfile.Builder) oBSOLETE_PlusProfile).build();
+                    oBSOLETE_PlusProfile = oBSOLETE_PlusProfile2;
                 }
                 this.plusProfile = oBSOLETE_PlusProfile;
             } else if (readTag == 18) {

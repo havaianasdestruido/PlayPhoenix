@@ -22,7 +22,7 @@ public final class RadioSeedIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class RadioSeedId extends GeneratedMessageLite<RadioSeedId, Builder> implements RadioSeedIdOrBuilder {
+    public static final class RadioSeedId extends GeneratedMessageLite<RadioSeedId, RadioSeedId.Builder> implements RadioSeedIdOrBuilder {
         private static final RadioSeedId DEFAULT_INSTANCE;
         private static volatile Parser<RadioSeedId> PARSER;
         private int typeCase_ = 0;
@@ -159,7 +159,7 @@ public final class RadioSeedIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<RadioSeedId, Builder> implements RadioSeedIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<RadioSeedId, RadioSeedId.Builder> implements RadioSeedIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -282,7 +282,7 @@ public final class RadioSeedIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FeelingLuckySeedId extends GeneratedMessageLite<FeelingLuckySeedId, Builder> implements FeelingLuckySeedIdOrBuilder {
+    public static final class FeelingLuckySeedId extends GeneratedMessageLite<FeelingLuckySeedId, FeelingLuckySeedId.Builder> implements FeelingLuckySeedIdOrBuilder {
         private static final FeelingLuckySeedId DEFAULT_INSTANCE;
         private static volatile Parser<FeelingLuckySeedId> PARSER;
         private int feelingLucky_;
@@ -354,7 +354,7 @@ public final class RadioSeedIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<FeelingLuckySeedId, Builder> implements FeelingLuckySeedIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<FeelingLuckySeedId, FeelingLuckySeedId.Builder> implements FeelingLuckySeedIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

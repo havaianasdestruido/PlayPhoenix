@@ -1,5 +1,7 @@
 package com.google.android.music.notifications;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -9,7 +11,6 @@ import com.google.android.music.eventlog.MusicEventLogger;
 import com.google.android.music.log.Log;
 import com.google.android.music.sync.google.gcm.IntentUtils;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.concurrent.TimeUnit;
 
 @Deprecated

@@ -1,5 +1,7 @@
 package com.google.android.music.ui.mylibrary;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.database.Cursor;
 import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentActivity;
@@ -24,7 +26,6 @@ import com.google.android.music.ui.common.MediaListRecyclerAdapter;
 import com.google.android.music.ui.common.MediaListRecyclerFragment;
 import com.google.android.music.ui.common.SegmentedRecyclerAdapter;
 import com.google.android.music.ui.utils.ViewUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class PlaylistRecyclerFragment extends MediaListRecyclerFragment {

@@ -5,7 +5,7 @@ import android.content.res.Configuration;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.support.v4.app.FragmentTransaction;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.ActionMode;
 import android.util.AttributeSet;
 import android.view.KeyEvent;

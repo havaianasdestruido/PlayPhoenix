@@ -54,6 +54,7 @@ public abstract class RoomDatabase {
     }
 
     public void init(DatabaseConfiguration databaseConfiguration) {
+        boolean r2 = false;
         SupportSQLiteOpenHelper createOpenHelper = createOpenHelper(databaseConfiguration);
         this.mOpenHelper = createOpenHelper;
         if (createOpenHelper instanceof SQLiteCopyOpenHelper) {

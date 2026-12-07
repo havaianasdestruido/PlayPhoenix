@@ -51,7 +51,7 @@ public final class PhoneskyDecideBadges {
     }
 
     /* loaded from: classes2.dex */
-    public static final class KidsQualityDecideBadge extends GeneratedMessageLite<KidsQualityDecideBadge, Builder> implements KidsQualityDecideBadgeOrBuilder {
+    public static final class KidsQualityDecideBadge extends GeneratedMessageLite<KidsQualityDecideBadge, KidsQualityDecideBadge.Builder> implements KidsQualityDecideBadgeOrBuilder {
         private static final KidsQualityDecideBadge DEFAULT_INSTANCE;
         private static volatile Parser<KidsQualityDecideBadge> PARSER;
 
@@ -59,7 +59,7 @@ public final class PhoneskyDecideBadges {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<KidsQualityDecideBadge, Builder> implements KidsQualityDecideBadgeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<KidsQualityDecideBadge, KidsQualityDecideBadge.Builder> implements KidsQualityDecideBadgeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

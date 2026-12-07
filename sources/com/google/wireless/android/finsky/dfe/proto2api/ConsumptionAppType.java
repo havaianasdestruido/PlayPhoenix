@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ConsumptionAppType extends GeneratedMessageLite<ConsumptionAppType, Builder> implements ConsumptionAppTypeOrBuilder {
+public final class ConsumptionAppType extends GeneratedMessageLite<ConsumptionAppType, ConsumptionAppType.Builder> implements ConsumptionAppTypeOrBuilder {
     private static final ConsumptionAppType DEFAULT_INSTANCE;
     private static volatile Parser<ConsumptionAppType> PARSER;
 
@@ -67,7 +67,7 @@ public final class ConsumptionAppType extends GeneratedMessageLite<ConsumptionAp
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ConsumptionAppType, Builder> implements ConsumptionAppTypeOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ConsumptionAppType, ConsumptionAppType.Builder> implements ConsumptionAppTypeOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

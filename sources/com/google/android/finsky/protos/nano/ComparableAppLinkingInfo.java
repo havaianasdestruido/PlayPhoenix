@@ -13,14 +13,35 @@ import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public final class ComparableAppLinkingInfo extends ExtendableMessageNano<ComparableAppLinkingInfo> {
-    private String actionText_;
-    public FileMetadata[] appFileMetadata;
-    private String appName_;
-    private int bitField0_;
-    public Link detailsLink;
-    private String mainMessage_;
-    private String packageName_;
-    private byte[] serverLogsCookie_;
+    public java.lang.String actionText_;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.FileMetadata[] appFileMetadata;
+
+    public java.lang.String appName_;
+
+    public com.google.android.finsky.protos.nano.Link detailsLink;
+
+    public java.lang.String mainMessage_;
+
+    public java.lang.String packageName_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+    public byte[] serverLogsCookie_;
+
+
+
+
 
     public ComparableAppLinkingInfo() {
         clear();

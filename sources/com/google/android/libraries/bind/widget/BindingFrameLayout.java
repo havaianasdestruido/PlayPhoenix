@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.util.AttributeSet;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.card.EditableCardGroup;
 import com.google.android.libraries.bind.data.BindingViewGroup;
 import com.google.android.libraries.bind.data.Data;

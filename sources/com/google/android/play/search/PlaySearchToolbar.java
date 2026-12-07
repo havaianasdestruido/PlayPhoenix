@@ -18,7 +18,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.image.BitmapLoader;
 import java.util.HashMap;
 import java.util.List;

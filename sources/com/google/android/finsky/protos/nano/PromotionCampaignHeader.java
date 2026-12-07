@@ -1,4 +1,6 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.AppSpecificCampaignInfo;
+import com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignRewardDetailRow;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.Parser;
@@ -7,21 +9,42 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.AppSpecificCampaignInfo;
-import com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignRewardDetailRow;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PromotionCampaignHeader extends ExtendableMessageNano<PromotionCampaignHeader> {
-    public AppSpecificCampaignInfo appSpecificCampaignInfo;
-    private int bitField0_;
-    private String buttonBackgroundColorArgb_;
-    public Link buttonLink;
-    private String buttonText_;
-    private boolean newAcquisition_;
-    public PromotionCampaignButton primaryButton;
-    public PromotionCampaignRewardDetailRow[] rewardDetailRow;
-    private String termsLinkTextHtml_;
+    public com.google.wireless.android.finsky.dfe.proto2api.AppSpecificCampaignInfo appSpecificCampaignInfo;
+
+    public java.lang.String buttonBackgroundColorArgb_;
+
+    public com.google.android.finsky.protos.nano.Link buttonLink;
+
+    public java.lang.String buttonText_;
+
+    public com.google.android.finsky.protos.nano.PromotionCampaignButton primaryButton;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignRewardDetailRow[] rewardDetailRow;
+
+    public java.lang.String termsLinkTextHtml_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+
+
+
+    public int cachedSize;
+
+    public boolean newAcquisition_;
+
+
+
+
+
+
+
 
     public PromotionCampaignHeader() {
         clear();
@@ -251,7 +274,7 @@ public final class PromotionCampaignHeader extends ExtendableMessageNano<Promoti
                 AppSpecificCampaignInfo appSpecificCampaignInfo = (AppSpecificCampaignInfo) input.readMessageLite(AppSpecificCampaignInfo.parser());
                 AppSpecificCampaignInfo appSpecificCampaignInfo2 = this.appSpecificCampaignInfo;
                 if (appSpecificCampaignInfo2 != null) {
-                    appSpecificCampaignInfo = appSpecificCampaignInfo2.toBuilder().mergeFrom((AppSpecificCampaignInfo.Builder) appSpecificCampaignInfo).build();
+                    appSpecificCampaignInfo = appSpecificCampaignInfo2;
                 }
                 this.appSpecificCampaignInfo = appSpecificCampaignInfo;
             }

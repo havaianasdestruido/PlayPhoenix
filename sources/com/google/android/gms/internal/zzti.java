@@ -45,4 +45,5 @@ public final class zzti extends com.google.android.gms.common.internal.zzl<zztk>
     protected Bundle zzql() {
         return this.zzals;
     }
+    public void zza(zzgx zzgxVar) {  }
 }

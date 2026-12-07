@@ -421,7 +421,7 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
     }
 
     @Override // com.google.common.collect.ImmutableMap
-    boolean isPartialView() {
+    public boolean isPartialView() {
         return false;
     }
 }

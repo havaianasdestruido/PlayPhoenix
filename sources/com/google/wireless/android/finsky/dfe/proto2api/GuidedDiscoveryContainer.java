@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class GuidedDiscoveryContainer extends GeneratedMessageLite<GuidedDiscoveryContainer, Builder> implements GuidedDiscoveryContainerOrBuilder {
+public final class GuidedDiscoveryContainer extends GeneratedMessageLite<GuidedDiscoveryContainer, GuidedDiscoveryContainer.Builder> implements GuidedDiscoveryContainerOrBuilder {
     private static final GuidedDiscoveryContainer DEFAULT_INSTANCE;
     private static volatile Parser<GuidedDiscoveryContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class GuidedDiscoveryContainer extends GeneratedMessageLite<GuidedD
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<GuidedDiscoveryContainer, Builder> implements GuidedDiscoveryContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<GuidedDiscoveryContainer, GuidedDiscoveryContainer.Builder> implements GuidedDiscoveryContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

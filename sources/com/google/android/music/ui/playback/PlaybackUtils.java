@@ -1,5 +1,7 @@
 package com.google.android.music.ui.playback;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -26,7 +28,6 @@ import com.google.android.music.utils.MusicUtils;
 import com.google.android.music.utils.async.AsyncRunner;
 import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public final class PlaybackUtils {

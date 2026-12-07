@@ -109,7 +109,7 @@ public class KeeponSchedulingService extends AbstractSchedulingService<TrackDown
     }
 
     @Override // com.google.android.music.download.AbstractSchedulingService
-    protected void injectDependencies() {
+    public void injectDependencies() {
         super.injectDependencies();
         this.mClock = Factory.getClock();
     }

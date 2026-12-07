@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class IapData extends GeneratedMessageLite<IapData, Builder> implements IapDataOrBuilder {
+public final class IapData extends GeneratedMessageLite<IapData, IapData.Builder> implements IapDataOrBuilder {
     private static final IapData DEFAULT_INSTANCE;
     private static volatile Parser<IapData> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class IapData extends GeneratedMessageLite<IapData, Builder> implem
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<IapData, Builder> implements IapDataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<IapData, IapData.Builder> implements IapDataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

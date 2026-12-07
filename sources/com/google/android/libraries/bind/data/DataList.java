@@ -22,11 +22,11 @@ public class DataList {
     private CopyOnWriteArraySet<DataListListener> dataListListeners;
     private int dataVersion;
     private boolean hasPendingPropagatedRefresh;
-    private final Snapshot invalidSnapshot;
+    private Snapshot invalidSnapshot = null;
     private boolean isAutoRefreshing;
     protected Logd logd;
-    private final PriorityDataObservable observable;
-    protected final int primaryKey;
+    private PriorityDataObservable observable = null;
+    protected int primaryKey = 0;
     private boolean propagatingRefreshEnabled;
     private boolean registeredForInvalidation;
     private Snapshot snapshot;
@@ -292,7 +292,7 @@ public class DataList {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public void postCancelledRefresh() {
-        Runnable runnable = new Runnable(this) { // from class: com.google.android.libraries.bind.data.DataList$$Lambda$1
+        Runnable runnable = new Runnable() { // from class: com.google.android.libraries.bind.data.DataList$$Lambda$1
             private final DataList arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

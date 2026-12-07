@@ -38,7 +38,7 @@ public abstract class AsyncBroadcastReceiver extends LifecycleLoggedBroadcastRec
     }
 
     protected Executor newExecutor() {
-        return new Executor(this) { // from class: com.google.android.music.utils.async.AsyncBroadcastReceiver.2
+        return new Executor() { // from class: com.google.android.music.utils.async.AsyncBroadcastReceiver.2
             @Override // java.util.concurrent.Executor
             public void execute(Runnable runnable) {
                 MusicUtils.runAsync(runnable);

@@ -7,25 +7,87 @@ import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InvalidProtocolBufferNanoException;
 import com.google.protobuf.nano.MessageNano;
 import com.google.wireless.android.skyjam.proto.log.client.DownloadEventInfo;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
 import java.io.IOException;
 
 /* loaded from: classes2.dex */
 public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEvent> {
-    public PlayMusicLogClient.PlaylogMusicClientExtension.CastEventInfo castEventInfo;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.CastUserActionEventInfo castUserActionEventInfo;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.DatabaseResetEventInfo databaseResetEventInfo;
-    public DownloadEventInfo downloadEvent;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo downloadEventGws;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.GiftEventInfo giftEvent;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo innerjamRequestTriggerInfo;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo mediastoreRecoveryEventInfo;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo playbackLatencyEventInfo;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo timingEventInfo;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.UploadEventInfo uploadEvent;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.UserServiceLevel userServiceLevel;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.WoodstockSessionInfo woodstockSessionInfo;
+
+
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastEventInfo castEventInfo;
+
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastUserActionEventInfo castUserActionEventInfo;
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DatabaseResetEventInfo databaseResetEventInfo;
+
+
+    public com.google.wireless.android.skyjam.proto.log.client.DownloadEventInfo downloadEvent;
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo downloadEventGws;
+
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.GiftEventInfo giftEvent;
+
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo innerjamRequestTriggerInfo;
+
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo mediastoreRecoveryEventInfo;
+
+
+
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo playbackLatencyEventInfo;
+
+
+
+
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo timingEventInfo;
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.UploadEventInfo uploadEvent;
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.UserServiceLevel userServiceLevel;
+
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.WoodstockSessionInfo woodstockSessionInfo;
+
+
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public Long clientId = null;
     public Long parentClientId = null;
     public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEvent = null;

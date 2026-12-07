@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AcquireMultipleAppsAction extends GeneratedMessageLite<AcquireMultipleAppsAction, Builder> implements AcquireMultipleAppsActionOrBuilder {
+public final class AcquireMultipleAppsAction extends GeneratedMessageLite<AcquireMultipleAppsAction, AcquireMultipleAppsAction.Builder> implements AcquireMultipleAppsActionOrBuilder {
     private static final AcquireMultipleAppsAction DEFAULT_INSTANCE;
     private static volatile Parser<AcquireMultipleAppsAction> PARSER;
 
@@ -12,7 +12,7 @@ public final class AcquireMultipleAppsAction extends GeneratedMessageLite<Acquir
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AcquireMultipleAppsAction, Builder> implements AcquireMultipleAppsActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AcquireMultipleAppsAction, AcquireMultipleAppsAction.Builder> implements AcquireMultipleAppsActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

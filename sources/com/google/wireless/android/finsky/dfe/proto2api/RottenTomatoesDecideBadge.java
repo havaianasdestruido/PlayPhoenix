@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RottenTomatoesDecideBadge extends GeneratedMessageLite<RottenTomatoesDecideBadge, Builder> implements RottenTomatoesDecideBadgeOrBuilder {
+public final class RottenTomatoesDecideBadge extends GeneratedMessageLite<RottenTomatoesDecideBadge, RottenTomatoesDecideBadge.Builder> implements RottenTomatoesDecideBadgeOrBuilder {
     private static final RottenTomatoesDecideBadge DEFAULT_INSTANCE;
     private static volatile Parser<RottenTomatoesDecideBadge> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class RottenTomatoesDecideBadge extends GeneratedMessageLite<Rotten
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<RottenTomatoesDecideBadge, Builder> implements RottenTomatoesDecideBadgeOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<RottenTomatoesDecideBadge, RottenTomatoesDecideBadge.Builder> implements RottenTomatoesDecideBadgeOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AndroidTvImmersiveVideoRowContainer extends GeneratedMessageLite<AndroidTvImmersiveVideoRowContainer, Builder> implements AndroidTvImmersiveVideoRowContainerOrBuilder {
+public final class AndroidTvImmersiveVideoRowContainer extends GeneratedMessageLite<AndroidTvImmersiveVideoRowContainer, AndroidTvImmersiveVideoRowContainer.Builder> implements AndroidTvImmersiveVideoRowContainerOrBuilder {
     private static final AndroidTvImmersiveVideoRowContainer DEFAULT_INSTANCE;
     private static volatile Parser<AndroidTvImmersiveVideoRowContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class AndroidTvImmersiveVideoRowContainer extends GeneratedMessageL
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AndroidTvImmersiveVideoRowContainer, Builder> implements AndroidTvImmersiveVideoRowContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AndroidTvImmersiveVideoRowContainer, AndroidTvImmersiveVideoRowContainer.Builder> implements AndroidTvImmersiveVideoRowContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

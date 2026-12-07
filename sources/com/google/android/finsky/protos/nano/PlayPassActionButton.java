@@ -7,10 +7,24 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PlayPassActionButton extends ExtendableMessageNano<PlayPassActionButton> {
-    private String actionButtonDescription_;
-    public Link actionButtonLink;
-    private String actionButtonText_;
-    private int bitField0_;
+    public java.lang.String actionButtonDescription_;
+
+    public com.google.android.finsky.protos.nano.Link actionButtonLink;
+
+    public java.lang.String actionButtonText_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
 
     public PlayPassActionButton() {
         clear();

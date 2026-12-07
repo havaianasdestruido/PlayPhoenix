@@ -129,7 +129,12 @@ public class GPlusShareActivity extends LifecycleLoggedActivity {
         @Override // android.os.Handler
         public void handleMessage(Message msg) {
             if (msg.what == 1) {
-                final SharePreviewResponse createShareUrl = createShareUrl();
+                final SharePreviewResponse[] shareUrlHolder = new SharePreviewResponse[1];
+                try {
+                    shareUrlHolder[0] = createShareUrl();
+                } catch (Exception e2) {
+                }
+                final SharePreviewResponse createShareUrl = shareUrlHolder[0];
                 GPlusShareActivity.this.runOnUiThread(new Runnable() { // from class: com.google.android.music.ui.GPlusShareActivity.AsyncShareWorker.1
                     @Override // java.lang.Runnable
                     public void run() {
@@ -153,9 +158,9 @@ public class GPlusShareActivity extends LifecycleLoggedActivity {
             throw new IllegalArgumentException(sb.toString());
         }
 
-        private SharePreviewResponse createShareUrl() {
-            HttpResponse execute;
-            int statusCode;
+        private SharePreviewResponse createShareUrl()  throws IOException {
+            HttpResponse execute = null;
+            int statusCode = 0;
             GPlusShareActivity gPlusShareActivity = GPlusShareActivity.this;
             MusicAuthInfo musicAuthInfo = new MusicAuthInfo(gPlusShareActivity);
             String valueOf = String.valueOf(Gservices.getLong(GPlusShareActivity.this.getApplicationContext().getContentResolver(), "android_id", 0L));

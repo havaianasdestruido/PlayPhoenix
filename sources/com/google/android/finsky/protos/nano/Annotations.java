@@ -1,15 +1,4 @@
 package com.google.android.finsky.protos.nano;
-
-import android.support.v4.app.FragmentTransaction;
-import android.support.v4.app.NotificationCompat;
-import com.google.protobuf.CodedOutputStream;
-import com.google.protobuf.Parser;
-import com.google.protobuf.nano.CodedInputByteBufferNano;
-import com.google.protobuf.nano.CodedOutputByteBufferNano;
-import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.protobuf.nano.InternalNano;
-import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.billing.nano.PurchaseHistoryDetails;
 import com.google.wireless.android.finsky.dfe.proto2api.Advertisement;
 import com.google.wireless.android.finsky.dfe.proto2api.AppsMdpDetails;
 import com.google.wireless.android.finsky.dfe.proto2api.AppsModularMdpMetadata;
@@ -47,91 +36,265 @@ import com.google.wireless.android.finsky.dfe.proto2api.UserVoteCard;
 import com.google.wireless.android.finsky.dfe.proto2api.Warning;
 import com.google.wireless.android.finsky.dfe.proto2api.WideCardInfoMetadataSection;
 import com.google.wireless.android.finsky.dfe.proto2api.WideMediaMetadata;
-import com.google.wireless.android.finsky.dfe.video.proto2api.VideoAnnotations;
 import com.google.wireless.android.finsky.proto2api.Common;
+
+import android.support.v4.app.FragmentTransaction;
+import android.support.v4.app.NotificationCompat;
+import com.google.protobuf.CodedOutputStream;
+import com.google.protobuf.Parser;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import com.google.protobuf.nano.CodedOutputByteBufferNano;
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.InternalNano;
+import com.google.protobuf.nano.WireFormatNano;
+import com.google.wireless.android.finsky.dfe.billing.nano.PurchaseHistoryDetails;
+import com.google.wireless.android.finsky.dfe.video.proto2api.VideoAnnotations;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class Annotations extends ExtendableMessageNano<Annotations> {
-    public Advertisement advertisement;
-    private String applicableVoucherDescription_;
-    public AppsMdpDetails appsMdpDetails;
-    public AppsModularMdpMetadata appsModularMdpMetadata;
-    private String attributionHtml_;
-    public Badge[] badge;
-    public Badge badgeForContentRating;
-    public Badge[] badgeForCreator;
-    public Badge[] badgeForDoc;
-    private int bitField0_;
-    public CardSubtitleOverrideAnnotations cardSubtitleOverrideAnnotations;
-    public ComparableAppLinkingInfo comparableAppLinkingInfo;
-    public DocV2 creatorDoc;
-    private String dEPRECATEDCardSubtitleOverride_;
-    public DecideBadge[] decideBadge;
-    public SectionMetadata[] detailsPageCluster;
-    private String detailsPagePromotionUrl_;
-    public DiscoverTag[] discoverTag;
-    private String displayOfferId_;
-    private Integer displayOfferType_;
-    public BadgeContainer[] docBadgeContainer;
-    public EditorialPageAppDetails editorialPageAppDetails;
-    public EditorsChoiceV2CardMetadata editorsChoiceV2CardMetadata;
-    public EntertainmentStoryCard entertainmentStoryCard;
-    public Link externalAppLink;
-    public ExternalAppLinkDetails externalAppLinkDetails;
-    public Badge[] featureBadge;
-    public FloatingHighlightsRowBanner floatingHighlightsRowBanner;
-    public GameInfo gameInfo;
-    public IapData iapData;
-    public InlineVideoCardMetadata inlineVideoCardMetadata;
-    public InstantAppsInfo instantAppsInfo;
-    public ImmersiveVideoRowMetadata ivrMetadata;
-    public Link link;
-    public LiveOpsV2Event liveOpsClusterCardData;
-    public LiveOpsMetadata liveOpsMetadata;
-    private String liveOpsUrl_;
-    private String localizedCategoryName_;
-    private String localizedPreorderAvailableDate_;
-    public LoyaltySignupTierCard loyaltySignupTierCard;
-    public MembershipPromotion membershipPromotion;
-    public MembershipTierBenefit membershipTierBenefit;
-    public ModuloCardMetadata moduloCardMetadata;
-    public MoviesMdpDetails moviesMdpDetails;
-    public MyRewardDetails myRewardDetails;
-    public MySubscriptionDetails mySubscriptionDetails;
-    private String offerNote_;
-    public Warning optimalDeviceClassWarning;
-    public OverflowLink[] overflowLink;
-    public PiccardData piccardData;
-    private String piccardIntentUrl_;
-    public PlayPassSpecialClusterCardMetadata playPassSpecialClusterCardMetadata;
-    public PlusOneData plusOneData;
-    public PointsTransaction pointsTransaction;
-    public InlineStream postInstallInlineStream;
-    private String privacyPolicyUrl_;
-    public PromotedDoc[] promotedDoc;
-    private String purchaseDisambiguationMessage_;
-    public PurchaseHistoryDetails purchaseHistoryDetails;
-    public ReEngagementInfo reEngagementInfo;
-    public Review review;
-    public ScreenshotsCardMetadata screenshotsCardMetadata;
-    public SectionMetadata sectionCoreContent;
-    public SectionMetadata sectionPurchaseCrossSell;
-    public SectionMetadata sectionSuggestForRating;
-    public SelectedChild selectedChild;
-    private boolean showExpirationInCard_;
-    public Snippet snippet;
-    public DocV2[] subscription;
-    public SuggestionReasons suggestionReasons;
-    public TagLinkDocumentAnnotation tagLinkDocumentAnnotation;
-    public Template template;
-    public TopChartRankingInfo topChartRankingInfo;
-    public UserVoteCard userVoteCard;
-    public VideoAnnotations videoAnnotations;
-    public VoucherInfo[] voucherInfo;
-    public Warning[] warning;
-    public WideCardInfoMetadataSection wideCardInfoMetadataSection;
-    public WideMediaMetadata wideMediaMetadata;
+    public com.google.wireless.android.finsky.dfe.proto2api.Advertisement advertisement;
+
+    public java.lang.String applicableVoucherDescription_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AppsMdpDetails appsMdpDetails;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AppsModularMdpMetadata appsModularMdpMetadata;
+
+    public java.lang.String attributionHtml_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Badge[] badge;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Badge badgeForContentRating;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Badge[] badgeForCreator;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Badge[] badgeForDoc;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.CardSubtitleOverrideAnnotations cardSubtitleOverrideAnnotations;
+
+    public com.google.android.finsky.protos.nano.ComparableAppLinkingInfo comparableAppLinkingInfo;
+
+    public com.google.android.finsky.protos.nano.DocV2 creatorDoc;
+
+    public java.lang.String dEPRECATEDCardSubtitleOverride_;
+
+    public com.google.android.finsky.protos.nano.DecideBadge[] decideBadge;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SectionMetadata[] detailsPageCluster;
+
+    public java.lang.String detailsPagePromotionUrl_;
+
+    public com.google.android.finsky.protos.nano.DiscoverTag[] discoverTag;
+
+    public java.lang.String displayOfferId_;
+
+    public java.lang.Integer displayOfferType_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.BadgeContainer[] docBadgeContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.EditorialPageAppDetails editorialPageAppDetails;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.EditorsChoiceV2CardMetadata editorsChoiceV2CardMetadata;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.EntertainmentStoryCard entertainmentStoryCard;
+
+    public com.google.android.finsky.protos.nano.Link externalAppLink;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ExternalAppLinkDetails externalAppLinkDetails;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Badge[] featureBadge;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.FloatingHighlightsRowBanner floatingHighlightsRowBanner;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.GameInfo gameInfo;
+
+    public com.google.android.finsky.protos.nano.IapData iapData;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.InlineVideoCardMetadata inlineVideoCardMetadata;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.InstantAppsInfo instantAppsInfo;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ImmersiveVideoRowMetadata ivrMetadata;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public com.google.android.finsky.protos.nano.LiveOpsV2Event liveOpsClusterCardData;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LiveOpsMetadata liveOpsMetadata;
+
+    public java.lang.String liveOpsUrl_;
+
+    public java.lang.String localizedCategoryName_;
+
+    public java.lang.String localizedPreorderAvailableDate_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LoyaltySignupTierCard loyaltySignupTierCard;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MembershipPromotion membershipPromotion;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MembershipTierBenefit membershipTierBenefit;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ModuloCardMetadata moduloCardMetadata;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MoviesMdpDetails moviesMdpDetails;
+
+    public com.google.android.finsky.protos.nano.MyRewardDetails myRewardDetails;
+
+    public com.google.android.finsky.protos.nano.MySubscriptionDetails mySubscriptionDetails;
+
+    public java.lang.String offerNote_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Warning optimalDeviceClassWarning;
+
+    public com.google.android.finsky.protos.nano.OverflowLink[] overflowLink;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PiccardData piccardData;
+
+    public java.lang.String piccardIntentUrl_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlayPassSpecialClusterCardMetadata playPassSpecialClusterCardMetadata;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlusOneData plusOneData;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PointsTransaction pointsTransaction;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.InlineStream postInstallInlineStream;
+
+    public java.lang.String privacyPolicyUrl_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PromotedDoc[] promotedDoc;
+
+    public java.lang.String purchaseDisambiguationMessage_;
+
+    public com.google.wireless.android.finsky.dfe.billing.nano.PurchaseHistoryDetails purchaseHistoryDetails;
+
+    public com.google.android.finsky.protos.nano.ReEngagementInfo reEngagementInfo;
+
+    public com.google.android.finsky.protos.nano.Review review;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ScreenshotsCardMetadata screenshotsCardMetadata;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SectionMetadata sectionCoreContent;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SectionMetadata sectionPurchaseCrossSell;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SectionMetadata sectionSuggestForRating;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SelectedChild selectedChild;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Snippet snippet;
+
+    public com.google.android.finsky.protos.nano.DocV2[] subscription;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SuggestionReasons suggestionReasons;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.TagLinkDocumentAnnotation tagLinkDocumentAnnotation;
+
+    public com.google.android.finsky.protos.nano.Template template;
+
+    public com.google.android.finsky.protos.nano.TopChartRankingInfo topChartRankingInfo;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.UserVoteCard userVoteCard;
+
+    public com.google.wireless.android.finsky.dfe.video.proto2api.VideoAnnotations videoAnnotations;
+
+    public com.google.android.finsky.protos.nano.VoucherInfo[] voucherInfo;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Warning[] warning;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WideCardInfoMetadataSection wideCardInfoMetadataSection;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WideMediaMetadata wideMediaMetadata;
+
+
+
+
+
+
+
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public boolean showExpirationInCard_;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public Annotations() {
         clear();
@@ -1736,7 +1899,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     PlusOneData plusOneData = (PlusOneData) input.readMessageLite(PlusOneData.parser());
                     PlusOneData plusOneData2 = this.plusOneData;
                     if (plusOneData2 != null) {
-                        plusOneData = plusOneData2.toBuilder().mergeFrom((PlusOneData.Builder) plusOneData).build();
+                        plusOneData = plusOneData2;
                     }
                     this.plusOneData = plusOneData;
                     break;
@@ -1762,7 +1925,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     SectionMetadata sectionMetadata = (SectionMetadata) input.readMessageLite(SectionMetadata.parser());
                     SectionMetadata sectionMetadata2 = this.sectionCoreContent;
                     if (sectionMetadata2 != null) {
-                        sectionMetadata = sectionMetadata2.toBuilder().mergeFrom((SectionMetadata.Builder) sectionMetadata).build();
+                        sectionMetadata = sectionMetadata2;
                     }
                     this.sectionCoreContent = sectionMetadata;
                     break;
@@ -1863,7 +2026,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     SuggestionReasons suggestionReasons = (SuggestionReasons) input.readMessageLite(SuggestionReasons.parser());
                     SuggestionReasons suggestionReasons2 = this.suggestionReasons;
                     if (suggestionReasons2 != null) {
-                        suggestionReasons = suggestionReasons2.toBuilder().mergeFrom((SuggestionReasons.Builder) suggestionReasons).build();
+                        suggestionReasons = suggestionReasons2;
                     }
                     this.suggestionReasons = suggestionReasons;
                     break;
@@ -1871,7 +2034,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     Warning warning = (Warning) input.readMessageLite(Warning.parser());
                     Warning warning2 = this.optimalDeviceClassWarning;
                     if (warning2 != null) {
-                        warning = warning2.toBuilder().mergeFrom((Warning.Builder) warning).build();
+                        warning = warning2;
                     }
                     this.optimalDeviceClassWarning = warning;
                     break;
@@ -1897,7 +2060,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     SectionMetadata sectionMetadata3 = (SectionMetadata) input.readMessageLite(SectionMetadata.parser());
                     SectionMetadata sectionMetadata4 = this.sectionSuggestForRating;
                     if (sectionMetadata4 != null) {
-                        sectionMetadata3 = sectionMetadata4.toBuilder().mergeFrom((SectionMetadata.Builder) sectionMetadata3).build();
+                        sectionMetadata3 = sectionMetadata4;
                     }
                     this.sectionSuggestForRating = sectionMetadata3;
                     break;
@@ -1905,7 +2068,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     SectionMetadata sectionMetadata5 = (SectionMetadata) input.readMessageLite(SectionMetadata.parser());
                     SectionMetadata sectionMetadata6 = this.sectionPurchaseCrossSell;
                     if (sectionMetadata6 != null) {
-                        sectionMetadata5 = sectionMetadata6.toBuilder().mergeFrom((SectionMetadata.Builder) sectionMetadata5).build();
+                        sectionMetadata5 = sectionMetadata6;
                     }
                     this.sectionPurchaseCrossSell = sectionMetadata5;
                     break;
@@ -1948,7 +2111,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     Badge badge = (Badge) input.readMessageLite(Badge.parser());
                     Badge badge2 = this.badgeForContentRating;
                     if (badge2 != null) {
-                        badge = badge2.toBuilder().mergeFrom((Badge.Builder) badge).build();
+                        badge = badge2;
                     }
                     this.badgeForContentRating = badge;
                     break;
@@ -1997,7 +2160,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     VideoAnnotations videoAnnotations = (VideoAnnotations) input.readMessageLite(VideoAnnotations.parser());
                     VideoAnnotations videoAnnotations2 = this.videoAnnotations;
                     if (videoAnnotations2 != null) {
-                        videoAnnotations = videoAnnotations2.toBuilder().mergeFrom((VideoAnnotations.Builder) videoAnnotations).build();
+                        videoAnnotations = videoAnnotations2;
                     }
                     this.videoAnnotations = videoAnnotations;
                     break;
@@ -2035,7 +2198,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     SelectedChild selectedChild = (SelectedChild) input.readMessageLite(SelectedChild.parser());
                     SelectedChild selectedChild2 = this.selectedChild;
                     if (selectedChild2 != null) {
-                        selectedChild = selectedChild2.toBuilder().mergeFrom((SelectedChild.Builder) selectedChild).build();
+                        selectedChild = selectedChild2;
                     }
                     this.selectedChild = selectedChild;
                     break;
@@ -2043,7 +2206,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     Snippet snippet = (Snippet) input.readMessageLite(Snippet.parser());
                     Snippet snippet2 = this.snippet;
                     if (snippet2 != null) {
-                        snippet = snippet2.toBuilder().mergeFrom((Snippet.Builder) snippet).build();
+                        snippet = snippet2;
                     }
                     this.snippet = snippet;
                     break;
@@ -2085,7 +2248,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     MoviesMdpDetails moviesMdpDetails = (MoviesMdpDetails) input.readMessageLite(MoviesMdpDetails.parser());
                     MoviesMdpDetails moviesMdpDetails2 = this.moviesMdpDetails;
                     if (moviesMdpDetails2 != null) {
-                        moviesMdpDetails = moviesMdpDetails2.toBuilder().mergeFrom((MoviesMdpDetails.Builder) moviesMdpDetails).build();
+                        moviesMdpDetails = moviesMdpDetails2;
                     }
                     this.moviesMdpDetails = moviesMdpDetails;
                     break;
@@ -2093,7 +2256,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     CardSubtitleOverrideAnnotations cardSubtitleOverrideAnnotations = (CardSubtitleOverrideAnnotations) input.readMessageLite(CardSubtitleOverrideAnnotations.parser());
                     CardSubtitleOverrideAnnotations cardSubtitleOverrideAnnotations2 = this.cardSubtitleOverrideAnnotations;
                     if (cardSubtitleOverrideAnnotations2 != null) {
-                        cardSubtitleOverrideAnnotations = cardSubtitleOverrideAnnotations2.toBuilder().mergeFrom((CardSubtitleOverrideAnnotations.Builder) cardSubtitleOverrideAnnotations).build();
+                        cardSubtitleOverrideAnnotations = cardSubtitleOverrideAnnotations2;
                     }
                     this.cardSubtitleOverrideAnnotations = cardSubtitleOverrideAnnotations;
                     break;
@@ -2101,7 +2264,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     AppsMdpDetails appsMdpDetails = (AppsMdpDetails) input.readMessageLite(AppsMdpDetails.parser());
                     AppsMdpDetails appsMdpDetails2 = this.appsMdpDetails;
                     if (appsMdpDetails2 != null) {
-                        appsMdpDetails = appsMdpDetails2.toBuilder().mergeFrom((AppsMdpDetails.Builder) appsMdpDetails).build();
+                        appsMdpDetails = appsMdpDetails2;
                     }
                     this.appsMdpDetails = appsMdpDetails;
                     break;
@@ -2113,7 +2276,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     Advertisement advertisement = (Advertisement) input.readMessageLite(Advertisement.parser());
                     Advertisement advertisement2 = this.advertisement;
                     if (advertisement2 != null) {
-                        advertisement = advertisement2.toBuilder().mergeFrom((Advertisement.Builder) advertisement).build();
+                        advertisement = advertisement2;
                     }
                     this.advertisement = advertisement;
                     break;
@@ -2121,7 +2284,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     EntertainmentStoryCard entertainmentStoryCard = (EntertainmentStoryCard) input.readMessageLite(EntertainmentStoryCard.parser());
                     EntertainmentStoryCard entertainmentStoryCard2 = this.entertainmentStoryCard;
                     if (entertainmentStoryCard2 != null) {
-                        entertainmentStoryCard = entertainmentStoryCard2.toBuilder().mergeFrom((EntertainmentStoryCard.Builder) entertainmentStoryCard).build();
+                        entertainmentStoryCard = entertainmentStoryCard2;
                     }
                     this.entertainmentStoryCard = entertainmentStoryCard;
                     break;
@@ -2129,7 +2292,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     PiccardData piccardData = (PiccardData) input.readMessageLite(PiccardData.parser());
                     PiccardData piccardData2 = this.piccardData;
                     if (piccardData2 != null) {
-                        piccardData = piccardData2.toBuilder().mergeFrom((PiccardData.Builder) piccardData).build();
+                        piccardData = piccardData2;
                     }
                     this.piccardData = piccardData;
                     break;
@@ -2137,7 +2300,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     GameInfo gameInfo = (GameInfo) input.readMessageLite(GameInfo.parser());
                     GameInfo gameInfo2 = this.gameInfo;
                     if (gameInfo2 != null) {
-                        gameInfo = gameInfo2.toBuilder().mergeFrom((GameInfo.Builder) gameInfo).build();
+                        gameInfo = gameInfo2;
                     }
                     this.gameInfo = gameInfo;
                     break;
@@ -2169,7 +2332,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     TagLinkDocumentAnnotation tagLinkDocumentAnnotation = (TagLinkDocumentAnnotation) input.readMessageLite(TagLinkDocumentAnnotation.parser());
                     TagLinkDocumentAnnotation tagLinkDocumentAnnotation2 = this.tagLinkDocumentAnnotation;
                     if (tagLinkDocumentAnnotation2 != null) {
-                        tagLinkDocumentAnnotation = tagLinkDocumentAnnotation2.toBuilder().mergeFrom((TagLinkDocumentAnnotation.Builder) tagLinkDocumentAnnotation).build();
+                        tagLinkDocumentAnnotation = tagLinkDocumentAnnotation2;
                     }
                     this.tagLinkDocumentAnnotation = tagLinkDocumentAnnotation;
                     break;
@@ -2185,7 +2348,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     EditorialPageAppDetails editorialPageAppDetails = (EditorialPageAppDetails) input.readMessageLite(EditorialPageAppDetails.parser());
                     EditorialPageAppDetails editorialPageAppDetails2 = this.editorialPageAppDetails;
                     if (editorialPageAppDetails2 != null) {
-                        editorialPageAppDetails = editorialPageAppDetails2.toBuilder().mergeFrom((EditorialPageAppDetails.Builder) editorialPageAppDetails).build();
+                        editorialPageAppDetails = editorialPageAppDetails2;
                     }
                     this.editorialPageAppDetails = editorialPageAppDetails;
                     break;
@@ -2193,7 +2356,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     LiveOpsMetadata liveOpsMetadata = (LiveOpsMetadata) input.readMessageLite(LiveOpsMetadata.parser());
                     LiveOpsMetadata liveOpsMetadata2 = this.liveOpsMetadata;
                     if (liveOpsMetadata2 != null) {
-                        liveOpsMetadata = liveOpsMetadata2.toBuilder().mergeFrom((LiveOpsMetadata.Builder) liveOpsMetadata).build();
+                        liveOpsMetadata = liveOpsMetadata2;
                     }
                     this.liveOpsMetadata = liveOpsMetadata;
                     break;
@@ -2201,7 +2364,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     EditorsChoiceV2CardMetadata editorsChoiceV2CardMetadata = (EditorsChoiceV2CardMetadata) input.readMessageLite(EditorsChoiceV2CardMetadata.parser());
                     EditorsChoiceV2CardMetadata editorsChoiceV2CardMetadata2 = this.editorsChoiceV2CardMetadata;
                     if (editorsChoiceV2CardMetadata2 != null) {
-                        editorsChoiceV2CardMetadata = editorsChoiceV2CardMetadata2.toBuilder().mergeFrom((EditorsChoiceV2CardMetadata.Builder) editorsChoiceV2CardMetadata).build();
+                        editorsChoiceV2CardMetadata = editorsChoiceV2CardMetadata2;
                     }
                     this.editorsChoiceV2CardMetadata = editorsChoiceV2CardMetadata;
                     break;
@@ -2209,7 +2372,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     ScreenshotsCardMetadata screenshotsCardMetadata = (ScreenshotsCardMetadata) input.readMessageLite(ScreenshotsCardMetadata.parser());
                     ScreenshotsCardMetadata screenshotsCardMetadata2 = this.screenshotsCardMetadata;
                     if (screenshotsCardMetadata2 != null) {
-                        screenshotsCardMetadata = screenshotsCardMetadata2.toBuilder().mergeFrom((ScreenshotsCardMetadata.Builder) screenshotsCardMetadata).build();
+                        screenshotsCardMetadata = screenshotsCardMetadata2;
                     }
                     this.screenshotsCardMetadata = screenshotsCardMetadata;
                     break;
@@ -2217,7 +2380,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     InlineStream inlineStream = (InlineStream) input.readMessageLite(InlineStream.parser());
                     InlineStream inlineStream2 = this.postInstallInlineStream;
                     if (inlineStream2 != null) {
-                        inlineStream = inlineStream2.toBuilder().mergeFrom((InlineStream.Builder) inlineStream).build();
+                        inlineStream = inlineStream2;
                     }
                     this.postInstallInlineStream = inlineStream;
                     break;
@@ -2241,7 +2404,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     FloatingHighlightsRowBanner floatingHighlightsRowBanner = (FloatingHighlightsRowBanner) input.readMessageLite(FloatingHighlightsRowBanner.parser());
                     FloatingHighlightsRowBanner floatingHighlightsRowBanner2 = this.floatingHighlightsRowBanner;
                     if (floatingHighlightsRowBanner2 != null) {
-                        floatingHighlightsRowBanner = floatingHighlightsRowBanner2.toBuilder().mergeFrom((FloatingHighlightsRowBanner.Builder) floatingHighlightsRowBanner).build();
+                        floatingHighlightsRowBanner = floatingHighlightsRowBanner2;
                     }
                     this.floatingHighlightsRowBanner = floatingHighlightsRowBanner;
                     break;
@@ -2293,7 +2456,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     MembershipPromotion membershipPromotion = (MembershipPromotion) input.readMessageLite(MembershipPromotion.parser());
                     MembershipPromotion membershipPromotion2 = this.membershipPromotion;
                     if (membershipPromotion2 != null) {
-                        membershipPromotion = membershipPromotion2.toBuilder().mergeFrom((MembershipPromotion.Builder) membershipPromotion).build();
+                        membershipPromotion = membershipPromotion2;
                     }
                     this.membershipPromotion = membershipPromotion;
                     break;
@@ -2301,7 +2464,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     PointsTransaction pointsTransaction = (PointsTransaction) input.readMessageLite(PointsTransaction.parser());
                     PointsTransaction pointsTransaction2 = this.pointsTransaction;
                     if (pointsTransaction2 != null) {
-                        pointsTransaction = pointsTransaction2.toBuilder().mergeFrom((PointsTransaction.Builder) pointsTransaction).build();
+                        pointsTransaction = pointsTransaction2;
                     }
                     this.pointsTransaction = pointsTransaction;
                     break;
@@ -2315,7 +2478,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     ExternalAppLinkDetails externalAppLinkDetails = (ExternalAppLinkDetails) input.readMessageLite(ExternalAppLinkDetails.parser());
                     ExternalAppLinkDetails externalAppLinkDetails2 = this.externalAppLinkDetails;
                     if (externalAppLinkDetails2 != null) {
-                        externalAppLinkDetails = externalAppLinkDetails2.toBuilder().mergeFrom((ExternalAppLinkDetails.Builder) externalAppLinkDetails).build();
+                        externalAppLinkDetails = externalAppLinkDetails2;
                     }
                     this.externalAppLinkDetails = externalAppLinkDetails;
                     break;
@@ -2323,7 +2486,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     InlineVideoCardMetadata inlineVideoCardMetadata = (InlineVideoCardMetadata) input.readMessageLite(InlineVideoCardMetadata.parser());
                     InlineVideoCardMetadata inlineVideoCardMetadata2 = this.inlineVideoCardMetadata;
                     if (inlineVideoCardMetadata2 != null) {
-                        inlineVideoCardMetadata = inlineVideoCardMetadata2.toBuilder().mergeFrom((InlineVideoCardMetadata.Builder) inlineVideoCardMetadata).build();
+                        inlineVideoCardMetadata = inlineVideoCardMetadata2;
                     }
                     this.inlineVideoCardMetadata = inlineVideoCardMetadata;
                     break;
@@ -2331,7 +2494,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     LoyaltySignupTierCard loyaltySignupTierCard = (LoyaltySignupTierCard) input.readMessageLite(LoyaltySignupTierCard.parser());
                     LoyaltySignupTierCard loyaltySignupTierCard2 = this.loyaltySignupTierCard;
                     if (loyaltySignupTierCard2 != null) {
-                        loyaltySignupTierCard = loyaltySignupTierCard2.toBuilder().mergeFrom((LoyaltySignupTierCard.Builder) loyaltySignupTierCard).build();
+                        loyaltySignupTierCard = loyaltySignupTierCard2;
                     }
                     this.loyaltySignupTierCard = loyaltySignupTierCard;
                     break;
@@ -2349,7 +2512,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     AppsModularMdpMetadata appsModularMdpMetadata = (AppsModularMdpMetadata) input.readMessageLite(AppsModularMdpMetadata.parser());
                     AppsModularMdpMetadata appsModularMdpMetadata2 = this.appsModularMdpMetadata;
                     if (appsModularMdpMetadata2 != null) {
-                        appsModularMdpMetadata = appsModularMdpMetadata2.toBuilder().mergeFrom((AppsModularMdpMetadata.Builder) appsModularMdpMetadata).build();
+                        appsModularMdpMetadata = appsModularMdpMetadata2;
                     }
                     this.appsModularMdpMetadata = appsModularMdpMetadata;
                     break;
@@ -2361,7 +2524,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     UserVoteCard userVoteCard = (UserVoteCard) input.readMessageLite(UserVoteCard.parser());
                     UserVoteCard userVoteCard2 = this.userVoteCard;
                     if (userVoteCard2 != null) {
-                        userVoteCard = userVoteCard2.toBuilder().mergeFrom((UserVoteCard.Builder) userVoteCard).build();
+                        userVoteCard = userVoteCard2;
                     }
                     this.userVoteCard = userVoteCard;
                     break;
@@ -2369,7 +2532,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     MembershipTierBenefit membershipTierBenefit = (MembershipTierBenefit) input.readMessageLite(MembershipTierBenefit.parser());
                     MembershipTierBenefit membershipTierBenefit2 = this.membershipTierBenefit;
                     if (membershipTierBenefit2 != null) {
-                        membershipTierBenefit = membershipTierBenefit2.toBuilder().mergeFrom((MembershipTierBenefit.Builder) membershipTierBenefit).build();
+                        membershipTierBenefit = membershipTierBenefit2;
                     }
                     this.membershipTierBenefit = membershipTierBenefit;
                     break;
@@ -2381,7 +2544,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     InstantAppsInfo instantAppsInfo = (InstantAppsInfo) input.readMessageLite(InstantAppsInfo.parser());
                     InstantAppsInfo instantAppsInfo2 = this.instantAppsInfo;
                     if (instantAppsInfo2 != null) {
-                        instantAppsInfo = instantAppsInfo2.toBuilder().mergeFrom((InstantAppsInfo.Builder) instantAppsInfo).build();
+                        instantAppsInfo = instantAppsInfo2;
                     }
                     this.instantAppsInfo = instantAppsInfo;
                     break;
@@ -2389,7 +2552,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     PlayPassSpecialClusterCardMetadata playPassSpecialClusterCardMetadata = (PlayPassSpecialClusterCardMetadata) input.readMessageLite(PlayPassSpecialClusterCardMetadata.parser());
                     PlayPassSpecialClusterCardMetadata playPassSpecialClusterCardMetadata2 = this.playPassSpecialClusterCardMetadata;
                     if (playPassSpecialClusterCardMetadata2 != null) {
-                        playPassSpecialClusterCardMetadata = playPassSpecialClusterCardMetadata2.toBuilder().mergeFrom((PlayPassSpecialClusterCardMetadata.Builder) playPassSpecialClusterCardMetadata).build();
+                        playPassSpecialClusterCardMetadata = playPassSpecialClusterCardMetadata2;
                     }
                     this.playPassSpecialClusterCardMetadata = playPassSpecialClusterCardMetadata;
                     break;
@@ -2407,7 +2570,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     ImmersiveVideoRowMetadata immersiveVideoRowMetadata = (ImmersiveVideoRowMetadata) input.readMessageLite(ImmersiveVideoRowMetadata.parser());
                     ImmersiveVideoRowMetadata immersiveVideoRowMetadata2 = this.ivrMetadata;
                     if (immersiveVideoRowMetadata2 != null) {
-                        immersiveVideoRowMetadata = immersiveVideoRowMetadata2.toBuilder().mergeFrom((ImmersiveVideoRowMetadata.Builder) immersiveVideoRowMetadata).build();
+                        immersiveVideoRowMetadata = immersiveVideoRowMetadata2;
                     }
                     this.ivrMetadata = immersiveVideoRowMetadata;
                     break;
@@ -2415,7 +2578,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     ModuloCardMetadata moduloCardMetadata = (ModuloCardMetadata) input.readMessageLite(ModuloCardMetadata.parser());
                     ModuloCardMetadata moduloCardMetadata2 = this.moduloCardMetadata;
                     if (moduloCardMetadata2 != null) {
-                        moduloCardMetadata = moduloCardMetadata2.toBuilder().mergeFrom((ModuloCardMetadata.Builder) moduloCardMetadata).build();
+                        moduloCardMetadata = moduloCardMetadata2;
                     }
                     this.moduloCardMetadata = moduloCardMetadata;
                     break;
@@ -2423,7 +2586,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     WideMediaMetadata wideMediaMetadata = (WideMediaMetadata) input.readMessageLite(WideMediaMetadata.parser());
                     WideMediaMetadata wideMediaMetadata2 = this.wideMediaMetadata;
                     if (wideMediaMetadata2 != null) {
-                        wideMediaMetadata = wideMediaMetadata2.toBuilder().mergeFrom((WideMediaMetadata.Builder) wideMediaMetadata).build();
+                        wideMediaMetadata = wideMediaMetadata2;
                     }
                     this.wideMediaMetadata = wideMediaMetadata;
                     break;
@@ -2431,7 +2594,7 @@ public final class Annotations extends ExtendableMessageNano<Annotations> {
                     WideCardInfoMetadataSection wideCardInfoMetadataSection = (WideCardInfoMetadataSection) input.readMessageLite(WideCardInfoMetadataSection.parser());
                     WideCardInfoMetadataSection wideCardInfoMetadataSection2 = this.wideCardInfoMetadataSection;
                     if (wideCardInfoMetadataSection2 != null) {
-                        wideCardInfoMetadataSection = wideCardInfoMetadataSection2.toBuilder().mergeFrom((WideCardInfoMetadataSection.Builder) wideCardInfoMetadataSection).build();
+                        wideCardInfoMetadataSection = wideCardInfoMetadataSection2;
                     }
                     this.wideCardInfoMetadataSection = wideCardInfoMetadataSection;
                     break;

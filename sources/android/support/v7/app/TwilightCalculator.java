@@ -19,7 +19,7 @@ class TwilightCalculator {
     }
 
     public void calculateTwilight(long j, double d, double d2) {
-        float f;
+        float f = 0.0f;
         float f2 = ((float) (j - 946728000000L)) / 8.64E7f;
         double d3 = (0.01720197f * f2) + 6.24006f;
         Double.isNaN(d3);

@@ -50,8 +50,8 @@ public class PodcastEpisodeDatabaseRepository {
             IOUtils.safeClose(query);
             return null;
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 
     public com.google.android.music.cloudclient.PodcastEpisode getEpisode(DatabaseWrapper db, String episodeMetajamId) {
@@ -75,14 +75,13 @@ public class PodcastEpisodeDatabaseRepository {
             IOUtils.safeClose(query);
             return null;
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 
     public com.google.android.music.cloudclient.PodcastEpisode getByMusicId(Long musicId) {
         String[] strArr = {musicId.toString()};
         ColumnIndexableCursor columnIndexableCursor = null;
-        r12 = null;
         com.google.android.music.cloudclient.PodcastEpisode episodeFromCursor = null;
         try {
             ColumnIndexableCursor query = this.mDatabaseWrapperProvider.getDatabaseWrapper().query(false, "PODCAST_EPISODE", com.google.android.music.cloudclient.PodcastEpisode.getColumns(), "MusicId = ?", strArr, (String) null, (String) null, (String) null, (String) null);
@@ -101,8 +100,8 @@ public class PodcastEpisodeDatabaseRepository {
             IOUtils.safeClose(query);
             return episodeFromCursor;
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 
     public List<Long> tryToInsertOrUpdatePodcastEpisodes(int sourceAccount, List<com.google.android.music.cloudclient.PodcastEpisode> episodes) {
@@ -222,7 +221,6 @@ public class PodcastEpisodeDatabaseRepository {
                 throw e;
             }
         } catch (Throwable th2) {
-            th = th2;
             z = false;
         }
     }

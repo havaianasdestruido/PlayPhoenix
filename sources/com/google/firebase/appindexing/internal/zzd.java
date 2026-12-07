@@ -176,7 +176,6 @@ public final class zzd extends FirebaseAppIndex {
         return this.ie.zzb(new zzb(this) { // from class: com.google.firebase.appindexing.internal.zzd.2
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
-                super();
             }
 
             @Override // com.google.firebase.appindexing.internal.zzd.zzb
@@ -207,7 +206,6 @@ public final class zzd extends FirebaseAppIndex {
             return this.ie.zzb(new zzb(this) { // from class: com.google.firebase.appindexing.internal.zzd.1
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
-                    super();
                 }
 
                 @Override // com.google.firebase.appindexing.internal.zzd.zzb

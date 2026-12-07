@@ -1,5 +1,9 @@
 package com.google.android.gms.wearable.internal;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import com.google.android.gms.wearable.DataItemAsset;
 
 /* loaded from: classes.dex */
@@ -46,4 +50,15 @@ public class zzak implements DataItemAsset {
     public DataItemAsset freeze() {
         return this;
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zza extends ExtendableMessageNano<zza> {
+        public zza clear() {
+            return this;
+        }
+
+        @Override
+        public zza mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

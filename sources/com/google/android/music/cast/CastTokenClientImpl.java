@@ -161,6 +161,7 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
     }
 
     private String fetchCastTokenFromServer(String remoteEndpointType, String remoteEndpointId, boolean useRemoteEndpointIdAsHostDeviceId, boolean useOAuth2) {
+        InterruptedException e = null;
         Throwable th;
         HttpResponse httpResponse;
         if (isLogVerbose()) {
@@ -191,40 +192,35 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
                 httpPost.setEntity(new UrlEncodedFormEntity(newArrayList));
                 try {
                     httpResponse = new MusicRequest(this.mContext, MusicPreferences.getMusicPreferences(this.mContext, this.mPreferencesHolder)).sendRequest(httpPost, sharedMusicHttpClient, useOAuth2);
-                } catch (IOException e) {
-                    e = e;
+                } catch (IOException e_caught) {
+                    e_caught = e_caught;
                     httpResponse = null;
-                    Log.w("MusicCast", "Unable to fetch cast token from server!", e);
+                    Log.w("MusicCast", "Unable to fetch cast token from server!", e_caught);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return null;
                 } catch (InterruptedException e2) {
-                    e = e2;
                     httpResponse = null;
-                    Log.w("MusicCast", "Unable to fetch cast token from server!", e);
+                    Log.w("MusicCast", "Unable to fetch cast token from server!", e2);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return null;
-                } catch (Throwable th2) {
-                    th = th2;
-                    MusicRequest.releaseResponse(httpPost, str);
-                    throw th;
+                } catch (Throwable th_c2) {
+                    releaseResponse(str, httpPost);
+                    throw th_c2;
                 }
                 try {
                     String extractToken = extractToken(httpPost, httpResponse);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return extractToken;
                 } catch (IOException e3) {
-                    e = e3;
                     Log.w("MusicCast", "Unable to fetch cast token from server!", e);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return null;
                 } catch (InterruptedException e4) {
-                    e = e4;
                     Log.w("MusicCast", "Unable to fetch cast token from server!", e);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return null;
                 }
-            } catch (Throwable th3) {
-                th = th3;
+            } catch (Throwable th_c) {
                 str = remoteEndpointId;
             }
         } catch (UnsupportedEncodingException e5) {

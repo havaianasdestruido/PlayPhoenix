@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.dfe.assist.actions.proto2api.Action;
 
 /* loaded from: classes2.dex */
-public final class AssistCard extends GeneratedMessageLite<AssistCard, Builder> implements AssistCardOrBuilder {
+public final class AssistCard extends GeneratedMessageLite<AssistCard, AssistCard.Builder> implements AssistCardOrBuilder {
     private static final AssistCard DEFAULT_INSTANCE;
     private static volatile Parser<AssistCard> PARSER;
     private int bitField0_;
@@ -17,7 +17,7 @@ public final class AssistCard extends GeneratedMessageLite<AssistCard, Builder> 
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AssistCard, Builder> implements AssistCardOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AssistCard, AssistCard.Builder> implements AssistCardOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

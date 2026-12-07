@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AppBundleModule extends GeneratedMessageLite<AppBundleModule, Builder> implements AppBundleModuleOrBuilder {
+public final class AppBundleModule extends GeneratedMessageLite<AppBundleModule, AppBundleModule.Builder> implements AppBundleModuleOrBuilder {
     private static final AppBundleModule DEFAULT_INSTANCE;
     private static volatile Parser<AppBundleModule> PARSER;
 
@@ -12,7 +12,7 @@ public final class AppBundleModule extends GeneratedMessageLite<AppBundleModule,
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AppBundleModule, Builder> implements AppBundleModuleOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AppBundleModule, AppBundleModule.Builder> implements AppBundleModuleOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

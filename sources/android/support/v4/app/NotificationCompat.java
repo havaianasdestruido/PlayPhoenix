@@ -16,7 +16,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Parcelable;
-import android.support.compat.R;
+import com.google.android.music.R;
 import android.support.v4.app.Person;
 import android.support.v4.graphics.drawable.IconCompat;
 import android.support.v4.text.BidiFormatter;
@@ -25,6 +25,8 @@ import android.text.TextUtils;
 import android.text.style.TextAppearanceSpan;
 import android.util.SparseArray;
 import android.widget.RemoteViews;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
@@ -1020,7 +1022,10 @@ public class NotificationCompat {
         }
 
         private Message findLatestIncomingMessage() {
-            List<Message> list;
+            /* PHASE 01 fix: JADX dropped the `list` initializer; the method
+             * semantically iterates/reads this.mMessages (see support-lib
+             * MessageStyle.findLatestIncomingMessage). */
+            List<Message> list = this.mMessages;
             for (int size = this.mMessages.size() - 1; size >= 0; size--) {
                 Message message = this.mMessages.get(size);
                 if (message.getPerson() != null && !TextUtils.isEmpty(message.getPerson().getName())) {
@@ -2670,7 +2675,7 @@ public class NotificationCompat {
         }
     }
 
-    public static Action getAction(Notification notification, int i) {
+    public static Action getAction(Notification notification, int i) throws IllegalAccessException {
         if (Build.VERSION.SDK_INT >= 20) {
             return getActionCompatFromAction(notification.actions[i]);
         }

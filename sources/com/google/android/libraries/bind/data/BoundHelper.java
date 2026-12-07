@@ -9,7 +9,7 @@ import android.os.Build;
 import android.support.v4.view.ViewCompat;
 import android.util.AttributeSet;
 import android.view.View;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.data.Data;
 import com.google.android.libraries.bind.logging.Logd;
 

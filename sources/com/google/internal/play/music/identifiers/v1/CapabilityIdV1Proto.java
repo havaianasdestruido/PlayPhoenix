@@ -131,7 +131,7 @@ public final class CapabilityIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CapabilityId extends GeneratedMessageLite<CapabilityId, Builder> implements CapabilityIdOrBuilder {
+    public static final class CapabilityId extends GeneratedMessageLite<CapabilityId, CapabilityId.Builder> implements CapabilityIdOrBuilder {
         private static final CapabilityId DEFAULT_INSTANCE;
         private static volatile Parser<CapabilityId> PARSER;
         private int type_;
@@ -154,7 +154,7 @@ public final class CapabilityIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CapabilityId, Builder> implements CapabilityIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CapabilityId, CapabilityId.Builder> implements CapabilityIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

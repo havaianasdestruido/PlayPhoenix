@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WhyThisAdDialogBody extends GeneratedMessageLite<WhyThisAdDialogBody, Builder> implements WhyThisAdDialogBodyOrBuilder {
+public final class WhyThisAdDialogBody extends GeneratedMessageLite<WhyThisAdDialogBody, WhyThisAdDialogBody.Builder> implements WhyThisAdDialogBodyOrBuilder {
     private static final WhyThisAdDialogBody DEFAULT_INSTANCE;
     private static volatile Parser<WhyThisAdDialogBody> PARSER;
 
@@ -12,7 +12,7 @@ public final class WhyThisAdDialogBody extends GeneratedMessageLite<WhyThisAdDia
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<WhyThisAdDialogBody, Builder> implements WhyThisAdDialogBodyOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<WhyThisAdDialogBody, WhyThisAdDialogBody.Builder> implements WhyThisAdDialogBodyOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

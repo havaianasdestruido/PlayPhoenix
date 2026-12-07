@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class HttpRule extends GeneratedMessageLite<HttpRule, Builder> implements HttpRuleOrBuilder {
+public final class HttpRule extends GeneratedMessageLite<HttpRule, HttpRule.Builder> implements HttpRuleOrBuilder {
     private static final HttpRule DEFAULT_INSTANCE;
     private static volatile Parser<HttpRule> PARSER;
 
@@ -12,7 +12,7 @@ public final class HttpRule extends GeneratedMessageLite<HttpRule, Builder> impl
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<HttpRule, Builder> implements HttpRuleOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<HttpRule, HttpRule.Builder> implements HttpRuleOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

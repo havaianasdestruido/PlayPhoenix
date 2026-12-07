@@ -4,10 +4,10 @@ import android.app.Notification;
 
 /* loaded from: classes.dex */
 public final class NotificationMetadata {
-    private final Notification mNotification;
-    private final int mNotificationId;
-    private final String mNotificationTag;
-    private final int mNotificationType;
+    private Notification mNotification = null;
+    private int mNotificationId = 0;
+    private String mNotificationTag = null;
+    private int mNotificationType = 0;
 
     public String getNotificationTag() {
         return this.mNotificationTag;

@@ -16,7 +16,7 @@ public final class ArtistIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ArtistId extends GeneratedMessageLite<ArtistId, Builder> implements ArtistIdOrBuilder {
+    public static final class ArtistId extends GeneratedMessageLite<ArtistId, ArtistId.Builder> implements ArtistIdOrBuilder {
         private static final ArtistId DEFAULT_INSTANCE;
         private static volatile Parser<ArtistId> PARSER;
         private int typeCase_ = 0;
@@ -70,7 +70,7 @@ public final class ArtistIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ArtistId, Builder> implements ArtistIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ArtistId, ArtistId.Builder> implements ArtistIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -169,7 +169,7 @@ public final class ArtistIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CatalogArtistId extends GeneratedMessageLite<CatalogArtistId, Builder> implements CatalogArtistIdOrBuilder {
+    public static final class CatalogArtistId extends GeneratedMessageLite<CatalogArtistId, CatalogArtistId.Builder> implements CatalogArtistIdOrBuilder {
         private static final CatalogArtistId DEFAULT_INSTANCE;
         private static volatile Parser<CatalogArtistId> PARSER;
         private String metajamCompactKey_ = "";
@@ -192,7 +192,7 @@ public final class ArtistIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CatalogArtistId, Builder> implements CatalogArtistIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CatalogArtistId, CatalogArtistId.Builder> implements CatalogArtistIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

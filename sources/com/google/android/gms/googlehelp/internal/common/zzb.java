@@ -30,4 +30,5 @@ public class zzb extends zzl<zzd> {
     public zzd zzh(IBinder iBinder) {
         return zzd.zza.zzeZ(iBinder);
     }
+    public void zza(zzgx zzgxVar) {  }
 }

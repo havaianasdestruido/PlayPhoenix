@@ -2,11 +2,18 @@ package com.google.protobuf.nano;
 
 /* loaded from: classes2.dex */
 public final class FieldArray implements Cloneable {
+    public com.google.protobuf.nano.FieldData[] mData;
+
+
+
+    public int[] mFieldNumbers;
+
+    public boolean mGarbage;
+
+    public int mSize;
+
+
     private static final FieldData DELETED = new FieldData();
-    private FieldData[] mData;
-    private int[] mFieldNumbers;
-    private boolean mGarbage;
-    private int mSize;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public FieldArray() {

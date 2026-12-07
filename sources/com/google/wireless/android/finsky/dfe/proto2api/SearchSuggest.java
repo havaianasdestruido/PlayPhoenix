@@ -18,7 +18,7 @@ public final class SearchSuggest {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SuggestType extends GeneratedMessageLite<SuggestType, Builder> implements SuggestTypeOrBuilder {
+    public static final class SuggestType extends GeneratedMessageLite<SuggestType, SuggestType.Builder> implements SuggestTypeOrBuilder {
         private static final SuggestType DEFAULT_INSTANCE;
         private static volatile Parser<SuggestType> PARSER;
 
@@ -72,7 +72,7 @@ public final class SearchSuggest {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<SuggestType, Builder> implements SuggestTypeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<SuggestType, SuggestType.Builder> implements SuggestTypeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -161,7 +161,7 @@ public final class SearchSuggest {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NavSuggestion extends GeneratedMessageLite<NavSuggestion, Builder> implements NavSuggestionOrBuilder {
+    public static final class NavSuggestion extends GeneratedMessageLite<NavSuggestion, NavSuggestion.Builder> implements NavSuggestionOrBuilder {
         private static final NavSuggestion DEFAULT_INSTANCE;
         private static volatile Parser<NavSuggestion> PARSER;
         private int bitField0_;
@@ -172,7 +172,7 @@ public final class SearchSuggest {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<NavSuggestion, Builder> implements NavSuggestionOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<NavSuggestion, NavSuggestion.Builder> implements NavSuggestionOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

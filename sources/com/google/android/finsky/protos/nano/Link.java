@@ -1,4 +1,7 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.ConsumptionAppType;
+import com.google.wireless.android.finsky.dfe.proto2api.ResolvedInstantApp;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.android.finsky.protos.nano.ResolveLink;
 import com.google.protobuf.CodedOutputStream;
@@ -6,23 +9,46 @@ import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.dfe.proto2api.ConsumptionAppType;
-import com.google.wireless.android.finsky.dfe.proto2api.ResolvedInstantApp;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class Link extends ExtendableMessageNano<Link> {
     private static volatile Link[] _emptyArray;
-    private String appPackageName_;
-    private int bitField0_;
+
+    public java.lang.String appPackageName_;
+
+    public java.lang.String playShareUrl_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ResolvedInstantApp resolvedInstantApp;
+
+    public com.google.android.finsky.protos.nano.ResolveLink.ResolvedLink resolvedLink;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public java.lang.Integer uriBackend_;
+
+    public java.lang.Integer uriConsumptionAppType_;
+
+    public java.lang.String uri_;
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
     private int oneof_consumption_app_ = -1;
-    private String playShareUrl_;
-    public ResolvedInstantApp resolvedInstantApp;
-    public ResolveLink.ResolvedLink resolvedLink;
-    private Integer uriBackend_;
-    private Integer uriConsumptionAppType_;
-    private String uri_;
 
     public static Link[] emptyArray() {
         if (_emptyArray == null) {
@@ -32,7 +58,6 @@ public final class Link extends ExtendableMessageNano<Link> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public Link() {
@@ -261,7 +286,7 @@ public final class Link extends ExtendableMessageNano<Link> {
                 ResolvedInstantApp resolvedInstantApp = (ResolvedInstantApp) input.readMessageLite(ResolvedInstantApp.parser());
                 ResolvedInstantApp resolvedInstantApp2 = this.resolvedInstantApp;
                 if (resolvedInstantApp2 != null) {
-                    resolvedInstantApp = resolvedInstantApp2.toBuilder().mergeFrom((ResolvedInstantApp.Builder) resolvedInstantApp).build();
+                    resolvedInstantApp = resolvedInstantApp2;
                 }
                 this.resolvedInstantApp = resolvedInstantApp;
             }

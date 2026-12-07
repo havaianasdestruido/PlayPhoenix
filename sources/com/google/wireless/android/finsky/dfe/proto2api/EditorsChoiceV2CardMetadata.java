@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class EditorsChoiceV2CardMetadata extends GeneratedMessageLite<EditorsChoiceV2CardMetadata, Builder> implements EditorsChoiceV2CardMetadataOrBuilder {
+public final class EditorsChoiceV2CardMetadata extends GeneratedMessageLite<EditorsChoiceV2CardMetadata, EditorsChoiceV2CardMetadata.Builder> implements EditorsChoiceV2CardMetadataOrBuilder {
     private static final EditorsChoiceV2CardMetadata DEFAULT_INSTANCE;
     private static volatile Parser<EditorsChoiceV2CardMetadata> PARSER;
 
@@ -12,7 +12,7 @@ public final class EditorsChoiceV2CardMetadata extends GeneratedMessageLite<Edit
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<EditorsChoiceV2CardMetadata, Builder> implements EditorsChoiceV2CardMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<EditorsChoiceV2CardMetadata, EditorsChoiceV2CardMetadata.Builder> implements EditorsChoiceV2CardMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

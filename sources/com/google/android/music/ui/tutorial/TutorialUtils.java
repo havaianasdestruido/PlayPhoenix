@@ -1,5 +1,7 @@
 package com.google.android.music.ui.tutorial;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.app.Activity;
 import android.app.AlarmManager;
@@ -30,7 +32,6 @@ import com.google.android.music.ui.sync.ConfigSyncListener;
 import com.google.android.music.ui.utils.ViewUtils;
 import com.google.android.music.utils.ConfigUtils;
 import com.google.common.base.Optional;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.concurrent.TimeUnit;
 
 /* loaded from: classes2.dex */

@@ -23,7 +23,7 @@ abstract class SerialDownloadQueueManager<RequestType extends DownloadRequest, T
         this.mDownloadThread = new Thread("DownloadThread") { // from class: com.google.android.music.download.SerialDownloadQueueManager.1
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
-                DownloadTask downloadTask;
+                DownloadTask downloadTask = null;
                 while (true) {
                     if (SerialDownloadQueueManager.this.isShutdown()) {
                         break;

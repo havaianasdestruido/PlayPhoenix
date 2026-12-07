@@ -17,7 +17,6 @@ import com.squareup.okhttp.Headers;
 import com.squareup.okhttp.MediaType;
 import com.squareup.okhttp.OkHttpClient;
 import com.squareup.okhttp.Protocol;
-import com.squareup.okhttp.Request;
 import com.squareup.okhttp.RequestBody;
 import com.squareup.okhttp.Response;
 import java.io.ByteArrayOutputStream;
@@ -172,7 +171,7 @@ public class GoogleOkHttpStack implements HttpStack {
         if (urlRewriter != null) {
             url = urlRewriter.rewriteUrl(url);
         }
-        Request.Builder method = new Request.Builder().url(url).method(httpMethod, requestBody);
+        com.squareup.okhttp.Request.Builder method = new com.squareup.okhttp.Request.Builder().url(url).method(httpMethod, requestBody);
         for (Pair<String, String> pair : headers) {
             method.addHeader((String) pair.first, (String) pair.second);
         }

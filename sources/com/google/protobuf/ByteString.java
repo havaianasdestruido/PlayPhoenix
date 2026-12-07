@@ -57,8 +57,8 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
             /* JADX WARN: Type inference failed for: r1v0, types: [com.google.protobuf.ByteString$ByteIterator] */
             @Override // java.util.Comparator
             public int compare(ByteString former, ByteString latter) {
-                ?? iterator2 = former.iterator2();
-                ?? iterator22 = latter.iterator2();
+                ByteIterator iterator2 = former.iterator2();
+                ByteIterator iterator22 = latter.iterator2();
                 while (iterator2.hasNext() && iterator22.hasNext()) {
                     int compare = Integer.compare(ByteString.toInt(iterator2.nextByte()), ByteString.toInt(iterator22.nextByte()));
                     if (compare != 0) {
@@ -99,7 +99,9 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
 
     @Override // java.lang.Iterable
     /* renamed from: iterator */
-    public Iterator<Byte> iterator2() {
+    /* PHASE 01 fix: DEX proto is iterator():ByteIterator (covariant override);
+     * the decompiled Iterator<Byte> return hid nextByte() from callers. */
+    public ByteIterator iterator2() {
         return new AbstractByteIterator() { // from class: com.google.protobuf.ByteString.1
             private final int limit;
             private int position = 0;
@@ -334,7 +336,7 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
         }
 
         @Override // com.google.protobuf.ByteString
-        final void writeTo(ByteOutput output) throws IOException {
+        public final void writeTo(ByteOutput output) throws IOException {
             output.writeLazy(this.bytes, getOffsetIntoBytes(), size());
         }
 

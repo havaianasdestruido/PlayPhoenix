@@ -12,8 +12,11 @@ class zzdc implements Application.ActivityLifecycleCallbacks {
     private final Application zzxl;
 
     /* loaded from: classes.dex */
-    public interface zza {
-        void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks);
+    public abstract static class zza {
+        public zza(zzdc zzdcVar) {
+        }
+
+        public abstract void zza(Application.ActivityLifecycleCallbacks activityLifecycleCallbacks);
     }
 
     public zzdc(Application application, Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {

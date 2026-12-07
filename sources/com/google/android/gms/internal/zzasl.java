@@ -37,4 +37,5 @@ public class zzasl extends com.google.android.gms.common.internal.zzl<zzasj> {
         zzzv();
         return ((zzasj) zzzw()).zzg(account);
     }
+    public void zza(zzgx zzgxVar) {  }
 }

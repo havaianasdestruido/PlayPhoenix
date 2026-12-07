@@ -246,7 +246,6 @@ public class DfeRequest<T extends MessageNano> extends Request<PlayResponse.Play
                         throw th;
                     }
                 } catch (Throwable th2) {
-                    th = th2;
                     gZIPInputStream = null;
                 }
             } else {
@@ -266,6 +265,7 @@ public class DfeRequest<T extends MessageNano> extends Request<PlayResponse.Play
             PlayCommonLog.w("IOException while manually unzipping request.", new Object[0]);
             return null;
         }
+        return null;
     }
 
     private PlayResponse.PlayResponseWrapper parseWrapperAndVerifyFromBytes(NetworkResponse response, String signatureResponse) throws InvalidProtocolBufferNanoException, DfeResponseVerifier.DfeResponseVerifierException {

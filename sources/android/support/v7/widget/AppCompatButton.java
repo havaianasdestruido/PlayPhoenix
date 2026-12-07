@@ -7,7 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.support.v4.view.TintableBackgroundView;
 import android.support.v4.widget.AutoSizeableTextView;
 import android.support.v4.widget.TextViewCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import android.view.ActionMode;
 import android.view.accessibility.AccessibilityEvent;

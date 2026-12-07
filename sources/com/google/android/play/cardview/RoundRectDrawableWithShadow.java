@@ -12,8 +12,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.Build;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class RoundRectDrawableWithShadow extends CardViewBackgroundDrawable {
     private static RectF sCornerRect;

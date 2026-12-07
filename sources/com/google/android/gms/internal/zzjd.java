@@ -198,7 +198,7 @@ public class zzjd {
                         zzpf.v("Getting a new session for JS Engine.");
                         zzcVar.zzh(zzjaVar.zzgV());
                     }
-                }, new zzqk.zza(this) { // from class: com.google.android.gms.internal.zzjd.zzd.2
+                }, new zzqk.zza() { // from class: com.google.android.gms.internal.zzjd.zzd.2
                     @Override // com.google.android.gms.internal.zzqk.zza
                     public void run() {
                         zzpf.v("Rejecting reference for JS Engine.");
@@ -347,21 +347,21 @@ public class zzjd {
         synchronized (this.zzrU) {
             if (this.zzJC != null && this.zzJC.getStatus() != -1) {
                 if (this.zzJD == 0) {
-                    return this.zzJC.zzgY();
+                    return (zzjd.zzc) this.zzJC.zzgY();
                 } else if (this.zzJD == 1) {
                     this.zzJD = 2;
                     zzb(zzawVar);
-                    return this.zzJC.zzgY();
+                    return (zzjd.zzc) this.zzJC.zzgY();
                 } else if (this.zzJD == 2) {
-                    return this.zzJC.zzgY();
+                    return (zzjd.zzc) this.zzJC.zzgY();
                 } else {
-                    return this.zzJC.zzgY();
+                    return (zzjd.zzc) this.zzJC.zzgY();
                 }
             }
             this.zzJD = 2;
             zzd zzb2 = zzb(zzawVar);
             this.zzJC = zzb2;
-            return zzb2.zzgY();
+            return (zzjd.zzc) zzb2.zzgY();
         }
     }
 

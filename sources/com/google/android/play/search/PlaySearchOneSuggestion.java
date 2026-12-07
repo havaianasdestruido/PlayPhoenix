@@ -9,7 +9,7 @@ import android.util.AttributeSet;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.image.BitmapLoader;
 import com.google.android.play.image.FifeImageView;
 
@@ -68,7 +68,7 @@ public class PlaySearchOneSuggestion extends RelativeLayout {
                 icon.setImageURI(parse);
                 return;
             } else if (bitmapLoader != null) {
-                icon.setOnLoadedListener(new FifeImageView.OnLoadedListener(this) { // from class: com.google.android.play.search.PlaySearchOneSuggestion.1
+                icon.setOnLoadedListener(new FifeImageView.OnLoadedListener() { // from class: com.google.android.play.search.PlaySearchOneSuggestion.1
                     @Override // com.google.android.play.image.FifeImageView.OnLoadedListener
                     public void onLoaded(FifeImageView imageView, Bitmap bitmap) {
                         icon.setScaleType(ImageView.ScaleType.FIT_CENTER);

@@ -5,8 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.FrameLayout;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class PlaySearchPlate extends FrameLayout {
     private PlaySearchActionButtonsContainer mActionsContainer;

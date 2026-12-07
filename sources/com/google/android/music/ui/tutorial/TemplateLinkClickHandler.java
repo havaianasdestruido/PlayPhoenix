@@ -1,5 +1,7 @@
 package com.google.android.music.ui.tutorial;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.text.TextUtils;
 import android.view.View;
 import com.google.android.music.Factory;
@@ -22,7 +24,6 @@ import com.google.android.music.ui.utils.FragmentUtils;
 import com.google.android.music.ui.utils.HelpFeedbackUtil;
 import com.google.android.music.utils.ConfigUtils;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class TemplateLinkClickHandler implements View.OnClickListener {

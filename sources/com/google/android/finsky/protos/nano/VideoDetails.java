@@ -13,19 +13,49 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class VideoDetails extends ExtendableMessageNano<VideoDetails> {
-    private String audioLanguageMismatchAnnotation_;
-    private int bitField0_;
-    private String contentAppsUrl_;
-    private String contentRating_;
-    public VideoCredit[] credit;
-    private String defaultWatchActionAppId_;
-    private long dislikes_;
-    private String duration_;
-    public String[] genre;
-    private long likes_;
-    private String releaseDate_;
-    public Trailer[] trailer;
-    public WatchAction[] watchAction;
+    public java.lang.String audioLanguageMismatchAnnotation_;
+
+    public java.lang.String contentAppsUrl_;
+
+    public java.lang.String contentRating_;
+
+    public com.google.wireless.android.finsky.dfe.video.proto2api.VideoCredit[] credit;
+
+    public java.lang.String defaultWatchActionAppId_;
+
+    public java.lang.String duration_;
+
+    public java.lang.String[] genre;
+
+    public java.lang.String releaseDate_;
+
+    public com.google.wireless.android.finsky.dfe.video.proto2api.Trailer[] trailer;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.android.finsky.protos.nano.WatchAction[] watchAction;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+    public long dislikes_;
+
+
+
+    public long likes_;
+
+
+
+
+
+
+
 
     public VideoDetails() {
         clear();

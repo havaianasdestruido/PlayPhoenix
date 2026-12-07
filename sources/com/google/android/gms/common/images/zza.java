@@ -12,7 +12,7 @@ import java.lang.ref.WeakReference;
 
 /* loaded from: classes.dex */
 public abstract class zza {
-    final C0019zza zzaQA;
+    C0019zza zzaQA = null;
     protected int zzaQC;
 
     /* renamed from: com.google.android.gms.common.images.zza$zza  reason: collision with other inner class name */

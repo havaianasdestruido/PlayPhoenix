@@ -21,7 +21,7 @@ import android.view.WindowInsets;
 import android.widget.TextView;
 import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.finsky.protos.nano.DocV2;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.dfe.api.PlayDfeApiProvider;
 import com.google.android.play.image.BitmapLoader;
 import com.google.android.play.utils.PlayCommonLog;
@@ -231,7 +231,7 @@ public class PlayDrawerLayout extends DrawerLayout implements DrawerLayout.Drawe
         this.mDockedActionView = textView;
         textView.setVisibility(8);
         if (Build.VERSION.SDK_INT >= 21) {
-            this.mDrawerRoot.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener(this) { // from class: com.google.android.play.drawer.PlayDrawerLayout.1
+            this.mDrawerRoot.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: com.google.android.play.drawer.PlayDrawerLayout.1
                 @Override // android.view.View.OnApplyWindowInsetsListener
                 public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
                     return insets.consumeSystemWindowInsets();
@@ -279,7 +279,7 @@ public class PlayDrawerLayout extends DrawerLayout implements DrawerLayout.Drawe
                 this.mDockedActionView.setTextColor(dockedAction.textColor.intValue());
             }
             this.mDockedActionView.setText(dockedAction.actionText);
-            this.mDockedActionView.setOnClickListener(new View.OnClickListener(this) { // from class: com.google.android.play.drawer.PlayDrawerLayout.2
+            this.mDockedActionView.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.play.drawer.PlayDrawerLayout.2
                 @Override // android.view.View.OnClickListener
                 public void onClick(View v) {
                     dockedAction.actionSelectedRunnable.run();

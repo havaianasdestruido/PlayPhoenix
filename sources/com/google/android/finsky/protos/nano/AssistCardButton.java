@@ -7,10 +7,24 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class AssistCardButton extends ExtendableMessageNano<AssistCardButton> {
-    private int bitField0_;
-    public Action clickAction;
-    private String contentDescription_;
-    private String text_;
+    public com.google.android.finsky.protos.nano.Action clickAction;
+
+    public java.lang.String contentDescription_;
+
+    public java.lang.String text_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
 
     public AssistCardButton() {
         clear();

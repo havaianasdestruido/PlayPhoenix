@@ -1,6 +1,9 @@
 package com.google.ads.interactivemedia.v3.impl.data;
 
 import com.google.ads.interactivemedia.v3.impl.data.a;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import com.google.protobuf.nano.ExtendableMessageNano;
+import java.io.IOException;
 
 /* compiled from: IMASDK */
 /* loaded from: classes.dex */
@@ -151,6 +154,44 @@ final class d extends com.google.ads.interactivemedia.v3.impl.data.a {
     /* compiled from: IMASDK */
     /* loaded from: classes.dex */
     static final class a implements a.b {
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class b extends ExtendableMessageNano<b> {
+        public java.lang.String adId;
+        public com.google.ads.interactivemedia.v3.impl.data.c adPodInfo;
+        public java.lang.String adSystem;
+        public java.lang.String[] adWrapperIds;
+        public java.lang.String[] adWrapperSystems;
+        public java.lang.String clickThroughUrl;
+        public java.lang.String contentType;
+        public java.lang.String description;
+        public double duration;
+        public int height;
+        public boolean linear;
+        public boolean skippable;
+        public java.lang.String title;
+        public java.lang.String traffickingParameters;
+        public java.util.Set uiElements;
+        public int width;
+            public b clear() {
+                return this;
+            }
+        
+            @Override
+            public b mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class AbstractC0008a extends ExtendableMessageNano<AbstractC0008a> {
+            public AbstractC0008a clear() {
+                return this;
+            }
+        
+            @Override
+            public AbstractC0008a mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
         private String appState;
         private String eventId;
         private Long nativeTime;

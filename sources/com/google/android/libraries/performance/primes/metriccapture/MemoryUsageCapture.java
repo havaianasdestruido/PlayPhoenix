@@ -27,19 +27,19 @@ public final class MemoryUsageCapture {
     private static volatile boolean otherPssGetterInitialized;
 
     private static Method getOtherPssGetter() {
+        Exception e = null;
         if (!otherPssGetterInitialized) {
             synchronized (MemoryUsageCapture.class) {
                 if (!otherPssGetterInitialized) {
                     try {
                         otherPssGetter = Debug.MemoryInfo.class.getDeclaredMethod("getOtherPss", Integer.TYPE);
-                    } catch (Error e) {
-                        e = e;
-                        PrimesLog.e("PrimesMemoryCapture", "MemoryInfo.getOtherPss(which) failure", e, new Object[0]);
+                    } catch (Error e_caught) {
+                        e_caught = e_caught;
+                        PrimesLog.e("PrimesMemoryCapture", "MemoryInfo.getOtherPss(which) failure", e_caught, new Object[0]);
                     } catch (NoSuchMethodException e2) {
                         PrimesLog.d("PrimesMemoryCapture", "MemoryInfo.getOtherPss(which) not found", e2, new Object[0]);
                     } catch (Exception e3) {
-                        e = e3;
-                        PrimesLog.e("PrimesMemoryCapture", "MemoryInfo.getOtherPss(which) failure", e, new Object[0]);
+                        PrimesLog.e("PrimesMemoryCapture", "MemoryInfo.getOtherPss(which) failure", e3, new Object[0]);
                     }
                     otherPssGetterInitialized = true;
                 }

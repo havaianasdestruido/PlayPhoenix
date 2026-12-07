@@ -1,5 +1,6 @@
 package com.google.android.gms.ads.internal;
 
+import java.io.IOException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -79,14 +80,14 @@ public class zzv extends zzew.zza {
         @Override // android.os.AsyncTask
         /* renamed from: zza */
         public String doInBackground(Void... voidArr) {
+            UrlParseException e = null;
             try {
                 zzv.this.zzuP = (AdShieldClient) zzv.this.zzuM.get(Flags.csaWebViewAdShieldTimeoutMs.get().longValue(), TimeUnit.MILLISECONDS);
-            } catch (InterruptedException e) {
-                e = e;
-                zzpf.w("Failed to load ad data", e);
+            } catch (InterruptedException e_caught) {
+                e_caught = e_caught;
+                zzpf.w("Failed to load ad data", e_caught);
             } catch (ExecutionException e2) {
-                e = e2;
-                zzpf.w("Failed to load ad data", e);
+                zzpf.w("Failed to load ad data", e2);
             } catch (TimeoutException e3) {
                 zzpf.w("Timed out waiting for ad data");
             }
@@ -151,6 +152,7 @@ public class zzv extends zzew.zza {
 
     /* JADX INFO: Access modifiers changed from: private */
     public String zzA(String str) {
+        IOException e = null;
         String str2;
         if (this.zzuP == null) {
             return str;
@@ -158,13 +160,12 @@ public class zzv extends zzew.zza {
         Uri parse = Uri.parse(str);
         try {
             parse = this.zzuP.addSignalsToAdClick(parse, this.mContext);
-        } catch (RemoteException e) {
+        } catch (RemoteException e2) {
             e = e;
             str2 = "Unable to process ad data";
             zzpf.w(str2, e);
             return parse.toString();
         } catch (UrlParseException e2) {
-            e = e2;
             str2 = "Unable to parse ad click url";
             zzpf.w(str2, e);
             return parse.toString();

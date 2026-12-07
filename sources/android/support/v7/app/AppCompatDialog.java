@@ -4,7 +4,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.view.KeyEventDispatcher;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.ActionMode;
 import android.util.TypedValue;
 import android.view.KeyEvent;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class NotificationCenterMessageNotInterestedAction extends GeneratedMessageLite<NotificationCenterMessageNotInterestedAction, Builder> implements NotificationCenterMessageNotInterestedActionOrBuilder {
+public final class NotificationCenterMessageNotInterestedAction extends GeneratedMessageLite<NotificationCenterMessageNotInterestedAction, NotificationCenterMessageNotInterestedAction.Builder> implements NotificationCenterMessageNotInterestedActionOrBuilder {
     private static final NotificationCenterMessageNotInterestedAction DEFAULT_INSTANCE;
     private static volatile Parser<NotificationCenterMessageNotInterestedAction> PARSER;
 
@@ -12,7 +12,7 @@ public final class NotificationCenterMessageNotInterestedAction extends Generate
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<NotificationCenterMessageNotInterestedAction, Builder> implements NotificationCenterMessageNotInterestedActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<NotificationCenterMessageNotInterestedAction, NotificationCenterMessageNotInterestedAction.Builder> implements NotificationCenterMessageNotInterestedActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

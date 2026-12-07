@@ -1,5 +1,7 @@
 package com.google.android.music.ui.playback;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.AsyncQueryHandler;
 import android.content.ContentResolver;
 import android.content.Context;
@@ -43,7 +45,6 @@ import com.google.android.music.ui.utils.ViewUtils;
 import com.google.android.music.utils.IOUtils;
 import com.google.android.music.utils.MusicUtils;
 import com.google.android.music.utils.PermissionUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.ref.WeakReference;

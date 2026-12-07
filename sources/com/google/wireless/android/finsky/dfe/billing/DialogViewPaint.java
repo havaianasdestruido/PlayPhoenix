@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogViewPaint extends GeneratedMessageLite<DialogViewPaint, Builder> implements DialogViewPaintOrBuilder {
+public final class DialogViewPaint extends GeneratedMessageLite<DialogViewPaint, DialogViewPaint.Builder> implements DialogViewPaintOrBuilder {
     private static final DialogViewPaint DEFAULT_INSTANCE;
     private static volatile Parser<DialogViewPaint> PARSER;
 
@@ -79,7 +79,7 @@ public final class DialogViewPaint extends GeneratedMessageLite<DialogViewPaint,
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogViewPaint, Builder> implements DialogViewPaintOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogViewPaint, DialogViewPaint.Builder> implements DialogViewPaintOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

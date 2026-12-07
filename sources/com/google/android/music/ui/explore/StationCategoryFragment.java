@@ -1,5 +1,7 @@
 package com.google.android.music.ui.explore;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.database.Cursor;
 import android.os.Bundle;
@@ -15,7 +17,6 @@ import com.google.android.music.ui.common.MediaListRecyclerAdapter;
 import com.google.android.music.ui.common.MediaListRecyclerFragment;
 import com.google.android.music.ui.common.SegmentedRecyclerAdapter;
 import com.google.android.music.ui.common.viewholders.BlankSpaceViewHolder;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class StationCategoryFragment extends MediaListRecyclerFragment {

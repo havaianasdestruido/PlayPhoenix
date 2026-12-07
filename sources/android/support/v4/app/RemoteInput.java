@@ -1,6 +1,5 @@
 package android.support.v4.app;
 
-import android.app.RemoteInput;
 import android.content.ClipData;
 import android.content.ClipDescription;
 import android.content.Intent;

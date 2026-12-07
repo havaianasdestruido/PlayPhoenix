@@ -27,9 +27,9 @@ public class zzc extends Thread {
 
     @Override // java.lang.Thread, java.lang.Runnable
     public void run() {
-        final zzl<?> take;
-        zzb.zza zza;
-        BlockingQueue<zzl<?>> blockingQueue;
+        zzl<?> take = null;
+        zzb.zza zza = null;
+        BlockingQueue<zzl<?>> blockingQueue = null;
         if (DEBUG) {
             zzt.zza("start new dispatcher", new Object[0]);
         }
@@ -73,7 +73,10 @@ public class zzc extends Thread {
                     this.zzj.zza(take, zza2);
                 }
             }
-            blockingQueue.put(take);
+            try {
+                blockingQueue.put(take);
+            } catch (Exception e2) {
+            }
         }
     }
 }

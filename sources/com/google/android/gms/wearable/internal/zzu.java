@@ -97,8 +97,8 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
         this.mPath = (String) com.google.android.gms.common.internal.zzac.zzC(str3);
     }
 
-    private static zzb.zza<ChannelApi.ChannelListener> zza(final String str, final IntentFilter[] intentFilterArr) {
-        return new zzb.zza<ChannelApi.ChannelListener>() { // from class: com.google.android.gms.wearable.internal.zzu.7
+    private static com.google.android.gms.common.internal.safeparcel.zzb.zza<ChannelApi.ChannelListener> zza(final String str, final IntentFilter[] intentFilterArr) {
+        return new com.google.android.gms.common.internal.safeparcel.zzb.zza<ChannelApi.ChannelListener>() { // from class: com.google.android.gms.wearable.internal.zzu.7
             /* renamed from: zza  reason: avoid collision after fix types in other method */
             public void zza2(zzcv zzcvVar, zzyr.zzb<Status> zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
                 zzcvVar.zza(zzbVar, channelListener, zzzwVar, str, intentFilterArr);
@@ -118,7 +118,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
     @Override // com.google.android.gms.wearable.Channel
     public PendingResult<Status> close(GoogleApiClient googleApiClient) {
-        return googleApiClient.zza((GoogleApiClient) new zzm<Status>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzu.1
+        return googleApiClient.zza(new zzm<Status>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzu.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -128,7 +128,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzd */
-            public Status zzb(Status status) {
+            public Status zzbS(Status status) {
                 return status;
             }
         });
@@ -136,7 +136,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
     @Override // com.google.android.gms.wearable.Channel
     public PendingResult<Status> close(GoogleApiClient googleApiClient, final int i) {
-        return googleApiClient.zza((GoogleApiClient) new zzm<Status>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzu.2
+        return googleApiClient.zza(new zzm<Status>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzu.2
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -146,7 +146,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzd */
-            public Status zzb(Status status) {
+            public Status zzbS(Status status) {
                 return status;
             }
         });
@@ -165,7 +165,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
     @Override // com.google.android.gms.wearable.Channel
     public PendingResult<Channel.GetInputStreamResult> getInputStream(GoogleApiClient googleApiClient) {
-        return googleApiClient.zza((GoogleApiClient) new zzm<Channel.GetInputStreamResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzu.3
+        return googleApiClient.zza(new zzm<Channel.GetInputStreamResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzu.3
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -174,7 +174,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzft */
-            public Channel.GetInputStreamResult zzb(Status status) {
+            public Channel.GetInputStreamResult zzbS(Status status) {
                 return new zza(status, null);
             }
         });
@@ -187,7 +187,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
     @Override // com.google.android.gms.wearable.Channel
     public PendingResult<Channel.GetOutputStreamResult> getOutputStream(GoogleApiClient googleApiClient) {
-        return googleApiClient.zza((GoogleApiClient) new zzm<Channel.GetOutputStreamResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzu.4
+        return googleApiClient.zza(new zzm<Channel.GetOutputStreamResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzu.4
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -196,7 +196,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfu */
-            public Channel.GetOutputStreamResult zzb(Status status) {
+            public Channel.GetOutputStreamResult zzbS(Status status) {
                 return new zzb(status, null);
             }
         });

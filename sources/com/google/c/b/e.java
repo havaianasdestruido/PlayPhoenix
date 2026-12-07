@@ -1,5 +1,9 @@
 package com.google.c.b;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 /* compiled from: IMASDK */
 /* loaded from: classes2.dex */
 final class e {
@@ -37,4 +41,15 @@ final class e {
     public static void a(boolean z) {
         com.google.c.a.e.a(z, "no calls to next() since the last call to remove()");
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class a extends ExtendableMessageNano<a> {
+        public a clear() {
+            return this;
+        }
+
+        @Override
+        public a mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

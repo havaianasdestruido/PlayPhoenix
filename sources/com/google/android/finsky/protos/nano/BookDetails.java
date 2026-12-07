@@ -12,23 +12,62 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class BookDetails extends ExtendableMessageNano<BookDetails> {
-    private String aboutTheAuthor_;
-    public AlsoAvailableAsLink alsoAvailableAsLink;
-    private String alternateFormatReviewSummaryUrl_;
-    private int bitField0_;
-    public BookSeriesSubscriptionDetails bookSeriesSubscriptionDetails;
-    private Integer bookType_;
-    private String conciseTitle_;
-    private String formatInfo_;
-    private String isbn_;
-    private int numberOfPages_;
-    public OrsonDetails orsonDetails;
-    private String publicationDate_;
-    private String publisher_;
-    private String relatedReviewsUrl_;
-    private String seriesLine_;
-    private String seriesTitle_;
-    private String shortTitle_;
+    public java.lang.String aboutTheAuthor_;
+
+    public com.google.android.finsky.protos.nano.AlsoAvailableAsLink alsoAvailableAsLink;
+
+    public java.lang.String alternateFormatReviewSummaryUrl_;
+
+    public com.google.wireless.android.finsky.dfe.books.BookSeriesSubscriptionDetails bookSeriesSubscriptionDetails;
+
+    public java.lang.Integer bookType_;
+
+    public java.lang.String conciseTitle_;
+
+    public java.lang.String formatInfo_;
+
+    public java.lang.String isbn_;
+
+    public com.google.wireless.android.finsky.dfe.books.proto2api.OrsonDetails orsonDetails;
+
+    public java.lang.String publicationDate_;
+
+    public java.lang.String publisher_;
+
+    public java.lang.String relatedReviewsUrl_;
+
+    public java.lang.String seriesLine_;
+
+    public java.lang.String seriesTitle_;
+
+    public java.lang.String shortTitle_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+
+    public int bitField0_;
+
+
+
+    public int cachedSize;
+
+
+
+
+    public int numberOfPages_;
+
+
+
+
+
+
+
+
+
+
+
 
     public BookDetails() {
         clear();
@@ -322,7 +361,7 @@ public final class BookDetails extends ExtendableMessageNano<BookDetails> {
                     OrsonDetails orsonDetails = (OrsonDetails) input.readMessageLite(OrsonDetails.parser());
                     OrsonDetails orsonDetails2 = this.orsonDetails;
                     if (orsonDetails2 != null) {
-                        orsonDetails = orsonDetails2.toBuilder().mergeFrom((OrsonDetails.Builder) orsonDetails).build();
+                        orsonDetails = orsonDetails2;
                     }
                     this.orsonDetails = orsonDetails;
                     break;
@@ -338,7 +377,7 @@ public final class BookDetails extends ExtendableMessageNano<BookDetails> {
                     BookSeriesSubscriptionDetails bookSeriesSubscriptionDetails = (BookSeriesSubscriptionDetails) input.readMessageLite(BookSeriesSubscriptionDetails.parser());
                     BookSeriesSubscriptionDetails bookSeriesSubscriptionDetails2 = this.bookSeriesSubscriptionDetails;
                     if (bookSeriesSubscriptionDetails2 != null) {
-                        bookSeriesSubscriptionDetails = bookSeriesSubscriptionDetails2.toBuilder().mergeFrom((BookSeriesSubscriptionDetails.Builder) bookSeriesSubscriptionDetails).build();
+                        bookSeriesSubscriptionDetails = bookSeriesSubscriptionDetails2;
                     }
                     this.bookSeriesSubscriptionDetails = bookSeriesSubscriptionDetails;
                     break;

@@ -5,8 +5,10 @@ import java.util.Arrays;
 
 /* loaded from: classes2.dex */
 final class UnknownFieldData {
-    final byte[] bytes;
-    final int tag;
+    public byte[] bytes;
+
+    public int tag;
+
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public UnknownFieldData(int tag, byte[] bytes) {

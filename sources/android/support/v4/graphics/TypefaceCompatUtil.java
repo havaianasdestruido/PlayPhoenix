@@ -20,7 +20,7 @@ import java.nio.channels.FileChannel;
 
 /* loaded from: classes.dex */
 public class TypefaceCompatUtil {
-    public static File getTempFile(Context context) {
+    public static File getTempFile(Context context)  throws IOException {
         File cacheDir = context.getCacheDir();
         if (cacheDir == null) {
             return null;
@@ -69,7 +69,8 @@ public class TypefaceCompatUtil {
         }
     }
 
-    public static ByteBuffer copyToDirectBuffer(Context context, Resources resources, int i) {
+    public static ByteBuffer copyToDirectBuffer(Context context, Resources resources, int i) throws IOException {
+
         File tempFile = getTempFile(context);
         if (tempFile == null) {
             return null;
@@ -116,11 +117,10 @@ public class TypefaceCompatUtil {
                     throw th;
                 }
             } catch (IOException e2) {
-                e = e2;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
+        return false;
     }
 
     public static boolean copyToFile(File file, Resources resources, int i) {
@@ -136,9 +136,8 @@ public class TypefaceCompatUtil {
             closeQuietly(inputStream);
             return copyToFile;
         } catch (Throwable th2) {
-            th = th2;
             closeQuietly(inputStream);
-            throw th;
+            throw th2;
         }
     }
 

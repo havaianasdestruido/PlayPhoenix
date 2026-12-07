@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class OrderHistoryContainer extends GeneratedMessageLite<OrderHistoryContainer, Builder> implements OrderHistoryContainerOrBuilder {
+public final class OrderHistoryContainer extends GeneratedMessageLite<OrderHistoryContainer, OrderHistoryContainer.Builder> implements OrderHistoryContainerOrBuilder {
     private static final OrderHistoryContainer DEFAULT_INSTANCE;
     private static volatile Parser<OrderHistoryContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class OrderHistoryContainer extends GeneratedMessageLite<OrderHisto
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<OrderHistoryContainer, Builder> implements OrderHistoryContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<OrderHistoryContainer, OrderHistoryContainer.Builder> implements OrderHistoryContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

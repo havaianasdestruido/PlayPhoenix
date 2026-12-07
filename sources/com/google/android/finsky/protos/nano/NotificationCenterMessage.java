@@ -1,19 +1,34 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.NotificationCenterMessageState;
 
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.dfe.proto2api.NotificationCenterMessageState;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class NotificationCenterMessage extends ExtendableMessageNano<NotificationCenterMessage> {
     private static volatile NotificationCenterMessage[] _emptyArray;
-    private int bitField0_;
-    public NotificationCenterMessageData data;
-    private long sentTimestampMs_;
-    private Integer state_;
+
+    public com.google.android.finsky.protos.nano.NotificationCenterMessageData data;
+
+    public java.lang.Integer state_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+    public long sentTimestampMs_;
+
+
+
+
+
 
     public static NotificationCenterMessage[] emptyArray() {
         if (_emptyArray == null) {
@@ -23,7 +38,6 @@ public final class NotificationCenterMessage extends ExtendableMessageNano<Notif
                 }
             }
         }
-        return _emptyArray;
     }
 
     public NotificationCenterMessage() {

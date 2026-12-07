@@ -41,7 +41,7 @@ import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import androidx.mediarouter.R;
+import com.google.android.music.R;
 import androidx.mediarouter.media.MediaRouteProvider;
 import androidx.mediarouter.media.MediaRouteSelector;
 import androidx.mediarouter.media.MediaRouter;
@@ -202,7 +202,7 @@ public class MediaRouteDynamicControllerDialog extends AppCompatDialog {
     }
 
     @Override // android.support.v7.app.AppCompatDialog, android.app.Dialog
-    protected void onCreate(Bundle bundle) {
+    public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.mr_cast_dialog);
         MediaRouterThemeHelper.setDialogBackgroundColor(this.mContext, this);

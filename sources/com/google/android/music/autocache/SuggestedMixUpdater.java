@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.util.List;
 
 /* loaded from: classes.dex */
-class SuggestedMixUpdater {
+class SuggestedMixUpdater{
     private final MusicCloud mCloudClient;
     private final Context mContext;
     private final MusicFileDatabaseRepository mMusicFileDatabaseRepository;
@@ -78,25 +78,25 @@ class SuggestedMixUpdater {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public boolean updateMixes() {
-        Account streamingAccount;
+        Account streamingAccount = null;
         boolean z = false;
-        try {
+        {
             streamingAccount = this.mPrefs.getStreamingAccount();
-        } catch (IOException e) {
-            String str = TAG;
-            String valueOf = String.valueOf(e.getMessage());
-            Log.e(str, valueOf.length() != 0 ? "IOException while updating suggested mixes. ".concat(valueOf) : new String("IOException while updating suggested mixes. "));
-            if (LOGV) {
-                Log.e(TAG, "IOException", e);
-            }
-        } catch (InterruptedException e2) {
-            String str2 = TAG;
-            String valueOf2 = String.valueOf(e2.getMessage());
-            Log.e(str2, valueOf2.length() != 0 ? "InterruptedException while updating suggested mixes. ".concat(valueOf2) : new String("InterruptedException while updating suggested mixes. "));
-            if (LOGV) {
-                Log.e(TAG, "InterruptedException", e2);
-            }
         }
+            // String str = TAG;
+            // String valueOf = String.valueOf(e.getMessage());
+            // Log.e(str, valueOf.length() != 0 ? "IOException while updating suggested mixes. ".concat(valueOf) : new String("IOException while updating suggested mixes. "));
+            // if (LOGV) {
+                // Log.e(TAG, "IOException", e);
+            // }
+        // }
+            // String str2 = TAG;
+            // String valueOf2 = String.valueOf(e2.getMessage());
+            // Log.e(str2, valueOf2.length() != 0 ? "InterruptedException while updating suggested mixes. ".concat(valueOf2) : new String("InterruptedException while updating suggested mixes. "));
+            // if (LOGV) {
+                // Log.e(TAG, "InterruptedException", e2);
+            // }
+        // }
         if (streamingAccount == null) {
             Log.w(TAG, "No valid streaming account configured");
             return false;
@@ -116,7 +116,12 @@ class SuggestedMixUpdater {
         int maxNumberOfSeeds = getMaxNumberOfSeeds(this.mContext.getContentResolver());
         int maxMixSize = getMaxMixSize(this.mContext.getContentResolver());
         if (maxNumberOfSeeds > 0 && maxMixSize > 0) {
-            RadioFeedResponse mixesFeed = this.mCloudClient.getMixesFeed(maxNumberOfSeeds, maxMixSize, this.mPrefs.getContentFilter(), MusicUrl.RadioFeedReason.AUTO_CACHE);
+            RadioFeedResponse mixesFeed = null;
+            try {
+                mixesFeed = this.mCloudClient.getMixesFeed(maxNumberOfSeeds, maxMixSize, this.mPrefs.getContentFilter(), MusicUrl.RadioFeedReason.AUTO_CACHE);
+            } catch (InterruptedException e2) {
+            } catch (IOException e3) {
+            }
             if (mixesFeed != null && mixesFeed.mRadioData != null && mixesFeed.mRadioData.mRadioStations != null && mixesFeed.mRadioData.mRadioStations.size() >= 1) {
                 z = storeMixes(computeAccountHash, mixesFeed);
                 return z;

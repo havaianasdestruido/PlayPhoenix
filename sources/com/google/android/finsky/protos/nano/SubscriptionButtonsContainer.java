@@ -9,7 +9,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class SubscriptionButtonsContainer extends ExtendableMessageNano<SubscriptionButtonsContainer> {
-    public SubscriptionButton[] button;
+    public com.google.android.finsky.protos.nano.SubscriptionButton[] button;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int cachedSize;
+
+
+
+
 
     public SubscriptionButtonsContainer() {
         clear();

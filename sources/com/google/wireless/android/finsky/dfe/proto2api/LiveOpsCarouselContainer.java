@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LiveOpsCarouselContainer extends GeneratedMessageLite<LiveOpsCarouselContainer, Builder> implements LiveOpsCarouselContainerOrBuilder {
+public final class LiveOpsCarouselContainer extends GeneratedMessageLite<LiveOpsCarouselContainer, LiveOpsCarouselContainer.Builder> implements LiveOpsCarouselContainerOrBuilder {
     private static final LiveOpsCarouselContainer DEFAULT_INSTANCE;
     private static volatile Parser<LiveOpsCarouselContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class LiveOpsCarouselContainer extends GeneratedMessageLite<LiveOps
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<LiveOpsCarouselContainer, Builder> implements LiveOpsCarouselContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<LiveOpsCarouselContainer, LiveOpsCarouselContainer.Builder> implements LiveOpsCarouselContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

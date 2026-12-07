@@ -7,9 +7,21 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class StreamEndLinkContainer extends ExtendableMessageNano<StreamEndLinkContainer> {
-    private int bitField0_;
-    public Link link;
-    private String linkText_;
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public java.lang.String linkText_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
 
     public StreamEndLinkContainer() {
         clear();

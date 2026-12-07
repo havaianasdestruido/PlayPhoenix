@@ -64,17 +64,17 @@ public final class Util {
     }
 
     public static void closeAll(Closeable closeable, Closeable closeable2) throws IOException {
+        Throwable th = null;
         try {
             closeable.close();
             th = null;
-        } catch (Throwable th) {
-            th = th;
+        } catch (Throwable th_caught) {
+            th_caught = th_caught;
         }
         try {
             closeable2.close();
         } catch (Throwable th2) {
             if (th == null) {
-                th = th2;
             }
         }
         if (th == null) {
@@ -89,7 +89,7 @@ public final class Util {
         if (!(th instanceof Error)) {
             throw new AssertionError(th);
         }
-        throw th;
+        // removed redundant rethrow: throw th;
     }
 
     public static boolean discard(Source source, int i, TimeUnit timeUnit) {

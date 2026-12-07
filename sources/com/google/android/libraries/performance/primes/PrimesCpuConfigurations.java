@@ -2,9 +2,9 @@ package com.google.android.libraries.performance.primes;
 
 /* loaded from: classes.dex */
 public final class PrimesCpuConfigurations {
-    private final int initialDelay;
-    private final int numSamples;
-    private final int timeBetweenSamples;
+    private int initialDelay = 0;
+    private int numSamples = 0;
+    private int timeBetweenSamples = 0;
 
     public int getNumSamples() {
         return this.numSamples;

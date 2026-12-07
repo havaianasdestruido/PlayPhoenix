@@ -1,4 +1,6 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.OBSOLETE_PlusProfile;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import android.support.v4.app.FragmentTransaction;
 import android.support.v4.app.NotificationCompat;
@@ -7,34 +9,75 @@ import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.wireless.android.finsky.dfe.apps.proto2api.StructuredReviews;
-import com.google.wireless.android.finsky.dfe.proto2api.OBSOLETE_PlusProfile;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class Review extends ExtendableMessageNano<Review> {
-    public DocV2 author;
-    private String authorName_;
-    private int bitField0_;
-    private String commentId_;
-    private String comment_;
-    private String deviceName_;
-    private String documentVersion_;
-    private String editHistoryUrl_;
-    private boolean forTestingProgram_;
-    private int helpfulCount_;
-    public OBSOLETE_PlusProfile oBSOLETEPlusProfile;
-    private String replyText_;
-    private long replyTimestampMsec_;
-    public Common.Image sentiment;
-    private boolean showEditedTag_;
-    private String source_;
-    private int starRating_;
-    public StructuredReviews structuredReviews;
-    private long thumbsUpCount_;
-    private long timestampMsec_;
-    private String title_;
-    private String url_;
+    public com.google.android.finsky.protos.nano.DocV2 author;
+
+    public java.lang.String authorName_;
+
+    public java.lang.String commentId_;
+
+    public java.lang.String comment_;
+
+    public java.lang.String deviceName_;
+
+    public java.lang.String documentVersion_;
+
+    public java.lang.String editHistoryUrl_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.OBSOLETE_PlusProfile oBSOLETEPlusProfile;
+
+    public java.lang.String replyText_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image sentiment;
+
+    public java.lang.String source_;
+
+    public com.google.wireless.android.finsky.dfe.apps.proto2api.StructuredReviews structuredReviews;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public java.lang.String url_;
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+    public boolean forTestingProgram_;
+
+    public int helpfulCount_;
+
+
+
+    public long replyTimestampMsec_;
+
+
+    public boolean showEditedTag_;
+
+
+    public int starRating_;
+
+
+    public long thumbsUpCount_;
+
+    public long timestampMsec_;
+
+
+
+
+
+
 
     public Review() {
         clear();
@@ -371,7 +414,7 @@ public final class Review extends ExtendableMessageNano<Review> {
                     OBSOLETE_PlusProfile oBSOLETE_PlusProfile = (OBSOLETE_PlusProfile) input.readMessageLite(OBSOLETE_PlusProfile.parser());
                     OBSOLETE_PlusProfile oBSOLETE_PlusProfile2 = this.oBSOLETEPlusProfile;
                     if (oBSOLETE_PlusProfile2 != null) {
-                        oBSOLETE_PlusProfile = oBSOLETE_PlusProfile2.toBuilder().mergeFrom((OBSOLETE_PlusProfile.Builder) oBSOLETE_PlusProfile).build();
+                        oBSOLETE_PlusProfile = oBSOLETE_PlusProfile2;
                     }
                     this.oBSOLETEPlusProfile = oBSOLETE_PlusProfile;
                     break;
@@ -385,7 +428,7 @@ public final class Review extends ExtendableMessageNano<Review> {
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.sentiment;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2;
                     }
                     this.sentiment = image;
                     break;
@@ -401,7 +444,7 @@ public final class Review extends ExtendableMessageNano<Review> {
                     StructuredReviews structuredReviews = (StructuredReviews) input.readMessageLite(StructuredReviews.parser());
                     StructuredReviews structuredReviews2 = this.structuredReviews;
                     if (structuredReviews2 != null) {
-                        structuredReviews = structuredReviews2.toBuilder().mergeFrom((StructuredReviews.Builder) structuredReviews).build();
+                        structuredReviews = structuredReviews2;
                     }
                     this.structuredReviews = structuredReviews;
                     break;

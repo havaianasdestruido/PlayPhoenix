@@ -439,9 +439,9 @@ public final class MusicContent extends MusicContentApi {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             } catch (Throwable th2) {
-                th = th2;
                 columnIndexableCursor = null;
             }
+            return null;
         }
 
         public static Uri getPlaylistTracksUri(final long playlistId, final String shareToken, final int type) {
@@ -848,7 +848,6 @@ public final class MusicContent extends MusicContentApi {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             } catch (Throwable th2) {
-                th = th2;
                 columnIndexableCursor = null;
             }
         }
@@ -875,8 +874,8 @@ public final class MusicContent extends MusicContentApi {
                 IOUtils.safeClose(query);
                 return null;
             } catch (Throwable th2) {
-                th = th2;
             }
+            return null;
         }
 
         public static boolean isLockerTrackStation(MixDescriptor.Type type, String id) {

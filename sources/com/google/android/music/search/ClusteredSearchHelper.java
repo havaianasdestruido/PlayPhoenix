@@ -238,7 +238,7 @@ public abstract class ClusteredSearchHelper {
             }
         });
         if (getCancellationSignal() != null) {
-            getCancellationSignal().setOnCancelListener(new CancellationSignal.OnCancelListener(this) { // from class: com.google.android.music.search.ClusteredSearchHelper.2
+            getCancellationSignal().setOnCancelListener(new CancellationSignal.OnCancelListener() { // from class: com.google.android.music.search.ClusteredSearchHelper.2
                 @Override // android.os.CancellationSignal.OnCancelListener
                 public void onCancel() {
                     submit.cancel(true);

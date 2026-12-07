@@ -60,7 +60,7 @@ public class DBUtil {
 
     public static int readVersion(File file) throws IOException {
         FileChannel fileChannel;
-        ByteBuffer allocate;
+        ByteBuffer allocate = null;
         try {
             allocate = ByteBuffer.allocate(4);
             fileChannel = new FileInputStream(file).getChannel();
@@ -81,11 +81,10 @@ public class DBUtil {
             }
             return i;
         } catch (Throwable th2) {
-            th = th2;
             if (fileChannel != null) {
                 fileChannel.close();
             }
-            throw th;
+            throw th2;
         }
     }
 }

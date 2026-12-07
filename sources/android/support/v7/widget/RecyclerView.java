@@ -30,7 +30,7 @@ import android.support.v4.view.ViewConfigurationCompat;
 import android.support.v4.view.accessibility.AccessibilityEventCompat;
 import android.support.v4.view.accessibility.AccessibilityNodeInfoCompat;
 import android.support.v4.widget.EdgeEffectCompat;
-import android.support.v7.recyclerview.R;
+import com.google.android.music.R;
 import android.support.v7.widget.AdapterHelper;
 import android.support.v7.widget.ChildHelper;
 import android.support.v7.widget.GapWorker;
@@ -2923,7 +2923,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
     void offsetPositionRecordsForMove(int i, int i2) {
         int i3;
         int i4;
-        int i5;
+        int i5 = 0;
         int unfilteredChildCount = this.mChildHelper.getUnfilteredChildCount();
         if (i < i2) {
             i4 = i;
@@ -3910,6 +3910,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
         }
 
         public void recycleView(View view) {
+            boolean r1 = false;
             ViewHolder childViewHolderInt = RecyclerView.getChildViewHolderInt(view);
             if (childViewHolderInt.isTmpDetached()) {
                 RecyclerView.this.removeDetachedView(view, false);
@@ -3980,6 +3981,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                     }
                     if (!z) {
                         addViewHolderToRecycledViewPool(viewHolder, true);
+                        boolean r1 = false;
                         r1 = true;
                     }
                 } else {
@@ -5106,7 +5108,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
         }
 
         public static int getChildMeasureSpec(int i, int i2, int i3, int i4, boolean z) {
-            int i5;
+            int i5 = 0;
             int i6 = i - i3;
             int i7 = 0;
             int max = Math.max(0, i6);

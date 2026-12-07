@@ -48,6 +48,7 @@ public final class Closer implements Closeable {
     }
 
     public RuntimeException rethrow(Throwable e) throws IOException {
+
         Preconditions.checkNotNull(e);
         this.thrown = e;
         Throwables.propagateIfPossible(e, IOException.class);
@@ -70,7 +71,15 @@ public final class Closer implements Closeable {
             }
         }
         if (this.thrown == null && th != null) {
-            Throwables.propagateIfPossible(th, IOException.class);
+            if (th instanceof IOException) {
+                throw (IOException) th;
+            }
+            if (th instanceof RuntimeException) {
+                throw (RuntimeException) th;
+            }
+            if (th instanceof Error) {
+                throw (Error) th;
+            }
             throw new AssertionError(th);
         }
     }

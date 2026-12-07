@@ -1,4 +1,5 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
@@ -6,23 +7,50 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class MySubscriptionDetails extends ExtendableMessageNano<MySubscriptionDetails> {
-    private int bitField0_;
-    private boolean cancelSubscription_;
-    private String formattedPrice_;
-    private boolean inTrialPeriod_;
-    public Link paymentDeclinedLearnMoreLink;
-    private String priceBylineHtml_;
-    public SubscriptionAction[] subscriptionAction;
-    private String subscriptionStatusErrorHtml_;
-    private String subscriptionStatusHtml_;
-    private String titleBylineHtml_;
-    public Common.Image titleBylineIcon;
-    private String title_;
+    public java.lang.String formattedPrice_;
+
+    public com.google.android.finsky.protos.nano.Link paymentDeclinedLearnMoreLink;
+
+    public java.lang.String priceBylineHtml_;
+
+    public com.google.android.finsky.protos.nano.SubscriptionAction[] subscriptionAction;
+
+    public java.lang.String subscriptionStatusErrorHtml_;
+
+    public java.lang.String subscriptionStatusHtml_;
+
+    public java.lang.String titleBylineHtml_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image titleBylineIcon;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+    public boolean cancelSubscription_;
+
+
+    public boolean inTrialPeriod_;
+
+
+
+
+
+
+
+
+
+
+
+
 
     public MySubscriptionDetails() {
         clear();
@@ -249,7 +277,7 @@ public final class MySubscriptionDetails extends ExtendableMessageNano<MySubscri
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.titleBylineIcon;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2;
                     }
                     this.titleBylineIcon = image;
                     break;

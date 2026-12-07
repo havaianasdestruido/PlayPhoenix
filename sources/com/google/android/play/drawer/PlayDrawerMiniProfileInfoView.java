@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.drawer.PlayDrawerLayout;
 
 /* loaded from: classes2.dex */

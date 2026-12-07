@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.dfe.books.BookSeriesSubscriptionDetails;
 
 /* loaded from: classes2.dex */
-public final class BookDetails extends GeneratedMessageLite<BookDetails, Builder> implements BookDetailsOrBuilder {
+public final class BookDetails extends GeneratedMessageLite<BookDetails, BookDetails.Builder> implements BookDetailsOrBuilder {
     private static final BookDetails DEFAULT_INSTANCE;
     private static volatile Parser<BookDetails> PARSER;
     private AlsoAvailableAsLink alsoAvailableAsLink_;
@@ -17,7 +17,7 @@ public final class BookDetails extends GeneratedMessageLite<BookDetails, Builder
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<BookDetails, Builder> implements BookDetailsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<BookDetails, BookDetails.Builder> implements BookDetailsOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

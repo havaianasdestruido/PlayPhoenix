@@ -23,10 +23,9 @@ public class DistilledContextTokenProvider {
                     if (columnIndexableCursor.moveToFirst() && !columnIndexableCursor.isNull(0)) {
                         str = columnIndexableCursor.getString(0);
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th_c) {
                     IOUtils.safeClose(columnIndexableCursor);
-                    throw th;
+                    throw th_c;
                 }
             }
             IOUtils.safeClose(columnIndexableCursor);
@@ -35,5 +34,6 @@ public class DistilledContextTokenProvider {
             columnIndexableCursor = null;
             th = th3;
         }
+        return null;
     }
 }

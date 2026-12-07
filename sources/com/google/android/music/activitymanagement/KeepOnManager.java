@@ -309,7 +309,11 @@ public class KeepOnManager {
     }
 
     private boolean selectedStorageVolumeIsAvailable() {
-        UUID selectedStorageVolumeId = this.mMusicPreferences.getSelectedStorageVolumeId();
+        UUID selectedStorageVolumeId = null;
+        try {
+            selectedStorageVolumeId = this.mMusicPreferences.getSelectedStorageVolumeId();
+        } catch (Throwable e2) {
+        }
         return selectedStorageVolumeId == null || CacheLocationManager.getInstance(this.mContext).getKnownLocationByID(selectedStorageVolumeId) != null;
     }
 

@@ -1,5 +1,7 @@
 package com.google.android.music.ui.songza;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.content.res.Resources;
 import android.database.Cursor;
@@ -21,7 +23,6 @@ import com.google.android.music.ui.common.ViewTypes;
 import com.google.android.music.ui.common.viewholders.BlankSpaceViewHolder;
 import com.google.android.music.utils.FifeImageUrlUtil;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class SituationCardHelper {

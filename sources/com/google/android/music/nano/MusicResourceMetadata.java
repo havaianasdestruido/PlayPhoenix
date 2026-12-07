@@ -12,6 +12,15 @@ public abstract class MusicResourceMetadata {
 
     /* loaded from: classes2.dex */
     public static final class ResourceMetadata extends ExtendableMessageNano<ResourceMetadata> {
+
+        public int cachedSize;
+
+
+
+
+
+
+
         private int bitField0_ = 0;
         private boolean isExpired_ = false;
         private String version_ = "";

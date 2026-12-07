@@ -1,9 +1,10 @@
 package com.google.android.music.messages.models;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.internal.play.music.innerjam.v1.MessageV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public enum MessageSlot implements Parcelable {

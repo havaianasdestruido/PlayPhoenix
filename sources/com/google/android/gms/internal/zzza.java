@@ -5,6 +5,9 @@ import com.google.android.gms.common.ConnectionResult;
 /* loaded from: classes.dex */
 public class zzza extends zzys {
     private zzzl zzaKC;
+        public zzza(zzzt zzztVar) {
+            super(zzztVar);
+        }
     private final com.google.android.gms.common.util.zza<zzyn<?>> zzaMK;
 
     @Override // com.google.android.gms.internal.zzys, com.google.android.gms.internal.zzzs

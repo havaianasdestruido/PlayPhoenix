@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogDelayedAction extends GeneratedMessageLite<DialogDelayedAction, Builder> implements DialogDelayedActionOrBuilder {
+public final class DialogDelayedAction extends GeneratedMessageLite<DialogDelayedAction, DialogDelayedAction.Builder> implements DialogDelayedActionOrBuilder {
     private static final DialogDelayedAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogDelayedAction> PARSER;
     private DialogAction action_;
@@ -15,7 +15,7 @@ public final class DialogDelayedAction extends GeneratedMessageLite<DialogDelaye
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogDelayedAction, Builder> implements DialogDelayedActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogDelayedAction, DialogDelayedAction.Builder> implements DialogDelayedActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

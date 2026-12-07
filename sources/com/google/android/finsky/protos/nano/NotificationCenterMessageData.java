@@ -1,30 +1,59 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.NotificationCenterMessageIcon;
+import com.google.wireless.android.finsky.dfe.proto2api.NotificationCenterMessageNotInterestedAction;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.NotificationCenterMessageIcon;
-import com.google.wireless.android.finsky.dfe.proto2api.NotificationCenterMessageNotInterestedAction;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public final class NotificationCenterMessageData extends ExtendableMessageNano<NotificationCenterMessageData> {
-    private int bitField0_;
-    private String content_;
-    private Integer icon_;
-    public NotificationCenterMessageActionParams landingPageActionParams;
-    public Common.Image largeIcon;
-    public NotificationCenterMessageNotInterestedAction notInterestedAction;
-    private String notificationId_;
-    public NotificationCenterMessageAction primaryAction;
-    public NotificationCenterMessageAction secondaryAction;
-    private byte[] serverLogsCookie_;
-    private String tickerText_;
-    private String title_;
+    public java.lang.String content_;
+
+    public java.lang.Integer icon_;
+
+    public com.google.android.finsky.protos.nano.NotificationCenterMessageActionParams landingPageActionParams;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image largeIcon;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.NotificationCenterMessageNotInterestedAction notInterestedAction;
+
+    public java.lang.String notificationId_;
+
+    public com.google.android.finsky.protos.nano.NotificationCenterMessageAction primaryAction;
+
+    public com.google.android.finsky.protos.nano.NotificationCenterMessageAction secondaryAction;
+
+    public java.lang.String tickerText_;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+    public byte[] serverLogsCookie_;
+
+
+
+
+
+
 
     public NotificationCenterMessageData() {
         clear();
@@ -252,7 +281,7 @@ public final class NotificationCenterMessageData extends ExtendableMessageNano<N
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.largeIcon;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2;
                     }
                     this.largeIcon = image;
                     break;
@@ -294,7 +323,7 @@ public final class NotificationCenterMessageData extends ExtendableMessageNano<N
                     NotificationCenterMessageNotInterestedAction notificationCenterMessageNotInterestedAction = (NotificationCenterMessageNotInterestedAction) input.readMessageLite(NotificationCenterMessageNotInterestedAction.parser());
                     NotificationCenterMessageNotInterestedAction notificationCenterMessageNotInterestedAction2 = this.notInterestedAction;
                     if (notificationCenterMessageNotInterestedAction2 != null) {
-                        notificationCenterMessageNotInterestedAction = notificationCenterMessageNotInterestedAction2.toBuilder().mergeFrom((NotificationCenterMessageNotInterestedAction.Builder) notificationCenterMessageNotInterestedAction).build();
+                        notificationCenterMessageNotInterestedAction = notificationCenterMessageNotInterestedAction2;
                     }
                     this.notInterestedAction = notificationCenterMessageNotInterestedAction;
                     break;

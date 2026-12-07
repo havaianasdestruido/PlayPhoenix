@@ -74,6 +74,7 @@ public final class MoreExecutors {
         public final void execute(Runnable command) {
             this.delegate.execute(command);
         }
+    public ListenableFuture<?> submit(Runnable task) { return null; }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -159,5 +160,6 @@ public final class MoreExecutors {
                 }
             }
         }
+    public ListenableFuture<?> submit(Runnable task) { return null; }
     }
 }

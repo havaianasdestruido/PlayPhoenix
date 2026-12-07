@@ -16,7 +16,7 @@ public final class ColorV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Color extends GeneratedMessageLite<Color, Builder> implements ColorOrBuilder {
+    public static final class Color extends GeneratedMessageLite<Color, Color.Builder> implements ColorOrBuilder {
         private static final Color DEFAULT_INSTANCE;
         private static volatile Parser<Color> PARSER;
         private int colorSpaceCase_;
@@ -33,7 +33,7 @@ public final class ColorV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Color, Builder> implements ColorOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Color, Color.Builder> implements ColorOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -126,7 +126,7 @@ public final class ColorV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class RgbaSpace extends GeneratedMessageLite<RgbaSpace, Builder> implements RgbaSpaceOrBuilder {
+    public static final class RgbaSpace extends GeneratedMessageLite<RgbaSpace, RgbaSpace.Builder> implements RgbaSpaceOrBuilder {
         private static final RgbaSpace DEFAULT_INSTANCE;
         private static volatile Parser<RgbaSpace> PARSER;
         private int alpha_;
@@ -154,7 +154,7 @@ public final class ColorV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<RgbaSpace, Builder> implements RgbaSpaceOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<RgbaSpace, RgbaSpace.Builder> implements RgbaSpaceOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

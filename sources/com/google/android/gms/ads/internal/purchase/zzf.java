@@ -1,5 +1,9 @@
 package com.google.android.gms.ads.internal.purchase;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import com.google.android.gms.internal.zzlz;
 
 @zzlz
@@ -18,4 +22,15 @@ public final class zzf {
     public zzf(String str, String str2) {
         this(-1L, str, str2);
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class InterfaceC0020zzf extends ExtendableMessageNano<InterfaceC0020zzf> {
+        public InterfaceC0020zzf clear() {
+            return this;
+        }
+
+        @Override
+        public InterfaceC0020zzf mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

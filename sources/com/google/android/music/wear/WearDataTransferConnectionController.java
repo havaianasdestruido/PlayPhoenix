@@ -102,6 +102,7 @@ public final class WearDataTransferConnectionController {
 
         @Override // java.lang.Runnable
         public void run() {
+            IOException e = null;
             String valueOf;
             String str;
             String str2;
@@ -111,16 +112,16 @@ public final class WearDataTransferConnectionController {
                     Closeables.closeQuietly(this.mInputStream);
                     try {
                         this.mOutputStream.close();
-                    } catch (IOException e) {
-                        e = e;
+                    } catch (IOException e_caught) {
+                        e_caught = e_caught;
                         valueOf = String.valueOf(this.mDescription);
                         if (valueOf.length() == 0) {
                             str = new String("IOException while closing output stream for ");
                             str2 = str;
-                            Log.e("WearTransferController", str2, e);
+                            Log.e("WearTransferController", str2, e_caught);
                         }
                         str2 = "IOException while closing output stream for ".concat(valueOf);
-                        Log.e("WearTransferController", str2, e);
+                        Log.e("WearTransferController", str2, e_caught);
                     }
                 } catch (IOException e2) {
                     String str3 = this.mDescription;
@@ -133,7 +134,6 @@ public final class WearDataTransferConnectionController {
                     try {
                         this.mOutputStream.close();
                     } catch (IOException e3) {
-                        e = e3;
                         valueOf = String.valueOf(this.mDescription);
                         if (valueOf.length() == 0) {
                             str = new String("IOException while closing output stream for ");

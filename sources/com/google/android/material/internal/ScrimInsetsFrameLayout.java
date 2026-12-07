@@ -8,6 +8,9 @@ import android.widget.FrameLayout;
 /* loaded from: classes.dex */
 public class ScrimInsetsFrameLayout extends FrameLayout {
     private boolean drawBottomInsetForeground;
+        public ScrimInsetsFrameLayout(android.content.Context context) {
+            super(context);
+        }
     private boolean drawTopInsetForeground;
     Drawable insetForeground;
     Rect insets;

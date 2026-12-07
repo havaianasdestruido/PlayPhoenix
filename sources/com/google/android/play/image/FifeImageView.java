@@ -23,7 +23,7 @@ import android.view.ViewGroup;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.image.BitmapLoader;
 import com.google.android.play.image.BitmapTransformation;
 

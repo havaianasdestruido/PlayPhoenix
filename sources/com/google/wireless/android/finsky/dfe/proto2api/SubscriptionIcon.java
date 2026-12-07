@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class SubscriptionIcon extends GeneratedMessageLite<SubscriptionIcon, Builder> implements SubscriptionIconOrBuilder {
+public final class SubscriptionIcon extends GeneratedMessageLite<SubscriptionIcon, SubscriptionIcon.Builder> implements SubscriptionIconOrBuilder {
     private static final SubscriptionIcon DEFAULT_INSTANCE;
     private static volatile Parser<SubscriptionIcon> PARSER;
     private int bitField0_;
@@ -17,7 +17,7 @@ public final class SubscriptionIcon extends GeneratedMessageLite<SubscriptionIco
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionIcon, Builder> implements SubscriptionIconOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionIcon, SubscriptionIcon.Builder> implements SubscriptionIconOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

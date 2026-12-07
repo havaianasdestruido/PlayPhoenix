@@ -3,7 +3,7 @@ package android.support.v7.widget;
 import android.content.Context;
 import android.support.v4.view.ViewCompat;
 import android.support.v4.view.ViewPropertyAnimatorCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.ActionMode;
 import android.support.v7.view.menu.MenuBuilder;
 import android.text.TextUtils;

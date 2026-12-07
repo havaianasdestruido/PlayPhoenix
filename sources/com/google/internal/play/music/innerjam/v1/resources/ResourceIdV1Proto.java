@@ -14,7 +14,7 @@ public final class ResourceIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ResourceId extends GeneratedMessageLite<ResourceId, Builder> implements ResourceIdOrBuilder {
+    public static final class ResourceId extends GeneratedMessageLite<ResourceId, ResourceId.Builder> implements ResourceIdOrBuilder {
         private static final ResourceId DEFAULT_INSTANCE;
         private static volatile Parser<ResourceId> PARSER;
         private int resourceTypeIdCase_ = 0;
@@ -81,7 +81,7 @@ public final class ResourceIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ResourceId, Builder> implements ResourceIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ResourceId, ResourceId.Builder> implements ResourceIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

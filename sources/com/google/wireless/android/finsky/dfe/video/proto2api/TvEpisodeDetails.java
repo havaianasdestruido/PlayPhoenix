@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TvEpisodeDetails extends GeneratedMessageLite<TvEpisodeDetails, Builder> implements TvEpisodeDetailsOrBuilder {
+public final class TvEpisodeDetails extends GeneratedMessageLite<TvEpisodeDetails, TvEpisodeDetails.Builder> implements TvEpisodeDetailsOrBuilder {
     private static final TvEpisodeDetails DEFAULT_INSTANCE;
     private static volatile Parser<TvEpisodeDetails> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class TvEpisodeDetails extends GeneratedMessageLite<TvEpisodeDetail
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<TvEpisodeDetails, Builder> implements TvEpisodeDetailsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<TvEpisodeDetails, TvEpisodeDetails.Builder> implements TvEpisodeDetailsOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

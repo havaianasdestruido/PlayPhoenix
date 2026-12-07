@@ -6,7 +6,7 @@ import android.content.res.Resources;
 import android.support.v4.util.SimpleArrayMap;
 import android.text.TextUtils;
 import android.util.Log;
-import com.google.android.gms.base.R;
+import com.google.android.music.R;
 import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.google.android.gms.internal.zzaca;
 

@@ -1,5 +1,7 @@
 package com.google.android.music.sync.google.gcm;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -9,7 +11,6 @@ import android.util.Log;
 import com.google.android.music.Factory;
 import com.google.android.music.preferences.MusicPreferences;
 import com.google.android.music.utils.ConfigUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class DeviceGroupNotificationBroadcastReceiver extends BroadcastReceiver {

@@ -1,5 +1,7 @@
 package com.google.android.music.playback2.remote.cast;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Message;
@@ -37,7 +39,6 @@ import com.google.android.music.playback2.remote.RemotePlaybackClient2;
 import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.LoggableHandler;
 import com.google.android.music.utils.MusicUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;

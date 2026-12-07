@@ -40,7 +40,7 @@ public class zzw implements com.google.android.gms.internal.zzb {
         private zza() {
         }
 
-        public zza(String str, zzb.zza zzaVar) {
+        public zza(String str, com.google.android.gms.common.internal.safeparcel.zzb.zza zzaVar) {
             this.zzaA = str;
             this.zzaz = zzaVar.data.length;
             this.zza = zzaVar.zza;
@@ -88,8 +88,8 @@ public class zzw implements com.google.android.gms.internal.zzb {
             }
         }
 
-        public zzb.zza zzb(byte[] bArr) {
-            zzb.zza zzaVar = new zzb.zza();
+        public com.google.android.gms.common.internal.safeparcel.zzb.zza zzb(byte[] bArr) {
+            com.google.android.gms.common.internal.safeparcel.zzb.zza zzaVar = new com.google.android.gms.common.internal.safeparcel.zzb.zza();
             zzaVar.data = bArr;
             zzaVar.zza = this.zza;
             zzaVar.zzb = this.zzb;
@@ -325,7 +325,6 @@ public class zzw implements com.google.android.gms.internal.zzb {
                 } catch (IOException e4) {
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         }
     }
@@ -339,7 +338,7 @@ public class zzw implements com.google.android.gms.internal.zzb {
     }
 
     @Override // com.google.android.gms.internal.zzb
-    public synchronized zzb.zza zza(String str) {
+    public synchronized com.google.android.gms.common.internal.safeparcel.zzb.zza zza(String str) {
         zzb zzbVar;
         zza zzaVar = this.zzav.get(str);
         zzb zzbVar2 = null;
@@ -366,7 +365,7 @@ public class zzw implements com.google.android.gms.internal.zzb {
             }
             try {
                 zza.zzf(zzbVar);
-                zzb.zza zzb2 = zzaVar.zzb(zza(zzbVar, (int) (zzf.length() - zzbVar.zzaB)));
+                com.google.android.gms.common.internal.safeparcel.zzb.zza zzb2 = zzaVar.zzb(zza(zzbVar, (int) (zzf.length() - zzbVar.zzaB)));
                 try {
                     zzbVar.close();
                     return zzb2;
@@ -374,7 +373,6 @@ public class zzw implements com.google.android.gms.internal.zzb {
                     return null;
                 }
             } catch (IOException e4) {
-                e = e4;
                 zzt.zzb("%s: %s", zzf.getAbsolutePath(), e.toString());
                 remove(str);
                 if (zzbVar != null) {
@@ -387,12 +385,11 @@ public class zzw implements com.google.android.gms.internal.zzb {
                 return null;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 
     @Override // com.google.android.gms.internal.zzb
-    public synchronized void zza(String str, zzb.zza zzaVar) {
+    public synchronized void zza(String str, com.google.android.gms.common.internal.safeparcel.zzb.zza zzaVar) {
         zzc(zzaVar.data.length);
         File zzf = zzf(str);
         try {

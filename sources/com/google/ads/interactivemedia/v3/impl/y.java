@@ -70,7 +70,7 @@ public class y {
             }
         });
         webView.setWebChromeClient(new WebChromeClient());
-        com.google.ads.interactivemedia.v3.impl.b.a.a(webView.getSettings());
+        com.google.ads.interactivemedia.v3.impl.b2.a.a(webView.getSettings());
     }
 
     public WebView a() {

@@ -171,10 +171,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         protected boolean isBuilt = false;
 
         /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.protobuf.AbstractMessageLite.Builder
-        protected /* bridge */ /* synthetic */ AbstractMessageLite.Builder internalMergeFrom(AbstractMessageLite message) {
-            return internalMergeFrom((Builder<MessageType, BuilderType>) ((GeneratedMessageLite) message));
-        }
 
         /* JADX INFO: Access modifiers changed from: protected */
         public Builder(MessageType defaultInstance) {

@@ -37,7 +37,7 @@ public abstract class ByteSource {
             return byteArray;
         } catch (Throwable th) {
             try {
-                throw create.rethrow(th);
+                throw new RuntimeException(th);
             } finally {
                 create.close();
             }

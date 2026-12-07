@@ -8,8 +8,7 @@ import android.graphics.Paint;
 import android.support.v4.view.ViewCompat;
 import android.util.AttributeSet;
 import android.widget.RelativeLayout;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class PlaySeparatorLayout extends RelativeLayout {
     private final int mHalfSeparatorThickness;

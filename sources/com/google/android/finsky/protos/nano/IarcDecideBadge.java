@@ -1,20 +1,38 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class IarcDecideBadge extends ExtendableMessageNano<IarcDecideBadge> {
-    private int bitField0_;
-    private String contentDescriptionHtml_;
-    private String genericDescriptionHtml_;
-    private String interactiveElementsHtml_;
-    public Common.Image standardImage;
-    public Link supportInformation;
+    public java.lang.String contentDescriptionHtml_;
+
+    public java.lang.String genericDescriptionHtml_;
+
+    public java.lang.String interactiveElementsHtml_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image standardImage;
+
+    public com.google.android.finsky.protos.nano.Link supportInformation;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
 
     public IarcDecideBadge() {
         clear();
@@ -135,7 +153,7 @@ public final class IarcDecideBadge extends ExtendableMessageNano<IarcDecideBadge
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.standardImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.standardImage = image;
             } else if (readTag == 18) {

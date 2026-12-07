@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class InlineStream extends GeneratedMessageLite<InlineStream, Builder> implements InlineStreamOrBuilder {
+public final class InlineStream extends GeneratedMessageLite<InlineStream, InlineStream.Builder> implements InlineStreamOrBuilder {
     private static final InlineStream DEFAULT_INSTANCE;
     private static volatile Parser<InlineStream> PARSER;
 
@@ -12,7 +12,7 @@ public final class InlineStream extends GeneratedMessageLite<InlineStream, Build
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<InlineStream, Builder> implements InlineStreamOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<InlineStream, InlineStream.Builder> implements InlineStreamOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class NextBanner extends GeneratedMessageLite<NextBanner, Builder> implements NextBannerOrBuilder {
+public final class NextBanner extends GeneratedMessageLite<NextBanner, NextBanner.Builder> implements NextBannerOrBuilder {
     private static final NextBanner DEFAULT_INSTANCE;
     private static volatile Parser<NextBanner> PARSER;
 
@@ -12,7 +12,7 @@ public final class NextBanner extends GeneratedMessageLite<NextBanner, Builder> 
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<NextBanner, Builder> implements NextBannerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<NextBanner, NextBanner.Builder> implements NextBannerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

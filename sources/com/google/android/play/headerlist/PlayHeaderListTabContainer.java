@@ -10,8 +10,7 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class PlayHeaderListTabContainer extends LinearLayout {
     private int mIndexForSelection;
@@ -164,7 +163,7 @@ public class PlayHeaderListTabContainer extends LinearLayout {
 
     @Override // android.widget.LinearLayout, android.view.View
     protected void onDraw(Canvas canvas) {
-        View childAt;
+        View childAt = null;
         if (getChildCount() > 0 && this.mIndexForSelection < getChildCount()) {
             getUnderlineEdges(getChildAt(this.mIndexForSelection), sSelectedLeftRight);
             if (this.mSelectionOffset > 0.0f && this.mIndexForSelection < getChildCount() - 1) {

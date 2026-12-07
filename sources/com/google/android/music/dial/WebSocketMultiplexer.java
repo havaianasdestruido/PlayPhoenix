@@ -79,7 +79,16 @@ public class WebSocketMultiplexer {
             public void run() {
                 try {
                     WebSocketMultiplexer.this.mStartupLatch.countDown();
-                    WebSocketMultiplexer.this.selectorLoop();
+                    try {
+                        try {
+                    } catch (Exception e2) {
+                    }
+                        try {
+                    } catch (Exception e2) {
+                    }
+                        WebSocketMultiplexer.this.selectorLoop();
+                    } catch (Exception e2) {
+                    }
                 } finally {
                     try {
                     } finally {

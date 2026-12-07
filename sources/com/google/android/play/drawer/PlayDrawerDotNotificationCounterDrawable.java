@@ -8,8 +8,7 @@ import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class PlayDrawerDotNotificationCounterDrawable extends Drawable {
     private final Drawable mDotNotificationCounter;

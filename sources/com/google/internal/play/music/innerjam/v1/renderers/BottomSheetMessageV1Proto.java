@@ -16,7 +16,7 @@ public final class BottomSheetMessageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class BottomSheetMessage extends GeneratedMessageLite<BottomSheetMessage, Builder> implements BottomSheetMessageOrBuilder {
+    public static final class BottomSheetMessage extends GeneratedMessageLite<BottomSheetMessage, BottomSheetMessage.Builder> implements BottomSheetMessageOrBuilder {
         private static final BottomSheetMessage DEFAULT_INSTANCE;
         private static volatile Parser<BottomSheetMessage> PARSER;
         private boolean allowTapOutside_;
@@ -46,7 +46,7 @@ public final class BottomSheetMessageV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<BottomSheetMessage, Builder> implements BottomSheetMessageOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<BottomSheetMessage, BottomSheetMessage.Builder> implements BottomSheetMessageOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

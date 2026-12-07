@@ -19,7 +19,7 @@ import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 import android.util.TypedValue;
 import android.widget.ProgressBar;
-import com.google.android.gms.base.R;
+import com.google.android.music.R;
 import com.google.android.gms.common.api.GoogleApiActivity;
 import com.google.android.gms.common.internal.zzac;
 import com.google.android.gms.common.internal.zzh;

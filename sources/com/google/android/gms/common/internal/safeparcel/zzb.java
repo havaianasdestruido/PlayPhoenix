@@ -417,7 +417,7 @@ public class zzb {
             return null;
         }
         int readInt = parcel.readInt();
-        byte[][] bArr = new byte[readInt];
+        byte[][] bArr = new byte[readInt][];
         for (int i2 = 0; i2 < readInt; i2++) {
             bArr[i2] = parcel.createByteArray();
         }

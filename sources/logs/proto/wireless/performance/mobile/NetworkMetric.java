@@ -17,7 +17,7 @@ public final class NetworkMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NetworkUsageMetric extends GeneratedMessageLite<NetworkUsageMetric, Builder> implements NetworkUsageMetricOrBuilder {
+    public static final class NetworkUsageMetric extends GeneratedMessageLite<NetworkUsageMetric, NetworkUsageMetric.Builder> implements NetworkUsageMetricOrBuilder {
         private static final NetworkUsageMetric DEFAULT_INSTANCE;
         private static volatile Parser<NetworkUsageMetric> PARSER;
         private int bitField0_;
@@ -48,7 +48,7 @@ public final class NetworkMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<NetworkUsageMetric, Builder> implements NetworkUsageMetricOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<NetworkUsageMetric, NetworkUsageMetric.Builder> implements NetworkUsageMetricOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -155,7 +155,7 @@ public final class NetworkMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NetworkEventUsage extends GeneratedMessageLite<NetworkEventUsage, Builder> implements NetworkEventUsageOrBuilder {
+    public static final class NetworkEventUsage extends GeneratedMessageLite<NetworkEventUsage, NetworkEventUsage.Builder> implements NetworkEventUsageOrBuilder {
         private static final NetworkEventUsage DEFAULT_INSTANCE;
         private static volatile Parser<NetworkEventUsage> PARSER;
         private int bitField0_;
@@ -194,7 +194,7 @@ public final class NetworkMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<NetworkEventUsage, Builder> implements NetworkEventUsageOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<NetworkEventUsage, NetworkEventUsage.Builder> implements NetworkEventUsageOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

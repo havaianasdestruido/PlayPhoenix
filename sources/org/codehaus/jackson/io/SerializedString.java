@@ -7,7 +7,7 @@ public class SerializedString implements SerializableString {
     protected char[] _quotedChars;
     protected byte[] _quotedUTF8Ref;
     protected byte[] _unquotedUTF8Ref;
-    protected final String _value;
+    protected String _value = null;
 
     @Override // org.codehaus.jackson.SerializableString
     public final String getValue() {

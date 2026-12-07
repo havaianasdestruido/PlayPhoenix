@@ -13,7 +13,7 @@ public final class OrientationTypeProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class OrientationType extends GeneratedMessageLite<OrientationType, Builder> implements OrientationTypeOrBuilder {
+    public static final class OrientationType extends GeneratedMessageLite<OrientationType, OrientationType.Builder> implements OrientationTypeOrBuilder {
         private static final OrientationType DEFAULT_INSTANCE;
         private static volatile Parser<OrientationType> PARSER;
 
@@ -63,7 +63,7 @@ public final class OrientationTypeProto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<OrientationType, Builder> implements OrientationTypeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<OrientationType, OrientationType.Builder> implements OrientationTypeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

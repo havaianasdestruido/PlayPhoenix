@@ -13,6 +13,22 @@ public abstract class MusicMetadataSyncState {
 
     /* loaded from: classes2.dex */
     public static final class ClientSyncState extends ExtendableMessageNano<ClientSyncState> {
+
+        public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         private int bitField0_ = 0;
         private int remoteAccount_ = 0;
         private long remoteTrackVersion_ = 0;

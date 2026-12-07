@@ -14,7 +14,7 @@ public final class InnerJamIconV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Icon extends GeneratedMessageLite<Icon, Builder> implements IconOrBuilder {
+    public static final class Icon extends GeneratedMessageLite<Icon, Icon.Builder> implements IconOrBuilder {
         private static final Icon DEFAULT_INSTANCE;
         private static volatile Parser<Icon> PARSER;
         private ColorV1Proto.Color color_;
@@ -117,7 +117,7 @@ public final class InnerJamIconV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Icon, Builder> implements IconOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Icon, Icon.Builder> implements IconOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

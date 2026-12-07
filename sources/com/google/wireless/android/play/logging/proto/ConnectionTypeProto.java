@@ -13,7 +13,7 @@ public final class ConnectionTypeProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ConnectionType extends GeneratedMessageLite<ConnectionType, Builder> implements ConnectionTypeOrBuilder {
+    public static final class ConnectionType extends GeneratedMessageLite<ConnectionType, ConnectionType.Builder> implements ConnectionTypeOrBuilder {
         private static final ConnectionType DEFAULT_INSTANCE;
         private static volatile Parser<ConnectionType> PARSER;
 
@@ -81,7 +81,7 @@ public final class ConnectionTypeProto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ConnectionType, Builder> implements ConnectionTypeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ConnectionType, ConnectionType.Builder> implements ConnectionTypeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

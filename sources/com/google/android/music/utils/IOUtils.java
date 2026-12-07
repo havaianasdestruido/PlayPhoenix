@@ -65,9 +65,9 @@ public final class IOUtils {
             sb.append(max);
             throw new IOException(sb.toString());
         } catch (Throwable th2) {
-            th = th2;
             byteArrayOutputStream = null;
         }
+        return null;
     }
 
     public static String getFileExtension(File file) {

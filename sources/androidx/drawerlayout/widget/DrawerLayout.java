@@ -31,7 +31,7 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityEvent;
-import androidx.drawerlayout.R;
+import com.google.android.music.R;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -337,7 +337,7 @@ public class DrawerLayout extends ViewGroup {
             }
             int i5 = layoutDirection == 0 ? this.mLockModeEnd : this.mLockModeStart;
             if (i5 != 3) {
-                return i5;
+                return i5 = null;
             }
             return 0;
         } else if (i == 8388611) {
@@ -741,7 +741,7 @@ public class DrawerLayout extends ViewGroup {
     @Override // android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         WindowInsets rootWindowInsets;
-        int i5;
+        int i5 = 0;
         float f;
         int i6;
         this.mInLayout = true;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class NonOrderedTopChartsCollection extends GeneratedMessageLite<NonOrderedTopChartsCollection, Builder> implements NonOrderedTopChartsCollectionOrBuilder {
+public final class NonOrderedTopChartsCollection extends GeneratedMessageLite<NonOrderedTopChartsCollection, NonOrderedTopChartsCollection.Builder> implements NonOrderedTopChartsCollectionOrBuilder {
     private static final NonOrderedTopChartsCollection DEFAULT_INSTANCE;
     private static volatile Parser<NonOrderedTopChartsCollection> PARSER;
 
@@ -12,7 +12,7 @@ public final class NonOrderedTopChartsCollection extends GeneratedMessageLite<No
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<NonOrderedTopChartsCollection, Builder> implements NonOrderedTopChartsCollectionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<NonOrderedTopChartsCollection, NonOrderedTopChartsCollection.Builder> implements NonOrderedTopChartsCollectionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

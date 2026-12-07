@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class ImmersiveVideoRowMetadata extends GeneratedMessageLite<ImmersiveVideoRowMetadata, Builder> implements ImmersiveVideoRowMetadataOrBuilder {
+public final class ImmersiveVideoRowMetadata extends GeneratedMessageLite<ImmersiveVideoRowMetadata, ImmersiveVideoRowMetadata.Builder> implements ImmersiveVideoRowMetadataOrBuilder {
     private static final ImmersiveVideoRowMetadata DEFAULT_INSTANCE;
     private static volatile Parser<ImmersiveVideoRowMetadata> PARSER;
     private int bitField0_;
@@ -17,7 +17,7 @@ public final class ImmersiveVideoRowMetadata extends GeneratedMessageLite<Immers
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ImmersiveVideoRowMetadata, Builder> implements ImmersiveVideoRowMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ImmersiveVideoRowMetadata, ImmersiveVideoRowMetadata.Builder> implements ImmersiveVideoRowMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

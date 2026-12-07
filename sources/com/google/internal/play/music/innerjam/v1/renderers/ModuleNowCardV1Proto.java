@@ -21,7 +21,7 @@ public final class ModuleNowCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ModuleNowCardDescriptor extends GeneratedMessageLite<ModuleNowCardDescriptor, Builder> implements ModuleNowCardDescriptorOrBuilder {
+    public static final class ModuleNowCardDescriptor extends GeneratedMessageLite<ModuleNowCardDescriptor, ModuleNowCardDescriptor.Builder> implements ModuleNowCardDescriptorOrBuilder {
         private static final ModuleNowCardDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<ModuleNowCardDescriptor> PARSER;
         private AdInfoV1Proto.AdInfo adInfo_;
@@ -196,7 +196,7 @@ public final class ModuleNowCardV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ModuleNowCardDescriptor, Builder> implements ModuleNowCardDescriptorOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ModuleNowCardDescriptor, ModuleNowCardDescriptor.Builder> implements ModuleNowCardDescriptorOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

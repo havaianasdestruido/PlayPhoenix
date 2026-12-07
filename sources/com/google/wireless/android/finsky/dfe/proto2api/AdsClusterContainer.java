@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AdsClusterContainer extends GeneratedMessageLite<AdsClusterContainer, Builder> implements AdsClusterContainerOrBuilder {
+public final class AdsClusterContainer extends GeneratedMessageLite<AdsClusterContainer, AdsClusterContainer.Builder> implements AdsClusterContainerOrBuilder {
     private static final AdsClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<AdsClusterContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class AdsClusterContainer extends GeneratedMessageLite<AdsClusterCo
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AdsClusterContainer, Builder> implements AdsClusterContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AdsClusterContainer, AdsClusterContainer.Builder> implements AdsClusterContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

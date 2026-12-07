@@ -59,7 +59,7 @@ public class SoundAdsManager {
         SharedPreferences.Editor edit = getPreferences().edit();
         ImmutableSet.Builder builder = ImmutableSet.builder();
         for (Map.Entry<String, Integer> entry : this.mSoundAds.snapshot().entrySet()) {
-            builder.add((ImmutableSet.Builder) entry.getKey());
+            builder.add(entry.getKey());
         }
         edit.putStringSet("sound_ads_track_ids", builder.build());
         edit.commit();

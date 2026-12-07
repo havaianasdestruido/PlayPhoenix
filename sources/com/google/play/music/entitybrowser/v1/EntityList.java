@@ -8,7 +8,7 @@ import com.google.protobuf.Parser;
 import java.util.List;
 
 /* loaded from: classes2.dex */
-public final class EntityList extends GeneratedMessageLite<EntityList, Builder> implements EntityListOrBuilder {
+public final class EntityList extends GeneratedMessageLite<EntityList, EntityList.Builder> implements EntityListOrBuilder {
     private static final EntityList DEFAULT_INSTANCE;
     private static volatile Parser<EntityList> PARSER;
     private Internal.ProtobufList<Entity> entities_ = emptyProtobufList();
@@ -25,7 +25,7 @@ public final class EntityList extends GeneratedMessageLite<EntityList, Builder> 
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<EntityList, Builder> implements EntityListOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<EntityList, EntityList.Builder> implements EntityListOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

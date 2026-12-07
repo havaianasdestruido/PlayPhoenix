@@ -1,9 +1,4 @@
 package com.google.android.finsky.protos.nano;
-
-import com.google.protobuf.CodedOutputStream;
-import com.google.protobuf.nano.CodedInputByteBufferNano;
-import com.google.protobuf.nano.CodedOutputByteBufferNano;
-import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.wireless.android.finsky.dfe.proto2api.AddToCirclesContainer;
 import com.google.wireless.android.finsky.dfe.proto2api.AdsClusterContainer;
 import com.google.wireless.android.finsky.dfe.proto2api.AndroidChurnPromotionCampaignHeader;
@@ -116,154 +111,454 @@ import com.google.wireless.android.finsky.dfe.proto2api.WarmWelcomeV3Container;
 import com.google.wireless.android.finsky.dfe.proto2api.WideMediaCardContainer;
 import com.google.wireless.android.finsky.dfe.proto2api.WishlistCollection;
 import com.google.wireless.android.finsky.dfe.proto2api.YoutubeVideoContainer;
+
+import com.google.protobuf.CodedOutputStream;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import com.google.protobuf.nano.CodedOutputByteBufferNano;
+import com.google.protobuf.nano.ExtendableMessageNano;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class Template extends ExtendableMessageNano<Template> {
-    public ActionBanner actionBanner;
-    public AddToCirclesContainer addToCirclesContainer;
-    public AdsClusterContainer adsClusterContainer;
-    public AndroidChurnPromotionCampaignHeader androidChurnPromotionCampaignHeader;
-    public AndroidTvImmersiveVideoRowContainer androidTvImmersiveVideoRowContainer;
-    public AppActionSearchLinksContainer appActionSearchLinksContainer;
-    public AppContentContainer appContentContainer;
-    public AppsMdpContainer appsMdpContainer;
-    public AppsModularMdpContainer appsModularMdpContainer;
-    public ArtistClusterContainer artistClusterContainer;
-    public GenericCollection assistCardViewCollection;
-    public GenericCombo assistCardViewCombo;
-    public GenericCompact assistCardViewCompact;
-    public GenericContent assistCardViewContent;
-    public GenericCTA assistCardViewCta;
-    public GenericData assistCardViewData;
-    public GenericIllustration assistCardViewIllustration;
-    public AsyncAdsWrapperCluster asyncAdsWrapperCluster;
-    public AvatarCardContainer avatarCardContainer;
-    public AvatarCollectionContainer avatarCollectionContainer;
-    public CategoryLinksContainer categoryLinksContainer;
-    public CircleLinksContainer circleLinksContainer;
-    public CollectionContainer collectionContainer;
-    public CollectionWithReasons collectionWithReasons;
-    public ContainerWithBanner containerWithBanner;
-    public DealsAndPromosContainer dealsAndPromosContainer;
-    public DisclaimerTextContainer disclaimerTextContainer;
-    public DistinguishedAdContainer distinguishedAdContainer;
-    public DoubleWideAdsClusterContainer doubleWideAdContainer;
-    public EditorialPageContainer editorialPageContainer;
-    public EditorialSeriesContainer editorialSeriesContainer;
-    public EditorsChoiceV2Container editorsChoiceV2Container;
-    public EmptyContainer emptyContainer;
-    public EntertainmentStoryContainer entertainmentStoryContainer;
-    public FeaturedAppsContainer featuredAppsContainer;
-    public FloatingHighlightsRowContainer floatingHighlightsRowContainer;
-    public FullWidthListViewContainer fullWidthListViewContainer;
-    public GuidedDiscoveryContainer guidedDiscoveryContainer;
-    public HighlightsContainer highlightsContainer;
-    public ImageLinkCardContainer imageLinkCardContainer;
-    public ImmersiveBannerClusterContainer immersiveBannerClusterContainer;
-    public InlineInstallAdContainer inlineInstallAdContainer;
-    public InlineMiniTopChartsContainer inlineMiniTopChartsContainer;
-    public InlineTopChartsContainer inlineTopChartsContainer;
-    public LargeMoviesCardClusterContainer largeMoviesCardClusterContainer;
-    public LimitedSearchResultsContainer limitedSearchResultsContainer;
-    public LiveOpsCarouselContainer liveOpsCarouselContainer;
-    public LiveOpsSingleCardContainer liveOpsSingleCardContainer;
-    public LiveReengagementContainer liveReengagementContainer;
-    public LoyaltySignupImageBanner loyaltySignupImageBanner;
-    public LoyaltySignupLandingContainer loyaltySignupLandingContainer;
-    public LoyaltySignupPreregistrationContainer loyaltySignupPreRegisterContainer;
-    public LoyaltySignupTextContainer loyaltySignupTextContainer;
-    public LoyaltySignupTiersContainer loyaltySignupTiersContainer;
-    public WideMediaCardContainer mediaCardContainer;
-    public MediumCardContainer mediumCardContainer;
-    public MembershipPromotionContainer membershipPromotionContainer;
-    public MembershipTierBenefitContainer membershipTierBenefitContainer;
-    public MembershipTierInfo membershipTierInfo;
-    public MembershipTierSummaryContainer membershipTierSummaryContainer;
-    public MerchThemedContainer merchThemedContainer;
-    public MiniCategoriesContainer miniCategoriesContainer;
-    public MiniTopChartsContainer miniTopChartsContainer;
-    public MiniTopChartsListContainer miniTopChartsListContainer;
-    public ModuloGridClusterContainer moduloGridClusterContainer;
-    public ModuloHorizontalClusterContainer moduloHorizontalClusterContainer;
-    public MoreByCreatorContainer moreByCreatorContainer;
-    public MoviesMdpContainer moviesMdpContainer;
-    public MultiLayoutClusterContainer multiLayoutClusterContainer;
-    public MultiRowContainer multiRowContainer;
-    public MusicExtendedNextBanner musicExtendedNextBanner;
-    public MyAppsAssistAutoUpdateContainer myAppsAssistAutoUpdateContainer;
-    public MyAppsFastReinstallContainer myAppsFastReinstallContainer;
-    public MyAppsInstalledAppsContainer myAppsInstalledAppsContainer;
-    public MyAppsInstallsPendingContainer myAppsInstallsPendingContainer;
-    public MyAppsLibraryContainer myAppsLibraryContainer;
-    public MyAppsLowStorageAlertContainer myAppsLowStorageAlertContainer;
-    public MyAppsLowStorageInfoContainer myAppsLowStorageInfoContainer;
-    public MyAppsManagement myAppsManagement;
-    public MyAppsRecentlyUpdatedContainer myAppsRecentlyUpdatedContainer;
-    public MyAppsSecurityAlertAssistContainer myAppsSecurityAlertAssistContainer;
-    public MyAppsSecurityClearedAssistContainer myAppsSecurityClearedAssistContainer;
-    public MyAppsSecurityInfoAssistContainer myAppsSecurityInfoAssistContainer;
-    public MyAppsUpdatesAvailableContainer myAppsUpdatesAvailableContainer;
-    public NewsArticleContainer newsArticleContainer;
-    public NextBanner nextBanner;
-    public NonOrderedTopChartsCollection nonOrderedTopChartsCollection;
-    public NotificationsClusterContainer notificationsClusterContainer;
-    public OrderHistoryContainer orderHistoryContainer;
-    public PaddedCollectionContainer paddedCollectionContainer;
-    public PillLinksContainer pillLinksContainer;
-    public PlayPassCardContainer playPassCardContainer;
-    public PlayPassDescriptiveSectionContainer playPassDescriptiveSectionContainer;
-    public PlayPassPageHeader playPassPageHeader;
-    public PlayPassSignupHeader playPassSignupHeader;
-    public PlayPassSpecialClusterContainer playPassSpecialClusterContainer;
-    public PlayPassSubscriptionSectionContainer playPassSubscriptionSectionContainer;
-    public PointsTransactionContainer pointsTransactionContainer;
-    public PostedReviewItemContainer postedReviewItemContainer;
-    public PreregistrableGamesContainer preregistrableGamesContainer;
-    public PrimetimeMerchThemedContainer primetimeMerchThemedContainer;
-    public PromotionCampaignHeader promotionCampaignHeader;
-    public PromotionCampaignStepsContainer promotionCampaignStepsContainer;
-    public RateAndSuggestContainer rateAndSuggestContainer;
-    public RateContainer rateContainer;
-    public RatingsAndReviewsClusterContainer ratingsAndReviewsClusterContainer;
-    public RecommendationsContainer recommendationsContainer;
-    public RecommendationsContainerWithHeader recommendationsContainerWithHeader;
-    public RecommendedCategoriesContainer recommendedCategoriesContainer;
-    public RecommendedCategoryLinksContainer recommendedCategoryLinksContainer;
-    public RelatedQueriesContainer relatedQueriesContainer;
-    public RewardsContainer rewardsContainer;
-    public RichCollectionContainer richCollectionContainer;
-    public ScreenshotsCardContainer screenshotsCardContainer;
-    public SearchResultsContainer searchResultsContainer;
-    public SearchTextMessageContainer searchTextMessageContainer;
-    public Snow snow;
-    public StreamEndLinkContainer streamEndLinkContainer;
-    public SubscriptionAlertContainer subscriptionAlertContainer;
-    public SubscriptionBackgroundButtonContainer subscriptionBackgroundButtonContainer;
-    public SubscriptionButtonsContainer subscriptionButtonsContainer;
-    public SubscriptionDetailsContainer subscriptionDetailsContainer;
-    public SubscriptionSummaryContainer subscriptionSummaryContainer;
-    public TabbedCategoryLinksContainer tabbedCategoryLinksContainer;
-    public TagLinksContainer tagLinksContainer;
-    public TileTemplate tileGraphic2X1;
-    public TintedIconLinksContainer tintedIconLinksContainer;
-    public TopChartsContainer topChartsContainer;
-    public TopChartsNewEntrantContainer topChartsNewEntrantContainer;
-    public TrustedSourceContainer trustedSourceContainer;
-    public UnreviewedItemContainer unreviewedItemContainer;
-    public UserVoteContainer userVoteContainer;
-    public UserVoteWinnerContainer userVoteWinnerContainer;
-    public VerticallyStackedCardContainer verticallyStackedCardContainer;
-    public VideoCollectionContainer videoCollectionContainer;
-    public VideoContainer videoContainer;
-    public WalletWellbeingContainer walletWellbeingContainer;
-    public WalletWellbeingSpendDashboardActionsContainer walletWellbeingSpendDashboardActionsContainer;
-    public WalletWellbeingSpendDashboardGraphContainer walletWellbeingSpendDashboardGraphContainer;
-    public WarmWelcome warmWelcome;
-    public WarmWelcome warmWelcomeV2;
-    public WarmWelcomeV3Container warmWelcomeV3Container;
-    public WishlistCollection wishlistCollection;
-    public YoutubeVideoContainer youtubeVideoContainer;
+    public com.google.android.finsky.protos.nano.ActionBanner actionBanner;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AddToCirclesContainer addToCirclesContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AdsClusterContainer adsClusterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AndroidChurnPromotionCampaignHeader androidChurnPromotionCampaignHeader;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AndroidTvImmersiveVideoRowContainer androidTvImmersiveVideoRowContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AppActionSearchLinksContainer appActionSearchLinksContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AppContentContainer appContentContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AppsMdpContainer appsMdpContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AppsModularMdpContainer appsModularMdpContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ArtistClusterContainer artistClusterContainer;
+
+    public com.google.android.finsky.protos.nano.GenericCollection assistCardViewCollection;
+
+    public com.google.android.finsky.protos.nano.GenericCombo assistCardViewCombo;
+
+    public com.google.android.finsky.protos.nano.GenericCompact assistCardViewCompact;
+
+    public com.google.android.finsky.protos.nano.GenericContent assistCardViewContent;
+
+    public com.google.android.finsky.protos.nano.GenericCTA assistCardViewCta;
+
+    public com.google.android.finsky.protos.nano.GenericData assistCardViewData;
+
+    public com.google.android.finsky.protos.nano.GenericIllustration assistCardViewIllustration;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AsyncAdsWrapperCluster asyncAdsWrapperCluster;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AvatarCardContainer avatarCardContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AvatarCollectionContainer avatarCollectionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.CategoryLinksContainer categoryLinksContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.CircleLinksContainer circleLinksContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.CollectionContainer collectionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.CollectionWithReasons collectionWithReasons;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ContainerWithBanner containerWithBanner;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.DealsAndPromosContainer dealsAndPromosContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.DisclaimerTextContainer disclaimerTextContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.DistinguishedAdContainer distinguishedAdContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.DoubleWideAdsClusterContainer doubleWideAdContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.EditorialPageContainer editorialPageContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.EditorialSeriesContainer editorialSeriesContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.EditorsChoiceV2Container editorsChoiceV2Container;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.EmptyContainer emptyContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.EntertainmentStoryContainer entertainmentStoryContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.FeaturedAppsContainer featuredAppsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.FloatingHighlightsRowContainer floatingHighlightsRowContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.FullWidthListViewContainer fullWidthListViewContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.GuidedDiscoveryContainer guidedDiscoveryContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.HighlightsContainer highlightsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ImageLinkCardContainer imageLinkCardContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ImmersiveBannerClusterContainer immersiveBannerClusterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.InlineInstallAdContainer inlineInstallAdContainer;
+
+    public com.google.android.finsky.protos.nano.InlineMiniTopChartsContainer inlineMiniTopChartsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.InlineTopChartsContainer inlineTopChartsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LargeMoviesCardClusterContainer largeMoviesCardClusterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LimitedSearchResultsContainer limitedSearchResultsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LiveOpsCarouselContainer liveOpsCarouselContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LiveOpsSingleCardContainer liveOpsSingleCardContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LiveReengagementContainer liveReengagementContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LoyaltySignupImageBanner loyaltySignupImageBanner;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LoyaltySignupLandingContainer loyaltySignupLandingContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LoyaltySignupPreregistrationContainer loyaltySignupPreRegisterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LoyaltySignupTextContainer loyaltySignupTextContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.LoyaltySignupTiersContainer loyaltySignupTiersContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WideMediaCardContainer mediaCardContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MediumCardContainer mediumCardContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MembershipPromotionContainer membershipPromotionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MembershipTierBenefitContainer membershipTierBenefitContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MembershipTierInfo membershipTierInfo;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MembershipTierSummaryContainer membershipTierSummaryContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MerchThemedContainer merchThemedContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MiniCategoriesContainer miniCategoriesContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MiniTopChartsContainer miniTopChartsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MiniTopChartsListContainer miniTopChartsListContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ModuloGridClusterContainer moduloGridClusterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ModuloHorizontalClusterContainer moduloHorizontalClusterContainer;
+
+    public com.google.android.finsky.protos.nano.MoreByCreatorContainer moreByCreatorContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MoviesMdpContainer moviesMdpContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MultiLayoutClusterContainer multiLayoutClusterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MultiRowContainer multiRowContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MusicExtendedNextBanner musicExtendedNextBanner;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsAssistAutoUpdateContainer myAppsAssistAutoUpdateContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsFastReinstallContainer myAppsFastReinstallContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsInstalledAppsContainer myAppsInstalledAppsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsInstallsPendingContainer myAppsInstallsPendingContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsLibraryContainer myAppsLibraryContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsLowStorageAlertContainer myAppsLowStorageAlertContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsLowStorageInfoContainer myAppsLowStorageInfoContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsManagement myAppsManagement;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsRecentlyUpdatedContainer myAppsRecentlyUpdatedContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsSecurityAlertAssistContainer myAppsSecurityAlertAssistContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsSecurityClearedAssistContainer myAppsSecurityClearedAssistContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsSecurityInfoAssistContainer myAppsSecurityInfoAssistContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.MyAppsUpdatesAvailableContainer myAppsUpdatesAvailableContainer;
+
+    public com.google.android.finsky.protos.nano.NewsArticleContainer newsArticleContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.NextBanner nextBanner;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.NonOrderedTopChartsCollection nonOrderedTopChartsCollection;
+
+    public com.google.android.finsky.protos.nano.NotificationsClusterContainer notificationsClusterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.OrderHistoryContainer orderHistoryContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PaddedCollectionContainer paddedCollectionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PillLinksContainer pillLinksContainer;
+
+    public com.google.android.finsky.protos.nano.PlayPassCardContainer playPassCardContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlayPassDescriptiveSectionContainer playPassDescriptiveSectionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlayPassPageHeader playPassPageHeader;
+
+    public com.google.android.finsky.protos.nano.PlayPassSignupHeader playPassSignupHeader;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlayPassSpecialClusterContainer playPassSpecialClusterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlayPassSubscriptionSectionContainer playPassSubscriptionSectionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PointsTransactionContainer pointsTransactionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PostedReviewItemContainer postedReviewItemContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PreregistrableGamesContainer preregistrableGamesContainer;
+
+    public com.google.android.finsky.protos.nano.PrimetimeMerchThemedContainer primetimeMerchThemedContainer;
+
+    public com.google.android.finsky.protos.nano.PromotionCampaignHeader promotionCampaignHeader;
+
+    public com.google.android.finsky.protos.nano.PromotionCampaignStepsContainer promotionCampaignStepsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RateAndSuggestContainer rateAndSuggestContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RateContainer rateContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RatingsAndReviewsClusterContainer ratingsAndReviewsClusterContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RecommendationsContainer recommendationsContainer;
+
+    public com.google.android.finsky.protos.nano.RecommendationsContainerWithHeader recommendationsContainerWithHeader;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RecommendedCategoriesContainer recommendedCategoriesContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RecommendedCategoryLinksContainer recommendedCategoryLinksContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RelatedQueriesContainer relatedQueriesContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RewardsContainer rewardsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RichCollectionContainer richCollectionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ScreenshotsCardContainer screenshotsCardContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SearchResultsContainer searchResultsContainer;
+
+    public com.google.android.finsky.protos.nano.SearchTextMessageContainer searchTextMessageContainer;
+
+    public com.google.android.finsky.protos.nano.Snow snow;
+
+    public com.google.android.finsky.protos.nano.StreamEndLinkContainer streamEndLinkContainer;
+
+    public com.google.android.finsky.protos.nano.SubscriptionAlertContainer subscriptionAlertContainer;
+
+    public com.google.android.finsky.protos.nano.SubscriptionBackgroundButtonContainer subscriptionBackgroundButtonContainer;
+
+    public com.google.android.finsky.protos.nano.SubscriptionButtonsContainer subscriptionButtonsContainer;
+
+    public com.google.android.finsky.protos.nano.SubscriptionDetailsContainer subscriptionDetailsContainer;
+
+    public com.google.android.finsky.protos.nano.SubscriptionSummaryContainer subscriptionSummaryContainer;
+
+    public com.google.android.finsky.protos.nano.TabbedCategoryLinksContainer tabbedCategoryLinksContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.TagLinksContainer tagLinksContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.TileTemplate tileGraphic2X1;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.TintedIconLinksContainer tintedIconLinksContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.TopChartsContainer topChartsContainer;
+
+    public com.google.android.finsky.protos.nano.TopChartsNewEntrantContainer topChartsNewEntrantContainer;
+
+    public com.google.android.finsky.protos.nano.TrustedSourceContainer trustedSourceContainer;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.UnreviewedItemContainer unreviewedItemContainer;
+
+    public com.google.android.finsky.protos.nano.UserVoteContainer userVoteContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.UserVoteWinnerContainer userVoteWinnerContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.VerticallyStackedCardContainer verticallyStackedCardContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.VideoCollectionContainer videoCollectionContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.VideoContainer videoContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WalletWellbeingContainer walletWellbeingContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WalletWellbeingSpendDashboardActionsContainer walletWellbeingSpendDashboardActionsContainer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WalletWellbeingSpendDashboardGraphContainer walletWellbeingSpendDashboardGraphContainer;
+
+    public com.google.android.finsky.protos.nano.WarmWelcome warmWelcome;
+
+    public com.google.android.finsky.protos.nano.WarmWelcome warmWelcomeV2;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WarmWelcomeV3Container warmWelcomeV3Container;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WishlistCollection wishlistCollection;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.YoutubeVideoContainer youtubeVideoContainer;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public Template() {
         clear();
@@ -3057,7 +3352,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     TileTemplate tileTemplate = (TileTemplate) input.readMessageLite(TileTemplate.parser());
                     TileTemplate tileTemplate2 = this.tileGraphic2X1;
                     if (tileTemplate2 != null) {
-                        tileTemplate = tileTemplate2.toBuilder().mergeFrom((TileTemplate.Builder) tileTemplate).build();
+                        tileTemplate = tileTemplate2;
                     }
                     this.tileGraphic2X1 = tileTemplate;
                     break;
@@ -3065,7 +3360,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     ContainerWithBanner containerWithBanner = (ContainerWithBanner) input.readMessageLite(ContainerWithBanner.parser());
                     ContainerWithBanner containerWithBanner2 = this.containerWithBanner;
                     if (containerWithBanner2 != null) {
-                        containerWithBanner = containerWithBanner2.toBuilder().mergeFrom((ContainerWithBanner.Builder) containerWithBanner).build();
+                        containerWithBanner = containerWithBanner2;
                     }
                     this.containerWithBanner = containerWithBanner;
                     break;
@@ -3073,7 +3368,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     EditorialSeriesContainer editorialSeriesContainer = (EditorialSeriesContainer) input.readMessageLite(EditorialSeriesContainer.parser());
                     EditorialSeriesContainer editorialSeriesContainer2 = this.editorialSeriesContainer;
                     if (editorialSeriesContainer2 != null) {
-                        editorialSeriesContainer = editorialSeriesContainer2.toBuilder().mergeFrom((EditorialSeriesContainer.Builder) editorialSeriesContainer).build();
+                        editorialSeriesContainer = editorialSeriesContainer2;
                     }
                     this.editorialSeriesContainer = editorialSeriesContainer;
                     break;
@@ -3081,7 +3376,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RecommendationsContainer recommendationsContainer = (RecommendationsContainer) input.readMessageLite(RecommendationsContainer.parser());
                     RecommendationsContainer recommendationsContainer2 = this.recommendationsContainer;
                     if (recommendationsContainer2 != null) {
-                        recommendationsContainer = recommendationsContainer2.toBuilder().mergeFrom((RecommendationsContainer.Builder) recommendationsContainer).build();
+                        recommendationsContainer = recommendationsContainer2;
                     }
                     this.recommendationsContainer = recommendationsContainer;
                     break;
@@ -3089,7 +3384,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     NextBanner nextBanner = (NextBanner) input.readMessageLite(NextBanner.parser());
                     NextBanner nextBanner2 = this.nextBanner;
                     if (nextBanner2 != null) {
-                        nextBanner = nextBanner2.toBuilder().mergeFrom((NextBanner.Builder) nextBanner).build();
+                        nextBanner = nextBanner2;
                     }
                     this.nextBanner = nextBanner;
                     break;
@@ -3097,7 +3392,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RateContainer rateContainer = (RateContainer) input.readMessageLite(RateContainer.parser());
                     RateContainer rateContainer2 = this.rateContainer;
                     if (rateContainer2 != null) {
-                        rateContainer = rateContainer2.toBuilder().mergeFrom((RateContainer.Builder) rateContainer).build();
+                        rateContainer = rateContainer2;
                     }
                     this.rateContainer = rateContainer;
                     break;
@@ -3105,7 +3400,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AddToCirclesContainer addToCirclesContainer = (AddToCirclesContainer) input.readMessageLite(AddToCirclesContainer.parser());
                     AddToCirclesContainer addToCirclesContainer2 = this.addToCirclesContainer;
                     if (addToCirclesContainer2 != null) {
-                        addToCirclesContainer = addToCirclesContainer2.toBuilder().mergeFrom((AddToCirclesContainer.Builder) addToCirclesContainer).build();
+                        addToCirclesContainer = addToCirclesContainer2;
                     }
                     this.addToCirclesContainer = addToCirclesContainer;
                     break;
@@ -3119,7 +3414,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RateAndSuggestContainer rateAndSuggestContainer = (RateAndSuggestContainer) input.readMessageLite(RateAndSuggestContainer.parser());
                     RateAndSuggestContainer rateAndSuggestContainer2 = this.rateAndSuggestContainer;
                     if (rateAndSuggestContainer2 != null) {
-                        rateAndSuggestContainer = rateAndSuggestContainer2.toBuilder().mergeFrom((RateAndSuggestContainer.Builder) rateAndSuggestContainer).build();
+                        rateAndSuggestContainer = rateAndSuggestContainer2;
                     }
                     this.rateAndSuggestContainer = rateAndSuggestContainer;
                     break;
@@ -3145,7 +3440,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     EmptyContainer emptyContainer = (EmptyContainer) input.readMessageLite(EmptyContainer.parser());
                     EmptyContainer emptyContainer2 = this.emptyContainer;
                     if (emptyContainer2 != null) {
-                        emptyContainer = emptyContainer2.toBuilder().mergeFrom((EmptyContainer.Builder) emptyContainer).build();
+                        emptyContainer = emptyContainer2;
                     }
                     this.emptyContainer = emptyContainer;
                     break;
@@ -3165,7 +3460,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MultiRowContainer multiRowContainer = (MultiRowContainer) input.readMessageLite(MultiRowContainer.parser());
                     MultiRowContainer multiRowContainer2 = this.multiRowContainer;
                     if (multiRowContainer2 != null) {
-                        multiRowContainer = multiRowContainer2.toBuilder().mergeFrom((MultiRowContainer.Builder) multiRowContainer).build();
+                        multiRowContainer = multiRowContainer2;
                     }
                     this.multiRowContainer = multiRowContainer;
                     break;
@@ -3173,7 +3468,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AvatarCardContainer avatarCardContainer = (AvatarCardContainer) input.readMessageLite(AvatarCardContainer.parser());
                     AvatarCardContainer avatarCardContainer2 = this.avatarCardContainer;
                     if (avatarCardContainer2 != null) {
-                        avatarCardContainer = avatarCardContainer2.toBuilder().mergeFrom((AvatarCardContainer.Builder) avatarCardContainer).build();
+                        avatarCardContainer = avatarCardContainer2;
                     }
                     this.avatarCardContainer = avatarCardContainer;
                     break;
@@ -3181,7 +3476,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     FeaturedAppsContainer featuredAppsContainer = (FeaturedAppsContainer) input.readMessageLite(FeaturedAppsContainer.parser());
                     FeaturedAppsContainer featuredAppsContainer2 = this.featuredAppsContainer;
                     if (featuredAppsContainer2 != null) {
-                        featuredAppsContainer = featuredAppsContainer2.toBuilder().mergeFrom((FeaturedAppsContainer.Builder) featuredAppsContainer).build();
+                        featuredAppsContainer = featuredAppsContainer2;
                     }
                     this.featuredAppsContainer = featuredAppsContainer;
                     break;
@@ -3189,7 +3484,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     ArtistClusterContainer artistClusterContainer = (ArtistClusterContainer) input.readMessageLite(ArtistClusterContainer.parser());
                     ArtistClusterContainer artistClusterContainer2 = this.artistClusterContainer;
                     if (artistClusterContainer2 != null) {
-                        artistClusterContainer = artistClusterContainer2.toBuilder().mergeFrom((ArtistClusterContainer.Builder) artistClusterContainer).build();
+                        artistClusterContainer = artistClusterContainer2;
                     }
                     this.artistClusterContainer = artistClusterContainer;
                     break;
@@ -3197,7 +3492,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     HighlightsContainer highlightsContainer = (HighlightsContainer) input.readMessageLite(HighlightsContainer.parser());
                     HighlightsContainer highlightsContainer2 = this.highlightsContainer;
                     if (highlightsContainer2 != null) {
-                        highlightsContainer = highlightsContainer2.toBuilder().mergeFrom((HighlightsContainer.Builder) highlightsContainer).build();
+                        highlightsContainer = highlightsContainer2;
                     }
                     this.highlightsContainer = highlightsContainer;
                     break;
@@ -3223,7 +3518,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     YoutubeVideoContainer youtubeVideoContainer = (YoutubeVideoContainer) input.readMessageLite(YoutubeVideoContainer.parser());
                     YoutubeVideoContainer youtubeVideoContainer2 = this.youtubeVideoContainer;
                     if (youtubeVideoContainer2 != null) {
-                        youtubeVideoContainer = youtubeVideoContainer2.toBuilder().mergeFrom((YoutubeVideoContainer.Builder) youtubeVideoContainer).build();
+                        youtubeVideoContainer = youtubeVideoContainer2;
                     }
                     this.youtubeVideoContainer = youtubeVideoContainer;
                     break;
@@ -3231,7 +3526,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     VerticallyStackedCardContainer verticallyStackedCardContainer = (VerticallyStackedCardContainer) input.readMessageLite(VerticallyStackedCardContainer.parser());
                     VerticallyStackedCardContainer verticallyStackedCardContainer2 = this.verticallyStackedCardContainer;
                     if (verticallyStackedCardContainer2 != null) {
-                        verticallyStackedCardContainer = verticallyStackedCardContainer2.toBuilder().mergeFrom((VerticallyStackedCardContainer.Builder) verticallyStackedCardContainer).build();
+                        verticallyStackedCardContainer = verticallyStackedCardContainer2;
                     }
                     this.verticallyStackedCardContainer = verticallyStackedCardContainer;
                     break;
@@ -3239,7 +3534,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MediumCardContainer mediumCardContainer = (MediumCardContainer) input.readMessageLite(MediumCardContainer.parser());
                     MediumCardContainer mediumCardContainer2 = this.mediumCardContainer;
                     if (mediumCardContainer2 != null) {
-                        mediumCardContainer = mediumCardContainer2.toBuilder().mergeFrom((MediumCardContainer.Builder) mediumCardContainer).build();
+                        mediumCardContainer = mediumCardContainer2;
                     }
                     this.mediumCardContainer = mediumCardContainer;
                     break;
@@ -3247,7 +3542,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LimitedSearchResultsContainer limitedSearchResultsContainer = (LimitedSearchResultsContainer) input.readMessageLite(LimitedSearchResultsContainer.parser());
                     LimitedSearchResultsContainer limitedSearchResultsContainer2 = this.limitedSearchResultsContainer;
                     if (limitedSearchResultsContainer2 != null) {
-                        limitedSearchResultsContainer = limitedSearchResultsContainer2.toBuilder().mergeFrom((LimitedSearchResultsContainer.Builder) limitedSearchResultsContainer).build();
+                        limitedSearchResultsContainer = limitedSearchResultsContainer2;
                     }
                     this.limitedSearchResultsContainer = limitedSearchResultsContainer;
                     break;
@@ -3255,7 +3550,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MoviesMdpContainer moviesMdpContainer = (MoviesMdpContainer) input.readMessageLite(MoviesMdpContainer.parser());
                     MoviesMdpContainer moviesMdpContainer2 = this.moviesMdpContainer;
                     if (moviesMdpContainer2 != null) {
-                        moviesMdpContainer = moviesMdpContainer2.toBuilder().mergeFrom((MoviesMdpContainer.Builder) moviesMdpContainer).build();
+                        moviesMdpContainer = moviesMdpContainer2;
                     }
                     this.moviesMdpContainer = moviesMdpContainer;
                     break;
@@ -3263,7 +3558,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PillLinksContainer pillLinksContainer = (PillLinksContainer) input.readMessageLite(PillLinksContainer.parser());
                     PillLinksContainer pillLinksContainer2 = this.pillLinksContainer;
                     if (pillLinksContainer2 != null) {
-                        pillLinksContainer = pillLinksContainer2.toBuilder().mergeFrom((PillLinksContainer.Builder) pillLinksContainer).build();
+                        pillLinksContainer = pillLinksContainer2;
                     }
                     this.pillLinksContainer = pillLinksContainer;
                     break;
@@ -3271,7 +3566,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     CircleLinksContainer circleLinksContainer = (CircleLinksContainer) input.readMessageLite(CircleLinksContainer.parser());
                     CircleLinksContainer circleLinksContainer2 = this.circleLinksContainer;
                     if (circleLinksContainer2 != null) {
-                        circleLinksContainer = circleLinksContainer2.toBuilder().mergeFrom((CircleLinksContainer.Builder) circleLinksContainer).build();
+                        circleLinksContainer = circleLinksContainer2;
                     }
                     this.circleLinksContainer = circleLinksContainer;
                     break;
@@ -3279,7 +3574,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     EntertainmentStoryContainer entertainmentStoryContainer = (EntertainmentStoryContainer) input.readMessageLite(EntertainmentStoryContainer.parser());
                     EntertainmentStoryContainer entertainmentStoryContainer2 = this.entertainmentStoryContainer;
                     if (entertainmentStoryContainer2 != null) {
-                        entertainmentStoryContainer = entertainmentStoryContainer2.toBuilder().mergeFrom((EntertainmentStoryContainer.Builder) entertainmentStoryContainer).build();
+                        entertainmentStoryContainer = entertainmentStoryContainer2;
                     }
                     this.entertainmentStoryContainer = entertainmentStoryContainer;
                     break;
@@ -3287,7 +3582,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     TopChartsContainer topChartsContainer = (TopChartsContainer) input.readMessageLite(TopChartsContainer.parser());
                     TopChartsContainer topChartsContainer2 = this.topChartsContainer;
                     if (topChartsContainer2 != null) {
-                        topChartsContainer = topChartsContainer2.toBuilder().mergeFrom((TopChartsContainer.Builder) topChartsContainer).build();
+                        topChartsContainer = topChartsContainer2;
                     }
                     this.topChartsContainer = topChartsContainer;
                     break;
@@ -3295,7 +3590,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AppsMdpContainer appsMdpContainer = (AppsMdpContainer) input.readMessageLite(AppsMdpContainer.parser());
                     AppsMdpContainer appsMdpContainer2 = this.appsMdpContainer;
                     if (appsMdpContainer2 != null) {
-                        appsMdpContainer = appsMdpContainer2.toBuilder().mergeFrom((AppsMdpContainer.Builder) appsMdpContainer).build();
+                        appsMdpContainer = appsMdpContainer2;
                     }
                     this.appsMdpContainer = appsMdpContainer;
                     break;
@@ -3303,7 +3598,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     ImageLinkCardContainer imageLinkCardContainer = (ImageLinkCardContainer) input.readMessageLite(ImageLinkCardContainer.parser());
                     ImageLinkCardContainer imageLinkCardContainer2 = this.imageLinkCardContainer;
                     if (imageLinkCardContainer2 != null) {
-                        imageLinkCardContainer = imageLinkCardContainer2.toBuilder().mergeFrom((ImageLinkCardContainer.Builder) imageLinkCardContainer).build();
+                        imageLinkCardContainer = imageLinkCardContainer2;
                     }
                     this.imageLinkCardContainer = imageLinkCardContainer;
                     break;
@@ -3311,7 +3606,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     DistinguishedAdContainer distinguishedAdContainer = (DistinguishedAdContainer) input.readMessageLite(DistinguishedAdContainer.parser());
                     DistinguishedAdContainer distinguishedAdContainer2 = this.distinguishedAdContainer;
                     if (distinguishedAdContainer2 != null) {
-                        distinguishedAdContainer = distinguishedAdContainer2.toBuilder().mergeFrom((DistinguishedAdContainer.Builder) distinguishedAdContainer).build();
+                        distinguishedAdContainer = distinguishedAdContainer2;
                     }
                     this.distinguishedAdContainer = distinguishedAdContainer;
                     break;
@@ -3319,7 +3614,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     InlineInstallAdContainer inlineInstallAdContainer = (InlineInstallAdContainer) input.readMessageLite(InlineInstallAdContainer.parser());
                     InlineInstallAdContainer inlineInstallAdContainer2 = this.inlineInstallAdContainer;
                     if (inlineInstallAdContainer2 != null) {
-                        inlineInstallAdContainer = inlineInstallAdContainer2.toBuilder().mergeFrom((InlineInstallAdContainer.Builder) inlineInstallAdContainer).build();
+                        inlineInstallAdContainer = inlineInstallAdContainer2;
                     }
                     this.inlineInstallAdContainer = inlineInstallAdContainer;
                     break;
@@ -3327,7 +3622,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MiniTopChartsListContainer miniTopChartsListContainer = (MiniTopChartsListContainer) input.readMessageLite(MiniTopChartsListContainer.parser());
                     MiniTopChartsListContainer miniTopChartsListContainer2 = this.miniTopChartsListContainer;
                     if (miniTopChartsListContainer2 != null) {
-                        miniTopChartsListContainer = miniTopChartsListContainer2.toBuilder().mergeFrom((MiniTopChartsListContainer.Builder) miniTopChartsListContainer).build();
+                        miniTopChartsListContainer = miniTopChartsListContainer2;
                     }
                     this.miniTopChartsListContainer = miniTopChartsListContainer;
                     break;
@@ -3335,7 +3630,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     CollectionContainer collectionContainer = (CollectionContainer) input.readMessageLite(CollectionContainer.parser());
                     CollectionContainer collectionContainer2 = this.collectionContainer;
                     if (collectionContainer2 != null) {
-                        collectionContainer = collectionContainer2.toBuilder().mergeFrom((CollectionContainer.Builder) collectionContainer).build();
+                        collectionContainer = collectionContainer2;
                     }
                     this.collectionContainer = collectionContainer;
                     break;
@@ -3343,7 +3638,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     CategoryLinksContainer categoryLinksContainer = (CategoryLinksContainer) input.readMessageLite(CategoryLinksContainer.parser());
                     CategoryLinksContainer categoryLinksContainer2 = this.categoryLinksContainer;
                     if (categoryLinksContainer2 != null) {
-                        categoryLinksContainer = categoryLinksContainer2.toBuilder().mergeFrom((CategoryLinksContainer.Builder) categoryLinksContainer).build();
+                        categoryLinksContainer = categoryLinksContainer2;
                     }
                     this.categoryLinksContainer = categoryLinksContainer;
                     break;
@@ -3351,7 +3646,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     FullWidthListViewContainer fullWidthListViewContainer = (FullWidthListViewContainer) input.readMessageLite(FullWidthListViewContainer.parser());
                     FullWidthListViewContainer fullWidthListViewContainer2 = this.fullWidthListViewContainer;
                     if (fullWidthListViewContainer2 != null) {
-                        fullWidthListViewContainer = fullWidthListViewContainer2.toBuilder().mergeFrom((FullWidthListViewContainer.Builder) fullWidthListViewContainer).build();
+                        fullWidthListViewContainer = fullWidthListViewContainer2;
                     }
                     this.fullWidthListViewContainer = fullWidthListViewContainer;
                     break;
@@ -3359,7 +3654,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AvatarCollectionContainer avatarCollectionContainer = (AvatarCollectionContainer) input.readMessageLite(AvatarCollectionContainer.parser());
                     AvatarCollectionContainer avatarCollectionContainer2 = this.avatarCollectionContainer;
                     if (avatarCollectionContainer2 != null) {
-                        avatarCollectionContainer = avatarCollectionContainer2.toBuilder().mergeFrom((AvatarCollectionContainer.Builder) avatarCollectionContainer).build();
+                        avatarCollectionContainer = avatarCollectionContainer2;
                     }
                     this.avatarCollectionContainer = avatarCollectionContainer;
                     break;
@@ -3367,7 +3662,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     SearchResultsContainer searchResultsContainer = (SearchResultsContainer) input.readMessageLite(SearchResultsContainer.parser());
                     SearchResultsContainer searchResultsContainer2 = this.searchResultsContainer;
                     if (searchResultsContainer2 != null) {
-                        searchResultsContainer = searchResultsContainer2.toBuilder().mergeFrom((SearchResultsContainer.Builder) searchResultsContainer).build();
+                        searchResultsContainer = searchResultsContainer2;
                     }
                     this.searchResultsContainer = searchResultsContainer;
                     break;
@@ -3375,7 +3670,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     WishlistCollection wishlistCollection = (WishlistCollection) input.readMessageLite(WishlistCollection.parser());
                     WishlistCollection wishlistCollection2 = this.wishlistCollection;
                     if (wishlistCollection2 != null) {
-                        wishlistCollection = wishlistCollection2.toBuilder().mergeFrom((WishlistCollection.Builder) wishlistCollection).build();
+                        wishlistCollection = wishlistCollection2;
                     }
                     this.wishlistCollection = wishlistCollection;
                     break;
@@ -3383,7 +3678,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     CollectionWithReasons collectionWithReasons = (CollectionWithReasons) input.readMessageLite(CollectionWithReasons.parser());
                     CollectionWithReasons collectionWithReasons2 = this.collectionWithReasons;
                     if (collectionWithReasons2 != null) {
-                        collectionWithReasons = collectionWithReasons2.toBuilder().mergeFrom((CollectionWithReasons.Builder) collectionWithReasons).build();
+                        collectionWithReasons = collectionWithReasons2;
                     }
                     this.collectionWithReasons = collectionWithReasons;
                     break;
@@ -3391,7 +3686,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     TagLinksContainer tagLinksContainer = (TagLinksContainer) input.readMessageLite(TagLinksContainer.parser());
                     TagLinksContainer tagLinksContainer2 = this.tagLinksContainer;
                     if (tagLinksContainer2 != null) {
-                        tagLinksContainer = tagLinksContainer2.toBuilder().mergeFrom((TagLinksContainer.Builder) tagLinksContainer).build();
+                        tagLinksContainer = tagLinksContainer2;
                     }
                     this.tagLinksContainer = tagLinksContainer;
                     break;
@@ -3399,7 +3694,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     NonOrderedTopChartsCollection nonOrderedTopChartsCollection = (NonOrderedTopChartsCollection) input.readMessageLite(NonOrderedTopChartsCollection.parser());
                     NonOrderedTopChartsCollection nonOrderedTopChartsCollection2 = this.nonOrderedTopChartsCollection;
                     if (nonOrderedTopChartsCollection2 != null) {
-                        nonOrderedTopChartsCollection = nonOrderedTopChartsCollection2.toBuilder().mergeFrom((NonOrderedTopChartsCollection.Builder) nonOrderedTopChartsCollection).build();
+                        nonOrderedTopChartsCollection = nonOrderedTopChartsCollection2;
                     }
                     this.nonOrderedTopChartsCollection = nonOrderedTopChartsCollection;
                     break;
@@ -3407,7 +3702,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     DealsAndPromosContainer dealsAndPromosContainer = (DealsAndPromosContainer) input.readMessageLite(DealsAndPromosContainer.parser());
                     DealsAndPromosContainer dealsAndPromosContainer2 = this.dealsAndPromosContainer;
                     if (dealsAndPromosContainer2 != null) {
-                        dealsAndPromosContainer = dealsAndPromosContainer2.toBuilder().mergeFrom((DealsAndPromosContainer.Builder) dealsAndPromosContainer).build();
+                        dealsAndPromosContainer = dealsAndPromosContainer2;
                     }
                     this.dealsAndPromosContainer = dealsAndPromosContainer;
                     break;
@@ -3415,7 +3710,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RecommendedCategoriesContainer recommendedCategoriesContainer = (RecommendedCategoriesContainer) input.readMessageLite(RecommendedCategoriesContainer.parser());
                     RecommendedCategoriesContainer recommendedCategoriesContainer2 = this.recommendedCategoriesContainer;
                     if (recommendedCategoriesContainer2 != null) {
-                        recommendedCategoriesContainer = recommendedCategoriesContainer2.toBuilder().mergeFrom((RecommendedCategoriesContainer.Builder) recommendedCategoriesContainer).build();
+                        recommendedCategoriesContainer = recommendedCategoriesContainer2;
                     }
                     this.recommendedCategoriesContainer = recommendedCategoriesContainer;
                     break;
@@ -3423,7 +3718,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MiniTopChartsContainer miniTopChartsContainer = (MiniTopChartsContainer) input.readMessageLite(MiniTopChartsContainer.parser());
                     MiniTopChartsContainer miniTopChartsContainer2 = this.miniTopChartsContainer;
                     if (miniTopChartsContainer2 != null) {
-                        miniTopChartsContainer = miniTopChartsContainer2.toBuilder().mergeFrom((MiniTopChartsContainer.Builder) miniTopChartsContainer).build();
+                        miniTopChartsContainer = miniTopChartsContainer2;
                     }
                     this.miniTopChartsContainer = miniTopChartsContainer;
                     break;
@@ -3431,7 +3726,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     TintedIconLinksContainer tintedIconLinksContainer = (TintedIconLinksContainer) input.readMessageLite(TintedIconLinksContainer.parser());
                     TintedIconLinksContainer tintedIconLinksContainer2 = this.tintedIconLinksContainer;
                     if (tintedIconLinksContainer2 != null) {
-                        tintedIconLinksContainer = tintedIconLinksContainer2.toBuilder().mergeFrom((TintedIconLinksContainer.Builder) tintedIconLinksContainer).build();
+                        tintedIconLinksContainer = tintedIconLinksContainer2;
                     }
                     this.tintedIconLinksContainer = tintedIconLinksContainer;
                     break;
@@ -3439,7 +3734,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsInstalledAppsContainer myAppsInstalledAppsContainer = (MyAppsInstalledAppsContainer) input.readMessageLite(MyAppsInstalledAppsContainer.parser());
                     MyAppsInstalledAppsContainer myAppsInstalledAppsContainer2 = this.myAppsInstalledAppsContainer;
                     if (myAppsInstalledAppsContainer2 != null) {
-                        myAppsInstalledAppsContainer = myAppsInstalledAppsContainer2.toBuilder().mergeFrom((MyAppsInstalledAppsContainer.Builder) myAppsInstalledAppsContainer).build();
+                        myAppsInstalledAppsContainer = myAppsInstalledAppsContainer2;
                     }
                     this.myAppsInstalledAppsContainer = myAppsInstalledAppsContainer;
                     break;
@@ -3447,7 +3742,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsUpdatesAvailableContainer myAppsUpdatesAvailableContainer = (MyAppsUpdatesAvailableContainer) input.readMessageLite(MyAppsUpdatesAvailableContainer.parser());
                     MyAppsUpdatesAvailableContainer myAppsUpdatesAvailableContainer2 = this.myAppsUpdatesAvailableContainer;
                     if (myAppsUpdatesAvailableContainer2 != null) {
-                        myAppsUpdatesAvailableContainer = myAppsUpdatesAvailableContainer2.toBuilder().mergeFrom((MyAppsUpdatesAvailableContainer.Builder) myAppsUpdatesAvailableContainer).build();
+                        myAppsUpdatesAvailableContainer = myAppsUpdatesAvailableContainer2;
                     }
                     this.myAppsUpdatesAvailableContainer = myAppsUpdatesAvailableContainer;
                     break;
@@ -3455,7 +3750,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsLibraryContainer myAppsLibraryContainer = (MyAppsLibraryContainer) input.readMessageLite(MyAppsLibraryContainer.parser());
                     MyAppsLibraryContainer myAppsLibraryContainer2 = this.myAppsLibraryContainer;
                     if (myAppsLibraryContainer2 != null) {
-                        myAppsLibraryContainer = myAppsLibraryContainer2.toBuilder().mergeFrom((MyAppsLibraryContainer.Builder) myAppsLibraryContainer).build();
+                        myAppsLibraryContainer = myAppsLibraryContainer2;
                     }
                     this.myAppsLibraryContainer = myAppsLibraryContainer;
                     break;
@@ -3463,7 +3758,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsRecentlyUpdatedContainer myAppsRecentlyUpdatedContainer = (MyAppsRecentlyUpdatedContainer) input.readMessageLite(MyAppsRecentlyUpdatedContainer.parser());
                     MyAppsRecentlyUpdatedContainer myAppsRecentlyUpdatedContainer2 = this.myAppsRecentlyUpdatedContainer;
                     if (myAppsRecentlyUpdatedContainer2 != null) {
-                        myAppsRecentlyUpdatedContainer = myAppsRecentlyUpdatedContainer2.toBuilder().mergeFrom((MyAppsRecentlyUpdatedContainer.Builder) myAppsRecentlyUpdatedContainer).build();
+                        myAppsRecentlyUpdatedContainer = myAppsRecentlyUpdatedContainer2;
                     }
                     this.myAppsRecentlyUpdatedContainer = myAppsRecentlyUpdatedContainer;
                     break;
@@ -3471,7 +3766,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AdsClusterContainer adsClusterContainer = (AdsClusterContainer) input.readMessageLite(AdsClusterContainer.parser());
                     AdsClusterContainer adsClusterContainer2 = this.adsClusterContainer;
                     if (adsClusterContainer2 != null) {
-                        adsClusterContainer = adsClusterContainer2.toBuilder().mergeFrom((AdsClusterContainer.Builder) adsClusterContainer).build();
+                        adsClusterContainer = adsClusterContainer2;
                     }
                     this.adsClusterContainer = adsClusterContainer;
                     break;
@@ -3479,7 +3774,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsSecurityClearedAssistContainer myAppsSecurityClearedAssistContainer = (MyAppsSecurityClearedAssistContainer) input.readMessageLite(MyAppsSecurityClearedAssistContainer.parser());
                     MyAppsSecurityClearedAssistContainer myAppsSecurityClearedAssistContainer2 = this.myAppsSecurityClearedAssistContainer;
                     if (myAppsSecurityClearedAssistContainer2 != null) {
-                        myAppsSecurityClearedAssistContainer = myAppsSecurityClearedAssistContainer2.toBuilder().mergeFrom((MyAppsSecurityClearedAssistContainer.Builder) myAppsSecurityClearedAssistContainer).build();
+                        myAppsSecurityClearedAssistContainer = myAppsSecurityClearedAssistContainer2;
                     }
                     this.myAppsSecurityClearedAssistContainer = myAppsSecurityClearedAssistContainer;
                     break;
@@ -3493,7 +3788,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     EditorialPageContainer editorialPageContainer = (EditorialPageContainer) input.readMessageLite(EditorialPageContainer.parser());
                     EditorialPageContainer editorialPageContainer2 = this.editorialPageContainer;
                     if (editorialPageContainer2 != null) {
-                        editorialPageContainer = editorialPageContainer2.toBuilder().mergeFrom((EditorialPageContainer.Builder) editorialPageContainer).build();
+                        editorialPageContainer = editorialPageContainer2;
                     }
                     this.editorialPageContainer = editorialPageContainer;
                     break;
@@ -3501,7 +3796,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MerchThemedContainer merchThemedContainer = (MerchThemedContainer) input.readMessageLite(MerchThemedContainer.parser());
                     MerchThemedContainer merchThemedContainer2 = this.merchThemedContainer;
                     if (merchThemedContainer2 != null) {
-                        merchThemedContainer = merchThemedContainer2.toBuilder().mergeFrom((MerchThemedContainer.Builder) merchThemedContainer).build();
+                        merchThemedContainer = merchThemedContainer2;
                     }
                     this.merchThemedContainer = merchThemedContainer;
                     break;
@@ -3509,7 +3804,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsAssistAutoUpdateContainer myAppsAssistAutoUpdateContainer = (MyAppsAssistAutoUpdateContainer) input.readMessageLite(MyAppsAssistAutoUpdateContainer.parser());
                     MyAppsAssistAutoUpdateContainer myAppsAssistAutoUpdateContainer2 = this.myAppsAssistAutoUpdateContainer;
                     if (myAppsAssistAutoUpdateContainer2 != null) {
-                        myAppsAssistAutoUpdateContainer = myAppsAssistAutoUpdateContainer2.toBuilder().mergeFrom((MyAppsAssistAutoUpdateContainer.Builder) myAppsAssistAutoUpdateContainer).build();
+                        myAppsAssistAutoUpdateContainer = myAppsAssistAutoUpdateContainer2;
                     }
                     this.myAppsAssistAutoUpdateContainer = myAppsAssistAutoUpdateContainer;
                     break;
@@ -3517,7 +3812,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LiveReengagementContainer liveReengagementContainer = (LiveReengagementContainer) input.readMessageLite(LiveReengagementContainer.parser());
                     LiveReengagementContainer liveReengagementContainer2 = this.liveReengagementContainer;
                     if (liveReengagementContainer2 != null) {
-                        liveReengagementContainer = liveReengagementContainer2.toBuilder().mergeFrom((LiveReengagementContainer.Builder) liveReengagementContainer).build();
+                        liveReengagementContainer = liveReengagementContainer2;
                     }
                     this.liveReengagementContainer = liveReengagementContainer;
                     break;
@@ -3525,7 +3820,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     VideoContainer videoContainer = (VideoContainer) input.readMessageLite(VideoContainer.parser());
                     VideoContainer videoContainer2 = this.videoContainer;
                     if (videoContainer2 != null) {
-                        videoContainer = videoContainer2.toBuilder().mergeFrom((VideoContainer.Builder) videoContainer).build();
+                        videoContainer = videoContainer2;
                     }
                     this.videoContainer = videoContainer;
                     break;
@@ -3533,7 +3828,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     EditorsChoiceV2Container editorsChoiceV2Container = (EditorsChoiceV2Container) input.readMessageLite(EditorsChoiceV2Container.parser());
                     EditorsChoiceV2Container editorsChoiceV2Container2 = this.editorsChoiceV2Container;
                     if (editorsChoiceV2Container2 != null) {
-                        editorsChoiceV2Container = editorsChoiceV2Container2.toBuilder().mergeFrom((EditorsChoiceV2Container.Builder) editorsChoiceV2Container).build();
+                        editorsChoiceV2Container = editorsChoiceV2Container2;
                     }
                     this.editorsChoiceV2Container = editorsChoiceV2Container;
                     break;
@@ -3541,7 +3836,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsSecurityAlertAssistContainer myAppsSecurityAlertAssistContainer = (MyAppsSecurityAlertAssistContainer) input.readMessageLite(MyAppsSecurityAlertAssistContainer.parser());
                     MyAppsSecurityAlertAssistContainer myAppsSecurityAlertAssistContainer2 = this.myAppsSecurityAlertAssistContainer;
                     if (myAppsSecurityAlertAssistContainer2 != null) {
-                        myAppsSecurityAlertAssistContainer = myAppsSecurityAlertAssistContainer2.toBuilder().mergeFrom((MyAppsSecurityAlertAssistContainer.Builder) myAppsSecurityAlertAssistContainer).build();
+                        myAppsSecurityAlertAssistContainer = myAppsSecurityAlertAssistContainer2;
                     }
                     this.myAppsSecurityAlertAssistContainer = myAppsSecurityAlertAssistContainer;
                     break;
@@ -3549,7 +3844,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsSecurityInfoAssistContainer myAppsSecurityInfoAssistContainer = (MyAppsSecurityInfoAssistContainer) input.readMessageLite(MyAppsSecurityInfoAssistContainer.parser());
                     MyAppsSecurityInfoAssistContainer myAppsSecurityInfoAssistContainer2 = this.myAppsSecurityInfoAssistContainer;
                     if (myAppsSecurityInfoAssistContainer2 != null) {
-                        myAppsSecurityInfoAssistContainer = myAppsSecurityInfoAssistContainer2.toBuilder().mergeFrom((MyAppsSecurityInfoAssistContainer.Builder) myAppsSecurityInfoAssistContainer).build();
+                        myAppsSecurityInfoAssistContainer = myAppsSecurityInfoAssistContainer2;
                     }
                     this.myAppsSecurityInfoAssistContainer = myAppsSecurityInfoAssistContainer;
                     break;
@@ -3557,7 +3852,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MusicExtendedNextBanner musicExtendedNextBanner = (MusicExtendedNextBanner) input.readMessageLite(MusicExtendedNextBanner.parser());
                     MusicExtendedNextBanner musicExtendedNextBanner2 = this.musicExtendedNextBanner;
                     if (musicExtendedNextBanner2 != null) {
-                        musicExtendedNextBanner = musicExtendedNextBanner2.toBuilder().mergeFrom((MusicExtendedNextBanner.Builder) musicExtendedNextBanner).build();
+                        musicExtendedNextBanner = musicExtendedNextBanner2;
                     }
                     this.musicExtendedNextBanner = musicExtendedNextBanner;
                     break;
@@ -3565,7 +3860,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     WarmWelcomeV3Container warmWelcomeV3Container = (WarmWelcomeV3Container) input.readMessageLite(WarmWelcomeV3Container.parser());
                     WarmWelcomeV3Container warmWelcomeV3Container2 = this.warmWelcomeV3Container;
                     if (warmWelcomeV3Container2 != null) {
-                        warmWelcomeV3Container = warmWelcomeV3Container2.toBuilder().mergeFrom((WarmWelcomeV3Container.Builder) warmWelcomeV3Container).build();
+                        warmWelcomeV3Container = warmWelcomeV3Container2;
                     }
                     this.warmWelcomeV3Container = warmWelcomeV3Container;
                     break;
@@ -3573,7 +3868,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsLowStorageAlertContainer myAppsLowStorageAlertContainer = (MyAppsLowStorageAlertContainer) input.readMessageLite(MyAppsLowStorageAlertContainer.parser());
                     MyAppsLowStorageAlertContainer myAppsLowStorageAlertContainer2 = this.myAppsLowStorageAlertContainer;
                     if (myAppsLowStorageAlertContainer2 != null) {
-                        myAppsLowStorageAlertContainer = myAppsLowStorageAlertContainer2.toBuilder().mergeFrom((MyAppsLowStorageAlertContainer.Builder) myAppsLowStorageAlertContainer).build();
+                        myAppsLowStorageAlertContainer = myAppsLowStorageAlertContainer2;
                     }
                     this.myAppsLowStorageAlertContainer = myAppsLowStorageAlertContainer;
                     break;
@@ -3581,7 +3876,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsLowStorageInfoContainer myAppsLowStorageInfoContainer = (MyAppsLowStorageInfoContainer) input.readMessageLite(MyAppsLowStorageInfoContainer.parser());
                     MyAppsLowStorageInfoContainer myAppsLowStorageInfoContainer2 = this.myAppsLowStorageInfoContainer;
                     if (myAppsLowStorageInfoContainer2 != null) {
-                        myAppsLowStorageInfoContainer = myAppsLowStorageInfoContainer2.toBuilder().mergeFrom((MyAppsLowStorageInfoContainer.Builder) myAppsLowStorageInfoContainer).build();
+                        myAppsLowStorageInfoContainer = myAppsLowStorageInfoContainer2;
                     }
                     this.myAppsLowStorageInfoContainer = myAppsLowStorageInfoContainer;
                     break;
@@ -3589,7 +3884,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     DoubleWideAdsClusterContainer doubleWideAdsClusterContainer = (DoubleWideAdsClusterContainer) input.readMessageLite(DoubleWideAdsClusterContainer.parser());
                     DoubleWideAdsClusterContainer doubleWideAdsClusterContainer2 = this.doubleWideAdContainer;
                     if (doubleWideAdsClusterContainer2 != null) {
-                        doubleWideAdsClusterContainer = doubleWideAdsClusterContainer2.toBuilder().mergeFrom((DoubleWideAdsClusterContainer.Builder) doubleWideAdsClusterContainer).build();
+                        doubleWideAdsClusterContainer = doubleWideAdsClusterContainer2;
                     }
                     this.doubleWideAdContainer = doubleWideAdsClusterContainer;
                     break;
@@ -3597,7 +3892,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     ScreenshotsCardContainer screenshotsCardContainer = (ScreenshotsCardContainer) input.readMessageLite(ScreenshotsCardContainer.parser());
                     ScreenshotsCardContainer screenshotsCardContainer2 = this.screenshotsCardContainer;
                     if (screenshotsCardContainer2 != null) {
-                        screenshotsCardContainer = screenshotsCardContainer2.toBuilder().mergeFrom((ScreenshotsCardContainer.Builder) screenshotsCardContainer).build();
+                        screenshotsCardContainer = screenshotsCardContainer2;
                     }
                     this.screenshotsCardContainer = screenshotsCardContainer;
                     break;
@@ -3605,7 +3900,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PreregistrableGamesContainer preregistrableGamesContainer = (PreregistrableGamesContainer) input.readMessageLite(PreregistrableGamesContainer.parser());
                     PreregistrableGamesContainer preregistrableGamesContainer2 = this.preregistrableGamesContainer;
                     if (preregistrableGamesContainer2 != null) {
-                        preregistrableGamesContainer = preregistrableGamesContainer2.toBuilder().mergeFrom((PreregistrableGamesContainer.Builder) preregistrableGamesContainer).build();
+                        preregistrableGamesContainer = preregistrableGamesContainer2;
                     }
                     this.preregistrableGamesContainer = preregistrableGamesContainer;
                     break;
@@ -3613,7 +3908,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     InlineTopChartsContainer inlineTopChartsContainer = (InlineTopChartsContainer) input.readMessageLite(InlineTopChartsContainer.parser());
                     InlineTopChartsContainer inlineTopChartsContainer2 = this.inlineTopChartsContainer;
                     if (inlineTopChartsContainer2 != null) {
-                        inlineTopChartsContainer = inlineTopChartsContainer2.toBuilder().mergeFrom((InlineTopChartsContainer.Builder) inlineTopChartsContainer).build();
+                        inlineTopChartsContainer = inlineTopChartsContainer2;
                     }
                     this.inlineTopChartsContainer = inlineTopChartsContainer;
                     break;
@@ -3627,7 +3922,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PaddedCollectionContainer paddedCollectionContainer = (PaddedCollectionContainer) input.readMessageLite(PaddedCollectionContainer.parser());
                     PaddedCollectionContainer paddedCollectionContainer2 = this.paddedCollectionContainer;
                     if (paddedCollectionContainer2 != null) {
-                        paddedCollectionContainer = paddedCollectionContainer2.toBuilder().mergeFrom((PaddedCollectionContainer.Builder) paddedCollectionContainer).build();
+                        paddedCollectionContainer = paddedCollectionContainer2;
                     }
                     this.paddedCollectionContainer = paddedCollectionContainer;
                     break;
@@ -3635,7 +3930,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsInstallsPendingContainer myAppsInstallsPendingContainer = (MyAppsInstallsPendingContainer) input.readMessageLite(MyAppsInstallsPendingContainer.parser());
                     MyAppsInstallsPendingContainer myAppsInstallsPendingContainer2 = this.myAppsInstallsPendingContainer;
                     if (myAppsInstallsPendingContainer2 != null) {
-                        myAppsInstallsPendingContainer = myAppsInstallsPendingContainer2.toBuilder().mergeFrom((MyAppsInstallsPendingContainer.Builder) myAppsInstallsPendingContainer).build();
+                        myAppsInstallsPendingContainer = myAppsInstallsPendingContainer2;
                     }
                     this.myAppsInstallsPendingContainer = myAppsInstallsPendingContainer;
                     break;
@@ -3643,7 +3938,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     FloatingHighlightsRowContainer floatingHighlightsRowContainer = (FloatingHighlightsRowContainer) input.readMessageLite(FloatingHighlightsRowContainer.parser());
                     FloatingHighlightsRowContainer floatingHighlightsRowContainer2 = this.floatingHighlightsRowContainer;
                     if (floatingHighlightsRowContainer2 != null) {
-                        floatingHighlightsRowContainer = floatingHighlightsRowContainer2.toBuilder().mergeFrom((FloatingHighlightsRowContainer.Builder) floatingHighlightsRowContainer).build();
+                        floatingHighlightsRowContainer = floatingHighlightsRowContainer2;
                     }
                     this.floatingHighlightsRowContainer = floatingHighlightsRowContainer;
                     break;
@@ -3693,7 +3988,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MiniCategoriesContainer miniCategoriesContainer = (MiniCategoriesContainer) input.readMessageLite(MiniCategoriesContainer.parser());
                     MiniCategoriesContainer miniCategoriesContainer2 = this.miniCategoriesContainer;
                     if (miniCategoriesContainer2 != null) {
-                        miniCategoriesContainer = miniCategoriesContainer2.toBuilder().mergeFrom((MiniCategoriesContainer.Builder) miniCategoriesContainer).build();
+                        miniCategoriesContainer = miniCategoriesContainer2;
                     }
                     this.miniCategoriesContainer = miniCategoriesContainer;
                     break;
@@ -3719,7 +4014,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     VideoCollectionContainer videoCollectionContainer = (VideoCollectionContainer) input.readMessageLite(VideoCollectionContainer.parser());
                     VideoCollectionContainer videoCollectionContainer2 = this.videoCollectionContainer;
                     if (videoCollectionContainer2 != null) {
-                        videoCollectionContainer = videoCollectionContainer2.toBuilder().mergeFrom((VideoCollectionContainer.Builder) videoCollectionContainer).build();
+                        videoCollectionContainer = videoCollectionContainer2;
                     }
                     this.videoCollectionContainer = videoCollectionContainer;
                     break;
@@ -3751,7 +4046,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AsyncAdsWrapperCluster asyncAdsWrapperCluster = (AsyncAdsWrapperCluster) input.readMessageLite(AsyncAdsWrapperCluster.parser());
                     AsyncAdsWrapperCluster asyncAdsWrapperCluster2 = this.asyncAdsWrapperCluster;
                     if (asyncAdsWrapperCluster2 != null) {
-                        asyncAdsWrapperCluster = asyncAdsWrapperCluster2.toBuilder().mergeFrom((AsyncAdsWrapperCluster.Builder) asyncAdsWrapperCluster).build();
+                        asyncAdsWrapperCluster = asyncAdsWrapperCluster2;
                     }
                     this.asyncAdsWrapperCluster = asyncAdsWrapperCluster;
                     break;
@@ -3759,7 +4054,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     GuidedDiscoveryContainer guidedDiscoveryContainer = (GuidedDiscoveryContainer) input.readMessageLite(GuidedDiscoveryContainer.parser());
                     GuidedDiscoveryContainer guidedDiscoveryContainer2 = this.guidedDiscoveryContainer;
                     if (guidedDiscoveryContainer2 != null) {
-                        guidedDiscoveryContainer = guidedDiscoveryContainer2.toBuilder().mergeFrom((GuidedDiscoveryContainer.Builder) guidedDiscoveryContainer).build();
+                        guidedDiscoveryContainer = guidedDiscoveryContainer2;
                     }
                     this.guidedDiscoveryContainer = guidedDiscoveryContainer;
                     break;
@@ -3767,7 +4062,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MultiLayoutClusterContainer multiLayoutClusterContainer = (MultiLayoutClusterContainer) input.readMessageLite(MultiLayoutClusterContainer.parser());
                     MultiLayoutClusterContainer multiLayoutClusterContainer2 = this.multiLayoutClusterContainer;
                     if (multiLayoutClusterContainer2 != null) {
-                        multiLayoutClusterContainer = multiLayoutClusterContainer2.toBuilder().mergeFrom((MultiLayoutClusterContainer.Builder) multiLayoutClusterContainer).build();
+                        multiLayoutClusterContainer = multiLayoutClusterContainer2;
                     }
                     this.multiLayoutClusterContainer = multiLayoutClusterContainer;
                     break;
@@ -3775,7 +4070,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AppActionSearchLinksContainer appActionSearchLinksContainer = (AppActionSearchLinksContainer) input.readMessageLite(AppActionSearchLinksContainer.parser());
                     AppActionSearchLinksContainer appActionSearchLinksContainer2 = this.appActionSearchLinksContainer;
                     if (appActionSearchLinksContainer2 != null) {
-                        appActionSearchLinksContainer = appActionSearchLinksContainer2.toBuilder().mergeFrom((AppActionSearchLinksContainer.Builder) appActionSearchLinksContainer).build();
+                        appActionSearchLinksContainer = appActionSearchLinksContainer2;
                     }
                     this.appActionSearchLinksContainer = appActionSearchLinksContainer;
                     break;
@@ -3783,7 +4078,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MembershipPromotionContainer membershipPromotionContainer = (MembershipPromotionContainer) input.readMessageLite(MembershipPromotionContainer.parser());
                     MembershipPromotionContainer membershipPromotionContainer2 = this.membershipPromotionContainer;
                     if (membershipPromotionContainer2 != null) {
-                        membershipPromotionContainer = membershipPromotionContainer2.toBuilder().mergeFrom((MembershipPromotionContainer.Builder) membershipPromotionContainer).build();
+                        membershipPromotionContainer = membershipPromotionContainer2;
                     }
                     this.membershipPromotionContainer = membershipPromotionContainer;
                     break;
@@ -3791,7 +4086,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PointsTransactionContainer pointsTransactionContainer = (PointsTransactionContainer) input.readMessageLite(PointsTransactionContainer.parser());
                     PointsTransactionContainer pointsTransactionContainer2 = this.pointsTransactionContainer;
                     if (pointsTransactionContainer2 != null) {
-                        pointsTransactionContainer = pointsTransactionContainer2.toBuilder().mergeFrom((PointsTransactionContainer.Builder) pointsTransactionContainer).build();
+                        pointsTransactionContainer = pointsTransactionContainer2;
                     }
                     this.pointsTransactionContainer = pointsTransactionContainer;
                     break;
@@ -3799,7 +4094,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MembershipTierInfo membershipTierInfo = (MembershipTierInfo) input.readMessageLite(MembershipTierInfo.parser());
                     MembershipTierInfo membershipTierInfo2 = this.membershipTierInfo;
                     if (membershipTierInfo2 != null) {
-                        membershipTierInfo = membershipTierInfo2.toBuilder().mergeFrom((MembershipTierInfo.Builder) membershipTierInfo).build();
+                        membershipTierInfo = membershipTierInfo2;
                     }
                     this.membershipTierInfo = membershipTierInfo;
                     break;
@@ -3807,7 +4102,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MembershipTierSummaryContainer membershipTierSummaryContainer = (MembershipTierSummaryContainer) input.readMessageLite(MembershipTierSummaryContainer.parser());
                     MembershipTierSummaryContainer membershipTierSummaryContainer2 = this.membershipTierSummaryContainer;
                     if (membershipTierSummaryContainer2 != null) {
-                        membershipTierSummaryContainer = membershipTierSummaryContainer2.toBuilder().mergeFrom((MembershipTierSummaryContainer.Builder) membershipTierSummaryContainer).build();
+                        membershipTierSummaryContainer = membershipTierSummaryContainer2;
                     }
                     this.membershipTierSummaryContainer = membershipTierSummaryContainer;
                     break;
@@ -3815,7 +4110,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MembershipTierBenefitContainer membershipTierBenefitContainer = (MembershipTierBenefitContainer) input.readMessageLite(MembershipTierBenefitContainer.parser());
                     MembershipTierBenefitContainer membershipTierBenefitContainer2 = this.membershipTierBenefitContainer;
                     if (membershipTierBenefitContainer2 != null) {
-                        membershipTierBenefitContainer = membershipTierBenefitContainer2.toBuilder().mergeFrom((MembershipTierBenefitContainer.Builder) membershipTierBenefitContainer).build();
+                        membershipTierBenefitContainer = membershipTierBenefitContainer2;
                     }
                     this.membershipTierBenefitContainer = membershipTierBenefitContainer;
                     break;
@@ -3823,7 +4118,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LoyaltySignupTextContainer loyaltySignupTextContainer = (LoyaltySignupTextContainer) input.readMessageLite(LoyaltySignupTextContainer.parser());
                     LoyaltySignupTextContainer loyaltySignupTextContainer2 = this.loyaltySignupTextContainer;
                     if (loyaltySignupTextContainer2 != null) {
-                        loyaltySignupTextContainer = loyaltySignupTextContainer2.toBuilder().mergeFrom((LoyaltySignupTextContainer.Builder) loyaltySignupTextContainer).build();
+                        loyaltySignupTextContainer = loyaltySignupTextContainer2;
                     }
                     this.loyaltySignupTextContainer = loyaltySignupTextContainer;
                     break;
@@ -3831,7 +4126,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LoyaltySignupImageBanner loyaltySignupImageBanner = (LoyaltySignupImageBanner) input.readMessageLite(LoyaltySignupImageBanner.parser());
                     LoyaltySignupImageBanner loyaltySignupImageBanner2 = this.loyaltySignupImageBanner;
                     if (loyaltySignupImageBanner2 != null) {
-                        loyaltySignupImageBanner = loyaltySignupImageBanner2.toBuilder().mergeFrom((LoyaltySignupImageBanner.Builder) loyaltySignupImageBanner).build();
+                        loyaltySignupImageBanner = loyaltySignupImageBanner2;
                     }
                     this.loyaltySignupImageBanner = loyaltySignupImageBanner;
                     break;
@@ -3839,7 +4134,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LoyaltySignupLandingContainer loyaltySignupLandingContainer = (LoyaltySignupLandingContainer) input.readMessageLite(LoyaltySignupLandingContainer.parser());
                     LoyaltySignupLandingContainer loyaltySignupLandingContainer2 = this.loyaltySignupLandingContainer;
                     if (loyaltySignupLandingContainer2 != null) {
-                        loyaltySignupLandingContainer = loyaltySignupLandingContainer2.toBuilder().mergeFrom((LoyaltySignupLandingContainer.Builder) loyaltySignupLandingContainer).build();
+                        loyaltySignupLandingContainer = loyaltySignupLandingContainer2;
                     }
                     this.loyaltySignupLandingContainer = loyaltySignupLandingContainer;
                     break;
@@ -3847,7 +4142,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LoyaltySignupTiersContainer loyaltySignupTiersContainer = (LoyaltySignupTiersContainer) input.readMessageLite(LoyaltySignupTiersContainer.parser());
                     LoyaltySignupTiersContainer loyaltySignupTiersContainer2 = this.loyaltySignupTiersContainer;
                     if (loyaltySignupTiersContainer2 != null) {
-                        loyaltySignupTiersContainer = loyaltySignupTiersContainer2.toBuilder().mergeFrom((LoyaltySignupTiersContainer.Builder) loyaltySignupTiersContainer).build();
+                        loyaltySignupTiersContainer = loyaltySignupTiersContainer2;
                     }
                     this.loyaltySignupTiersContainer = loyaltySignupTiersContainer;
                     break;
@@ -3855,7 +4150,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LiveOpsCarouselContainer liveOpsCarouselContainer = (LiveOpsCarouselContainer) input.readMessageLite(LiveOpsCarouselContainer.parser());
                     LiveOpsCarouselContainer liveOpsCarouselContainer2 = this.liveOpsCarouselContainer;
                     if (liveOpsCarouselContainer2 != null) {
-                        liveOpsCarouselContainer = liveOpsCarouselContainer2.toBuilder().mergeFrom((LiveOpsCarouselContainer.Builder) liveOpsCarouselContainer).build();
+                        liveOpsCarouselContainer = liveOpsCarouselContainer2;
                     }
                     this.liveOpsCarouselContainer = liveOpsCarouselContainer;
                     break;
@@ -3863,7 +4158,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LiveOpsSingleCardContainer liveOpsSingleCardContainer = (LiveOpsSingleCardContainer) input.readMessageLite(LiveOpsSingleCardContainer.parser());
                     LiveOpsSingleCardContainer liveOpsSingleCardContainer2 = this.liveOpsSingleCardContainer;
                     if (liveOpsSingleCardContainer2 != null) {
-                        liveOpsSingleCardContainer = liveOpsSingleCardContainer2.toBuilder().mergeFrom((LiveOpsSingleCardContainer.Builder) liveOpsSingleCardContainer).build();
+                        liveOpsSingleCardContainer = liveOpsSingleCardContainer2;
                     }
                     this.liveOpsSingleCardContainer = liveOpsSingleCardContainer;
                     break;
@@ -3877,7 +4172,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RecommendedCategoryLinksContainer recommendedCategoryLinksContainer = (RecommendedCategoryLinksContainer) input.readMessageLite(RecommendedCategoryLinksContainer.parser());
                     RecommendedCategoryLinksContainer recommendedCategoryLinksContainer2 = this.recommendedCategoryLinksContainer;
                     if (recommendedCategoryLinksContainer2 != null) {
-                        recommendedCategoryLinksContainer = recommendedCategoryLinksContainer2.toBuilder().mergeFrom((RecommendedCategoryLinksContainer.Builder) recommendedCategoryLinksContainer).build();
+                        recommendedCategoryLinksContainer = recommendedCategoryLinksContainer2;
                     }
                     this.recommendedCategoryLinksContainer = recommendedCategoryLinksContainer;
                     break;
@@ -3891,7 +4186,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RewardsContainer rewardsContainer = (RewardsContainer) input.readMessageLite(RewardsContainer.parser());
                     RewardsContainer rewardsContainer2 = this.rewardsContainer;
                     if (rewardsContainer2 != null) {
-                        rewardsContainer = rewardsContainer2.toBuilder().mergeFrom((RewardsContainer.Builder) rewardsContainer).build();
+                        rewardsContainer = rewardsContainer2;
                     }
                     this.rewardsContainer = rewardsContainer;
                     break;
@@ -3899,7 +4194,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AppsModularMdpContainer appsModularMdpContainer = (AppsModularMdpContainer) input.readMessageLite(AppsModularMdpContainer.parser());
                     AppsModularMdpContainer appsModularMdpContainer2 = this.appsModularMdpContainer;
                     if (appsModularMdpContainer2 != null) {
-                        appsModularMdpContainer = appsModularMdpContainer2.toBuilder().mergeFrom((AppsModularMdpContainer.Builder) appsModularMdpContainer).build();
+                        appsModularMdpContainer = appsModularMdpContainer2;
                     }
                     this.appsModularMdpContainer = appsModularMdpContainer;
                     break;
@@ -3907,7 +4202,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AndroidChurnPromotionCampaignHeader androidChurnPromotionCampaignHeader = (AndroidChurnPromotionCampaignHeader) input.readMessageLite(AndroidChurnPromotionCampaignHeader.parser());
                     AndroidChurnPromotionCampaignHeader androidChurnPromotionCampaignHeader2 = this.androidChurnPromotionCampaignHeader;
                     if (androidChurnPromotionCampaignHeader2 != null) {
-                        androidChurnPromotionCampaignHeader = androidChurnPromotionCampaignHeader2.toBuilder().mergeFrom((AndroidChurnPromotionCampaignHeader.Builder) androidChurnPromotionCampaignHeader).build();
+                        androidChurnPromotionCampaignHeader = androidChurnPromotionCampaignHeader2;
                     }
                     this.androidChurnPromotionCampaignHeader = androidChurnPromotionCampaignHeader;
                     break;
@@ -3915,7 +4210,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RelatedQueriesContainer relatedQueriesContainer = (RelatedQueriesContainer) input.readMessageLite(RelatedQueriesContainer.parser());
                     RelatedQueriesContainer relatedQueriesContainer2 = this.relatedQueriesContainer;
                     if (relatedQueriesContainer2 != null) {
-                        relatedQueriesContainer = relatedQueriesContainer2.toBuilder().mergeFrom((RelatedQueriesContainer.Builder) relatedQueriesContainer).build();
+                        relatedQueriesContainer = relatedQueriesContainer2;
                     }
                     this.relatedQueriesContainer = relatedQueriesContainer;
                     break;
@@ -3923,7 +4218,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     OrderHistoryContainer orderHistoryContainer = (OrderHistoryContainer) input.readMessageLite(OrderHistoryContainer.parser());
                     OrderHistoryContainer orderHistoryContainer2 = this.orderHistoryContainer;
                     if (orderHistoryContainer2 != null) {
-                        orderHistoryContainer = orderHistoryContainer2.toBuilder().mergeFrom((OrderHistoryContainer.Builder) orderHistoryContainer).build();
+                        orderHistoryContainer = orderHistoryContainer2;
                     }
                     this.orderHistoryContainer = orderHistoryContainer;
                     break;
@@ -3931,7 +4226,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsFastReinstallContainer myAppsFastReinstallContainer = (MyAppsFastReinstallContainer) input.readMessageLite(MyAppsFastReinstallContainer.parser());
                     MyAppsFastReinstallContainer myAppsFastReinstallContainer2 = this.myAppsFastReinstallContainer;
                     if (myAppsFastReinstallContainer2 != null) {
-                        myAppsFastReinstallContainer = myAppsFastReinstallContainer2.toBuilder().mergeFrom((MyAppsFastReinstallContainer.Builder) myAppsFastReinstallContainer).build();
+                        myAppsFastReinstallContainer = myAppsFastReinstallContainer2;
                     }
                     this.myAppsFastReinstallContainer = myAppsFastReinstallContainer;
                     break;
@@ -3939,7 +4234,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     MyAppsManagement myAppsManagement = (MyAppsManagement) input.readMessageLite(MyAppsManagement.parser());
                     MyAppsManagement myAppsManagement2 = this.myAppsManagement;
                     if (myAppsManagement2 != null) {
-                        myAppsManagement = myAppsManagement2.toBuilder().mergeFrom((MyAppsManagement.Builder) myAppsManagement).build();
+                        myAppsManagement = myAppsManagement2;
                     }
                     this.myAppsManagement = myAppsManagement;
                     break;
@@ -3947,7 +4242,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     UserVoteWinnerContainer userVoteWinnerContainer = (UserVoteWinnerContainer) input.readMessageLite(UserVoteWinnerContainer.parser());
                     UserVoteWinnerContainer userVoteWinnerContainer2 = this.userVoteWinnerContainer;
                     if (userVoteWinnerContainer2 != null) {
-                        userVoteWinnerContainer = userVoteWinnerContainer2.toBuilder().mergeFrom((UserVoteWinnerContainer.Builder) userVoteWinnerContainer).build();
+                        userVoteWinnerContainer = userVoteWinnerContainer2;
                     }
                     this.userVoteWinnerContainer = userVoteWinnerContainer;
                     break;
@@ -3955,7 +4250,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     DisclaimerTextContainer disclaimerTextContainer = (DisclaimerTextContainer) input.readMessageLite(DisclaimerTextContainer.parser());
                     DisclaimerTextContainer disclaimerTextContainer2 = this.disclaimerTextContainer;
                     if (disclaimerTextContainer2 != null) {
-                        disclaimerTextContainer = disclaimerTextContainer2.toBuilder().mergeFrom((DisclaimerTextContainer.Builder) disclaimerTextContainer).build();
+                        disclaimerTextContainer = disclaimerTextContainer2;
                     }
                     this.disclaimerTextContainer = disclaimerTextContainer;
                     break;
@@ -3981,7 +4276,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AppContentContainer appContentContainer = (AppContentContainer) input.readMessageLite(AppContentContainer.parser());
                     AppContentContainer appContentContainer2 = this.appContentContainer;
                     if (appContentContainer2 != null) {
-                        appContentContainer = appContentContainer2.toBuilder().mergeFrom((AppContentContainer.Builder) appContentContainer).build();
+                        appContentContainer = appContentContainer2;
                     }
                     this.appContentContainer = appContentContainer;
                     break;
@@ -3995,7 +4290,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PlayPassDescriptiveSectionContainer playPassDescriptiveSectionContainer = (PlayPassDescriptiveSectionContainer) input.readMessageLite(PlayPassDescriptiveSectionContainer.parser());
                     PlayPassDescriptiveSectionContainer playPassDescriptiveSectionContainer2 = this.playPassDescriptiveSectionContainer;
                     if (playPassDescriptiveSectionContainer2 != null) {
-                        playPassDescriptiveSectionContainer = playPassDescriptiveSectionContainer2.toBuilder().mergeFrom((PlayPassDescriptiveSectionContainer.Builder) playPassDescriptiveSectionContainer).build();
+                        playPassDescriptiveSectionContainer = playPassDescriptiveSectionContainer2;
                     }
                     this.playPassDescriptiveSectionContainer = playPassDescriptiveSectionContainer;
                     break;
@@ -4009,7 +4304,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PlayPassPageHeader playPassPageHeader = (PlayPassPageHeader) input.readMessageLite(PlayPassPageHeader.parser());
                     PlayPassPageHeader playPassPageHeader2 = this.playPassPageHeader;
                     if (playPassPageHeader2 != null) {
-                        playPassPageHeader = playPassPageHeader2.toBuilder().mergeFrom((PlayPassPageHeader.Builder) playPassPageHeader).build();
+                        playPassPageHeader = playPassPageHeader2;
                     }
                     this.playPassPageHeader = playPassPageHeader;
                     break;
@@ -4017,7 +4312,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PlayPassSubscriptionSectionContainer playPassSubscriptionSectionContainer = (PlayPassSubscriptionSectionContainer) input.readMessageLite(PlayPassSubscriptionSectionContainer.parser());
                     PlayPassSubscriptionSectionContainer playPassSubscriptionSectionContainer2 = this.playPassSubscriptionSectionContainer;
                     if (playPassSubscriptionSectionContainer2 != null) {
-                        playPassSubscriptionSectionContainer = playPassSubscriptionSectionContainer2.toBuilder().mergeFrom((PlayPassSubscriptionSectionContainer.Builder) playPassSubscriptionSectionContainer).build();
+                        playPassSubscriptionSectionContainer = playPassSubscriptionSectionContainer2;
                     }
                     this.playPassSubscriptionSectionContainer = playPassSubscriptionSectionContainer;
                     break;
@@ -4025,7 +4320,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     WalletWellbeingContainer walletWellbeingContainer = (WalletWellbeingContainer) input.readMessageLite(WalletWellbeingContainer.parser());
                     WalletWellbeingContainer walletWellbeingContainer2 = this.walletWellbeingContainer;
                     if (walletWellbeingContainer2 != null) {
-                        walletWellbeingContainer = walletWellbeingContainer2.toBuilder().mergeFrom((WalletWellbeingContainer.Builder) walletWellbeingContainer).build();
+                        walletWellbeingContainer = walletWellbeingContainer2;
                     }
                     this.walletWellbeingContainer = walletWellbeingContainer;
                     break;
@@ -4033,7 +4328,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     WalletWellbeingSpendDashboardGraphContainer walletWellbeingSpendDashboardGraphContainer = (WalletWellbeingSpendDashboardGraphContainer) input.readMessageLite(WalletWellbeingSpendDashboardGraphContainer.parser());
                     WalletWellbeingSpendDashboardGraphContainer walletWellbeingSpendDashboardGraphContainer2 = this.walletWellbeingSpendDashboardGraphContainer;
                     if (walletWellbeingSpendDashboardGraphContainer2 != null) {
-                        walletWellbeingSpendDashboardGraphContainer = walletWellbeingSpendDashboardGraphContainer2.toBuilder().mergeFrom((WalletWellbeingSpendDashboardGraphContainer.Builder) walletWellbeingSpendDashboardGraphContainer).build();
+                        walletWellbeingSpendDashboardGraphContainer = walletWellbeingSpendDashboardGraphContainer2;
                     }
                     this.walletWellbeingSpendDashboardGraphContainer = walletWellbeingSpendDashboardGraphContainer;
                     break;
@@ -4041,7 +4336,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     WalletWellbeingSpendDashboardActionsContainer walletWellbeingSpendDashboardActionsContainer = (WalletWellbeingSpendDashboardActionsContainer) input.readMessageLite(WalletWellbeingSpendDashboardActionsContainer.parser());
                     WalletWellbeingSpendDashboardActionsContainer walletWellbeingSpendDashboardActionsContainer2 = this.walletWellbeingSpendDashboardActionsContainer;
                     if (walletWellbeingSpendDashboardActionsContainer2 != null) {
-                        walletWellbeingSpendDashboardActionsContainer = walletWellbeingSpendDashboardActionsContainer2.toBuilder().mergeFrom((WalletWellbeingSpendDashboardActionsContainer.Builder) walletWellbeingSpendDashboardActionsContainer).build();
+                        walletWellbeingSpendDashboardActionsContainer = walletWellbeingSpendDashboardActionsContainer2;
                     }
                     this.walletWellbeingSpendDashboardActionsContainer = walletWellbeingSpendDashboardActionsContainer;
                     break;
@@ -4049,7 +4344,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LoyaltySignupPreregistrationContainer loyaltySignupPreregistrationContainer = (LoyaltySignupPreregistrationContainer) input.readMessageLite(LoyaltySignupPreregistrationContainer.parser());
                     LoyaltySignupPreregistrationContainer loyaltySignupPreregistrationContainer2 = this.loyaltySignupPreRegisterContainer;
                     if (loyaltySignupPreregistrationContainer2 != null) {
-                        loyaltySignupPreregistrationContainer = loyaltySignupPreregistrationContainer2.toBuilder().mergeFrom((LoyaltySignupPreregistrationContainer.Builder) loyaltySignupPreregistrationContainer).build();
+                        loyaltySignupPreregistrationContainer = loyaltySignupPreregistrationContainer2;
                     }
                     this.loyaltySignupPreRegisterContainer = loyaltySignupPreregistrationContainer;
                     break;
@@ -4057,7 +4352,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RatingsAndReviewsClusterContainer ratingsAndReviewsClusterContainer = (RatingsAndReviewsClusterContainer) input.readMessageLite(RatingsAndReviewsClusterContainer.parser());
                     RatingsAndReviewsClusterContainer ratingsAndReviewsClusterContainer2 = this.ratingsAndReviewsClusterContainer;
                     if (ratingsAndReviewsClusterContainer2 != null) {
-                        ratingsAndReviewsClusterContainer = ratingsAndReviewsClusterContainer2.toBuilder().mergeFrom((RatingsAndReviewsClusterContainer.Builder) ratingsAndReviewsClusterContainer).build();
+                        ratingsAndReviewsClusterContainer = ratingsAndReviewsClusterContainer2;
                     }
                     this.ratingsAndReviewsClusterContainer = ratingsAndReviewsClusterContainer;
                     break;
@@ -4065,7 +4360,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     ImmersiveBannerClusterContainer immersiveBannerClusterContainer = (ImmersiveBannerClusterContainer) input.readMessageLite(ImmersiveBannerClusterContainer.parser());
                     ImmersiveBannerClusterContainer immersiveBannerClusterContainer2 = this.immersiveBannerClusterContainer;
                     if (immersiveBannerClusterContainer2 != null) {
-                        immersiveBannerClusterContainer = immersiveBannerClusterContainer2.toBuilder().mergeFrom((ImmersiveBannerClusterContainer.Builder) immersiveBannerClusterContainer).build();
+                        immersiveBannerClusterContainer = immersiveBannerClusterContainer2;
                     }
                     this.immersiveBannerClusterContainer = immersiveBannerClusterContainer;
                     break;
@@ -4073,7 +4368,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PlayPassSpecialClusterContainer playPassSpecialClusterContainer = (PlayPassSpecialClusterContainer) input.readMessageLite(PlayPassSpecialClusterContainer.parser());
                     PlayPassSpecialClusterContainer playPassSpecialClusterContainer2 = this.playPassSpecialClusterContainer;
                     if (playPassSpecialClusterContainer2 != null) {
-                        playPassSpecialClusterContainer = playPassSpecialClusterContainer2.toBuilder().mergeFrom((PlayPassSpecialClusterContainer.Builder) playPassSpecialClusterContainer).build();
+                        playPassSpecialClusterContainer = playPassSpecialClusterContainer2;
                     }
                     this.playPassSpecialClusterContainer = playPassSpecialClusterContainer;
                     break;
@@ -4081,7 +4376,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     RichCollectionContainer richCollectionContainer = (RichCollectionContainer) input.readMessageLite(RichCollectionContainer.parser());
                     RichCollectionContainer richCollectionContainer2 = this.richCollectionContainer;
                     if (richCollectionContainer2 != null) {
-                        richCollectionContainer = richCollectionContainer2.toBuilder().mergeFrom((RichCollectionContainer.Builder) richCollectionContainer).build();
+                        richCollectionContainer = richCollectionContainer2;
                     }
                     this.richCollectionContainer = richCollectionContainer;
                     break;
@@ -4089,7 +4384,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     UnreviewedItemContainer unreviewedItemContainer = (UnreviewedItemContainer) input.readMessageLite(UnreviewedItemContainer.parser());
                     UnreviewedItemContainer unreviewedItemContainer2 = this.unreviewedItemContainer;
                     if (unreviewedItemContainer2 != null) {
-                        unreviewedItemContainer = unreviewedItemContainer2.toBuilder().mergeFrom((UnreviewedItemContainer.Builder) unreviewedItemContainer).build();
+                        unreviewedItemContainer = unreviewedItemContainer2;
                     }
                     this.unreviewedItemContainer = unreviewedItemContainer;
                     break;
@@ -4097,7 +4392,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     PostedReviewItemContainer postedReviewItemContainer = (PostedReviewItemContainer) input.readMessageLite(PostedReviewItemContainer.parser());
                     PostedReviewItemContainer postedReviewItemContainer2 = this.postedReviewItemContainer;
                     if (postedReviewItemContainer2 != null) {
-                        postedReviewItemContainer = postedReviewItemContainer2.toBuilder().mergeFrom((PostedReviewItemContainer.Builder) postedReviewItemContainer).build();
+                        postedReviewItemContainer = postedReviewItemContainer2;
                     }
                     this.postedReviewItemContainer = postedReviewItemContainer;
                     break;
@@ -4105,7 +4400,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     AndroidTvImmersiveVideoRowContainer androidTvImmersiveVideoRowContainer = (AndroidTvImmersiveVideoRowContainer) input.readMessageLite(AndroidTvImmersiveVideoRowContainer.parser());
                     AndroidTvImmersiveVideoRowContainer androidTvImmersiveVideoRowContainer2 = this.androidTvImmersiveVideoRowContainer;
                     if (androidTvImmersiveVideoRowContainer2 != null) {
-                        androidTvImmersiveVideoRowContainer = androidTvImmersiveVideoRowContainer2.toBuilder().mergeFrom((AndroidTvImmersiveVideoRowContainer.Builder) androidTvImmersiveVideoRowContainer).build();
+                        androidTvImmersiveVideoRowContainer = androidTvImmersiveVideoRowContainer2;
                     }
                     this.androidTvImmersiveVideoRowContainer = androidTvImmersiveVideoRowContainer;
                     break;
@@ -4113,7 +4408,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     ModuloGridClusterContainer moduloGridClusterContainer = (ModuloGridClusterContainer) input.readMessageLite(ModuloGridClusterContainer.parser());
                     ModuloGridClusterContainer moduloGridClusterContainer2 = this.moduloGridClusterContainer;
                     if (moduloGridClusterContainer2 != null) {
-                        moduloGridClusterContainer = moduloGridClusterContainer2.toBuilder().mergeFrom((ModuloGridClusterContainer.Builder) moduloGridClusterContainer).build();
+                        moduloGridClusterContainer = moduloGridClusterContainer2;
                     }
                     this.moduloGridClusterContainer = moduloGridClusterContainer;
                     break;
@@ -4121,7 +4416,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     ModuloHorizontalClusterContainer moduloHorizontalClusterContainer = (ModuloHorizontalClusterContainer) input.readMessageLite(ModuloHorizontalClusterContainer.parser());
                     ModuloHorizontalClusterContainer moduloHorizontalClusterContainer2 = this.moduloHorizontalClusterContainer;
                     if (moduloHorizontalClusterContainer2 != null) {
-                        moduloHorizontalClusterContainer = moduloHorizontalClusterContainer2.toBuilder().mergeFrom((ModuloHorizontalClusterContainer.Builder) moduloHorizontalClusterContainer).build();
+                        moduloHorizontalClusterContainer = moduloHorizontalClusterContainer2;
                     }
                     this.moduloHorizontalClusterContainer = moduloHorizontalClusterContainer;
                     break;
@@ -4129,7 +4424,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     WideMediaCardContainer wideMediaCardContainer = (WideMediaCardContainer) input.readMessageLite(WideMediaCardContainer.parser());
                     WideMediaCardContainer wideMediaCardContainer2 = this.mediaCardContainer;
                     if (wideMediaCardContainer2 != null) {
-                        wideMediaCardContainer = wideMediaCardContainer2.toBuilder().mergeFrom((WideMediaCardContainer.Builder) wideMediaCardContainer).build();
+                        wideMediaCardContainer = wideMediaCardContainer2;
                     }
                     this.mediaCardContainer = wideMediaCardContainer;
                     break;
@@ -4137,7 +4432,7 @@ public final class Template extends ExtendableMessageNano<Template> {
                     LargeMoviesCardClusterContainer largeMoviesCardClusterContainer = (LargeMoviesCardClusterContainer) input.readMessageLite(LargeMoviesCardClusterContainer.parser());
                     LargeMoviesCardClusterContainer largeMoviesCardClusterContainer2 = this.largeMoviesCardClusterContainer;
                     if (largeMoviesCardClusterContainer2 != null) {
-                        largeMoviesCardClusterContainer = largeMoviesCardClusterContainer2.toBuilder().mergeFrom((LargeMoviesCardClusterContainer.Builder) largeMoviesCardClusterContainer).build();
+                        largeMoviesCardClusterContainer = largeMoviesCardClusterContainer2;
                     }
                     this.largeMoviesCardClusterContainer = largeMoviesCardClusterContainer;
                     break;

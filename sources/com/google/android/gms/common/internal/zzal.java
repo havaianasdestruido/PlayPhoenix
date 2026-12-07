@@ -26,4 +26,5 @@ public class zzal<T extends IInterface> extends zzl<T> {
     protected T zzh(IBinder iBinder) {
         return this.zzaSL.zzh(iBinder);
     }
+    public void zza(zzgx zzgxVar) {  }
 }

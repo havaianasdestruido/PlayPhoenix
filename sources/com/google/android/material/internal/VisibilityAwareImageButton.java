@@ -5,6 +5,9 @@ import android.widget.ImageButton;
 /* loaded from: classes.dex */
 public class VisibilityAwareImageButton extends ImageButton {
     private int userSetVisibility;
+        public VisibilityAwareImageButton(android.content.Context context) {
+            super(context);
+        }
 
     @Override // android.widget.ImageView, android.view.View
     public void setVisibility(int visibility) {

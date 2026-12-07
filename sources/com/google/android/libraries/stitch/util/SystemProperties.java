@@ -19,40 +19,34 @@ public final class SystemProperties {
             cls = Class.forName("android.os.SystemProperties");
             method = cls.getMethod("get", String.class, String.class);
         } catch (Exception e) {
-            e = e;
             method = null;
             method2 = null;
         } catch (Throwable th) {
-            th = th;
             method = null;
             method2 = null;
         }
         try {
             method2 = cls.getMethod("getInt", String.class, Integer.TYPE);
         } catch (Exception e2) {
-            e = e2;
             method2 = null;
         } catch (Throwable th2) {
-            th = th2;
             method2 = null;
             sGetStringMethod = method;
             sGetIntMethod = method2;
             sGetLongMethod = null;
-            throw th;
+            throw th2;
         }
         try {
             try {
                 method3 = cls.getMethod("getLong", String.class, Long.TYPE);
             } catch (Throwable th3) {
-                th = th3;
                 sGetStringMethod = method;
                 sGetIntMethod = method2;
                 sGetLongMethod = null;
-                throw th;
+                throw th3;
             }
         } catch (Exception e3) {
-            e = e3;
-            ThrowableExtension.printStackTrace(e);
+            ThrowableExtension.printStackTrace(e3);
             sGetStringMethod = method;
             sGetIntMethod = method2;
             sGetLongMethod = method3;

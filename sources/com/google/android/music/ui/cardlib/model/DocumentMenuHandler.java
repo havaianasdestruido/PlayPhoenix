@@ -1,5 +1,7 @@
 package com.google.android.music.ui.cardlib.model;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -85,7 +87,6 @@ import com.google.android.music.utils.PodcastUtils;
 import com.google.android.music.utils.async.AsyncRunner;
 import com.google.android.music.youtube.YouTubeUtils;
 import com.google.common.collect.Lists;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -1349,8 +1350,7 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
     public String getArtistNameForRadio() {
         ColumnIndexableCursor columnIndexableCursor;
         ColumnIndexableCursor columnIndexableCursor2 = null;
-        r0 = null;
-        r0 = null;
+        Object r0 = null;
         String string = null;
         try {
             if (this.mDoc.getRadioSeedType() == 3) {
@@ -1377,8 +1377,7 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
             }
             IOUtils.safeClose(columnIndexableCursor);
             return string;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

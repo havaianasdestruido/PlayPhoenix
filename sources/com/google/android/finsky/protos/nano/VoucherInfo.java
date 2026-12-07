@@ -11,8 +11,21 @@ import java.io.IOException;
 /* loaded from: classes.dex */
 public final class VoucherInfo extends ExtendableMessageNano<VoucherInfo> {
     private static volatile VoucherInfo[] _emptyArray;
-    public DocV2 doc;
-    public Common.Offer[] offer;
+
+    public com.google.android.finsky.protos.nano.DocV2 doc;
+
+    public com.google.android.finsky.protos.nano.Common.Offer[] offer;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int cachedSize;
+
+
+
+
+
+
 
     public static VoucherInfo[] emptyArray() {
         if (_emptyArray == null) {
@@ -22,7 +35,6 @@ public final class VoucherInfo extends ExtendableMessageNano<VoucherInfo> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public VoucherInfo() {

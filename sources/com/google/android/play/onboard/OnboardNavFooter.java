@@ -5,7 +5,7 @@ import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.widget.PageIndicator;
 
 /* loaded from: classes2.dex */

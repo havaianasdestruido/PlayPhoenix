@@ -14,7 +14,7 @@ import android.support.v4.view.ViewPropertyAnimatorListener;
 import android.support.v4.view.ViewPropertyAnimatorListenerAdapter;
 import android.support.v4.view.ViewPropertyAnimatorUpdateListener;
 import android.support.v7.app.ActionBar;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.ActionBarPolicy;
 import android.support.v7.view.ActionMode;
 import android.support.v7.view.SupportMenuInflater;
@@ -445,7 +445,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
     public void doShow(boolean z) {
         View view;
         View view2;
-        int[] iArr;
+        int[] iArr = null;
         ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet = this.mCurrentShowAnim;
         if (viewPropertyAnimatorCompatSet != null) {
             viewPropertyAnimatorCompatSet.cancel();
@@ -488,7 +488,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
 
     public void doHide(boolean z) {
         View view;
-        int[] iArr;
+        int[] iArr = null;
         ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet = this.mCurrentShowAnim;
         if (viewPropertyAnimatorCompatSet != null) {
             viewPropertyAnimatorCompatSet.cancel();
@@ -747,7 +747,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         private Drawable mIcon;
         private int mPosition;
         private CharSequence mText;
-        final /* synthetic */ WindowDecorActionBar this$0;
+        /* synthetic */ WindowDecorActionBar this$0 = null;
 
         public ActionBar.TabListener getCallback() {
             return this.mCallback;

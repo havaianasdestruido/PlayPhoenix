@@ -1,4 +1,5 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
@@ -6,23 +7,51 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.wireless.android.finsky.dfe.video.proto2api.WatchAction;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class WatchAction extends ExtendableMessageNano<WatchAction> {
     private static volatile WatchAction[] _emptyArray;
-    private String appId_;
-    private long availabilityEndDateSecond_;
-    private int bitField0_;
-    private String contentAvailabilityMessage_;
-    private String distributorTitle_;
-    public Common.Image icon;
-    public Link link;
-    public Common.Image logo;
-    private String offerMessage_;
-    private Integer restriction_;
-    private String uri_;
+
+    public java.lang.String appId_;
+
+    public java.lang.String contentAvailabilityMessage_;
+
+    public java.lang.String distributorTitle_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image icon;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image logo;
+
+    public java.lang.String offerMessage_;
+
+    public java.lang.Integer restriction_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public java.lang.String uri_;
+
+
+
+    public long availabilityEndDateSecond_;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static WatchAction[] emptyArray() {
         if (_emptyArray == null) {
@@ -32,7 +61,6 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public WatchAction() {
@@ -249,7 +277,7 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.icon;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2;
                     }
                     this.icon = image;
                     break;
@@ -257,7 +285,7 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
                     Common.Image image3 = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image4 = this.logo;
                     if (image4 != null) {
-                        image3 = image4.toBuilder().mergeFrom((Common.Image.Builder) image3).build();
+                        image3 = image4;
                     }
                     this.logo = image3;
                     break;

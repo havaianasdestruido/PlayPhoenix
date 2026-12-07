@@ -6,7 +6,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.dfe.billing.RefreshReason;
 
 /* loaded from: classes2.dex */
-public final class DialogRefreshBlockedAction extends GeneratedMessageLite<DialogRefreshBlockedAction, Builder> implements DialogRefreshBlockedActionOrBuilder {
+public final class DialogRefreshBlockedAction extends GeneratedMessageLite<DialogRefreshBlockedAction, DialogRefreshBlockedAction.Builder> implements DialogRefreshBlockedActionOrBuilder {
     private static final DialogRefreshBlockedAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogRefreshBlockedAction> PARSER;
     private static final Internal.ListAdapter.Converter<Integer, RefreshReason.Id> refreshReason_converter_ = new Internal.ListAdapter.Converter<Integer, RefreshReason.Id>() { // from class: com.google.wireless.android.finsky.dfe.billing.DialogRefreshBlockedAction.1
@@ -31,7 +31,7 @@ public final class DialogRefreshBlockedAction extends GeneratedMessageLite<Dialo
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogRefreshBlockedAction, Builder> implements DialogRefreshBlockedActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogRefreshBlockedAction, DialogRefreshBlockedAction.Builder> implements DialogRefreshBlockedActionOrBuilder {
         private Builder() {
             super(DialogRefreshBlockedAction.DEFAULT_INSTANCE);
         }

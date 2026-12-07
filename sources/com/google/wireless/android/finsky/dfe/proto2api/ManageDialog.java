@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ManageDialog extends GeneratedMessageLite<ManageDialog, Builder> implements ManageDialogOrBuilder {
+public final class ManageDialog extends GeneratedMessageLite<ManageDialog, ManageDialog.Builder> implements ManageDialogOrBuilder {
     private static final ManageDialog DEFAULT_INSTANCE;
     private static volatile Parser<ManageDialog> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class ManageDialog extends GeneratedMessageLite<ManageDialog, Build
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ManageDialog, Builder> implements ManageDialogOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ManageDialog, ManageDialog.Builder> implements ManageDialogOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

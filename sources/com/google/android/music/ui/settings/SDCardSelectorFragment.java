@@ -115,7 +115,11 @@ public class SDCardSelectorFragment extends DialogFragment implements AdapterVie
         this.mLocationManager = CacheLocationManager.getInstance(getActivity());
         init();
         this.mUnitStrings = IOUtils.getSizeUnitStrings(getActivity());
-        UUID selectedStorageVolumeId = UIStateManager.getInstance(getActivity()).getPrefs().getSelectedStorageVolumeId();
+        UUID selectedStorageVolumeId = null;
+        try {
+            selectedStorageVolumeId = UIStateManager.getInstance(getActivity()).getPrefs().getSelectedStorageVolumeId();
+        } catch (Throwable e2) {
+        }
         CacheLocation knownLocationByID = this.mLocationManager.getKnownLocationByID(selectedStorageVolumeId);
         this.mCurrentLocation = knownLocationByID;
         this.mShowMissingCard = (selectedStorageVolumeId == null || knownLocationByID != null) ? false : false;
@@ -138,7 +142,11 @@ public class SDCardSelectorFragment extends DialogFragment implements AdapterVie
         builder.setTitle(R.string.sdcard_dialog_title);
         builder.setView(inflate);
         if (LOGV) {
-            String valueOf = String.valueOf(prefs.getSelectedStorageVolumeId());
+            String valueOf = null;
+            try {
+                valueOf = String.valueOf(prefs.getSelectedStorageVolumeId());
+            } catch (Throwable e2) {
+            }
             StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 38);
             sb.append("current secondary external storage is ");
             sb.append(valueOf);
@@ -335,7 +343,16 @@ public class SDCardSelectorFragment extends DialogFragment implements AdapterVie
             prefs.clearSelectedStorageVolume();
             dismiss();
         } else if (CacheUtils.setupSecondaryStorageLocation(cacheLocation)) {
-            cacheLocation.createVolumeIdIfMissing();
+            try {
+                try {
+            } catch (Exception e2) {
+            }
+                try {
+                    cacheLocation.createVolumeIdIfMissing();
+                } catch (Throwable e2) {
+                }
+            } catch (Exception e2) {
+            }
             prefs.setSelectedStorageVolume(cacheLocation, storageMetadata, volumeInformation);
             dismiss();
         } else {

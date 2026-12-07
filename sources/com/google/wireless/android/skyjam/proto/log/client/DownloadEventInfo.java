@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DownloadEventInfo extends GeneratedMessageLite<DownloadEventInfo, Builder> implements DownloadEventInfoOrBuilder {
+public final class DownloadEventInfo extends GeneratedMessageLite<DownloadEventInfo, DownloadEventInfo.Builder> implements DownloadEventInfoOrBuilder {
     private static final DownloadEventInfo DEFAULT_INSTANCE;
     private static volatile Parser<DownloadEventInfo> PARSER;
 
@@ -12,7 +12,7 @@ public final class DownloadEventInfo extends GeneratedMessageLite<DownloadEventI
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DownloadEventInfo, Builder> implements DownloadEventInfoOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DownloadEventInfo, DownloadEventInfo.Builder> implements DownloadEventInfoOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

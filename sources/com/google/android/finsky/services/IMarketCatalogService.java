@@ -14,6 +14,9 @@ public interface IMarketCatalogService extends IInterface {
 
     /* loaded from: classes.dex */
     public static abstract class Stub extends BaseStub implements IMarketCatalogService {
+        public Stub(android.content.Context context) {
+    super(null);
+}
         public static IMarketCatalogService asInterface(IBinder obj) {
             if (obj == null) {
                 return null;

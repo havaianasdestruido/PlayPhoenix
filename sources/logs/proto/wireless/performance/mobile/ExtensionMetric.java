@@ -12,7 +12,7 @@ public final class ExtensionMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MetricExtension extends GeneratedMessageLite<MetricExtension, Builder> implements MetricExtensionOrBuilder {
+    public static final class MetricExtension extends GeneratedMessageLite<MetricExtension, MetricExtension.Builder> implements MetricExtensionOrBuilder {
         private static final MetricExtension DEFAULT_INSTANCE;
         private static volatile Parser<MetricExtension> PARSER;
 
@@ -20,7 +20,7 @@ public final class ExtensionMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<MetricExtension, Builder> implements MetricExtensionOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<MetricExtension, MetricExtension.Builder> implements MetricExtensionOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

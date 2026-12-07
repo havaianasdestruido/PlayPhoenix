@@ -28,4 +28,5 @@ public class zzsm extends com.google.android.gms.common.internal.zzl<zzsp> {
     protected String zzeK() {
         return "com.google.android.gms.auth.api.accountactivationstate.internal.IAccountActivationStateService";
     }
+    public void zza(zzgx zzgxVar) {  }
 }

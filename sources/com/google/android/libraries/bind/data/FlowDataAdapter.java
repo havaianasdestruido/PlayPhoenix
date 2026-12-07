@@ -3,7 +3,7 @@ package com.google.android.libraries.bind.data;
 import android.support.v7.widget.BindViewHolder;
 import android.view.View;
 import android.view.ViewGroup;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.data.Data;
 import com.google.android.libraries.flowlayoutmanager.FlowLayoutManager;
 
@@ -13,7 +13,7 @@ public class FlowDataAdapter extends RecyclerViewAdapter {
     public static final int[] DEFAULT_EQUALITY_FIELDS = {BindAdapter.DK_VIEW_RES_ID.key, DK_VIEW_LAYOUT_TRANSFORM.key};
 
     @Override // com.google.android.libraries.bind.data.RecyclerViewAdapter
-    protected void bindView(BindViewHolder viewHolder, Data data, int position) {
+    public void bindView(BindViewHolder viewHolder, Data data, int position) {
         super.bindView(viewHolder, data, position);
         transformLayout(viewHolder.itemView, data, position);
     }

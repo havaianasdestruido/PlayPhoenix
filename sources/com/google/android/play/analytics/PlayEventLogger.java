@@ -34,9 +34,8 @@ import com.google.devtools.build.android.desugar.runtime.ThrowableExtension;
 import com.google.protobuf.ExtensionRegistryLite;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.nano.MessageNano;
-import com.google.wireless.android.play.logging.proto.Metalog;
+import com.google.android.play.analytics.nano.Metalog;
 import com.google.wireless.android.play.logging.proto.OrientationTypeProto;
-import com.google.wireless.android.play.logging.proto.PlayLoggingClient;
 import com.google.wireless.android.play.playlog.proto.ClientAnalytics;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -298,13 +297,13 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             j = new BigInteger(str5, 16).longValue();
         } catch (ArithmeticException e) {
             PlayCommonLog.e("Invalid device id: %s", str5);
-            this.mMetalogHelper.addException(Metalog.PlayMetalog.Exception.INVALID_DEVICE_ID);
+            this.mMetalogHelper.addException(com.google.android.play.analytics.nano.Metalog.PlayMetalog.Exception.forNumber(Metalog.PlayMetalog.Exception.INVALID_DEVICE_ID.getNumber()));
         } catch (NullPointerException e2) {
             PlayCommonLog.e("Null device id or failure to read device id", new Object[0]);
-            this.mMetalogHelper.addException(Metalog.PlayMetalog.Exception.NULL_DEVICE_ID);
+            this.mMetalogHelper.addException(com.google.android.play.analytics.nano.Metalog.PlayMetalog.Exception.forNumber(Metalog.PlayMetalog.Exception.NULL_DEVICE_ID.getNumber()));
         } catch (NumberFormatException e3) {
             PlayCommonLog.e("Invalid device id: %s", str5);
-            this.mMetalogHelper.addException(Metalog.PlayMetalog.Exception.INVALID_DEVICE_ID);
+            this.mMetalogHelper.addException(com.google.android.play.analytics.nano.Metalog.PlayMetalog.Exception.forNumber(Metalog.PlayMetalog.Exception.INVALID_DEVICE_ID.getNumber()));
         }
         this.mDeviceId = j;
         this.mAppVersion = appVersion;
@@ -482,7 +481,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     public void dispatchMessage(Message msg) {
         int i = msg.what;
         if (i == 1) {
-            this.mMetalogHelper.addFlushReason(Metalog.LogsUploadAttempt.FlushReason.APP_START);
+            this.mMetalogHelper.addFlushReason(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.FlushReason.forNumber(Metalog.LogsUploadAttempt.FlushReason.APP_START.getNumber()));
             maybeQueueImmediateUpload();
             queueUpload(getDelaysBetweenUploadsMs());
         } else if (i == 2) {
@@ -490,7 +489,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         } else if (i != 3) {
             if (i == 4) {
                 if (this.mPlayRollingFileStream.flushCurrentFile()) {
-                    this.mMetalogHelper.addFlushReason(Metalog.LogsUploadAttempt.FlushReason.FLUSH_CALL);
+                    this.mMetalogHelper.addFlushReason(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.FlushReason.forNumber(Metalog.LogsUploadAttempt.FlushReason.FLUSH_CALL.getNumber()));
                 }
                 boolean uploadEventsImpl = uploadEventsImpl();
                 while (uploadEventsImpl) {
@@ -508,11 +507,11 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             this.mHandler.removeMessages(3);
             boolean flushCurrentFile = (this.mShouldFlushOnNextUpload || this.mAlwaysFlushBeforeUpload) ? this.mPlayRollingFileStream.flushCurrentFile() : false;
             if (this.mShouldFlushOnNextUpload && flushCurrentFile) {
-                this.mMetalogHelper.addFlushReason(Metalog.LogsUploadAttempt.FlushReason.FLUSH_ON_NEXT_UPLOAD);
+                this.mMetalogHelper.addFlushReason(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.FlushReason.forNumber(Metalog.LogsUploadAttempt.FlushReason.FLUSH_ON_NEXT_UPLOAD.getNumber()));
                 this.mShouldFlushOnNextUpload = false;
             }
             if (this.mAlwaysFlushBeforeUpload && flushCurrentFile) {
-                this.mMetalogHelper.addFlushReason(Metalog.LogsUploadAttempt.FlushReason.ALWAYS_FLUSH_BEFORE_UPLOAD);
+                this.mMetalogHelper.addFlushReason(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.FlushReason.forNumber(Metalog.LogsUploadAttempt.FlushReason.ALWAYS_FLUSH_BEFORE_UPLOAD.getNumber()));
             }
             if (uploadEventsImpl()) {
                 maybeQueueImmediateUpload();
@@ -526,7 +525,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         try {
             try {
                 if (this.mPlayRollingFileStream.write(playLogEvent)) {
-                    this.mMetalogHelper.addFlushReason(Metalog.LogsUploadAttempt.FlushReason.BUFFER_FULL);
+                    this.mMetalogHelper.addFlushReason(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.FlushReason.forNumber(Metalog.LogsUploadAttempt.FlushReason.BUFFER_FULL.getNumber()));
                     maybeQueueImmediateUpload();
                 }
                 this.mMetalogHelper.incrementLogEventsAddedCountByOne();
@@ -535,7 +534,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
                 }
             } catch (IOException e) {
                 PlayCommonLog.e("Could not write an event into file", new Object[0]);
-                this.mMetalogHelper.addException(Metalog.PlayMetalog.Exception.FAILED_WRITE_LOGS_TO_LOCAL_FILE);
+                this.mMetalogHelper.addException(com.google.android.play.analytics.nano.Metalog.PlayMetalog.Exception.forNumber(Metalog.PlayMetalog.Exception.FAILED_WRITE_LOGS_TO_LOCAL_FILE.getNumber()));
                 if (this.mDisableEventProtoRecycling) {
                     return;
                 }
@@ -560,6 +559,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
 
     @Override // com.google.android.play.analytics.PlayRollingFileStream.WriteCallbacks
     public void onWrite(PlayLoggingClient.PlayLogEvent event, OutputStream out) throws IOException {
+        Object EMPTY_EXPERIMENTS = null;
         if (event.exp == this.mLastSentExperiments) {
             event.exp = null;
         } else {
@@ -574,7 +574,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             out.write(byteArray);
         } catch (Exception e) {
             if (this.mCatchAndIgnoreLoggingSerializationException) {
-                this.mMetalogHelper.addException(Metalog.PlayMetalog.Exception.FAILED_SERIALIZE_LOG);
+                this.mMetalogHelper.addException(com.google.android.play.analytics.nano.Metalog.PlayMetalog.Exception.forNumber(Metalog.PlayMetalog.Exception.FAILED_SERIALIZE_LOG.getNumber()));
                 LogUploadListener logUploadListener = this.mLogUploadListener;
                 if (logUploadListener != null) {
                     logUploadListener.onExceptionCaughtAndIgnored(e);
@@ -595,6 +595,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     }
 
     private boolean uploadEventsImpl() {
+        boolean r1 = false;
         int i = (int) this.mPlayRollingFileStream.totalUnreadFileLength();
         int unreadFileCount = this.mPlayRollingFileStream.unreadFileCount();
         int tempBufferSize = (int) this.mPlayRollingFileStream.tempBufferSize();
@@ -630,7 +631,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             return uploadLog;
         } catch (IOException e) {
             PlayCommonLog.e("Failed to read logs", new Object[0]);
-            this.mMetalogHelper.addException(Metalog.PlayMetalog.Exception.FAILED_READ_LOGS_FROM_LOCAL_FILE);
+            this.mMetalogHelper.addException(com.google.android.play.analytics.nano.Metalog.PlayMetalog.Exception.forNumber(Metalog.PlayMetalog.Exception.FAILED_READ_LOGS_FROM_LOCAL_FILE.getNumber()));
             this.mPlayRollingFileStream.markAllFilesAsUnread();
             return false;
         }
@@ -657,7 +658,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         if (arrayList.isEmpty()) {
             return null;
         }
-        byte[][] bArr = new byte[arrayList.size()];
+        byte[][] bArr = new byte[arrayList.size()][];
         arrayList.toArray(bArr);
         return bArr;
     }
@@ -712,14 +713,14 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
                 return handleResponse(makeConnection, authToken, sendRequest(makeConnection, logRequest));
             } catch (IOException e) {
                 PlayCommonLog.e("Failed to upload logs: %s", e.toString());
-                this.mMetalogHelper.addUploadException(Metalog.LogsUploadAttempt.Exception.FAILED_UPLOAD_LOGS_TO_ODYSSEY);
+                this.mMetalogHelper.addUploadException(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.Exception.forNumber(Metalog.LogsUploadAttempt.Exception.FAILED_UPLOAD_LOGS_TO_ODYSSEY.getNumber()));
                 return false;
             } finally {
                 makeConnection.disconnect();
             }
         } catch (IOException e2) {
             PlayCommonLog.e("Failed to connect to server: %s", e2.toString());
-            this.mMetalogHelper.addUploadException(Metalog.LogsUploadAttempt.Exception.FAILED_CONNECT_TO_ODYSSEY);
+            this.mMetalogHelper.addUploadException(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.Exception.forNumber(Metalog.LogsUploadAttempt.Exception.FAILED_CONNECT_TO_ODYSSEY.getNumber()));
             return false;
         }
     }
@@ -828,7 +829,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
                     } catch (NumberFormatException e) {
                         String valueOf = String.valueOf(headerField);
                         PlayCommonLog.e(valueOf.length() != 0 ? "Unknown retry value: %s".concat(valueOf) : new String("Unknown retry value: %s"), new Object[0]);
-                        this.mMetalogHelper.addUploadException(Metalog.LogsUploadAttempt.Exception.INVALID_RETRY_AFTER_FIELD);
+                        this.mMetalogHelper.addUploadException(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.Exception.forNumber(Metalog.LogsUploadAttempt.Exception.INVALID_RETRY_AFTER_FIELD.getNumber()));
                     }
                     z = !z2;
                 } else {
@@ -898,19 +899,19 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             return AccountManager.get(this.mContext).blockingGetAuthToken(account, this.mAuthTokenType, true);
         } catch (AuthenticatorException e) {
             PlayCommonLog.e("Failed to get auth token: %s", e.toString());
-            this.mMetalogHelper.addUploadException(Metalog.LogsUploadAttempt.Exception.FAILED_GET_AUTH_TOKEN_AUTHENTICATOR_EXCEPTION);
+            this.mMetalogHelper.addUploadException(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.Exception.forNumber(Metalog.LogsUploadAttempt.Exception.FAILED_GET_AUTH_TOKEN_AUTHENTICATOR_EXCEPTION.getNumber()));
             return null;
         } catch (OperationCanceledException e2) {
             PlayCommonLog.e("Failed to get auth token: %s", e2.toString());
-            this.mMetalogHelper.addUploadException(Metalog.LogsUploadAttempt.Exception.FAILED_GET_AUTH_TOKEN_OPERATION_CANCELLED_EXCEPTION);
+            this.mMetalogHelper.addUploadException(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.Exception.forNumber(Metalog.LogsUploadAttempt.Exception.FAILED_GET_AUTH_TOKEN_OPERATION_CANCELLED_EXCEPTION.getNumber()));
             return null;
         } catch (IOException e3) {
             PlayCommonLog.e("Failed to get auth token: %s", e3.toString());
-            this.mMetalogHelper.addUploadException(Metalog.LogsUploadAttempt.Exception.FAILED_GET_AUTH_TOKEN_IO_EXCEPTION);
+            this.mMetalogHelper.addUploadException(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.Exception.forNumber(Metalog.LogsUploadAttempt.Exception.FAILED_GET_AUTH_TOKEN_IO_EXCEPTION.getNumber()));
             return null;
         } catch (IllegalArgumentException e4) {
             PlayCommonLog.e("Failed to get auth token: %s", e4.toString());
-            this.mMetalogHelper.addUploadException(Metalog.LogsUploadAttempt.Exception.FAILED_GET_AUTH_TOKEN_ILLEGAL_ARGUMENT_EXCEPTION);
+            this.mMetalogHelper.addUploadException(com.google.android.play.analytics.nano.Metalog.LogsUploadAttempt.Exception.forNumber(Metalog.LogsUploadAttempt.Exception.FAILED_GET_AUTH_TOKEN_ILLEGAL_ARGUMENT_EXCEPTION.getNumber()));
             return null;
         }
     }
@@ -1033,6 +1034,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     }
 
     private PlayLoggingClient.ClientInfo getCachedSimpleClientInfo() {
+        Object sSimpleEventClientInfo = null;
         synchronized (cachedClientInfoLock) {
             if (sSimpleEventClientInfo == null) {
                 PlayLoggingClient.AndroidClientInfo.Builder newBuilder = PlayLoggingClient.AndroidClientInfo.newBuilder();

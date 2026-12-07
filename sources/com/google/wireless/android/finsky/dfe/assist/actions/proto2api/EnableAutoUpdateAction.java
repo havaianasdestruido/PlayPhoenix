@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class EnableAutoUpdateAction extends GeneratedMessageLite<EnableAutoUpdateAction, Builder> implements EnableAutoUpdateActionOrBuilder {
+public final class EnableAutoUpdateAction extends GeneratedMessageLite<EnableAutoUpdateAction, EnableAutoUpdateAction.Builder> implements EnableAutoUpdateActionOrBuilder {
     private static final EnableAutoUpdateAction DEFAULT_INSTANCE;
     private static volatile Parser<EnableAutoUpdateAction> PARSER;
 
@@ -12,7 +12,7 @@ public final class EnableAutoUpdateAction extends GeneratedMessageLite<EnableAut
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<EnableAutoUpdateAction, Builder> implements EnableAutoUpdateActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<EnableAutoUpdateAction, EnableAutoUpdateAction.Builder> implements EnableAutoUpdateActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

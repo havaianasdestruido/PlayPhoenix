@@ -13,7 +13,7 @@ import android.widget.CompoundButton;
 import android.widget.RelativeLayout;
 import android.widget.Switch;
 import android.widget.TextView;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.drawer.PlayDrawerLayout;
 
 /* loaded from: classes2.dex */
@@ -43,7 +43,7 @@ class PlayDrawerDownloadSwitchRow extends RelativeLayout implements View.OnClick
 
     public PlayDrawerDownloadSwitchRow(Context context, AttributeSet attrs) {
         super(context, attrs);
-        this.mSwitchTouchListener = new View.OnTouchListener(this) { // from class: com.google.android.play.drawer.PlayDrawerDownloadSwitchRow.1
+        this.mSwitchTouchListener = new View.OnTouchListener() { // from class: com.google.android.play.drawer.PlayDrawerDownloadSwitchRow.1
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View v, MotionEvent event) {
                 if (event.getActionMasked() == 0) {

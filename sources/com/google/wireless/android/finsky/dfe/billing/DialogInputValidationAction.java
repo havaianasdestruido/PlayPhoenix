@@ -7,7 +7,7 @@ import com.google.protobuf.Parser;
 import com.google.protobuf.WireFormat;
 
 /* loaded from: classes2.dex */
-public final class DialogInputValidationAction extends GeneratedMessageLite<DialogInputValidationAction, Builder> implements DialogInputValidationActionOrBuilder {
+public final class DialogInputValidationAction extends GeneratedMessageLite<DialogInputValidationAction, DialogInputValidationAction.Builder> implements DialogInputValidationActionOrBuilder {
     private static final DialogInputValidationAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogInputValidationAction> PARSER;
     private int bitField0_;
@@ -25,7 +25,7 @@ public final class DialogInputValidationAction extends GeneratedMessageLite<Dial
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogInputValidationAction, Builder> implements DialogInputValidationActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogInputValidationAction, DialogInputValidationAction.Builder> implements DialogInputValidationActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

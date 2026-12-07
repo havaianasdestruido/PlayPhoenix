@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DealsAndPromosContainer extends GeneratedMessageLite<DealsAndPromosContainer, Builder> implements DealsAndPromosContainerOrBuilder {
+public final class DealsAndPromosContainer extends GeneratedMessageLite<DealsAndPromosContainer, DealsAndPromosContainer.Builder> implements DealsAndPromosContainerOrBuilder {
     private static final DealsAndPromosContainer DEFAULT_INSTANCE;
     private static volatile Parser<DealsAndPromosContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class DealsAndPromosContainer extends GeneratedMessageLite<DealsAnd
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DealsAndPromosContainer, Builder> implements DealsAndPromosContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DealsAndPromosContainer, DealsAndPromosContainer.Builder> implements DealsAndPromosContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

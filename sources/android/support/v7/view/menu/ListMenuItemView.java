@@ -5,7 +5,7 @@ import android.content.res.TypedArray;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.menu.MenuView;
 import android.support.v7.widget.TintTypedArray;
 import android.util.AttributeSet;

@@ -9,9 +9,22 @@ import java.io.IOException;
 /* loaded from: classes.dex */
 public final class IapItem extends ExtendableMessageNano<IapItem> {
     private static volatile IapItem[] _emptyArray;
-    private int bitField0_;
-    private boolean enablePurchaseFromStore_;
-    public DocV2 iapDoc;
+
+    public com.google.android.finsky.protos.nano.DocV2 iapDoc;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+    public boolean enablePurchaseFromStore_;
+
+
+
+
+
 
     public static IapItem[] emptyArray() {
         if (_emptyArray == null) {
@@ -21,7 +34,6 @@ public final class IapItem extends ExtendableMessageNano<IapItem> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public IapItem() {

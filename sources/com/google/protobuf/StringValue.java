@@ -3,7 +3,7 @@ package com.google.protobuf;
 import com.google.protobuf.GeneratedMessageLite;
 
 /* loaded from: classes2.dex */
-public final class StringValue extends GeneratedMessageLite<StringValue, Builder> implements StringValueOrBuilder {
+public final class StringValue extends GeneratedMessageLite<StringValue, StringValue.Builder> implements StringValueOrBuilder {
     private static final StringValue DEFAULT_INSTANCE;
     private static volatile Parser<StringValue> PARSER;
     private String value_ = "";
@@ -20,7 +20,7 @@ public final class StringValue extends GeneratedMessageLite<StringValue, Builder
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<StringValue, Builder> implements StringValueOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<StringValue, StringValue.Builder> implements StringValueOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

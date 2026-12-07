@@ -23,13 +23,13 @@ class BorderDrawable extends Drawable {
     private int bottomOuterStrokeColor;
     private int currentBorderTintColor;
     private boolean invalidateShader;
-    private final Paint paint;
-    private final ShapeAppearancePathProvider pathProvider;
-    private final Rect rect;
-    private final RectF rectF;
+    private Paint paint = null;
+    private ShapeAppearancePathProvider pathProvider = null;
+    private Rect rect = null;
+    private RectF rectF = null;
     private ShapeAppearanceModel shapeAppearanceModel;
-    private final Path shapePath;
-    private final BorderState state;
+    private Path shapePath = null;
+    private BorderState state = null;
     private int topInnerStrokeColor;
     private int topOuterStrokeColor;
 
@@ -144,7 +144,7 @@ class BorderDrawable extends Drawable {
 
     /* loaded from: classes.dex */
     private class BorderState extends Drawable.ConstantState {
-        final /* synthetic */ BorderDrawable this$0;
+        /* synthetic */ BorderDrawable this$0 = null;
 
         @Override // android.graphics.drawable.Drawable.ConstantState
         public Drawable newDrawable() {

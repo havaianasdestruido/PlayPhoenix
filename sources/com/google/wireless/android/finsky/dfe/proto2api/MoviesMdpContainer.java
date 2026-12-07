@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MoviesMdpContainer extends GeneratedMessageLite<MoviesMdpContainer, Builder> implements MoviesMdpContainerOrBuilder {
+public final class MoviesMdpContainer extends GeneratedMessageLite<MoviesMdpContainer, MoviesMdpContainer.Builder> implements MoviesMdpContainerOrBuilder {
     private static final MoviesMdpContainer DEFAULT_INSTANCE;
     private static volatile Parser<MoviesMdpContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class MoviesMdpContainer extends GeneratedMessageLite<MoviesMdpCont
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MoviesMdpContainer, Builder> implements MoviesMdpContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MoviesMdpContainer, MoviesMdpContainer.Builder> implements MoviesMdpContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ExternalAppLinkDetails extends GeneratedMessageLite<ExternalAppLinkDetails, Builder> implements ExternalAppLinkDetailsOrBuilder {
+public final class ExternalAppLinkDetails extends GeneratedMessageLite<ExternalAppLinkDetails, ExternalAppLinkDetails.Builder> implements ExternalAppLinkDetailsOrBuilder {
     private static final ExternalAppLinkDetails DEFAULT_INSTANCE;
     private static volatile Parser<ExternalAppLinkDetails> PARSER;
 
@@ -12,7 +12,7 @@ public final class ExternalAppLinkDetails extends GeneratedMessageLite<ExternalA
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ExternalAppLinkDetails, Builder> implements ExternalAppLinkDetailsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ExternalAppLinkDetails, ExternalAppLinkDetails.Builder> implements ExternalAppLinkDetailsOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

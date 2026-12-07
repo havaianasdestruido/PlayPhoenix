@@ -227,11 +227,11 @@ public class zzah extends zzd {
                 }
                 return 0;
             }
-        } catch (Throwable th) {
+        } catch (final Throwable th) {
             if (httpURLConnection != null) {
                 httpURLConnection.disconnect();
             }
-            throw th;
+            // removed redundant rethrow: throw th;
         }
     }
 
@@ -275,11 +275,12 @@ public class zzah extends zzd {
     }
 
     private void zzb(HttpURLConnection httpURLConnection) throws IOException {
+        Throwable th = null;
         InputStream inputStream;
         try {
             inputStream = httpURLConnection.getInputStream();
-        } catch (Throwable th) {
-            th = th;
+        } catch (Throwable th_caught) {
+            th_caught = th_caught;
             inputStream = null;
         }
         try {
@@ -293,7 +294,6 @@ public class zzah extends zzd {
                 }
             }
         } catch (Throwable th2) {
-            th = th2;
             if (inputStream != null) {
                 try {
                     inputStream.close();
@@ -301,12 +301,12 @@ public class zzah extends zzd {
                     zze("Error closing http connection input stream", e2);
                 }
             }
-            throw th;
+            // removed redundant rethrow: throw th;
         }
     }
 
     private boolean zzg(zzab zzabVar) {
-        String str;
+        String str = null;
         zzaf zznr;
         String str2;
         com.google.android.gms.common.internal.zzac.zzC(zzabVar);

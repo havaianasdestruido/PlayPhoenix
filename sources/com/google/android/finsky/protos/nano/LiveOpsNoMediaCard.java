@@ -7,7 +7,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class LiveOpsNoMediaCard extends ExtendableMessageNano<LiveOpsNoMediaCard> {
-    public LiveOpsCommonInfo commonInfo;
+    public com.google.android.finsky.protos.nano.LiveOpsCommonInfo commonInfo;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public LiveOpsNoMediaCard() {
         clear();

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogFeedbackAction extends GeneratedMessageLite<DialogFeedbackAction, Builder> implements DialogFeedbackActionOrBuilder {
+public final class DialogFeedbackAction extends GeneratedMessageLite<DialogFeedbackAction, DialogFeedbackAction.Builder> implements DialogFeedbackActionOrBuilder {
     private static final DialogFeedbackAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogFeedbackAction> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class DialogFeedbackAction extends GeneratedMessageLite<DialogFeedb
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogFeedbackAction, Builder> implements DialogFeedbackActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogFeedbackAction, DialogFeedbackAction.Builder> implements DialogFeedbackActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

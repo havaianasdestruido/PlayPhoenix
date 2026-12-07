@@ -61,7 +61,11 @@ public class AppNavigationMetajamHelper {
                 if (!MusicUtils.isContextValid(AppNavigationMetajamHelper.this.getHostActivity())) {
                     return;
                 }
-                MetajamLookupHelper.Result process = metajamLookupHelper.process(openMetajamItemInfo);
+                MetajamLookupHelper.Result process = null;
+                try {
+                    process = metajamLookupHelper.process(openMetajamItemInfo);
+                } catch (Throwable e2) {
+                }
                 if (process != null) {
                     AppNavigationMetajamHelper.this.handleMetajamTransformationResult(process);
                     return;

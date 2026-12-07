@@ -1,4 +1,5 @@
 package com.mobeta.android.dslv;
+import com.google.android.music.R;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -721,6 +722,9 @@ public class DragSortListView extends ListView {
     /* loaded from: classes2.dex */
     public class LiftAnimator extends SmoothAnimator {
         private float mFinalDragDeltaY;
+        public LiftAnimator(android.content.Context context) {
+            super(context);
+        }
         private float mInitDragDeltaY;
         final /* synthetic */ DragSortListView this$0;
 
@@ -1196,7 +1200,7 @@ public class DragSortListView extends ListView {
     }
 
     private void updateScrollStarts() {
-        int height;
+        int height = 0;
         int paddingTop = getPaddingTop();
         float height2 = (getHeight() - paddingTop) - getPaddingBottom();
         float f = paddingTop;

@@ -7,13 +7,31 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class Snow extends ExtendableMessageNano<Snow> {
-    private int badgeColor_;
-    private int bitField0_;
-    private String clickUrl_;
-    private boolean hideBadge_;
-    private String snowBadgeText_;
-    private String snowText_;
-    public WhyThisAd whyThisAd;
+    public java.lang.String clickUrl_;
+
+    public java.lang.String snowBadgeText_;
+
+    public java.lang.String snowText_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.android.finsky.protos.nano.WhyThisAd whyThisAd;
+
+    public int badgeColor_;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+    public boolean hideBadge_;
+
+
+
+
+
+
+
 
     public Snow() {
         clear();

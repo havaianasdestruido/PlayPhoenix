@@ -74,7 +74,6 @@ public class CircularCropPostProcessor extends BaseArtPostProcessor {
             }
             return new Pair<>(result, null);
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 }

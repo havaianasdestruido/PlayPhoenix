@@ -13,7 +13,7 @@ public class SignupIndividualWithExtraLinkTemplateActivity extends TutorialTryNa
     }
 
     @Override // com.google.android.music.ui.tutorial.TutorialTryNautilusActivity, com.google.android.music.ui.tutorial.TutorialWarmWelcomeActivity, com.google.android.music.ui.tutorial.TutorialActivity, com.google.android.music.lifecycle.LifecycleLoggedFragmentActivity, android.support.v4.app.FragmentActivity, androidx.activity.ComponentActivity, android.support.v4.app.SupportActivity, android.app.Activity
-    protected void onCreate(Bundle savedInstanceState) {
+    public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (this.mIsValidOffer) {
             SignupOfferIndividualWithExtraTemplateJson signupOfferIndividualWithExtraTemplateJson = this.mSelectedOffer.mSignupOffer.mSignupOfferIndividualWithExtraTemplate;

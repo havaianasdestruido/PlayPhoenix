@@ -10,9 +10,14 @@ import java.nio.ReadOnlyBufferException;
 
 /* loaded from: classes2.dex */
 public final class CodedOutputByteBufferNano {
-    private final ByteBuffer buffer;
-    private CodedOutputStream codedOutputStream;
-    private int codedOutputStreamPosition;
+    public java.nio.ByteBuffer buffer;
+
+    public com.google.protobuf.CodedOutputStream codedOutputStream;
+
+
+
+    public int codedOutputStreamPosition;
+
 
     private CodedOutputByteBufferNano(final byte[] buffer, final int offset, final int length) {
         this(ByteBuffer.wrap(buffer, offset, length));

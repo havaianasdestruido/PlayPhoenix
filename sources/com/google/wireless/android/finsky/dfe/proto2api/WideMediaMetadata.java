@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WideMediaMetadata extends GeneratedMessageLite<WideMediaMetadata, Builder> implements WideMediaMetadataOrBuilder {
+public final class WideMediaMetadata extends GeneratedMessageLite<WideMediaMetadata, WideMediaMetadata.Builder> implements WideMediaMetadataOrBuilder {
     private static final WideMediaMetadata DEFAULT_INSTANCE;
     private static volatile Parser<WideMediaMetadata> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class WideMediaMetadata extends GeneratedMessageLite<WideMediaMetad
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<WideMediaMetadata, Builder> implements WideMediaMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<WideMediaMetadata, WideMediaMetadata.Builder> implements WideMediaMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

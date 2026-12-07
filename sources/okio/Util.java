@@ -21,12 +21,12 @@ final class Util {
         return ((i & 255) << 24) | (((-16777216) & i) >>> 24) | ((16711680 & i) >>> 8) | ((65280 & i) << 8);
     }
 
-    public static void sneakyRethrow(Throwable th) {
+    public static void sneakyRethrow(Throwable th)   {
         sneakyThrow2(th);
     }
 
-    private static <T extends Throwable> void sneakyThrow2(Throwable th) throws Throwable {
-        throw th;
+    private static <T extends Throwable> void sneakyThrow2(Throwable th) throws T {
+        throw (T) th;
     }
 
     public static boolean arrayRangeEquals(byte[] bArr, int i, byte[] bArr2, int i2, int i3) {

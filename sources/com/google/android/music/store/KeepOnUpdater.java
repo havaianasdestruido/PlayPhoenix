@@ -398,9 +398,8 @@ public class KeepOnUpdater {
                 contentResolver.notifyChange(MusicContent.CONTENT_URI, null);
             }
         } catch (Throwable th2) {
-            th = th2;
             store.endWriteTxn(beginWriteTxn, z);
-            throw th;
+            throw th2;
         }
     }
 }

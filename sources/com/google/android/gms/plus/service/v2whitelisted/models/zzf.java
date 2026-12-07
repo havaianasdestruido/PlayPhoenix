@@ -1,5 +1,9 @@
 package com.google.android.gms.plus.service.v2whitelisted.models;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.zzb;
@@ -86,4 +90,15 @@ public class zzf implements Parcelable.Creator<zzc.zza.C0152zza> {
     public zzc.zza.C0152zza[] newArray(int i) {
         return new zzc.zza.C0152zza[i];
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class InterfaceC0020zzf extends ExtendableMessageNano<InterfaceC0020zzf> {
+        public InterfaceC0020zzf clear() {
+            return this;
+        }
+
+        @Override
+        public InterfaceC0020zzf mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

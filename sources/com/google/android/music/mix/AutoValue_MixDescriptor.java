@@ -78,6 +78,8 @@ public final class AutoValue_MixDescriptor extends C$AutoValue_MixDescriptor {
                 }
                 return false;
             }
+            public void writeToParcel(Parcel parcel, int i) {  }
+            public int describeContents() { return 0; }
         };
     }
 

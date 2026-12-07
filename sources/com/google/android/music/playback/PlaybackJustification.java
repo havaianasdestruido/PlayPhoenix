@@ -1,11 +1,12 @@
 package com.google.android.music.playback;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import com.google.android.music.utils.DistilledContextTokenProvider;
 import com.google.android.music.utils.MusicUtils;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Optional;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class PlaybackJustification {

@@ -39,4 +39,5 @@ public final class zzsx extends com.google.android.gms.common.internal.zzl<zzte>
         Auth.AuthCredentialsOptions authCredentialsOptions = this.zzamf;
         return authCredentialsOptions == null ? new Bundle() : authCredentialsOptions.zzql();
     }
+    public void zza(zzgx zzgxVar) {  }
 }

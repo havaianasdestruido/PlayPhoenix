@@ -1,5 +1,9 @@
 package com.google.c.a;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 /* compiled from: IMASDK */
 /* loaded from: classes2.dex */
 public final class e {
@@ -114,4 +118,15 @@ public final class e {
         }
         return sb.toString();
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class a extends ExtendableMessageNano<a> {
+        public a clear() {
+            return this;
+        }
+
+        @Override
+        public a mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

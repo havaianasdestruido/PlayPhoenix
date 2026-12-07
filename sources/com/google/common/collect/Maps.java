@@ -50,11 +50,8 @@ public final class Maps {
         return new TransformedIterator<Map.Entry<K, V>, K>(entryIterator) { // from class: com.google.common.collect.Maps.1
             /* JADX INFO: Access modifiers changed from: package-private */
             @Override // com.google.common.collect.TransformedIterator
-            public /* bridge */ /* synthetic */ Object transform(Object entry) {
-                return transform((Map.Entry) ((Map.Entry) entry));
-            }
 
-            K transform(Map.Entry<K, V> entry) {
+            public K transform(Map.Entry<K, V> entry) {
                 return entry.getKey();
             }
         };
@@ -64,11 +61,8 @@ public final class Maps {
         return new TransformedIterator<Map.Entry<K, V>, V>(entryIterator) { // from class: com.google.common.collect.Maps.2
             /* JADX INFO: Access modifiers changed from: package-private */
             @Override // com.google.common.collect.TransformedIterator
-            public /* bridge */ /* synthetic */ Object transform(Object entry) {
-                return transform((Map.Entry) ((Map.Entry) entry));
-            }
 
-            V transform(Map.Entry<K, V> entry) {
+            public V transform(Map.Entry<K, V> entry) {
                 return entry.getValue();
             }
         };
@@ -316,11 +310,8 @@ public final class Maps {
                 return new TransformedIterator<Map.Entry<K, V>, Map.Entry<K, V>>(FilteredEntryMap.this.filteredEntrySet.iterator()) { // from class: com.google.common.collect.Maps.FilteredEntryMap.EntrySet.1
                     /* JADX INFO: Access modifiers changed from: package-private */
                     @Override // com.google.common.collect.TransformedIterator
-                    public /* bridge */ /* synthetic */ Object transform(final Object entry) {
-                        return transform((Map.Entry) ((Map.Entry) entry));
-                    }
 
-                    Map.Entry<K, V> transform(final Map.Entry<K, V> entry) {
+                    public Map.Entry<K, V> transform(final Map.Entry<K, V> entry) {
                         return new ForwardingMapEntry<K, V>() { // from class: com.google.common.collect.Maps.FilteredEntryMap.EntrySet.1.1
                             /* JADX INFO: Access modifiers changed from: protected */
                             @Override // com.google.common.collect.ForwardingMapEntry, com.google.common.collect.ForwardingObject

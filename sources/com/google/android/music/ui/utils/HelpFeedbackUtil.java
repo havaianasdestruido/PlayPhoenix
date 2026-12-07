@@ -75,6 +75,7 @@ public class HelpFeedbackUtil {
     }
 
     private static String getFileAsString(String logDir, String fileName) {
+        IOException e = null;
         FileInputStream fileInputStream;
         FileInputStream fileInputStream2 = null;
         try {
@@ -92,16 +93,15 @@ public class HelpFeedbackUtil {
                         }
                         sb.append(String.valueOf(readLine).concat("\n"));
                     }
-                } catch (FileNotFoundException e) {
-                    e = e;
+                } catch (FileNotFoundException e_caught) {
+                    e_caught = e_caught;
                     fileInputStream2 = fileInputStream;
-                    Log.e("HelpFeedbackUtil", "LogUtil: FileNotFoundException", e);
+                    Log.e("HelpFeedbackUtil", "LogUtil: FileNotFoundException", e_caught);
                     IOUtils.safeClose(fileInputStream2);
                     return "";
                 } catch (IOException e2) {
-                    e = e2;
                     fileInputStream2 = fileInputStream;
-                    Log.e("HelpFeedbackUtil", "LogUtil: IOException", e);
+                    Log.e("HelpFeedbackUtil", "LogUtil: IOException", e2);
                     IOUtils.safeClose(fileInputStream2);
                     return "";
                 } catch (Throwable th) {
@@ -110,14 +110,12 @@ public class HelpFeedbackUtil {
                     throw th;
                 }
             } catch (FileNotFoundException e3) {
-                e = e3;
             } catch (IOException e4) {
-                e = e4;
             }
         } catch (Throwable th2) {
-            th = th2;
             fileInputStream = null;
         }
+        return null;
     }
 
     private static Account getAccount() {

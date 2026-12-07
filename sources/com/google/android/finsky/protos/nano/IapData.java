@@ -9,9 +9,21 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class IapData extends ExtendableMessageNano<IapData> {
-    private int bitField0_;
-    public IapItem[] iapItems;
-    private String sectionTitle_;
+    public com.google.android.finsky.protos.nano.IapItem[] iapItems;
+
+    public java.lang.String sectionTitle_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
 
     public IapData() {
         clear();

@@ -1,27 +1,57 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionIconText;
+import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionSummaryContainer;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionIconText;
-import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionSummaryContainer;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class SubscriptionSummaryContainer extends ExtendableMessageNano<SubscriptionSummaryContainer> {
-    private String alertMessageHtml_;
-    private int bitField0_;
-    public SubscriptionButton button;
-    private String contentMessageHtml_;
-    public SubscriptionIcon icon;
-    public SubscriptionIconText iconMessage;
-    public Link link;
-    public SubscriptionButton secondaryButton;
-    private String subtitleHtml_;
-    private String titleHtml_;
-    private String unmanageableToast_;
-    private Integer warningRenderType_;
+    public java.lang.String alertMessageHtml_;
+
+    public com.google.android.finsky.protos.nano.SubscriptionButton button;
+
+    public java.lang.String contentMessageHtml_;
+
+    public com.google.android.finsky.protos.nano.SubscriptionIcon icon;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.SubscriptionIconText iconMessage;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public com.google.android.finsky.protos.nano.SubscriptionButton secondaryButton;
+
+    public java.lang.String subtitleHtml_;
+
+    public java.lang.String titleHtml_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public java.lang.String unmanageableToast_;
+
+    public java.lang.Integer warningRenderType_;
+
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public SubscriptionSummaryContainer() {
         clear();
@@ -267,7 +297,7 @@ public final class SubscriptionSummaryContainer extends ExtendableMessageNano<Su
                     SubscriptionIconText subscriptionIconText = (SubscriptionIconText) input.readMessageLite(SubscriptionIconText.parser());
                     SubscriptionIconText subscriptionIconText2 = this.iconMessage;
                     if (subscriptionIconText2 != null) {
-                        subscriptionIconText = subscriptionIconText2.toBuilder().mergeFrom((SubscriptionIconText.Builder) subscriptionIconText).build();
+                        subscriptionIconText = subscriptionIconText2;
                     }
                     this.iconMessage = subscriptionIconText;
                     break;

@@ -6,8 +6,7 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class PlaySearchActionButtonsContainer extends LinearLayout implements PlaySearchListener {
     private PlaySearchController mController;

@@ -302,8 +302,7 @@ public class MediaStoreImporter {
         }
         try {
             columnIndexableCursor = MusicUtils.query(this.mContext, MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, getAlbumArtist ? AUDIO_COLUMNS_WITH_ALBUM_ARTIST : AUDIO_COLUMNS, str, strArr, "date_added");
-        } catch (RuntimeException e2) {
-            e = e2;
+        } catch (RuntimeException e_c2) {
             columnIndexableCursor = null;
         }
         try {
@@ -326,13 +325,12 @@ public class MediaStoreImporter {
                 }
             }
             return columnIndexableCursor;
-        } catch (RuntimeException e3) {
-            e = e3;
-            if ((e instanceof SQLiteException) && (message = e.getMessage()) != null && message.contains("no such column: album_artist")) {
-                Factory.getSilentFeedbackHandler(this.mContext).reportError(SilentFeedbackType.NO_ALBUM_ARTIST_COLUMN, e, FeedbackBucketType.OTHER_REPORT);
+        } catch (RuntimeException e_c) {
+            if ((e_c instanceof SQLiteException) && (message = e_c.getMessage()) != null && message.contains("no such column: album_artist")) {
+                Factory.getSilentFeedbackHandler(this.mContext).reportError(SilentFeedbackType.NO_ALBUM_ARTIST_COLUMN, e_c, FeedbackBucketType.OTHER_REPORT);
             }
             if (!getAlbumArtist) {
-                Log.e("MediaStoreImporter", "Exception while executing media store query", e);
+                Log.e("MediaStoreImporter", "Exception while executing media store query", e_c);
             }
             IOUtils.safeClose(columnIndexableCursor);
             return null;
@@ -579,7 +577,7 @@ public class MediaStoreImporter {
     }
 
     private void importMediaStoreGenre(TagNormalizer normalizer, HashSet<Long> audioIds) {
-        ColumnIndexableCursor columnIndexableCursor;
+        ColumnIndexableCursor columnIndexableCursor = null;
         ColumnIndexableCursor columnIndexableCursor2;
         DatabaseWrapper databaseWrapper;
         if (audioIds == null || !audioIds.isEmpty()) {
@@ -653,14 +651,12 @@ public class MediaStoreImporter {
                                                 this.mStore.endWriteTxn(databaseWrapper, true);
                                                 this.mResolver.notifyChange(GenreContract.CONTENT_URI, (ContentObserver) null, false);
                                             } catch (Throwable th2) {
-                                                th = th2;
                                                 IOUtils.safeClose(columnIndexableCursor2);
-                                                throw th;
+                                                throw th2;
                                             }
                                         } catch (Throwable th3) {
-                                            th = th3;
                                             this.mStore.endWriteTxn(databaseWrapper, false);
-                                            throw th;
+                                            throw th3;
                                         }
                                     } else {
                                         columnIndexableCursor2 = query2;
@@ -668,7 +664,6 @@ public class MediaStoreImporter {
                                     IOUtils.safeClose(columnIndexableCursor2);
                                 }
                             } catch (Throwable th4) {
-                                th = th4;
                                 columnIndexableCursor2 = query2;
                             }
                         } else {
@@ -800,7 +795,7 @@ public class MediaStoreImporter {
         boolean z4;
         ContentObserver contentObserver;
         boolean z5;
-        ?? playList = new PlayList();
+        PlayList playList = new PlayList();
         SQLiteStatement valueOf = String.valueOf(mediaStorePlaylistId);
         long matchPreviouslyImportedPlaylistItems = musicStorePlaylistId != null ? matchPreviouslyImportedPlaylistItems(mediaStoreItemCursor, musicStorePlaylistId.longValue()) : 0L;
         DatabaseWrapper beginWriteTxn = this.mStore.beginWriteTxn();
@@ -829,7 +824,7 @@ public class MediaStoreImporter {
                 } else {
                     try {
                         if (this.mPlayListDatabaseRepository.readPlayList(beginWriteTxn, MusicFile.MEDIA_STORE_SOURCE_ACCOUNT_AS_STRING, valueOf, playList) == null) {
-                            ?? sb2 = new StringBuilder(String.valueOf(playlistName).length() + 47 + String.valueOf((Object) valueOf).length());
+                            StringBuilder sb2 = new StringBuilder(String.valueOf(playlistName).length() + 47 + String.valueOf((Object) valueOf).length());
                             sb2.append("Playlist \"");
                             sb2.append(playlistName);
                             sb2.append("\" (");
@@ -840,7 +835,7 @@ public class MediaStoreImporter {
                             this.mStore.endWriteTxn(beginWriteTxn, false);
                             return;
                         } else if (playList.getMediaStoreId() == 0) {
-                            ?? sb3 = new StringBuilder(String.valueOf(playlistName).length() + 48 + String.valueOf((Object) valueOf).length());
+                            StringBuilder sb3 = new StringBuilder(String.valueOf(playlistName).length() + 48 + String.valueOf((Object) valueOf).length());
                             sb3.append("Playlist \"");
                             sb3.append(playlistName);
                             sb3.append("\" (");
@@ -896,19 +891,17 @@ public class MediaStoreImporter {
                 }
                 z = mediaStoreItemCursor.isAfterLast();
             } catch (Throwable th2) {
-                th = th2;
                 valueOf = 0;
                 z = false;
                 IOUtils.safeClose(valueOf);
                 this.mStore.endWriteTxn(beginWriteTxn, z);
-                throw th;
+                throw th2;
             }
         } catch (Throwable th3) {
-            th = th3;
             z = false;
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z);
-            throw th;
+            throw th3;
         }
         try {
             if (!z) {
@@ -943,15 +936,12 @@ public class MediaStoreImporter {
                                 this.mUpdatedPlaylistCount++;
                             }
                         } catch (Throwable th4) {
-                            th = th4;
                             IOUtils.safeClose(cursor);
-                            throw th;
+                            throw th4;
                         }
                     } catch (Throwable th5) {
-                        th = th5;
                     }
                 } catch (Throwable th6) {
-                    th = th6;
                     cursor = null;
                 }
             } else if (LOGV) {
@@ -973,10 +963,9 @@ public class MediaStoreImporter {
             this.mStore.endWriteTxn(beginWriteTxn, z5);
             this.mResolver.notifyChange(musicStorePlaylistId == null ? MusicContent.Playlists.CONTENT_URI : MusicContent.Playlists.getPlaylistUri(musicStorePlaylistId.longValue()), contentObserver, z4);
         } catch (Throwable th7) {
-            th = th7;
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z);
-            throw th;
+            throw th7;
         }
     }
 

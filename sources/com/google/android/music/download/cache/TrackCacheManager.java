@@ -139,11 +139,11 @@ public class TrackCacheManager extends BaseCacheManager<TrackDownloadProgress, T
 
     @Override // com.google.android.music.download.cache.BaseCacheManager
     protected void handleClearOrphanedFiles() {
-        HashSet hashSet;
-        HashSet hashSet2;
+        HashSet hashSet = null;
+        HashSet hashSet2 = null;
         HashMap hashMap;
-        HashSet hashSet3;
-        Collection<CacheLocation> collection;
+        HashSet hashSet3 = null;
+        Collection<CacheLocation> collection = null;
         UUID uuid;
         Collection<CacheLocation> collection2;
         File file;
@@ -277,12 +277,11 @@ public class TrackCacheManager extends BaseCacheManager<TrackDownloadProgress, T
             cleanUpDirectoryIfExists(CacheUtils.getExternalMusicCacheDirectory_Old(getContext()));
             cleanUpDirectoryIfExists(CacheUtils.getInternalMusicCacheDirectory_Old(getContext()));
         } catch (Throwable th2) {
-            th = th2;
             beginRead = null;
             if (beginRead != null) {
                 this.mStore.endRead(beginRead);
             }
-            throw th;
+            throw th2;
         }
     }
 
@@ -405,9 +404,9 @@ public class TrackCacheManager extends BaseCacheManager<TrackDownloadProgress, T
             this.mStore.endRead(beginRead);
             return null;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     @Override // com.google.android.music.download.cache.BaseCacheManager, com.google.android.music.download.cache.ICacheManager

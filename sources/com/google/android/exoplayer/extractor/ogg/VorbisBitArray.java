@@ -25,7 +25,7 @@ final class VorbisBitArray {
     public int readBits(int numBits) {
         int i;
         int i2;
-        int i3;
+        int i3 = 0;
         Assertions.checkState(getPosition() + numBits <= this.limit);
         if (numBits == 0) {
             return 0;

@@ -1,5 +1,7 @@
 package com.google.android.music.utils;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -62,7 +64,6 @@ import com.google.common.base.Strings;
 import com.google.common.collect.Lists;
 import com.google.protobuf.nano.InvalidProtocolBufferNanoException;
 import com.google.protobuf.nano.MessageNano;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -280,8 +281,7 @@ public class MusicUtils {
             }
             IOUtils.safeClose(columnIndexableCursor);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }
@@ -310,8 +310,7 @@ public class MusicUtils {
             }
             IOUtils.safeClose(columnIndexableCursor);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }
@@ -742,6 +741,7 @@ public class MusicUtils {
         ColumnIndexableCursor query;
         if (!TextUtils.isEmpty(nautilusArtistId) && (query = query(context, ArtistContract.getArtistArtUrlUri(nautilusArtistId), new String[]{"artworkUrl"}, null, null, null)) != null) {
             try {
+                String r1 = null;
                 r1 = query.moveToFirst() ? query.getString(0) : null;
             } finally {
                 IOUtils.safeClose(query);

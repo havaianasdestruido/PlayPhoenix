@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayPassSpecialClusterContainer extends GeneratedMessageLite<PlayPassSpecialClusterContainer, Builder> implements PlayPassSpecialClusterContainerOrBuilder {
+public final class PlayPassSpecialClusterContainer extends GeneratedMessageLite<PlayPassSpecialClusterContainer, PlayPassSpecialClusterContainer.Builder> implements PlayPassSpecialClusterContainerOrBuilder {
     private static final PlayPassSpecialClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassSpecialClusterContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class PlayPassSpecialClusterContainer extends GeneratedMessageLite<
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassSpecialClusterContainer, Builder> implements PlayPassSpecialClusterContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassSpecialClusterContainer, PlayPassSpecialClusterContainer.Builder> implements PlayPassSpecialClusterContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

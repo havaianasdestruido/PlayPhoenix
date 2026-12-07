@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AppsModularMdpMetadata extends GeneratedMessageLite<AppsModularMdpMetadata, Builder> implements AppsModularMdpMetadataOrBuilder {
+public final class AppsModularMdpMetadata extends GeneratedMessageLite<AppsModularMdpMetadata, AppsModularMdpMetadata.Builder> implements AppsModularMdpMetadataOrBuilder {
     private static final AppsModularMdpMetadata DEFAULT_INSTANCE;
     private static volatile Parser<AppsModularMdpMetadata> PARSER;
 
@@ -12,7 +12,7 @@ public final class AppsModularMdpMetadata extends GeneratedMessageLite<AppsModul
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AppsModularMdpMetadata, Builder> implements AppsModularMdpMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AppsModularMdpMetadata, AppsModularMdpMetadata.Builder> implements AppsModularMdpMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

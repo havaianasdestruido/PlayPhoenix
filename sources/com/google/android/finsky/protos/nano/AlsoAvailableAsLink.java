@@ -7,9 +7,21 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class AlsoAvailableAsLink extends ExtendableMessageNano<AlsoAvailableAsLink> {
-    private String anchorHtml_;
-    private int bitField0_;
-    public Link link;
+    public java.lang.String anchorHtml_;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
 
     public AlsoAvailableAsLink() {
         clear();

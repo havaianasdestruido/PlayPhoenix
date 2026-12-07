@@ -9,9 +9,22 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class ActionBanner extends ExtendableMessageNano<ActionBanner> {
-    public CallToAction[] action;
-    public DocV2 primaryFace;
-    public DocV2[] secondaryFace;
+    public com.google.android.finsky.protos.nano.CallToAction[] action;
+
+    public com.google.android.finsky.protos.nano.DocV2 primaryFace;
+
+    public com.google.android.finsky.protos.nano.DocV2[] secondaryFace;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int cachedSize;
+
+
+
+
+
+
 
     public ActionBanner() {
         clear();

@@ -1,5 +1,7 @@
 package com.google.android.music.ui;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.content.Context;
 import android.content.res.Resources;
@@ -62,7 +64,6 @@ import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.async.AsyncWorkers;
 import com.google.android.music.utils.async.HandlerExecutor;
 import com.google.common.collect.ImmutableList;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class MaterialMainstageFragment extends BaseFragment implements LoaderManager.LoaderCallbacks<Cursor>, WindowInsetsListeningFragment {

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyAppsFastReinstallContainer extends GeneratedMessageLite<MyAppsFastReinstallContainer, Builder> implements MyAppsFastReinstallContainerOrBuilder {
+public final class MyAppsFastReinstallContainer extends GeneratedMessageLite<MyAppsFastReinstallContainer, MyAppsFastReinstallContainer.Builder> implements MyAppsFastReinstallContainerOrBuilder {
     private static final MyAppsFastReinstallContainer DEFAULT_INSTANCE;
     private static volatile Parser<MyAppsFastReinstallContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class MyAppsFastReinstallContainer extends GeneratedMessageLite<MyA
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MyAppsFastReinstallContainer, Builder> implements MyAppsFastReinstallContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MyAppsFastReinstallContainer, MyAppsFastReinstallContainer.Builder> implements MyAppsFastReinstallContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

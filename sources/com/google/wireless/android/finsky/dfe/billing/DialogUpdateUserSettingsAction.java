@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogUpdateUserSettingsAction extends GeneratedMessageLite<DialogUpdateUserSettingsAction, Builder> implements DialogUpdateUserSettingsActionOrBuilder {
+public final class DialogUpdateUserSettingsAction extends GeneratedMessageLite<DialogUpdateUserSettingsAction, DialogUpdateUserSettingsAction.Builder> implements DialogUpdateUserSettingsActionOrBuilder {
     private static final DialogUpdateUserSettingsAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogUpdateUserSettingsAction> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class DialogUpdateUserSettingsAction extends GeneratedMessageLite<D
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogUpdateUserSettingsAction, Builder> implements DialogUpdateUserSettingsActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogUpdateUserSettingsAction, DialogUpdateUserSettingsAction.Builder> implements DialogUpdateUserSettingsActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

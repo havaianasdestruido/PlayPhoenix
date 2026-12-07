@@ -22,7 +22,7 @@ public final class CeDeviceCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CeDeviceCardList extends GeneratedMessageLite<CeDeviceCardList, Builder> implements CeDeviceCardListOrBuilder {
+    public static final class CeDeviceCardList extends GeneratedMessageLite<CeDeviceCardList, CeDeviceCardList.Builder> implements CeDeviceCardListOrBuilder {
         private static final CeDeviceCardList DEFAULT_INSTANCE;
         private static volatile Parser<CeDeviceCardList> PARSER;
         private Internal.ProtobufList<CeDeviceCardDescriptor> cards_ = emptyProtobufList();
@@ -35,7 +35,7 @@ public final class CeDeviceCardV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceCardList, Builder> implements CeDeviceCardListOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceCardList, CeDeviceCardList.Builder> implements CeDeviceCardListOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -128,7 +128,7 @@ public final class CeDeviceCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CeDeviceCardDescriptor extends GeneratedMessageLite<CeDeviceCardDescriptor, Builder> implements CeDeviceCardDescriptorOrBuilder {
+    public static final class CeDeviceCardDescriptor extends GeneratedMessageLite<CeDeviceCardDescriptor, CeDeviceCardDescriptor.Builder> implements CeDeviceCardDescriptorOrBuilder {
         private static final CeDeviceCardDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<CeDeviceCardDescriptor> PARSER;
         private AdInfoV1Proto.AdInfo adInfo_;
@@ -172,7 +172,7 @@ public final class CeDeviceCardV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceCardDescriptor, Builder> implements CeDeviceCardDescriptorOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceCardDescriptor, CeDeviceCardDescriptor.Builder> implements CeDeviceCardDescriptorOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

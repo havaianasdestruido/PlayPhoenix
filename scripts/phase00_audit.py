@@ -1427,7 +1427,15 @@ def audit_resources(report: Report, arsc: dict, java_info: dict, dex: dict) -> d
                             if child.tag == "attr" and "name" in child.attrib:
                                 an = child.attrib["name"]
                                 if not an.startswith("android:"):
-                                    defs[("attr", an)].append(f"{f}#{name}")
+                                    # Reference-form <attr name="x"/> (no format/type and
+                                    # no enum/flag children) points at an attr defined
+                                    # elsewhere; AAPT2 does not treat it as a definition,
+                                    # so it must not count as a duplicate value.
+                                    carries_definition = "format" in child.attrib or any(
+                                        g.tag in ("enum", "flag") for g in child
+                                    )
+                                    if carries_definition:
+                                        defs[("attr", an)].append(f"{f}#{name}")
                         continue
                     if tag == "style":
                         parent = el.attrib.get("parent", "")
@@ -1555,7 +1563,7 @@ def audit_resources(report: Report, arsc: dict, java_info: dict, dex: dict) -> d
     ]
 
     nonfile_arsc = {k for k in arsc_keys if k not in file_res_keys_arsc}
-    missing_nonfile = sorted(nonfile_arsc - decoded_value_keys)
+    missing_nonfile = sorted(nonfile_arsc - (decoded_value_keys | {("id", n) for n in plus_id_decls}))
     missing_files = sorted(file_res_keys_arsc - decoded_file_keys)
     extra_files = sorted(decoded_file_keys - file_res_keys_arsc)
 
@@ -1944,7 +1952,26 @@ def diff_manifest(a, b, path="manifest") -> list[str]:
     return diffs
 
 
-def audit_manifest(report: Report, apk: zipfile.ZipFile, dex: dict, res_info: dict) -> dict:
+# Documented Phase 01 edits to resources/AndroidManifest.xml (see
+# docs/PHASE_01_GRADLE.md): the AGP 8 `namespace` migration drops the legacy
+# `package` attribute, and M-03 removes the second duplicate
+# <original-package> node that the manifest merger rejects. Only honored in
+# non-strict mode; the Phase 00 strict gate still requires byte-parity with
+# the APK's binary AXML.
+DOCUMENTED_PHASE01_MANIFEST_DIFFS = {
+    "manifest/manifest attr package: binary='com.google.android.music' decoded=None",
+    "manifest/manifest: child count 36 != 35",
+    "manifest/manifest[34]: tag original-package != application",
+}
+
+
+def audit_manifest(
+    report: Report,
+    apk: zipfile.ZipFile,
+    dex: dict,
+    res_info: dict,
+    strict_snapshot: bool = True,
+) -> dict:
     bin_root = parse_axml_manifest(apk.read("AndroidManifest.xml"))
     dec_path = REPO_ROOT / "resources" / "AndroidManifest.xml"
     dec_root = ET.parse(dec_path).getroot()
@@ -1954,10 +1981,17 @@ def audit_manifest(report: Report, apk: zipfile.ZipFile, dex: dict, res_info: di
         canonical_manifest_tree(bin_root, entries_by_id),
         canonical_manifest_tree(dec_root, entries_by_id),
     )
+    if strict_snapshot:
+        unexplained, documented = diffs, []
+    else:
+        unexplained = [d for d in diffs if d not in DOCUMENTED_PHASE01_MANIFEST_DIFFS]
+        documented = [d for d in diffs if d in DOCUMENTED_PHASE01_MANIFEST_DIFFS]
+    for d in documented:
+        report.info("manifest.documented_phase01_edit", d)
     report.check(
         "manifest.binary_axml_matches_decoded_xml",
-        not diffs,
-        f"{len(diffs)} unexplained differences" + (f": {diffs[:3]}" if diffs else ""),
+        not unexplained,
+        f"{len(unexplained)} unexplained differences" + (f": {unexplained[:3]}" if unexplained else ""),
     )
 
     pkg = dec_root.attrib.get("package", "")
@@ -2319,7 +2353,7 @@ def main(argv: list[str] | None = None) -> int:
         audit_non_res_apk_entries(report, apk, arsc)
         java_info = audit_sources(report, dex, args.javalang, args.strict_snapshot)
         res_info = audit_resources(report, arsc, java_info, dex)
-        audit_manifest(report, apk, dex, res_info)
+        audit_manifest(report, apk, dex, res_info, args.strict_snapshot)
         verify_public_only_tsv(
             report,
             arsc,

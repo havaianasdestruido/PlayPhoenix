@@ -22,7 +22,11 @@ public class StorageMigrationServicePlugin extends BaseApplicationLifecyclePlugi
             StorageMigrationService.StorageMigrationReceiver storageMigrationReceiver = new StorageMigrationService.StorageMigrationReceiver(application);
             this.mReceiver = storageMigrationReceiver;
             storageMigrationReceiver.register();
-            UUID selectedStorageVolumeId = this.mMusicPreferences.getSelectedStorageVolumeId();
+            UUID selectedStorageVolumeId = null;
+            try {
+                selectedStorageVolumeId = this.mMusicPreferences.getSelectedStorageVolumeId();
+            } catch (Throwable e2) {
+            }
             if (selectedStorageVolumeId != null) {
                 StorageMigrationService.resumeMigrationIfNeeded(application, selectedStorageVolumeId);
             }

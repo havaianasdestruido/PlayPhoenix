@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MoreByCreatorContainer extends GeneratedMessageLite<MoreByCreatorContainer, Builder> implements MoreByCreatorContainerOrBuilder {
+public final class MoreByCreatorContainer extends GeneratedMessageLite<MoreByCreatorContainer, MoreByCreatorContainer.Builder> implements MoreByCreatorContainerOrBuilder {
     private static final MoreByCreatorContainer DEFAULT_INSTANCE;
     private static volatile Parser<MoreByCreatorContainer> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class MoreByCreatorContainer extends GeneratedMessageLite<MoreByCre
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MoreByCreatorContainer, Builder> implements MoreByCreatorContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MoreByCreatorContainer, MoreByCreatorContainer.Builder> implements MoreByCreatorContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

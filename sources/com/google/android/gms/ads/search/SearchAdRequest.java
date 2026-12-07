@@ -2,20 +2,20 @@ package com.google.android.gms.ads.search;
 
 /* loaded from: classes.dex */
 public final class SearchAdRequest {
-    private final int mBackgroundColor;
-    private final int zzaaM;
-    private final int zzaaN;
-    private final int zzaaO;
-    private final int zzaaP;
-    private final int zzaaQ;
-    private final int zzaaR;
-    private final int zzaaS;
-    private final String zzaaT;
-    private final int zzaaU;
-    private final String zzaaV;
-    private final int zzaaW;
-    private final int zzaaX;
-    private final String zzuU;
+    private int mBackgroundColor = 0;
+    private int zzaaM = 0;
+    private int zzaaN = 0;
+    private int zzaaO = 0;
+    private int zzaaP = 0;
+    private int zzaaQ = 0;
+    private int zzaaR = 0;
+    private int zzaaS = 0;
+    private String zzaaT = null;
+    private int zzaaU = 0;
+    private String zzaaV = null;
+    private int zzaaW = 0;
+    private int zzaaX = 0;
+    private String zzuU = null;
 
     public int getAnchorTextColor() {
         return this.zzaaM;

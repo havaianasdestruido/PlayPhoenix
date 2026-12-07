@@ -304,7 +304,7 @@ public class MusicSyncAdapter extends AbstractSyncAdapter implements LifecycleLo
             }
             if (z) {
                 final boolean z2 = syncAccount2 != null;
-                AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable(this) { // from class: com.google.android.music.sync.google.MusicSyncAdapter.1
+                AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable() { // from class: com.google.android.music.sync.google.MusicSyncAdapter.1
                     @Override // java.lang.Runnable
                     public void run() {
                         Store.getInstance(context).deleteRemoteMusicAndPlaylists(z2);

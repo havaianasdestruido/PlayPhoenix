@@ -1,5 +1,9 @@
 package com.google.android.gms.wearable.internal;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.data.DataHolder;
 import com.google.android.gms.wearable.internal.zzbu;
@@ -136,4 +140,26 @@ public abstract class zza extends zzbu.zza {
     public void zzc(Status status) {
         throw new UnsupportedOperationException();
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzc extends ExtendableMessageNano<zzc> {
+        public zzc clear() {
+            return this;
+        }
+
+        @Override
+        public zzc mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class C0019zza extends ExtendableMessageNano<C0019zza> {
+        public C0019zza clear() {
+            return this;
+        }
+
+        @Override
+        public C0019zza mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

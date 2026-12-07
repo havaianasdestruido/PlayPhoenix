@@ -7,13 +7,33 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class GenericCompact extends ExtendableMessageNano<GenericCompact> {
-    public AssistCard assistCard;
-    private int bitField0_;
-    public AssistCardButton button;
-    public AssistCardIcon icon;
-    public TextGroup messageTextGroup;
-    private String message_;
-    private String title_;
+    public com.google.android.finsky.protos.nano.AssistCard assistCard;
+
+    public com.google.android.finsky.protos.nano.AssistCardButton button;
+
+    public com.google.android.finsky.protos.nano.AssistCardIcon icon;
+
+    public com.google.android.finsky.protos.nano.TextGroup messageTextGroup;
+
+    public java.lang.String message_;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
 
     public GenericCompact() {
         clear();

@@ -1,6 +1,5 @@
 package android.support.v4.app;
 
-import android.app.Person;
 import android.os.Bundle;
 import android.os.PersistableBundle;
 import android.support.v4.graphics.drawable.IconCompat;

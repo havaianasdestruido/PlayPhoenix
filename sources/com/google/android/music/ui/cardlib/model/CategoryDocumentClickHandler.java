@@ -1,5 +1,7 @@
 package com.google.android.music.ui.cardlib.model;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
@@ -10,7 +12,6 @@ import com.google.android.music.store.MusicContent;
 import com.google.android.music.ui.DocumentListActivity;
 import com.google.android.music.utils.MusicUtils;
 import com.google.android.music.utils.async.AsyncRunner;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.ArrayList;
 
 /* loaded from: classes2.dex */

@@ -19,6 +19,7 @@ output-metadata.json
 *.class
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+!stubs/hidden-api-stubs.jar
 
 # Machine-local Android SDK / IDE configuration
 local.properties

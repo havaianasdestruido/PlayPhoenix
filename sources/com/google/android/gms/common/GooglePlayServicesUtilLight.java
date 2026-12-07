@@ -12,7 +12,7 @@ import android.os.Bundle;
 import android.os.UserManager;
 import android.support.v4.app.FragmentTransaction;
 import android.util.Log;
-import com.google.android.gms.R;
+import com.google.android.music.R;
 import com.google.android.gms.common.internal.zzz;
 import com.google.android.gms.common.util.zzi;
 import com.google.android.gms.common.util.zzl;

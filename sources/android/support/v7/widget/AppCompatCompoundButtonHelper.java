@@ -34,13 +34,13 @@ class AppCompatCompoundButtonHelper {
             r3 = this;
             android.widget.CompoundButton r0 = r3.mView
             android.content.Context r0 = r0.getContext()
-            int[] r1 = android.support.v7.appcompat.R.styleable.CompoundButton
+            int[] r1 = com.google.android.music.R.styleable.CompoundButton
             r2 = 0
             android.content.res.TypedArray r4 = r0.obtainStyledAttributes(r4, r1, r5, r2)
-            int r5 = android.support.v7.appcompat.R.styleable.CompoundButton_buttonCompat     // Catch: java.lang.Throwable -> L83
+            int r5 = com.google.android.music.R.styleable.CompoundButton_buttonCompat     // Catch: java.lang.Throwable -> L83
             boolean r5 = r4.hasValue(r5)     // Catch: java.lang.Throwable -> L83
             if (r5 == 0) goto L30
-            int r5 = android.support.v7.appcompat.R.styleable.CompoundButton_buttonCompat     // Catch: java.lang.Throwable -> L83
+            int r5 = com.google.android.music.R.styleable.CompoundButton_buttonCompat     // Catch: java.lang.Throwable -> L83
             int r5 = r4.getResourceId(r5, r2)     // Catch: java.lang.Throwable -> L83
             if (r5 == 0) goto L30
             android.widget.CompoundButton r0 = r3.mView     // Catch: android.content.res.Resources.NotFoundException -> L2f java.lang.Throwable -> L83
@@ -56,10 +56,10 @@ class AppCompatCompoundButtonHelper {
             r5 = 0
         L31:
             if (r5 != 0) goto L52
-            int r5 = android.support.v7.appcompat.R.styleable.CompoundButton_android_button     // Catch: java.lang.Throwable -> L83
+            int r5 = com.google.android.music.R.styleable.CompoundButton_android_button     // Catch: java.lang.Throwable -> L83
             boolean r5 = r4.hasValue(r5)     // Catch: java.lang.Throwable -> L83
             if (r5 == 0) goto L52
-            int r5 = android.support.v7.appcompat.R.styleable.CompoundButton_android_button     // Catch: java.lang.Throwable -> L83
+            int r5 = com.google.android.music.R.styleable.CompoundButton_android_button     // Catch: java.lang.Throwable -> L83
             int r5 = r4.getResourceId(r5, r2)     // Catch: java.lang.Throwable -> L83
             if (r5 == 0) goto L52
             android.widget.CompoundButton r0 = r3.mView     // Catch: java.lang.Throwable -> L83
@@ -68,19 +68,19 @@ class AppCompatCompoundButtonHelper {
             android.graphics.drawable.Drawable r5 = android.support.v7.content.res.AppCompatResources.getDrawable(r1, r5)     // Catch: java.lang.Throwable -> L83
             r0.setButtonDrawable(r5)     // Catch: java.lang.Throwable -> L83
         L52:
-            int r5 = android.support.v7.appcompat.R.styleable.CompoundButton_buttonTint     // Catch: java.lang.Throwable -> L83
+            int r5 = com.google.android.music.R.styleable.CompoundButton_buttonTint     // Catch: java.lang.Throwable -> L83
             boolean r5 = r4.hasValue(r5)     // Catch: java.lang.Throwable -> L83
             if (r5 == 0) goto L65
             android.widget.CompoundButton r5 = r3.mView     // Catch: java.lang.Throwable -> L83
-            int r0 = android.support.v7.appcompat.R.styleable.CompoundButton_buttonTint     // Catch: java.lang.Throwable -> L83
+            int r0 = com.google.android.music.R.styleable.CompoundButton_buttonTint     // Catch: java.lang.Throwable -> L83
             android.content.res.ColorStateList r0 = r4.getColorStateList(r0)     // Catch: java.lang.Throwable -> L83
             android.support.v4.widget.CompoundButtonCompat.setButtonTintList(r5, r0)     // Catch: java.lang.Throwable -> L83
         L65:
-            int r5 = android.support.v7.appcompat.R.styleable.CompoundButton_buttonTintMode     // Catch: java.lang.Throwable -> L83
+            int r5 = com.google.android.music.R.styleable.CompoundButton_buttonTintMode     // Catch: java.lang.Throwable -> L83
             boolean r5 = r4.hasValue(r5)     // Catch: java.lang.Throwable -> L83
             if (r5 == 0) goto L7e
             android.widget.CompoundButton r5 = r3.mView     // Catch: java.lang.Throwable -> L83
-            int r0 = android.support.v7.appcompat.R.styleable.CompoundButton_buttonTintMode     // Catch: java.lang.Throwable -> L83
+            int r0 = com.google.android.music.R.styleable.CompoundButton_buttonTintMode     // Catch: java.lang.Throwable -> L83
             r1 = -1
             int r0 = r4.getInt(r0, r1)     // Catch: java.lang.Throwable -> L83
             r1 = 0

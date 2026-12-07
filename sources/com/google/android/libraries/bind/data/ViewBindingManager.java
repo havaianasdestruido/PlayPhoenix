@@ -8,8 +8,8 @@ import java.util.List;
 
 /* loaded from: classes.dex */
 public final class ViewBindingManager<T extends ViewModel> {
-    private final List<ViewBinder<T>> viewBinders;
-    final T viewModel;
+    private List<ViewBinder<T>> viewBinders = null;
+    T viewModel = null;
 
     public void bind(BindViewHolder viewHolder, @Deprecated Data data) {
         Preconditions.checkArgument(viewHolder.itemView instanceof BindingViewGroup);

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class CardSubtitleOverrideAnnotations extends GeneratedMessageLite<CardSubtitleOverrideAnnotations, Builder> implements CardSubtitleOverrideAnnotationsOrBuilder {
+public final class CardSubtitleOverrideAnnotations extends GeneratedMessageLite<CardSubtitleOverrideAnnotations, CardSubtitleOverrideAnnotations.Builder> implements CardSubtitleOverrideAnnotationsOrBuilder {
     private static final CardSubtitleOverrideAnnotations DEFAULT_INSTANCE;
     private static volatile Parser<CardSubtitleOverrideAnnotations> PARSER;
 
@@ -12,7 +12,7 @@ public final class CardSubtitleOverrideAnnotations extends GeneratedMessageLite<
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<CardSubtitleOverrideAnnotations, Builder> implements CardSubtitleOverrideAnnotationsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<CardSubtitleOverrideAnnotations, CardSubtitleOverrideAnnotations.Builder> implements CardSubtitleOverrideAnnotationsOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -66,7 +66,7 @@ public class zzpn {
 
     protected void zza(final Context context, final String str, final boolean z, final boolean z2) {
         if (context instanceof Activity) {
-            zzpj.zzXk.post(new Runnable(this) { // from class: com.google.android.gms.internal.zzpn.1
+            zzpj.zzXk.post(new Runnable() { // from class: com.google.android.gms.internal.zzpn.1
                 @Override // java.lang.Runnable
                 public void run() {
                     AlertDialog.Builder builder = new AlertDialog.Builder(context);
@@ -156,6 +156,7 @@ public class zzpn {
     }
 
     protected String zzl(Context context, String str, String str2) {
+        TimeoutException e = null;
         String str3;
         String valueOf;
         String str4;
@@ -164,32 +165,31 @@ public class zzpn {
         zzqh<String> zzc = new zzpq(context).zzc(str, hashMap);
         try {
             return zzc.get(Flags.zzFh.get().intValue(), TimeUnit.MILLISECONDS);
-        } catch (InterruptedException e) {
-            e = e;
+        } catch (InterruptedException e_caught) {
+            e_caught = e_caught;
             str3 = "Interrupted while retriving a response from: ";
             valueOf = String.valueOf(str);
             if (valueOf.length() == 0) {
                 str4 = new String("Interrupted while retriving a response from: ");
-                zzpf.e(str4, e);
+                zzpf.e(str4, e_caught);
                 zzc.cancel(true);
                 return null;
             }
             str4 = str3.concat(valueOf);
-            zzpf.e(str4, e);
+            zzpf.e(str4, e_caught);
             zzc.cancel(true);
             return null;
         } catch (TimeoutException e2) {
-            e = e2;
             str3 = "Timeout while retriving a response from: ";
             valueOf = String.valueOf(str);
             if (valueOf.length() == 0) {
                 str4 = new String("Timeout while retriving a response from: ");
-                zzpf.e(str4, e);
+                zzpf.e(str4, e2);
                 zzc.cancel(true);
                 return null;
             }
             str4 = str3.concat(valueOf);
-            zzpf.e(str4, e);
+            zzpf.e(str4, e2);
             zzc.cancel(true);
             return null;
         } catch (Exception e3) {

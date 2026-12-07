@@ -6,7 +6,7 @@ import com.google.common.base.Preconditions;
 /* loaded from: classes.dex */
 public class ConfigSerializerUtils {
     public static <T> T parse(String serializedValue, ConfigSerializer<T> configSerializer, T defaultValue) {
-        T fromString;
+        T fromString = null;
         Preconditions.checkNotNull(defaultValue);
         try {
             fromString = configSerializer.fromString(serializedValue);

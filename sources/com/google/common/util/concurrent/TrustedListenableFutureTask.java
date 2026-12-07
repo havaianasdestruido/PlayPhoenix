@@ -106,10 +106,6 @@ public class TrustedListenableFutureTask<V> extends FluentFuture.TrustedFuture<V
     private final class TrustedFutureInterruptibleAsyncTask extends InterruptibleTask<ListenableFuture<V>> {
         private final AsyncCallable<V> callable;
 
-        @Override // com.google.common.util.concurrent.InterruptibleTask
-        /* bridge */ /* synthetic */ void afterRanInterruptibly(Object result, Throwable error) {
-            afterRanInterruptibly((ListenableFuture) ((ListenableFuture) result), error);
-        }
 
         TrustedFutureInterruptibleAsyncTask(AsyncCallable<V> callable) {
             this.callable = (AsyncCallable) Preconditions.checkNotNull(callable);

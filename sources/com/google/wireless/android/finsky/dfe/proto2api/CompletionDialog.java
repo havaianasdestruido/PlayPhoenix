@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class CompletionDialog extends GeneratedMessageLite<CompletionDialog, Builder> implements CompletionDialogOrBuilder {
+public final class CompletionDialog extends GeneratedMessageLite<CompletionDialog, CompletionDialog.Builder> implements CompletionDialogOrBuilder {
     private static final CompletionDialog DEFAULT_INSTANCE;
     private static volatile Parser<CompletionDialog> PARSER;
     private int bitField0_;
@@ -17,7 +17,7 @@ public final class CompletionDialog extends GeneratedMessageLite<CompletionDialo
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<CompletionDialog, Builder> implements CompletionDialogOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<CompletionDialog, CompletionDialog.Builder> implements CompletionDialogOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

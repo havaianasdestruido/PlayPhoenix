@@ -6,7 +6,9 @@ import android.view.SubMenu;
 
 /* loaded from: classes.dex */
 public class NavigationMenu extends MenuBuilder {
-    @Override // android.support.v7.view.menu.MenuBuilder, android.view.Menu
+        public NavigationMenu(Context context) {
+            super(context);
+        }
     public SubMenu addSubMenu(int group, int id, int categoryOrder, CharSequence title) {
         MenuItemImpl menuItemImpl = (MenuItemImpl) addInternal(group, id, categoryOrder, title);
         NavigationSubMenu navigationSubMenu = new NavigationSubMenu(getContext(), this, menuItemImpl);

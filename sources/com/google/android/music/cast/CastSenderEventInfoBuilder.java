@@ -1,6 +1,5 @@
 package com.google.android.music.cast;
 
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
 
 /* loaded from: classes.dex */

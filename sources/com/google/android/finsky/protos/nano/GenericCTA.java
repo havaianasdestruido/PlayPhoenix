@@ -7,13 +7,33 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class GenericCTA extends ExtendableMessageNano<GenericCTA> {
-    public AssistCard assistCard;
-    private int bitField0_;
-    public AssistCardButton button;
-    private String buttonMessage_;
-    public TextGroup buttonTextGroup;
-    public AssistCardIcon icon;
-    private String title_;
+    public com.google.android.finsky.protos.nano.AssistCard assistCard;
+
+    public com.google.android.finsky.protos.nano.AssistCardButton button;
+
+    public java.lang.String buttonMessage_;
+
+    public com.google.android.finsky.protos.nano.TextGroup buttonTextGroup;
+
+    public com.google.android.finsky.protos.nano.AssistCardIcon icon;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+
+
+
+    public int cachedSize;
+
+
+
+
+
+
 
     public GenericCTA() {
         clear();

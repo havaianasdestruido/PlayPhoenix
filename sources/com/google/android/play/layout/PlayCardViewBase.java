@@ -18,7 +18,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ImageView;
 import android.widget.TextView;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.cardview.CardViewGroupDelegate;
 import com.google.android.play.cardview.CardViewGroupDelegates;
 import com.google.android.play.utils.PlayTouchDelegate;

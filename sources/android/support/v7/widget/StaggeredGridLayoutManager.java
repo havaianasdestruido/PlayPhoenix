@@ -865,7 +865,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         int decoratedMeasurement2;
         boolean z;
         int endLine;
-        ?? r9 = 0;
+        int r9 = 0;
         this.mRemainingSpans.set(0, this.mSpanCount, true);
         if (this.mLayoutState.mInfinite) {
             i = layoutState.mLayoutDirection == 1 ? Integer.MAX_VALUE : RecyclerView.UNDEFINED_DURATION;

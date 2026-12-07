@@ -7,7 +7,7 @@ import com.google.wireless.android.finsky.dfe.proto2api.Link;
 import com.google.wireless.android.vending.common.proto2api.SharedProtos;
 
 /* loaded from: classes2.dex */
-public final class AppDetails extends GeneratedMessageLite<AppDetails, Builder> implements AppDetailsOrBuilder {
+public final class AppDetails extends GeneratedMessageLite<AppDetails, AppDetails.Builder> implements AppDetailsOrBuilder {
     private static final AppDetails DEFAULT_INSTANCE;
     private static volatile Parser<AppDetails> PARSER;
     private static final Internal.ListAdapter.Converter<Integer, SharedProtos.SharedEnums.TrackId> restrictedApkTrackId_converter_ = new Internal.ListAdapter.Converter<Integer, SharedProtos.SharedEnums.TrackId>() { // from class: com.google.wireless.android.finsky.dfe.apps.proto2api.AppDetails.1
@@ -35,7 +35,7 @@ public final class AppDetails extends GeneratedMessageLite<AppDetails, Builder> 
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AppDetails, Builder> implements AppDetailsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AppDetails, AppDetails.Builder> implements AppDetailsOrBuilder {
         private Builder() {
             super(AppDetails.DEFAULT_INSTANCE);
         }

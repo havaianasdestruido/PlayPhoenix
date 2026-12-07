@@ -89,7 +89,7 @@ public class zzjt implements zzjk {
                                 arrayList.add(str);
                                 this.zzsG.zza(zzfK2, "mlf");
                                 if (zza.zzKY != null) {
-                                    zzpj.zzXk.post(new Runnable(this) { // from class: com.google.android.gms.internal.zzjt.1
+                                    zzpj.zzXk.post(new Runnable() { // from class: com.google.android.gms.internal.zzjt.1
                                         @Override // java.lang.Runnable
                                         public void run() {
                                             try {
@@ -109,9 +109,8 @@ public class zzjt implements zzjk {
                             }
                         }
                     } catch (Throwable th2) {
-                        th = th2;
                         obj = obj2;
-                        throw th;
+                        // removed redundant rethrow: throw th2;
                     }
                 }
                 return zzjqVar;

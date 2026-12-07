@@ -57,7 +57,7 @@ public final class RealConnection implements Connection {
         this.route = route;
     }
 
-    public void connect(int i, int i2, int i3, List<ConnectionSpec> list, boolean z) throws RouteException {
+    public void connect(int i, int i2, int i3, List<ConnectionSpec> list, boolean z) throws RouteException, IOException {
         Socket createSocket;
         if (this.protocol != null) {
             throw new IllegalStateException("already connected");
@@ -70,25 +70,25 @@ public final class RealConnection implements Connection {
         }
         RouteException routeException = null;
         while (this.protocol == null) {
-            try {
-            } catch (IOException e) {
-                Util.closeQuietly(this.socket);
-                Util.closeQuietly(this.rawSocket);
-                this.socket = null;
-                this.rawSocket = null;
-                this.source = null;
-                this.sink = null;
-                this.handshake = null;
-                this.protocol = null;
-                if (routeException == null) {
-                    routeException = new RouteException(e);
-                } else {
-                    routeException.addConnectException(e);
-                }
-                if (!z || !connectionSpecSelector.connectionFailed(e)) {
-                    throw routeException;
-                }
+            {
             }
+                // Util.closeQuietly(this.socket);
+                // Util.closeQuietly(this.rawSocket);
+                // this.socket = null;
+                // this.rawSocket = null;
+                // this.source = null;
+                // this.sink = null;
+                // this.handshake = null;
+                // this.protocol = null;
+                // if (routeException == null) {
+                    // routeException = new RouteException(e);
+                // } else {
+                    // routeException.addConnectException(e);
+                // }
+                // if (!z || !connectionSpecSelector.connectionFailed(e)) {
+                    // throw routeException;
+                // }
+            // }
             if (proxy.type() != Proxy.Type.DIRECT && proxy.type() != Proxy.Type.HTTP) {
                 createSocket = new Socket(proxy);
                 this.rawSocket = createSocket;
@@ -170,10 +170,8 @@ public final class RealConnection implements Connection {
                     throw th;
                 }
             } catch (AssertionError e2) {
-                e = e2;
             }
         } catch (Throwable th2) {
-            th = th2;
             sSLSocket = null;
         }
     }

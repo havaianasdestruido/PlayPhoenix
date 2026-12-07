@@ -351,7 +351,7 @@ public abstract class ContainerDescriptor implements Parcelable {
             return document;
         }
         document.setId(getLocalId());
-        switch (AnonymousClass1.$SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[getType().ordinal()]) {
+        switch (ContainerDescriptor.AnonymousClass1.$SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[getType().ordinal()]) {
             case 1:
                 document.setType(Document.Type.RADIO);
                 document.setTitle(getName());
@@ -461,5 +461,20 @@ public abstract class ContainerDescriptor implements Parcelable {
                 throw new IllegalArgumentException(sb.toString());
         }
         document.setId(j);
+    }
+
+    static final class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type;
+
+        static {
+            int[] arr = new int[Type.values().length];
+            $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type = arr;
+            for (int i = 0; i < arr.length; i++) {
+                arr[i] = i + 1;
+            }
+        }
+
+        private AnonymousClass1() {
+        }
     }
 }

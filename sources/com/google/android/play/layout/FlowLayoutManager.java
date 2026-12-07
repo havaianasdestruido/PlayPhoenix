@@ -18,7 +18,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.utils.Compound;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -39,7 +39,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
     private int mPendingScrollPosition;
     private int mPendingScrollPositionOffset;
     private boolean mRespectChildLayoutRequests;
-    private final List<ParagraphInfo> mSections;
+    private List<ParagraphInfo> mSections = null;
     private boolean mTrueAnchorAtPositionZero;
     private OnViewRenderedListener mViewRenderedListener;
     private boolean mWasViewRenderedListenerAutoRegistered;
@@ -1716,7 +1716,6 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
                 }
                 i2 = i3;
             } catch (RuntimeException e2) {
-                e = e2;
             }
         }
         return i;

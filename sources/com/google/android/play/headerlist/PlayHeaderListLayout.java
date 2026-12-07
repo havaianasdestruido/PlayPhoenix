@@ -36,7 +36,7 @@ import android.widget.TextView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.viewpager.widget.ViewPager;
 import androidx.viewpager.widget.ViewPagerHelper;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.animation.AnimationCompat;
 import com.google.android.play.headerlist.PlayScrollableContentView;
 import com.google.android.play.widget.ScrollProxyView;

@@ -22,6 +22,8 @@ public abstract class a implements com.google.c.a.f<Character> {
     public static final a m = a();
     public static final a n = b();
 
+    public a o;
+
     public abstract boolean a(char c2);
 
     public static a a() {

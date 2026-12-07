@@ -55,9 +55,9 @@ public class zzp {
                     return;
                 }
                 try {
-                    if (zzjz.this != null) {
-                        if (!zzjz.this.getOverrideClickHandling()) {
-                            zzjz.this.zzl(com.google.android.gms.dynamic.zzd.zzJ(view));
+                    if (zzjzVar != null) {
+                        if (!zzjzVar.getOverrideClickHandling()) {
+                            zzjzVar.zzl(com.google.android.gms.dynamic.zzd.zzJ(view));
                             zzaVar2 = zzaVar;
                             zzaVar2.onClick();
                             return;
@@ -205,22 +205,22 @@ public class zzp {
             public void zza(zzqr zzqrVar2, boolean z) {
                 try {
                     JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("headline", zzgq.this.getHeadline());
-                    jSONObject.put("body", zzgq.this.getBody());
-                    jSONObject.put("call_to_action", zzgq.this.getCallToAction());
-                    jSONObject.put("price", zzgq.this.getPrice());
-                    jSONObject.put("star_rating", String.valueOf(zzgq.this.getStarRating()));
-                    jSONObject.put("store", zzgq.this.getStore());
-                    jSONObject.put("icon", zzp.zza(zzgq.this.zzfZ()));
+                    jSONObject.put("headline", zzgqVar.getHeadline());
+                    jSONObject.put("body", zzgqVar.getBody());
+                    jSONObject.put("call_to_action", zzgqVar.getCallToAction());
+                    jSONObject.put("price", zzgqVar.getPrice());
+                    jSONObject.put("star_rating", String.valueOf(zzgqVar.getStarRating()));
+                    jSONObject.put("store", zzgqVar.getStore());
+                    jSONObject.put("icon", zzp.zza(zzgqVar.zzfZ()));
                     JSONArray jSONArray = new JSONArray();
-                    List<Object> images = zzgq.this.getImages();
+                    List<Object> images = zzgqVar.getImages();
                     if (images != null) {
                         for (Object obj : images) {
                             jSONArray.put(zzp.zza(zzp.zzf(obj)));
                         }
                     }
                     jSONObject.put("images", jSONArray);
-                    jSONObject.put("extras", zzp.zza(zzgq.this.getExtras(), str));
+                    jSONObject.put("extras", zzp.zza(zzgqVar.getExtras(), str));
                     JSONObject jSONObject2 = new JSONObject();
                     jSONObject2.put("assets", jSONObject);
                     jSONObject2.put("template_id", TrackJson.MEDIA_TYPE_PODCAST_EPISODE);
@@ -238,20 +238,20 @@ public class zzp {
             public void zza(zzqr zzqrVar2, boolean z) {
                 try {
                     JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("headline", zzgr.this.getHeadline());
-                    jSONObject.put("body", zzgr.this.getBody());
-                    jSONObject.put("call_to_action", zzgr.this.getCallToAction());
-                    jSONObject.put("advertiser", zzgr.this.getAdvertiser());
-                    jSONObject.put("logo", zzp.zza(zzgr.this.zzge()));
+                    jSONObject.put("headline", zzgrVar.getHeadline());
+                    jSONObject.put("body", zzgrVar.getBody());
+                    jSONObject.put("call_to_action", zzgrVar.getCallToAction());
+                    jSONObject.put("advertiser", zzgrVar.getAdvertiser());
+                    jSONObject.put("logo", zzp.zza(zzgrVar.zzge()));
                     JSONArray jSONArray = new JSONArray();
-                    List<Object> images = zzgr.this.getImages();
+                    List<Object> images = zzgrVar.getImages();
                     if (images != null) {
                         for (Object obj : images) {
                             jSONArray.put(zzp.zza(zzp.zzf(obj)));
                         }
                     }
                     jSONObject.put("images", jSONArray);
-                    jSONObject.put("extras", zzp.zza(zzgr.this.getExtras(), str));
+                    jSONObject.put("extras", zzp.zza(zzgrVar.getExtras(), str));
                     JSONObject jSONObject2 = new JSONObject();
                     jSONObject2.put("assets", jSONObject);
                     jSONObject2.put("template_id", TrackJson.MEDIA_TYPE_TRACK);
@@ -298,7 +298,7 @@ public class zzp {
 
     private static String zzb(zzha zzhaVar) {
         String str;
-        IObjectWrapper zzfY;
+        IObjectWrapper zzfY = null;
         try {
             zzfY = zzhaVar.zzfY();
         } catch (RemoteException e) {

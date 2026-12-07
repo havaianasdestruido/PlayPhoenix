@@ -72,7 +72,6 @@ import com.google.android.play.utils.PlayUtils;
 import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
 import com.google.wireless.android.play.logging.proto.PlayLoggingClient;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import com.google.wireless.android.skyjam.proto.log.client.PlayerError;
 import com.google.wireless.android.skyjam.proto.log.client.nano.MusicClientEvent;
 import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
@@ -279,8 +278,7 @@ public class MusicEventLogger {
                     Log.e("MusicLogger", "Error in creating PlayEventLogger", e);
                     return playEventLoggerWrapper;
                 }
-            } catch (Exception e2) {
-                e = e2;
+            } catch (Exception e) {
             }
         } else {
             return playEventLoggerWrapper;
@@ -307,12 +305,6 @@ public class MusicEventLogger {
     }
 
     public void logInnerjamRequestTriggeredAsync(final PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo.TriggerType triggerType, final PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo.TriggerResult triggerResult) {
-        MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.eventlog.MusicEventLogger.4
-            @Override // java.lang.Runnable
-            public void run() {
-                MusicEventLogger.this.logInnerjamRequestTriggered(triggerType, triggerResult, PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo.BypassReason.UNKNOWN_BYPASS_REASON);
-            }
-        });
     }
 
     void logInnerjamRequestTriggered(PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo.TriggerType triggerType, PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo.TriggerResult triggerResult, PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamRequestTriggerInfo.BypassReason bypassReason) {
@@ -374,79 +366,6 @@ public class MusicEventLogger {
     }
 
     public void logPlayEvent(ContainerDescriptor containerDescriptor, MusicFile musicFile, boolean isRemote, PlaybackJustification justification, long positionMillis, long durationMillis, final PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer) {
-        if (positionMillis <= 0) {
-            StringBuilder sb = new StringBuilder(34);
-            sb.append("bad position: ");
-            sb.append(positionMillis);
-            Log.e("MusicLogger", sb.toString());
-            positionMillis = 0;
-        }
-        if (durationMillis <= 0) {
-            StringBuilder sb2 = new StringBuilder(34);
-            sb2.append("bad duration: ");
-            sb2.append(durationMillis);
-            Log.e("MusicLogger", sb2.toString());
-            durationMillis = 0;
-        }
-        if ((this.mEventLogger == null && this.mGTMClient == null) || musicFile == null) {
-            return;
-        }
-        int i = (int) (positionMillis / 1000);
-        int i2 = (int) (durationMillis / 1000);
-        PlayMusicLogClient.PlaylogMusicClientExtension.Storage translateLocalCopyType = translateLocalCopyType(musicFile.getLocalCopyType());
-        PlayMusicLogClient.PlaylogMusicClientExtension.Container translateContainerDescriptor = translateContainerDescriptor(containerDescriptor, musicFile);
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
-        String trackMetajamId = musicFile.getTrackMetajamId();
-        String sourceId = musicFile.getSourceId();
-        if (!TextUtils.isEmpty(trackMetajamId)) {
-            musicClientEvent.playerEvent.trackMetajamId = trackMetajamId;
-        }
-        if (musicFile.isSourceTypeLocker() && !TextUtils.isEmpty(sourceId)) {
-            musicClientEvent.playerEvent.trackLockerId = sourceId;
-        }
-        musicClientEvent.playerEvent.audioPlayer = audioPlayer;
-        musicClientEvent.playerEvent.controller = getController();
-        musicClientEvent.playerEvent.isRemote = Boolean.valueOf(isRemote);
-        musicClientEvent.playerEvent.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.PLAY;
-        musicClientEvent.playerEvent.playInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayInfo();
-        musicClientEvent.playerEvent.playInfo.explicitPlay = Boolean.valueOf(justification.isUserExplicit());
-        musicClientEvent.playerEvent.playInfo.storage = translateLocalCopyType;
-        musicClientEvent.playerEvent.playInfo.container = translateContainerDescriptor;
-        musicClientEvent.playerEvent.playInfo.trackLengthPlayedSec = Integer.valueOf(i);
-        musicClientEvent.playerEvent.playInfo.totalTrackLengthSec = Integer.valueOf(i2);
-        SoundAdsManager soundAdsManager = SoundAdsManager.getInstance();
-        if (soundAdsManager != null && !TextUtils.isEmpty(trackMetajamId) && soundAdsManager.isSoundAd(musicFile.getTrackMetajamId())) {
-            musicClientEvent.playerEvent.playInfo.playbackReason = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayInfo.PlaybackReason.AUDIO_AD;
-        } else {
-            musicClientEvent.playerEvent.playInfo.playbackReason = justification.getPlaybackReason();
-        }
-        Optional<String> distilledContextToken = justification.getDistilledContextToken(this.mContext);
-        if (distilledContextToken.isPresent()) {
-            musicClientEvent.playerEvent.playInfo.distilledContextToken = distilledContextToken.get();
-        }
-        if (translateLocalCopyType == PlayMusicLogClient.PlaylogMusicClientExtension.Storage.SIDE_LOADED && Feature.get().isSideloadedMetadataLoggingV1Enabled() && UdcPreferences.isDeviceInformationEnabled(this.mContext, this.mMusicPreferences.getSeletectedAccountForDisplay())) {
-            setSideloadedMetadataFields(musicFile, musicClientEvent.playerEvent);
-        }
-        logEvent(musicClientEvent);
-        GoogleTagManagerClient googleTagManagerClient = this.mGTMClient;
-        if (googleTagManagerClient != null) {
-            Object[] objArr = new Object[4];
-            objArr[0] = "container_type";
-            objArr[1] = translateContainerDescriptor == null ? null : Integer.valueOf(translateContainerDescriptor.containerType.getNumber());
-            objArr[2] = "storage";
-            objArr[3] = Integer.valueOf(translateLocalCopyType.getNumber());
-            googleTagManagerClient.logEvent("gtm_play_info", objArr);
-            if (i2 == i) {
-                GoogleTagManagerClient googleTagManagerClient2 = this.mGTMClient;
-                Object[] objArr2 = new Object[4];
-                objArr2[0] = "container_type";
-                objArr2[1] = translateContainerDescriptor != null ? Integer.valueOf(translateContainerDescriptor.containerType.getNumber()) : null;
-                objArr2[2] = "storage";
-                objArr2[3] = Integer.valueOf(translateLocalCopyType.getNumber());
-                googleTagManagerClient2.logEvent("gtm_play_info:FULL_PLAY", objArr2);
-            }
-        }
     }
 
     static void setSideloadedMetadataFields(MusicFile musicFile, PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo) {
@@ -589,30 +508,6 @@ public class MusicEventLogger {
     }
 
     protected void logSeekEvent(boolean isRemote, long musicId, long curPositionMillis, long seekPositionMillis, PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer) {
-        try {
-            MusicFile summaryMusicFile = this.mMusicFileDatabaseRepository.get().getSummaryMusicFile(musicId);
-            MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
-            String trackMetajamId = summaryMusicFile.getTrackMetajamId();
-            String sourceId = summaryMusicFile.getSourceId();
-            if (!TextUtils.isEmpty(trackMetajamId)) {
-                musicClientEvent.playerEvent.trackMetajamId = trackMetajamId;
-            }
-            if (summaryMusicFile.isSourceTypeLocker() && !TextUtils.isEmpty(sourceId)) {
-                musicClientEvent.playerEvent.trackLockerId = sourceId;
-            }
-            musicClientEvent.playerEvent.audioPlayer = audioPlayer;
-            musicClientEvent.playerEvent.controller = getController();
-            musicClientEvent.playerEvent.isRemote = Boolean.valueOf(isRemote);
-            musicClientEvent.playerEvent.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.SEEK;
-            musicClientEvent.playerEvent.seekInfo = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SeekInfo.newBuilder().setPlaybackPositionMillis((int) curPositionMillis).setNewPlaybackPositionMillis((int) seekPositionMillis).build();
-            logEvent(musicClientEvent);
-        } catch (DataNotFoundException e) {
-            StringBuilder sb = new StringBuilder(47);
-            sb.append("Couldn't get MusicFile for ");
-            sb.append(musicId);
-            Log.e("MusicLogger", sb.toString());
-        }
     }
 
     public void logPlaybackErrorAsync(final Store store, final ContentIdentifier id, final boolean isRemote, final long positionMillis, final PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer, final PlayerError.Type errorCode) {
@@ -849,36 +744,12 @@ public class MusicEventLogger {
     }
 
     public void logTutorialCardImpression(String collectionId, PlayMusicLogClient.PlaylogMusicClientExtension.Section section) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new PlayMusicLogClient.PlaylogMusicClientExtension.Card();
-        card.section = section;
-        card.collection = PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection.newBuilder().setCollectionType(collectionId).build();
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.CARDS_IMPRESSION;
-        musicClientEvent.navigationEvent.cardsImpressionInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardsImpressionInfo();
-        musicClientEvent.navigationEvent.cardsImpressionInfo.card = new PlayMusicLogClient.PlaylogMusicClientExtension.Card[]{card};
-        logEvent(musicClientEvent);
     }
 
     public void logTutorialCardClick(String collectionId, int tutorialCardOptionClicked, PlayMusicLogClient.PlaylogMusicClientExtension.Section section) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new PlayMusicLogClient.PlaylogMusicClientExtension.Card();
-        card.section = section;
-        card.collection = PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection.newBuilder().setCollectionType(collectionId).build();
-        card.position = Integer.valueOf(tutorialCardOptionClicked);
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.CARD_CLICKED;
-        musicClientEvent.navigationEvent.cardClickedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
-        musicClientEvent.navigationEvent.cardClickedInfo.card = card;
-        logEvent(musicClientEvent);
     }
 
     public void logUpsellClick(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo.UpsellAction upsellAction, PlayMusicLogClient.PlaylogMusicClientExtension.SignupFlowEntryPoint signupFlowEntryPoint) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.UPSELL_CLICKED;
-        musicClientEvent.navigationEvent.upsellClickedInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo.newBuilder().setUpsellAction(upsellAction).setSignupFlowEntryPoint(signupFlowEntryPoint).build();
-        logEvent(musicClientEvent);
     }
 
     public void logSoundSearchStart() {
@@ -889,19 +760,6 @@ public class MusicEventLogger {
     }
 
     public void logSoundSearchResult(Uri result) {
-        if (result == null) {
-            return;
-        }
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.SOUND_SEARCH;
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo.newBuilder();
-        SoundSearchContract.SoundSearchResultStatus valueOf = SoundSearchContract.SoundSearchResultStatus.valueOf(result.getQueryParameter("resultStatus"));
-        if (valueOf != SoundSearchContract.SoundSearchResultStatus.EMPTY) {
-            newBuilder.setOutcome(translateNonEmptySoundSearchResult(valueOf));
-        }
-        musicClientEvent.navigationEvent.soundSearchInfo = newBuilder.build();
-        logEvent(musicClientEvent);
     }
 
     private static MusicClientEvent newNavigationSearchEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType type) {
@@ -936,66 +794,9 @@ public class MusicEventLogger {
     }
 
     private void logEntitySuggestAction(String query, String suggestion, int suggestionPosition, int searchType, String metajamId, String stationSeedId, int stationSeedType, PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.EntitySuggestionAction action) {
-        MusicClientEvent newNavigationSearchEvent = newNavigationSearchEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType.SEARCH_SUGGESTION_CLICKED);
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo searchInfo = newNavigationSearchEvent.navigationEvent.searchInfo;
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo suggestionInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo();
-        searchInfo.suggestionClickedInfo = suggestionInfo;
-        suggestionInfo.originalQuery = query;
-        suggestionInfo.suggestedQuery = suggestion;
-        suggestionInfo.suggestionPos = Integer.valueOf(suggestionPosition);
-        suggestionInfo.suggestionCategory = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionCategory.ENTITY_SUGGESTION;
-        suggestionInfo.entitySuggestionAction = action;
-        suggestionInfo.suggestionSource = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionSource.POPULAR_FROM_SERVER;
-        suggestionInfo.clickedCard = new PlayMusicLogClient.PlaylogMusicClientExtension.Card();
-        suggestionInfo.clickedCard.section = PlayMusicLogClient.PlaylogMusicClientExtension.Section.SEARCH;
-        PlayMusicLogClient.PlaylogMusicClientExtension.Container container = new PlayMusicLogClient.PlaylogMusicClientExtension.Container();
-        suggestionInfo.clickedCard.container = container;
-        PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.newBuilder();
-        if (searchType == 1) {
-            container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.TRACK;
-            if (metajamId != null) {
-                newBuilder.setTrackId(metajamId);
-            }
-        } else if (searchType == 2) {
-            container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ARTIST;
-            if (metajamId != null) {
-                newBuilder.setArtistId(metajamId);
-            }
-        } else if (searchType == 3) {
-            container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ALBUM;
-            if (metajamId != null) {
-                newBuilder.setAlbumId(metajamId);
-            }
-        } else if (searchType == 6) {
-            container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.RADIO;
-            PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.Builder newBuilder2 = PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.newBuilder();
-            if (stationSeedId != null) {
-                newBuilder2.setCuratedStationId(stationSeedId);
-            }
-            newBuilder.setRadioSeed(newBuilder2.setSeedType(stationSeedType));
-        } else if (searchType == 7) {
-            container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.SITUATION;
-            if (metajamId != null) {
-                newBuilder.setSituationId(metajamId);
-            }
-        } else if (searchType == 9) {
-            container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PODCAST_SERIES;
-            if (metajamId != null) {
-                newBuilder.setPodcastSeriesId(metajamId);
-            }
-        } else {
-            container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.UNKNOWN_CONTAINER_TYPE;
-        }
-        container.containerId = newBuilder.build();
-        logEvent(newNavigationSearchEvent);
     }
 
     public void logSearchExplicitQuery(String query, int resultCount) {
-        MusicClientEvent newNavigationSearchEvent = newNavigationSearchEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType.EXPLICIT_SEARCH_QUERY);
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo searchInfo = newNavigationSearchEvent.navigationEvent.searchInfo;
-        searchInfo.searchResultCount = Integer.valueOf(resultCount);
-        searchInfo.explicitSearchQueryInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo.newBuilder().setExplicitSearchQuery(query).build();
-        logEvent(newNavigationSearchEvent);
     }
 
     public void logSearchOpened() {
@@ -1007,43 +808,15 @@ public class MusicEventLogger {
     }
 
     public void logTrackDownloadFirstBufferReceived(ContentIdentifier id, String remoteId, TrackOwner owner, String url, int priority, long seekMillis, long latencyMillis, int networkType, int networkSubtype) {
-        if (DEBUG) {
-            Log.d("MusicLogger", "logTrackDownloadFirstBufferReceived");
-        }
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder();
-        setTrackDownloadCommonFields(id, remoteId, owner, newBuilder);
-        setDownloadCommonFields(priority, networkType, networkSubtype, newBuilder);
-        musicClientEvent.downloadEventGws = newBuilder.setDownloadEventType(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadEventType.FIRST_BUFFER_RECEIVED).setDownloadSeekMillis(seekMillis).setFirstByteLatencyMillis(latencyMillis).setFinalHttpUrl(url).build();
-        logEvent(musicClientEvent);
     }
 
     public void logTrackDownloadHttpResponse(String remoteId, int responseCode) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.downloadEventGws = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder().setDownloadEventType(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadEventType.HTTP_RESPONSE).setDownloadContentType(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadContentType.TRACK).setTrackRemoteId(remoteId).setHttpResponseCode(responseCode).build();
-        logEvent(musicClientEvent);
     }
 
     public void logTrackDownloadFinalStreamingUrl(String remoteId, String initialUrl, String url, String rangeHeaderValue) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder finalHttpUrl = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder().setDownloadContentType(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadContentType.TRACK).setDownloadEventType(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadEventType.HTTP_REQUEST).setTrackRemoteId(remoteId).setInitialHttpUrl(initialUrl).setFinalHttpUrl(url);
-        if (rangeHeaderValue != null) {
-            finalHttpUrl.setHttpRangeHeaderValue(rangeHeaderValue);
-        }
-        musicClientEvent.downloadEventGws = finalHttpUrl.build();
-        logEvent(musicClientEvent);
     }
 
     public void logCompletedTrackDownload(ContentIdentifier id, String remoteId, TrackOwner owner, String url, long size, long completeLatencyMillis, long firstByteLatencyMillis, int priority, int networkType, int networkSubtype, int downloadAttempts, int waitTime, int[] packetLatencyCounts) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadPacketLatencyInfo createPacketLatencyInfo;
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder();
-        setTrackDownloadCommonFields(id, remoteId, owner, newBuilder);
-        setDownloadCommonFields(priority, networkType, networkSubtype, newBuilder);
-        newBuilder.setFirstByteLatencyMillis(firstByteLatencyMillis).setFinalHttpUrl(url);
-        if (Feature.get().isDownloadLatencyLoggingEnabled() && (createPacketLatencyInfo = createPacketLatencyInfo(packetLatencyCounts)) != null) {
-            newBuilder.setDownloadPacketLatencyInfo(createPacketLatencyInfo);
-        }
-        logCompletedDownload(size, completeLatencyMillis, downloadAttempts, waitTime, newBuilder);
     }
 
     PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadPacketLatencyInfo createPacketLatencyInfo(int[] counts) {
@@ -1104,13 +877,6 @@ public class MusicEventLogger {
     }
 
     public void logCompletedArtDownload(String url, long size, long completeLatencyMillis, int priority, int networkType, int networkSubtype, int downloadAttempts, int waitTime) {
-        if (this.mArtDownloadLogCounter != 0) {
-            return;
-        }
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder();
-        setArtDownloadCommonFields(url, newBuilder);
-        setDownloadCommonFields(priority, networkType, networkSubtype, newBuilder);
-        logCompletedDownload(size, completeLatencyMillis, downloadAttempts, waitTime, newBuilder);
     }
 
     private void logCompletedDownload(long size, long completeLatencyMillis, int downloadAttempts, int waitTime, PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder downloadEventInfo) {
@@ -1124,21 +890,9 @@ public class MusicEventLogger {
     }
 
     public void logTrackDownloadIOException(ContentIdentifier id, String remoteId, TrackOwner owner, int priority, long seekMillis, int networkType, int networkSubtype) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder();
-        setTrackDownloadCommonFields(id, remoteId, owner, newBuilder);
-        setDownloadCommonFields(priority, networkType, networkSubtype, newBuilder);
-        newBuilder.setDownloadSeekMillis(seekMillis);
-        logDownloadIOException(newBuilder);
     }
 
     public void logArtDownloadIOException(String url, int priority, int networkType, int networkSubtype) {
-        if (this.mArtDownloadLogCounter != 0) {
-            return;
-        }
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder();
-        setArtDownloadCommonFields(url, newBuilder);
-        setDownloadCommonFields(priority, networkType, networkSubtype, newBuilder);
-        logDownloadIOException(newBuilder);
     }
 
     private void logDownloadIOException(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder downloadEventInfo) {
@@ -1149,30 +903,12 @@ public class MusicEventLogger {
     }
 
     public void logTrackDownloadServiceUnavailable(ContentIdentifier id, String remoteId, TrackOwner owner, int priority, long seekMillis, int networkType, int networkSubtype) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder();
-        setTrackDownloadCommonFields(id, remoteId, owner, newBuilder);
-        setDownloadCommonFields(priority, networkType, networkSubtype, newBuilder);
-        musicClientEvent.downloadEventGws = newBuilder.setDownloadEventType(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadEventType.SERVICE_UNAVAILABLE).setDownloadSeekMillis(seekMillis).build();
-        logEvent(musicClientEvent);
     }
 
     public void logTrackDownloadHttpError(ContentIdentifier id, String remoteId, TrackOwner owner, int priority, long seekMillis, int httpError, int networkType, int networkSubtype, String httpUrl) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder();
-        setTrackDownloadCommonFields(id, remoteId, owner, newBuilder);
-        setDownloadCommonFields(priority, networkType, networkSubtype, newBuilder);
-        newBuilder.setDownloadSeekMillis(seekMillis).setFinalHttpUrl(httpUrl);
-        logDownloadHttpError(httpError, newBuilder);
     }
 
     public void logArtDownloadHttpError(String url, int priority, int httpError, int networkType, int networkSubtype) {
-        if (this.mArtDownloadLogCounter != 0) {
-            return;
-        }
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder();
-        setArtDownloadCommonFields(url, newBuilder);
-        setDownloadCommonFields(priority, networkType, networkSubtype, newBuilder);
-        logDownloadHttpError(httpError, newBuilder);
     }
 
     public void logDownloadHttpError(int httpError, PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder downloadEventInfo) {
@@ -1183,39 +919,9 @@ public class MusicEventLogger {
     }
 
     public void logArtDownload(String url) {
-        this.mArtDownloadLogCounter = (this.mArtDownloadLogCounter + 1) % 10;
-        if (this.mArtDownloadLogCounter != 0) {
-            return;
-        }
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.Builder downloadEventType = PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.newBuilder().setDownloadEventType(PlayMusicLogClient.PlaylogMusicClientExtension.DownloadEventInfo.DownloadEventType.HTTP_REQUEST);
-        setArtDownloadCommonFields(url, downloadEventType);
-        musicClientEvent.downloadEventGws = downloadEventType.build();
-        logEvent(musicClientEvent);
     }
 
     public void logMusicAppLink(String url, Intent intent) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.APP_STARTED;
-        musicClientEvent.navigationEvent.appStartedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AppStartedInfo();
-        musicClientEvent.navigationEvent.appStartedInfo.url = url;
-        if (intent != null && !StringUtils.isBlank(intent.getAction())) {
-            PlayMusicLogClient.PlaylogMusicClientExtension.Intent.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.Intent.newBuilder();
-            String action = intent.getAction();
-            if (action != null) {
-                newBuilder.setAction(action);
-            }
-            musicClientEvent.navigationEvent.appStartedInfo.intent = newBuilder.build();
-        }
-        if (AppInviteReferral.hasReferral(intent)) {
-            musicClientEvent.navigationEvent.appStartedInfo.durableDeepLinkInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.DurableDeepLinkInfo.newBuilder().setInvitationId(AppInviteReferral.getInvitationId(intent)).setOpenedFromAppStore(AppInviteReferral.isOpenedFromPlayStore(intent)).build();
-        }
-        logEvent(musicClientEvent);
-        GoogleTagManagerClient googleTagManagerClient = this.mGTMClient;
-        if (googleTagManagerClient != null) {
-            googleTagManagerClient.logEvent("gtm_app_started_info", "url", url);
-        }
     }
 
     public void logUIStarted() {
@@ -1229,57 +935,9 @@ public class MusicEventLogger {
     }
 
     public void logSubscriptionCancellationReason(PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo.CancellationReason reason, String otherReason) {
-        if (reason != PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo.CancellationReason.OTHER && !TextUtils.isEmpty(otherReason)) {
-            int number = reason.getNumber();
-            StringBuilder sb = new StringBuilder(63);
-            sb.append("Free text entry is not allowed for selected reason: ");
-            sb.append(number);
-            Log.e("MusicLogger", sb.toString());
-            return;
-        }
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.signupEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
-        musicClientEvent.signupEvent.signupEventType = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SignupEventType.SUBSCRIPTION_CANCELLATION;
-        PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo.newBuilder();
-        if (reason != null) {
-            newBuilder.setCancellationReason(reason);
-        }
-        if (otherReason != null) {
-            newBuilder.setOtherReasonForCancellation(otherReason);
-        }
-        musicClientEvent.signupEvent.subscriptionCancellationInfo = newBuilder.build();
-        logEvent(musicClientEvent);
     }
 
     public void logSignupStep(PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo.DeviceSignupStep signupStep, PlayMusicLogClient.PlaylogMusicClientExtension.SignupFlowEntryPoint entryPoint) {
-        String str;
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.signupEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
-        musicClientEvent.signupEvent.signupEventType = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SignupEventType.DEVICE_SIGNUP_PAGE_VIEW;
-        musicClientEvent.signupEvent.deviceSignupPageViewInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo();
-        musicClientEvent.signupEvent.deviceSignupPageViewInfo.deviceSignupStep = signupStep;
-        musicClientEvent.signupEvent.deviceSignupPageViewInfo.signupFlowEntryPoint = entryPoint;
-        if (this.mMusicPreferences.isNautilusEnabled()) {
-            PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo.Builder currentOfferType = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo.newBuilder().setCurrentOfferType(getOfferType());
-            currentOfferType.setDaysUntilExpiration((int) TimeUnit.MILLISECONDS.toDays(ConfigUtils.getNautilusExpirationTimeInMillisec() - this.mClock.nowAsDate().getTime()));
-            musicClientEvent.signupEvent.currentOfferInfo = currentOfferType.build();
-        }
-        logEvent(musicClientEvent);
-        if (this.mGTMClient != null) {
-            int i = AnonymousClass28.$SwitchMap$com$google$wireless$android$skyjam$proto$log$client$PlayMusicLogClient$PlaylogMusicClientExtension$SignupEventInfo$DeviceSignupPageViewInfo$DeviceSignupStep[signupStep.ordinal()];
-            if (i == 1) {
-                str = "gtm_signup_event_info:SUBSCRIPTION_SIGNUP_STARTED";
-            } else if (i == 2) {
-                str = "gtm_signup_event_info:SUBSCRIPTION_SIGNUP_COMPLETED";
-            } else if (i == 3) {
-                str = "gtm_signup_event_info:WS_WARM_WELCOME";
-            } else {
-                str = null;
-            }
-            if (!TextUtils.isEmpty(str)) {
-                this.mGTMClient.logEvent(str, new Object[0]);
-            }
-        }
     }
 
     private PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo.CurrentOfferType getOfferType() {
@@ -1425,11 +1083,6 @@ public class MusicEventLogger {
     }
 
     public void logYouTubeVideoViewed(final String videoId) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.YOUTUBE_VIDEO_WATCHED;
-        musicClientEvent.navigationEvent.youtubeVideoWatchedInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo.newBuilder().setVideoId(videoId).build();
-        logEvent(musicClientEvent);
     }
 
     public void logNavBarOpened() {
@@ -1440,23 +1093,9 @@ public class MusicEventLogger {
     }
 
     public void logNavBarItemClicked(PlayMusicLogClient.PlaylogMusicClientExtension.Section section) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.NAVBAR_ITEM_CLICKED;
-        musicClientEvent.navigationEvent.navbarItemClickedInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo.newBuilder().setSection(section).build();
-        logEvent(musicClientEvent);
     }
 
     protected void logAudioAdEvent(long responseLatencyMillis, PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult, Optional<AdError.AdErrorCode> errorCode, boolean isCompanionAdsShown, long totalAdLengthMillis) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
-        PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo.Builder totalAdLengthMillis2 = PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo.newBuilder().setUnitPlatform(getUnitPlatform()).setResponseLatencyMillis(responseLatencyMillis).setRenderResult(renderResult).setNetworkType(translateNetworkType(getNetworkType())).setCompanionAdShown(isCompanionAdsShown).setTotalAdLengthMillis(totalAdLengthMillis);
-        if (errorCode.isPresent()) {
-            totalAdLengthMillis2.setErrorCode(translateAdErrorCode(errorCode.get()));
-        }
-        adEventInfo.setAudioAdEventInfo(totalAdLengthMillis2.build());
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.adEvent = adEventInfo;
-        logEvent(musicClientEvent);
     }
 
     public void logAudioAdEventLoadedAsync(long responseLatencyMillis, boolean isCompanionAdsShown, long totalAdLengthMillis) {
@@ -1498,15 +1137,6 @@ public class MusicEventLogger {
     }
 
     protected void logVideoAdEvent(String size, long responseLatencyMillis, PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult, Optional<AdError.AdErrorCode> errorCode) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
-        PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo.Builder networkType = PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo.newBuilder().setSize(translateVideoAdSize(size)).setUnitPlatform(getUnitPlatform()).setResponseLatencyMillis(responseLatencyMillis).setRenderResult(renderResult).setNetworkType(translateNetworkType(getNetworkType()));
-        if (errorCode.isPresent()) {
-            networkType.setErrorCode(translateAdErrorCode(errorCode.get()));
-        }
-        adEventInfo.setVideoAdEventInfo(networkType.build());
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.adEvent = adEventInfo;
-        logEvent(musicClientEvent);
     }
 
     public void logVideoAdEventLoadedAsync(final String adSize, final long responseLatencyMillis) {
@@ -1531,15 +1161,6 @@ public class MusicEventLogger {
     }
 
     protected void logDisplayAdEvent(AdSize size, long responseLatencyMillis, PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult, Optional<Integer> errorCode) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
-        PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo.Builder networkType = PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo.newBuilder().setSize(translateDisplayAdSize(size)).setUnitPlatform(getUnitPlatform()).setResponseLatencyMillis(responseLatencyMillis).setRenderResult(renderResult).setNetworkType(translateNetworkType(getNetworkType()));
-        if (errorCode.isPresent()) {
-            networkType.setErrorCode(translateDisplayAdErrorCode(errorCode.get()));
-        }
-        adEventInfo.setDisplayAdEventInfo(networkType.build());
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.adEvent = adEventInfo;
-        logEvent(musicClientEvent);
     }
 
     public void logDisplayAdEventLoadedAsync(final AdSize adSize, final long responseLatencyMillis) {
@@ -1556,35 +1177,12 @@ public class MusicEventLogger {
     }
 
     public void logVoiceActionQuery(String query, String deeplink, String mediaFocus) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.APP_STARTED;
-        musicClientEvent.navigationEvent.appStartedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AppStartedInfo();
-        PlayMusicLogClient.PlaylogMusicClientExtension.Intent.Builder extraMediaFocus = PlayMusicLogClient.PlaylogMusicClientExtension.Intent.newBuilder().setAction("android.media.action.MEDIA_PLAY_FROM_SEARCH").setExtraMediaFocus(translateMediaFocusExtra(mediaFocus));
-        if (deeplink != null) {
-            extraMediaFocus.setVoiceQueryDeepLink(deeplink);
-        }
-        if (query != null) {
-            extraMediaFocus.setVoiceQuery(query);
-        }
-        musicClientEvent.navigationEvent.appStartedInfo.intent = extraMediaFocus.build();
-        logEvent(musicClientEvent);
     }
 
     public void logDroppedUserActivityEvent(int eventType, int numDropped) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.activityEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo();
-        musicClientEvent.activityEvent.activityEventType = PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventType.ACTIVITY_EVENT_DROPPED;
-        musicClientEvent.activityEvent.activityEventDropped = PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped.newBuilder().setEventType(translateActivityEventType(eventType)).setNumDropped(numDropped).build();
-        logEvent(musicClientEvent);
     }
 
     public void logGcmEvent(PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.EventType eventType, PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo.InitiatingEvent initiatingEvent, PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo.GcmResult gcmResult) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.gcmEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo();
-        musicClientEvent.gcmEventInfo.eventType = eventType;
-        musicClientEvent.gcmEventInfo.operationInfo = PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo.newBuilder().setInitiatingEvent(initiatingEvent).setGcmResult(gcmResult).build();
-        logEvent(musicClientEvent);
     }
 
     public void logNotificationReceivedLightTickleEvent(String notificationId) {
@@ -1597,17 +1195,6 @@ public class MusicEventLogger {
     }
 
     public void logNotificationFetchedEvent(String notificationId, boolean notificationAvailable, PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo.UnavailableReason unavailableReason, String pcampaignId) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
-        notificationEventInfo.notificationId = notificationId;
-        notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.RECEIVED_LIGHT_TICKLE;
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo.Builder unavailableReason2 = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo.newBuilder().setNotificationAvailable(notificationAvailable).setUnavailableReason(unavailableReason);
-        if (pcampaignId != null) {
-            unavailableReason2.setPcampaignId(pcampaignId);
-        }
-        notificationEventInfo.fetchedNotificationInfo = unavailableReason2.build();
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.notificationEventInfo = notificationEventInfo;
-        logEvent(musicClientEvent);
     }
 
     public void logNotificationScheduledToBeShownEvent(String notificationId) {
@@ -1629,42 +1216,12 @@ public class MusicEventLogger {
     }
 
     public void logNotificationUnsupportedEvent(String notificationId, PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo.Reason reason) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
-        notificationEventInfo.notificationId = notificationId;
-        notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.UNSUPPORTED_NOTIFICATION;
-        notificationEventInfo.unsupportedNotificationInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo.newBuilder().setReason(reason).build();
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.notificationEventInfo = notificationEventInfo;
-        logEvent(musicClientEvent);
     }
 
     public void logNotificationClickedEvent(String notificationId, String pcampaignId, String clickUrl, boolean isInternalLink) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
-        notificationEventInfo.notificationId = notificationId;
-        notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.CLICKED;
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo clickedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo();
-        clickedInfo.pcampaignId = pcampaignId;
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction.newBuilder();
-        if (isInternalLink) {
-            newBuilder.setClickActionType(PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction.ClickActionType.LINK);
-        } else {
-            newBuilder.setClickActionType(PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction.ClickActionType.EXTERNAL_LINK);
-        }
-        clickedInfo.clickAction = newBuilder.setClickActionDetails(PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickActionDetails.newBuilder().setLinkUrl(clickUrl)).build();
-        notificationEventInfo.clickedInfo = clickedInfo;
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.notificationEventInfo = notificationEventInfo;
-        logEvent(musicClientEvent);
     }
 
     public void logNotificationDismissedEvent(String notificationId, PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo.DismissedReason dismissedReason) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
-        notificationEventInfo.notificationId = notificationId;
-        notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.DISMISSED;
-        notificationEventInfo.dismissedInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo.newBuilder().setDismissedReason(dismissedReason).build();
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.notificationEventInfo = notificationEventInfo;
-        logEvent(musicClientEvent);
     }
 
     public void logMenuItemClickedAsync(final Document doc, final PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.ClickedOption clickedOption) {
@@ -1711,17 +1268,9 @@ public class MusicEventLogger {
     }
 
     public void logTimingEvent(PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo.EventType eventType, PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo.TimingType timingType) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.timingEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.TimingEventInfo.newBuilder().setEventType(eventType).setTimingType(timingType).build();
-        logEvent(musicClientEvent);
     }
 
     public void logPlaybackLatencyEvent(PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo.PlaybackLatencyEventType playbackEventType, int eventLatencyMillis, int localCopyType, boolean isContentUsingProtectedPlayer) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.Storage translateLocalCopyType = translateLocalCopyType(localCopyType);
-        int recommendedBitrate = this.mNetworkBandwidthMonitor.getRecommendedBitrate();
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.playbackLatencyEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.PlaybackLatencyEventInfo.newBuilder().setPlaybackLatencyEventType(playbackEventType).setLatencyMillis(eventLatencyMillis).setStorage(translateLocalCopyType).setContentProtected(isContentUsingProtectedPlayer).setNetworkSpeedKbps(recommendedBitrate).setNetworkType(translateNetworkType(getNetworkType())).setNetworkSubtype(translateNetworkSubtype(getNetworkSubtype())).build();
-        logEvent(musicClientEvent);
     }
 
     public void logStartupLatencyEvent(StartupTimestamps startupTimestamps) {
@@ -1740,41 +1289,9 @@ public class MusicEventLogger {
     }
 
     private void logStartupLatencyEventForListenNow(StartupTimestamps startupTimestamps) {
-        if (startupTimestamps.startupType() != 1) {
-            int startupType = startupTimestamps.startupType();
-            StringBuilder sb = new StringBuilder(44);
-            sb.append("Startup type was not LISTEN_NOW: ");
-            sb.append(startupType);
-            Log.w("MusicLogger", sb.toString());
-        }
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.latencyEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
-        musicClientEvent.latencyEventInfo.latencyEventType = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.LatencyEventType.ANDROID_LISTEN_NOW_LAUNCHER_STARTUP;
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.newBuilder();
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.Timestamps.Builder newBuilder2 = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.Timestamps.newBuilder();
-        newBuilder2.setMusicApplicationOnCreateBeginMillis(startupTimestamps.musicApplicationOnCreateBeginTime()).setMusicApplicationOnCreateEndMillis(startupTimestamps.musicApplicationOnCreateEndTime()).setHomeActivityOnCreateBeginMillis(startupTimestamps.homeActivityOnCreateBeginTime()).setHomeActivityOnResumeEndMillis(startupTimestamps.homeActivityOnResumeEndTime()).setMaterialMainstageOnCreateViewBeginMillis(startupTimestamps.materialMainstageOnCreateViewBeginTime()).setMaterialMainstageOnResumeEndMillis(startupTimestamps.materialMainstageOnResumeEndTime()).setMaterialMainstageSituationsRenderedMillis(startupTimestamps.materialMainstageSituationsRenderedTime());
-        newBuilder.setTimestamps(newBuilder2);
-        musicClientEvent.latencyEventInfo.androidListenNowLauncherStartupLatency = newBuilder.build();
-        logEvent(musicClientEvent);
     }
 
     private void logStartupLatencyEventForAdaptiveHome(StartupTimestamps startupTimestamps) {
-        if (startupTimestamps.startupType() != 2) {
-            int startupType = startupTimestamps.startupType();
-            StringBuilder sb = new StringBuilder(47);
-            sb.append("Startup type was not ADAPTIVE_HOME: ");
-            sb.append(startupType);
-            Log.w("MusicLogger", sb.toString());
-        }
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.latencyEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
-        musicClientEvent.latencyEventInfo.latencyEventType = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.LatencyEventType.ANDROID_ADAPTIVE_HOME_LAUNCHER_STARTUP;
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.newBuilder();
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.Timestamps.Builder newBuilder2 = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.Timestamps.newBuilder();
-        newBuilder2.setMusicApplicationOnCreateBeginMillis(startupTimestamps.musicApplicationOnCreateBeginTime()).setMusicApplicationOnCreateEndMillis(startupTimestamps.musicApplicationOnCreateEndTime()).setHomeActivityOnCreateBeginMillis(startupTimestamps.homeActivityOnCreateBeginTime()).setHomeActivityOnResumeEndMillis(startupTimestamps.homeActivityOnResumeEndTime()).setAdaptiveHomeOnCreateViewBeginMillis(startupTimestamps.adaptiveHomeOnCreateViewBeginTime()).setAdaptiveHomeOnResumeEndMillis(startupTimestamps.adaptiveHomeOnResumeEndTime()).setAdaptiveHomeRenderedMillis(startupTimestamps.adaptiveHomeRenderedTime());
-        newBuilder.setTimestamps(newBuilder2);
-        musicClientEvent.latencyEventInfo.androidAdaptiveHomeLauncherStartupLatency = newBuilder.build();
-        logEvent(musicClientEvent);
     }
 
     public void logSystemHealthMetric(PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealthMetric) {
@@ -1787,11 +1304,6 @@ public class MusicEventLogger {
     }
 
     public void logAndroidDebugEvent(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo.AndroidDebugEventType eventType) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.debugEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo();
-        musicClientEvent.debugEventInfo.debugEventType = PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.DebugEventType.ANDROID_DEBUG_EVENT;
-        musicClientEvent.debugEventInfo.androidDebugEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo.newBuilder().setAndroidDebugEventType(eventType).build();
-        logEvent(musicClientEvent);
     }
 
     public void logCastSenderEventInfo(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo) {
@@ -1802,24 +1314,6 @@ public class MusicEventLogger {
     }
 
     public void logMediaBrowserOnGetRootEvent(String packageName, Bundle rootHints) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
-        MusicClientEvent publicApiEvent = getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.MEDIA_BROWSER, androidGpmApiUseInfo);
-        androidGpmApiUseInfo.mediaBrowserEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo();
-        androidGpmApiUseInfo.mediaBrowserEventInfo.mediaBrowserEventType = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.MediaBrowserEventType.GET_ROOT;
-        if (rootHints != null) {
-            PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo.newBuilder();
-            if (rootHints.containsKey("android.service.media.extra.SUGGESTED")) {
-                newBuilder.setSuggestedRootHint(rootHints.getBoolean("android.service.media.extra.SUGGESTED"));
-            }
-            if (rootHints.containsKey("android.service.media.extra.RECENT")) {
-                newBuilder.setRecentRootHint(rootHints.getBoolean("android.service.media.extra.RECENT"));
-            }
-            if (rootHints.containsKey("android.service.media.extra.OFFLINE")) {
-                newBuilder.setOfflineRootHint(rootHints.getBoolean("android.service.media.extra.OFFLINE"));
-            }
-            androidGpmApiUseInfo.mediaBrowserEventInfo.browseTreeInfo = newBuilder.build();
-        }
-        logEvent(publicApiEvent);
     }
 
     public void logMediaBrowserAccessDeniedEvent(String packageName) {
@@ -1830,35 +1324,15 @@ public class MusicEventLogger {
     }
 
     public void logMediaSessionEvent(String packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.MediaSessionEventType eventType) {
-        if (eventType == PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.MediaSessionEventType.MEDIA_SESSION_ACCESS_DENIED) {
-            throw new IllegalArgumentException("Use the access denied version of this log function");
-        }
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
-        androidGpmApiUseInfo.mediaSessionEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.newBuilder().setMediaSessionEventType(eventType).build();
-        logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.MEDIA_SESSION, androidGpmApiUseInfo));
     }
 
     public void logMediaSessionAccessDeniedEvent(String packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.MediaSessionEventType deniedEventType) {
-        Preconditions.checkNotNull(deniedEventType);
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
-        androidGpmApiUseInfo.mediaSessionEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.newBuilder().setMediaSessionEventType(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.MediaSessionEventType.MEDIA_SESSION_ACCESS_DENIED).setMediaSessionAccessDeniedEvent(deniedEventType).build();
-        logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.MEDIA_SESSION, androidGpmApiUseInfo));
     }
 
     public void logPublicContentProviderEvent(String packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.ContentProviderEventType eventType) {
-        if (eventType == PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.ContentProviderEventType.WHITELIST_ACCESS_DENIED) {
-            logPublicContentProviderAccessDeniedEvent(packageName);
-            return;
-        }
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
-        androidGpmApiUseInfo.contentProviderEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.newBuilder().setContentProviderEventType(eventType).build();
-        logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.CONTENT_PROVIDER, androidGpmApiUseInfo));
     }
 
     public void logPublicContentProviderAccessDeniedEvent(String packageName) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
-        androidGpmApiUseInfo.contentProviderEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.newBuilder().setContentProviderEventType(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.ContentProviderEventType.WHITELIST_ACCESS_DENIED).build();
-        logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.CONTENT_PROVIDER, androidGpmApiUseInfo));
     }
 
     public void logPreviewPlayerOpenedEvent() {
@@ -1870,191 +1344,12 @@ public class MusicEventLogger {
     }
 
     public void logMediaStoreMismatchRecoveryResult(boolean recoverySuccessful) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo.newBuilder();
-        PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo.RecoveryResult recoveryResult = recoverySuccessful ? PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo.RecoveryResult.SUCCESSFUL : PlayMusicLogClient.PlaylogMusicClientExtension.MediaStoreMismatchRecoveryEventInfo.RecoveryResult.FAIL_IMPORTED_LESS_THAN_AVAILABLE;
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.mediastoreRecoveryEventInfo = newBuilder.setResult(recoveryResult).build();
-        logEvent(musicClientEvent);
     }
 
     private MusicClientEvent createPreviewPlayerEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo.PreviewPlayerEventType eventType) {
-        MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.PREVIEW_PLAYER_EVENT;
-        musicClientEvent.navigationEvent.previewPlayerEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo.newBuilder().setPreviewPlayerEventType(eventType).build();
-        return musicClientEvent;
     }
 
     private static PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo getPublicApiCallingPackage(String packageName) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.newBuilder();
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.UNKNOWN_CALLING_PACKAGE;
-        if (!TextUtils.isEmpty(packageName)) {
-            String lowerCase = packageName.toLowerCase();
-            char c = 65535;
-            switch (lowerCase.hashCode()) {
-                case -1977608436:
-                    if (lowerCase.equals("com.musixmatch.android.lyrify")) {
-                        c = 16;
-                        break;
-                    }
-                    break;
-                case -1958346218:
-                    if (lowerCase.equals("com.google.android.googlequicksearchbox")) {
-                        c = 5;
-                        break;
-                    }
-                    break;
-                case -1937274212:
-                    if (lowerCase.equals("com.vlingo.midas")) {
-                        c = 7;
-                        break;
-                    }
-                    break;
-                case -1798611618:
-                    if (lowerCase.equals("com.android.car.media")) {
-                        c = 14;
-                        break;
-                    }
-                    break;
-                case -1304469952:
-                    if (lowerCase.equals("com.google.android.apps.chirp.home")) {
-                        c = 11;
-                        break;
-                    }
-                    break;
-                case -890201364:
-                    if (lowerCase.equals("com.runtastic.android.pro2")) {
-                        c = '\r';
-                        break;
-                    }
-                    break;
-                case -272283330:
-                    if (lowerCase.equals("com.google.android.music")) {
-                        c = 3;
-                        break;
-                    }
-                    break;
-                case 129249065:
-                    if (lowerCase.equals("com.google.android.projection.bumblebee")) {
-                        c = 15;
-                        break;
-                    }
-                    break;
-                case 534095412:
-                    if (lowerCase.equals("com.sec.android.automotive.drivelink")) {
-                        c = '\n';
-                        break;
-                    }
-                    break;
-                case 1011294777:
-                    if (lowerCase.equals("com.sec.android.app.shealth")) {
-                        c = '\t';
-                        break;
-                    }
-                    break;
-                case 1255183367:
-                    if (lowerCase.equals("com.google.android.projection.gearhead")) {
-                        c = 0;
-                        break;
-                    }
-                    break;
-                case 1294209747:
-                    if (lowerCase.equals("com.google.android.wearable.app")) {
-                        c = 2;
-                        break;
-                    }
-                    break;
-                case 1587643815:
-                    if (lowerCase.equals("com.google.android.mediasimulator")) {
-                        c = 1;
-                        break;
-                    }
-                    break;
-                case 1761546923:
-                    if (lowerCase.equals("com.google.android.music.experimental.mediasessiondemo")) {
-                        c = 4;
-                        break;
-                    }
-                    break;
-                case 1785374071:
-                    if (lowerCase.equals("com.samsung.voiceserviceplatform")) {
-                        c = '\b';
-                        break;
-                    }
-                    break;
-                case 1948807874:
-                    if (lowerCase.equals("com.android.bluetooth")) {
-                        c = 6;
-                        break;
-                    }
-                    break;
-                case 1978910151:
-                    if (lowerCase.equals("com.runtastic.android")) {
-                        c = '\f';
-                        break;
-                    }
-                    break;
-            }
-            switch (c) {
-                case 0:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.ANDROID_AUTO;
-                    break;
-                case 1:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.ANDROID_AUTO_MEDIA_SIMULATOR;
-                    break;
-                case 2:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.ANDROID_WEAR;
-                    break;
-                case 3:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.GPM;
-                    break;
-                case 4:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.GPM_EXPERIMENTAL;
-                    break;
-                case 5:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.GSA;
-                    break;
-                case 6:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.BLUETOOTH;
-                    break;
-                case 7:
-                case '\b':
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.SAMSUNG_S_VOICE;
-                    break;
-                case '\t':
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.SAMSUNG_S_HEALTH;
-                    break;
-                case '\n':
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.SAMSUNG_CAR_MODE;
-                    break;
-                case 11:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.GOOGLE_HOME;
-                    break;
-                case '\f':
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.RUNTASTIC;
-                    break;
-                case '\r':
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.RUNTASTIC_PRO_APP;
-                    break;
-                case 14:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.ANDROID_AUTO_EMBEDDED;
-                    break;
-                case 15:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.ANDROID_AUTO_TEAMFOOD;
-                    break;
-                case 16:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.MUSIX_MATCH;
-                    break;
-                default:
-                    callingPackageId = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.UNKNOWN_CALLING_PACKAGE;
-                    break;
-            }
-        }
-        newBuilder.setCallingPackageId(callingPackageId);
-        if (newBuilder.getCallingPackageId().equals(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.CallingPackageId.UNKNOWN_CALLING_PACKAGE) && !TextUtils.isEmpty(packageName)) {
-            newBuilder.setCallingPackageName(packageName);
-        }
-        return newBuilder.build();
     }
 
     private static MusicClientEvent getPublicApiEvent(String packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType eventType, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo useInfo) {
@@ -2071,26 +1366,6 @@ public class MusicEventLogger {
     }
 
     private void logEvent(MusicClientEvent event, long eventTimeMillis) {
-        boolean isNautilusEnabled = this.mMusicPreferences.isNautilusEnabled();
-        Account syncAccount = this.mMusicPreferences.getSyncAccount();
-        boolean isAcceptedUser = ConfigUtils.isAcceptedUser();
-        if (isNautilusEnabled) {
-            event.userServiceLevel = PlayMusicLogClient.PlaylogMusicClientExtension.UserServiceLevel.ALL_ACCESS;
-        } else if (isAcceptedUser) {
-            event.userServiceLevel = PlayMusicLogClient.PlaylogMusicClientExtension.UserServiceLevel.BASIC;
-        } else {
-            event.userServiceLevel = PlayMusicLogClient.PlaylogMusicClientExtension.UserServiceLevel.NONE;
-        }
-        PlayLoggingClient.ActiveExperiments activeExperiments = getActiveExperiments(syncAccount);
-        if (isPlayLoggingEnabled()) {
-            if (shouldUseLoggingService()) {
-                this.mMessengerServiceHelper.sendToMessengerService(LogEventCacheEntry.newBuilder().setExperiments(activeExperiments).setEvent(event).setEventTimeMillis(eventTimeMillis).build());
-                return;
-            }
-            sendToEventLogger(activeExperiments, event, eventTimeMillis);
-        } else if (this.mEnableLogEventCache) {
-            addToLogEventCache(activeExperiments, event, eventTimeMillis);
-        }
     }
 
     PlayLoggingClient.ActiveExperiments getActiveExperiments(Account syncAccount) {
@@ -2119,17 +1394,9 @@ public class MusicEventLogger {
     }
 
     private synchronized void addToLogEventCache(PlayLoggingClient.ActiveExperiments activeExperiments, MusicClientEvent event, long eventTimeMillis) {
-        if (this.mLogEventCache.size() == this.mMaxLogEventCacheSize) {
-            this.mLogEventCache.pop();
-        }
-        this.mLogEventCache.add(LogEventCacheEntry.newBuilder().setEvent(event).setEventTimeMillis(eventTimeMillis).setExperiments(activeExperiments).build());
     }
 
     private synchronized void addToLogEventCache(PlaySystemHealthMetricProto.PlaySystemHealthMetric event, long eventTimeMillis) {
-        if (this.mLogEventCache.size() == this.mMaxLogEventCacheSize) {
-            this.mLogEventCache.pop();
-        }
-        this.mLogEventCache.add(LogEventCacheEntry.newBuilder().setSystemHealthMetric(event).setEventTimeMillis(eventTimeMillis).build());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -2164,131 +1431,6 @@ public class MusicEventLogger {
     }
 
     private PlayMusicLogClient.PlaylogMusicClientExtension.Card convertDocumentToCard(Document doc) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new PlayMusicLogClient.PlaylogMusicClientExtension.Card();
-        card.container = new PlayMusicLogClient.PlaylogMusicClientExtension.Container();
-        PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.newBuilder();
-        switch (AnonymousClass28.$SwitchMap$com$google$android$music$document$Document$Type[doc.getType().ordinal()]) {
-            case 1:
-                String albumMetajamId = doc.getAlbumMetajamId();
-                if (!TextUtils.isEmpty(albumMetajamId)) {
-                    card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ALBUM;
-                    newBuilder.setAlbumId(albumMetajamId);
-                    break;
-                } else {
-                    return null;
-                }
-            case 2:
-                String radioSeedId = doc.getRadioSeedId();
-                if (doc.getPlaylistType() == 50 && !TextUtils.isEmpty(radioSeedId)) {
-                    card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.RADIO;
-                    PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.Builder newBuilder2 = PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.newBuilder();
-                    if (MusicUtils.isNautilusId(radioSeedId)) {
-                        newBuilder2.setSeedType(2).setTrackMetajamId(radioSeedId);
-                    } else {
-                        newBuilder2.setSeedType(1).setTrackLockerId(radioSeedId);
-                    }
-                    newBuilder.setRadioSeed(newBuilder2);
-                    break;
-                } else {
-                    String playlistShareToken = doc.getPlaylistShareToken();
-                    if (!TextUtils.isEmpty(playlistShareToken)) {
-                        card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PLAYLIST;
-                        card.container.playlistType = translatePlaylistType(doc.getPlaylistType());
-                        newBuilder.setPlaylistId(playlistShareToken);
-                        break;
-                    } else {
-                        return null;
-                    }
-                }
-            case 3:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.RADIO;
-                newBuilder.setRadioSeed(translateRadioSeed(doc.getRadioSeedType(), doc.getRadioSeedId()));
-                break;
-            case 4:
-                if (doc.isTopLevelSituation()) {
-                    card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.SITUATION;
-                    newBuilder.setSituationId(doc.getSituationId());
-                    break;
-                } else {
-                    card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.SUB_SITUATION;
-                    newBuilder.setSubSituationId(doc.getSituationId());
-                    break;
-                }
-            case 5:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ARTIST;
-                if (!TextUtils.isEmpty(doc.getArtistMetajamId())) {
-                    newBuilder.setArtistId(doc.getArtistMetajamId());
-                    break;
-                }
-                break;
-            case 6:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.TRACK;
-                if (!TextUtils.isEmpty(doc.getTrackMetajamId())) {
-                    newBuilder.setTrackId(doc.getTrackMetajamId());
-                    break;
-                }
-                break;
-            case 7:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.VIDEO;
-                newBuilder.setVideoId(doc.getVideoId());
-                break;
-            case 8:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.BROWSE_CATEGORY;
-                if (!TextUtils.isEmpty(doc.getCategoryId())) {
-                    newBuilder.setBrowseCategoryId(doc.getCategoryId());
-                    break;
-                }
-                break;
-            case 9:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PODCAST_EPISODE;
-                if (!TextUtils.isEmpty(doc.getPodcastEpisodeId())) {
-                    newBuilder.setPodcastEpisodeId(doc.getPodcastEpisodeId());
-                    break;
-                }
-                break;
-            case 10:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PODCAST_SERIES;
-                if (!TextUtils.isEmpty(doc.getPodcastSeriesId())) {
-                    newBuilder.setPodcastSeriesId(doc.getPodcastSeriesId());
-                    break;
-                }
-                break;
-            case 11:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PODCAST_PODLIST;
-                if (!TextUtils.isEmpty(doc.getPodcastPodlistId())) {
-                    newBuilder.setPodcastPodlistId(doc.getPodcastPodlistId());
-                    break;
-                }
-                break;
-            case 12:
-                card.container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.GENRE;
-                if (!TextUtils.isEmpty(doc.getGenreId())) {
-                    newBuilder.setGenreId(doc.getGenreId());
-                    break;
-                }
-                break;
-            default:
-                String valueOf = String.valueOf(doc.getType());
-                StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 51);
-                sb.append("Attempting to translate unsupported document type: ");
-                sb.append(valueOf);
-                Log.e("MusicLogger", sb.toString());
-                return null;
-        }
-        card.container.containerId = newBuilder.build();
-        card.section = doc.getNavBarSection();
-        String collectionId = doc.getCollectionId();
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection.Builder newBuilder3 = PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection.newBuilder();
-        if (collectionId != null) {
-            newBuilder3.setCollectionType(collectionId);
-        }
-        card.collection = newBuilder3.setPosition(doc.getCollectionPos()).build();
-        if (doc.isOnMainstage()) {
-            card.reason = translateMainstageReason(doc.getMainstageReason());
-        }
-        card.position = Integer.valueOf(doc.getPosition());
-        card.distilledContextToken = new DistilledContextTokenProvider(this.mContext).getDistilledContext();
-        return card;
     }
 
     private static PlayMusicLogClient.PlaylogMusicClientExtension.Reason translateMainstageReason(int reason) {
@@ -2336,43 +1478,6 @@ public class MusicEventLogger {
     }
 
     private static PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed translateRadioSeed(int seedType, String seedId) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.Builder seedType2 = PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.newBuilder().setSeedType(RadioSeed.remoteSeedTypeFromSchemaValue(seedType));
-        switch (seedType) {
-            case 0:
-            case 6:
-                break;
-            case 1:
-                seedType2.setTrackLockerId(seedId);
-                break;
-            case 2:
-                seedType2.setTrackMetajamId(seedId);
-                break;
-            case 3:
-                seedType2.setAlbumMetajamId(seedId);
-                break;
-            case 4:
-                seedType2.setArtistMetajamId(seedId);
-                break;
-            case 5:
-                seedType2.setGenreId(seedId);
-                break;
-            case 7:
-                seedType2.setArtistMetajamId(seedId);
-                break;
-            case 8:
-                seedType2.setPlaylistId(seedId);
-                break;
-            case 9:
-                seedType2.setCuratedStationId(seedId);
-                break;
-            default:
-                StringBuilder sb = new StringBuilder(54);
-                sb.append("Attempting to translate unknown seed type: ");
-                sb.append(seedType);
-                Log.e("MusicLogger", sb.toString());
-                break;
-        }
-        return seedType2.build();
     }
 
     private static PlayMusicLogClient.PlaylogMusicClientExtension.Storage translateLocalCopyType(int localCopyType) {
@@ -2470,188 +1575,6 @@ public class MusicEventLogger {
     }
 
     private PlayMusicLogClient.PlaylogMusicClientExtension.Container translateContainerDescriptor(ContainerDescriptor containerDescriptor, MusicFile musicFile) {
-        int i;
-        if (containerDescriptor == null) {
-            return null;
-        }
-        PlayMusicLogClient.PlaylogMusicClientExtension.Container container = new PlayMusicLogClient.PlaylogMusicClientExtension.Container();
-        PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.newBuilder();
-        switch (AnonymousClass28.$SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[containerDescriptor.getType().ordinal()]) {
-            case 1:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PLAYLIST;
-                PlayList readPlayList = this.mPlaylistDatabaseRepository.get().readPlayList(this.mContext, containerDescriptor.getLocalId(), (PlayList) null);
-                if (readPlayList != null && readPlayList.getShareToken() != null) {
-                    newBuilder.setPlaylistId(readPlayList.getShareToken());
-                    break;
-                }
-                break;
-            case 2:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PLAYLIST;
-                container.playlistType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.PlaylistType.THUMBS_UP_PLAYLIST;
-                break;
-            case 3:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PLAYLIST;
-                container.playlistType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.PlaylistType.RECENTLY_ADDED_PLAYLIST;
-                break;
-            case 4:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PLAYLIST;
-                container.playlistType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.PlaylistType.STORE_PLAYLIST;
-                break;
-            case 5:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PLAYLIST;
-                container.playlistType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.PlaylistType.SHARED_WITH_ME_PLAYLIST;
-                String externalId = containerDescriptor.getExternalId();
-                if (externalId != null) {
-                    newBuilder.setPlaylistId(externalId);
-                    break;
-                }
-                break;
-            case 6:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ALBUM;
-                if (musicFile != null && musicFile.getAlbumMetajamId() != null) {
-                    newBuilder.setAlbumId(musicFile.getAlbumMetajamId());
-                    break;
-                }
-                break;
-            case 7:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ALBUM;
-                String externalId2 = containerDescriptor.getExternalId();
-                if (externalId2 != null) {
-                    newBuilder.setAlbumId(externalId2);
-                    break;
-                }
-                break;
-            case 8:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ARTIST;
-                if (musicFile != null && musicFile.getArtistMetajamId() != null) {
-                    newBuilder.setArtistId(musicFile.getArtistMetajamId());
-                    break;
-                }
-                break;
-            case 9:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ARTIST;
-                String externalId3 = containerDescriptor.getExternalId();
-                if (externalId3 != null) {
-                    newBuilder.setArtistId(externalId3);
-                    break;
-                }
-                break;
-            case 10:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.RADIO;
-                RadioStation read = RadioStation.read(this.mContext, containerDescriptor.getLocalId());
-                if (read != null) {
-                    newBuilder.setRadioSeed(translateRadioSeed(read.getSeedSourceType(), read.getSeedSourceId()));
-                }
-                if (musicFile != null && musicFile.getDomain() == ContentIdentifier.Domain.WOODSTOCK) {
-                    container.isWoodstock = true;
-                    break;
-                }
-                break;
-            case 11:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.RADIO;
-                newBuilder.setRadioSeed(PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.newBuilder().setSeedType(6).build());
-                break;
-            case 12:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.MY_LIBRARY;
-                container.libraryView = PlayMusicLogClient.PlaylogMusicClientExtension.Container.LibraryView.ALL_SONGS;
-                break;
-            case 13:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.GENRE;
-                String name = containerDescriptor.getName();
-                if (name != null) {
-                    newBuilder.setGenreId(name);
-                    break;
-                }
-                break;
-            case 14:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.RADIO;
-                PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.Builder seedType = PlayMusicLogClient.PlaylogMusicClientExtension.RadioSeed.newBuilder().setSeedType(7);
-                String externalId4 = containerDescriptor.getExternalId();
-                if (externalId4 != null) {
-                    seedType.setArtistMetajamId(externalId4);
-                }
-                newBuilder.setRadioSeed(seedType);
-                break;
-            case 15:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.ARTIST;
-                String externalId5 = containerDescriptor.getExternalId();
-                if (externalId5 != null) {
-                    newBuilder.setArtistId(externalId5);
-                    break;
-                }
-                break;
-            case 16:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.GENRE;
-                String externalId6 = containerDescriptor.getExternalId();
-                if (externalId6 != null) {
-                    newBuilder.setGenreId(externalId6);
-                    break;
-                }
-                break;
-            case 17:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.TOP_ALL_ACCESS_TRACKS;
-                break;
-            case 18:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.SEARCH_TRACKS;
-                break;
-            case 19:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.TRACK;
-                if (musicFile != null && musicFile.getTrackMetajamId() != null) {
-                    newBuilder.setTrackId(musicFile.getTrackMetajamId());
-                    break;
-                }
-                break;
-            case 20:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.TRACK;
-                String externalId7 = containerDescriptor.getExternalId();
-                if (externalId7 != null) {
-                    newBuilder.setTrackId(externalId7);
-                    break;
-                }
-                break;
-            case 21:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.EPHEMERAL_INSTANT_MIX;
-                try {
-                    i = Integer.parseInt(containerDescriptor.getExternalData());
-                } catch (NumberFormatException e) {
-                    i = -1;
-                }
-                newBuilder.setRadioSeed(translateRadioSeed(i, containerDescriptor.getExternalId()));
-                break;
-            case 22:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PODCAST_EPISODE;
-                String externalId8 = containerDescriptor.getExternalId();
-                if (externalId8 != null) {
-                    newBuilder.setPodcastEpisodeId(externalId8);
-                    break;
-                }
-                break;
-            case 23:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PODCAST_SERIES;
-                String externalId9 = containerDescriptor.getExternalId();
-                if (externalId9 != null) {
-                    newBuilder.setPodcastSeriesId(externalId9);
-                    break;
-                }
-                break;
-            case 24:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.PODCAST_PODLIST;
-                String externalId10 = containerDescriptor.getExternalId();
-                if (externalId10 != null) {
-                    newBuilder.setPodcastPodlistId(externalId10);
-                    break;
-                }
-                break;
-            case 25:
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.UNKNOWN_CONTAINER_TYPE;
-                break;
-            default:
-                Log.e("MusicLogger", "unknown container type");
-                container.containerType = PlayMusicLogClient.PlaylogMusicClientExtension.Container.ContainerType.UNKNOWN_CONTAINER_TYPE;
-                break;
-        }
-        container.containerId = newBuilder.build();
-        return container;
     }
 
     private static PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.RatingInfo.Rating translateRating(int incomingRating) {
@@ -2824,30 +1747,6 @@ public class MusicEventLogger {
     }
 
     private PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo translateLinkDetails(SignupLinkDetailsTemplateJson linkDetailsTemplate) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo offerTemplateLinkInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo();
-        if (linkDetailsTemplate == null || !linkDetailsTemplate.isValid()) {
-            return offerTemplateLinkInfo;
-        }
-        offerTemplateLinkInfo.type = translateLinkDetailsType(linkDetailsTemplate.mType);
-        int i = linkDetailsTemplate.mType;
-        if (i == 2) {
-            PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo.newBuilder();
-            SignupAcquireLinkDetailsTemplateJson signupAcquireLinkDetailsTemplateJson = linkDetailsTemplate.mLinkDetails.mAcquireLinkDetails;
-            newBuilder.setType(translateAcquireType(signupAcquireLinkDetailsTemplateJson.mAcquireLinkType));
-            if (signupAcquireLinkDetailsTemplateJson.mAcquireLinkType == 1) {
-                SignupPurchaseOfferDetailsTemplateJson signupPurchaseOfferDetailsTemplateJson = signupAcquireLinkDetailsTemplateJson.mAcquireLinkDetails.mPurchaseOfferDetails;
-                newBuilder.setBackendDocid(signupPurchaseOfferDetailsTemplateJson.mFullDocId);
-                if (signupPurchaseOfferDetailsTemplateJson.mDocType == 40) {
-                    newBuilder.setOfferId(signupPurchaseOfferDetailsTemplateJson.mOfferId);
-                }
-            } else if (signupAcquireLinkDetailsTemplateJson.mAcquireLinkType == 2) {
-                newBuilder.setOfferId(signupAcquireLinkDetailsTemplateJson.mAcquireLinkDetails.mFoplessOfferDetails.mFoplessOfferId);
-            }
-            offerTemplateLinkInfo.offerInfo = newBuilder.build();
-        } else if (i == 3) {
-            offerTemplateLinkInfo.templateLinkId = linkDetailsTemplate.mLinkDetails.mTemplateLinkDetails.mTemplateId;
-        }
-        return offerTemplateLinkInfo;
     }
 
     private PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.AcquireType translateAcquireType(int type) {
@@ -3297,13 +2196,6 @@ public class MusicEventLogger {
     }
 
     private PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo fillCommonPlaybackErrorFields(final boolean isRemote, final long positionMillis, final PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer, final PlayerError.Type errorCode) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
-        playerEventInfo.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.ERROR;
-        playerEventInfo.isRemote = Boolean.valueOf(isRemote);
-        playerEventInfo.audioPlayer = audioPlayer;
-        playerEventInfo.controller = getController();
-        playerEventInfo.playbackErrorInfo = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlaybackErrorInfo.newBuilder().setPlaybackPositionMillis((int) positionMillis).setPlaybackErrorCode(errorCode).setNetworkSpeedKbps(this.mNetworkBandwidthMonitor.getRecommendedBitrate()).setNetworkType(translateNetworkType(getNetworkType())).setNetworkSubtype(translateNetworkSubtype(getNetworkSubtype())).build();
-        return playerEventInfo;
     }
 
     /* loaded from: classes2.dex */

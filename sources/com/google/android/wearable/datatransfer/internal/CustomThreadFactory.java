@@ -23,7 +23,7 @@ final class CustomThreadFactory implements ThreadFactory {
         sb.append("-");
         sb.append(andIncrement);
         Thread thread = new Thread(runnable, sb.toString());
-        thread.setUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler(this) { // from class: com.google.android.wearable.datatransfer.internal.CustomThreadFactory.1
+        thread.setUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() { // from class: com.google.android.wearable.datatransfer.internal.CustomThreadFactory.1
             @Override // java.lang.Thread.UncaughtExceptionHandler
             public void uncaughtException(Thread t, Throwable e) {
                 String valueOf = String.valueOf(t.getName());

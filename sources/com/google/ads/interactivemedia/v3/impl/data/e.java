@@ -1,5 +1,9 @@
 package com.google.ads.interactivemedia.v3.impl.data;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import com.google.ads.interactivemedia.v3.impl.data.a;
 
 /* JADX INFO: Access modifiers changed from: package-private */
@@ -75,4 +79,15 @@ public final class e extends a.AbstractC0008a {
     public int hashCode() {
         return ((((((this.left ^ 1000003) * 1000003) ^ this.top) * 1000003) ^ this.height) * 1000003) ^ this.width;
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class a extends ExtendableMessageNano<a> {
+        public a clear() {
+            return this;
+        }
+
+        @Override
+        public a mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

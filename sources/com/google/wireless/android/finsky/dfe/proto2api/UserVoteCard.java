@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class UserVoteCard extends GeneratedMessageLite<UserVoteCard, Builder> implements UserVoteCardOrBuilder {
+public final class UserVoteCard extends GeneratedMessageLite<UserVoteCard, UserVoteCard.Builder> implements UserVoteCardOrBuilder {
     private static final UserVoteCard DEFAULT_INSTANCE;
     private static volatile Parser<UserVoteCard> PARSER;
 
@@ -12,7 +12,7 @@ public final class UserVoteCard extends GeneratedMessageLite<UserVoteCard, Build
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<UserVoteCard, Builder> implements UserVoteCardOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<UserVoteCard, UserVoteCard.Builder> implements UserVoteCardOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

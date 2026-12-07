@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayPassHeaderBenefitsSection extends GeneratedMessageLite<PlayPassHeaderBenefitsSection, Builder> implements PlayPassHeaderBenefitsSectionOrBuilder {
+public final class PlayPassHeaderBenefitsSection extends GeneratedMessageLite<PlayPassHeaderBenefitsSection, PlayPassHeaderBenefitsSection.Builder> implements PlayPassHeaderBenefitsSectionOrBuilder {
     private static final PlayPassHeaderBenefitsSection DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassHeaderBenefitsSection> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class PlayPassHeaderBenefitsSection extends GeneratedMessageLite<Pl
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassHeaderBenefitsSection, Builder> implements PlayPassHeaderBenefitsSectionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassHeaderBenefitsSection, PlayPassHeaderBenefitsSection.Builder> implements PlayPassHeaderBenefitsSectionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

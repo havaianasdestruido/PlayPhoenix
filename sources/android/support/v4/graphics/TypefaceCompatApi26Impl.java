@@ -197,7 +197,11 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     @Override // android.support.v4.graphics.TypefaceCompatBaseImpl
     public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) {
         if (!isFontFamilyPrivateAPIAvailable()) {
-            return super.createFromResourcesFontFile(context, resources, i, str, i2);
+            try {
+                return super.createFromResourcesFontFile(context, resources, i, str, i2);
+            } catch (IOException e2) {
+            }
+            return null;
         }
         Object newFamily = newFamily();
         if (newFamily == null) {

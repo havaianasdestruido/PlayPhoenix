@@ -12,16 +12,41 @@ import java.io.IOException;
 
 /* loaded from: classes2.dex */
 public final class PurchaseHistoryDetails extends ExtendableMessageNano<PurchaseHistoryDetails> {
-    private int bitField0_;
-    public Common.Offer offer;
-    public PurchaseOrderAction primaryAction;
-    private String purchaseDetailsHtml_;
-    public Common.Image purchaseDetailsImage;
-    private String purchaseStatus_;
-    private long purchaseTimestampMsec_;
-    public MessageSet purchasedBundle;
-    public PurchaseOrderAction secondaryAction;
-    private String titleBylineHtml_;
+    public com.google.wireless.android.finsky.proto2api.Common.Offer offer;
+
+    public com.google.wireless.android.finsky.dfe.billing.proto2api.PurchaseOrderAction primaryAction;
+
+    public java.lang.String purchaseDetailsHtml_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image purchaseDetailsImage;
+
+    public java.lang.String purchaseStatus_;
+
+    public com.google.protos.proto2.bridge.MessageSet purchasedBundle;
+
+    public com.google.wireless.android.finsky.dfe.billing.proto2api.PurchaseOrderAction secondaryAction;
+
+    public java.lang.String titleBylineHtml_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+    public long purchaseTimestampMsec_;
+
+
+
+
+
+
+
 
     public PurchaseHistoryDetails() {
         clear();
@@ -53,7 +78,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
             int i2 = i & 1;
             int i3 = purchaseHistoryDetails.bitField0_;
             if (i2 == (i3 & 1) && this.purchaseTimestampMsec_ == purchaseHistoryDetails.purchaseTimestampMsec_ && (i & 2) == (i3 & 2) && this.titleBylineHtml_.equals(purchaseHistoryDetails.titleBylineHtml_) && (this.bitField0_ & 4) == (purchaseHistoryDetails.bitField0_ & 4) && this.purchaseDetailsHtml_.equals(purchaseHistoryDetails.purchaseDetailsHtml_)) {
-                Common.Image image = this.purchaseDetailsImage;
+                com.google.wireless.android.finsky.proto2api.Common.Image image = this.purchaseDetailsImage;
                 if (image == null) {
                     if (purchaseHistoryDetails.purchaseDetailsImage != null) {
                         return false;
@@ -61,7 +86,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
                 } else if (!image.equals(purchaseHistoryDetails.purchaseDetailsImage)) {
                     return false;
                 }
-                Common.Offer offer = this.offer;
+                com.google.wireless.android.finsky.proto2api.Common.Offer offer = this.offer;
                 if (offer == null) {
                     if (purchaseHistoryDetails.offer != null) {
                         return false;
@@ -109,10 +134,10 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
     public int hashCode() {
         long j = this.purchaseTimestampMsec_;
         int hashCode = ((((((527 + getClass().getName().hashCode()) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + this.titleBylineHtml_.hashCode()) * 31) + this.purchaseDetailsHtml_.hashCode();
-        Common.Image image = this.purchaseDetailsImage;
+        com.google.wireless.android.finsky.proto2api.Common.Image image = this.purchaseDetailsImage;
         int i = 0;
         int hashCode2 = (hashCode * 31) + (image == null ? 0 : image.hashCode());
-        Common.Offer offer = this.offer;
+        com.google.wireless.android.finsky.proto2api.Common.Offer offer = this.offer;
         int hashCode3 = (((hashCode2 * 31) + (offer == null ? 0 : offer.hashCode())) * 31) + this.purchaseStatus_.hashCode();
         PurchaseOrderAction purchaseOrderAction = this.primaryAction;
         int hashCode4 = (hashCode3 * 31) + (purchaseOrderAction == null ? 0 : purchaseOrderAction.hashCode());
@@ -134,7 +159,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
         if ((this.bitField0_ & 4) != 0) {
             output.writeString(3, this.purchaseDetailsHtml_);
         }
-        Common.Offer offer = this.offer;
+        com.google.wireless.android.finsky.proto2api.Common.Offer offer = this.offer;
         if (offer != null) {
             output.writeMessage(5, offer);
         }
@@ -144,7 +169,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
         if ((this.bitField0_ & 2) != 0) {
             output.writeString(7, this.titleBylineHtml_);
         }
-        Common.Image image = this.purchaseDetailsImage;
+        com.google.wireless.android.finsky.proto2api.Common.Image image = this.purchaseDetailsImage;
         if (image != null) {
             output.writeMessageLite(9, image);
         }
@@ -173,7 +198,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
         if ((this.bitField0_ & 4) != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(3, this.purchaseDetailsHtml_);
         }
-        Common.Offer offer = this.offer;
+        com.google.wireless.android.finsky.proto2api.Common.Offer offer = this.offer;
         if (offer != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(5, offer);
         }
@@ -183,7 +208,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
         if ((this.bitField0_ & 2) != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(7, this.titleBylineHtml_);
         }
-        Common.Image image = this.purchaseDetailsImage;
+        com.google.wireless.android.finsky.proto2api.Common.Image image = this.purchaseDetailsImage;
         if (image != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(9, image);
         }
@@ -217,7 +242,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
                 this.bitField0_ |= 4;
             } else if (readTag == 42) {
                 if (this.offer == null) {
-                    this.offer = new Common.Offer();
+                    this.offer = new com.google.wireless.android.finsky.proto2api.Common.Offer();
                 }
                 input.readMessage(this.offer);
             } else if (readTag == 50) {
@@ -227,24 +252,24 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
                 this.titleBylineHtml_ = input.readString();
                 this.bitField0_ |= 2;
             } else if (readTag == 74) {
-                Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
-                Common.Image image2 = this.purchaseDetailsImage;
+                com.google.wireless.android.finsky.proto2api.Common.Image image = (com.google.wireless.android.finsky.proto2api.Common.Image) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.Image.parser());
+                com.google.wireless.android.finsky.proto2api.Common.Image image2 = this.purchaseDetailsImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.purchaseDetailsImage = image;
             } else if (readTag == 82) {
                 PurchaseOrderAction purchaseOrderAction = (PurchaseOrderAction) input.readMessageLite(PurchaseOrderAction.parser());
                 PurchaseOrderAction purchaseOrderAction2 = this.primaryAction;
                 if (purchaseOrderAction2 != null) {
-                    purchaseOrderAction = purchaseOrderAction2.toBuilder().mergeFrom((PurchaseOrderAction.Builder) purchaseOrderAction).build();
+                    purchaseOrderAction = purchaseOrderAction2;
                 }
                 this.primaryAction = purchaseOrderAction;
             } else if (readTag == 90) {
                 PurchaseOrderAction purchaseOrderAction3 = (PurchaseOrderAction) input.readMessageLite(PurchaseOrderAction.parser());
                 PurchaseOrderAction purchaseOrderAction4 = this.secondaryAction;
                 if (purchaseOrderAction4 != null) {
-                    purchaseOrderAction3 = purchaseOrderAction4.toBuilder().mergeFrom((PurchaseOrderAction.Builder) purchaseOrderAction3).build();
+                    purchaseOrderAction3 = purchaseOrderAction4;
                 }
                 this.secondaryAction = purchaseOrderAction3;
             } else if (readTag != 98) {

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class FrequentlyBoughtTogetherBundle extends GeneratedMessageLite<FrequentlyBoughtTogetherBundle, Builder> implements FrequentlyBoughtTogetherBundleOrBuilder {
+public final class FrequentlyBoughtTogetherBundle extends GeneratedMessageLite<FrequentlyBoughtTogetherBundle, FrequentlyBoughtTogetherBundle.Builder> implements FrequentlyBoughtTogetherBundleOrBuilder {
     private static final FrequentlyBoughtTogetherBundle DEFAULT_INSTANCE;
     private static volatile Parser<FrequentlyBoughtTogetherBundle> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class FrequentlyBoughtTogetherBundle extends GeneratedMessageLite<F
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<FrequentlyBoughtTogetherBundle, Builder> implements FrequentlyBoughtTogetherBundleOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<FrequentlyBoughtTogetherBundle, FrequentlyBoughtTogetherBundle.Builder> implements FrequentlyBoughtTogetherBundleOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

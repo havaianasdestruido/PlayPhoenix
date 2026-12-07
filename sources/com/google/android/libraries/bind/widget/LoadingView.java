@@ -3,7 +3,7 @@ package com.google.android.libraries.bind.widget;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.widget.FrameLayout;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.data.Bound;
 import com.google.android.libraries.bind.data.BoundHelper;
 import com.google.android.libraries.bind.data.Data;

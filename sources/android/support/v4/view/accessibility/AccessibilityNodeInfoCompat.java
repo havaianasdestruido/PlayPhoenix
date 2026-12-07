@@ -3,7 +3,7 @@ package android.support.v4.view.accessibility;
 import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
-import android.support.compat.R;
+import com.google.android.music.R;
 import android.support.v4.app.FragmentTransaction;
 import android.support.v4.app.NotificationCompat;
 import android.support.v4.view.accessibility.AccessibilityViewCommand;
@@ -145,7 +145,6 @@ public class AccessibilityNodeInfoCompat {
                             return this.mCommand.perform(view, commandArguments);
                         }
                     } catch (Exception e2) {
-                        e = e2;
                     }
                 }
                 return this.mCommand.perform(view, commandArguments);

@@ -8,8 +8,7 @@ import android.support.v4.content.ContextCompat;
 import android.support.v7.widget.AppCompatImageButton;
 import android.util.AttributeSet;
 import android.view.View;
-import androidx.mediarouter.R;
-
+import com.google.android.music.R;
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
 public class MediaRouteExpandCollapseButton extends AppCompatImageButton {

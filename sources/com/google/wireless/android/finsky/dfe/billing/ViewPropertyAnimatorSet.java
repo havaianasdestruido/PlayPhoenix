@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ViewPropertyAnimatorSet extends GeneratedMessageLite<ViewPropertyAnimatorSet, Builder> implements ViewPropertyAnimatorSetOrBuilder {
+public final class ViewPropertyAnimatorSet extends GeneratedMessageLite<ViewPropertyAnimatorSet, ViewPropertyAnimatorSet.Builder> implements ViewPropertyAnimatorSetOrBuilder {
     private static final ViewPropertyAnimatorSet DEFAULT_INSTANCE;
     private static volatile Parser<ViewPropertyAnimatorSet> PARSER;
 
@@ -12,7 +12,7 @@ public final class ViewPropertyAnimatorSet extends GeneratedMessageLite<ViewProp
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ViewPropertyAnimatorSet, Builder> implements ViewPropertyAnimatorSetOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ViewPropertyAnimatorSet, ViewPropertyAnimatorSet.Builder> implements ViewPropertyAnimatorSetOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

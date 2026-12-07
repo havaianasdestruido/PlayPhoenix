@@ -4,6 +4,7 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public abstract class MessageNano {
+
     protected volatile int cachedSize = -1;
 
     public abstract MessageNano mergeFrom(CodedInputByteBufferNano input) throws IOException;

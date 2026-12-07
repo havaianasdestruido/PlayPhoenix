@@ -1,4 +1,5 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
@@ -6,18 +7,34 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public final class CategoryLink extends ExtendableMessageNano<CategoryLink> {
     private static volatile CategoryLink[] _emptyArray;
-    private int bitField0_;
-    public Common.Image image;
-    public Link link;
-    private byte[] serverLogsCookie_;
-    private String title_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image image;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+    public byte[] serverLogsCookie_;
+
+
+
+
+
 
     public static CategoryLink[] emptyArray() {
         if (_emptyArray == null) {
@@ -27,7 +44,6 @@ public final class CategoryLink extends ExtendableMessageNano<CategoryLink> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public CategoryLink() {
@@ -148,7 +164,7 @@ public final class CategoryLink extends ExtendableMessageNano<CategoryLink> {
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.image;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.image = image;
             } else if (readTag == 26) {

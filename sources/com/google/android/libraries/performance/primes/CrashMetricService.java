@@ -205,8 +205,8 @@ public final class CrashMetricService extends AbstractMetricService implements P
             }
             return delete;
         } catch (Throwable th2) {
-            th = th2;
         }
+        return false;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x002c  */
@@ -286,7 +286,7 @@ public final class CrashMetricService extends AbstractMetricService implements P
         public void onAppToBackground(Activity activity) {
             CrashMetricService.this.setActiveComponentName(null);
             if (CrashMetricService.this.deferPrimesStats.get()) {
-                PrimesExecutors.handleFuture(CrashMetricService.this.getListeningScheduledExecutorService().submit(new Runnable(this) { // from class: com.google.android.libraries.performance.primes.CrashMetricService$1$$Lambda$0
+                PrimesExecutors.handleFuture(CrashMetricService.this.getListeningScheduledExecutorService().submit(new Runnable() { // from class: com.google.android.libraries.performance.primes.CrashMetricService$1$$Lambda$0
                     private final CrashMetricService.AnonymousClass1 arg$1;
 
                     /* JADX INFO: Access modifiers changed from: package-private */

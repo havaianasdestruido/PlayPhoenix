@@ -17,7 +17,7 @@ public final class PlayableItemNowCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlayableItemNowCardDescriptor extends GeneratedMessageLite<PlayableItemNowCardDescriptor, Builder> implements PlayableItemNowCardDescriptorOrBuilder {
+    public static final class PlayableItemNowCardDescriptor extends GeneratedMessageLite<PlayableItemNowCardDescriptor, PlayableItemNowCardDescriptor.Builder> implements PlayableItemNowCardDescriptorOrBuilder {
         private static final PlayableItemNowCardDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<PlayableItemNowCardDescriptor> PARSER;
         private String a11YText_ = "";
@@ -85,7 +85,7 @@ public final class PlayableItemNowCardV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<PlayableItemNowCardDescriptor, Builder> implements PlayableItemNowCardDescriptorOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<PlayableItemNowCardDescriptor, PlayableItemNowCardDescriptor.Builder> implements PlayableItemNowCardDescriptorOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

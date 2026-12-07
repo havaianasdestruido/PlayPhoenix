@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-public class TypefaceCompatBaseImpl {
+public class TypefaceCompatBaseImpl{
     private ConcurrentHashMap<Long, FontResourcesParserCompat.FontFamilyFilesResourceEntry> mFontFamilies = new ConcurrentHashMap<>();
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -74,7 +74,8 @@ public class TypefaceCompatBaseImpl {
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public Typeface createFromInputStream(Context context, InputStream inputStream) {
+    public Typeface createFromInputStream(Context context, InputStream inputStream) throws IOException {
+
         File tempFile = TypefaceCompatUtil.getTempFile(context);
         if (tempFile == null) {
             return null;
@@ -103,7 +104,7 @@ public class TypefaceCompatBaseImpl {
                 Typeface createFromInputStream = createFromInputStream(context, inputStream);
                 TypefaceCompatUtil.closeQuietly(inputStream);
                 return createFromInputStream;
-            } catch (IOException e) {
+        } catch (RuntimeException e) {
                 TypefaceCompatUtil.closeQuietly(inputStream);
                 return null;
             } catch (Throwable th) {
@@ -115,8 +116,8 @@ public class TypefaceCompatBaseImpl {
         } catch (IOException e2) {
             inputStream = null;
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 
     private FontResourcesParserCompat.FontFileResourceEntry findBestEntry(FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, int i) {
@@ -143,7 +144,8 @@ public class TypefaceCompatBaseImpl {
         return createFromResourcesFontFile;
     }
 
-    public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) {
+    public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) throws IOException {
+
         File tempFile = TypefaceCompatUtil.getTempFile(context);
         if (tempFile == null) {
             return null;

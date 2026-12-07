@@ -420,7 +420,7 @@ public final class Http2 implements Variant {
 
         @Override // com.squareup.okhttp.internal.framed.FrameWriter
         public synchronized void settings(Settings settings) throws IOException {
-            int i;
+            int i = 0;
             if (this.closed) {
                 throw new IOException("closed");
             }
@@ -640,7 +640,7 @@ public final class Http2 implements Variant {
         }
 
         static {
-            int i;
+            int i = 0;
             int i2 = 0;
             int i3 = 0;
             while (true) {

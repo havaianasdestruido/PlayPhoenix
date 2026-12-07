@@ -9,15 +9,39 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class GenericCollection extends ExtendableMessageNano<GenericCollection> {
-    public AssistCard assistCard;
-    private int bitField0_;
-    public AssistCardButton button;
-    public AssistCardIcon[] icons;
-    public TextGroup messageTextGroup;
-    private String message_;
-    public Action moreIconAction;
-    public AssistCardButton secondaryButton;
-    private String title_;
+    public com.google.android.finsky.protos.nano.AssistCard assistCard;
+
+    public com.google.android.finsky.protos.nano.AssistCardButton button;
+
+    public com.google.android.finsky.protos.nano.AssistCardIcon[] icons;
+
+    public com.google.android.finsky.protos.nano.TextGroup messageTextGroup;
+
+    public java.lang.String message_;
+
+    public com.google.android.finsky.protos.nano.Action moreIconAction;
+
+    public com.google.android.finsky.protos.nano.AssistCardButton secondaryButton;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
 
     public GenericCollection() {
         clear();

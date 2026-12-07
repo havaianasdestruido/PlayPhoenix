@@ -798,9 +798,7 @@ public class zzqv extends WebView implements ViewTreeObserver.OnGlobalLayoutList
     @Override // com.google.android.gms.internal.zzqr
     public void zzbe(String str) {
         synchronized (this.zzrU) {
-            try {
-                super.loadUrl(str);
-            }
+            super.loadUrl(str);
         }
     }
 

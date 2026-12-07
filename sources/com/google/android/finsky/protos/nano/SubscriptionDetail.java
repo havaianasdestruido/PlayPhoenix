@@ -9,12 +9,32 @@ import java.io.IOException;
 /* loaded from: classes.dex */
 public final class SubscriptionDetail extends ExtendableMessageNano<SubscriptionDetail> {
     private static volatile SubscriptionDetail[] _emptyArray;
-    private String alertMessageHtml_;
-    private int bitField0_;
-    public SubscriptionButton button;
-    private String contentMessageHtml_;
-    private String disabledButtonToast_;
-    private String titleHtml_;
+
+    public java.lang.String alertMessageHtml_;
+
+    public com.google.android.finsky.protos.nano.SubscriptionButton button;
+
+    public java.lang.String contentMessageHtml_;
+
+    public java.lang.String disabledButtonToast_;
+
+    public java.lang.String titleHtml_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
 
     public static SubscriptionDetail[] emptyArray() {
         if (_emptyArray == null) {
@@ -24,7 +44,6 @@ public final class SubscriptionDetail extends ExtendableMessageNano<Subscription
                 }
             }
         }
-        return _emptyArray;
     }
 
     public SubscriptionDetail() {

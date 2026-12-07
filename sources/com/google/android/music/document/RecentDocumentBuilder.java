@@ -1,5 +1,7 @@
 package com.google.android.music.document;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.database.Cursor;
 import android.text.TextUtils;
@@ -9,7 +11,6 @@ import com.google.android.music.log.Log;
 import com.google.android.music.preferences.MusicPreferences;
 import com.google.android.music.store.MusicContent;
 import com.google.android.music.utils.LabelUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes.dex */
 public class RecentDocumentBuilder {

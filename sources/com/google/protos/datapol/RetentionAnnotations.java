@@ -12,7 +12,7 @@ public final class RetentionAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class RetentionSpec extends GeneratedMessageLite<RetentionSpec, Builder> implements RetentionSpecOrBuilder {
+    public static final class RetentionSpec extends GeneratedMessageLite<RetentionSpec, RetentionSpec.Builder> implements RetentionSpecOrBuilder {
         private static final RetentionSpec DEFAULT_INSTANCE;
         private static volatile Parser<RetentionSpec> PARSER;
 
@@ -20,7 +20,7 @@ public final class RetentionAnnotations {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<RetentionSpec, Builder> implements RetentionSpecOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<RetentionSpec, RetentionSpec.Builder> implements RetentionSpecOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

@@ -277,7 +277,7 @@ public class ContainerHolderLoader extends zzyt<ContainerHolder> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.android.gms.internal.zzyt
     /* renamed from: createFailedResult */
-    public ContainerHolder zzb(Status status) {
+    public ContainerHolder zzbS(Status status) {
         if (this.zzctw != null) {
             return this.zzctw;
         }

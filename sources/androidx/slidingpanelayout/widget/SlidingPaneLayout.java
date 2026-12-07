@@ -28,6 +28,9 @@ import java.util.ArrayList;
 /* loaded from: classes.dex */
 public class SlidingPaneLayout extends ViewGroup {
     private boolean mCanSlide;
+        public SlidingPaneLayout(android.content.Context context) {
+            super(context);
+        }
     private int mCoveredFadeColor;
     private boolean mDisplayListReflectionLoaded;
     final ViewDragHelper mDragHelper;
@@ -485,6 +488,7 @@ public class SlidingPaneLayout extends ViewGroup {
                 return true;
             }
         }
+        return false;
     }
 
     @Override // android.view.View

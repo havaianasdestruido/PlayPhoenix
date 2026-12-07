@@ -33,17 +33,17 @@ public class ClientSyncStateHelpers {
         }
     }
 
-    public static Account get(DatabaseWrapper db, int accountHash) throws ProviderException {
+    public static Account get(DatabaseWrapper db, int accountHash) throws ProviderException, InvalidProtocolBufferNanoException {
         ColumnIndexableCursor query = db.query("_sync_state", new String[]{"data", "account_name", "account_type"}, (String) null, (String[]) null, (String) null, (String) null, (String) null);
         if (query != null) {
             do {
                 try {
-                    try {
+                    {
                         if (query.moveToNext()) {
                         }
-                    } catch (InvalidProtocolBufferNanoException e) {
-                        throw new ProviderException(e);
                     }
+                        // throw new ProviderException(e);
+                    // }
                 } finally {
                     IOUtils.safeClose(query);
                 }

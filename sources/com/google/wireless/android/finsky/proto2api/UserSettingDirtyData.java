@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class UserSettingDirtyData extends GeneratedMessageLite<UserSettingDirtyData, Builder> implements UserSettingDirtyDataOrBuilder {
+public final class UserSettingDirtyData extends GeneratedMessageLite<UserSettingDirtyData, UserSettingDirtyData.Builder> implements UserSettingDirtyDataOrBuilder {
     private static final UserSettingDirtyData DEFAULT_INSTANCE;
     private static volatile Parser<UserSettingDirtyData> PARSER;
 
@@ -97,7 +97,7 @@ public final class UserSettingDirtyData extends GeneratedMessageLite<UserSetting
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<UserSettingDirtyData, Builder> implements UserSettingDirtyDataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<UserSettingDirtyData, UserSettingDirtyData.Builder> implements UserSettingDirtyDataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

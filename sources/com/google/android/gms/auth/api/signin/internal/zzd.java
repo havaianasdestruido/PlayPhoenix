@@ -56,4 +56,5 @@ public class zzd extends com.google.android.gms.common.internal.zzl<zzk> {
     public GoogleSignInOptions zzqR() {
         return this.zzamN;
     }
+    public void zza(zzgx zzgxVar) {  }
 }

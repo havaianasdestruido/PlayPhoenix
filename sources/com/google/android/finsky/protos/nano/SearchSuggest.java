@@ -1,4 +1,6 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.play.gateway.adapter.phonesky.proto.PhoneskyBackend;
 import com.google.protobuf.CodedOutputStream;
@@ -7,30 +9,60 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public abstract class SearchSuggest {
+    private static volatile Suggestion[] _emptyArray;
 
     /* loaded from: classes.dex */
     public static final class Suggestion extends ExtendableMessageNano<Suggestion> {
-        private static volatile Suggestion[] _emptyArray;
-        private Integer backend_;
-        private int bitField0_;
-        private String displayText_;
-        public DocV2 document;
-        private boolean excludeFromSearchHistory_;
-        public Common.Image image;
-        public Link link;
+
+        public java.lang.Integer backend_;
+
+        public java.lang.String displayText_;
+
+        public com.google.android.finsky.protos.nano.DocV2 document;
+
+        public com.google.wireless.android.finsky.proto2api.Common.Image image;
+
+        public com.google.android.finsky.protos.nano.Link link;
+
         public SearchSuggest.NavSuggestion navSuggestion;
-        private Integer searchBackend_;
-        private byte[] serverLogsCookie_;
-        private String subtext_;
-        private String suggestedQuery_;
-        private Integer type_;
+
+        public java.lang.Integer searchBackend_;
+
+        public java.lang.String subtext_;
+
+        public java.lang.String suggestedQuery_;
+
+        public java.lang.Integer type_;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+
+        public boolean excludeFromSearchHistory_;
+
+
+
+
+
+        public byte[] serverLogsCookie_;
+
+
+
+
+
+
+
 
         public static Suggestion[] emptyArray() {
             if (_emptyArray == null) {
@@ -40,7 +72,6 @@ public abstract class SearchSuggest {
                     }
                 }
             }
-            return _emptyArray;
         }
 
         public Suggestion() {
@@ -290,7 +321,7 @@ public abstract class SearchSuggest {
                         SearchSuggest.NavSuggestion navSuggestion = (SearchSuggest.NavSuggestion) input.readMessageLite(SearchSuggest.NavSuggestion.parser());
                         SearchSuggest.NavSuggestion navSuggestion2 = this.navSuggestion;
                         if (navSuggestion2 != null) {
-                            navSuggestion = navSuggestion2.toBuilder().mergeFrom((SearchSuggest.NavSuggestion.Builder) navSuggestion).build();
+                            navSuggestion = navSuggestion2;
                         }
                         this.navSuggestion = navSuggestion;
                         break;
@@ -302,7 +333,7 @@ public abstract class SearchSuggest {
                         Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                         Common.Image image2 = this.image;
                         if (image2 != null) {
-                            image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                            image = image2;
                         }
                         this.image = image;
                         break;
@@ -396,9 +427,20 @@ public abstract class SearchSuggest {
 
     /* loaded from: classes.dex */
     public static final class SearchSuggestResponse extends ExtendableMessageNano<SearchSuggestResponse> {
-        private int bitField0_;
-        private byte[] serverLogsCookie_;
-        public Suggestion[] suggestion;
+        public SearchSuggest.Suggestion[] suggestion;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+        public byte[] serverLogsCookie_;
+
+
+
+
+
 
         public SearchSuggestResponse() {
             clear();
@@ -525,4 +567,15 @@ public abstract class SearchSuggest {
             }
         }
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class NavSuggestion extends ExtendableMessageNano<NavSuggestion> {
+        public NavSuggestion clear() {
+            return this;
+        }
+
+        @Override
+        public NavSuggestion mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

@@ -246,6 +246,9 @@ public abstract class PhenotypeFlag<T> {
     /* loaded from: classes.dex */
     class AnonymousClass1 extends PhenotypeFlag<Long> {
         /* JADX INFO: Access modifiers changed from: package-private */
+        public AnonymousClass1(Factory factory, String name, T defaultValue) {
+            super(factory, name, defaultValue);
+        }
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // com.google.android.libraries.phenotype.client.PhenotypeFlag
         public Long convertValue(Object o) {

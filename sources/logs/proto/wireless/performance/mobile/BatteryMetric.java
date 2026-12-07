@@ -56,7 +56,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class BatteryUsageMetric extends GeneratedMessageLite<BatteryUsageMetric, Builder> implements BatteryUsageMetricOrBuilder {
+    public static final class BatteryUsageMetric extends GeneratedMessageLite<BatteryUsageMetric, BatteryUsageMetric.Builder> implements BatteryUsageMetricOrBuilder {
         private static final BatteryUsageMetric DEFAULT_INSTANCE;
         private static volatile Parser<BatteryUsageMetric> PARSER;
         private BatteryStatsDiff batteryStatsDiff_;
@@ -86,7 +86,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<BatteryUsageMetric, Builder> implements BatteryUsageMetricOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<BatteryUsageMetric, BatteryUsageMetric.Builder> implements BatteryUsageMetricOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -185,7 +185,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class BatteryStatsDiff extends GeneratedMessageLite<BatteryStatsDiff, Builder> implements BatteryStatsDiffOrBuilder {
+    public static final class BatteryStatsDiff extends GeneratedMessageLite<BatteryStatsDiff, BatteryStatsDiff.Builder> implements BatteryStatsDiffOrBuilder {
         private static final BatteryStatsDiff DEFAULT_INSTANCE;
         private static volatile Parser<BatteryStatsDiff> PARSER;
         private int bitField0_;
@@ -357,7 +357,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<BatteryStatsDiff, Builder> implements BatteryStatsDiffOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<BatteryStatsDiff, BatteryStatsDiff.Builder> implements BatteryStatsDiffOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -485,7 +485,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class UidHealthProto extends GeneratedMessageLite<UidHealthProto, Builder> implements UidHealthProtoOrBuilder {
+    public static final class UidHealthProto extends GeneratedMessageLite<UidHealthProto, UidHealthProto.Builder> implements UidHealthProtoOrBuilder {
         private static final UidHealthProto DEFAULT_INSTANCE;
         private static volatile Parser<UidHealthProto> PARSER;
         private Timer audio_;
@@ -1597,7 +1597,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<UidHealthProto, Builder> implements UidHealthProtoOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<UidHealthProto, UidHealthProto.Builder> implements UidHealthProtoOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2149,7 +2149,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PidHealthProto extends GeneratedMessageLite<PidHealthProto, Builder> implements PidHealthProtoOrBuilder {
+    public static final class PidHealthProto extends GeneratedMessageLite<PidHealthProto, PidHealthProto.Builder> implements PidHealthProtoOrBuilder {
         private static final PidHealthProto DEFAULT_INSTANCE;
         private static volatile Parser<PidHealthProto> PARSER;
 
@@ -2157,7 +2157,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<PidHealthProto, Builder> implements PidHealthProtoOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<PidHealthProto, PidHealthProto.Builder> implements PidHealthProtoOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2207,7 +2207,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ProcessHealthProto extends GeneratedMessageLite<ProcessHealthProto, Builder> implements ProcessHealthProtoOrBuilder {
+    public static final class ProcessHealthProto extends GeneratedMessageLite<ProcessHealthProto, ProcessHealthProto.Builder> implements ProcessHealthProtoOrBuilder {
         private static final ProcessHealthProto DEFAULT_INSTANCE;
         private static volatile Parser<ProcessHealthProto> PARSER;
         private long anrCount_;
@@ -2323,7 +2323,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ProcessHealthProto, Builder> implements ProcessHealthProtoOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ProcessHealthProto, ProcessHealthProto.Builder> implements ProcessHealthProtoOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2415,7 +2415,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PackageHealthProto extends GeneratedMessageLite<PackageHealthProto, Builder> implements PackageHealthProtoOrBuilder {
+    public static final class PackageHealthProto extends GeneratedMessageLite<PackageHealthProto, PackageHealthProto.Builder> implements PackageHealthProtoOrBuilder {
         private static final PackageHealthProto DEFAULT_INSTANCE;
         private static volatile Parser<PackageHealthProto> PARSER;
         private int bitField0_;
@@ -2483,7 +2483,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<PackageHealthProto, Builder> implements PackageHealthProtoOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<PackageHealthProto, PackageHealthProto.Builder> implements PackageHealthProtoOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2551,7 +2551,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ServiceHealthProto extends GeneratedMessageLite<ServiceHealthProto, Builder> implements ServiceHealthProtoOrBuilder {
+    public static final class ServiceHealthProto extends GeneratedMessageLite<ServiceHealthProto, ServiceHealthProto.Builder> implements ServiceHealthProtoOrBuilder {
         private static final ServiceHealthProto DEFAULT_INSTANCE;
         private static volatile Parser<ServiceHealthProto> PARSER;
         private int bitField0_;
@@ -2607,7 +2607,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ServiceHealthProto, Builder> implements ServiceHealthProtoOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ServiceHealthProto, ServiceHealthProto.Builder> implements ServiceHealthProtoOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2675,7 +2675,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Timer extends GeneratedMessageLite<Timer, Builder> implements TimerOrBuilder {
+    public static final class Timer extends GeneratedMessageLite<Timer, Timer.Builder> implements TimerOrBuilder {
         private static final Timer DEFAULT_INSTANCE;
         private static volatile Parser<Timer> PARSER;
         private int bitField0_;
@@ -2723,7 +2723,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Timer, Builder> implements TimerOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Timer, Timer.Builder> implements TimerOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2809,7 +2809,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Counter extends GeneratedMessageLite<Counter, Builder> implements CounterOrBuilder {
+    public static final class Counter extends GeneratedMessageLite<Counter, Counter.Builder> implements CounterOrBuilder {
         private static final Counter DEFAULT_INSTANCE;
         private static volatile Parser<Counter> PARSER;
         private int bitField0_;
@@ -2850,7 +2850,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Counter, Builder> implements CounterOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Counter, Counter.Builder> implements CounterOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2912,7 +2912,7 @@ public final class BatteryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class HashedString extends GeneratedMessageLite<HashedString, Builder> implements HashedStringOrBuilder {
+    public static final class HashedString extends GeneratedMessageLite<HashedString, HashedString.Builder> implements HashedStringOrBuilder {
         private static final HashedString DEFAULT_INSTANCE;
         private static volatile Parser<HashedString> PARSER;
         private int bitField0_;
@@ -2962,7 +2962,7 @@ public final class BatteryMetric {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<HashedString, Builder> implements HashedStringOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<HashedString, HashedString.Builder> implements HashedStringOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

@@ -34,6 +34,7 @@ public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // java.util.concurrent.Callable
     public UpstreamSenderResult call() throws AuthenticatorException, HardSyncException, SoftSyncException, ServiceUnavailableException {
+        InterruptedException e = null;
         boolean z;
         UpstreamSenderResult upstreamSenderResult = new UpstreamSenderResult();
         int i = 0;
@@ -47,8 +48,8 @@ public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
                     }
                     try {
                         processUpstreamEntityBlock(take);
-                    } catch (ConflictDetectedException e) {
-                        int conflictCount = e.getConflictCount();
+                    } catch (ConflictDetectedException e_caught) {
+                        int conflictCount = e_caught.getConflictCount();
                         upstreamSenderResult.mNumConflicts += conflictCount;
                         if (this.mUseVerboseLogging) {
                             String str = this.mTag;
@@ -56,7 +57,7 @@ public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
                             sb.append("Upstream sender: ");
                             sb.append(conflictCount);
                             sb.append(" conflict(s) detected: ");
-                            Log.v(str, sb.toString(), e);
+                            Log.v(str, sb.toString(), e_caught);
                         }
                     }
                     i++;
@@ -69,14 +70,11 @@ public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
                         Log.v(str2, sb2.toString());
                     }
                 } catch (InterruptedException e2) {
-                    e = e2;
                 } catch (RuntimeException e3) {
-                    e = e3;
                 } catch (Throwable th) {
                     th = th;
                 }
             } catch (Throwable th2) {
-                th = th2;
                 z = false;
             }
         }
@@ -87,21 +85,18 @@ public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
             uploadEvents();
             return upstreamSenderResult;
         } catch (InterruptedException e4) {
-            e = e4;
             throw new SoftSyncException("Upstream sender thread interrupted.  Bailing. ", e);
         } catch (RuntimeException e5) {
-            e = e5;
             String valueOf = String.valueOf(e.getLocalizedMessage());
             String concat = valueOf.length() != 0 ? "Upstream sender thread threw an unknown error.  Bailing. ".concat(valueOf) : new String("Upstream sender thread threw an unknown error.  Bailing. ");
             Log.wtf(this.mTag, concat, e);
             throw new HardSyncException(concat, e);
         } catch (Throwable th3) {
-            th = th3;
             z = false;
             if (z) {
                 this.mQueue.kill();
             }
-            throw th;
+            throw th3;
         }
     }
 }

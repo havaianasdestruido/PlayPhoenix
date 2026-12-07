@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PromotedDoc extends GeneratedMessageLite<PromotedDoc, Builder> implements PromotedDocOrBuilder {
+public final class PromotedDoc extends GeneratedMessageLite<PromotedDoc, PromotedDoc.Builder> implements PromotedDocOrBuilder {
     private static final PromotedDoc DEFAULT_INSTANCE;
     private static volatile Parser<PromotedDoc> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class PromotedDoc extends GeneratedMessageLite<PromotedDoc, Builder
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PromotedDoc, Builder> implements PromotedDocOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PromotedDoc, PromotedDoc.Builder> implements PromotedDocOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

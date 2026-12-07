@@ -162,7 +162,7 @@ public abstract class m<E> extends k<E> implements List<E>, RandomAccess {
         }
 
         @Override // com.google.c.b.k
-        boolean b() {
+        public boolean b() {
             return true;
         }
     }

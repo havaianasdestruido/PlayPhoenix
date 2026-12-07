@@ -1,5 +1,9 @@
 package com.google.android.gms.tagmanager;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import com.google.android.gms.internal.zzak;
 import java.util.Map;
 
@@ -20,4 +24,15 @@ class zzak extends FunctionCallImplementation {
     public boolean isCacheable() {
         return true;
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zza extends ExtendableMessageNano<zza> {
+        public zza clear() {
+            return this;
+        }
+
+        @Override
+        public zza mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

@@ -9,7 +9,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class TextGroup extends ExtendableMessageNano<TextGroup> {
-    public TextFragment[] textFragment;
+    public com.google.android.finsky.protos.nano.TextFragment[] textFragment;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public TextGroup() {
         clear();

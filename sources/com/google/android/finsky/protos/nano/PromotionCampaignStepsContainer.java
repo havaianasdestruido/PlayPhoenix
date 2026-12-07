@@ -9,7 +9,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PromotionCampaignStepsContainer extends ExtendableMessageNano<PromotionCampaignStepsContainer> {
-    public PromotionCampaignStep[] step;
+    public com.google.android.finsky.protos.nano.PromotionCampaignStep[] step;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public PromotionCampaignStepsContainer() {
         clear();

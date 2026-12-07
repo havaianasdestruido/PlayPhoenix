@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MembershipTierInfo extends GeneratedMessageLite<MembershipTierInfo, Builder> implements MembershipTierInfoOrBuilder {
+public final class MembershipTierInfo extends GeneratedMessageLite<MembershipTierInfo, MembershipTierInfo.Builder> implements MembershipTierInfoOrBuilder {
     private static final MembershipTierInfo DEFAULT_INSTANCE;
     private static volatile Parser<MembershipTierInfo> PARSER;
 
@@ -12,7 +12,7 @@ public final class MembershipTierInfo extends GeneratedMessageLite<MembershipTie
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MembershipTierInfo, Builder> implements MembershipTierInfoOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MembershipTierInfo, MembershipTierInfo.Builder> implements MembershipTierInfoOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

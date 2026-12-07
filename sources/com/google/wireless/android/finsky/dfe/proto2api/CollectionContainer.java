@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class CollectionContainer extends GeneratedMessageLite<CollectionContainer, Builder> implements CollectionContainerOrBuilder {
+public final class CollectionContainer extends GeneratedMessageLite<CollectionContainer, CollectionContainer.Builder> implements CollectionContainerOrBuilder {
     private static final CollectionContainer DEFAULT_INSTANCE;
     private static volatile Parser<CollectionContainer> PARSER;
     private CollectionBanner banner_;
@@ -15,7 +15,7 @@ public final class CollectionContainer extends GeneratedMessageLite<CollectionCo
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<CollectionContainer, Builder> implements CollectionContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<CollectionContainer, CollectionContainer.Builder> implements CollectionContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

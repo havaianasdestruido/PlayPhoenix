@@ -11,7 +11,7 @@ import android.support.v4.view.GravityCompat;
 import android.support.v4.view.MarginLayoutParamsCompat;
 import android.support.v4.view.ViewCompat;
 import android.support.v7.app.ActionBar;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.content.res.AppCompatResources;
 import android.support.v7.view.CollapsibleActionView;
 import android.support.v7.view.SupportMenuInflater;

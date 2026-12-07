@@ -14,7 +14,7 @@ import android.support.v4.view.NestedScrollingParent2;
 import android.support.v4.view.NestedScrollingParent3;
 import android.support.v4.view.NestedScrollingParentHelper;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.menu.MenuPresenter;
 import android.util.AttributeSet;
 import android.view.Menu;

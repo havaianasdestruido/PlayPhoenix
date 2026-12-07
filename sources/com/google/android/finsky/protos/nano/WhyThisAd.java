@@ -1,21 +1,41 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.WhyThisAdDialogBody;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.dfe.proto2api.WhyThisAdDialogBody;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class WhyThisAd extends ExtendableMessageNano<WhyThisAd> {
-    public Link adSettingsUrl;
-    private int bitField0_;
-    public WhyThisAdDialogBody body;
-    private String dialogBody_;
-    private String dialogNegativeActionTitle_;
-    private String dialogPositiveActionTitle_;
-    private String whyThisAdTitle_;
+    public com.google.android.finsky.protos.nano.Link adSettingsUrl;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.WhyThisAdDialogBody body;
+
+    public java.lang.String dialogBody_;
+
+    public java.lang.String dialogNegativeActionTitle_;
+
+    public java.lang.String dialogPositiveActionTitle_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public java.lang.String whyThisAdTitle_;
+
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
 
     public WhyThisAd() {
         clear();
@@ -167,7 +187,7 @@ public final class WhyThisAd extends ExtendableMessageNano<WhyThisAd> {
                 WhyThisAdDialogBody whyThisAdDialogBody = (WhyThisAdDialogBody) input.readMessageLite(WhyThisAdDialogBody.parser());
                 WhyThisAdDialogBody whyThisAdDialogBody2 = this.body;
                 if (whyThisAdDialogBody2 != null) {
-                    whyThisAdDialogBody = whyThisAdDialogBody2.toBuilder().mergeFrom((WhyThisAdDialogBody.Builder) whyThisAdDialogBody).build();
+                    whyThisAdDialogBody = whyThisAdDialogBody2;
                 }
                 this.body = whyThisAdDialogBody;
             }

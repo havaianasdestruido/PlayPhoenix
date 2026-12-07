@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RemovePhotosAction extends GeneratedMessageLite<RemovePhotosAction, Builder> implements RemovePhotosActionOrBuilder {
+public final class RemovePhotosAction extends GeneratedMessageLite<RemovePhotosAction, RemovePhotosAction.Builder> implements RemovePhotosActionOrBuilder {
     private static final RemovePhotosAction DEFAULT_INSTANCE;
     private static volatile Parser<RemovePhotosAction> PARSER;
 
@@ -12,7 +12,7 @@ public final class RemovePhotosAction extends GeneratedMessageLite<RemovePhotosA
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<RemovePhotosAction, Builder> implements RemovePhotosActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<RemovePhotosAction, RemovePhotosAction.Builder> implements RemovePhotosActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

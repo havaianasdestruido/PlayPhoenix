@@ -99,7 +99,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DocumentType extends GeneratedMessageLite<DocumentType, Builder> implements DocumentTypeOrBuilder {
+    public static final class DocumentType extends GeneratedMessageLite<DocumentType, DocumentType.Builder> implements DocumentTypeOrBuilder {
         private static final DocumentType DEFAULT_INSTANCE;
         private static volatile Parser<DocumentType> PARSER;
 
@@ -512,7 +512,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<DocumentType, Builder> implements DocumentTypeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<DocumentType, DocumentType.Builder> implements DocumentTypeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -601,7 +601,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Backend extends GeneratedMessageLite<Backend, Builder> implements BackendOrBuilder {
+    public static final class Backend extends GeneratedMessageLite<Backend, Backend.Builder> implements BackendOrBuilder {
         private static final Backend DEFAULT_INSTANCE;
         private static volatile Parser<Backend> PARSER;
 
@@ -715,7 +715,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Backend, Builder> implements BackendOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Backend, Backend.Builder> implements BackendOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -765,7 +765,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Docid extends GeneratedMessageLite<Docid, Builder> implements DocidOrBuilder {
+    public static final class Docid extends GeneratedMessageLite<Docid, Docid.Builder> implements DocidOrBuilder {
         private static final Docid DEFAULT_INSTANCE;
         private static volatile Parser<Docid> PARSER;
         private int backend_;
@@ -778,7 +778,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Docid, Builder> implements DocidOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Docid, Docid.Builder> implements DocidOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -833,7 +833,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class OfferPayment extends GeneratedMessageLite<OfferPayment, Builder> implements OfferPaymentOrBuilder {
+    public static final class OfferPayment extends GeneratedMessageLite<OfferPayment, OfferPayment.Builder> implements OfferPaymentOrBuilder {
         private static final OfferPayment DEFAULT_INSTANCE;
         private static volatile Parser<OfferPayment> PARSER;
 
@@ -841,7 +841,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<OfferPayment, Builder> implements OfferPaymentOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<OfferPayment, OfferPayment.Builder> implements OfferPaymentOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -895,7 +895,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Offer extends GeneratedMessageLite.ExtendableMessage<Offer, Builder> implements OfferOrBuilder {
+    public static final class Offer extends GeneratedMessageLite.ExtendableMessage<Offer, Offer.Builder> implements OfferOrBuilder {
         private static final Offer DEFAULT_INSTANCE;
         private static volatile Parser<Offer> PARSER;
         private int bitField0_;
@@ -911,7 +911,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<Offer, Builder> implements OfferOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<Offer, Offer.Builder> implements OfferOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -962,7 +962,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Image extends GeneratedMessageLite<Image, Builder> implements ImageOrBuilder {
+    public static final class Image extends GeneratedMessageLite<Image, Image.Builder> implements ImageOrBuilder {
         private static final Image DEFAULT_INSTANCE;
         private static volatile Parser<Image> PARSER;
         private int bitField0_;
@@ -1098,7 +1098,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Dimension extends GeneratedMessageLite<Dimension, Builder> implements DimensionOrBuilder {
+        public static final class Dimension extends GeneratedMessageLite<Dimension, Dimension.Builder> implements DimensionOrBuilder {
             private static final Dimension DEFAULT_INSTANCE;
             private static volatile Parser<Dimension> PARSER;
             private int bitField0_;
@@ -1110,7 +1110,7 @@ public final class Common {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<Dimension, Builder> implements DimensionOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<Dimension, Dimension.Builder> implements DimensionOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -1174,7 +1174,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Image, Builder> implements ImageOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Image, Image.Builder> implements ImageOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1229,7 +1229,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class OfferType extends GeneratedMessageLite<OfferType, Builder> implements OfferTypeOrBuilder {
+    public static final class OfferType extends GeneratedMessageLite<OfferType, OfferType.Builder> implements OfferTypeOrBuilder {
         private static final OfferType DEFAULT_INSTANCE;
         private static volatile Parser<OfferType> PARSER;
 
@@ -1319,7 +1319,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<OfferType, Builder> implements OfferTypeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<OfferType, OfferType.Builder> implements OfferTypeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1369,7 +1369,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class RentalTerms extends GeneratedMessageLite<RentalTerms, Builder> implements RentalTermsOrBuilder {
+    public static final class RentalTerms extends GeneratedMessageLite<RentalTerms, RentalTerms.Builder> implements RentalTermsOrBuilder {
         private static final RentalTerms DEFAULT_INSTANCE;
         private static volatile Parser<RentalTerms> PARSER;
 
@@ -1377,7 +1377,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<RentalTerms, Builder> implements RentalTermsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<RentalTerms, RentalTerms.Builder> implements RentalTermsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1431,7 +1431,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TimePeriod extends GeneratedMessageLite<TimePeriod, Builder> implements TimePeriodOrBuilder {
+    public static final class TimePeriod extends GeneratedMessageLite<TimePeriod, TimePeriod.Builder> implements TimePeriodOrBuilder {
         private static final TimePeriod DEFAULT_INSTANCE;
         private static volatile Parser<TimePeriod> PARSER;
         public static final GeneratedMessageLite.GeneratedExtension<MessageSet, TimePeriod> messageSetExtension;
@@ -1440,7 +1440,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<TimePeriod, Builder> implements TimePeriodOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<TimePeriod, TimePeriod.Builder> implements TimePeriodOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1495,7 +1495,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SubscriptionTerms extends GeneratedMessageLite.ExtendableMessage<SubscriptionTerms, Builder> implements SubscriptionTermsOrBuilder {
+    public static final class SubscriptionTerms extends GeneratedMessageLite.ExtendableMessage<SubscriptionTerms, SubscriptionTerms.Builder> implements SubscriptionTermsOrBuilder {
         private static final SubscriptionTerms DEFAULT_INSTANCE;
         private static volatile Parser<SubscriptionTerms> PARSER;
         private int bitField0_;
@@ -1512,7 +1512,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class SubscriptionReplacement extends GeneratedMessageLite<SubscriptionReplacement, Builder> implements SubscriptionReplacementOrBuilder {
+        public static final class SubscriptionReplacement extends GeneratedMessageLite<SubscriptionReplacement, SubscriptionReplacement.Builder> implements SubscriptionReplacementOrBuilder {
             private static final SubscriptionReplacement DEFAULT_INSTANCE;
             private static volatile Parser<SubscriptionReplacement> PARSER;
             private int bitField0_;
@@ -1523,7 +1523,7 @@ public final class Common {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionReplacement, Builder> implements SubscriptionReplacementOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionReplacement, SubscriptionReplacement.Builder> implements SubscriptionReplacementOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -1574,7 +1574,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<SubscriptionTerms, Builder> implements SubscriptionTermsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<SubscriptionTerms, SubscriptionTerms.Builder> implements SubscriptionTermsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1629,7 +1629,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SubscriptionContentTerms extends GeneratedMessageLite<SubscriptionContentTerms, Builder> implements SubscriptionContentTermsOrBuilder {
+    public static final class SubscriptionContentTerms extends GeneratedMessageLite<SubscriptionContentTerms, SubscriptionContentTerms.Builder> implements SubscriptionContentTermsOrBuilder {
         private static final SubscriptionContentTerms DEFAULT_INSTANCE;
         private static volatile Parser<SubscriptionContentTerms> PARSER;
         private int bitField0_;
@@ -1640,7 +1640,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionContentTerms, Builder> implements SubscriptionContentTermsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionContentTerms, SubscriptionContentTerms.Builder> implements SubscriptionContentTermsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1695,7 +1695,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class VoucherOfferTerms extends GeneratedMessageLite<VoucherOfferTerms, Builder> implements VoucherOfferTermsOrBuilder {
+    public static final class VoucherOfferTerms extends GeneratedMessageLite<VoucherOfferTerms, VoucherOfferTerms.Builder> implements VoucherOfferTermsOrBuilder {
         private static final VoucherOfferTerms DEFAULT_INSTANCE;
         private static volatile Parser<VoucherOfferTerms> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -1704,7 +1704,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<VoucherOfferTerms, Builder> implements VoucherOfferTermsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<VoucherOfferTerms, VoucherOfferTerms.Builder> implements VoucherOfferTermsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1759,7 +1759,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TestPurchaseInfo extends GeneratedMessageLite<TestPurchaseInfo, Builder> implements TestPurchaseInfoOrBuilder {
+    public static final class TestPurchaseInfo extends GeneratedMessageLite<TestPurchaseInfo, TestPurchaseInfo.Builder> implements TestPurchaseInfoOrBuilder {
         private static final TestPurchaseInfo DEFAULT_INSTANCE;
         private static volatile Parser<TestPurchaseInfo> PARSER;
         public static final GeneratedMessageLite.GeneratedExtension<MessageSet, TestPurchaseInfo> messageSetExtension;
@@ -1768,7 +1768,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<TestPurchaseInfo, Builder> implements TestPurchaseInfoOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<TestPurchaseInfo, TestPurchaseInfo.Builder> implements TestPurchaseInfoOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1823,7 +1823,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FamilyShareability extends GeneratedMessageLite<FamilyShareability, Builder> implements FamilyShareabilityOrBuilder {
+    public static final class FamilyShareability extends GeneratedMessageLite<FamilyShareability, FamilyShareability.Builder> implements FamilyShareabilityOrBuilder {
         private static final FamilyShareability DEFAULT_INSTANCE;
         private static volatile Parser<FamilyShareability> PARSER;
 
@@ -1831,7 +1831,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<FamilyShareability, Builder> implements FamilyShareabilityOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<FamilyShareability, FamilyShareability.Builder> implements FamilyShareabilityOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1885,7 +1885,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GroupLicenseKey extends GeneratedMessageLite<GroupLicenseKey, Builder> implements GroupLicenseKeyOrBuilder {
+    public static final class GroupLicenseKey extends GeneratedMessageLite<GroupLicenseKey, GroupLicenseKey.Builder> implements GroupLicenseKeyOrBuilder {
         private static final GroupLicenseKey DEFAULT_INSTANCE;
         private static volatile Parser<GroupLicenseKey> PARSER;
         private int bitField0_;
@@ -1896,7 +1896,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<GroupLicenseKey, Builder> implements GroupLicenseKeyOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<GroupLicenseKey, GroupLicenseKey.Builder> implements GroupLicenseKeyOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1947,7 +1947,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LicensedDocumentInfo extends GeneratedMessageLite<LicensedDocumentInfo, Builder> implements LicensedDocumentInfoOrBuilder {
+    public static final class LicensedDocumentInfo extends GeneratedMessageLite<LicensedDocumentInfo, LicensedDocumentInfo.Builder> implements LicensedDocumentInfoOrBuilder {
         private static final LicensedDocumentInfo DEFAULT_INSTANCE;
         private static volatile Parser<LicensedDocumentInfo> PARSER;
         private int bitField0_;
@@ -1958,7 +1958,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<LicensedDocumentInfo, Builder> implements LicensedDocumentInfoOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<LicensedDocumentInfo, LicensedDocumentInfo.Builder> implements LicensedDocumentInfoOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2009,7 +2009,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LicenseTerms extends GeneratedMessageLite<LicenseTerms, Builder> implements LicenseTermsOrBuilder {
+    public static final class LicenseTerms extends GeneratedMessageLite<LicenseTerms, LicenseTerms.Builder> implements LicenseTermsOrBuilder {
         private static final LicenseTerms DEFAULT_INSTANCE;
         private static volatile Parser<LicenseTerms> PARSER;
         private int bitField0_;
@@ -2020,7 +2020,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<LicenseTerms, Builder> implements LicenseTermsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<LicenseTerms, LicenseTerms.Builder> implements LicenseTermsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2075,7 +2075,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Install extends GeneratedMessageLite<Install, Builder> implements InstallOrBuilder {
+    public static final class Install extends GeneratedMessageLite<Install, Install.Builder> implements InstallOrBuilder {
         private static final Install DEFAULT_INSTANCE;
         private static volatile Parser<Install> PARSER;
 
@@ -2083,7 +2083,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Install, Builder> implements InstallOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Install, Install.Builder> implements InstallOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2137,7 +2137,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SignedData extends GeneratedMessageLite<SignedData, Builder> implements SignedDataOrBuilder {
+    public static final class SignedData extends GeneratedMessageLite<SignedData, SignedData.Builder> implements SignedDataOrBuilder {
         private static final SignedData DEFAULT_INSTANCE;
         private static volatile Parser<SignedData> PARSER;
         private int bitField0_;
@@ -2149,7 +2149,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<SignedData, Builder> implements SignedDataOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<SignedData, SignedData.Builder> implements SignedDataOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2200,7 +2200,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ContainerDetails extends GeneratedMessageLite<ContainerDetails, Builder> implements ContainerDetailsOrBuilder {
+    public static final class ContainerDetails extends GeneratedMessageLite<ContainerDetails, ContainerDetails.Builder> implements ContainerDetailsOrBuilder {
         private static final ContainerDetails DEFAULT_INSTANCE;
         private static volatile Parser<ContainerDetails> PARSER;
         public static final GeneratedMessageLite.GeneratedExtension<MessageSet, ContainerDetails> messageSetExtension;
@@ -2209,7 +2209,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ContainerDetails, Builder> implements ContainerDetailsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ContainerDetails, ContainerDetails.Builder> implements ContainerDetailsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2264,7 +2264,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CallToActionType extends GeneratedMessageLite<CallToActionType, Builder> implements CallToActionTypeOrBuilder {
+    public static final class CallToActionType extends GeneratedMessageLite<CallToActionType, CallToActionType.Builder> implements CallToActionTypeOrBuilder {
         private static final CallToActionType DEFAULT_INSTANCE;
         private static volatile Parser<CallToActionType> PARSER;
 
@@ -2314,7 +2314,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CallToActionType, Builder> implements CallToActionTypeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CallToActionType, CallToActionType.Builder> implements CallToActionTypeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -2364,7 +2364,7 @@ public final class Common {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TalentRole extends GeneratedMessageLite<TalentRole, Builder> implements TalentRoleOrBuilder {
+    public static final class TalentRole extends GeneratedMessageLite<TalentRole, TalentRole.Builder> implements TalentRoleOrBuilder {
         private static final TalentRole DEFAULT_INSTANCE;
         private static volatile Parser<TalentRole> PARSER;
 
@@ -2426,7 +2426,7 @@ public final class Common {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<TalentRole, Builder> implements TalentRoleOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<TalentRole, TalentRole.Builder> implements TalentRoleOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

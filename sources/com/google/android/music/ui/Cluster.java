@@ -1,5 +1,7 @@
 package com.google.android.music.ui;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Activity;
 import android.text.TextUtils;
 import android.view.View;
@@ -7,7 +9,6 @@ import com.google.android.music.document.Document;
 import com.google.android.music.store.ContainerDescriptor;
 import com.google.android.music.ui.cardlib.layout.PlayCardClusterMetadata;
 import com.google.android.music.ui.cardlib.model.MoreClusterClickHandler;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

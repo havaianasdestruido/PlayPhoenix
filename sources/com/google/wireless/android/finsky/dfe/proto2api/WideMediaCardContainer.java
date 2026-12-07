@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WideMediaCardContainer extends GeneratedMessageLite<WideMediaCardContainer, Builder> implements WideMediaCardContainerOrBuilder {
+public final class WideMediaCardContainer extends GeneratedMessageLite<WideMediaCardContainer, WideMediaCardContainer.Builder> implements WideMediaCardContainerOrBuilder {
     private static final WideMediaCardContainer DEFAULT_INSTANCE;
     private static volatile Parser<WideMediaCardContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class WideMediaCardContainer extends GeneratedMessageLite<WideMedia
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<WideMediaCardContainer, Builder> implements WideMediaCardContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<WideMediaCardContainer, WideMediaCardContainer.Builder> implements WideMediaCardContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

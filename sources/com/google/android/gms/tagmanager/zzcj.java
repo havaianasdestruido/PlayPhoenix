@@ -80,7 +80,11 @@ public class zzcj implements ContainerHolderLoader.zzf {
         this.zzbOA.execute(new Runnable() { // from class: com.google.android.gms.tagmanager.zzcj.1
             @Override // java.lang.Runnable
             public void run() {
-                zzcj.this.zzYh();
+                IOException e = null;
+                try {
+                    zzcj.this.zzYh();
+                } catch (IOException e2) {
+                }
             }
         });
     }
@@ -90,7 +94,8 @@ public class zzcj implements ContainerHolderLoader.zzf {
     /* JADX WARN: Type inference failed for: r1v12 */
     /* JADX WARN: Type inference failed for: r1v13, types: [java.io.FileInputStream, java.io.InputStream] */
     /* JADX WARN: Type inference failed for: r1v9, types: [java.io.IOException] */
-    void zzYh() {
+    void zzYh()  throws IOException {
+        FileInputStream e = null;
         String str = "Error closing stream for reading resource from disk";
         if (this.zzcvF == null) {
             throw new IllegalStateException("Callback must be set before execute");
@@ -100,18 +105,17 @@ public class zzcj implements ContainerHolderLoader.zzf {
             this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
             return;
         }
-        try {
+        {
             try {
                 e = new FileInputStream(zzYi());
-            } catch (FileNotFoundException e) {
+            } catch (FileNotFoundException e_c) {
                 Log.d("Failed to find the resource in the disk");
                 this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
                 return;
             }
-        } catch (IOException e2) {
-            e = e2;
-            Log.w("Error closing stream for reading resource from disk");
         }
+            // Log.w("Error closing stream for reading resource from disk");
+        // }
         try {
             try {
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -240,5 +244,6 @@ public class zzcj implements ContainerHolderLoader.zzf {
             sb4.append(i);
             sb = sb4.toString();
         }
+        return null;
     }
 }

@@ -73,9 +73,8 @@ public class PodcastSeriesDatabaseRepository {
             databaseWrapper.endTransaction(z2);
             return z2;
         } catch (Throwable th2) {
-            th = th2;
             databaseWrapper.endTransaction(z);
-            throw th;
+            throw th2;
         }
     }
 
@@ -97,9 +96,8 @@ public class PodcastSeriesDatabaseRepository {
             databaseWrapper.endTransaction(z2);
             return z2;
         } catch (Throwable th2) {
-            th = th2;
             databaseWrapper.endTransaction(z);
-            throw th;
+            throw th2;
         }
     }
 

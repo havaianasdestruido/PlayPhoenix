@@ -9,7 +9,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class SearchTextMessageContainer extends ExtendableMessageNano<SearchTextMessageContainer> {
-    public TextLine[] textLine;
+    public com.google.android.finsky.protos.nano.TextLine[] textLine;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public SearchTextMessageContainer() {
         clear();

@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogViewGravity extends GeneratedMessageLite<DialogViewGravity, Builder> implements DialogViewGravityOrBuilder {
+public final class DialogViewGravity extends GeneratedMessageLite<DialogViewGravity, DialogViewGravity.Builder> implements DialogViewGravityOrBuilder {
     private static final DialogViewGravity DEFAULT_INSTANCE;
     private static volatile Parser<DialogViewGravity> PARSER;
 
@@ -91,7 +91,7 @@ public final class DialogViewGravity extends GeneratedMessageLite<DialogViewGrav
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogViewGravity, Builder> implements DialogViewGravityOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogViewGravity, DialogViewGravity.Builder> implements DialogViewGravityOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

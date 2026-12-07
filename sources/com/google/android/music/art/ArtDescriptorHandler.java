@@ -191,7 +191,6 @@ public abstract class ArtDescriptorHandler {
             sb2.append("' to a URL. No art will be shown");
             Log.w("ArtDescriptorHandler", sb2.toString());
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = null;
         }
     }

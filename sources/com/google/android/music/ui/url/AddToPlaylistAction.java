@@ -86,7 +86,11 @@ public class AddToPlaylistAction implements MusicUrlAction {
             input.getOpenMetajamItemCallback().onLookupError();
             return;
         }
-        MetajamLookupHelper.Result process = lookupHelper.process(metajamItemInfo);
+        MetajamLookupHelper.Result process = null;
+        try {
+            process = lookupHelper.process(metajamItemInfo);
+        } catch (Throwable e2) {
+        }
         if (process != null) {
             if (!process.getTutorialLaunched()) {
                 String title = process.getTitle();

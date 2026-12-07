@@ -1,4 +1,5 @@
 package com.google.android.material.textfield;
+import com.google.android.music.R;
 
 import android.support.v7.content.res.AppCompatResources;
 import android.text.Editable;
@@ -42,7 +43,7 @@ public class PasswordToggleEndIconDelegate extends EndIconDelegate {
                 editText.addTextChangedListener(PasswordToggleEndIconDelegate.this.textWatcher);
             }
         };
-        this.onEndIconChangedListener = new TextInputLayout.OnEndIconChangedListener(this) { // from class: com.google.android.material.textfield.PasswordToggleEndIconDelegate.3
+        this.onEndIconChangedListener = new TextInputLayout.OnEndIconChangedListener() { // from class: com.google.android.material.textfield.PasswordToggleEndIconDelegate.3
             @Override // com.google.android.material.textfield.TextInputLayout.OnEndIconChangedListener
             public void onEndIconChanged(TextInputLayout textInputLayout2, int previousIcon) {
                 EditText editText = textInputLayout2.getEditText();

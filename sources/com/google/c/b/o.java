@@ -42,12 +42,12 @@ public class o<K, V> extends l<K, V> {
         }
 
         @Override // com.google.c.b.o
-        final o<K, V> a() {
+        public final o<K, V> a() {
             return this.c;
         }
 
         @Override // com.google.c.b.o
-        final boolean c() {
+        public final boolean c() {
             return false;
         }
     }

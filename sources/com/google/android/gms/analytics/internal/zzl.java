@@ -543,7 +543,8 @@ public class zzl extends zzd {
         throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.analytics.internal.zzl.zzod():void");
     }
 
-    protected boolean zzoe() {
+    protected boolean zzoe()  throws Throwable {
+        Throwable th = null;
         com.google.android.gms.analytics.zzh.zzmW();
         zznA();
         zzbr("Dispatching a batch of local hits");
@@ -674,10 +675,10 @@ public class zzl extends zzd {
                         return false;
                     }
                 }
-            } catch (Throwable th) {
+            } catch (Throwable th_caught) {
                 this.zzaej.setTransactionSuccessful();
                 this.zzaej.endTransaction();
-                throw th;
+                throw th_caught;
             }
             try {
                 this.zzaej.setTransactionSuccessful();

@@ -1,4 +1,5 @@
 package com.google.android.material.bottomappbar;
+import com.google.android.music.R;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -31,6 +32,9 @@ import java.util.List;
 /* loaded from: classes.dex */
 public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedBehavior {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_BottomAppBar;
+        public BottomAppBar(android.content.Context context) {
+            super(context);
+        }
     private int animatingModeChangeCounter;
     private ArrayList<AnimationListener> animationListeners;
     private Behavior behavior;

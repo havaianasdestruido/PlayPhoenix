@@ -33,7 +33,7 @@ public final class FullBleedModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FullBleedModuleList extends GeneratedMessageLite<FullBleedModuleList, Builder> implements FullBleedModuleListOrBuilder {
+    public static final class FullBleedModuleList extends GeneratedMessageLite<FullBleedModuleList, FullBleedModuleList.Builder> implements FullBleedModuleListOrBuilder {
         private static final FullBleedModuleList DEFAULT_INSTANCE;
         private static volatile Parser<FullBleedModuleList> PARSER;
         private int initialModuleIndex_;
@@ -57,7 +57,7 @@ public final class FullBleedModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<FullBleedModuleList, Builder> implements FullBleedModuleListOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<FullBleedModuleList, FullBleedModuleList.Builder> implements FullBleedModuleListOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -150,7 +150,7 @@ public final class FullBleedModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FullBleedModule extends GeneratedMessageLite<FullBleedModule, Builder> implements FullBleedModuleOrBuilder {
+    public static final class FullBleedModule extends GeneratedMessageLite<FullBleedModule, FullBleedModule.Builder> implements FullBleedModuleOrBuilder {
         private static final FullBleedModule DEFAULT_INSTANCE;
         private static volatile Parser<FullBleedModule> PARSER;
         private ColorV1Proto.Color backgroundColor_;
@@ -345,7 +345,7 @@ public final class FullBleedModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<FullBleedModule, Builder> implements FullBleedModuleOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<FullBleedModule, FullBleedModule.Builder> implements FullBleedModuleOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -395,7 +395,7 @@ public final class FullBleedModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FullBleedSection extends GeneratedMessageLite<FullBleedSection, Builder> implements FullBleedSectionOrBuilder {
+    public static final class FullBleedSection extends GeneratedMessageLite<FullBleedSection, FullBleedSection.Builder> implements FullBleedSectionOrBuilder {
         private static final FullBleedSection DEFAULT_INSTANCE;
         private static volatile Parser<FullBleedSection> PARSER;
         private int contentCase_ = 0;
@@ -499,7 +499,7 @@ public final class FullBleedModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<FullBleedSection, Builder> implements FullBleedSectionOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<FullBleedSection, FullBleedSection.Builder> implements FullBleedSectionOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

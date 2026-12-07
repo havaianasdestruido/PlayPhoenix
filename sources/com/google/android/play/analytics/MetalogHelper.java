@@ -5,7 +5,6 @@ import com.google.android.play.analytics.nano.Metalog;
 import com.google.android.play.utils.PlayCommonLog;
 import com.google.protobuf.nano.MessageNano;
 import com.google.wireless.android.play.logging.proto.ConnectionTypeProto;
-import com.google.wireless.android.play.logging.proto.Metalog;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;

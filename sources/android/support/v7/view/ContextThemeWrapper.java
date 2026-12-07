@@ -6,7 +6,7 @@ import android.content.res.AssetManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.view.LayoutInflater;
 
 /* loaded from: classes.dex */

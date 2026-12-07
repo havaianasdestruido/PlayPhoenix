@@ -270,17 +270,17 @@ public class zzj extends zzd implements Closeable {
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public void close() {
+        SQLiteException e = null;
         String str;
         try {
             this.zzaef.close();
-        } catch (SQLiteException e) {
-            e = e;
+        } catch (SQLiteException e_caught) {
+            e_caught = e_caught;
             str = "Sql error closing database";
-            zze(str, e);
+            zze(str, e_caught);
         } catch (IllegalStateException e2) {
-            e = e2;
             str = "Error closing database";
-            zze(str, e);
+            zze(str, e2);
         }
     }
 
@@ -732,10 +732,8 @@ public class zzj extends zzd implements Closeable {
                     throw th;
                 }
             } catch (SQLiteException e2) {
-                e = e2;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 

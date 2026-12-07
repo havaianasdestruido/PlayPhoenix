@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AppSpecificCampaignInfo extends GeneratedMessageLite<AppSpecificCampaignInfo, Builder> implements AppSpecificCampaignInfoOrBuilder {
+public final class AppSpecificCampaignInfo extends GeneratedMessageLite<AppSpecificCampaignInfo, AppSpecificCampaignInfo.Builder> implements AppSpecificCampaignInfoOrBuilder {
     private static final AppSpecificCampaignInfo DEFAULT_INSTANCE;
     private static volatile Parser<AppSpecificCampaignInfo> PARSER;
 
@@ -12,7 +12,7 @@ public final class AppSpecificCampaignInfo extends GeneratedMessageLite<AppSpeci
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AppSpecificCampaignInfo, Builder> implements AppSpecificCampaignInfoOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AppSpecificCampaignInfo, AppSpecificCampaignInfo.Builder> implements AppSpecificCampaignInfoOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

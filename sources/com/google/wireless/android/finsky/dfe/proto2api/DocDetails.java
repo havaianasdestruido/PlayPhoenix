@@ -35,7 +35,7 @@ public final class DocDetails {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DocumentDetails extends GeneratedMessageLite<DocumentDetails, Builder> implements DocumentDetailsOrBuilder {
+    public static final class DocumentDetails extends GeneratedMessageLite<DocumentDetails, DocumentDetails.Builder> implements DocumentDetailsOrBuilder {
         private static final DocumentDetails DEFAULT_INSTANCE;
         private static volatile Parser<DocumentDetails> PARSER;
         private AppDetails appDetails_;
@@ -53,7 +53,7 @@ public final class DocDetails {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<DocumentDetails, Builder> implements DocumentDetailsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<DocumentDetails, DocumentDetails.Builder> implements DocumentDetailsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -143,7 +143,7 @@ public final class DocDetails {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ProductDetails extends GeneratedMessageLite<ProductDetails, Builder> implements ProductDetailsOrBuilder {
+    public static final class ProductDetails extends GeneratedMessageLite<ProductDetails, ProductDetails.Builder> implements ProductDetailsOrBuilder {
         private static final ProductDetails DEFAULT_INSTANCE;
         private static volatile Parser<ProductDetails> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -152,7 +152,7 @@ public final class DocDetails {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ProductDetails, Builder> implements ProductDetailsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ProductDetails, ProductDetails.Builder> implements ProductDetailsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -207,7 +207,7 @@ public final class DocDetails {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PersonDetails extends GeneratedMessageLite<PersonDetails, Builder> implements PersonDetailsOrBuilder {
+    public static final class PersonDetails extends GeneratedMessageLite<PersonDetails, PersonDetails.Builder> implements PersonDetailsOrBuilder {
         private static final PersonDetails DEFAULT_INSTANCE;
         private static volatile Parser<PersonDetails> PARSER;
 
@@ -215,7 +215,7 @@ public final class DocDetails {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<PersonDetails, Builder> implements PersonDetailsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<PersonDetails, PersonDetails.Builder> implements PersonDetailsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -269,7 +269,7 @@ public final class DocDetails {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TalentDetails extends GeneratedMessageLite<TalentDetails, Builder> implements TalentDetailsOrBuilder {
+    public static final class TalentDetails extends GeneratedMessageLite<TalentDetails, TalentDetails.Builder> implements TalentDetailsOrBuilder {
         private static final TalentDetails DEFAULT_INSTANCE;
         private static volatile Parser<TalentDetails> PARSER;
         private int bitField0_;
@@ -280,7 +280,7 @@ public final class DocDetails {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<TalentDetails, Builder> implements TalentDetailsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<TalentDetails, TalentDetails.Builder> implements TalentDetailsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -331,7 +331,7 @@ public final class DocDetails {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TalentExternalLinks extends GeneratedMessageLite<TalentExternalLinks, Builder> implements TalentExternalLinksOrBuilder {
+    public static final class TalentExternalLinks extends GeneratedMessageLite<TalentExternalLinks, TalentExternalLinks.Builder> implements TalentExternalLinksOrBuilder {
         private static final TalentExternalLinks DEFAULT_INSTANCE;
         private static volatile Parser<TalentExternalLinks> PARSER;
         private int bitField0_;
@@ -343,7 +343,7 @@ public final class DocDetails {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<TalentExternalLinks, Builder> implements TalentExternalLinksOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<TalentExternalLinks, TalentExternalLinks.Builder> implements TalentExternalLinksOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

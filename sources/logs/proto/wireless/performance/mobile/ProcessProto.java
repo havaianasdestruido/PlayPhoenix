@@ -16,7 +16,7 @@ public final class ProcessProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ProcessStats extends GeneratedMessageLite<ProcessStats, Builder> implements ProcessStatsOrBuilder {
+    public static final class ProcessStats extends GeneratedMessageLite<ProcessStats, ProcessStats.Builder> implements ProcessStatsOrBuilder {
         private static final ProcessStats DEFAULT_INSTANCE;
         private static volatile Parser<ProcessStats> PARSER;
         private AndroidProcessStats androidProcessStats_;
@@ -37,7 +37,7 @@ public final class ProcessProto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ProcessStats, Builder> implements ProcessStatsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ProcessStats, ProcessStats.Builder> implements ProcessStatsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -132,7 +132,7 @@ public final class ProcessProto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AndroidProcessStats extends GeneratedMessageLite<AndroidProcessStats, Builder> implements AndroidProcessStatsOrBuilder {
+    public static final class AndroidProcessStats extends GeneratedMessageLite<AndroidProcessStats, AndroidProcessStats.Builder> implements AndroidProcessStatsOrBuilder {
         private static final AndroidProcessStats DEFAULT_INSTANCE;
         private static volatile Parser<AndroidProcessStats> PARSER;
         private int bitField0_;
@@ -174,7 +174,7 @@ public final class ProcessProto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<AndroidProcessStats, Builder> implements AndroidProcessStatsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<AndroidProcessStats, AndroidProcessStats.Builder> implements AndroidProcessStatsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

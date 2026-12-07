@@ -1,5 +1,7 @@
 package com.google.android.music.playback2.players;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.net.Uri;
 import com.google.android.exoplayer.ExoPlaybackException;
@@ -21,7 +23,6 @@ import com.google.android.music.playback2.AudioFocusManager;
 import com.google.android.music.playback2.PlayQueueItem;
 import com.google.android.music.utils.Clock;
 import com.google.android.music.utils.DebugUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import com.google.wireless.android.skyjam.proto.log.client.PlayerError;
 import java.io.PrintWriter;
 import java.util.HashSet;

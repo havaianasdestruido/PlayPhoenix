@@ -4,6 +4,6 @@ import androidx.work.Data;
 
 /* loaded from: classes.dex */
 public class WorkProgress {
-    public final Data mProgress;
-    public final String mWorkSpecId;
+    public Data mProgress = null;
+    public String mWorkSpecId = null;
 }

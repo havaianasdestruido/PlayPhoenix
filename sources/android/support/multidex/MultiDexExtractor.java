@@ -38,6 +38,8 @@ final class MultiDexExtractor {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static List<? extends File> load(Context context, ApplicationInfo applicationInfo, File file, boolean z) throws IOException {
+        Object e2 = null;
+        IOException e = null;
         File file2;
         Throwable th;
         FileChannel fileChannel;
@@ -53,12 +55,10 @@ final class MultiDexExtractor {
             try {
                 Log.i("MultiDex", "Blocking on lock " + file2.getPath());
                 fileLock = fileChannel.lock();
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th_c3) {
                 fileLock = null;
             }
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th_c2) {
             fileChannel = null;
             fileLock = null;
         }
@@ -67,8 +67,8 @@ final class MultiDexExtractor {
             if (!z && !isModified(context, file3, zipCrc)) {
                 try {
                     performExtractions = loadExistingExtractions(context, file3, file);
-                } catch (IOException e) {
-                    Log.w("MultiDex", "Failed to reload existing extracted secondary dex files, falling back to fresh extraction", e);
+                } catch (IOException e_caught) {
+                    Log.w("MultiDex", "Failed to reload existing extracted secondary dex files, falling back to fresh extraction", e_caught);
                     performExtractions = performExtractions(file3, file);
                     putStoredApkInfo(context, getTimeStamp(file3), zipCrc, performExtractions);
                 }
@@ -82,8 +82,7 @@ final class MultiDexExtractor {
             if (fileLock != null) {
                 try {
                     fileLock.release();
-                } catch (IOException e2) {
-                    e = e2;
+                } catch (IOException e2_c) {
                     Log.e("MultiDex", "Failed to release lock on " + file2.getPath());
                 }
             }
@@ -93,12 +92,11 @@ final class MultiDexExtractor {
             }
             closeQuietly(randomAccessFile);
             if (e != null) {
-                throw e;
+                throw e2;
             }
             Log.i("MultiDex", "load found " + list.size() + " secondary dex files");
             return list;
-        } catch (Throwable th4) {
-            th = th4;
+        } catch (Throwable th_c) {
             if (fileLock != null) {
                 try {
                     fileLock.release();
@@ -110,7 +108,7 @@ final class MultiDexExtractor {
                 closeQuietly(fileChannel);
             }
             closeQuietly(randomAccessFile);
-            throw th;
+            throw th_c;
         }
     }
 

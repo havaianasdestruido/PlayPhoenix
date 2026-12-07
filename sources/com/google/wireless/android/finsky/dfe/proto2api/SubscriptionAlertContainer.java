@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SubscriptionAlertContainer extends GeneratedMessageLite<SubscriptionAlertContainer, Builder> implements SubscriptionAlertContainerOrBuilder {
+public final class SubscriptionAlertContainer extends GeneratedMessageLite<SubscriptionAlertContainer, SubscriptionAlertContainer.Builder> implements SubscriptionAlertContainerOrBuilder {
     private static final SubscriptionAlertContainer DEFAULT_INSTANCE;
     private static volatile Parser<SubscriptionAlertContainer> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class SubscriptionAlertContainer extends GeneratedMessageLite<Subsc
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionAlertContainer, Builder> implements SubscriptionAlertContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionAlertContainer, SubscriptionAlertContainer.Builder> implements SubscriptionAlertContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -363,7 +363,7 @@ public class InnerjamProtoParser {
             th = th;
             columnIndexableCursor = null;
         }
-        try {
+        {
             if (columnIndexableCursor.moveToPosition(max)) {
                 int i = 0;
                 while (true) {
@@ -388,14 +388,13 @@ public class InnerjamProtoParser {
                 return null;
             }
             return InnerjamCluster.newBuilder().setItemList(arrayList).setClusterDisplayType(1).build();
-        } catch (MusicUtils.QueryException e2) {
-            IOUtils.safeClose(columnIndexableCursor);
-            return null;
-        } catch (Throwable th2) {
-            th = th2;
-            IOUtils.safeClose(columnIndexableCursor);
-            throw th;
         }
+            // IOUtils.safeClose(columnIndexableCursor);
+            // return null;
+        // } catch (Throwable th2) {
+            // IOUtils.safeClose(columnIndexableCursor);
+            // throw th2;
+        // }
     }
 
     InnerjamCluster parseServerRecentsSection(ServerRecentsV1Proto.ServerRecents serverRecents, String pageToken, int pagePos, long responseFetchTime) {
@@ -460,13 +459,11 @@ public class InnerjamProtoParser {
             }
             return InnerjamCluster.newBuilder().setItemList(arrayList).setClusterDisplayType(1).build();
         } catch (MusicUtils.QueryException e2) {
-            e = e2;
             columnIndexableCursor = null;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = null;
             IOUtils.safeClose(columnIndexableCursor);
-            throw th;
+            throw th2;
         }
     }
 

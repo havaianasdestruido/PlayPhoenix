@@ -29,7 +29,7 @@ public final class Routing {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LogEventRoutingConfig extends GeneratedMessageLite<LogEventRoutingConfig, Builder> implements LogEventRoutingConfigOrBuilder {
+    public static final class LogEventRoutingConfig extends GeneratedMessageLite<LogEventRoutingConfig, LogEventRoutingConfig.Builder> implements LogEventRoutingConfigOrBuilder {
         private static final LogEventRoutingConfig DEFAULT_INSTANCE;
         private static volatile Parser<LogEventRoutingConfig> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -38,7 +38,7 @@ public final class Routing {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<LogEventRoutingConfig, Builder> implements LogEventRoutingConfigOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<LogEventRoutingConfig, LogEventRoutingConfig.Builder> implements LogEventRoutingConfigOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -132,7 +132,7 @@ public final class Routing {
     }
 
     /* loaded from: classes2.dex */
-    public static final class EventCodeRoutingConfig extends GeneratedMessageLite<EventCodeRoutingConfig, Builder> implements EventCodeRoutingConfigOrBuilder {
+    public static final class EventCodeRoutingConfig extends GeneratedMessageLite<EventCodeRoutingConfig, EventCodeRoutingConfig.Builder> implements EventCodeRoutingConfigOrBuilder {
         private static final EventCodeRoutingConfig DEFAULT_INSTANCE;
         private static volatile Parser<EventCodeRoutingConfig> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -141,7 +141,7 @@ public final class Routing {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<EventCodeRoutingConfig, Builder> implements EventCodeRoutingConfigOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<EventCodeRoutingConfig, EventCodeRoutingConfig.Builder> implements EventCodeRoutingConfigOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -196,7 +196,7 @@ public final class Routing {
     }
 
     /* loaded from: classes2.dex */
-    public static final class RoutingDestinationConfig extends GeneratedMessageLite<RoutingDestinationConfig, Builder> implements RoutingDestinationConfigOrBuilder {
+    public static final class RoutingDestinationConfig extends GeneratedMessageLite<RoutingDestinationConfig, RoutingDestinationConfig.Builder> implements RoutingDestinationConfigOrBuilder {
         private static final RoutingDestinationConfig DEFAULT_INSTANCE;
         private static volatile Parser<RoutingDestinationConfig> PARSER;
         public static final GeneratedMessageLite.GeneratedExtension<DescriptorProtos.FieldOptions, Boolean> notOverridablePerEventCode;
@@ -211,7 +211,7 @@ public final class Routing {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<RoutingDestinationConfig, Builder> implements RoutingDestinationConfigOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<RoutingDestinationConfig, RoutingDestinationConfig.Builder> implements RoutingDestinationConfigOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -263,7 +263,7 @@ public final class Routing {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LogSamplingConfig extends GeneratedMessageLite<LogSamplingConfig, Builder> implements LogSamplingConfigOrBuilder {
+    public static final class LogSamplingConfig extends GeneratedMessageLite<LogSamplingConfig, LogSamplingConfig.Builder> implements LogSamplingConfigOrBuilder {
         private static final LogSamplingConfig DEFAULT_INSTANCE;
         private static volatile Parser<LogSamplingConfig> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -272,7 +272,7 @@ public final class Routing {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<LogSamplingConfig, Builder> implements LogSamplingConfigOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<LogSamplingConfig, LogSamplingConfig.Builder> implements LogSamplingConfigOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

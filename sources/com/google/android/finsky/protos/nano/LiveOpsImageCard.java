@@ -1,16 +1,27 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class LiveOpsImageCard extends ExtendableMessageNano<LiveOpsImageCard> {
-    public LiveOpsCommonInfo commonInfo;
-    public Common.Image eventImage;
+    public com.google.android.finsky.protos.nano.LiveOpsCommonInfo commonInfo;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image eventImage;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
+
 
     public LiveOpsImageCard() {
         clear();
@@ -115,7 +126,7 @@ public final class LiveOpsImageCard extends ExtendableMessageNano<LiveOpsImageCa
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.eventImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.eventImage = image;
             }

@@ -11,10 +11,25 @@ import java.util.Arrays;
 /* loaded from: classes.dex */
 public final class DiscoverTag extends ExtendableMessageNano<DiscoverTag> {
     private static volatile DiscoverTag[] _emptyArray;
-    private int bitField0_;
-    private byte[] serverLogsCookie_;
-    public Link tagLink;
-    private String titleText_;
+
+    public com.google.android.finsky.protos.nano.Link tagLink;
+
+    public java.lang.String titleText_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+    public byte[] serverLogsCookie_;
+
+
+
+
+
+
 
     public static DiscoverTag[] emptyArray() {
         if (_emptyArray == null) {
@@ -24,7 +39,6 @@ public final class DiscoverTag extends ExtendableMessageNano<DiscoverTag> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public DiscoverTag() {

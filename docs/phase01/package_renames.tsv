@@ -1,0 +1,11 @@
+old_package	new_package	reason
+com.google.ads.interactivemedia.v3.impl.a	com.google.ads.interactivemedia.v3.impl.a2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+com.google.ads.interactivemedia.v3.impl.b	com.google.ads.interactivemedia.v3.impl.b2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+com.google.ads.interactivemedia.v3.a.b.a	com.google.ads.interactivemedia.v3.a.b2.a2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+com.google.ads.interactivemedia.v3.a.a	com.google.ads.interactivemedia.v3.a.a2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+com.google.ads.interactivemedia.v3.a.b	com.google.ads.interactivemedia.v3.a.b2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+com.google.ads.interactivemedia.v3.a.c	com.google.ads.interactivemedia.v3.a.c2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+com.google.ads.interactivemedia.v3.a.d	com.google.ads.interactivemedia.v3.a.d2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+a.a.a.a.a	a.a.a.a.a2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+a.a.a.a.b	a.a.a.a.b2	Java cannot declare a package whose FQN equals an existing type FQN (obfuscated dex allows it); package side renamed, class side unchanged
+a	a1	Root obfuscated package renamed: same-package types a/b/... shadowed the leftmost segment of a.a.a.a.* chains (JLS type-scope parsing); dex names preserved via renamed-from comments

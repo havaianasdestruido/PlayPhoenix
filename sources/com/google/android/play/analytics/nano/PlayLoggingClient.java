@@ -11,7 +11,7 @@ import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
 import com.google.wireless.android.play.logging.proto.OrientationTypeProto;
-import com.google.wireless.android.play.logging.proto.PlayLoggingClient;
+import com.google.android.play.analytics.nano.PlayLoggingClient;
 import com.google.wireless.android.play.playlog.proto.ClientAnalytics;
 import java.io.IOException;
 import java.util.Arrays;
@@ -21,17 +21,41 @@ public abstract class PlayLoggingClient {
 
     /* loaded from: classes2.dex */
     public static final class PlayLogRequest extends ExtendableMessageNano<PlayLogRequest> {
-        private String adid_;
-        private int bitField0_;
-        public PlayLoggingClient.ClientInfo clientInfo;
-        private long clientServerTimeAdjustmentMs_;
-        public PlayLoggingClient.DeviceStatus deviceStatus;
-        private boolean isLimitAdTrackingEnabled_;
-        public PlayLogEvent[] logEvent;
-        private Integer logSource_;
-        public Metalog.PlayMetalog metalog;
-        private long requestTimeMs_;
+        public java.lang.String adid_;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.ClientInfo clientInfo;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.DeviceStatus deviceStatus;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent[] logEvent;
+
+        public java.lang.Integer logSource_;
+
+        public com.google.android.play.analytics.nano.Metalog.PlayMetalog metalog;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+        public long clientServerTimeAdjustmentMs_;
+
+
+        public boolean isLimitAdTrackingEnabled_;
+
+
+
+
+        public long requestTimeMs_;
+
         public byte[][] serializedLogEvents;
+
+
+
+
 
         public PlayLogRequest setLogSource(ClientAnalytics.LogRequest.LogSource value) {
             this.logSource_ = value == null ? null : Integer.valueOf(value.getNumber());
@@ -1601,26 +1625,63 @@ public abstract class PlayLoggingClient {
 
     /* loaded from: classes2.dex */
     public static final class PlayLogEvent extends ExtendableMessageNano<PlayLogEvent> {
-        private static volatile PlayLogEvent[] _emptyArray;
-        private int bitField0_;
-        public PlayLoggingClient.ClientInfo clientInfo;
-        private int eventCode_;
-        private int eventFlowId_;
-        private long eventTimeFixedMs_;
-        private long eventTimeMs_;
-        public PlayLoggingClient.ActiveExperiments exp;
-        private boolean isTimeFixRequired_;
-        private boolean isUserInitiated_;
-        public PlayCommonInfo playCommonInfo;
-        private String sourceExtensionJs_;
-        private String sourceExtensionJson_;
-        private byte[] sourceExtension_;
-        private byte[] store_;
-        public PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealth;
-        private String tag_;
-        private String testId_;
-        private long timezoneOffsetSeconds_;
-        public LogEventKeyValues[] value;
+        private static volatile com.google.android.play.analytics.nano.PlayLoggingClient.PlayLogEvent[] _emptyArray;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.ClientInfo clientInfo;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.ActiveExperiments exp;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.PlayCommonInfo playCommonInfo;
+
+        public java.lang.String sourceExtensionJs_;
+
+        public java.lang.String sourceExtensionJson_;
+
+        public com.google.android.play.analytics.nano.PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealth;
+
+        public java.lang.String tag_;
+
+        public java.lang.String testId_;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.LogEventKeyValues[] value;
+
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+        public int eventCode_;
+
+        public int eventFlowId_;
+
+        public long eventTimeFixedMs_;
+
+        public long eventTimeMs_;
+
+
+        public boolean isTimeFixRequired_;
+
+        public boolean isUserInitiated_;
+
+
+
+
+        public byte[] sourceExtension_;
+
+        public byte[] store_;
+
+
+
+
+        public long timezoneOffsetSeconds_;
+
+
+
+
+
 
         public static PlayLogEvent[] emptyArray() {
             if (_emptyArray == null) {
@@ -2078,10 +2139,24 @@ public abstract class PlayLoggingClient {
 
     /* loaded from: classes2.dex */
     public static final class LogEventKeyValues extends ExtendableMessageNano<LogEventKeyValues> {
-        private static volatile LogEventKeyValues[] _emptyArray;
-        private int bitField0_;
-        private String key_;
-        private String value_;
+        private static volatile com.google.android.play.analytics.nano.PlayLoggingClient.LogEventKeyValues[] _emptyArray;
+
+        public java.lang.String key_;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public java.lang.String value_;
+
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+
+
+
+
 
         public static LogEventKeyValues[] emptyArray() {
             if (_emptyArray == null) {
@@ -2201,16 +2276,37 @@ public abstract class PlayLoggingClient {
 
     /* loaded from: classes2.dex */
     public static final class PlayCommonInfo extends ExtendableMessageNano<PlayCommonInfo> {
-        private String androidAdvertisingId_;
-        private int bitField0_;
-        private Integer deviceOrientation_;
-        private boolean isAppInForeground_;
-        private boolean isDeviceInRetailMode_;
-        private boolean isDeviceInteractive_;
-        private boolean limitAdTrackingEnabled_;
-        public PlayLoggingClient.NetworkInfo networkInfo;
-        public PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo;
+        public java.lang.String androidAdvertisingId_;
+
+        public java.lang.Integer deviceOrientation_;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.NetworkInfo networkInfo;
+
+        public com.google.android.play.analytics.nano.PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+        public boolean isAppInForeground_;
+
+        public boolean isDeviceInRetailMode_;
+
+        public boolean isDeviceInteractive_;
+
+        public boolean limitAdTrackingEnabled_;
+
+
+
         public int[] testCode;
+
+
+
+
 
         public PlayCommonInfo setDeviceOrientation(OrientationTypeProto.OrientationType.Id value) {
             this.deviceOrientation_ = value == null ? null : Integer.valueOf(value.getNumber());
@@ -2533,4 +2629,169 @@ public abstract class PlayLoggingClient {
             }
         }
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class LogResponse extends ExtendableMessageNano<LogResponse> {
+        public LogResponse clear() {
+            return this;
+        }
+
+        @Override
+        public LogResponse mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class ClientInfo extends ExtendableMessageNano<ClientInfo> {
+        public ClientInfo clear() {
+            return this;
+        }
+
+        @Override
+        public ClientInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class Builder extends ExtendableMessageNano<Builder> {
+            public Builder clear() {
+                return this;
+            }
+
+            @Override
+            public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class DeviceStatus extends ExtendableMessageNano<DeviceStatus> {
+        public DeviceStatus clear() {
+            return this;
+        }
+
+        @Override
+        public DeviceStatus mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class Builder extends ExtendableMessageNano<Builder> {
+            public Builder clear() {
+                return this;
+            }
+
+            @Override
+            public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class ActiveExperiments extends ExtendableMessageNano<ActiveExperiments> {
+        public ActiveExperiments clear() {
+            return this;
+        }
+
+        @Override
+        public ActiveExperiments mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class Builder extends ExtendableMessageNano<Builder> {
+            public Builder clear() {
+                return this;
+            }
+
+            @Override
+            public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class NetworkInfo extends ExtendableMessageNano<NetworkInfo> {
+        public NetworkInfo clear() {
+            return this;
+        }
+
+        @Override
+        public NetworkInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class Builder extends ExtendableMessageNano<Builder> {
+            public Builder clear() {
+                return this;
+            }
+
+            @Override
+            public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class AndroidClientInfo extends ExtendableMessageNano<AndroidClientInfo> {
+        public AndroidClientInfo clear() {
+            return this;
+        }
+
+        @Override
+        public AndroidClientInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class Builder extends ExtendableMessageNano<Builder> {
+            public Builder clear() {
+                return this;
+            }
+
+            @Override
+            public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class DeviceDistributionAgreement extends ExtendableMessageNano<DeviceDistributionAgreement> {
+            public DeviceDistributionAgreement clear() {
+                return this;
+            }
+
+            @Override
+            public DeviceDistributionAgreement mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class PairedDeviceType extends ExtendableMessageNano<PairedDeviceType> {
+            public PairedDeviceType clear() {
+                return this;
+            }
+
+            @Override
+            public PairedDeviceType mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class PlayPassSubscriptionInfo extends ExtendableMessageNano<PlayPassSubscriptionInfo> {
+        public PlayPassSubscriptionInfo clear() {
+            return this;
+        }
+
+        @Override
+        public PlayPassSubscriptionInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class Builder extends ExtendableMessageNano<Builder> {
+            public Builder clear() {
+                return this;
+            }
+
+            @Override
+            public Builder mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+            }
+        }
 }

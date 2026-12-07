@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MultiLayoutClusterContainer extends GeneratedMessageLite<MultiLayoutClusterContainer, Builder> implements MultiLayoutClusterContainerOrBuilder {
+public final class MultiLayoutClusterContainer extends GeneratedMessageLite<MultiLayoutClusterContainer, MultiLayoutClusterContainer.Builder> implements MultiLayoutClusterContainerOrBuilder {
     private static final MultiLayoutClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<MultiLayoutClusterContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class MultiLayoutClusterContainer extends GeneratedMessageLite<Mult
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MultiLayoutClusterContainer, Builder> implements MultiLayoutClusterContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MultiLayoutClusterContainer, MultiLayoutClusterContainer.Builder> implements MultiLayoutClusterContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

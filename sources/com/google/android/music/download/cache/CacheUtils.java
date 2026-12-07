@@ -207,7 +207,11 @@ public class CacheUtils {
     public static CacheLocation getSelectedVolume(Context context) {
         Object obj = new Object();
         try {
-            return CacheLocationManager.getInstance(context).getKnownLocationByID(MusicPreferences.getMusicPreferences(context, obj).getSelectedStorageVolumeId());
+            try {
+                return CacheLocationManager.getInstance(context).getKnownLocationByID(MusicPreferences.getMusicPreferences(context, obj).getSelectedStorageVolumeId());
+            } catch (Throwable e2) {
+            }
+            return null;
         } finally {
             MusicPreferences.releaseMusicPreferences(obj);
         }

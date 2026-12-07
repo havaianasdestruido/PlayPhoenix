@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class Action extends GeneratedMessageLite<Action, Builder> implements ActionOrBuilder {
+public final class Action extends GeneratedMessageLite<Action, Action.Builder> implements ActionOrBuilder {
     private static final Action DEFAULT_INSTANCE;
     private static volatile Parser<Action> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class Action extends GeneratedMessageLite<Action, Builder> implemen
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<Action, Builder> implements ActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<Action, Action.Builder> implements ActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

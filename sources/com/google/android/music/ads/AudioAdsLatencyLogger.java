@@ -5,7 +5,6 @@ import com.google.android.music.eventlog.MusicEventLogger;
 import com.google.android.music.utils.Clock;
 import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.MusicUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
 
 /* loaded from: classes.dex */

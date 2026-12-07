@@ -1,5 +1,7 @@
 package com.google.android.music.provider.implementations;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.UriMatcher;
@@ -23,7 +25,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
 import com.google.internal.play.music.innerjam.v1.InnerJamApiV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.util.List;
 

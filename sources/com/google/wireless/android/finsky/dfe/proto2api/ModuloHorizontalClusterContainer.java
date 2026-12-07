@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ModuloHorizontalClusterContainer extends GeneratedMessageLite<ModuloHorizontalClusterContainer, Builder> implements ModuloHorizontalClusterContainerOrBuilder {
+public final class ModuloHorizontalClusterContainer extends GeneratedMessageLite<ModuloHorizontalClusterContainer, ModuloHorizontalClusterContainer.Builder> implements ModuloHorizontalClusterContainerOrBuilder {
     private static final ModuloHorizontalClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<ModuloHorizontalClusterContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class ModuloHorizontalClusterContainer extends GeneratedMessageLite
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ModuloHorizontalClusterContainer, Builder> implements ModuloHorizontalClusterContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ModuloHorizontalClusterContainer, ModuloHorizontalClusterContainer.Builder> implements ModuloHorizontalClusterContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

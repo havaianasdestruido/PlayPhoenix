@@ -6,7 +6,7 @@ import com.google.protos.proto2.bridge.MessageSet;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class PurchaseHistoryDetails extends GeneratedMessageLite<PurchaseHistoryDetails, Builder> implements PurchaseHistoryDetailsOrBuilder {
+public final class PurchaseHistoryDetails extends GeneratedMessageLite<PurchaseHistoryDetails, PurchaseHistoryDetails.Builder> implements PurchaseHistoryDetailsOrBuilder {
     private static final PurchaseHistoryDetails DEFAULT_INSTANCE;
     private static volatile Parser<PurchaseHistoryDetails> PARSER;
     private int bitField0_;
@@ -19,7 +19,7 @@ public final class PurchaseHistoryDetails extends GeneratedMessageLite<PurchaseH
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PurchaseHistoryDetails, Builder> implements PurchaseHistoryDetailsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PurchaseHistoryDetails, PurchaseHistoryDetails.Builder> implements PurchaseHistoryDetailsOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

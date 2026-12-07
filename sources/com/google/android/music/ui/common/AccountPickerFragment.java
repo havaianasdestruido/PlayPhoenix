@@ -202,7 +202,7 @@ public class AccountPickerFragment extends Fragment implements AccountSwitchWarn
     /* JADX INFO: Access modifiers changed from: private */
     public void updateAccountAvatar(FifeImageView imageView, Common.Image image) {
         if (image == null) {
-            imageView.setLocalImageBitmap(BitmapFactory.decodeResource(getResources(), com.google.android.play.R.drawable.ic_profile_none));
+            imageView.setLocalImageBitmap(BitmapFactory.decodeResource(getResources(), com.google.android.music.R.drawable.ic_profile_none));
             return;
         }
         imageView.clearCachedState();

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PromotionCampaignStepsContainer extends GeneratedMessageLite<PromotionCampaignStepsContainer, Builder> implements PromotionCampaignStepsContainerOrBuilder {
+public final class PromotionCampaignStepsContainer extends GeneratedMessageLite<PromotionCampaignStepsContainer, PromotionCampaignStepsContainer.Builder> implements PromotionCampaignStepsContainerOrBuilder {
     private static final PromotionCampaignStepsContainer DEFAULT_INSTANCE;
     private static volatile Parser<PromotionCampaignStepsContainer> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class PromotionCampaignStepsContainer extends GeneratedMessageLite<
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PromotionCampaignStepsContainer, Builder> implements PromotionCampaignStepsContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PromotionCampaignStepsContainer, PromotionCampaignStepsContainer.Builder> implements PromotionCampaignStepsContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

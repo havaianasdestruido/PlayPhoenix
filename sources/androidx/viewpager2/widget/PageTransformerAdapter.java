@@ -8,7 +8,7 @@ import java.util.Locale;
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
 public final class PageTransformerAdapter extends ViewPager2.OnPageChangeCallback {
-    private final LinearLayoutManager mLayoutManager;
+    private LinearLayoutManager mLayoutManager = null;
     private ViewPager2.PageTransformer mPageTransformer;
 
     /* JADX INFO: Access modifiers changed from: package-private */

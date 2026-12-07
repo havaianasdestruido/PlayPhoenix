@@ -15,7 +15,7 @@ import android.widget.TextView;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import com.google.android.libraries.bind.bidi.BidiPagingHelper;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.headerlist.PlayHeaderListLayout;
 import java.lang.ref.WeakReference;
 

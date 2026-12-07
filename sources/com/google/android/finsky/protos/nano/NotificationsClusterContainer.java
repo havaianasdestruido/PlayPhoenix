@@ -9,7 +9,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class NotificationsClusterContainer extends ExtendableMessageNano<NotificationsClusterContainer> {
-    public NotificationCenterMessage[] notificationCenterMessage;
+    public com.google.android.finsky.protos.nano.NotificationCenterMessage[] notificationCenterMessage;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public NotificationsClusterContainer() {
         clear();

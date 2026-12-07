@@ -7,16 +7,41 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class GenericData extends ExtendableMessageNano<GenericData> {
-    public AssistCard assistCard;
-    private int bitField0_;
-    public AssistCardButton button;
-    private int circleArcAngle_;
-    private String circleArcColorArgb_;
-    private String circleInnerMessage_;
-    private String circleInnerTitle_;
-    public TextGroup messageTextGroup;
-    private String message_;
-    private String title_;
+    public com.google.android.finsky.protos.nano.AssistCard assistCard;
+
+    public com.google.android.finsky.protos.nano.AssistCardButton button;
+
+    public java.lang.String circleArcColorArgb_;
+
+    public java.lang.String circleInnerMessage_;
+
+    public java.lang.String circleInnerTitle_;
+
+    public com.google.android.finsky.protos.nano.TextGroup messageTextGroup;
+
+    public java.lang.String message_;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+    public int circleArcAngle_;
+
+
+
+
+
+
+
+
+
+
 
     public GenericData() {
         clear();

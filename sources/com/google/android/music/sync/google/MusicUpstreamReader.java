@@ -345,12 +345,11 @@ public class MusicUpstreamReader extends UpstreamReader {
             }
             return i;
         } catch (Throwable th2) {
-            th = th2;
             IOUtils.safeClose(cursor);
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
             }
-            throw th;
+            throw th2;
         }
     }
 
@@ -380,12 +379,11 @@ public class MusicUpstreamReader extends UpstreamReader {
             }
             return i;
         } catch (Throwable th2) {
-            th = th2;
             IOUtils.safeClose(cursor);
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
             }
-            throw th;
+            throw th2;
         }
     }
 
@@ -513,14 +511,13 @@ public class MusicUpstreamReader extends UpstreamReader {
             }
             return i;
         } catch (Throwable th2) {
-            th = th2;
             if (cursor != null) {
                 cursor.close();
             }
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
             }
-            throw th;
+            throw th2;
         }
     }
 
@@ -549,9 +546,9 @@ public class MusicUpstreamReader extends UpstreamReader {
             this.mStore.endRead(beginRead);
             return i;
         } catch (Throwable th2) {
-            th = th2;
             cursor = null;
         }
+        return null;
     }
 
     private int fillQueueWithPodcastSeriesChanges() throws SoftSyncException {
@@ -579,8 +576,8 @@ public class MusicUpstreamReader extends UpstreamReader {
             this.mStore.endRead(beginRead);
             return i;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = null;
         }
+        return null;
     }
 }

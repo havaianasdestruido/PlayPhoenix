@@ -22,81 +22,81 @@ public final class f {
     /* renamed from: a  reason: collision with root package name */
     final j f95a;
     final r b;
-    private final ThreadLocal<Map<com.google.ads.interactivemedia.v3.a.c.a<?>, a<?>>> c;
-    private final Map<com.google.ads.interactivemedia.v3.a.c.a<?>, w<?>> d;
+    private final ThreadLocal<Map<com.google.ads.interactivemedia.v3.a.c2.a<?>, a<?>>> c;
+    private final Map<com.google.ads.interactivemedia.v3.a.c2.a<?>, w<?>> d;
     private final List<x> e;
-    private final com.google.ads.interactivemedia.v3.a.b.c f;
+    private final com.google.ads.interactivemedia.v3.a.b2.c f;
     private final boolean g;
     private final boolean h;
     private final boolean i;
     private final boolean j;
 
     public f() {
-        this(com.google.ads.interactivemedia.v3.a.b.d.f73a, d.IDENTITY, Collections.emptyMap(), false, false, false, true, false, false, u.DEFAULT, Collections.emptyList());
+        this(com.google.ads.interactivemedia.v3.a.b2.d.f73a, d.IDENTITY, Collections.emptyMap(), false, false, false, true, false, false, u.DEFAULT, Collections.emptyList());
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public f(com.google.ads.interactivemedia.v3.a.b.d dVar, e eVar, Map<Type, h<?>> map, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6, u uVar, List<x> list) {
+    public f(com.google.ads.interactivemedia.v3.a.b2.d dVar, e eVar, Map<Type, h<?>> map, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6, u uVar, List<x> list) {
         this.c = new ThreadLocal<>();
         this.d = Collections.synchronizedMap(new HashMap());
         this.f95a = new j() { // from class: com.google.ads.interactivemedia.v3.a.f.1
         };
         this.b = new r() { // from class: com.google.ads.interactivemedia.v3.a.f.2
         };
-        this.f = new com.google.ads.interactivemedia.v3.a.b.c(map);
+        this.f = new com.google.ads.interactivemedia.v3.a.b2.c(map);
         this.g = z;
         this.i = z3;
         this.h = z4;
         this.j = z5;
         ArrayList arrayList = new ArrayList();
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.Q);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.h.f39a);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.Q);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.h.f39a);
         arrayList.add(dVar);
         arrayList.addAll(list);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.x);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.m);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.g);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.i);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.k);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.a(Long.TYPE, Long.class, a(uVar)));
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.a(Double.TYPE, Double.class, a(z6)));
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.a(Float.TYPE, Float.class, b(z6)));
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.r);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.t);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.z);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.B);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.a(BigDecimal.class, com.google.ads.interactivemedia.v3.a.b.a.m.v));
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.a(BigInteger.class, com.google.ads.interactivemedia.v3.a.b.a.m.w));
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.D);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.F);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.J);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.O);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.H);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.d);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.c.f33a);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.M);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.k.f45a);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.j.f44a);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.K);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.a.f30a);
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.b);
-        arrayList.add(new com.google.ads.interactivemedia.v3.a.b.a.b(this.f));
-        arrayList.add(new com.google.ads.interactivemedia.v3.a.b.a.g(this.f, z2));
-        arrayList.add(new com.google.ads.interactivemedia.v3.a.b.a.d(this.f));
-        arrayList.add(com.google.ads.interactivemedia.v3.a.b.a.m.R);
-        arrayList.add(new com.google.ads.interactivemedia.v3.a.b.a.i(this.f, eVar, dVar));
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.x);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.m);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.g);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.i);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.k);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.a(Long.TYPE, Long.class, a(uVar)));
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.a(Double.TYPE, Double.class, a(z6)));
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.a(Float.TYPE, Float.class, b(z6)));
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.r);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.t);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.z);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.B);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.a(BigDecimal.class, com.google.ads.interactivemedia.v3.a.b2.a2.m.v));
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.a(BigInteger.class, com.google.ads.interactivemedia.v3.a.b2.a2.m.w));
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.D);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.F);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.J);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.O);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.H);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.d);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.c.f33a);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.M);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.k.f45a);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.j.f44a);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.K);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.a.f30a);
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.b);
+        arrayList.add(new com.google.ads.interactivemedia.v3.a.b2.a2.b(this.f));
+        arrayList.add(new com.google.ads.interactivemedia.v3.a.b2.a2.g(this.f, z2));
+        arrayList.add(new com.google.ads.interactivemedia.v3.a.b2.a2.d(this.f));
+        arrayList.add(com.google.ads.interactivemedia.v3.a.b2.a2.m.R);
+        arrayList.add(new com.google.ads.interactivemedia.v3.a.b2.a2.i(this.f, eVar, dVar));
         this.e = Collections.unmodifiableList(arrayList);
     }
 
     private w<Number> a(boolean z) {
         if (z) {
-            return com.google.ads.interactivemedia.v3.a.b.a.m.p;
+            return com.google.ads.interactivemedia.v3.a.b2.a2.m.p;
         }
         return new w<Number>() { // from class: com.google.ads.interactivemedia.v3.a.f.3
             @Override // com.google.ads.interactivemedia.v3.a.w
             /* renamed from: a */
-            public Double read(com.google.ads.interactivemedia.v3.a.d.a aVar) throws IOException {
-                if (aVar.f() == com.google.ads.interactivemedia.v3.a.d.b.NULL) {
+            public Double read(com.google.ads.interactivemedia.v3.a.d2.a aVar) throws IOException {
+                if (aVar.f() == com.google.ads.interactivemedia.v3.a.d2.b.NULL) {
                     aVar.j();
                     return null;
                 }
@@ -105,7 +105,7 @@ public final class f {
 
             @Override // com.google.ads.interactivemedia.v3.a.w
             /* renamed from: a */
-            public void write(com.google.ads.interactivemedia.v3.a.d.c cVar, Number number) throws IOException {
+            public void write(com.google.ads.interactivemedia.v3.a.d2.c cVar, Number number) throws IOException {
                 if (number == null) {
                     cVar.f();
                     return;
@@ -118,13 +118,13 @@ public final class f {
 
     private w<Number> b(boolean z) {
         if (z) {
-            return com.google.ads.interactivemedia.v3.a.b.a.m.o;
+            return com.google.ads.interactivemedia.v3.a.b2.a2.m.o;
         }
         return new w<Number>() { // from class: com.google.ads.interactivemedia.v3.a.f.4
             @Override // com.google.ads.interactivemedia.v3.a.w
             /* renamed from: a */
-            public Float read(com.google.ads.interactivemedia.v3.a.d.a aVar) throws IOException {
-                if (aVar.f() == com.google.ads.interactivemedia.v3.a.d.b.NULL) {
+            public Float read(com.google.ads.interactivemedia.v3.a.d2.a aVar) throws IOException {
+                if (aVar.f() == com.google.ads.interactivemedia.v3.a.d2.b.NULL) {
                     aVar.j();
                     return null;
                 }
@@ -133,7 +133,7 @@ public final class f {
 
             @Override // com.google.ads.interactivemedia.v3.a.w
             /* renamed from: a */
-            public void write(com.google.ads.interactivemedia.v3.a.d.c cVar, Number number) throws IOException {
+            public void write(com.google.ads.interactivemedia.v3.a.d2.c cVar, Number number) throws IOException {
                 if (number == null) {
                     cVar.f();
                     return;
@@ -157,13 +157,13 @@ public final class f {
 
     private w<Number> a(u uVar) {
         if (uVar == u.DEFAULT) {
-            return com.google.ads.interactivemedia.v3.a.b.a.m.n;
+            return com.google.ads.interactivemedia.v3.a.b2.a2.m.n;
         }
         return new w<Number>() { // from class: com.google.ads.interactivemedia.v3.a.f.5
             @Override // com.google.ads.interactivemedia.v3.a.w
             /* renamed from: a */
-            public Number read(com.google.ads.interactivemedia.v3.a.d.a aVar) throws IOException {
-                if (aVar.f() == com.google.ads.interactivemedia.v3.a.d.b.NULL) {
+            public Number read(com.google.ads.interactivemedia.v3.a.d2.a aVar) throws IOException {
+                if (aVar.f() == com.google.ads.interactivemedia.v3.a.d2.b.NULL) {
                     aVar.j();
                     return null;
                 }
@@ -172,7 +172,7 @@ public final class f {
 
             @Override // com.google.ads.interactivemedia.v3.a.w
             /* renamed from: a */
-            public void write(com.google.ads.interactivemedia.v3.a.d.c cVar, Number number) throws IOException {
+            public void write(com.google.ads.interactivemedia.v3.a.d2.c cVar, Number number) throws IOException {
                 if (number == null) {
                     cVar.f();
                 } else {
@@ -183,12 +183,12 @@ public final class f {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public <T> w<T> a(com.google.ads.interactivemedia.v3.a.c.a<T> aVar) {
+    public <T> w<T> a(com.google.ads.interactivemedia.v3.a.c2.a<T> aVar) {
         w<T> wVar = (w<T>) this.d.get(aVar);
         if (wVar != null) {
             return wVar;
         }
-        Map<com.google.ads.interactivemedia.v3.a.c.a<?>, a<?>> map = this.c.get();
+        Map<com.google.ads.interactivemedia.v3.a.c2.a<?>, a<?>> map = this.c.get();
         boolean z = false;
         if (map == null) {
             map = new HashMap<>();
@@ -223,7 +223,7 @@ public final class f {
         }
     }
 
-    public <T> w<T> a(x xVar, com.google.ads.interactivemedia.v3.a.c.a<T> aVar) {
+    public <T> w<T> a(x xVar, com.google.ads.interactivemedia.v3.a.c2.a<T> aVar) {
         boolean z = !this.e.contains(xVar);
         for (x xVar2 : this.e) {
             if (!z) {
@@ -245,7 +245,7 @@ public final class f {
     }
 
     public <T> w<T> a(Class<T> cls) {
-        return a((com.google.ads.interactivemedia.v3.a.c.a) com.google.ads.interactivemedia.v3.a.c.a.b(cls));
+        return a((com.google.ads.interactivemedia.v3.a.c2.a) com.google.ads.interactivemedia.v3.a.c2.a.b(cls));
     }
 
     public String a(Object obj) {
@@ -263,14 +263,14 @@ public final class f {
 
     public void a(Object obj, Type type, Appendable appendable) throws m {
         try {
-            a(obj, type, a(com.google.ads.interactivemedia.v3.a.b.j.a(appendable)));
+            a(obj, type, a(com.google.ads.interactivemedia.v3.a.b2.j.a(appendable)));
         } catch (IOException e) {
             throw new m(e);
         }
     }
 
-    public void a(Object obj, Type type, com.google.ads.interactivemedia.v3.a.d.c cVar) throws m {
-        w a2 = a((com.google.ads.interactivemedia.v3.a.c.a) com.google.ads.interactivemedia.v3.a.c.a.a(type));
+    public void a(Object obj, Type type, com.google.ads.interactivemedia.v3.a.d2.c cVar) throws m {
+        w a2 = a((com.google.ads.interactivemedia.v3.a.c2.a) com.google.ads.interactivemedia.v3.a.c2.a.a(type));
         boolean g = cVar.g();
         cVar.b(true);
         boolean h = cVar.h();
@@ -298,17 +298,17 @@ public final class f {
 
     public void a(l lVar, Appendable appendable) throws m {
         try {
-            a(lVar, a(com.google.ads.interactivemedia.v3.a.b.j.a(appendable)));
+            a(lVar, a(com.google.ads.interactivemedia.v3.a.b2.j.a(appendable)));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public com.google.ads.interactivemedia.v3.a.d.c a(Writer writer) throws IOException {
+    public com.google.ads.interactivemedia.v3.a.d2.c a(Writer writer) throws IOException {
         if (this.i) {
             writer.write(")]}'\n");
         }
-        com.google.ads.interactivemedia.v3.a.d.c cVar = new com.google.ads.interactivemedia.v3.a.d.c(writer);
+        com.google.ads.interactivemedia.v3.a.d2.c cVar = new com.google.ads.interactivemedia.v3.a.d2.c(writer);
         if (this.j) {
             cVar.c("  ");
         }
@@ -316,7 +316,7 @@ public final class f {
         return cVar;
     }
 
-    public void a(l lVar, com.google.ads.interactivemedia.v3.a.d.c cVar) throws m {
+    public void a(l lVar, com.google.ads.interactivemedia.v3.a.d2.c cVar) throws m {
         boolean g = cVar.g();
         cVar.b(true);
         boolean h = cVar.h();
@@ -325,7 +325,7 @@ public final class f {
         cVar.d(this.g);
         try {
             try {
-                com.google.ads.interactivemedia.v3.a.b.j.a(lVar, cVar);
+                com.google.ads.interactivemedia.v3.a.b2.j.a(lVar, cVar);
             } catch (IOException e) {
                 throw new m(e);
             }
@@ -337,7 +337,7 @@ public final class f {
     }
 
     public <T> T a(String str, Class<T> cls) throws t {
-        return (T) com.google.ads.interactivemedia.v3.a.b.i.a((Class) cls).cast(a(str, (Type) cls));
+        return (T) com.google.ads.interactivemedia.v3.a.b2.i.a((Class) cls).cast(a(str, (Type) cls));
     }
 
     public <T> T a(String str, Type type) throws t {
@@ -348,19 +348,19 @@ public final class f {
     }
 
     public <T> T a(Reader reader, Type type) throws m, t {
-        com.google.ads.interactivemedia.v3.a.d.a aVar = new com.google.ads.interactivemedia.v3.a.d.a(reader);
+        com.google.ads.interactivemedia.v3.a.d2.a aVar = new com.google.ads.interactivemedia.v3.a.d2.a(reader);
         T t = (T) a(aVar, type);
         a(t, aVar);
         return t;
     }
 
-    private static void a(Object obj, com.google.ads.interactivemedia.v3.a.d.a aVar) {
+    private static void a(Object obj, com.google.ads.interactivemedia.v3.a.d2.a aVar) {
         if (obj != null) {
             try {
-                if (aVar.f() != com.google.ads.interactivemedia.v3.a.d.b.END_DOCUMENT) {
+                if (aVar.f() != com.google.ads.interactivemedia.v3.a.d2.b.END_DOCUMENT) {
                     throw new m("JSON document was not fully consumed.");
                 }
-            } catch (com.google.ads.interactivemedia.v3.a.d.d e) {
+            } catch (com.google.ads.interactivemedia.v3.a.d2.d e) {
                 throw new t(e);
             } catch (IOException e2) {
                 throw new m(e2);
@@ -368,7 +368,7 @@ public final class f {
         }
     }
 
-    public <T> T a(com.google.ads.interactivemedia.v3.a.d.a aVar, Type type) throws m, t {
+    public <T> T a(com.google.ads.interactivemedia.v3.a.d2.a aVar, Type type) throws m, t {
         T t;
         boolean p = aVar.p();
         boolean z = true;
@@ -377,7 +377,7 @@ public final class f {
             try {
                 aVar.f();
                 z = false;
-                t = a((com.google.ads.interactivemedia.v3.a.c.a) com.google.ads.interactivemedia.v3.a.c.a.a(type)).read(aVar);
+                t = a((com.google.ads.interactivemedia.v3.a.c2.a) com.google.ads.interactivemedia.v3.a.c2.a.a(type)).read(aVar);
             } catch (EOFException e) {
                 if (z) {
                     t = null;
@@ -414,7 +414,7 @@ public final class f {
         }
 
         @Override // com.google.ads.interactivemedia.v3.a.w
-        public T read(com.google.ads.interactivemedia.v3.a.d.a aVar) throws IOException {
+        public T read(com.google.ads.interactivemedia.v3.a.d2.a aVar) throws IOException {
             w<T> wVar = this.f101a;
             if (wVar == null) {
                 throw new IllegalStateException();
@@ -423,7 +423,7 @@ public final class f {
         }
 
         @Override // com.google.ads.interactivemedia.v3.a.w
-        public void write(com.google.ads.interactivemedia.v3.a.d.c cVar, T t) throws IOException {
+        public void write(com.google.ads.interactivemedia.v3.a.d2.c cVar, T t) throws IOException {
             w<T> wVar = this.f101a;
             if (wVar == null) {
                 throw new IllegalStateException();

@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RefreshReason extends GeneratedMessageLite<RefreshReason, Builder> implements RefreshReasonOrBuilder {
+public final class RefreshReason extends GeneratedMessageLite<RefreshReason, RefreshReason.Builder> implements RefreshReasonOrBuilder {
     private static final RefreshReason DEFAULT_INSTANCE;
     private static volatile Parser<RefreshReason> PARSER;
 
@@ -59,7 +59,7 @@ public final class RefreshReason extends GeneratedMessageLite<RefreshReason, Bui
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<RefreshReason, Builder> implements RefreshReasonOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<RefreshReason, RefreshReason.Builder> implements RefreshReasonOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

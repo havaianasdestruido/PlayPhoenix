@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class SetSubscriptionInstrumentActionParams extends GeneratedMessageLite<SetSubscriptionInstrumentActionParams, Builder> implements SetSubscriptionInstrumentActionParamsOrBuilder {
+public final class SetSubscriptionInstrumentActionParams extends GeneratedMessageLite<SetSubscriptionInstrumentActionParams, SetSubscriptionInstrumentActionParams.Builder> implements SetSubscriptionInstrumentActionParamsOrBuilder {
     private static final SetSubscriptionInstrumentActionParams DEFAULT_INSTANCE;
     private static volatile Parser<SetSubscriptionInstrumentActionParams> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class SetSubscriptionInstrumentActionParams extends GeneratedMessag
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<SetSubscriptionInstrumentActionParams, Builder> implements SetSubscriptionInstrumentActionParamsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<SetSubscriptionInstrumentActionParams, SetSubscriptionInstrumentActionParams.Builder> implements SetSubscriptionInstrumentActionParamsOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

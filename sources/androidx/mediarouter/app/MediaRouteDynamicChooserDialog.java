@@ -17,7 +17,7 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import androidx.mediarouter.R;
+import com.google.android.music.R;
 import androidx.mediarouter.media.MediaRouteSelector;
 import androidx.mediarouter.media.MediaRouter;
 import java.io.IOException;
@@ -70,7 +70,7 @@ public class MediaRouteDynamicChooserDialog extends AppCompatDialog {
             r1.mCallback = r3
             r1.mContext = r2
             android.content.res.Resources r2 = r2.getResources()
-            int r3 = androidx.mediarouter.R.integer.mr_update_routes_delay_ms
+            int r3 = com.google.android.music.R.integer.mr_update_routes_delay_ms
             int r2 = r2.getInteger(r3)
             long r2 = (long) r2
             r1.mUpdateRoutesDelayMs = r2
@@ -113,7 +113,7 @@ public class MediaRouteDynamicChooserDialog extends AppCompatDialog {
     }
 
     @Override // android.support.v7.app.AppCompatDialog, android.app.Dialog
-    protected void onCreate(Bundle bundle) {
+    public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.mr_picker_dialog);
         MediaRouterThemeHelper.setDialogBackgroundColor(this.mContext, this);

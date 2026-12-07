@@ -7,9 +7,21 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class TopChartsNewEntrantContainer extends ExtendableMessageNano<TopChartsNewEntrantContainer> {
-    public CallToAction action;
-    private int bitField0_;
-    private String topChartDescription_;
+    public com.google.android.finsky.protos.nano.CallToAction action;
+
+    public java.lang.String topChartDescription_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
 
     public TopChartsNewEntrantContainer() {
         clear();

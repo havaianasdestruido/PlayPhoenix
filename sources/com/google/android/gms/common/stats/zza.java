@@ -1,5 +1,9 @@
 package com.google.android.gms.common.stats;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -58,4 +62,26 @@ public class zza {
 
     public void zzb(Context context, ServiceConnection serviceConnection) {
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzc extends ExtendableMessageNano<zzc> {
+        public zzc clear() {
+            return this;
+        }
+
+        @Override
+        public zzc mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class C0019zza extends ExtendableMessageNano<C0019zza> {
+        public C0019zza clear() {
+            return this;
+        }
+
+        @Override
+        public C0019zza mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

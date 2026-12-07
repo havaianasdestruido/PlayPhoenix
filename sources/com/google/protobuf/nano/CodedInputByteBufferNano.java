@@ -9,15 +9,30 @@ import java.io.IOException;
 
 /* loaded from: classes2.dex */
 public final class CodedInputByteBufferNano {
-    private final byte[] buffer;
-    private int bufferPos;
-    private final int bufferSize;
-    private int bufferSizeAfterLimit;
-    private final int bufferStart;
-    private CodedInputStream codedInputStream;
-    private int lastTag;
-    private int maybeLimitedBufferSize;
-    private int recursionDepth;
+    public com.google.protobuf.CodedInputStream codedInputStream;
+
+    public byte[] buffer;
+
+    public int bufferPos;
+
+    public int bufferSize;
+
+    public int bufferSizeAfterLimit;
+
+    public int bufferStart;
+
+
+
+    public int lastTag;
+
+    public int maybeLimitedBufferSize;
+
+    public int recursionDepth;
+
+
+
+
+
     private int currentLimit = Integer.MAX_VALUE;
     private int recursionLimit = 64;
     private int sizeLimit = 67108864;

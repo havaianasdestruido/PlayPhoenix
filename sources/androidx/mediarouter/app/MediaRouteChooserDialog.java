@@ -19,7 +19,7 @@ import android.widget.ImageView;
 import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
-import androidx.mediarouter.R;
+import com.google.android.music.R;
 import androidx.mediarouter.media.MediaRouteSelector;
 import androidx.mediarouter.media.MediaRouter;
 import java.io.IOException;
@@ -117,7 +117,7 @@ public class MediaRouteChooserDialog extends AppCompatDialog {
     }
 
     @Override // android.support.v7.app.AppCompatDialog, android.app.Dialog
-    protected void onCreate(Bundle bundle) {
+    public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.mr_chooser_dialog);
         this.mRoutes = new ArrayList<>();

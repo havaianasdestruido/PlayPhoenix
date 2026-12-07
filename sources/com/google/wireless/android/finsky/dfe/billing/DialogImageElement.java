@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class DialogImageElement extends GeneratedMessageLite<DialogImageElement, Builder> implements DialogImageElementOrBuilder {
+public final class DialogImageElement extends GeneratedMessageLite<DialogImageElement, DialogImageElement.Builder> implements DialogImageElementOrBuilder {
     private static final DialogImageElement DEFAULT_INSTANCE;
     private static volatile Parser<DialogImageElement> PARSER;
     private int animationTypeCase_;
@@ -58,7 +58,7 @@ public final class DialogImageElement extends GeneratedMessageLite<DialogImageEl
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogImageElement, Builder> implements DialogImageElementOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogImageElement, DialogImageElement.Builder> implements DialogImageElementOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

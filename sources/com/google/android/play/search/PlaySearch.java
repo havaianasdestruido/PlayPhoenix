@@ -17,7 +17,7 @@ import android.view.ViewAnimationUtils;
 import android.view.animation.AlphaAnimation;
 import android.view.animation.Animation;
 import android.widget.FrameLayout;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.image.BitmapLoader;
 import java.util.List;
 

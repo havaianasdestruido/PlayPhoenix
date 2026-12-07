@@ -198,8 +198,8 @@ public class zzls implements Callable<zzow> {
                 zzhy zzhyVar = new zzhy() { // from class: com.google.android.gms.internal.zzls.1.1
                     @Override // com.google.android.gms.internal.zzhy
                     public void zza(zzqr zzqrVar, Map<String, String> map) {
-                        JSONObject jSONObject;
-                        boolean z;
+                        JSONObject jSONObject = null;
+                        boolean z = false;
                         try {
                             String str2 = map.get("success");
                             String str3 = map.get("failure");
@@ -210,7 +210,7 @@ public class zzls implements Callable<zzow> {
                                 jSONObject = new JSONObject(str3);
                                 z = false;
                             }
-                        } catch (JSONException e) {
+                        } catch (JSONException e){
                             zzpf.e("Malformed native JSON response.", e);
                         }
                         if (str.equals(jSONObject.optString("ads_id", ""))) {
@@ -218,7 +218,13 @@ public class zzls implements Callable<zzow> {
                             if (z) {
                                 JSONArray optJSONArray = jSONObject.optJSONArray("ads");
                                 if (optJSONArray != null && optJSONArray.length() > 0) {
-                                    zzqeVar.zzi(optJSONArray.getJSONObject(0));
+                                    try {
+                                        try {
+                                    } catch (Exception e2) {
+                                    }
+                                        zzqeVar.zzi(optJSONArray.getJSONObject(0));
+                                    } catch (Exception e2) {
+                                    }
                                     return;
                                 }
                                 zzls.this.zzY(3);
@@ -261,23 +267,21 @@ public class zzls implements Callable<zzow> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static zzqr zzb(zzqh<zzqr> zzqhVar) {
+        CancellationException e = null;
         try {
             return zzqhVar.get(Flags.zzEx.get().intValue(), TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            zzpf.w("InterruptedException occurred while waiting for video to load", e);
+        } catch (InterruptedException e_caught) {
+            zzpf.w("InterruptedException occurred while waiting for video to load", e_caught);
             Thread.currentThread().interrupt();
             return null;
         } catch (CancellationException e2) {
-            e = e2;
-            zzpf.w("Exception occurred while waiting for video to load", e);
+            zzpf.w("Exception occurred while waiting for video to load", e2);
             return null;
         } catch (ExecutionException e3) {
-            e = e3;
-            zzpf.w("Exception occurred while waiting for video to load", e);
+            zzpf.w("Exception occurred while waiting for video to load", e3);
             return null;
         } catch (TimeoutException e4) {
-            e = e4;
-            zzpf.w("Exception occurred while waiting for video to load", e);
+            zzpf.w("Exception occurred while waiting for video to load", e4);
             return null;
         }
     }

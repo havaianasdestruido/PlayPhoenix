@@ -2,7 +2,7 @@ package android.support.v7.widget;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import android.widget.SeekBar;
 

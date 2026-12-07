@@ -400,9 +400,9 @@ public class RadioContainerLookupRunner implements AsyncRunner {
             IOUtils.safeClose(columnIndexableCursor);
             return metadata;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     public static void getRadioPageClusterTypesAndTitles(Context context, String seedId, MixDescriptor.Type seedType, List<MusicContent.RadioStations.ContainerPageClusterType> clusterTypes, List<String> clusterTitles) {

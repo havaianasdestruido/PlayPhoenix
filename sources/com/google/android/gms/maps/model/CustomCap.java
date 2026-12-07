@@ -3,6 +3,9 @@ package com.google.android.gms.maps.model;
 /* loaded from: classes.dex */
 public final class CustomCap extends Cap {
     public final BitmapDescriptor bitmapDescriptor;
+        public CustomCap(int i) {
+            super(i);
+        }
     public final float refWidth;
 
     @Override // com.google.android.gms.maps.model.Cap

@@ -71,7 +71,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         for (int i2 = 0; i2 < this.size; i2++) {
             i = (i * 31) + Internal.hashLong(this.array[i2]);
         }
-        return i;
+        return i = null;
     }
 
     @Override // com.google.protobuf.Internal.ProtobufList
@@ -203,7 +203,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public Long remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         long[] jArr = this.array;
@@ -231,4 +231,5 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         sb.append(i);
         return sb.toString();
     }
+    public ProtobufList<Integer> mutableCopyWithCapacity(int capacity) { return null; }
 }

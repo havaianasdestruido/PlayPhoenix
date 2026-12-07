@@ -5,7 +5,7 @@ import java.util.Iterator;
 /* compiled from: IMASDK */
 /* loaded from: classes2.dex */
 abstract class ai<F, T> implements Iterator<T> {
-    final Iterator<? extends F> b;
+    Iterator<? extends F> b = null;
 
     abstract T b(F f);
 

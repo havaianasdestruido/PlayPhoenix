@@ -30,9 +30,9 @@ public class zzd {
     /* loaded from: classes.dex */
     public static class zzb extends com.google.android.gms.common.internal.safeparcel.zza implements Result {
         public static final Parcelable.Creator<zzb> CREATOR = new zzf();
-        private final Status status;
+        private Status status = null;
 
-        public zzb(Status status) {
+        public zzbS(Status status) {
             this.status = status;
         }
 

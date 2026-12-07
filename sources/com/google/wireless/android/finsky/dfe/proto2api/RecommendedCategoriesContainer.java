@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RecommendedCategoriesContainer extends GeneratedMessageLite<RecommendedCategoriesContainer, Builder> implements RecommendedCategoriesContainerOrBuilder {
+public final class RecommendedCategoriesContainer extends GeneratedMessageLite<RecommendedCategoriesContainer, RecommendedCategoriesContainer.Builder> implements RecommendedCategoriesContainerOrBuilder {
     private static final RecommendedCategoriesContainer DEFAULT_INSTANCE;
     private static volatile Parser<RecommendedCategoriesContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class RecommendedCategoriesContainer extends GeneratedMessageLite<R
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<RecommendedCategoriesContainer, Builder> implements RecommendedCategoriesContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<RecommendedCategoriesContainer, RecommendedCategoriesContainer.Builder> implements RecommendedCategoriesContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

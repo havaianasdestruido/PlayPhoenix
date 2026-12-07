@@ -6,8 +6,7 @@ import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class PlaySearchActionButton extends ImageView implements PlaySearchListener {
     private final boolean mCanPerformVoiceSearch;

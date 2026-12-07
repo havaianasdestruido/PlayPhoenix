@@ -26,16 +26,16 @@ import org.xmlpull.v1.XmlSerializer;
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
 public class ActivityChooserModel extends DataSetObservable {
-    private final List<ActivityResolveInfo> mActivities;
+    private List<ActivityResolveInfo> mActivities = null;
     private OnChooseActivityListener mActivityChoserModelPolicy;
     private ActivitySorter mActivitySorter;
     boolean mCanReadHistoricalData;
-    final Context mContext;
-    private final List<HistoricalRecord> mHistoricalRecords;
+    Context mContext = null;
+    private List<HistoricalRecord> mHistoricalRecords = null;
     private boolean mHistoricalRecordsChanged;
-    final String mHistoryFileName;
+    String mHistoryFileName = null;
     private int mHistoryMaxSize;
-    private final Object mInstanceLock;
+    private Object mInstanceLock = null;
     private Intent mIntent;
     private boolean mReadShareHistoryCalled;
     private boolean mReloadActivities;
@@ -292,8 +292,8 @@ public class ActivityChooserModel extends DataSetObservable {
 
     /* JADX WARN: Not initialized variable reg: 1, insn: 0x00c6: IF  (r1 I:??[int, boolean, OBJECT, ARRAY, byte, short, char]) == (0 ??[int, boolean, OBJECT, ARRAY, byte, short, char])  -> B:49:0x00cd, block:B:45:0x00c6 */
     private void readHistoricalDataImpl() {
-        FileInputStream fileInputStream;
-        try {
+        FileInputStream fileInputStream = null;
+        {
             try {
                 try {
                     FileInputStream openFileInput = this.mContext.openFileInput(this.mHistoryFileName);
@@ -346,8 +346,8 @@ public class ActivityChooserModel extends DataSetObservable {
                 }
             } catch (IOException e4) {
             }
-        } catch (FileNotFoundException e5) {
         }
+        // }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -408,7 +408,7 @@ public class ActivityChooserModel extends DataSetObservable {
                         openFileOutput.close();
                     }
                     return null;
-                } catch (Throwable th) {
+                } catch (final Throwable th) {
                     ActivityChooserModel.this.mCanReadHistoricalData = true;
                     if (openFileOutput != null) {
                         try {
@@ -416,7 +416,7 @@ public class ActivityChooserModel extends DataSetObservable {
                         } catch (IOException e4) {
                         }
                     }
-                    throw th;
+                    // removed redundant rethrow: throw th;
                 }
             } catch (FileNotFoundException e5) {
                 String str5 = ActivityChooserModel.LOG_TAG;

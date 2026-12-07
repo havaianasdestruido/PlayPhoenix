@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class FamilySharingState extends GeneratedMessageLite<FamilySharingState, Builder> implements FamilySharingStateOrBuilder {
+public final class FamilySharingState extends GeneratedMessageLite<FamilySharingState, FamilySharingState.Builder> implements FamilySharingStateOrBuilder {
     private static final FamilySharingState DEFAULT_INSTANCE;
     private static volatile Parser<FamilySharingState> PARSER;
 
@@ -12,7 +12,7 @@ public final class FamilySharingState extends GeneratedMessageLite<FamilySharing
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<FamilySharingState, Builder> implements FamilySharingStateOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<FamilySharingState, FamilySharingState.Builder> implements FamilySharingStateOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

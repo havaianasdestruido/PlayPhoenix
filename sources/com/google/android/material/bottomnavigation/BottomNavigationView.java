@@ -1,4 +1,5 @@
 package com.google.android.material.bottomnavigation;
+import com.google.android.music.R;
 
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
@@ -22,6 +23,9 @@ import com.google.android.material.shape.MaterialShapeUtils;
 /* loaded from: classes.dex */
 public class BottomNavigationView extends FrameLayout {
     private static final int DEF_STYLE_RES = R.style.Widget_Design_BottomNavigationView;
+        public BottomNavigationView(android.content.Context context) {
+            super(context);
+        }
     private ColorStateList itemRippleColor;
     private final MenuBuilder menu;
     private MenuInflater menuInflater;

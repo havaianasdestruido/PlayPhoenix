@@ -9,7 +9,7 @@ import android.content.res.Resources;
 import android.media.AudioManager;
 import android.os.Build;
 import android.view.Display;
-import androidx.mediarouter.R;
+import com.google.android.music.R;
 import androidx.mediarouter.media.MediaRouteDescriptor;
 import androidx.mediarouter.media.MediaRouteProvider;
 import androidx.mediarouter.media.MediaRouteProviderDescriptor;

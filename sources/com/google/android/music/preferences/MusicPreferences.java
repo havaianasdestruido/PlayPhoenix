@@ -860,7 +860,7 @@ public class MusicPreferences {
         setPreference("ExplicitRestrictedByParentControl", Boolean.valueOf(enable));
     }
 
-    public UUID getSelectedStorageVolumeId() {
+    public UUID getSelectedStorageVolumeId() throws Throwable {
         String stringPreference = getStringPreference("selectedStorageVolumeId", null);
         if (stringPreference == null) {
             CacheLocation internal = CacheLocationManager.getInstance(this.mContext).getInternal(this.mContext);
@@ -893,7 +893,12 @@ public class MusicPreferences {
             return;
         }
         UUID volumeId = location.getVolumeId();
-        if (volumeId.equals(getSelectedStorageVolumeId())) {
+        UUID selectedTmp = null;
+        try {
+            selectedTmp = getSelectedStorageVolumeId();
+        } catch (Throwable e2) {
+        }
+        if (volumeId.equals(selectedTmp)) {
             return;
         }
         long totalSpace = information != null ? information.getTotalSpace() : -1L;

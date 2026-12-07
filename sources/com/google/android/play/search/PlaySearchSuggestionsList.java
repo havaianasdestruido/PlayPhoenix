@@ -12,7 +12,7 @@ import android.view.animation.Animation;
 import android.view.animation.Transformation;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.LinearLayout;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.image.BitmapLoader;
 import java.util.Collections;
 import java.util.List;
@@ -56,7 +56,7 @@ public class PlaySearchSuggestionsList extends LinearLayout implements PlaySearc
         });
         setAdapter(new PlaySearchSuggestionAdapter());
         final InputMethodManager inputMethodManager = (InputMethodManager) getContext().getSystemService("input_method");
-        this.mRecyclerView.setOnTouchListener(new View.OnTouchListener(this) { // from class: com.google.android.play.search.PlaySearchSuggestionsList.2
+        this.mRecyclerView.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.play.search.PlaySearchSuggestionsList.2
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 inputMethodManager.hideSoftInputFromWindow(view.getWindowToken(), 0);

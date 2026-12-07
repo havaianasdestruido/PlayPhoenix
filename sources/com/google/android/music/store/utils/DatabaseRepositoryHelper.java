@@ -127,10 +127,9 @@ public class DatabaseRepositoryHelper<T> {
             databaseWrapper.endTransaction(true);
             return build;
         } catch (Throwable th2) {
-            th = th2;
             z = true;
             databaseWrapper.endTransaction(z);
-            throw th;
+            throw th2;
         }
     }
 

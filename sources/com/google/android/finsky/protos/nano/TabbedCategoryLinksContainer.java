@@ -9,7 +9,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class TabbedCategoryLinksContainer extends ExtendableMessageNano<TabbedCategoryLinksContainer> {
-    public CategoryTabs[] categoryTabs;
+    public com.google.android.finsky.protos.nano.CategoryTabs[] categoryTabs;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public TabbedCategoryLinksContainer() {
         clear();

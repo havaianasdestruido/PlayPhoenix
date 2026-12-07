@@ -1,5 +1,8 @@
 package com.google.android.gms.analytics.internal;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+
 import android.text.TextUtils;
 import com.google.android.gms.ads.identifier.AdvertisingIdClient;
 import java.io.FileInputStream;
@@ -174,22 +177,41 @@ public class zza extends zzd {
                 String str2 = new String(bArr, 0, read);
                 try {
                     openFileInput.close();
-                } catch (FileNotFoundException e2) {
-                    e = e2;
-                } catch (IOException e3) {
-                    e = e3;
+                } catch (FileNotFoundException e_c3) {
+                } catch (IOException e_c2) {
                     str = str2;
-                    zzd("Error reading Hash file, deleting it", e);
-                    getContext().deleteFile(e);
+                    zzd("Error reading Hash file, deleting it", e_c2);
+                    getContext().deleteFile(e_c2);
                     return str;
                 }
                 str = str2;
                 e = e;
             }
         } catch (FileNotFoundException e4) {
-        } catch (IOException e5) {
-            e = e5;
+        } catch (IOException e_c) {
         }
         return str;
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzc extends ExtendableMessageNano<zzc> {
+        public zzc clear() {
+            return this;
+        }
+
+        @Override
+        public zzc mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class C0019zza extends ExtendableMessageNano<C0019zza> {
+        public C0019zza clear() {
+            return this;
+        }
+
+        @Override
+        public C0019zza mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

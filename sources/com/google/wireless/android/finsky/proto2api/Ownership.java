@@ -15,7 +15,7 @@ public final class Ownership {
     }
 
     /* loaded from: classes2.dex */
-    public static final class OwnershipInfo extends GeneratedMessageLite<OwnershipInfo, Builder> implements OwnershipInfoOrBuilder {
+    public static final class OwnershipInfo extends GeneratedMessageLite<OwnershipInfo, OwnershipInfo.Builder> implements OwnershipInfoOrBuilder {
         private static final OwnershipInfo DEFAULT_INSTANCE;
         private static volatile Parser<OwnershipInfo> PARSER;
         private MessageSet backendData_;
@@ -30,7 +30,7 @@ public final class Ownership {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<OwnershipInfo, Builder> implements OwnershipInfoOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<OwnershipInfo, OwnershipInfo.Builder> implements OwnershipInfoOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

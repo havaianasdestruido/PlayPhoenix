@@ -116,7 +116,7 @@ public final class GzipSource implements Source {
     }
 
     private void updateCrc(Buffer buffer, long j, long j2) {
-        int i;
+        int i = 0;
         Segment segment = buffer.head;
         while (j >= segment.limit - segment.pos) {
             j -= segment.limit - segment.pos;

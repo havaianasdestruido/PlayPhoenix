@@ -2,13 +2,42 @@ package com.google.ads.interactivemedia.v3.impl.data;
 
 import com.google.ads.interactivemedia.v3.api.ImaSdkSettings;
 import com.google.ads.interactivemedia.v3.impl.data.i;
-import com.google.ads.interactivemedia.v3.impl.g;
 import com.google.ads.interactivemedia.v3.impl.l;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import com.google.protobuf.nano.ExtendableMessageNano;
+import java.io.IOException;
 import java.util.Map;
 
 /* compiled from: IMASDK */
 /* loaded from: classes.dex */
 final class g extends i {
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class b extends ExtendableMessageNano<b> {
+        public java.lang.String adId;
+        public com.google.ads.interactivemedia.v3.impl.data.c adPodInfo;
+        public java.lang.String adSystem;
+        public java.lang.String[] adWrapperIds;
+        public java.lang.String[] adWrapperSystems;
+        public java.lang.String clickThroughUrl;
+        public java.lang.String contentType;
+        public java.lang.String description;
+        public double duration;
+        public int height;
+        public boolean linear;
+        public boolean skippable;
+        public java.lang.String title;
+        public java.lang.String traffickingParameters;
+        public java.util.Set uiElements;
+        public int width;
+        public b clear() {
+            return this;
+        }
+    
+        @Override
+        public b mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+    }
     private final String adTagUrl;
     private final String adsResponse;
     private final String apiKey;

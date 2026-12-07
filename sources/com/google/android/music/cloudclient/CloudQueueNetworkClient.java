@@ -1,5 +1,7 @@
 package com.google.android.music.cloudclient;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import com.google.android.music.Factory;
 import com.google.android.music.eventlog.MusicEventLogger;
@@ -7,7 +9,6 @@ import com.google.android.music.log.Log;
 import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.async2.MusicExecutors;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;

@@ -1,5 +1,8 @@
 package com.google.android.gms.internal;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+
 import com.google.android.gms.internal.zzb;
 import java.io.IOException;
 import java.io.InputStream;
@@ -127,4 +130,15 @@ public class zzu implements zzg {
         */
         throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.zzu.zza(com.google.android.gms.internal.zzl):com.google.android.gms.internal.zzj");
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzb extends ExtendableMessageNano<zzb> {
+        public zzb clear() {
+            return this;
+        }
+
+        @Override
+        public zzb mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

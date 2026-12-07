@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyAppsLowStorageInfoContainer extends GeneratedMessageLite<MyAppsLowStorageInfoContainer, Builder> implements MyAppsLowStorageInfoContainerOrBuilder {
+public final class MyAppsLowStorageInfoContainer extends GeneratedMessageLite<MyAppsLowStorageInfoContainer, MyAppsLowStorageInfoContainer.Builder> implements MyAppsLowStorageInfoContainerOrBuilder {
     private static final MyAppsLowStorageInfoContainer DEFAULT_INSTANCE;
     private static volatile Parser<MyAppsLowStorageInfoContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class MyAppsLowStorageInfoContainer extends GeneratedMessageLite<My
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MyAppsLowStorageInfoContainer, Builder> implements MyAppsLowStorageInfoContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MyAppsLowStorageInfoContainer, MyAppsLowStorageInfoContainer.Builder> implements MyAppsLowStorageInfoContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

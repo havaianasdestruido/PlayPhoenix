@@ -1,5 +1,6 @@
 package com.google.android.music.tutorial;
 
+import java.io.IOException;
 import android.accounts.Account;
 import android.content.Context;
 import android.os.AsyncTask;
@@ -195,14 +196,20 @@ public class SelectAccountTask {
                         Log.i("SelectAccountTask", "Unable to fetch entitlements in time, showing account picker");
                         return;
                     }
-                } catch (InterruptedException e) {
+                } catch (InterruptedException e){
                     Log.e("SelectAccountTask", "Exception while awaiting latch in getOffers", e);
                 }
                 pickBestAccountFromEntitlements(availableAccounts, entitlementStatusJsonArr);
                 if (this.mEntitlements != null) {
                     setAccountInPrefs();
                     if (shouldGetOffers(this.mEntitlements)) {
-                        this.mResponse = getOffersForAccount(Factory.getMusicCloud(SelectAccountTask.this.mAppContext), this.mAccount, false);
+                        try {
+                            try {
+                        } catch (Exception e2) {
+                        }
+                            this.mResponse = getOffersForAccount(Factory.getMusicCloud(SelectAccountTask.this.mAppContext), this.mAccount, false);
+                        } catch (Exception e2) {
+                        }
                     }
                 }
             } finally {
@@ -303,7 +310,7 @@ public class SelectAccountTask {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public OffersResponseJson getOffersForAccount(MusicCloud cloudClient, Account account, boolean redeemOffers) {
+        public OffersResponseJson getOffersForAccount(MusicCloud cloudClient, Account account, boolean redeemOffers)  throws IOException, InterruptedException {
             if (redeemOffers) {
                 try {
                     if (this.mCoupon != null) {

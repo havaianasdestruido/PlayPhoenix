@@ -1,5 +1,7 @@
 package com.google.android.music.ui.explore;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -26,7 +28,6 @@ import com.google.android.play.cardview.CardViewGroupDelegate;
 import com.google.android.play.cardview.CardViewGroupDelegates;
 import com.google.android.play.layout.ForegroundRelativeLayout;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.List;
 
 /* loaded from: classes2.dex */

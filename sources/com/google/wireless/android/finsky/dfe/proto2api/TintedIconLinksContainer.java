@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TintedIconLinksContainer extends GeneratedMessageLite<TintedIconLinksContainer, Builder> implements TintedIconLinksContainerOrBuilder {
+public final class TintedIconLinksContainer extends GeneratedMessageLite<TintedIconLinksContainer, TintedIconLinksContainer.Builder> implements TintedIconLinksContainerOrBuilder {
     private static final TintedIconLinksContainer DEFAULT_INSTANCE;
     private static volatile Parser<TintedIconLinksContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class TintedIconLinksContainer extends GeneratedMessageLite<TintedI
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<TintedIconLinksContainer, Builder> implements TintedIconLinksContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<TintedIconLinksContainer, TintedIconLinksContainer.Builder> implements TintedIconLinksContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

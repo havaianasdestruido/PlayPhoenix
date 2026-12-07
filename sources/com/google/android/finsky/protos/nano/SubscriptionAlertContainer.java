@@ -7,11 +7,27 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class SubscriptionAlertContainer extends ExtendableMessageNano<SubscriptionAlertContainer> {
-    private int bitField0_;
-    public SubscriptionButton button;
-    private String contentMessageHtml_;
-    public SubscriptionIcon icon;
-    private String titleHtml_;
+    public com.google.android.finsky.protos.nano.SubscriptionButton button;
+
+    public java.lang.String contentMessageHtml_;
+
+    public com.google.android.finsky.protos.nano.SubscriptionIcon icon;
+
+    public java.lang.String titleHtml_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+
+
+
+
+
 
     public SubscriptionAlertContainer() {
         clear();

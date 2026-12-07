@@ -78,7 +78,7 @@ public class PlayLogsService extends LifecycleLoggedService {
                 Log.e("PlayLogsService", "error parsing music client event. bailing... ");
                 return;
             }
-            parseFrom = null;
+            // parseFrom = null;
         }
     }
 }

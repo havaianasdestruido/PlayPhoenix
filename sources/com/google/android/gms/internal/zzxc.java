@@ -17,7 +17,7 @@ public abstract class zzxc extends zzwu<Status> {
 
     @Override // com.google.android.gms.internal.zzyt
     /* renamed from: zzd */
-    public Status zzb(Status status) {
+    public Status zzbS(Status status) {
         return status;
     }
 }

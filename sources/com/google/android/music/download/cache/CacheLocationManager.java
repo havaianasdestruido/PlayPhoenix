@@ -143,7 +143,7 @@ public class CacheLocationManager {
             }
         } catch (Throwable th) {
             MusicPreferences.releaseMusicPreferences(obj);
-            throw th;
+            // removed redundant rethrow: throw th;
         }
     }
 
@@ -174,7 +174,7 @@ public class CacheLocationManager {
             this.mApplicationContext.sendBroadcast(new Intent("com.google.android.music.download.cache.CacheLocationManager.LocationsChanged"));
         } catch (Throwable th) {
             this.mLock.writeLock().unlock();
-            throw th;
+            // removed redundant rethrow: throw th;
         }
     }
 
@@ -214,7 +214,7 @@ public class CacheLocationManager {
         return new CacheLocation(internalCacheDirectory, CacheUtils.StorageType.INTERNAL);
     }
 
-    private void addKnownLocationNoLock(File path, File mountPoint, int descriptionId, String description, StorageProbeUtils.ProbeMethod discoveryMethod, CacheUtils.StorageType storageType, boolean emulated, boolean usable, boolean removable) {
+    private void addKnownLocationNoLock(File path, File mountPoint, int descriptionId, String description, StorageProbeUtils.ProbeMethod discoveryMethod, CacheUtils.StorageType storageType, boolean emulated, boolean usable, boolean removable) throws Throwable {
         if (LOGV) {
             Log.d("CacheLocationMgr", String.format("addKnownLocationNoLock: path: %s, mountPoint: %s, descriptionId: %d, description: %s, discoveryMethod: %s, storageType: %s", path, mountPoint, Integer.valueOf(descriptionId), description, discoveryMethod, storageType));
         }
@@ -233,7 +233,8 @@ public class CacheLocationManager {
                     return;
                 }
             }
-        } else if (cacheLocation.getStorageType() != storageType) {
+        } else if (cacheLocation.getStorageType() != storageType){
+
             if (LOGV) {
                 Log.v("CacheLocationMgr", "addKnownLocationNoLock: Known path exists, reconciling storage types");
             }

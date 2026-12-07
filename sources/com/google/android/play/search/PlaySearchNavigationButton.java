@@ -6,7 +6,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.drawer.PlayDrawerArrowDrawable;
 
 /* loaded from: classes2.dex */

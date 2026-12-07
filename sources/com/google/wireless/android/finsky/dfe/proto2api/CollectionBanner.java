@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class CollectionBanner extends GeneratedMessageLite<CollectionBanner, Builder> implements CollectionBannerOrBuilder {
+public final class CollectionBanner extends GeneratedMessageLite<CollectionBanner, CollectionBanner.Builder> implements CollectionBannerOrBuilder {
     private static final CollectionBanner DEFAULT_INSTANCE;
     private static volatile Parser<CollectionBanner> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class CollectionBanner extends GeneratedMessageLite<CollectionBanne
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<CollectionBanner, Builder> implements CollectionBannerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<CollectionBanner, CollectionBanner.Builder> implements CollectionBannerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

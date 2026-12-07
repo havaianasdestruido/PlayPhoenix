@@ -1,4 +1,5 @@
 package com.google.android.material.slider;
+import com.google.android.music.R;
 
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
@@ -16,6 +17,9 @@ import com.google.android.material.shape.ShapeAppearanceModel;
 /* loaded from: classes.dex */
 public class Slider extends View {
     private ColorStateList activeTrackColor;
+        public Slider(android.content.Context context) {
+            super(context);
+        }
     private final Paint activeTrackPaint;
     private LabelFormatter formatter;
     private final Paint haloPaint;
@@ -67,7 +71,7 @@ public class Slider extends View {
     /* renamed from: com.google.android.material.slider.Slider$1  reason: invalid class name */
     /* loaded from: classes.dex */
     public class AnonymousClass1 implements View.OnFocusChangeListener {
-        final /* synthetic */ Slider this$0;
+        /* synthetic */ Slider this$0 = null;
 
         @Override // android.view.View.OnFocusChangeListener
         public void onFocusChange(View v, boolean hasFocus) {
@@ -285,7 +289,7 @@ public class Slider extends View {
     }
 
     private void drawTrack(Canvas canvas, int width, int top) {
-        int i;
+        int i = 0;
         float f = this.trackSidePadding + (this.thumbPosition * width);
         if (f < i + width) {
             float f2 = top;

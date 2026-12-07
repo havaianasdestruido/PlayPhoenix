@@ -8,9 +8,9 @@ public interface zznh {
 
     /* loaded from: classes.dex */
     public static class zza {
-        public final long predictedDownThroughputBps;
-        public final int predictedLatencyMicros;
-        public final long predictedUpThroughputBps;
+        public long predictedDownThroughputBps = 0L;
+        public int predictedLatencyMicros = 0;
+        public long predictedUpThroughputBps = 0L;
     }
 
     Future<zza> zzB(Context context);

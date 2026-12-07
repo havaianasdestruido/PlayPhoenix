@@ -7,7 +7,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class MoreByCreatorContainer extends ExtendableMessageNano<MoreByCreatorContainer> {
-    public DocV2 creatorInformation;
+    public com.google.android.finsky.protos.nano.DocV2 creatorInformation;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public MoreByCreatorContainer() {
         clear();

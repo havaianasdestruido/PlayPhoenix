@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.support.v4.view.TintableBackgroundView;
 import android.support.v4.widget.TintableImageSourceView;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import android.widget.ImageButton;
 

@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class AppUsageCondition extends GeneratedMessageLite<AppUsageCondition, Builder> implements AppUsageConditionOrBuilder {
+public final class AppUsageCondition extends GeneratedMessageLite<AppUsageCondition, AppUsageCondition.Builder> implements AppUsageConditionOrBuilder {
     private static final AppUsageCondition DEFAULT_INSTANCE;
     private static volatile Parser<AppUsageCondition> PARSER;
     private Common.Docid appDocid_;
@@ -16,7 +16,7 @@ public final class AppUsageCondition extends GeneratedMessageLite<AppUsageCondit
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AppUsageCondition, Builder> implements AppUsageConditionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AppUsageCondition, AppUsageCondition.Builder> implements AppUsageConditionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

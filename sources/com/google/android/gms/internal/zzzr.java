@@ -5,7 +5,7 @@ import android.support.v4.app.FragmentActivity;
 
 /* loaded from: classes.dex */
 public class zzzr {
-    private final Object zzaOt;
+    private Object zzaOt = null;
 
     public boolean zzyE() {
         return this.zzaOt instanceof FragmentActivity;

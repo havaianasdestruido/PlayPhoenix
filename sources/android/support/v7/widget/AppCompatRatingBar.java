@@ -2,7 +2,7 @@ package android.support.v7.widget;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.RatingBar;

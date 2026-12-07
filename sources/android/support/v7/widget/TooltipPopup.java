@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.res.Resources;
 import android.graphics.Rect;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.LayoutInflater;

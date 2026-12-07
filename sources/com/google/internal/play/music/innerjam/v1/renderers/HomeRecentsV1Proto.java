@@ -14,7 +14,7 @@ public final class HomeRecentsV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class HomeRecents extends GeneratedMessageLite<HomeRecents, Builder> implements HomeRecentsOrBuilder {
+    public static final class HomeRecents extends GeneratedMessageLite<HomeRecents, HomeRecents.Builder> implements HomeRecentsOrBuilder {
         private static final HomeRecents DEFAULT_INSTANCE;
         private static volatile Parser<HomeRecents> PARSER;
         private PlayButtonV1Proto.PlayButton playButton_;
@@ -43,7 +43,7 @@ public final class HomeRecentsV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<HomeRecents, Builder> implements HomeRecentsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<HomeRecents, HomeRecents.Builder> implements HomeRecentsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

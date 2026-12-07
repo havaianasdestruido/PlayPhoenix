@@ -57,11 +57,11 @@ final class UnsafeUtil {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <T> T allocateInstance(Class<T> clazz) {
-        try {
+        {
             return (T) UNSAFE.allocateInstance(clazz);
-        } catch (InstantiationException e) {
-            throw new IllegalStateException(e);
         }
+            // throw new IllegalStateException(e);
+        // }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

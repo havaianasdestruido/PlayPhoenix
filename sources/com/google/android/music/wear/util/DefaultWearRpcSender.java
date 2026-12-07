@@ -49,7 +49,7 @@ public final class DefaultWearRpcSender implements WearRpcSender {
                 throw new IOException("GoogleApiClient connect failed");
             }
             final LinkedBlockingQueue linkedBlockingQueue = new LinkedBlockingQueue();
-            Wearable.MessageApi.addListener(build, new MessageApi.MessageListener(this) { // from class: com.google.android.music.wear.util.DefaultWearRpcSender.1
+            Wearable.MessageApi.addListener(build, new MessageApi.MessageListener() { // from class: com.google.android.music.wear.util.DefaultWearRpcSender.1
                 @Override // com.google.android.gms.wearable.MessageApi.MessageListener
                 public void onMessageReceived(MessageEvent messageEvent) {
                     if (format2.equals(messageEvent.getPath())) {

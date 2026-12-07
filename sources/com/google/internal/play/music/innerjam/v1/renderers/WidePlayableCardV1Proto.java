@@ -25,7 +25,7 @@ public final class WidePlayableCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class WidePlayableCardList extends GeneratedMessageLite<WidePlayableCardList, Builder> implements WidePlayableCardListOrBuilder {
+    public static final class WidePlayableCardList extends GeneratedMessageLite<WidePlayableCardList, WidePlayableCardList.Builder> implements WidePlayableCardListOrBuilder {
         private static final WidePlayableCardList DEFAULT_INSTANCE;
         private static volatile Parser<WidePlayableCardList> PARSER;
         private Internal.ProtobufList<WidePlayableCardDescriptor> cards_ = emptyProtobufList();
@@ -38,7 +38,7 @@ public final class WidePlayableCardV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<WidePlayableCardList, Builder> implements WidePlayableCardListOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<WidePlayableCardList, WidePlayableCardList.Builder> implements WidePlayableCardListOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -131,7 +131,7 @@ public final class WidePlayableCardV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class WidePlayableCardDescriptor extends GeneratedMessageLite<WidePlayableCardDescriptor, Builder> implements WidePlayableCardDescriptorOrBuilder {
+    public static final class WidePlayableCardDescriptor extends GeneratedMessageLite<WidePlayableCardDescriptor, WidePlayableCardDescriptor.Builder> implements WidePlayableCardDescriptorOrBuilder {
         private static final WidePlayableCardDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<WidePlayableCardDescriptor> PARSER;
         private AdInfoV1Proto.AdInfo adInfo_;
@@ -263,7 +263,7 @@ public final class WidePlayableCardV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<WidePlayableCardDescriptor, Builder> implements WidePlayableCardDescriptorOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<WidePlayableCardDescriptor, WidePlayableCardDescriptor.Builder> implements WidePlayableCardDescriptorOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

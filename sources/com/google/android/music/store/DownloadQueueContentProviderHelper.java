@@ -203,14 +203,13 @@ public class DownloadQueueContentProviderHelper {
         } else {
             try {
                 count = rawQuery.getCount();
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th_c3) {
                 matrixCursor = null;
                 matrixCursor2 = null;
                 IOUtils.safeClose(rawQuery);
                 IOUtils.safeClose(matrixCursor);
                 IOUtils.safeClose(matrixCursor2);
-                throw th;
+                throw th_c3;
             }
         }
         long[] jArr = new long[count];
@@ -241,21 +240,20 @@ public class DownloadQueueContentProviderHelper {
                             }
                         }
                         matrixCursor2.addRow(arrayList);
-                    } catch (Throwable th3) {
-                        th = th3;
+                    } catch (Throwable th_c2) {
                         IOUtils.safeClose(rawQuery);
                         IOUtils.safeClose(matrixCursor);
                         IOUtils.safeClose(matrixCursor2);
-                        throw th;
+                        throw th_c2;
                     }
                 }
             }
             IOUtils.safeClose(rawQuery);
             IOUtils.safeClose(matrixCursor);
             return matrixCursor2;
-        } catch (Throwable th4) {
-            th = th4;
+        } catch (Throwable th_c) {
             matrixCursor2 = null;
         }
+        return null;
     }
 }

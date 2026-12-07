@@ -14,6 +14,10 @@ public abstract class MusicBackup {
 
     /* loaded from: classes.dex */
     public static final class MusicBackupData extends ExtendableMessageNano<MusicBackupData> {
+        public int cachedSize;
+
+
+
         public PreferenceEntry[] preferences = PreferenceEntry.emptyArray();
 
         public MusicBackupData() {
@@ -102,8 +106,21 @@ public abstract class MusicBackup {
 
     /* loaded from: classes.dex */
     public static final class PreferenceEntry extends ExtendableMessageNano<PreferenceEntry> {
-        private static volatile PreferenceEntry[] _emptyArray;
-        private int oneof_value_;
+        private static volatile com.google.android.music.backup.nano.MusicBackup.PreferenceEntry[] _emptyArray;
+
+
+
+
+        public int cachedSize;
+
+
+
+
+        public int oneof_value_;
+
+
+
+
         private int bitField0_ = 0;
         private String key_ = "";
         private int intValue_ = 0;

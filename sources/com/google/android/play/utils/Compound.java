@@ -39,6 +39,7 @@ public final class Compound {
     }
 
     public static int getCompound(TypedArray typedArray, String attrName, int index, boolean isSize) {
+        boolean r2 = false;
         TypedValue typedValue = sTypedValue;
         if (!typedArray.getValue(index, typedValue)) {
             String positionDescription = typedArray.getPositionDescription();
@@ -59,9 +60,9 @@ public final class Compound {
                 sb2.append(attrName);
                 throw new IllegalArgumentException(sb2.toString());
             }
-            r2 = f != 0.0f ? Float.floatToIntBits(typedValue.getFloat()) : 0;
+            r2 = (f != 0.0f ? Float.floatToIntBits(typedValue.getFloat()) : 0) != 0;
             if (isCompoundFloat(r2)) {
-                return r2;
+                return (r2) ? 1 : 0;
             }
             String positionDescription3 = typedArray.getPositionDescription();
             StringBuilder sb3 = new StringBuilder(String.valueOf(positionDescription3).length() + 32 + String.valueOf(attrName).length());
@@ -72,7 +73,7 @@ public final class Compound {
         } else if (i == 5) {
             float dimension = typedValue.getDimension(typedArray.getResources().getDisplayMetrics());
             if (!isSize || dimension >= 1.0f) {
-                r2 = Math.round(dimension);
+                r2 = (Math.round(dimension)) != 0;
             } else if (dimension < 0.0f) {
                 String positionDescription4 = typedArray.getPositionDescription();
                 StringBuilder sb4 = new StringBuilder(String.valueOf(positionDescription4).length() + 55 + String.valueOf(attrName).length());
@@ -81,7 +82,7 @@ public final class Compound {
                 sb4.append(attrName);
                 throw new IllegalArgumentException(sb4.toString());
             } else if (dimension != 0.0f) {
-                r2 = 1;
+                r2 = (1) != 0;
             }
             if (r2 < -16777216 || r2 > 16777215) {
                 String positionDescription5 = typedArray.getPositionDescription();
@@ -91,7 +92,7 @@ public final class Compound {
                 sb5.append(attrName);
                 throw new IllegalArgumentException(sb5.toString());
             }
-            return r2;
+            return (r2) ? 1 : 0;
         } else if (i == 16 || i == 17) {
             int i2 = typedValue.data;
             int i3 = i2 & (-16777216);

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayPassSpecialClusterCardMetadata extends GeneratedMessageLite<PlayPassSpecialClusterCardMetadata, Builder> implements PlayPassSpecialClusterCardMetadataOrBuilder {
+public final class PlayPassSpecialClusterCardMetadata extends GeneratedMessageLite<PlayPassSpecialClusterCardMetadata, PlayPassSpecialClusterCardMetadata.Builder> implements PlayPassSpecialClusterCardMetadataOrBuilder {
     private static final PlayPassSpecialClusterCardMetadata DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassSpecialClusterCardMetadata> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class PlayPassSpecialClusterCardMetadata extends GeneratedMessageLi
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassSpecialClusterCardMetadata, Builder> implements PlayPassSpecialClusterCardMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassSpecialClusterCardMetadata, PlayPassSpecialClusterCardMetadata.Builder> implements PlayPassSpecialClusterCardMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

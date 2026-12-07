@@ -47,7 +47,7 @@ public class zzny {
                 }
             }
         }
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Map.Entry entry : (java.util.Set<java.util.Map.Entry>) hashMap.entrySet()) {
             String str3 = (String) entry.getKey();
             try {
                 zzog zzaM = zznnVar.zzaM(str3);

@@ -15,7 +15,7 @@ import android.text.Layout;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.utils.PlayUtils;
 import java.util.Locale;
 

@@ -86,7 +86,7 @@ public class VideoFragment extends Fragment implements VideoAdEventObserver {
         }
         final Handler handler = new Handler(Looper.myLooper());
         ImaSdkFactory imaSdkFactory = ImaSdkFactory.getInstance();
-        VideoPlayerController videoPlayerController = new VideoPlayerController(getActivity(), this.mMusicPreferences, adsVideoPlayerImpl, this.mVideoPlayerContainer, this, UIStateManager.getInstance(getActivity()).getPrefs().isTabletMusicExperience(), this.mContainerStartContext, Factory.getMusicEventLogger(getActivity()), imaSdkFactory, imaSdkFactory.createAdsLoader(getActivity()), new AudioFocusManager((AudioManager) getContext().getSystemService("audio")), new VideoPlayerController.CancelableTaskRunner(this) { // from class: com.google.android.music.ui.ads.VideoFragment.1
+        VideoPlayerController videoPlayerController = new VideoPlayerController(getActivity(), this.mMusicPreferences, adsVideoPlayerImpl, this.mVideoPlayerContainer, this, UIStateManager.getInstance(getActivity()).getPrefs().isTabletMusicExperience(), this.mContainerStartContext, Factory.getMusicEventLogger(getActivity()), imaSdkFactory, imaSdkFactory.createAdsLoader(getActivity()), new AudioFocusManager((AudioManager) getContext().getSystemService("audio")), new VideoPlayerController.CancelableTaskRunner() { // from class: com.google.android.music.ui.ads.VideoFragment.1
             @Override // com.google.android.music.ui.ads.VideoPlayerController.CancelableTaskRunner
             public void postToCurrentLoopDelayed(Runnable callback, long ms) {
                 handler.postDelayed(callback, ms);

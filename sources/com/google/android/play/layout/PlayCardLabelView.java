@@ -15,7 +15,7 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewDebug;
 import android.view.accessibility.AccessibilityEvent;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.utils.PlayUtils;
 import com.google.common.base.Joiner;
 

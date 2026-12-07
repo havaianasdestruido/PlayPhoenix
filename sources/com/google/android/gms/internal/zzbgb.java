@@ -34,7 +34,7 @@ public final class zzbgb {
 
     /* loaded from: classes.dex */
     public static class zza implements Api.ApiOptions.HasOptions {
-        private final Bundle zzcqx;
+        private Bundle zzcqx = null;
 
         public Bundle zzVX() {
             return this.zzcqx;

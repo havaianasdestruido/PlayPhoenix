@@ -310,20 +310,20 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
     @Override // androidx.work.impl.model.WorkSpecDao
     public WorkSpec getWorkSpec(String str) {
         RoomSQLiteQuery roomSQLiteQuery;
-        int columnIndexOrThrow;
-        int columnIndexOrThrow2;
-        int columnIndexOrThrow3;
-        int columnIndexOrThrow4;
-        int columnIndexOrThrow5;
-        int columnIndexOrThrow6;
-        int columnIndexOrThrow7;
-        int columnIndexOrThrow8;
-        int columnIndexOrThrow9;
-        int columnIndexOrThrow10;
-        int columnIndexOrThrow11;
-        int columnIndexOrThrow12;
-        int columnIndexOrThrow13;
-        int columnIndexOrThrow14;
+        int columnIndexOrThrow = 0;
+        int columnIndexOrThrow2 = 0;
+        int columnIndexOrThrow3 = 0;
+        int columnIndexOrThrow4 = 0;
+        int columnIndexOrThrow5 = 0;
+        int columnIndexOrThrow6 = 0;
+        int columnIndexOrThrow7 = 0;
+        int columnIndexOrThrow8 = 0;
+        int columnIndexOrThrow9 = 0;
+        int columnIndexOrThrow10 = 0;
+        int columnIndexOrThrow11 = 0;
+        int columnIndexOrThrow12 = 0;
+        int columnIndexOrThrow13 = 0;
+        int columnIndexOrThrow14 = 0;
         WorkSpec workSpec;
         RoomSQLiteQuery acquire = RoomSQLiteQuery.acquire("SELECT * FROM workspec WHERE id=?", 1);
         if (str == null) {
@@ -399,10 +399,9 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
             roomSQLiteQuery.release();
             return workSpec;
         } catch (Throwable th2) {
-            th = th2;
             query.close();
             roomSQLiteQuery.release();
-            throw th;
+            throw th2;
         }
     }
 
@@ -543,20 +542,20 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
     @Override // androidx.work.impl.model.WorkSpecDao
     public List<WorkSpec> getEligibleWorkForScheduling(int i) {
         RoomSQLiteQuery roomSQLiteQuery;
-        int columnIndexOrThrow;
-        int columnIndexOrThrow2;
-        int columnIndexOrThrow3;
-        int columnIndexOrThrow4;
-        int columnIndexOrThrow5;
-        int columnIndexOrThrow6;
-        int columnIndexOrThrow7;
-        int columnIndexOrThrow8;
-        int columnIndexOrThrow9;
-        int columnIndexOrThrow10;
-        int columnIndexOrThrow11;
-        int columnIndexOrThrow12;
-        int columnIndexOrThrow13;
-        int columnIndexOrThrow14;
+        int columnIndexOrThrow = 0;
+        int columnIndexOrThrow2 = 0;
+        int columnIndexOrThrow3 = 0;
+        int columnIndexOrThrow4 = 0;
+        int columnIndexOrThrow5 = 0;
+        int columnIndexOrThrow6 = 0;
+        int columnIndexOrThrow7 = 0;
+        int columnIndexOrThrow8 = 0;
+        int columnIndexOrThrow9 = 0;
+        int columnIndexOrThrow10 = 0;
+        int columnIndexOrThrow11 = 0;
+        int columnIndexOrThrow12 = 0;
+        int columnIndexOrThrow13 = 0;
+        int columnIndexOrThrow14 = 0;
         RoomSQLiteQuery acquire = RoomSQLiteQuery.acquire("SELECT * FROM workspec WHERE state=0 AND schedule_requested_at=-1 ORDER BY period_start_time LIMIT (SELECT MAX(?-COUNT(*), 0) FROM workspec WHERE schedule_requested_at<>-1 AND state NOT IN (2, 3, 5))", 1);
         acquire.bindLong(1, i);
         this.__db.assertNotSuspendingTransaction();
@@ -670,30 +669,29 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
             roomSQLiteQuery.release();
             return arrayList;
         } catch (Throwable th2) {
-            th = th2;
             query.close();
             roomSQLiteQuery.release();
-            throw th;
+            throw th2;
         }
     }
 
     @Override // androidx.work.impl.model.WorkSpecDao
     public List<WorkSpec> getScheduledWork() {
         RoomSQLiteQuery roomSQLiteQuery;
-        int columnIndexOrThrow;
-        int columnIndexOrThrow2;
-        int columnIndexOrThrow3;
-        int columnIndexOrThrow4;
-        int columnIndexOrThrow5;
-        int columnIndexOrThrow6;
-        int columnIndexOrThrow7;
-        int columnIndexOrThrow8;
-        int columnIndexOrThrow9;
-        int columnIndexOrThrow10;
-        int columnIndexOrThrow11;
-        int columnIndexOrThrow12;
-        int columnIndexOrThrow13;
-        int columnIndexOrThrow14;
+        int columnIndexOrThrow = 0;
+        int columnIndexOrThrow2 = 0;
+        int columnIndexOrThrow3 = 0;
+        int columnIndexOrThrow4 = 0;
+        int columnIndexOrThrow5 = 0;
+        int columnIndexOrThrow6 = 0;
+        int columnIndexOrThrow7 = 0;
+        int columnIndexOrThrow8 = 0;
+        int columnIndexOrThrow9 = 0;
+        int columnIndexOrThrow10 = 0;
+        int columnIndexOrThrow11 = 0;
+        int columnIndexOrThrow12 = 0;
+        int columnIndexOrThrow13 = 0;
+        int columnIndexOrThrow14 = 0;
         RoomSQLiteQuery acquire = RoomSQLiteQuery.acquire("SELECT * FROM workspec WHERE state=0 AND schedule_requested_at<>-1", 0);
         this.__db.assertNotSuspendingTransaction();
         Cursor query = DBUtil.query(this.__db, acquire, false);
@@ -806,30 +804,29 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
             roomSQLiteQuery.release();
             return arrayList;
         } catch (Throwable th2) {
-            th = th2;
             query.close();
             roomSQLiteQuery.release();
-            throw th;
+            throw th2;
         }
     }
 
     @Override // androidx.work.impl.model.WorkSpecDao
     public List<WorkSpec> getRunningWork() {
         RoomSQLiteQuery roomSQLiteQuery;
-        int columnIndexOrThrow;
-        int columnIndexOrThrow2;
-        int columnIndexOrThrow3;
-        int columnIndexOrThrow4;
-        int columnIndexOrThrow5;
-        int columnIndexOrThrow6;
-        int columnIndexOrThrow7;
-        int columnIndexOrThrow8;
-        int columnIndexOrThrow9;
-        int columnIndexOrThrow10;
-        int columnIndexOrThrow11;
-        int columnIndexOrThrow12;
-        int columnIndexOrThrow13;
-        int columnIndexOrThrow14;
+        int columnIndexOrThrow = 0;
+        int columnIndexOrThrow2 = 0;
+        int columnIndexOrThrow3 = 0;
+        int columnIndexOrThrow4 = 0;
+        int columnIndexOrThrow5 = 0;
+        int columnIndexOrThrow6 = 0;
+        int columnIndexOrThrow7 = 0;
+        int columnIndexOrThrow8 = 0;
+        int columnIndexOrThrow9 = 0;
+        int columnIndexOrThrow10 = 0;
+        int columnIndexOrThrow11 = 0;
+        int columnIndexOrThrow12 = 0;
+        int columnIndexOrThrow13 = 0;
+        int columnIndexOrThrow14 = 0;
         RoomSQLiteQuery acquire = RoomSQLiteQuery.acquire("SELECT * FROM workspec WHERE state=1", 0);
         this.__db.assertNotSuspendingTransaction();
         Cursor query = DBUtil.query(this.__db, acquire, false);
@@ -942,10 +939,9 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
             roomSQLiteQuery.release();
             return arrayList;
         } catch (Throwable th2) {
-            th = th2;
             query.close();
             roomSQLiteQuery.release();
-            throw th;
+            throw th2;
         }
     }
 

@@ -9,10 +9,23 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class WarmWelcome extends ExtendableMessageNano<WarmWelcome> {
-    public CallToAction[] action;
-    private int bitField0_;
-    public CallToAction closeAction;
-    private boolean useLightBackground_;
+    public com.google.android.finsky.protos.nano.CallToAction[] action;
+
+    public com.google.android.finsky.protos.nano.CallToAction closeAction;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+    public boolean useLightBackground_;
+
+
+
 
     public WarmWelcome() {
         clear();

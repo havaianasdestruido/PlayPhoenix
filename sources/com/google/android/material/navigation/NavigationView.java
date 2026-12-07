@@ -25,11 +25,11 @@ public class NavigationView extends ScrimInsetsFrameLayout {
     private static final int[] CHECKED_STATE_SET = {16842912};
     private static final int[] DISABLED_STATE_SET = {-16842910};
     OnNavigationItemSelectedListener listener;
-    private final int maxWidth;
-    private final NavigationMenu menu;
+    private int maxWidth = 0;
+    private NavigationMenu menu = null;
     private MenuInflater menuInflater;
     private ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener;
-    private final NavigationMenuPresenter presenter;
+    private NavigationMenuPresenter presenter = null;
 
     /* loaded from: classes.dex */
     public interface OnNavigationItemSelectedListener {

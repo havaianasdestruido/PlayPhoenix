@@ -92,8 +92,8 @@ public class zzbrm implements UdcApi {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzfc */
-        public UdcApi.UdcConsentStatusResult zzb(final Status status) {
-            return new UdcApi.UdcConsentStatusResult(this) { // from class: com.google.android.gms.internal.zzbrm.zzb.1
+        public UdcApi.UdcConsentStatusResult zzbS(final Status status) {
+            return new UdcApi.UdcConsentStatusResult() { // from class: com.google.android.gms.internal.zzbrm.zzb.1
                 @Override // com.google.android.gms.common.api.Result
                 public Status getStatus() {
                     return status;
@@ -115,7 +115,7 @@ public class zzbrm implements UdcApi {
 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
+        public void setResult(R obj) {
             super.zzb((zze<R>) ((Result) obj));
         }
 
@@ -130,7 +130,7 @@ public class zzbrm implements UdcApi {
 
     @Override // com.google.android.gms.udc.UdcApi
     public PendingResult<UdcApi.UdcConsentStatusResult> checkConsent(GoogleApiClient googleApiClient, final CheckConsentRequest checkConsentRequest) {
-        return googleApiClient.zza((GoogleApiClient) new zzb(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.1
+        return googleApiClient.zza(new zzb(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.1
             @Override // com.google.android.gms.internal.zzbrm.zze
             protected void zza(Context context, zzbrl zzbrlVar) throws RemoteException {
                 zzcfu zzcfuVar = new zzcfu();
@@ -146,7 +146,7 @@ public class zzbrm implements UdcApi {
 
     @Override // com.google.android.gms.udc.UdcApi
     public PendingResult<UdcApi.UdcCacheResult> getCachedSettings(GoogleApiClient googleApiClient, final UdcCacheRequest udcCacheRequest) {
-        return googleApiClient.zza((GoogleApiClient) new zze<UdcApi.UdcCacheResult>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
+        return googleApiClient.zza(new zze<UdcApi.UdcCacheResult>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
             @Override // com.google.android.gms.internal.zzbrm.zze
             protected void zza(Context context, zzbrl zzbrlVar) throws RemoteException {
                 zzbrlVar.zza(new zza() { // from class: com.google.android.gms.internal.zzbrm.5.1
@@ -160,7 +160,7 @@ public class zzbrm implements UdcApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfb */
-            public UdcApi.UdcCacheResult zzb(Status status) {
+            public UdcApi.UdcCacheResult zzbS(Status status) {
                 return new zzbrn(status, null);
             }
         });

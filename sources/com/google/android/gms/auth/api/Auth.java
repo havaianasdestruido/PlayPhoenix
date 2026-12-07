@@ -64,8 +64,8 @@ public final class Auth {
 
     /* loaded from: classes.dex */
     public static final class AuthCredentialsOptions implements Api.ApiOptions.Optional {
-        private final String zzalo;
-        private final PasswordSpecification zzalp;
+        private String zzalo = null;
+        private PasswordSpecification zzalp = null;
 
         public Bundle zzql() {
             Bundle bundle = new Bundle();

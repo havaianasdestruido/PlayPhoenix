@@ -19,7 +19,7 @@ public final class FirebaseAppIndexing {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Property extends GeneratedMessageLite<Property, Builder> implements PropertyOrBuilder {
+    public static final class Property extends GeneratedMessageLite<Property, Property.Builder> implements PropertyOrBuilder {
         private static final Property DEFAULT_INSTANCE;
         private static volatile Parser<Property> PARSER;
         private int bitField0_;
@@ -38,7 +38,7 @@ public final class FirebaseAppIndexing {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Property, Builder> implements PropertyOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Property, Property.Builder> implements PropertyOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -127,7 +127,7 @@ public final class FirebaseAppIndexing {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Thing extends GeneratedMessageLite<Thing, Builder> implements ThingOrBuilder {
+    public static final class Thing extends GeneratedMessageLite<Thing, Thing.Builder> implements ThingOrBuilder {
         private static final Thing DEFAULT_INSTANCE;
         private static volatile Parser<Thing> PARSER;
         private int bitField0_;
@@ -145,7 +145,7 @@ public final class FirebaseAppIndexing {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Thing, Builder> implements ThingOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Thing, Thing.Builder> implements ThingOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

@@ -1,4 +1,5 @@
 package com.google.android.material.badge;
+import com.google.android.music.R;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -391,7 +392,7 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
     }
 
     private void updateMaxBadgeNumber() {
-        double d;
+        double d = 0.0d;
         Double.isNaN(getMaxCharacterCount());
         this.maxBadgeNumber = ((int) Math.pow(10.0d, d - 1.0d)) - 1;
     }

@@ -14,7 +14,7 @@ public final class ActionableTextV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ActionableText extends GeneratedMessageLite<ActionableText, Builder> implements ActionableTextOrBuilder {
+    public static final class ActionableText extends GeneratedMessageLite<ActionableText, ActionableText.Builder> implements ActionableTextOrBuilder {
         private static final ActionableText DEFAULT_INSTANCE;
         private static volatile Parser<ActionableText> PARSER;
         private ActionListV1Proto.Action action_;
@@ -38,7 +38,7 @@ public final class ActionableTextV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ActionableText, Builder> implements ActionableTextOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ActionableText, ActionableText.Builder> implements ActionableTextOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

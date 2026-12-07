@@ -665,12 +665,11 @@ public final class ExtractorSampleSource implements SampleSource, SampleSource.S
                     }
                     Util.closeQuietly(this.dataSource);
                 } catch (Throwable th2) {
-                    th = th2;
                     if (i != 1 && defaultExtractorInput != null) {
                         this.positionHolder.position = defaultExtractorInput.getPosition();
                     }
                     Util.closeQuietly(this.dataSource);
-                    throw th;
+                    throw th2;
                 }
             }
         }
@@ -701,20 +700,20 @@ public final class ExtractorSampleSource implements SampleSource, SampleSource.S
                     break;
                 }
                 Extractor extractor2 = extractorArr[i];
-                try {
-                } catch (EOFException e) {
-                } catch (Throwable th) {
-                    input.resetPeekPosition();
-                    throw th;
+                {
                 }
+                // } catch (Throwable th) {
+                    // input.resetPeekPosition();
+                    // throw th;
+                // }
                 if (extractor2.sniff(input)) {
                     this.extractor = extractor2;
                     input.resetPeekPosition();
                     break;
                 }
                 continue;
-                input.resetPeekPosition();
-                i++;
+                // input.resetPeekPosition();
+                // i++;
             }
             Extractor extractor3 = this.extractor;
             if (extractor3 == null) {

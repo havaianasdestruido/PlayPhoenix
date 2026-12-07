@@ -81,7 +81,7 @@ public final class Buffer implements Cloneable, ByteChannel, BufferedSink, Buffe
     }
 
     public final Buffer copyTo(OutputStream outputStream, long j, long j2) throws IOException {
-        int i;
+        int i = 0;
         if (outputStream == null) {
             throw new IllegalArgumentException("out == null");
         }
@@ -565,7 +565,7 @@ public final class Buffer implements Cloneable, ByteChannel, BufferedSink, Buffe
 
     @Override // okio.BufferedSource
     public void skip(long j) throws EOFException {
-        Segment segment;
+        Segment segment = null;
         while (j > 0) {
             if (this.head == null) {
                 throw new EOFException();

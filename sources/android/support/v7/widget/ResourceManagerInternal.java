@@ -15,7 +15,7 @@ import android.support.v4.util.LongSparseArray;
 import android.support.v4.util.LruCache;
 import android.support.v4.util.SparseArrayCompat;
 import android.support.v7.graphics.drawable.AnimatedStateListDrawableCompat;
-import android.support.v7.resources.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.util.TypedValue;

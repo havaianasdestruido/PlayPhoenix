@@ -120,7 +120,7 @@ public class PlayDfeApiContext {
     }
 
     private static void checkUrlIsSecure(String url) {
-        URL url2;
+        URL url2 = null;
         try {
             url2 = new URL(url);
         } catch (MalformedURLException e) {

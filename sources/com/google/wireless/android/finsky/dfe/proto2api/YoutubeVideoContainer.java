@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class YoutubeVideoContainer extends GeneratedMessageLite<YoutubeVideoContainer, Builder> implements YoutubeVideoContainerOrBuilder {
+public final class YoutubeVideoContainer extends GeneratedMessageLite<YoutubeVideoContainer, YoutubeVideoContainer.Builder> implements YoutubeVideoContainerOrBuilder {
     private static final YoutubeVideoContainer DEFAULT_INSTANCE;
     private static volatile Parser<YoutubeVideoContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class YoutubeVideoContainer extends GeneratedMessageLite<YoutubeVid
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<YoutubeVideoContainer, Builder> implements YoutubeVideoContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<YoutubeVideoContainer, YoutubeVideoContainer.Builder> implements YoutubeVideoContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

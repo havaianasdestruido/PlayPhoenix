@@ -8,7 +8,7 @@ import java.util.Set;
 public final class o extends l {
 
     /* renamed from: a  reason: collision with root package name */
-    private final com.google.ads.interactivemedia.v3.a.b.g<String, l> f105a = new com.google.ads.interactivemedia.v3.a.b.g<>();
+    private final com.google.ads.interactivemedia.v3.a.b2.g<String, l> f105a = new com.google.ads.interactivemedia.v3.a.b2.g<>();
 
     public void a(String str, l lVar) {
         if (lVar == null) {

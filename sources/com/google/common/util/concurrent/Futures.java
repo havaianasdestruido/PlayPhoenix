@@ -56,14 +56,14 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
 
         @Override // java.lang.Runnable
         public void run() {
+            RuntimeException e = null;
             try {
                 this.callback.onSuccess(Futures.getDone(this.future));
-            } catch (Error e) {
-                e = e;
-                this.callback.onFailure(e);
+            } catch (Error e_caught) {
+                e_caught = e_caught;
+                this.callback.onFailure(e_caught);
             } catch (RuntimeException e2) {
-                e = e2;
-                this.callback.onFailure(e);
+                this.callback.onFailure(e2);
             } catch (ExecutionException e3) {
                 this.callback.onFailure(e3.getCause());
             }

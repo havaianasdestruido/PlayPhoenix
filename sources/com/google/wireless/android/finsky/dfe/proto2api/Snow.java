@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class Snow extends GeneratedMessageLite<Snow, Builder> implements SnowOrBuilder {
+public final class Snow extends GeneratedMessageLite<Snow, Snow.Builder> implements SnowOrBuilder {
     private static final Snow DEFAULT_INSTANCE;
     private static volatile Parser<Snow> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class Snow extends GeneratedMessageLite<Snow, Builder> implements S
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<Snow, Builder> implements SnowOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<Snow, Snow.Builder> implements SnowOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

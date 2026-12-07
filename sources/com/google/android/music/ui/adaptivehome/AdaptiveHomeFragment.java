@@ -1,5 +1,7 @@
 package com.google.android.music.ui.adaptivehome;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.app.Activity;
 import android.content.SharedPreferences;
@@ -62,7 +64,6 @@ import com.google.android.music.utils.async.HandlerExecutor;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;

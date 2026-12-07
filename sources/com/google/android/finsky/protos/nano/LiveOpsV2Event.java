@@ -7,10 +7,25 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class LiveOpsV2Event extends ExtendableMessageNano<LiveOpsV2Event> {
-    private LiveOpsImageCard imageCard;
-    private LiveOpsNoMediaCard noMediaCard;
+    public com.google.android.finsky.protos.nano.LiveOpsImageCard imageCard;
+
+    public com.google.android.finsky.protos.nano.LiveOpsNoMediaCard noMediaCard;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.android.finsky.protos.nano.LiveOpsVideoCard videoCard;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
     private int oneof_card_ = -1;
-    private LiveOpsVideoCard videoCard;
 
     public LiveOpsV2Event() {
         clear();

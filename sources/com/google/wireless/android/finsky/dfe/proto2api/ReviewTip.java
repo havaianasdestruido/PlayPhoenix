@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ReviewTip extends GeneratedMessageLite<ReviewTip, Builder> implements ReviewTipOrBuilder {
+public final class ReviewTip extends GeneratedMessageLite<ReviewTip, ReviewTip.Builder> implements ReviewTipOrBuilder {
     private static final ReviewTip DEFAULT_INSTANCE;
     private static volatile Parser<ReviewTip> PARSER;
 
@@ -12,7 +12,7 @@ public final class ReviewTip extends GeneratedMessageLite<ReviewTip, Builder> im
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ReviewTip, Builder> implements ReviewTipOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ReviewTip, ReviewTip.Builder> implements ReviewTipOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -11,7 +11,7 @@ public final class b {
     public static final double[] d = new double[0];
     public static final boolean[] e = new boolean[0];
     public static final String[] f = new String[0];
-    public static final byte[][] g = new byte[0];
+    public static final byte[][] g = new byte[0][];
     public static final byte[] h = new byte[0];
 
     /* JADX INFO: Access modifiers changed from: package-private */

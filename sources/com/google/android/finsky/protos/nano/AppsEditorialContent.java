@@ -1,4 +1,5 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
@@ -6,19 +7,40 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class AppsEditorialContent extends ExtendableMessageNano<AppsEditorialContent> {
-    private int bitField0_;
-    public Link editorialLink;
-    private String editorialParagraph_;
-    public Common.Image editorsChoiceBackgroundImage;
-    public Common.Image editorsChoiceBadgeImage;
-    public String[] keyPoint;
-    private String subtitle_;
-    private String title_;
+    public com.google.android.finsky.protos.nano.Link editorialLink;
+
+    public java.lang.String editorialParagraph_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image editorsChoiceBackgroundImage;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image editorsChoiceBadgeImage;
+
+    public java.lang.String[] keyPoint;
+
+    public java.lang.String subtitle_;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
 
     public AppsEditorialContent() {
         clear();
@@ -226,7 +248,7 @@ public final class AppsEditorialContent extends ExtendableMessageNano<AppsEditor
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.editorsChoiceBadgeImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.editorsChoiceBadgeImage = image;
             } else if (readTag != 58) {
@@ -237,7 +259,7 @@ public final class AppsEditorialContent extends ExtendableMessageNano<AppsEditor
                 Common.Image image3 = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image4 = this.editorsChoiceBackgroundImage;
                 if (image4 != null) {
-                    image3 = image4.toBuilder().mergeFrom((Common.Image.Builder) image3).build();
+                    image3 = image4;
                 }
                 this.editorsChoiceBackgroundImage = image3;
             }

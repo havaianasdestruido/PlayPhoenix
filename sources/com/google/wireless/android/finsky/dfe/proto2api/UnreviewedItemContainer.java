@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class UnreviewedItemContainer extends GeneratedMessageLite<UnreviewedItemContainer, Builder> implements UnreviewedItemContainerOrBuilder {
+public final class UnreviewedItemContainer extends GeneratedMessageLite<UnreviewedItemContainer, UnreviewedItemContainer.Builder> implements UnreviewedItemContainerOrBuilder {
     private static final UnreviewedItemContainer DEFAULT_INSTANCE;
     private static volatile Parser<UnreviewedItemContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class UnreviewedItemContainer extends GeneratedMessageLite<Unreview
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<UnreviewedItemContainer, Builder> implements UnreviewedItemContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<UnreviewedItemContainer, UnreviewedItemContainer.Builder> implements UnreviewedItemContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -71,6 +71,7 @@ public class ContentDiskCache {
     }
 
     private synchronized void putProtoLite(final String key, final MessageLite lite, final long expirationMillis, boolean allowStale) {
+        IOException e = null;
         String str;
         String str2;
         Preconditions.checkNotNull(key);
@@ -84,18 +85,17 @@ public class ContentDiskCache {
                 FileOutputStream fileOutputStream2 = new FileOutputStream(file);
                 try {
                     lite.writeDelimitedTo(fileOutputStream2);
-                } catch (IOException e) {
-                    e = e;
+                } catch (IOException e_caught) {
+                    e_caught = e_caught;
                     fileOutputStream = fileOutputStream2;
-                    Log.wtf("ContentDiskCache", "error writing to file", e);
+                    Log.wtf("ContentDiskCache", "error writing to file", e_caught);
                     if (fileOutputStream != null) {
                         try {
                             fileOutputStream.close();
-                        } catch (IOException e2) {
-                            e = e2;
+                        } catch (IOException e_caught_c) {
                             str = "ContentDiskCache";
                             str2 = "error closing output file";
-                            Log.wtf(str, str2, e);
+                            Log.wtf(str, str2, e_caught_c);
                         }
                     }
                 } catch (Throwable th) {
@@ -113,20 +113,18 @@ public class ContentDiskCache {
                 try {
                     fileOutputStream2.close();
                 } catch (IOException e4) {
-                    e = e4;
                     str = "ContentDiskCache";
                     str2 = "error closing output file";
                     Log.wtf(str, str2, e);
                 }
             } catch (IOException e5) {
-                e = e5;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 
     public synchronized <T extends MessageLite> Entry<T> getProtoLiteCacheEntry(String key, T defaultInstance) {
+        IOException e = null;
         FileInputStream fileInputStream;
         Preconditions.checkNotNull(key);
         File cacheFileForKey = getCacheFileForKey(key);
@@ -135,7 +133,7 @@ public class ContentDiskCache {
             if (cacheFileForKey != null) {
                 try {
                     fileInputStream = new FileInputStream(cacheFileForKey);
-                } catch (IOException e) {
+                } catch (IOException e2) {
                     e = e;
                     fileInputStream = null;
                 } catch (Throwable th) {
@@ -151,7 +149,6 @@ public class ContentDiskCache {
                     Closeables.closeQuietly(fileInputStream);
                     return entry;
                 } catch (IOException e2) {
-                    e = e2;
                     Log.e("ContentDiskCache", "error reading from file", e);
                     Closeables.closeQuietly(fileInputStream);
                     return null;
@@ -159,7 +156,6 @@ public class ContentDiskCache {
             }
             return null;
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 

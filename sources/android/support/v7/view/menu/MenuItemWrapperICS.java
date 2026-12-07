@@ -9,7 +9,6 @@ import android.os.Build;
 import android.support.v4.internal.view.SupportMenuItem;
 import android.support.v4.view.ActionProvider;
 import android.util.Log;
-import android.view.ActionProvider;
 import android.view.CollapsibleActionView;
 import android.view.ContextMenu;
 import android.view.MenuItem;

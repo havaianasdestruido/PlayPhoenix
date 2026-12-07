@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ActionBanner extends GeneratedMessageLite<ActionBanner, Builder> implements ActionBannerOrBuilder {
+public final class ActionBanner extends GeneratedMessageLite<ActionBanner, ActionBanner.Builder> implements ActionBannerOrBuilder {
     private static final ActionBanner DEFAULT_INSTANCE;
     private static volatile Parser<ActionBanner> PARSER;
     private int bitField0_;
@@ -17,7 +17,7 @@ public final class ActionBanner extends GeneratedMessageLite<ActionBanner, Build
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ActionBanner, Builder> implements ActionBannerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ActionBanner, ActionBanner.Builder> implements ActionBannerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -345,7 +345,7 @@ public class ManageDevicesFragment extends BaseListFragment {
                 public void onClick(DialogInterface dialog, int id) {
                     ManageDevicesFragment.this.deauthorizeDevice(str, str2);
                 }
-            }).setNegativeButton(R.string.deauthorize_device_cancel, new DialogInterface.OnClickListener(this) { // from class: com.google.android.music.ui.settings.ManageDevicesFragment.DeauthorizeDeviceClickListner.1
+            }).setNegativeButton(R.string.deauthorize_device_cancel, new DialogInterface.OnClickListener() { // from class: com.google.android.music.ui.settings.ManageDevicesFragment.DeauthorizeDeviceClickListner.1
                 @Override // android.content.DialogInterface.OnClickListener
                 public void onClick(DialogInterface dialog, int id) {
                     dialog.dismiss();

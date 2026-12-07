@@ -24,7 +24,7 @@ public class MaterialRecentFragment extends MediaListRecyclerFragment {
     private RecentAdapter mRecentAdapter;
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int[] getSegmentIds() {
+    public int[] getSegmentIds() {
         return new int[]{100};
     }
 
@@ -57,7 +57,7 @@ public class MaterialRecentFragment extends MediaListRecyclerFragment {
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected EmptyScreen createEmptyScreen(ViewGroup parent) {
+    public EmptyScreen createEmptyScreen(ViewGroup parent) {
         EmptyScreen createEmptyScreen = super.createEmptyScreen(parent);
         createEmptyScreen.configureTextView(R.string.empty_screen_offline_text);
         return createEmptyScreen;

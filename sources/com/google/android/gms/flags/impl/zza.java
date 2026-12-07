@@ -1,5 +1,9 @@
 package com.google.android.gms.flags.impl;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.content.SharedPreferences;
 import com.google.android.gms.internal.zzaqx;
 import java.util.concurrent.Callable;
@@ -59,4 +63,15 @@ public abstract class zza<T> {
             });
         }
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class C0019zza extends ExtendableMessageNano<C0019zza> {
+        public C0019zza clear() {
+            return this;
+        }
+
+        @Override
+        public C0019zza mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

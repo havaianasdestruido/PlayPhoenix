@@ -9,9 +9,23 @@ import java.io.IOException;
 /* loaded from: classes.dex */
 public final class TextFragment extends ExtendableMessageNano<TextFragment> {
     private static volatile TextFragment[] _emptyArray;
-    private int bitField0_;
-    public Link link;
-    private String messageText_;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public java.lang.String messageText_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
 
     public static TextFragment[] emptyArray() {
         if (_emptyArray == null) {
@@ -21,7 +35,6 @@ public final class TextFragment extends ExtendableMessageNano<TextFragment> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public TextFragment() {

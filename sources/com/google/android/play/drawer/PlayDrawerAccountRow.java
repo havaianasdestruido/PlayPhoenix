@@ -6,7 +6,7 @@ import android.util.AttributeSet;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import com.google.android.finsky.protos.nano.DocV2;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.image.BitmapLoader;
 import com.google.android.play.image.FifeImageView;
 import com.google.android.play.utils.DocV2Utils;

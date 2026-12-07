@@ -83,7 +83,7 @@ public class KeeponSchedulingService2 extends ForegroundService implements Keepo
             }
         }
     };
-    private final Runnable enableStartupReceiverRunnable = new Runnable(this) { // from class: com.google.android.music.download.keepon.KeeponSchedulingService2$$Lambda$0
+    private final Runnable enableStartupReceiverRunnable = new Runnable() { // from class: com.google.android.music.download.keepon.KeeponSchedulingService2$$Lambda$0
         private final KeeponSchedulingService2 arg$1;
 
         /* JADX INFO: Access modifiers changed from: package-private */
@@ -96,7 +96,7 @@ public class KeeponSchedulingService2 extends ForegroundService implements Keepo
             this.arg$1.lambda$new$0$KeeponSchedulingService2();
         }
     };
-    private final Runnable disableStartupReceiverRunnable = new Runnable(this) { // from class: com.google.android.music.download.keepon.KeeponSchedulingService2$$Lambda$1
+    private final Runnable disableStartupReceiverRunnable = new Runnable() { // from class: com.google.android.music.download.keepon.KeeponSchedulingService2$$Lambda$1
         private final KeeponSchedulingService2 arg$1;
 
         /* JADX INFO: Access modifiers changed from: package-private */

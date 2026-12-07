@@ -1,12 +1,13 @@
 package com.google.android.music.provider.contracts;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.net.Uri;
 import com.google.android.music.provider.contracts.adapters.ClientTypeProtoLiteEnumConverter;
 import com.google.android.music.provider.framework.parameters.Parameter;
 import com.google.android.music.provider.framework.parameters.Parameters;
 import com.google.android.music.store.MusicContent;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class AdaptiveHomeContract {

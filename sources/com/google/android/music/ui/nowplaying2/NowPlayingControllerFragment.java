@@ -159,7 +159,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
     private boolean mIsRadioMode = false;
     private boolean mLockNowPlayingScreen = false;
     private long mPosOverride = -1;
-    private final Animation.AnimationListener mQueueSlideDownAnimationListener = new Animation.AnimationListener(this) { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.1
+    private final Animation.AnimationListener mQueueSlideDownAnimationListener = new Animation.AnimationListener() { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.1
         @Override // android.view.animation.Animation.AnimationListener
         public void onAnimationEnd(Animation arg0) {
         }
@@ -214,7 +214,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
             }
         }
     };
-    private AdapterView.OnItemClickListener mQueueItemClickListener = new AdapterView.OnItemClickListener(this) { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.4
+    private AdapterView.OnItemClickListener mQueueItemClickListener = new AdapterView.OnItemClickListener() { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.4
         @Override // android.widget.AdapterView.OnItemClickListener
         public void onItemClick(AdapterView<?> lv, View view, int position, long id) {
             if (lv instanceof BaseTrackListView) {
@@ -386,7 +386,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
         public void sendAccessibilityEvent(View host, int eventType) {
             if (eventType == 32768 || eventType == 128 || eventType == 8) {
                 long progress = (NowPlayingControllerFragment.this.mDuration * NowPlayingControllerFragment.this.mProgress.getProgress()) / NowPlayingControllerFragment.this.mProgress.getMax();
-                FragmentActivity activity = NowPlayingControllerFragment.this.getActivity();
+                FragmentActivity activity = (FragmentActivity) NowPlayingControllerFragment.this.getActivity();
                 if (activity == null) {
                     return;
                 }
@@ -944,7 +944,7 @@ public final class NowPlayingControllerFragment extends BaseFragment implements 
     }
 
     private void enableScrubber(final boolean isEnabled) {
-        this.mProgress.setOnTouchListener(new View.OnTouchListener(this) { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.11
+        this.mProgress.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.music.ui.nowplaying2.NowPlayingControllerFragment.11
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View v, MotionEvent event) {
                 return !isEnabled;

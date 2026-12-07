@@ -1,4 +1,13 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.AppStateStreamParams;
+import com.google.wireless.android.finsky.dfe.proto2api.Containers;
+import com.google.wireless.android.finsky.dfe.proto2api.CrossSellBundles;
+import com.google.wireless.android.finsky.dfe.proto2api.DocDetails;
+import com.google.wireless.android.finsky.dfe.proto2api.KidsQualityStatus;
+import com.google.wireless.android.finsky.dfe.proto2api.PlayPassRibbon;
+import com.google.wireless.android.finsky.dfe.proto2api.ReviewTip;
+import com.google.wireless.android.finsky.proto2api.Common;
+import com.google.wireless.android.finsky.proto2api.Rating;
 
 import android.support.v4.app.FragmentTransaction;
 import android.support.v4.app.NotificationCompat;
@@ -15,66 +24,150 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.AppStateStreamParams;
-import com.google.wireless.android.finsky.dfe.proto2api.Containers;
-import com.google.wireless.android.finsky.dfe.proto2api.CrossSellBundles;
-import com.google.wireless.android.finsky.dfe.proto2api.DocDetails;
-import com.google.wireless.android.finsky.dfe.proto2api.KidsQualityStatus;
-import com.google.wireless.android.finsky.dfe.proto2api.PlayPassRibbon;
-import com.google.wireless.android.finsky.dfe.proto2api.ReviewTip;
-import com.google.wireless.android.finsky.proto2api.Common;
-import com.google.wireless.android.finsky.proto2api.Rating;
 import java.io.IOException;
 import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public final class DocV2 extends ExtendableMessageNano<DocV2> {
     private static volatile DocV2[] _emptyArray;
-    public Rating.AggregateRating aggregateRating;
-    public Link allReviewsLink;
-    public Annotations annotations;
-    public AppStateStreamParams[] appStateStreamParams;
-    private String autoTranslatedPromotionalDescription_;
-    public FilterRules.Availability availability;
-    private boolean availableForPreregistration_;
-    private String backendDocid_;
-    private Integer backendId_;
-    private String backendUrl_;
-    private Integer backend_;
-    private int bitField0_;
-    public DocV2[] child;
-    public Containers.ContainerMetadata containerMetadata;
-    private String creator_;
-    public CrossSellBundles crossSellBundles;
-    private String debugInfo_;
-    private String descriptionHtml_;
-    private String descriptionTitle_;
-    public DocDetails.DocumentDetails details;
-    private boolean detailsReusable_;
-    private String detailsUrl_;
-    private Integer docType_;
-    private String docid_;
-    private boolean forceShareability_;
-    public Common.Image[] image;
-    private Integer itemType_;
-    public KidsQualityStatus kidsQualityStatus;
-    private boolean mature_;
-    public Common.Offer[] offer;
-    public PlayPassRibbon playPassRibbon;
-    public DocDetails.ProductDetails productDetails;
-    private String promotionalDescription_;
-    private String reviewQuestionsUrl_;
-    private String reviewSummaryUrl_;
-    private String reviewsUrl_;
-    private int searchBehaviorId_;
-    private byte[] serverLogsCookie_;
-    private String shareUrl_;
-    private String snippetsUrl_;
-    private String subtitle_;
-    public ReviewTip[] tip;
-    private String title_;
-    private String translatedDescriptionHtml_;
-    private boolean useWishlistAsPrimaryAction_;
+
+    public com.google.wireless.android.finsky.proto2api.Rating.AggregateRating aggregateRating;
+
+    public com.google.android.finsky.protos.nano.Link allReviewsLink;
+
+    public com.google.android.finsky.protos.nano.Annotations annotations;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.AppStateStreamParams[] appStateStreamParams;
+
+    public java.lang.String autoTranslatedPromotionalDescription_;
+
+    public com.google.android.finsky.protos.nano.FilterRules.Availability availability;
+
+    public java.lang.String backendDocid_;
+
+    public java.lang.Integer backendId_;
+
+    public java.lang.String backendUrl_;
+
+    public java.lang.Integer backend_;
+
+    public com.google.android.finsky.protos.nano.DocV2[] child;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.Containers.ContainerMetadata containerMetadata;
+
+    public java.lang.String creator_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.CrossSellBundles crossSellBundles;
+
+    public java.lang.String debugInfo_;
+
+    public java.lang.String descriptionHtml_;
+
+    public java.lang.String descriptionTitle_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.DocDetails.DocumentDetails details;
+
+    public java.lang.String detailsUrl_;
+
+    public java.lang.Integer docType_;
+
+    public java.lang.String docid_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image[] image;
+
+    public java.lang.Integer itemType_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.KidsQualityStatus kidsQualityStatus;
+
+    public com.google.android.finsky.protos.nano.Common.Offer[] offer;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PlayPassRibbon playPassRibbon;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails productDetails;
+
+    public java.lang.String promotionalDescription_;
+
+    public java.lang.String reviewQuestionsUrl_;
+
+    public java.lang.String reviewSummaryUrl_;
+
+    public java.lang.String reviewsUrl_;
+
+    public java.lang.String shareUrl_;
+
+    public java.lang.String snippetsUrl_;
+
+    public java.lang.String subtitle_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ReviewTip[] tip;
+
+    public java.lang.String title_;
+
+    public java.lang.String translatedDescriptionHtml_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+
+
+
+
+
+
+    public boolean availableForPreregistration_;
+
+
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+    public boolean detailsReusable_;
+
+
+
+
+    public boolean forceShareability_;
+
+
+
+
+    public boolean mature_;
+
+
+
+
+
+
+
+
+    public int searchBehaviorId_;
+
+    public byte[] serverLogsCookie_;
+
+
+
+
+
+
+
+
+    public boolean useWishlistAsPrimaryAction_;
+
+
+
+
 
     public static DocV2[] emptyArray() {
         if (_emptyArray == null) {
@@ -84,7 +177,6 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public String getTitle() {
@@ -174,7 +266,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                         } else if (!containerMetadata.equals(docV2.containerMetadata)) {
                             return false;
                         }
-                        DocDetails.DocumentDetails documentDetails = this.details;
+                        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.DocumentDetails documentDetails = this.details;
                         if (documentDetails == null) {
                             if (docV2.details != null) {
                                 return false;
@@ -182,7 +274,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                         } else if (!documentDetails.equals(docV2.details)) {
                             return false;
                         }
-                        DocDetails.ProductDetails productDetails = this.productDetails;
+                        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails productDetails = this.productDetails;
                         if (productDetails == null) {
                             if (docV2.productDetails != null) {
                                 return false;
@@ -297,9 +389,9 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         int hashCode3 = (((((hashCode2 * 31) + (availability == null ? 0 : availability.hashCode())) * 31) + InternalNano.hashCode(this.image)) * 31) + InternalNano.hashCode(this.child);
         Containers.ContainerMetadata containerMetadata = this.containerMetadata;
         int hashCode4 = (hashCode3 * 31) + (containerMetadata == null ? 0 : containerMetadata.hashCode());
-        DocDetails.DocumentDetails documentDetails = this.details;
+        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.DocumentDetails documentDetails = this.details;
         int hashCode5 = (hashCode4 * 31) + (documentDetails == null ? 0 : documentDetails.hashCode());
-        DocDetails.ProductDetails productDetails = this.productDetails;
+        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails productDetails = this.productDetails;
         int hashCode6 = (hashCode5 * 31) + (productDetails == null ? 0 : productDetails.hashCode());
         Rating.AggregateRating aggregateRating = this.aggregateRating;
         int hashCode7 = (hashCode6 * 31) + (aggregateRating == null ? 0 : aggregateRating.hashCode());
@@ -400,7 +492,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if (containerMetadata != null) {
             output.writeMessageLite(12, containerMetadata);
         }
-        DocDetails.DocumentDetails documentDetails = this.details;
+        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.DocumentDetails documentDetails = this.details;
         if (documentDetails != null) {
             output.writeMessage(13, documentDetails);
         }
@@ -436,7 +528,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if ((this.bitField0_ & 2097152) != 0) {
             output.writeBytes(24, this.serverLogsCookie_);
         }
-        DocDetails.ProductDetails productDetails = this.productDetails;
+        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails productDetails = this.productDetails;
         if (productDetails != null) {
             output.writeMessageLite(25, productDetails);
         }
@@ -619,7 +711,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if (containerMetadata != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(12, containerMetadata);
         }
-        DocDetails.DocumentDetails documentDetails = this.details;
+        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.DocumentDetails documentDetails = this.details;
         if (documentDetails != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(13, documentDetails);
         }
@@ -655,7 +747,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if ((this.bitField0_ & 2097152) != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(24, this.serverLogsCookie_);
         }
-        DocDetails.ProductDetails productDetails = this.productDetails;
+        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails productDetails = this.productDetails;
         if (productDetails != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(25, productDetails);
         }
@@ -1007,13 +1099,13 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     Containers.ContainerMetadata containerMetadata = (Containers.ContainerMetadata) input.readMessageLite(Containers.ContainerMetadata.parser());
                     Containers.ContainerMetadata containerMetadata2 = this.containerMetadata;
                     if (containerMetadata2 != null) {
-                        containerMetadata = containerMetadata2.toBuilder().mergeFrom((Containers.ContainerMetadata.Builder) containerMetadata).build();
+                        containerMetadata = containerMetadata2;
                     }
                     this.containerMetadata = containerMetadata;
                     break;
                 case 106:
                     if (this.details == null) {
-                        this.details = new DocDetails.DocumentDetails();
+                        this.details = new com.google.wireless.android.finsky.dfe.proto2api.DocDetails.DocumentDetails();
                     }
                     input.readMessage(this.details);
                     break;
@@ -1021,7 +1113,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     Rating.AggregateRating aggregateRating = (Rating.AggregateRating) input.readMessageLite(Rating.AggregateRating.parser());
                     Rating.AggregateRating aggregateRating2 = this.aggregateRating;
                     if (aggregateRating2 != null) {
-                        aggregateRating = aggregateRating2.toBuilder().mergeFrom((Rating.AggregateRating.Builder) aggregateRating).build();
+                        aggregateRating = aggregateRating2;
                     }
                     this.aggregateRating = aggregateRating;
                     break;
@@ -1064,10 +1156,10 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     this.bitField0_ |= 2097152;
                     break;
                 case 202:
-                    DocDetails.ProductDetails productDetails = (DocDetails.ProductDetails) input.readMessageLite(DocDetails.ProductDetails.parser());
-                    DocDetails.ProductDetails productDetails2 = this.productDetails;
+                    com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails productDetails = (com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails.parser());
+                    com.google.wireless.android.finsky.dfe.proto2api.DocDetails.ProductDetails productDetails2 = this.productDetails;
                     if (productDetails2 != null) {
-                        productDetails = productDetails2.toBuilder().mergeFrom((DocDetails.ProductDetails.Builder) productDetails).build();
+                        productDetails = productDetails2;
                     }
                     this.productDetails = productDetails;
                     break;
@@ -1169,7 +1261,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     CrossSellBundles crossSellBundles = (CrossSellBundles) input.readMessageLite(CrossSellBundles.parser());
                     CrossSellBundles crossSellBundles2 = this.crossSellBundles;
                     if (crossSellBundles2 != null) {
-                        crossSellBundles = crossSellBundles2.toBuilder().mergeFrom((CrossSellBundles.Builder) crossSellBundles).build();
+                        crossSellBundles = crossSellBundles2;
                     }
                     this.crossSellBundles = crossSellBundles;
                     break;
@@ -1177,7 +1269,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     PlayPassRibbon playPassRibbon = (PlayPassRibbon) input.readMessageLite(PlayPassRibbon.parser());
                     PlayPassRibbon playPassRibbon2 = this.playPassRibbon;
                     if (playPassRibbon2 != null) {
-                        playPassRibbon = playPassRibbon2.toBuilder().mergeFrom((PlayPassRibbon.Builder) playPassRibbon).build();
+                        playPassRibbon = playPassRibbon2;
                     }
                     this.playPassRibbon = playPassRibbon;
                     break;
@@ -1246,7 +1338,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     KidsQualityStatus kidsQualityStatus = (KidsQualityStatus) input.readMessageLite(KidsQualityStatus.parser());
                     KidsQualityStatus kidsQualityStatus2 = this.kidsQualityStatus;
                     if (kidsQualityStatus2 != null) {
-                        kidsQualityStatus = kidsQualityStatus2.toBuilder().mergeFrom((KidsQualityStatus.Builder) kidsQualityStatus).build();
+                        kidsQualityStatus = kidsQualityStatus2;
                     }
                     this.kidsQualityStatus = kidsQualityStatus;
                     break;

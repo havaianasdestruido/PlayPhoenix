@@ -87,11 +87,11 @@ public class zzjp implements zzjq.zza {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void zza(zzjo zzjoVar) {
-        zzjw zzjwVar;
-        IObjectWrapper zzJ;
-        zzej zzejVar;
-        zzef zzefVar;
-        String str;
+        zzjw zzjwVar = null;
+        IObjectWrapper zzJ = null;
+        zzej zzejVar = null;
+        zzef zzefVar = null;
+        String str = null;
         zzjw zzjwVar2;
         IObjectWrapper zzJ2;
         zzef zzefVar2;

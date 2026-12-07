@@ -52,15 +52,27 @@ public class zze extends zzla.zza implements ServiceConnection {
                         if (this.zzPj.zza(this.zzPs, i2, intent)) {
                             z = true;
                         }
-                        this.zzPp.recordPlayBillingResolution(zzd);
+                        try {
+                            this.zzPp.recordPlayBillingResolution(zzd);
+                        } catch (RemoteException e2) {
+                        }
                         this.mActivity.finish();
-                        zza(this.zzPp.getProductId(), z, i2, intent);
+                        try {
+                            zza(this.zzPp.getProductId(), z, i2, intent);
+                        } catch (RemoteException e2) {
+                        }
                     }
                 }
                 this.zzPh.zza(this.zzPq);
-                this.zzPp.recordPlayBillingResolution(zzd);
+                try {
+                    this.zzPp.recordPlayBillingResolution(zzd);
+                } catch (RemoteException e2) {
+                }
                 this.mActivity.finish();
-                zza(this.zzPp.getProductId(), z, i2, intent);
+                try {
+                    zza(this.zzPp.getProductId(), z, i2, intent);
+                } catch (RemoteException e2) {
+                }
             } finally {
                 this.zzPs = null;
             }

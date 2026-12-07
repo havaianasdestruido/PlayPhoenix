@@ -1,5 +1,7 @@
 package com.google.android.music.store;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.content.Context;
 import android.database.Cursor;
@@ -15,7 +17,6 @@ import com.google.android.music.sync.google.model.SyncablePlaylist;
 import com.google.android.music.sync.google.model.SyncablePlaylistEntry;
 import com.google.android.music.utils.ConfigUtils;
 import com.google.android.music.utils.DebugUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

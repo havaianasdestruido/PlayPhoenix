@@ -7,15 +7,36 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PrimetimeMerchThemedContainer extends ExtendableMessageNano<PrimetimeMerchThemedContainer> {
-    private int bitField0_;
-    public CallToAction callToAction;
-    private boolean useDarkTheme_;
+    public com.google.android.finsky.protos.nano.PrimetimeMerchThemedContainer.CallToAction callToAction;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+    public boolean useDarkTheme_;
+
 
     /* loaded from: classes.dex */
     public static final class CallToAction extends ExtendableMessageNano<CallToAction> {
-        private String actionText_;
-        private int bitField0_;
-        public Link link;
+        public java.lang.String actionText_;
+
+        public com.google.android.finsky.protos.nano.Link link;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+
+
+
 
         public CallToAction() {
             clear();

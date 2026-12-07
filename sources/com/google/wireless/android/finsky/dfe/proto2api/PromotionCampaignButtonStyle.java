@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PromotionCampaignButtonStyle extends GeneratedMessageLite<PromotionCampaignButtonStyle, Builder> implements PromotionCampaignButtonStyleOrBuilder {
+public final class PromotionCampaignButtonStyle extends GeneratedMessageLite<PromotionCampaignButtonStyle, PromotionCampaignButtonStyle.Builder> implements PromotionCampaignButtonStyleOrBuilder {
     private static final PromotionCampaignButtonStyle DEFAULT_INSTANCE;
     private static volatile Parser<PromotionCampaignButtonStyle> PARSER;
 
@@ -12,7 +12,7 @@ public final class PromotionCampaignButtonStyle extends GeneratedMessageLite<Pro
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PromotionCampaignButtonStyle, Builder> implements PromotionCampaignButtonStyleOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PromotionCampaignButtonStyle, PromotionCampaignButtonStyle.Builder> implements PromotionCampaignButtonStyleOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

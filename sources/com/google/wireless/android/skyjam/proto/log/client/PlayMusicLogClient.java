@@ -1,5 +1,10 @@
 package com.google.wireless.android.skyjam.proto.log.client;
 
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
+import com.google.protobuf.nano.ExtendableMessageNano;
+
 import android.support.v4.app.FragmentTransaction;
 import android.support.v4.app.NotificationCompat;
 import com.google.protobuf.GeneratedMessageLite;
@@ -16,17 +21,18 @@ public final class PlayMusicLogClient {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlaylogMusicClientExtension extends GeneratedMessageLite<PlaylogMusicClientExtension, Builder> implements PlaylogMusicClientExtensionOrBuilder {
+    public static final class PlaylogMusicClientExtension extends GeneratedMessageLite<PlaylogMusicClientExtension, PlaylogMusicClientExtension.Builder> implements PlaylogMusicClientExtensionOrBuilder {
         private static final PlaylogMusicClientExtension DEFAULT_INSTANCE;
         private static volatile Parser<PlaylogMusicClientExtension> PARSER;
 
         /* loaded from: classes2.dex */
-        public static final class ActivityEventInfo extends GeneratedMessageLite<ActivityEventInfo, Builder> implements ActivityEventInfoOrBuilder {
+        public static final class ActivityEventInfo extends GeneratedMessageLite<ActivityEventInfo, ActivityEventInfo.Builder> implements ActivityEventInfoOrBuilder {
             private static final ActivityEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<ActivityEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class ActivityEventDropped extends GeneratedMessageLite<ActivityEventDropped, Builder> implements ActivityEventDroppedOrBuilder {
+            public static final class ActivityEventDropped extends GeneratedMessageLite<ActivityEventDropped, ActivityEventDropped.Builder> implements ActivityEventDroppedOrBuilder {
+
                 private static final ActivityEventDropped DEFAULT_INSTANCE;
                 private static volatile Parser<ActivityEventDropped> PARSER;
                 private int bitField0_;
@@ -34,7 +40,9 @@ public final class PlayMusicLogClient {
                 private int numDropped_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<ActivityEventDropped, Builder> implements ActivityEventDroppedOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<ActivityEventDropped, ActivityEventDropped.Builder> implements ActivityEventDroppedOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(ActivityEventDropped.DEFAULT_INSTANCE);
                     }
@@ -161,7 +169,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<ActivityEventInfo, Builder> implements ActivityEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<ActivityEventInfo, ActivityEventInfo.Builder> implements ActivityEventInfoOrBuilder {
                 private Builder() {
                     super(ActivityEventInfo.DEFAULT_INSTANCE);
                 }
@@ -191,6 +199,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class EventTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new EventTypeVerifier();
 
                     private EventTypeVerifier() {
@@ -249,7 +258,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(ActivityEventInfo.class, activityEventInfo);
             }
 
-            private ActivityEventInfo() {
+            public ActivityEventInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -290,7 +299,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class AndroidDebugEventInfo extends GeneratedMessageLite<AndroidDebugEventInfo, Builder> implements AndroidDebugEventInfoOrBuilder {
+        public static final class AndroidDebugEventInfo extends GeneratedMessageLite<AndroidDebugEventInfo, AndroidDebugEventInfo.Builder> implements AndroidDebugEventInfoOrBuilder {
+
             private static final AndroidDebugEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<AndroidDebugEventInfo> PARSER;
             private int androidDebugEventType_;
@@ -315,6 +325,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class AndroidDebugEventTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new AndroidDebugEventTypeVerifier();
 
                     private AndroidDebugEventTypeVerifier() {
@@ -365,7 +376,9 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<AndroidDebugEventInfo, Builder> implements AndroidDebugEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<AndroidDebugEventInfo, AndroidDebugEventInfo.Builder> implements AndroidDebugEventInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 private Builder() {
                     super(AndroidDebugEventInfo.DEFAULT_INSTANCE);
                 }
@@ -442,7 +455,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class AndroidGpmApiUseInfo extends GeneratedMessageLite<AndroidGpmApiUseInfo, Builder> implements AndroidGpmApiUseInfoOrBuilder {
+        public static final class AndroidGpmApiUseInfo extends GeneratedMessageLite<AndroidGpmApiUseInfo, AndroidGpmApiUseInfo.Builder> implements AndroidGpmApiUseInfoOrBuilder {
             private static final AndroidGpmApiUseInfo DEFAULT_INSTANCE;
             private static volatile Parser<AndroidGpmApiUseInfo> PARSER;
 
@@ -493,7 +506,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<AndroidGpmApiUseInfo, Builder> implements AndroidGpmApiUseInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<AndroidGpmApiUseInfo, AndroidGpmApiUseInfo.Builder> implements AndroidGpmApiUseInfoOrBuilder {
                 private Builder() {
                     super(AndroidGpmApiUseInfo.DEFAULT_INSTANCE);
                 }
@@ -504,15 +517,18 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class CallingPackageInfo extends GeneratedMessageLite<CallingPackageInfo, Builder> implements CallingPackageInfoOrBuilder {
+            public static final class CallingPackageInfo extends GeneratedMessageLite<CallingPackageInfo, CallingPackageInfo.Builder> implements CallingPackageInfoOrBuilder {
+
+
                 private static final CallingPackageInfo DEFAULT_INSTANCE;
                 private static volatile Parser<CallingPackageInfo> PARSER;
                 private int bitField0_;
                 private int callingPackageId_;
-                private String callingPackageName_ = "";
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<CallingPackageInfo, Builder> implements CallingPackageInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<CallingPackageInfo, CallingPackageInfo.Builder> implements CallingPackageInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(CallingPackageInfo.DEFAULT_INSTANCE);
                     }
@@ -569,6 +585,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class CallingPackageIdVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new CallingPackageIdVerifier();
 
                         private CallingPackageIdVerifier() {
@@ -713,14 +730,17 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class ContentProviderEventInfo extends GeneratedMessageLite<ContentProviderEventInfo, Builder> implements ContentProviderEventInfoOrBuilder {
+            public static final class ContentProviderEventInfo extends GeneratedMessageLite<ContentProviderEventInfo, ContentProviderEventInfo.Builder> implements ContentProviderEventInfoOrBuilder {
+
                 private static final ContentProviderEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<ContentProviderEventInfo> PARSER;
                 private int bitField0_;
                 private int contentProviderEventType_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<ContentProviderEventInfo, Builder> implements ContentProviderEventInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<ContentProviderEventInfo, ContentProviderEventInfo.Builder> implements ContentProviderEventInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(ContentProviderEventInfo.DEFAULT_INSTANCE);
                     }
@@ -756,6 +776,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class ContentProviderEventTypeVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new ContentProviderEventTypeVerifier();
 
                         private ContentProviderEventTypeVerifier() {
@@ -869,12 +890,13 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class MediaBrowserEventInfo extends GeneratedMessageLite<MediaBrowserEventInfo, Builder> implements MediaBrowserEventInfoOrBuilder {
+            public static final class MediaBrowserEventInfo extends GeneratedMessageLite<MediaBrowserEventInfo, MediaBrowserEventInfo.Builder> implements MediaBrowserEventInfoOrBuilder {
                 private static final MediaBrowserEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<MediaBrowserEventInfo> PARSER;
 
                 /* loaded from: classes2.dex */
-                public static final class BrowseTreeInfo extends GeneratedMessageLite<BrowseTreeInfo, Builder> implements BrowseTreeInfoOrBuilder {
+                public static final class BrowseTreeInfo extends GeneratedMessageLite<BrowseTreeInfo, BrowseTreeInfo.Builder> implements BrowseTreeInfoOrBuilder {
+
                     private static final BrowseTreeInfo DEFAULT_INSTANCE;
                     private static volatile Parser<BrowseTreeInfo> PARSER;
                     private int bitField0_;
@@ -883,7 +905,9 @@ public final class PlayMusicLogClient {
                     private boolean suggestedRootHint_;
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<BrowseTreeInfo, Builder> implements BrowseTreeInfoOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<BrowseTreeInfo, BrowseTreeInfo.Builder> implements BrowseTreeInfoOrBuilder {
+                        public com.google.protobuf.GeneratedMessageLite instance;
+
                         private Builder() {
                             super(BrowseTreeInfo.DEFAULT_INSTANCE);
                         }
@@ -984,7 +1008,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<MediaBrowserEventInfo, Builder> implements MediaBrowserEventInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<MediaBrowserEventInfo, MediaBrowserEventInfo.Builder> implements MediaBrowserEventInfoOrBuilder {
                     private Builder() {
                         super(MediaBrowserEventInfo.DEFAULT_INSTANCE);
                     }
@@ -1087,7 +1111,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class MediaSessionEventInfo extends GeneratedMessageLite<MediaSessionEventInfo, Builder> implements MediaSessionEventInfoOrBuilder {
+            public static final class MediaSessionEventInfo extends GeneratedMessageLite<MediaSessionEventInfo, MediaSessionEventInfo.Builder> implements MediaSessionEventInfoOrBuilder {
+
                 private static final MediaSessionEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<MediaSessionEventInfo> PARSER;
                 private int bitField0_;
@@ -1095,7 +1120,9 @@ public final class PlayMusicLogClient {
                 private int mediaSessionEventType_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<MediaSessionEventInfo, Builder> implements MediaSessionEventInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<MediaSessionEventInfo, MediaSessionEventInfo.Builder> implements MediaSessionEventInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(MediaSessionEventInfo.DEFAULT_INSTANCE);
                     }
@@ -1145,6 +1172,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class MediaSessionEventTypeVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new MediaSessionEventTypeVerifier();
 
                         private MediaSessionEventTypeVerifier() {
@@ -1282,7 +1310,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(AndroidGpmApiUseInfo.class, androidGpmApiUseInfo);
             }
 
-            private AndroidGpmApiUseInfo() {
+            public AndroidGpmApiUseInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -1323,7 +1351,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class AudioAdEventInfo extends GeneratedMessageLite<AudioAdEventInfo, Builder> implements AudioAdEventInfoOrBuilder {
+        public static final class AudioAdEventInfo extends GeneratedMessageLite<AudioAdEventInfo, AudioAdEventInfo.Builder> implements AudioAdEventInfoOrBuilder {
+
             private static final AudioAdEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<AudioAdEventInfo> PARSER;
             private int bitField0_;
@@ -1336,7 +1365,9 @@ public final class PlayMusicLogClient {
             private int unitPlatform_;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<AudioAdEventInfo, Builder> implements AudioAdEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<AudioAdEventInfo, AudioAdEventInfo.Builder> implements AudioAdEventInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 private Builder() {
                     super(AudioAdEventInfo.DEFAULT_INSTANCE);
                 }
@@ -1485,7 +1516,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<PlaylogMusicClientExtension, Builder> implements PlaylogMusicClientExtensionOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<PlaylogMusicClientExtension, PlaylogMusicClientExtension.Builder> implements PlaylogMusicClientExtensionOrBuilder {
             private Builder() {
                 super(PlaylogMusicClientExtension.DEFAULT_INSTANCE);
             }
@@ -1508,12 +1539,13 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class CastUserActionEventInfo extends GeneratedMessageLite<CastUserActionEventInfo, Builder> implements CastUserActionEventInfoOrBuilder {
+        public static final class CastUserActionEventInfo extends GeneratedMessageLite<CastUserActionEventInfo, CastUserActionEventInfo.Builder> implements CastUserActionEventInfoOrBuilder {
+
             private static final CastUserActionEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<CastUserActionEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<CastUserActionEventInfo, Builder> implements CastUserActionEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<CastUserActionEventInfo, CastUserActionEventInfo.Builder> implements CastUserActionEventInfoOrBuilder {
                 private Builder() {
                     super(CastUserActionEventInfo.DEFAULT_INSTANCE);
                 }
@@ -1582,12 +1614,13 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DatabaseResetEventInfo extends GeneratedMessageLite<DatabaseResetEventInfo, Builder> implements DatabaseResetEventInfoOrBuilder {
+        public static final class DatabaseResetEventInfo extends GeneratedMessageLite<DatabaseResetEventInfo, DatabaseResetEventInfo.Builder> implements DatabaseResetEventInfoOrBuilder {
+
             private static final DatabaseResetEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<DatabaseResetEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<DatabaseResetEventInfo, Builder> implements DatabaseResetEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<DatabaseResetEventInfo, DatabaseResetEventInfo.Builder> implements DatabaseResetEventInfoOrBuilder {
                 private Builder() {
                     super(DatabaseResetEventInfo.DEFAULT_INSTANCE);
                 }
@@ -1648,12 +1681,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DebugEventInfo extends GeneratedMessageLite<DebugEventInfo, Builder> implements DebugEventInfoOrBuilder {
+        public static final class DebugEventInfo extends GeneratedMessageLite<DebugEventInfo, DebugEventInfo.Builder> implements DebugEventInfoOrBuilder {
             private static final DebugEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<DebugEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<DebugEventInfo, Builder> implements DebugEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<DebugEventInfo, DebugEventInfo.Builder> implements DebugEventInfoOrBuilder {
                 private Builder() {
                     super(DebugEventInfo.DEFAULT_INSTANCE);
                 }
@@ -1710,12 +1743,13 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class ErrorInfo extends GeneratedMessageLite<ErrorInfo, Builder> implements ErrorInfoOrBuilder {
+            public static final class ErrorInfo extends GeneratedMessageLite<ErrorInfo, ErrorInfo.Builder> implements ErrorInfoOrBuilder {
+
                 private static final ErrorInfo DEFAULT_INSTANCE;
                 private static volatile Parser<ErrorInfo> PARSER;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<ErrorInfo, Builder> implements ErrorInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<ErrorInfo, ErrorInfo.Builder> implements ErrorInfoOrBuilder {
                     private Builder() {
                         super(ErrorInfo.DEFAULT_INSTANCE);
                     }
@@ -1781,7 +1815,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(DebugEventInfo.class, debugEventInfo);
             }
 
-            private DebugEventInfo() {
+            public DebugEventInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -1826,7 +1860,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DisplayAdEventInfo extends GeneratedMessageLite<DisplayAdEventInfo, Builder> implements DisplayAdEventInfoOrBuilder {
+        public static final class DisplayAdEventInfo extends GeneratedMessageLite<DisplayAdEventInfo, DisplayAdEventInfo.Builder> implements DisplayAdEventInfoOrBuilder {
+
             private static final DisplayAdEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<DisplayAdEventInfo> PARSER;
             private int bitField0_;
@@ -1838,7 +1873,9 @@ public final class PlayMusicLogClient {
             private int unitPlatform_;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<DisplayAdEventInfo, Builder> implements DisplayAdEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<DisplayAdEventInfo, DisplayAdEventInfo.Builder> implements DisplayAdEventInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 private Builder() {
                     super(DisplayAdEventInfo.DEFAULT_INSTANCE);
                 }
@@ -1904,6 +1941,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class ErrorCodeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new ErrorCodeVerifier();
 
                     private ErrorCodeVerifier() {
@@ -1975,6 +2013,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class SizeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new SizeVerifier();
 
                     private SizeVerifier() {
@@ -2119,12 +2158,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class GcmEventInfo extends GeneratedMessageLite<GcmEventInfo, Builder> implements GcmEventInfoOrBuilder {
+        public static final class GcmEventInfo extends GeneratedMessageLite<GcmEventInfo, GcmEventInfo.Builder> implements GcmEventInfoOrBuilder {
             private static final GcmEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<GcmEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<GcmEventInfo, Builder> implements GcmEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<GcmEventInfo, GcmEventInfo.Builder> implements GcmEventInfoOrBuilder {
                 private Builder() {
                     super(GcmEventInfo.DEFAULT_INSTANCE);
                 }
@@ -2177,7 +2216,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class OperationInfo extends GeneratedMessageLite<OperationInfo, Builder> implements OperationInfoOrBuilder {
+            public static final class OperationInfo extends GeneratedMessageLite<OperationInfo, OperationInfo.Builder> implements OperationInfoOrBuilder {
+
                 private static final OperationInfo DEFAULT_INSTANCE;
                 private static volatile Parser<OperationInfo> PARSER;
                 private int bitField0_;
@@ -2185,7 +2225,9 @@ public final class PlayMusicLogClient {
                 private int initiatingEvent_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<OperationInfo, Builder> implements OperationInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<OperationInfo, OperationInfo.Builder> implements OperationInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(OperationInfo.DEFAULT_INSTANCE);
                     }
@@ -2225,6 +2267,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class GcmResultVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new GcmResultVerifier();
 
                         private GcmResultVerifier() {
@@ -2290,6 +2333,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class InitiatingEventVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new InitiatingEventVerifier();
 
                         private InitiatingEventVerifier() {
@@ -2411,7 +2455,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(GcmEventInfo.class, gcmEventInfo);
             }
 
-            private GcmEventInfo() {
+            public GcmEventInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -2452,12 +2496,13 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class GiftEventInfo extends GeneratedMessageLite<GiftEventInfo, Builder> implements GiftEventInfoOrBuilder {
+        public static final class GiftEventInfo extends GeneratedMessageLite<GiftEventInfo, GiftEventInfo.Builder> implements GiftEventInfoOrBuilder {
+
             private static final GiftEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<GiftEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<GiftEventInfo, Builder> implements GiftEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<GiftEventInfo, GiftEventInfo.Builder> implements GiftEventInfoOrBuilder {
                 private Builder() {
                     super(GiftEventInfo.DEFAULT_INSTANCE);
                 }
@@ -2518,12 +2563,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class InnerjamEventInfo extends GeneratedMessageLite<InnerjamEventInfo, Builder> implements InnerjamEventInfoOrBuilder {
+        public static final class InnerjamEventInfo extends GeneratedMessageLite<InnerjamEventInfo, InnerjamEventInfo.Builder> implements InnerjamEventInfoOrBuilder {
             private static final InnerjamEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<InnerjamEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<InnerjamEventInfo, Builder> implements InnerjamEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<InnerjamEventInfo, InnerjamEventInfo.Builder> implements InnerjamEventInfoOrBuilder {
                 private Builder() {
                     super(InnerjamEventInfo.DEFAULT_INSTANCE);
                 }
@@ -2584,12 +2629,13 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class InternalFeedback extends GeneratedMessageLite<InternalFeedback, Builder> implements InternalFeedbackOrBuilder {
+            public static final class InternalFeedback extends GeneratedMessageLite<InternalFeedback, InternalFeedback.Builder> implements InternalFeedbackOrBuilder {
+
                 private static final InternalFeedback DEFAULT_INSTANCE;
                 private static volatile Parser<InternalFeedback> PARSER;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<InternalFeedback, Builder> implements InternalFeedbackOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<InternalFeedback, InternalFeedback.Builder> implements InternalFeedbackOrBuilder {
                     private Builder() {
                         super(InternalFeedback.DEFAULT_INSTANCE);
                     }
@@ -2655,7 +2701,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(InnerjamEventInfo.class, innerjamEventInfo);
             }
 
-            private InnerjamEventInfo() {
+            public InnerjamEventInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -2696,7 +2742,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class InnerjamRequestTriggerInfo extends GeneratedMessageLite<InnerjamRequestTriggerInfo, Builder> implements InnerjamRequestTriggerInfoOrBuilder {
+        public static final class InnerjamRequestTriggerInfo extends GeneratedMessageLite<InnerjamRequestTriggerInfo, InnerjamRequestTriggerInfo.Builder> implements InnerjamRequestTriggerInfoOrBuilder {
+
             private static final InnerjamRequestTriggerInfo DEFAULT_INSTANCE;
             private static volatile Parser<InnerjamRequestTriggerInfo> PARSER;
             private int bitField0_;
@@ -2705,7 +2752,9 @@ public final class PlayMusicLogClient {
             private int triggerType_;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<InnerjamRequestTriggerInfo, Builder> implements InnerjamRequestTriggerInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<InnerjamRequestTriggerInfo, InnerjamRequestTriggerInfo.Builder> implements InnerjamRequestTriggerInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 private Builder() {
                     super(InnerjamRequestTriggerInfo.DEFAULT_INSTANCE);
                 }
@@ -2751,6 +2800,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class BypassReasonVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new BypassReasonVerifier();
 
                     private BypassReasonVerifier() {
@@ -2816,6 +2866,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class TriggerResultVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new TriggerResultVerifier();
 
                     private TriggerResultVerifier() {
@@ -2891,6 +2942,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class TriggerTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new TriggerTypeVerifier();
 
                     private TriggerTypeVerifier() {
@@ -3029,19 +3081,21 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class LatencyEventInfo extends GeneratedMessageLite<LatencyEventInfo, Builder> implements LatencyEventInfoOrBuilder {
+        public static final class LatencyEventInfo extends GeneratedMessageLite<LatencyEventInfo, LatencyEventInfo.Builder> implements LatencyEventInfoOrBuilder {
             private static final LatencyEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<LatencyEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class AndroidAdaptiveHomeLauncherStartupLatency extends GeneratedMessageLite<AndroidAdaptiveHomeLauncherStartupLatency, Builder> implements AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder {
+            public static final class AndroidAdaptiveHomeLauncherStartupLatency extends GeneratedMessageLite<AndroidAdaptiveHomeLauncherStartupLatency, AndroidAdaptiveHomeLauncherStartupLatency.Builder> implements AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder {
                 private static final AndroidAdaptiveHomeLauncherStartupLatency DEFAULT_INSTANCE;
                 private static volatile Parser<AndroidAdaptiveHomeLauncherStartupLatency> PARSER;
                 private int bitField0_;
                 private Timestamps timestamps_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<AndroidAdaptiveHomeLauncherStartupLatency, Builder> implements AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<AndroidAdaptiveHomeLauncherStartupLatency, AndroidAdaptiveHomeLauncherStartupLatency.Builder> implements AndroidAdaptiveHomeLauncherStartupLatencyOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(AndroidAdaptiveHomeLauncherStartupLatency.DEFAULT_INSTANCE);
                     }
@@ -3058,7 +3112,8 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Timestamps extends GeneratedMessageLite<Timestamps, Builder> implements TimestampsOrBuilder {
+                public static final class Timestamps extends GeneratedMessageLite<Timestamps, Timestamps.Builder> implements TimestampsOrBuilder {
+
                     private static final Timestamps DEFAULT_INSTANCE;
                     private static volatile Parser<Timestamps> PARSER;
                     private long adaptiveHomeOnCreateViewBeginMillis_;
@@ -3071,7 +3126,9 @@ public final class PlayMusicLogClient {
                     private long musicApplicationOnCreateEndMillis_;
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<Timestamps, Builder> implements TimestampsOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<Timestamps, Timestamps.Builder> implements TimestampsOrBuilder {
+                        public com.google.protobuf.GeneratedMessageLite instance;
+
                         private Builder() {
                             super(Timestamps.DEFAULT_INSTANCE);
                         }
@@ -3277,14 +3334,16 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class AndroidListenNowLauncherStartupLatency extends GeneratedMessageLite<AndroidListenNowLauncherStartupLatency, Builder> implements AndroidListenNowLauncherStartupLatencyOrBuilder {
+            public static final class AndroidListenNowLauncherStartupLatency extends GeneratedMessageLite<AndroidListenNowLauncherStartupLatency, AndroidListenNowLauncherStartupLatency.Builder> implements AndroidListenNowLauncherStartupLatencyOrBuilder {
                 private static final AndroidListenNowLauncherStartupLatency DEFAULT_INSTANCE;
                 private static volatile Parser<AndroidListenNowLauncherStartupLatency> PARSER;
                 private int bitField0_;
                 private Timestamps timestamps_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<AndroidListenNowLauncherStartupLatency, Builder> implements AndroidListenNowLauncherStartupLatencyOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<AndroidListenNowLauncherStartupLatency, AndroidListenNowLauncherStartupLatency.Builder> implements AndroidListenNowLauncherStartupLatencyOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(AndroidListenNowLauncherStartupLatency.DEFAULT_INSTANCE);
                     }
@@ -3301,7 +3360,8 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Timestamps extends GeneratedMessageLite<Timestamps, Builder> implements TimestampsOrBuilder {
+                public static final class Timestamps extends GeneratedMessageLite<Timestamps, Timestamps.Builder> implements TimestampsOrBuilder {
+
                     private static final Timestamps DEFAULT_INSTANCE;
                     private static volatile Parser<Timestamps> PARSER;
                     private int bitField0_;
@@ -3314,7 +3374,9 @@ public final class PlayMusicLogClient {
                     private long musicApplicationOnCreateEndMillis_;
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<Timestamps, Builder> implements TimestampsOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<Timestamps, Timestamps.Builder> implements TimestampsOrBuilder {
+                        public com.google.protobuf.GeneratedMessageLite instance;
+
                         private Builder() {
                             super(Timestamps.DEFAULT_INSTANCE);
                         }
@@ -3520,12 +3582,12 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class AudioAdSessionLatency extends GeneratedMessageLite<AudioAdSessionLatency, Builder> implements AudioAdSessionLatencyOrBuilder {
+            public static final class AudioAdSessionLatency extends GeneratedMessageLite<AudioAdSessionLatency, AudioAdSessionLatency.Builder> implements AudioAdSessionLatencyOrBuilder {
                 private static final AudioAdSessionLatency DEFAULT_INSTANCE;
                 private static volatile Parser<AudioAdSessionLatency> PARSER;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<AudioAdSessionLatency, Builder> implements AudioAdSessionLatencyOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<AudioAdSessionLatency, AudioAdSessionLatency.Builder> implements AudioAdSessionLatencyOrBuilder {
                     private Builder() {
                         super(AudioAdSessionLatency.DEFAULT_INSTANCE);
                     }
@@ -3536,7 +3598,8 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Context extends GeneratedMessageLite<Context, Builder> implements ContextOrBuilder {
+                public static final class Context extends GeneratedMessageLite<Context, Context.Builder> implements ContextOrBuilder {
+
                     private static final Context DEFAULT_INSTANCE;
                     private static volatile Parser<Context> PARSER;
 
@@ -3583,7 +3646,7 @@ public final class PlayMusicLogClient {
                     }
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<Context, Builder> implements ContextOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<Context, Context.Builder> implements ContextOrBuilder {
                         private Builder() {
                             super(Context.DEFAULT_INSTANCE);
                         }
@@ -3645,7 +3708,7 @@ public final class PlayMusicLogClient {
                     GeneratedMessageLite.registerDefaultInstance(AudioAdSessionLatency.class, audioAdSessionLatency);
                 }
 
-                private AudioAdSessionLatency() {
+                public AudioAdSessionLatency() {
                 }
 
                 @Override // com.google.protobuf.GeneratedMessageLite
@@ -3679,6 +3742,33 @@ public final class PlayMusicLogClient {
                             throw new UnsupportedOperationException();
                     }
                 }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class Timestamps extends ExtendableMessageNano<Timestamps> {
+                    public java.lang.Long adEndMillis;
+
+                    public java.lang.Long adStartMillis;
+
+                    public java.lang.Long playbackControlAcquireMillis;
+
+                    public java.lang.Long playbackControlReleaseMillis;
+
+                    public int cachedSize;
+
+                    public java.lang.Long nextTrackPrepareBeginMillis;
+
+                    public java.lang.Long nextTrackStartMillis;
+
+                    public java.lang.Long previousTrackEndMillis;
+
+                    public Timestamps clear() {
+                        return this;
+                    }
+
+                    @Override
+                    public Timestamps mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    }
             }
 
             /* loaded from: classes2.dex */
@@ -3686,7 +3776,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<LatencyEventInfo, Builder> implements LatencyEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<LatencyEventInfo, LatencyEventInfo.Builder> implements LatencyEventInfoOrBuilder {
                 private Builder() {
                     super(LatencyEventInfo.DEFAULT_INSTANCE);
                 }
@@ -3747,12 +3837,13 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class WebAppStartLatency extends GeneratedMessageLite<WebAppStartLatency, Builder> implements WebAppStartLatencyOrBuilder {
+            public static final class WebAppStartLatency extends GeneratedMessageLite<WebAppStartLatency, WebAppStartLatency.Builder> implements WebAppStartLatencyOrBuilder {
+
                 private static final WebAppStartLatency DEFAULT_INSTANCE;
                 private static volatile Parser<WebAppStartLatency> PARSER;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<WebAppStartLatency, Builder> implements WebAppStartLatencyOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<WebAppStartLatency, WebAppStartLatency.Builder> implements WebAppStartLatencyOrBuilder {
                     private Builder() {
                         super(WebAppStartLatency.DEFAULT_INSTANCE);
                     }
@@ -3818,7 +3909,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(LatencyEventInfo.class, latencyEventInfo);
             }
 
-            private LatencyEventInfo() {
+            public LatencyEventInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -3859,14 +3950,17 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class MediaStoreMismatchRecoveryEventInfo extends GeneratedMessageLite<MediaStoreMismatchRecoveryEventInfo, Builder> implements MediaStoreMismatchRecoveryEventInfoOrBuilder {
+        public static final class MediaStoreMismatchRecoveryEventInfo extends GeneratedMessageLite<MediaStoreMismatchRecoveryEventInfo, MediaStoreMismatchRecoveryEventInfo.Builder> implements MediaStoreMismatchRecoveryEventInfoOrBuilder {
+
             private static final MediaStoreMismatchRecoveryEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<MediaStoreMismatchRecoveryEventInfo> PARSER;
             private int bitField0_;
             private int result_;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<MediaStoreMismatchRecoveryEventInfo, Builder> implements MediaStoreMismatchRecoveryEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<MediaStoreMismatchRecoveryEventInfo, MediaStoreMismatchRecoveryEventInfo.Builder> implements MediaStoreMismatchRecoveryEventInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 private Builder() {
                     super(MediaStoreMismatchRecoveryEventInfo.DEFAULT_INSTANCE);
                 }
@@ -3899,6 +3993,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class RecoveryResultVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new RecoveryResultVerifier();
 
                     private RecoveryResultVerifier() {
@@ -4003,12 +4098,13 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class MemorySnapshotInfo extends GeneratedMessageLite<MemorySnapshotInfo, Builder> implements MemorySnapshotInfoOrBuilder {
+        public static final class MemorySnapshotInfo extends GeneratedMessageLite<MemorySnapshotInfo, MemorySnapshotInfo.Builder> implements MemorySnapshotInfoOrBuilder {
+
             private static final MemorySnapshotInfo DEFAULT_INSTANCE;
             private static volatile Parser<MemorySnapshotInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<MemorySnapshotInfo, Builder> implements MemorySnapshotInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<MemorySnapshotInfo, MemorySnapshotInfo.Builder> implements MemorySnapshotInfoOrBuilder {
                 private Builder() {
                     super(MemorySnapshotInfo.DEFAULT_INSTANCE);
                 }
@@ -4073,12 +4169,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class NotificationEventInfo extends GeneratedMessageLite<NotificationEventInfo, Builder> implements NotificationEventInfoOrBuilder {
+        public static final class NotificationEventInfo extends GeneratedMessageLite<NotificationEventInfo, NotificationEventInfo.Builder> implements NotificationEventInfoOrBuilder {
             private static final NotificationEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<NotificationEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<NotificationEventInfo, Builder> implements NotificationEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<NotificationEventInfo, NotificationEventInfo.Builder> implements NotificationEventInfoOrBuilder {
                 private Builder() {
                     super(NotificationEventInfo.DEFAULT_INSTANCE);
                 }
@@ -4089,12 +4185,12 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class ClickedInfo extends GeneratedMessageLite<ClickedInfo, Builder> implements ClickedInfoOrBuilder {
+            public static final class ClickedInfo extends GeneratedMessageLite<ClickedInfo, ClickedInfo.Builder> implements ClickedInfoOrBuilder {
                 private static final ClickedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<ClickedInfo> PARSER;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<ClickedInfo, Builder> implements ClickedInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<ClickedInfo, ClickedInfo.Builder> implements ClickedInfoOrBuilder {
                     private Builder() {
                         super(ClickedInfo.DEFAULT_INSTANCE);
                     }
@@ -4105,7 +4201,8 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class ClickAction extends GeneratedMessageLite<ClickAction, Builder> implements ClickActionOrBuilder {
+                public static final class ClickAction extends GeneratedMessageLite<ClickAction, ClickAction.Builder> implements ClickActionOrBuilder {
+
                     private static final ClickAction DEFAULT_INSTANCE;
                     private static volatile Parser<ClickAction> PARSER;
                     private int bitField0_;
@@ -4113,7 +4210,9 @@ public final class PlayMusicLogClient {
                     private int clickActionType_;
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<ClickAction, Builder> implements ClickActionOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<ClickAction, ClickAction.Builder> implements ClickActionOrBuilder {
+                        public com.google.protobuf.GeneratedMessageLite instance;
+
                         private Builder() {
                             super(ClickAction.DEFAULT_INSTANCE);
                         }
@@ -4152,6 +4251,7 @@ public final class PlayMusicLogClient {
                         /* JADX INFO: Access modifiers changed from: private */
                         /* loaded from: classes2.dex */
                         public static final class ClickActionTypeVerifier implements Internal.EnumVerifier {
+
                             static final Internal.EnumVerifier INSTANCE = new ClickActionTypeVerifier();
 
                             private ClickActionTypeVerifier() {
@@ -4259,7 +4359,8 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class ClickActionDetails extends GeneratedMessageLite<ClickActionDetails, Builder> implements ClickActionDetailsOrBuilder {
+                public static final class ClickActionDetails extends GeneratedMessageLite<ClickActionDetails, ClickActionDetails.Builder> implements ClickActionDetailsOrBuilder {
+
                     private static final ClickActionDetails DEFAULT_INSTANCE;
                     private static volatile Parser<ClickActionDetails> PARSER;
                     private int actionDetailCase_;
@@ -4267,7 +4368,9 @@ public final class PlayMusicLogClient {
                     private int bitField0_;
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<ClickActionDetails, Builder> implements ClickActionDetailsOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<ClickActionDetails, ClickActionDetails.Builder> implements ClickActionDetailsOrBuilder {
+                        public com.google.protobuf.GeneratedMessageLite instance;
+
                         private Builder() {
                             super(ClickActionDetails.DEFAULT_INSTANCE);
                         }
@@ -4391,14 +4494,17 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class DismissedInfo extends GeneratedMessageLite<DismissedInfo, Builder> implements DismissedInfoOrBuilder {
+            public static final class DismissedInfo extends GeneratedMessageLite<DismissedInfo, DismissedInfo.Builder> implements DismissedInfoOrBuilder {
+
                 private static final DismissedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<DismissedInfo> PARSER;
                 private int bitField0_;
                 private int dismissedReason_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<DismissedInfo, Builder> implements DismissedInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<DismissedInfo, DismissedInfo.Builder> implements DismissedInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(DismissedInfo.DEFAULT_INSTANCE);
                     }
@@ -4433,6 +4539,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class DismissedReasonVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new DismissedReasonVerifier();
 
                         private DismissedReasonVerifier() {
@@ -4543,16 +4650,19 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class FetchedNotificationInfo extends GeneratedMessageLite<FetchedNotificationInfo, Builder> implements FetchedNotificationInfoOrBuilder {
+            public static final class FetchedNotificationInfo extends GeneratedMessageLite<FetchedNotificationInfo, FetchedNotificationInfo.Builder> implements FetchedNotificationInfoOrBuilder {
+
+
                 private static final FetchedNotificationInfo DEFAULT_INSTANCE;
                 private static volatile Parser<FetchedNotificationInfo> PARSER;
                 private int bitField0_;
                 private boolean notificationAvailable_;
-                private String pcampaignId_ = "";
                 private int unavailableReason_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<FetchedNotificationInfo, Builder> implements FetchedNotificationInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<FetchedNotificationInfo, FetchedNotificationInfo.Builder> implements FetchedNotificationInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(FetchedNotificationInfo.DEFAULT_INSTANCE);
                     }
@@ -4611,6 +4721,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class UnavailableReasonVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new UnavailableReasonVerifier();
 
                         private UnavailableReasonVerifier() {
@@ -4867,14 +4978,17 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class UnsupportedNotificationInfo extends GeneratedMessageLite<UnsupportedNotificationInfo, Builder> implements UnsupportedNotificationInfoOrBuilder {
+            public static final class UnsupportedNotificationInfo extends GeneratedMessageLite<UnsupportedNotificationInfo, UnsupportedNotificationInfo.Builder> implements UnsupportedNotificationInfoOrBuilder {
+
                 private static final UnsupportedNotificationInfo DEFAULT_INSTANCE;
                 private static volatile Parser<UnsupportedNotificationInfo> PARSER;
                 private int bitField0_;
                 private int reason_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<UnsupportedNotificationInfo, Builder> implements UnsupportedNotificationInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<UnsupportedNotificationInfo, UnsupportedNotificationInfo.Builder> implements UnsupportedNotificationInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(UnsupportedNotificationInfo.DEFAULT_INSTANCE);
                     }
@@ -4908,6 +5022,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class ReasonVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new ReasonVerifier();
 
                         private ReasonVerifier() {
@@ -5020,7 +5135,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(NotificationEventInfo.class, notificationEventInfo);
             }
 
-            private NotificationEventInfo() {
+            public NotificationEventInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -5061,12 +5176,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class PinningEventInfo extends GeneratedMessageLite<PinningEventInfo, Builder> implements PinningEventInfoOrBuilder {
+        public static final class PinningEventInfo extends GeneratedMessageLite<PinningEventInfo, PinningEventInfo.Builder> implements PinningEventInfoOrBuilder {
             private static final PinningEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<PinningEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<PinningEventInfo, Builder> implements PinningEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<PinningEventInfo, PinningEventInfo.Builder> implements PinningEventInfoOrBuilder {
                 private Builder() {
                     super(PinningEventInfo.DEFAULT_INSTANCE);
                 }
@@ -5127,12 +5242,13 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PinningStatusDetails extends GeneratedMessageLite<PinningStatusDetails, Builder> implements PinningStatusDetailsOrBuilder {
+            public static final class PinningStatusDetails extends GeneratedMessageLite<PinningStatusDetails, PinningStatusDetails.Builder> implements PinningStatusDetailsOrBuilder {
+
                 private static final PinningStatusDetails DEFAULT_INSTANCE;
                 private static volatile Parser<PinningStatusDetails> PARSER;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<PinningStatusDetails, Builder> implements PinningStatusDetailsOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<PinningStatusDetails, PinningStatusDetails.Builder> implements PinningStatusDetailsOrBuilder {
                     private Builder() {
                         super(PinningStatusDetails.DEFAULT_INSTANCE);
                     }
@@ -5198,7 +5314,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(PinningEventInfo.class, pinningEventInfo);
             }
 
-            private PinningEventInfo() {
+            public PinningEventInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -5232,6 +5348,26 @@ public final class PlayMusicLogClient {
                         throw new UnsupportedOperationException();
                 }
             }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class PinDetails extends ExtendableMessageNano<PinDetails> {
+                public PinDetails clear() {
+                    return this;
+                }
+                @Override
+                public PinDetails mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class UnpinDetails extends ExtendableMessageNano<UnpinDetails> {
+                public UnpinDetails clear() {
+                    return this;
+                }
+                @Override
+                public UnpinDetails mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
@@ -5239,7 +5375,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class PlaybackLatencyEventInfo extends GeneratedMessageLite<PlaybackLatencyEventInfo, Builder> implements PlaybackLatencyEventInfoOrBuilder {
+        public static final class PlaybackLatencyEventInfo extends GeneratedMessageLite<PlaybackLatencyEventInfo, PlaybackLatencyEventInfo.Builder> implements PlaybackLatencyEventInfoOrBuilder {
+
             private static final PlaybackLatencyEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<PlaybackLatencyEventInfo> PARSER;
             private int bitField0_;
@@ -5252,7 +5389,9 @@ public final class PlayMusicLogClient {
             private int storage_;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<PlaybackLatencyEventInfo, Builder> implements PlaybackLatencyEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<PlaybackLatencyEventInfo, PlaybackLatencyEventInfo.Builder> implements PlaybackLatencyEventInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 private Builder() {
                     super(PlaybackLatencyEventInfo.DEFAULT_INSTANCE);
                 }
@@ -5328,6 +5467,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class PlaybackLatencyEventTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new PlaybackLatencyEventTypeVerifier();
 
                     private PlaybackLatencyEventTypeVerifier() {
@@ -5498,12 +5638,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class SyncEventInfo extends GeneratedMessageLite<SyncEventInfo, Builder> implements SyncEventInfoOrBuilder {
+        public static final class SyncEventInfo extends GeneratedMessageLite<SyncEventInfo, SyncEventInfo.Builder> implements SyncEventInfoOrBuilder {
             private static final SyncEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<SyncEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<SyncEventInfo, Builder> implements SyncEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<SyncEventInfo, SyncEventInfo.Builder> implements SyncEventInfoOrBuilder {
                 private Builder() {
                     super(SyncEventInfo.DEFAULT_INSTANCE);
                 }
@@ -5514,7 +5654,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class FeedSyncInfo extends GeneratedMessageLite<FeedSyncInfo, Builder> implements FeedSyncInfoOrBuilder {
+            public static final class FeedSyncInfo extends GeneratedMessageLite<FeedSyncInfo, FeedSyncInfo.Builder> implements FeedSyncInfoOrBuilder {
+
                 private static final FeedSyncInfo DEFAULT_INSTANCE;
                 private static volatile Parser<FeedSyncInfo> PARSER;
                 private int bitField0_;
@@ -5522,7 +5663,9 @@ public final class PlayMusicLogClient {
                 private int numSyncItemsReturned_;
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<FeedSyncInfo, Builder> implements FeedSyncInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<FeedSyncInfo, FeedSyncInfo.Builder> implements FeedSyncInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(FeedSyncInfo.DEFAULT_INSTANCE);
                     }
@@ -5569,6 +5712,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class FeedVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new FeedVerifier();
 
                         private FeedVerifier() {
@@ -5750,7 +5894,7 @@ public final class PlayMusicLogClient {
                 GeneratedMessageLite.registerDefaultInstance(SyncEventInfo.class, syncEventInfo);
             }
 
-            private SyncEventInfo() {
+            public SyncEventInfo() {
             }
 
             @Override // com.google.protobuf.GeneratedMessageLite
@@ -5799,7 +5943,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class VideoAdEventInfo extends GeneratedMessageLite<VideoAdEventInfo, Builder> implements VideoAdEventInfoOrBuilder {
+        public static final class VideoAdEventInfo extends GeneratedMessageLite<VideoAdEventInfo, VideoAdEventInfo.Builder> implements VideoAdEventInfoOrBuilder {
+
             private static final VideoAdEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<VideoAdEventInfo> PARSER;
             private int bitField0_;
@@ -5811,7 +5956,9 @@ public final class PlayMusicLogClient {
             private int unitPlatform_;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<VideoAdEventInfo, Builder> implements VideoAdEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<VideoAdEventInfo, VideoAdEventInfo.Builder> implements VideoAdEventInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 private Builder() {
                     super(VideoAdEventInfo.DEFAULT_INSTANCE);
                 }
@@ -5914,6 +6061,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class ErrorCodeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new ErrorCodeVerifier();
 
                     private ErrorCodeVerifier() {
@@ -6054,6 +6202,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class SizeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new SizeVerifier();
 
                     private SizeVerifier() {
@@ -6188,12 +6337,13 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class WoodstockSessionInfo extends GeneratedMessageLite<WoodstockSessionInfo, Builder> implements WoodstockSessionInfoOrBuilder {
+        public static final class WoodstockSessionInfo extends GeneratedMessageLite<WoodstockSessionInfo, WoodstockSessionInfo.Builder> implements WoodstockSessionInfoOrBuilder {
+
             private static final WoodstockSessionInfo DEFAULT_INSTANCE;
             private static volatile Parser<WoodstockSessionInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<WoodstockSessionInfo, Builder> implements WoodstockSessionInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<WoodstockSessionInfo, WoodstockSessionInfo.Builder> implements WoodstockSessionInfoOrBuilder {
                 private Builder() {
                     super(WoodstockSessionInfo.DEFAULT_INSTANCE);
                 }
@@ -6503,6 +6653,7 @@ public final class PlayMusicLogClient {
             /* JADX INFO: Access modifiers changed from: private */
             /* loaded from: classes2.dex */
             public static final class StorageVerifier implements Internal.EnumVerifier {
+
                 static final Internal.EnumVerifier INSTANCE = new StorageVerifier();
 
                 private StorageVerifier() {
@@ -6605,6 +6756,7 @@ public final class PlayMusicLogClient {
             /* JADX INFO: Access modifiers changed from: private */
             /* loaded from: classes2.dex */
             public static final class SectionVerifier implements Internal.EnumVerifier {
+
                 static final Internal.EnumVerifier INSTANCE = new SectionVerifier();
 
                 private SectionVerifier() {
@@ -6806,6 +6958,7 @@ public final class PlayMusicLogClient {
             /* JADX INFO: Access modifiers changed from: private */
             /* loaded from: classes2.dex */
             public static final class SignupFlowEntryPointVerifier implements Internal.EnumVerifier {
+
                 static final Internal.EnumVerifier INSTANCE = new SignupFlowEntryPointVerifier();
 
                 private SignupFlowEntryPointVerifier() {
@@ -6936,6 +7089,7 @@ public final class PlayMusicLogClient {
             /* JADX INFO: Access modifiers changed from: private */
             /* loaded from: classes2.dex */
             public static final class RenderResultVerifier implements Internal.EnumVerifier {
+
                 static final Internal.EnumVerifier INSTANCE = new RenderResultVerifier();
 
                 private RenderResultVerifier() {
@@ -7000,6 +7154,7 @@ public final class PlayMusicLogClient {
             /* JADX INFO: Access modifiers changed from: private */
             /* loaded from: classes2.dex */
             public static final class AdUnitPlatformVerifier implements Internal.EnumVerifier {
+
                 static final Internal.EnumVerifier INSTANCE = new AdUnitPlatformVerifier();
 
                 private AdUnitPlatformVerifier() {
@@ -7022,23 +7177,24 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class ContainerId extends GeneratedMessageLite<ContainerId, Builder> implements ContainerIdOrBuilder {
+        public static final class ContainerId extends GeneratedMessageLite<ContainerId, ContainerId.Builder> implements ContainerIdOrBuilder {
+
+
+
+
+
+
+
+
+
+
+
+
+
             private static final ContainerId DEFAULT_INSTANCE;
             private static volatile Parser<ContainerId> PARSER;
             private int bitField0_;
             private RadioSeed radioSeed_;
-            private String trackId_ = "";
-            private String albumId_ = "";
-            private String playlistId_ = "";
-            private String genreId_ = "";
-            private String artistId_ = "";
-            private String situationId_ = "";
-            private String subSituationId_ = "";
-            private String browseCategoryId_ = "";
-            private String videoId_ = "";
-            private String podcastSeriesId_ = "";
-            private String podcastPodlistId_ = "";
-            private String podcastEpisodeId_ = "";
 
             private ContainerId() {
             }
@@ -7139,7 +7295,9 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<ContainerId, Builder> implements ContainerIdOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<ContainerId, ContainerId.Builder> implements ContainerIdOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -7277,11 +7435,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Container extends GeneratedMessageLite<Container, Builder> implements ContainerOrBuilder {
+        public static final class Container extends GeneratedMessageLite<Container, Container.Builder> implements ContainerOrBuilder {
+
             private static final Container DEFAULT_INSTANCE;
             private static volatile Parser<Container> PARSER;
 
-            private Container() {
+            public Container() {
             }
 
             /* loaded from: classes2.dex */
@@ -7489,7 +7648,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<Container, Builder> implements ContainerOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<Container, Container.Builder> implements ContainerOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -7539,18 +7698,19 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class RadioSeed extends GeneratedMessageLite<RadioSeed, Builder> implements RadioSeedOrBuilder {
+        public static final class RadioSeed extends GeneratedMessageLite<RadioSeed, RadioSeed.Builder> implements RadioSeedOrBuilder {
+
+
+
+
+
+
+
+
             private static final RadioSeed DEFAULT_INSTANCE;
             private static volatile Parser<RadioSeed> PARSER;
             private int bitField0_;
             private int seedType_;
-            private String genreId_ = "";
-            private String albumMetajamId_ = "";
-            private String trackMetajamId_ = "";
-            private String artistMetajamId_ = "";
-            private String trackLockerId_ = "";
-            private String playlistId_ = "";
-            private String curatedStationId_ = "";
 
             private RadioSeed() {
             }
@@ -7615,7 +7775,9 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<RadioSeed, Builder> implements RadioSeedOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<RadioSeed, RadioSeed.Builder> implements RadioSeedOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -7713,7 +7875,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DetailPageInfo extends GeneratedMessageLite<DetailPageInfo, Builder> implements DetailPageInfoOrBuilder {
+        public static final class DetailPageInfo extends GeneratedMessageLite<DetailPageInfo, DetailPageInfo.Builder> implements DetailPageInfoOrBuilder {
+
             private static final DetailPageInfo DEFAULT_INSTANCE;
             private static volatile Parser<DetailPageInfo> PARSER;
 
@@ -7721,7 +7884,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<DetailPageInfo, Builder> implements DetailPageInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<DetailPageInfo, DetailPageInfo.Builder> implements DetailPageInfoOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -7775,7 +7938,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Card extends GeneratedMessageLite<Card, Builder> implements CardOrBuilder {
+        public static final class Card extends GeneratedMessageLite<Card, Card.Builder> implements CardOrBuilder {
             private static final Card DEFAULT_INSTANCE;
             private static volatile Parser<Card> PARSER;
 
@@ -7783,7 +7946,7 @@ public final class PlayMusicLogClient {
             public interface CardsCollectionOrBuilder extends MessageLiteOrBuilder {
             }
 
-            private Card() {
+            public Card() {
             }
 
             /* loaded from: classes2.dex */
@@ -7833,7 +7996,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class CardsCollection extends GeneratedMessageLite<CardsCollection, Builder> implements CardsCollectionOrBuilder {
+            public static final class CardsCollection extends GeneratedMessageLite<CardsCollection, CardsCollection.Builder> implements CardsCollectionOrBuilder {
+
                 private static final CardsCollection DEFAULT_INSTANCE;
                 private static volatile Parser<CardsCollection> PARSER;
                 private int bitField0_;
@@ -7865,7 +8029,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<CardsCollection, Builder> implements CardsCollectionOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<CardsCollection, CardsCollection.Builder> implements CardsCollectionOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -7931,7 +8097,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<Card, Builder> implements CardOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<Card, Card.Builder> implements CardOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -7981,14 +8147,15 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Intent extends GeneratedMessageLite<Intent, Builder> implements IntentOrBuilder {
+        public static final class Intent extends GeneratedMessageLite<Intent, Intent.Builder> implements IntentOrBuilder {
+
+
+
+
             private static final Intent DEFAULT_INSTANCE;
             private static volatile Parser<Intent> PARSER;
             private int bitField0_;
             private int extraMediaFocus_;
-            private String action_ = "";
-            private String voiceQuery_ = "";
-            private String voiceQueryDeepLink_ = "";
 
             private Intent() {
             }
@@ -8044,6 +8211,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class MediaFocusVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new MediaFocusVerifier();
 
                     private MediaFocusVerifier() {
@@ -8097,7 +8265,9 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<Intent, Builder> implements IntentOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<Intent, Intent.Builder> implements IntentOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -8175,7 +8345,7 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class PlayerEventInfo extends GeneratedMessageLite<PlayerEventInfo, Builder> implements PlayerEventInfoOrBuilder {
+        public static final class PlayerEventInfo extends GeneratedMessageLite<PlayerEventInfo, PlayerEventInfo.Builder> implements PlayerEventInfoOrBuilder {
             private static final PlayerEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<PlayerEventInfo> PARSER;
 
@@ -8203,7 +8373,7 @@ public final class PlayMusicLogClient {
             public interface SideloadedTrackInfoOrBuilder extends MessageLiteOrBuilder {
             }
 
-            private PlayerEventInfo() {
+            public PlayerEventInfo() {
             }
 
             /* loaded from: classes2.dex */
@@ -8264,7 +8434,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SideloadedTrackInfo extends GeneratedMessageLite<SideloadedTrackInfo, Builder> implements SideloadedTrackInfoOrBuilder {
+            public static final class SideloadedTrackInfo extends GeneratedMessageLite<SideloadedTrackInfo, SideloadedTrackInfo.Builder> implements SideloadedTrackInfoOrBuilder {
                 private static final SideloadedTrackInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SideloadedTrackInfo> PARSER;
                 private int bitField0_;
@@ -8310,6 +8480,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class MetajamMatchStatusVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new MetajamMatchStatusVerifier();
 
                         private MetajamMatchStatusVerifier() {
@@ -8332,13 +8503,14 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class SideloadedMetadata extends GeneratedMessageLite<SideloadedMetadata, Builder> implements SideloadedMetadataOrBuilder {
+                public static final class SideloadedMetadata extends GeneratedMessageLite<SideloadedMetadata, SideloadedMetadata.Builder> implements SideloadedMetadataOrBuilder {
+
+
+
+
                     private static final SideloadedMetadata DEFAULT_INSTANCE;
                     private static volatile Parser<SideloadedMetadata> PARSER;
                     private int bitField0_;
-                    private String title_ = "";
-                    private String album_ = "";
-                    private String artist_ = "";
 
                     private SideloadedMetadata() {
                     }
@@ -8369,7 +8541,9 @@ public final class PlayMusicLogClient {
                     }
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<SideloadedMetadata, Builder> implements SideloadedMetadataOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<SideloadedMetadata, SideloadedMetadata.Builder> implements SideloadedMetadataOrBuilder {
+                        public com.google.protobuf.GeneratedMessageLite instance;
+
                         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                             this();
                         }
@@ -8454,7 +8628,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<SideloadedTrackInfo, Builder> implements SideloadedTrackInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<SideloadedTrackInfo, SideloadedTrackInfo.Builder> implements SideloadedTrackInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -8520,11 +8696,12 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PlayInfo extends GeneratedMessageLite<PlayInfo, Builder> implements PlayInfoOrBuilder {
+            public static final class PlayInfo extends GeneratedMessageLite<PlayInfo, PlayInfo.Builder> implements PlayInfoOrBuilder {
+
                 private static final PlayInfo DEFAULT_INSTANCE;
                 private static volatile Parser<PlayInfo> PARSER;
 
-                private PlayInfo() {
+                public PlayInfo() {
                 }
 
                 /* loaded from: classes2.dex */
@@ -8586,7 +8763,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<PlayInfo, Builder> implements PlayInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<PlayInfo, PlayInfo.Builder> implements PlayInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -8636,7 +8813,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SeekInfo extends GeneratedMessageLite<SeekInfo, Builder> implements SeekInfoOrBuilder {
+            public static final class SeekInfo extends GeneratedMessageLite<SeekInfo, SeekInfo.Builder> implements SeekInfoOrBuilder {
+
                 private static final SeekInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SeekInfo> PARSER;
                 private int bitField0_;
@@ -8663,7 +8841,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<SeekInfo, Builder> implements SeekInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<SeekInfo, SeekInfo.Builder> implements SeekInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -8729,11 +8909,12 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PlaybackErrorInfo extends GeneratedMessageLite<PlaybackErrorInfo, Builder> implements PlaybackErrorInfoOrBuilder {
+            public static final class PlaybackErrorInfo extends GeneratedMessageLite<PlaybackErrorInfo, PlaybackErrorInfo.Builder> implements PlaybackErrorInfoOrBuilder {
+
+
                 private static final PlaybackErrorInfo DEFAULT_INSTANCE;
                 private static volatile Parser<PlaybackErrorInfo> PARSER;
                 private int bitField0_;
-                private String failingUrl_ = "";
                 private int networkSpeedKbps_;
                 private int networkSubtype_;
                 private int networkType_;
@@ -8785,7 +8966,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<PlaybackErrorInfo, Builder> implements PlaybackErrorInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<PlaybackErrorInfo, PlaybackErrorInfo.Builder> implements PlaybackErrorInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -8875,7 +9058,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class RatingInfo extends GeneratedMessageLite<RatingInfo, Builder> implements RatingInfoOrBuilder {
+            public static final class RatingInfo extends GeneratedMessageLite<RatingInfo, RatingInfo.Builder> implements RatingInfoOrBuilder {
+
                 private static final RatingInfo DEFAULT_INSTANCE;
                 private static volatile Parser<RatingInfo> PARSER;
 
@@ -8937,7 +9121,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<RatingInfo, Builder> implements RatingInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<RatingInfo, RatingInfo.Builder> implements RatingInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -8987,7 +9171,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class LoadingInfo extends GeneratedMessageLite<LoadingInfo, Builder> implements LoadingInfoOrBuilder {
+            public static final class LoadingInfo extends GeneratedMessageLite<LoadingInfo, LoadingInfo.Builder> implements LoadingInfoOrBuilder {
+
                 private static final LoadingInfo DEFAULT_INSTANCE;
                 private static volatile Parser<LoadingInfo> PARSER;
 
@@ -8995,7 +9180,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<LoadingInfo, Builder> implements LoadingInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<LoadingInfo, LoadingInfo.Builder> implements LoadingInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -9049,7 +9234,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<PlayerEventInfo, Builder> implements PlayerEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<PlayerEventInfo, PlayerEventInfo.Builder> implements PlayerEventInfoOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -9096,10 +9281,30 @@ public final class PlayMusicLogClient {
                 DEFAULT_INSTANCE = playerEventInfo;
                 GeneratedMessageLite.registerDefaultInstance(PlayerEventInfo.class, playerEventInfo);
             }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SkipForwardInfo extends ExtendableMessageNano<SkipForwardInfo> {
+                public SkipForwardInfo clear() {
+                    return this;
+                }
+                @Override
+                public SkipForwardInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class StopInfo extends ExtendableMessageNano<StopInfo> {
+                public StopInfo clear() {
+                    return this;
+                }
+                @Override
+                public StopInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
-        public static final class QueueEventInfo extends GeneratedMessageLite<QueueEventInfo, Builder> implements QueueEventInfoOrBuilder {
+        public static final class QueueEventInfo extends GeneratedMessageLite<QueueEventInfo, QueueEventInfo.Builder> implements QueueEventInfoOrBuilder {
             private static final QueueEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<QueueEventInfo> PARSER;
 
@@ -9107,7 +9312,7 @@ public final class PlayMusicLogClient {
             public interface StationGetFeedMaxInfoOrBuilder extends MessageLiteOrBuilder {
             }
 
-            private QueueEventInfo() {
+            public QueueEventInfo() {
             }
 
             /* loaded from: classes2.dex */
@@ -9165,7 +9370,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class StationGetFeedMaxInfo extends GeneratedMessageLite<StationGetFeedMaxInfo, Builder> implements StationGetFeedMaxInfoOrBuilder {
+            public static final class StationGetFeedMaxInfo extends GeneratedMessageLite<StationGetFeedMaxInfo, StationGetFeedMaxInfo.Builder> implements StationGetFeedMaxInfoOrBuilder {
+
                 private static final StationGetFeedMaxInfo DEFAULT_INSTANCE;
                 private static volatile Parser<StationGetFeedMaxInfo> PARSER;
 
@@ -9173,7 +9379,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<StationGetFeedMaxInfo, Builder> implements StationGetFeedMaxInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<StationGetFeedMaxInfo, StationGetFeedMaxInfo.Builder> implements StationGetFeedMaxInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -9227,7 +9433,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<QueueEventInfo, Builder> implements QueueEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<QueueEventInfo, QueueEventInfo.Builder> implements QueueEventInfoOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -9274,10 +9480,50 @@ public final class PlayMusicLogClient {
                 DEFAULT_INSTANCE = queueEventInfo;
                 GeneratedMessageLite.registerDefaultInstance(QueueEventInfo.class, queueEventInfo);
             }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class MultipleTracksRemovedInfo extends ExtendableMessageNano<MultipleTracksRemovedInfo> {
+                public MultipleTracksRemovedInfo clear() {
+                    return this;
+                }
+                @Override
+                public MultipleTracksRemovedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class SingleTrackRemovedInfo extends ExtendableMessageNano<SingleTrackRemovedInfo> {
+                public SingleTrackRemovedInfo clear() {
+                    return this;
+                }
+                @Override
+                public SingleTrackRemovedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class StationRefreshedInfo extends ExtendableMessageNano<StationRefreshedInfo> {
+                public StationRefreshedInfo clear() {
+                    return this;
+                }
+                @Override
+                public StationRefreshedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class TracksAddedInfo extends ExtendableMessageNano<TracksAddedInfo> {
+                public TracksAddedInfo clear() {
+                    return this;
+                }
+                @Override
+                public TracksAddedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
         }
 
         /* loaded from: classes2.dex */
-        public static final class NavigationEventInfo extends GeneratedMessageLite<NavigationEventInfo, Builder> implements NavigationEventInfoOrBuilder {
+        public static final class NavigationEventInfo extends GeneratedMessageLite<NavigationEventInfo, NavigationEventInfo.Builder> implements NavigationEventInfoOrBuilder {
             private static final NavigationEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<NavigationEventInfo> PARSER;
 
@@ -9317,7 +9563,7 @@ public final class PlayMusicLogClient {
             public interface YouTubeVideoWatchedInfoOrBuilder extends MessageLiteOrBuilder {
             }
 
-            private NavigationEventInfo() {
+            public NavigationEventInfo() {
             }
 
             /* loaded from: classes2.dex */
@@ -9522,11 +9768,12 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class DurableDeepLinkInfo extends GeneratedMessageLite<DurableDeepLinkInfo, Builder> implements DurableDeepLinkInfoOrBuilder {
+            public static final class DurableDeepLinkInfo extends GeneratedMessageLite<DurableDeepLinkInfo, DurableDeepLinkInfo.Builder> implements DurableDeepLinkInfoOrBuilder {
+
+
                 private static final DurableDeepLinkInfo DEFAULT_INSTANCE;
                 private static volatile Parser<DurableDeepLinkInfo> PARSER;
                 private int bitField0_;
-                private String invitationId_ = "";
                 private boolean openedFromAppStore_;
 
                 private DurableDeepLinkInfo() {
@@ -9550,7 +9797,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<DurableDeepLinkInfo, Builder> implements DurableDeepLinkInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<DurableDeepLinkInfo, DurableDeepLinkInfo.Builder> implements DurableDeepLinkInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -9616,7 +9865,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class NavbarItemClickedInfo extends GeneratedMessageLite<NavbarItemClickedInfo, Builder> implements NavbarItemClickedInfoOrBuilder {
+            public static final class NavbarItemClickedInfo extends GeneratedMessageLite<NavbarItemClickedInfo, NavbarItemClickedInfo.Builder> implements NavbarItemClickedInfoOrBuilder {
+
                 private static final NavbarItemClickedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<NavbarItemClickedInfo> PARSER;
                 private int bitField0_;
@@ -9636,7 +9886,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<NavbarItemClickedInfo, Builder> implements NavbarItemClickedInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<NavbarItemClickedInfo, NavbarItemClickedInfo.Builder> implements NavbarItemClickedInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -9696,7 +9948,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SearchInfo extends GeneratedMessageLite<SearchInfo, Builder> implements SearchInfoOrBuilder {
+            public static final class SearchInfo extends GeneratedMessageLite<SearchInfo, SearchInfo.Builder> implements SearchInfoOrBuilder {
                 private static final SearchInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SearchInfo> PARSER;
 
@@ -9708,7 +9960,7 @@ public final class PlayMusicLogClient {
                 public interface SuggestionInfoOrBuilder extends MessageLiteOrBuilder {
                 }
 
-                private SearchInfo() {
+                public SearchInfo() {
                 }
 
                 /* loaded from: classes2.dex */
@@ -9766,11 +10018,12 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class ExplicitSearchQueryInfo extends GeneratedMessageLite<ExplicitSearchQueryInfo, Builder> implements ExplicitSearchQueryInfoOrBuilder {
+                public static final class ExplicitSearchQueryInfo extends GeneratedMessageLite<ExplicitSearchQueryInfo, ExplicitSearchQueryInfo.Builder> implements ExplicitSearchQueryInfoOrBuilder {
+
+
                     private static final ExplicitSearchQueryInfo DEFAULT_INSTANCE;
                     private static volatile Parser<ExplicitSearchQueryInfo> PARSER;
                     private int bitField0_;
-                    private String explicitSearchQuery_ = "";
 
                     private ExplicitSearchQueryInfo() {
                     }
@@ -9787,7 +10040,9 @@ public final class PlayMusicLogClient {
                     }
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<ExplicitSearchQueryInfo, Builder> implements ExplicitSearchQueryInfoOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<ExplicitSearchQueryInfo, ExplicitSearchQueryInfo.Builder> implements ExplicitSearchQueryInfoOrBuilder {
+                        public com.google.protobuf.GeneratedMessageLite instance;
+
                         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                             this();
                         }
@@ -9847,7 +10102,8 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class SuggestionInfo extends GeneratedMessageLite<SuggestionInfo, Builder> implements SuggestionInfoOrBuilder {
+                public static final class SuggestionInfo extends GeneratedMessageLite<SuggestionInfo, SuggestionInfo.Builder> implements SuggestionInfoOrBuilder {
+
                     private static final SuggestionInfo DEFAULT_INSTANCE;
                     private static volatile Parser<SuggestionInfo> PARSER;
 
@@ -9985,7 +10241,7 @@ public final class PlayMusicLogClient {
                     }
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<SuggestionInfo, Builder> implements SuggestionInfoOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<SuggestionInfo, SuggestionInfo.Builder> implements SuggestionInfoOrBuilder {
                         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                             this();
                         }
@@ -10035,7 +10291,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<SearchInfo, Builder> implements SearchInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<SearchInfo, SearchInfo.Builder> implements SearchInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -10085,9 +10341,10 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class YouTubeVideoWatchedInfo extends GeneratedMessageLite<YouTubeVideoWatchedInfo, Builder> implements YouTubeVideoWatchedInfoOrBuilder {
+            public static final class YouTubeVideoWatchedInfo extends GeneratedMessageLite<YouTubeVideoWatchedInfo, YouTubeVideoWatchedInfo.Builder> implements YouTubeVideoWatchedInfoOrBuilder {
+
+
                 private static final YouTubeVideoWatchedInfo DEFAULT_INSTANCE;
-                private static volatile Parser<YouTubeVideoWatchedInfo> PARSER;
                 private int bitField0_;
                 private String videoId_ = "";
 
@@ -10106,7 +10363,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<YouTubeVideoWatchedInfo, Builder> implements YouTubeVideoWatchedInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<YouTubeVideoWatchedInfo, YouTubeVideoWatchedInfo.Builder> implements YouTubeVideoWatchedInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -10166,7 +10425,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SoundSearchInfo extends GeneratedMessageLite<SoundSearchInfo, Builder> implements SoundSearchInfoOrBuilder {
+            public static final class SoundSearchInfo extends GeneratedMessageLite<SoundSearchInfo, SoundSearchInfo.Builder> implements SoundSearchInfoOrBuilder {
+
                 private static final SoundSearchInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SoundSearchInfo> PARSER;
                 private int bitField0_;
@@ -10222,6 +10482,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class SoundSearchOutcomeVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new SoundSearchOutcomeVerifier();
 
                         private SoundSearchOutcomeVerifier() {
@@ -10254,7 +10515,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<SoundSearchInfo, Builder> implements SoundSearchInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<SoundSearchInfo, SoundSearchInfo.Builder> implements SoundSearchInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -10314,7 +10577,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class UpsellClickedInfo extends GeneratedMessageLite<UpsellClickedInfo, Builder> implements UpsellClickedInfoOrBuilder {
+            public static final class UpsellClickedInfo extends GeneratedMessageLite<UpsellClickedInfo, UpsellClickedInfo.Builder> implements UpsellClickedInfoOrBuilder {
+
                 private static final UpsellClickedInfo DEFAULT_INSTANCE;
                 private static volatile Parser<UpsellClickedInfo> PARSER;
                 private int bitField0_;
@@ -10359,6 +10623,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class UpsellActionVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new UpsellActionVerifier();
 
                         private UpsellActionVerifier() {
@@ -10397,7 +10662,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<UpsellClickedInfo, Builder> implements UpsellClickedInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<UpsellClickedInfo, UpsellClickedInfo.Builder> implements UpsellClickedInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -10463,7 +10730,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class AutoplayEventInfo extends GeneratedMessageLite<AutoplayEventInfo, Builder> implements AutoplayEventInfoOrBuilder {
+            public static final class AutoplayEventInfo extends GeneratedMessageLite<AutoplayEventInfo, AutoplayEventInfo.Builder> implements AutoplayEventInfoOrBuilder {
+
                 private static final AutoplayEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<AutoplayEventInfo> PARSER;
 
@@ -10525,7 +10793,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<AutoplayEventInfo, Builder> implements AutoplayEventInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<AutoplayEventInfo, AutoplayEventInfo.Builder> implements AutoplayEventInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -10575,7 +10843,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PreviewPlayerEventInfo extends GeneratedMessageLite<PreviewPlayerEventInfo, Builder> implements PreviewPlayerEventInfoOrBuilder {
+            public static final class PreviewPlayerEventInfo extends GeneratedMessageLite<PreviewPlayerEventInfo, PreviewPlayerEventInfo.Builder> implements PreviewPlayerEventInfoOrBuilder {
+
                 private static final PreviewPlayerEventInfo DEFAULT_INSTANCE;
                 private static volatile Parser<PreviewPlayerEventInfo> PARSER;
                 private int bitField0_;
@@ -10623,6 +10892,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class PreviewPlayerEventTypeVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new PreviewPlayerEventTypeVerifier();
 
                         private PreviewPlayerEventTypeVerifier() {
@@ -10655,7 +10925,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<PreviewPlayerEventInfo, Builder> implements PreviewPlayerEventInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<PreviewPlayerEventInfo, PreviewPlayerEventInfo.Builder> implements PreviewPlayerEventInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -10715,7 +10987,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class PlaylistInteractionInfo extends GeneratedMessageLite<PlaylistInteractionInfo, Builder> implements PlaylistInteractionInfoOrBuilder {
+            public static final class PlaylistInteractionInfo extends GeneratedMessageLite<PlaylistInteractionInfo, PlaylistInteractionInfo.Builder> implements PlaylistInteractionInfoOrBuilder {
+
                 private static final PlaylistInteractionInfo DEFAULT_INSTANCE;
                 private static volatile Parser<PlaylistInteractionInfo> PARSER;
 
@@ -10723,7 +10996,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<PlaylistInteractionInfo, Builder> implements PlaylistInteractionInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<PlaylistInteractionInfo, PlaylistInteractionInfo.Builder> implements PlaylistInteractionInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -10777,7 +11050,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<NavigationEventInfo, Builder> implements NavigationEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<NavigationEventInfo, NavigationEventInfo.Builder> implements NavigationEventInfoOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -10824,10 +11097,79 @@ public final class PlayMusicLogClient {
                 DEFAULT_INSTANCE = navigationEventInfo;
                 GeneratedMessageLite.registerDefaultInstance(NavigationEventInfo.class, navigationEventInfo);
             }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class CardClickedInfo extends ExtendableMessageNano<CardClickedInfo> {
+                public int cachedSize;
+
+                public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card card;
+
+                public com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.ClickedOption clickedOption;
+
+                public java.lang.Boolean directClick;
+
+                public CardClickedInfo clear() {
+                    return this;
+                }
+
+                @Override
+                public CardClickedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+                }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AppStartedInfo extends ExtendableMessageNano<AppStartedInfo> {
+                public AppStartedInfo clear() {
+                    return this;
+                }
+                @Override
+                public AppStartedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class CardsImpressionInfo extends ExtendableMessageNano<CardsImpressionInfo> {
+                public CardsImpressionInfo clear() {
+                    return this;
+                }
+                @Override
+                public CardsImpressionInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ListenNowCardClickedInfo extends ExtendableMessageNano<ListenNowCardClickedInfo> {
+                public ListenNowCardClickedInfo clear() {
+                    return this;
+                }
+                @Override
+                public ListenNowCardClickedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class ListenNowCardsFetchInfo extends ExtendableMessageNano<ListenNowCardsFetchInfo> {
+                public ListenNowCardsFetchInfo clear() {
+                    return this;
+                }
+                @Override
+                public ListenNowCardsFetchInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
         }
+            /* Phase01: decompiler dropped this nested proto message; structural stub */
+            public static final class AppStartedInfo extends ExtendableMessageNano<AppStartedInfo> {
+                public AppStartedInfo clear() {
+                    return this;
+                }
+                @Override
+                public AppStartedInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                    return this;
+                }
+            }
 
         /* loaded from: classes2.dex */
-        public static final class SignupEventInfo extends GeneratedMessageLite<SignupEventInfo, Builder> implements SignupEventInfoOrBuilder {
+        public static final class SignupEventInfo extends GeneratedMessageLite<SignupEventInfo, SignupEventInfo.Builder> implements SignupEventInfoOrBuilder {
             private static final SignupEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<SignupEventInfo> PARSER;
 
@@ -10851,7 +11193,7 @@ public final class PlayMusicLogClient {
             public interface WebSignupPageViewInfoOrBuilder extends MessageLiteOrBuilder {
             }
 
-            private SignupEventInfo() {
+            public SignupEventInfo() {
             }
 
             /* loaded from: classes2.dex */
@@ -10901,7 +11243,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class OfferTemplateInfo extends GeneratedMessageLite<OfferTemplateInfo, Builder> implements OfferTemplateInfoOrBuilder {
+            public static final class OfferTemplateInfo extends GeneratedMessageLite<OfferTemplateInfo, OfferTemplateInfo.Builder> implements OfferTemplateInfoOrBuilder {
                 private static final OfferTemplateInfo DEFAULT_INSTANCE;
                 private static volatile Parser<OfferTemplateInfo> PARSER;
 
@@ -10909,7 +11251,7 @@ public final class PlayMusicLogClient {
                 public interface OfferInfoOrBuilder extends MessageLiteOrBuilder {
                 }
 
-                private OfferTemplateInfo() {
+                public OfferTemplateInfo() {
                 }
 
                 /* loaded from: classes2.dex */
@@ -10951,6 +11293,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class AcquireTypeVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new AcquireTypeVerifier();
 
                         private AcquireTypeVerifier() {
@@ -11081,13 +11424,13 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class OfferInfo extends GeneratedMessageLite<OfferInfo, Builder> implements OfferInfoOrBuilder {
+                public static final class OfferInfo extends GeneratedMessageLite<OfferInfo, OfferInfo.Builder> implements OfferInfoOrBuilder {
+
+
+
                     private static final OfferInfo DEFAULT_INSTANCE;
-                    private static volatile Parser<OfferInfo> PARSER;
                     private int bitField0_;
                     private int type_;
-                    private String backendDocid_ = "";
-                    private String offerId_ = "";
 
                     private OfferInfo() {
                     }
@@ -11117,7 +11460,9 @@ public final class PlayMusicLogClient {
                     }
 
                     /* loaded from: classes2.dex */
-                    public static final class Builder extends GeneratedMessageLite.Builder<OfferInfo, Builder> implements OfferInfoOrBuilder {
+                    public static final class Builder extends GeneratedMessageLite.Builder<OfferInfo, OfferInfo.Builder> implements OfferInfoOrBuilder {
+                        public com.google.protobuf.GeneratedMessageLite instance;
+
                         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                             this();
                         }
@@ -11189,7 +11534,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<OfferTemplateInfo, Builder> implements OfferTemplateInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<OfferTemplateInfo, OfferTemplateInfo.Builder> implements OfferTemplateInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -11236,12 +11581,33 @@ public final class PlayMusicLogClient {
                     DEFAULT_INSTANCE = offerTemplateInfo;
                     GeneratedMessageLite.registerDefaultInstance(OfferTemplateInfo.class, offerTemplateInfo);
                 }
+                /* Phase01: decompiler dropped this nested proto message; structural stub */
+                public static final class OfferTemplateLinkInfo extends ExtendableMessageNano<OfferTemplateLinkInfo> {
+                    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo[] _emptyArray;
+
+                    public int cachedSize;
+
+                    public com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo offerInfo;
+
+                    public java.lang.String templateLinkId;
+
+                    public com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.LinkType type;
+
+                    public OfferTemplateLinkInfo clear() {
+                        return this;
+                    }
+
+                    @Override
+                    public OfferTemplateLinkInfo mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                        return this;
+                    }
+                    }
             }
 
             /* loaded from: classes2.dex */
-            public static final class DeviceSignupPageViewInfo extends GeneratedMessageLite<DeviceSignupPageViewInfo, Builder> implements DeviceSignupPageViewInfoOrBuilder {
+            public static final class DeviceSignupPageViewInfo extends GeneratedMessageLite<DeviceSignupPageViewInfo, DeviceSignupPageViewInfo.Builder> implements DeviceSignupPageViewInfoOrBuilder {
+
                 private static final DeviceSignupPageViewInfo DEFAULT_INSTANCE;
-                private static volatile Parser<DeviceSignupPageViewInfo> PARSER;
 
                 private DeviceSignupPageViewInfo() {
                 }
@@ -11325,7 +11691,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<DeviceSignupPageViewInfo, Builder> implements DeviceSignupPageViewInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<DeviceSignupPageViewInfo, DeviceSignupPageViewInfo.Builder> implements DeviceSignupPageViewInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -11375,9 +11741,9 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class WebSignupPageViewInfo extends GeneratedMessageLite<WebSignupPageViewInfo, Builder> implements WebSignupPageViewInfoOrBuilder {
+            public static final class WebSignupPageViewInfo extends GeneratedMessageLite<WebSignupPageViewInfo, WebSignupPageViewInfo.Builder> implements WebSignupPageViewInfoOrBuilder {
+
                 private static final WebSignupPageViewInfo DEFAULT_INSTANCE;
-                private static volatile Parser<WebSignupPageViewInfo> PARSER;
 
                 private WebSignupPageViewInfo() {
                 }
@@ -11452,7 +11818,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<WebSignupPageViewInfo, Builder> implements WebSignupPageViewInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<WebSignupPageViewInfo, WebSignupPageViewInfo.Builder> implements WebSignupPageViewInfoOrBuilder {
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -11502,7 +11868,9 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SubscriptionCancellationInfo extends GeneratedMessageLite<SubscriptionCancellationInfo, Builder> implements SubscriptionCancellationInfoOrBuilder {
+            public static final class SubscriptionCancellationInfo extends GeneratedMessageLite<SubscriptionCancellationInfo, SubscriptionCancellationInfo.Builder> implements SubscriptionCancellationInfoOrBuilder {
+
+
                 private static final SubscriptionCancellationInfo DEFAULT_INSTANCE;
                 private static volatile Parser<SubscriptionCancellationInfo> PARSER;
                 private int bitField0_;
@@ -11572,6 +11940,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class CancellationReasonVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new CancellationReasonVerifier();
 
                         private CancellationReasonVerifier() {
@@ -11611,7 +11980,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionCancellationInfo, Builder> implements SubscriptionCancellationInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionCancellationInfo, SubscriptionCancellationInfo.Builder> implements SubscriptionCancellationInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -11677,7 +12048,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class CurrentOfferInfo extends GeneratedMessageLite<CurrentOfferInfo, Builder> implements CurrentOfferInfoOrBuilder {
+            public static final class CurrentOfferInfo extends GeneratedMessageLite<CurrentOfferInfo, CurrentOfferInfo.Builder> implements CurrentOfferInfoOrBuilder {
+
                 private static final CurrentOfferInfo DEFAULT_INSTANCE;
                 private static volatile Parser<CurrentOfferInfo> PARSER;
                 private int bitField0_;
@@ -11734,6 +12106,7 @@ public final class PlayMusicLogClient {
                     /* JADX INFO: Access modifiers changed from: private */
                     /* loaded from: classes2.dex */
                     public static final class CurrentOfferTypeVerifier implements Internal.EnumVerifier {
+
                         static final Internal.EnumVerifier INSTANCE = new CurrentOfferTypeVerifier();
 
                         private CurrentOfferTypeVerifier() {
@@ -11772,7 +12145,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<CurrentOfferInfo, Builder> implements CurrentOfferInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<CurrentOfferInfo, CurrentOfferInfo.Builder> implements CurrentOfferInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -11838,7 +12213,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<SignupEventInfo, Builder> implements SignupEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<SignupEventInfo, SignupEventInfo.Builder> implements SignupEventInfoOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -11888,7 +12263,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class UploadEventInfo extends GeneratedMessageLite<UploadEventInfo, Builder> implements UploadEventInfoOrBuilder {
+        public static final class UploadEventInfo extends GeneratedMessageLite<UploadEventInfo, UploadEventInfo.Builder> implements UploadEventInfoOrBuilder {
+
             private static final UploadEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<UploadEventInfo> PARSER;
 
@@ -11896,7 +12272,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<UploadEventInfo, Builder> implements UploadEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<UploadEventInfo, UploadEventInfo.Builder> implements UploadEventInfoOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -11950,7 +12326,15 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class DownloadEventInfo extends GeneratedMessageLite<DownloadEventInfo, Builder> implements DownloadEventInfoOrBuilder {
+        public static final class DownloadEventInfo extends GeneratedMessageLite<DownloadEventInfo, DownloadEventInfo.Builder> implements DownloadEventInfoOrBuilder {
+            public java.lang.String finalHttpUrl_;
+
+            public java.lang.String httpRangeHeaderValue_;
+
+            public java.lang.String initialHttpUrl_;
+
+
+
             private static final DownloadEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<DownloadEventInfo> PARSER;
             private int bitField0_;
@@ -12041,6 +12425,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class DownloadEventTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new DownloadEventTypeVerifier();
 
                     private DownloadEventTypeVerifier() {
@@ -12101,6 +12486,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class DownloadContentTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new DownloadContentTypeVerifier();
 
                     private DownloadContentTypeVerifier() {
@@ -12185,6 +12571,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class NetworkTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new NetworkTypeVerifier();
 
                     private NetworkTypeVerifier() {
@@ -12284,6 +12671,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class NetworkSubtypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new NetworkSubtypeVerifier();
 
                     private NetworkSubtypeVerifier() {
@@ -12352,6 +12740,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class DownloadOwnerTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new DownloadOwnerTypeVerifier();
 
                     private DownloadOwnerTypeVerifier() {
@@ -12374,7 +12763,8 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class DownloadPacketLatencyInfo extends GeneratedMessageLite<DownloadPacketLatencyInfo, Builder> implements DownloadPacketLatencyInfoOrBuilder {
+            public static final class DownloadPacketLatencyInfo extends GeneratedMessageLite<DownloadPacketLatencyInfo, DownloadPacketLatencyInfo.Builder> implements DownloadPacketLatencyInfoOrBuilder {
+
                 private static final DownloadPacketLatencyInfo DEFAULT_INSTANCE;
                 private static volatile Parser<DownloadPacketLatencyInfo> PARSER;
                 private int bitField0_;
@@ -12499,7 +12889,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<DownloadPacketLatencyInfo, Builder> implements DownloadPacketLatencyInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<DownloadPacketLatencyInfo, DownloadPacketLatencyInfo.Builder> implements DownloadPacketLatencyInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -12769,7 +13161,9 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<DownloadEventInfo, Builder> implements DownloadEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<DownloadEventInfo, DownloadEventInfo.Builder> implements DownloadEventInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -12937,7 +13331,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class TimingEventInfo extends GeneratedMessageLite<TimingEventInfo, Builder> implements TimingEventInfoOrBuilder {
+        public static final class TimingEventInfo extends GeneratedMessageLite<TimingEventInfo, TimingEventInfo.Builder> implements TimingEventInfoOrBuilder {
+
             private static final TimingEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<TimingEventInfo> PARSER;
             private int bitField0_;
@@ -13049,6 +13444,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class EventTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new EventTypeVerifier();
 
                     private EventTypeVerifier() {
@@ -13113,6 +13509,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class TimingTypeVerifier implements Internal.EnumVerifier {
+
                     static final Internal.EnumVerifier INSTANCE = new TimingTypeVerifier();
 
                     private TimingTypeVerifier() {
@@ -13151,7 +13548,9 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<TimingEventInfo, Builder> implements TimingEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<TimingEventInfo, TimingEventInfo.Builder> implements TimingEventInfoOrBuilder {
+                public com.google.protobuf.GeneratedMessageLite instance;
+
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -13217,7 +13616,8 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class CastEventInfo extends GeneratedMessageLite<CastEventInfo, Builder> implements CastEventInfoOrBuilder {
+        public static final class CastEventInfo extends GeneratedMessageLite<CastEventInfo, CastEventInfo.Builder> implements CastEventInfoOrBuilder {
+
             private static final CastEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<CastEventInfo> PARSER;
 
@@ -13225,7 +13625,7 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<CastEventInfo, Builder> implements CastEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<CastEventInfo, CastEventInfo.Builder> implements CastEventInfoOrBuilder {
                 /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
@@ -13279,12 +13679,12 @@ public final class PlayMusicLogClient {
         }
 
         /* loaded from: classes2.dex */
-        public static final class CastSenderEventInfo extends GeneratedMessageLite<CastSenderEventInfo, Builder> implements CastSenderEventInfoOrBuilder {
+        public static final class CastSenderEventInfo extends GeneratedMessageLite<CastSenderEventInfo, CastSenderEventInfo.Builder> implements CastSenderEventInfoOrBuilder {
             private static final CastSenderEventInfo DEFAULT_INSTANCE;
             private static volatile Parser<CastSenderEventInfo> PARSER;
 
             /* loaded from: classes2.dex */
-            public static final class Builder extends GeneratedMessageLite.Builder<CastSenderEventInfo, Builder> implements CastSenderEventInfoOrBuilder {
+            public static final class Builder extends GeneratedMessageLite.Builder<CastSenderEventInfo, CastSenderEventInfo.Builder> implements CastSenderEventInfoOrBuilder {
                 private Builder() {
                     super(CastSenderEventInfo.DEFAULT_INSTANCE);
                 }
@@ -13299,15 +13699,19 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class SmartSpeakerStatus extends GeneratedMessageLite<SmartSpeakerStatus, Builder> implements SmartSpeakerStatusOrBuilder {
+            public static final class SmartSpeakerStatus extends GeneratedMessageLite<SmartSpeakerStatus, SmartSpeakerStatus.Builder> implements SmartSpeakerStatusOrBuilder {
+
+                public java.lang.String message_;
+
                 private static final SmartSpeakerStatus DEFAULT_INSTANCE;
                 private static volatile Parser<SmartSpeakerStatus> PARSER;
                 private int bitField0_;
                 private int code_;
-                private String message_ = "";
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<SmartSpeakerStatus, Builder> implements SmartSpeakerStatusOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<SmartSpeakerStatus, SmartSpeakerStatus.Builder> implements SmartSpeakerStatusOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(SmartSpeakerStatus.DEFAULT_INSTANCE);
                     }
@@ -13401,14 +13805,16 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class TrackInfo extends GeneratedMessageLite<TrackInfo, Builder> implements TrackInfoOrBuilder {
+            public static final class TrackInfo extends GeneratedMessageLite<TrackInfo, TrackInfo.Builder> implements TrackInfoOrBuilder {
+
+
                 private static final TrackInfo DEFAULT_INSTANCE;
-                private static volatile Parser<TrackInfo> PARSER;
                 private int bitField0_;
-                private String itemId_ = "";
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<TrackInfo, Builder> implements TrackInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<TrackInfo, TrackInfo.Builder> implements TrackInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(TrackInfo.DEFAULT_INSTANCE);
                     }
@@ -13523,7 +13929,7 @@ public final class PlayMusicLogClient {
                 }
             }
 
-            private CastSenderEventInfo() {
+            public CastSenderEventInfo() {
             }
 
             /* loaded from: classes2.dex */
@@ -13947,7 +14353,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class SmartSpeakerStatusCodeVerifier implements Internal.EnumVerifier {
-                    static final Internal.EnumVerifier INSTANCE = new SmartSpeakerStatusCodeVerifier();
+
 
                     private SmartSpeakerStatusCodeVerifier() {
                     }
@@ -13969,12 +14375,12 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class Status extends GeneratedMessageLite<Status, Builder> implements StatusOrBuilder {
+            public static final class Status extends GeneratedMessageLite<Status, Status.Builder> implements StatusOrBuilder {
+
+
                 private static final Status DEFAULT_INSTANCE;
-                private static volatile Parser<Status> PARSER;
                 private int bitField0_;
                 private int code_;
-                private String message_ = "";
 
                 private Status() {
                 }
@@ -14001,7 +14407,9 @@ public final class PlayMusicLogClient {
                 }
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<Status, Builder> implements StatusOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<Status, Status.Builder> implements StatusOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                         this();
                     }
@@ -14071,18 +14479,20 @@ public final class PlayMusicLogClient {
             }
 
             /* loaded from: classes2.dex */
-            public static final class RouteInfo extends GeneratedMessageLite<RouteInfo, Builder> implements RouteInfoOrBuilder {
+            public static final class RouteInfo extends GeneratedMessageLite<RouteInfo, RouteInfo.Builder> implements RouteInfoOrBuilder {
+
+
+
+
+
+
                 private static final RouteInfo DEFAULT_INSTANCE;
-                private static volatile Parser<RouteInfo> PARSER;
                 private int bitField0_;
-                private String routeName_ = "";
-                private String routeId_ = "";
-                private String sessionId_ = "";
-                private String appId_ = "";
-                private String appContext_ = "";
 
                 /* loaded from: classes2.dex */
-                public static final class Builder extends GeneratedMessageLite.Builder<RouteInfo, Builder> implements RouteInfoOrBuilder {
+                public static final class Builder extends GeneratedMessageLite.Builder<RouteInfo, RouteInfo.Builder> implements RouteInfoOrBuilder {
+                    public com.google.protobuf.GeneratedMessageLite instance;
+
                     private Builder() {
                         super(RouteInfo.DEFAULT_INSTANCE);
                     }
@@ -14205,6 +14615,33 @@ public final class PlayMusicLogClient {
                     this.bitField0_ |= 2;
                     this.routeId_ = value;
                 }
+            }
+        }
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        /* Phase01: decompiler dropped enum; rebuilt from dex */
+        public enum AdEventInfo {
+            audioAdEventInfo(0),
+            cachedSize(1),
+            displayAdEventInfo(2),
+            oneof_ad_event_info_(3),
+            videoAdEventInfo(4);
+            private final int value;
+
+            AdEventInfo(int value) {
+                this.value = value;
+            }
+
+            public int getNumber() {
+                return this.value;
+            }
+
+            public static AdEventInfo forNumber(int number) {
+                for (AdEventInfo e : values()) {
+                    if (e.getNumber() == number) {
+                        return e;
+                    }
+                }
+                return null;
             }
         }
     }

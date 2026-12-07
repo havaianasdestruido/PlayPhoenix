@@ -30,7 +30,7 @@ public final class AudioListIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AudioListId extends GeneratedMessageLite<AudioListId, Builder> implements AudioListIdOrBuilder {
+    public static final class AudioListId extends GeneratedMessageLite<AudioListId, AudioListId.Builder> implements AudioListIdOrBuilder {
         private static final AudioListId DEFAULT_INSTANCE;
         private static volatile Parser<AudioListId> PARSER;
         private int typeCase_ = 0;
@@ -142,7 +142,7 @@ public final class AudioListIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<AudioListId, Builder> implements AudioListIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<AudioListId, AudioListId.Builder> implements AudioListIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -247,7 +247,7 @@ public final class AudioListIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CuratedPlaylistId extends GeneratedMessageLite<CuratedPlaylistId, Builder> implements CuratedPlaylistIdOrBuilder {
+    public static final class CuratedPlaylistId extends GeneratedMessageLite<CuratedPlaylistId, CuratedPlaylistId.Builder> implements CuratedPlaylistIdOrBuilder {
         private static final CuratedPlaylistId DEFAULT_INSTANCE;
         private static volatile Parser<CuratedPlaylistId> PARSER;
         private String metajamCompactKey_ = "";
@@ -270,7 +270,7 @@ public final class AudioListIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CuratedPlaylistId, Builder> implements CuratedPlaylistIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CuratedPlaylistId, CuratedPlaylistId.Builder> implements CuratedPlaylistIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -330,7 +330,7 @@ public final class AudioListIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CuratedPodcastEpisodePlaylistId extends GeneratedMessageLite<CuratedPodcastEpisodePlaylistId, Builder> implements CuratedPodcastEpisodePlaylistIdOrBuilder {
+    public static final class CuratedPodcastEpisodePlaylistId extends GeneratedMessageLite<CuratedPodcastEpisodePlaylistId, CuratedPodcastEpisodePlaylistId.Builder> implements CuratedPodcastEpisodePlaylistIdOrBuilder {
         private static final CuratedPodcastEpisodePlaylistId DEFAULT_INSTANCE;
         private static volatile Parser<CuratedPodcastEpisodePlaylistId> PARSER;
         private String metajamCompactKey_ = "";
@@ -343,7 +343,7 @@ public final class AudioListIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CuratedPodcastEpisodePlaylistId, Builder> implements CuratedPodcastEpisodePlaylistIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CuratedPodcastEpisodePlaylistId, CuratedPodcastEpisodePlaylistId.Builder> implements CuratedPodcastEpisodePlaylistIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -397,7 +397,7 @@ public final class AudioListIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LockerPlaylistId extends GeneratedMessageLite<LockerPlaylistId, Builder> implements LockerPlaylistIdOrBuilder {
+    public static final class LockerPlaylistId extends GeneratedMessageLite<LockerPlaylistId, LockerPlaylistId.Builder> implements LockerPlaylistIdOrBuilder {
         private static final LockerPlaylistId DEFAULT_INSTANCE;
         private static volatile Parser<LockerPlaylistId> PARSER;
         private String playlistToken_ = "";
@@ -420,7 +420,7 @@ public final class AudioListIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<LockerPlaylistId, Builder> implements LockerPlaylistIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<LockerPlaylistId, LockerPlaylistId.Builder> implements LockerPlaylistIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -480,7 +480,7 @@ public final class AudioListIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SharedPlaylistId extends GeneratedMessageLite<SharedPlaylistId, Builder> implements SharedPlaylistIdOrBuilder {
+    public static final class SharedPlaylistId extends GeneratedMessageLite<SharedPlaylistId, SharedPlaylistId.Builder> implements SharedPlaylistIdOrBuilder {
         private static final SharedPlaylistId DEFAULT_INSTANCE;
         private static volatile Parser<SharedPlaylistId> PARSER;
         private String playlistToken_ = "";
@@ -493,7 +493,7 @@ public final class AudioListIdV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<SharedPlaylistId, Builder> implements SharedPlaylistIdOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<SharedPlaylistId, SharedPlaylistId.Builder> implements SharedPlaylistIdOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

@@ -32,13 +32,22 @@ public final class DynamiteModule {
         }
 
         @Override // com.google.android.gms.dynamite.DynamiteModule.zzb.zza
-        public int zzb(Context context, String str, boolean z) throws zza {
-            return DynamiteModule.zzb(context, str, z);
+        public int zzb(Context context, String str, boolean z) throws DynamiteModule.zza {
+            try {
+                try {
+            } catch (Exception e2) {
+            }
+                try {
+            } catch (Exception e2) {
+            }
+                return DynamiteModule.zzb(context, str, z);
+            } catch (Exception e2) {
+            }
         }
     };
     public static final zzb zzbiw = new zzb() { // from class: com.google.android.gms.dynamite.DynamiteModule.2
         @Override // com.google.android.gms.dynamite.DynamiteModule.zzb
-        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws zza {
+        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws DynamiteModule.zza {
             zzb.C0027zzb c0027zzb = new zzb.C0027zzb();
             c0027zzb.zzbiE = zzaVar.zzb(context, str, true);
             if (c0027zzb.zzbiE != 0) {
@@ -54,7 +63,7 @@ public final class DynamiteModule {
     };
     public static final zzb zzbix = new zzb() { // from class: com.google.android.gms.dynamite.DynamiteModule.3
         @Override // com.google.android.gms.dynamite.DynamiteModule.zzb
-        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws zza {
+        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws DynamiteModule.zza {
             zzb.C0027zzb c0027zzb = new zzb.C0027zzb();
             c0027zzb.zzbiD = zzaVar.zzJ(context, str);
             if (c0027zzb.zzbiD != 0) {
@@ -70,7 +79,7 @@ public final class DynamiteModule {
     };
     public static final zzb zzbiy = new zzb() { // from class: com.google.android.gms.dynamite.DynamiteModule.4
         @Override // com.google.android.gms.dynamite.DynamiteModule.zzb
-        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws zza {
+        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws DynamiteModule.zza {
             int i;
             zzb.C0027zzb c0027zzb = new zzb.C0027zzb();
             c0027zzb.zzbiD = zzaVar.zzJ(context, str);
@@ -89,7 +98,7 @@ public final class DynamiteModule {
     };
     public static final zzb zzbiz = new zzb() { // from class: com.google.android.gms.dynamite.DynamiteModule.5
         @Override // com.google.android.gms.dynamite.DynamiteModule.zzb
-        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws zza {
+        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws DynamiteModule.zza {
             int i;
             zzb.C0027zzb c0027zzb = new zzb.C0027zzb();
             c0027zzb.zzbiD = zzaVar.zzJ(context, str);
@@ -108,7 +117,7 @@ public final class DynamiteModule {
     };
     public static final zzb zzbiA = new zzb() { // from class: com.google.android.gms.dynamite.DynamiteModule.6
         @Override // com.google.android.gms.dynamite.DynamiteModule.zzb
-        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws zza {
+        public zzb.C0027zzb zza(Context context, String str, zzb.zza zzaVar) throws DynamiteModule.zza {
             zzb.C0027zzb c0027zzb = new zzb.C0027zzb();
             c0027zzb.zzbiD = zzaVar.zzJ(context, str);
             c0027zzb.zzbiE = c0027zzb.zzbiD != 0 ? zzaVar.zzb(context, str, false) : zzaVar.zzb(context, str, true);
@@ -146,7 +155,7 @@ public final class DynamiteModule {
         public interface zza {
             int zzJ(Context context, String str);
 
-            int zzb(Context context, String str, boolean z) throws zza;
+            int zzb(Context context, String str, boolean z) throws DynamiteModule.zza;
         }
 
         /* renamed from: com.google.android.gms.dynamite.DynamiteModule$zzb$zzb  reason: collision with other inner class name */
@@ -157,7 +166,7 @@ public final class DynamiteModule {
             public int zzbiF = 0;
         }
 
-        C0027zzb zza(Context context, String str, zza zzaVar) throws zza;
+        C0027zzb zza(Context context, String str, zza zzaVar) throws DynamiteModule.zza;
     }
 
     private DynamiteModule(Context context) {
@@ -234,7 +243,7 @@ public final class DynamiteModule {
         }
     }
 
-    public static DynamiteModule zza(Context context, zzb zzbVar, String str) throws zza {
+    public static DynamiteModule zza(Context context, zzb zzbVar, String str) throws DynamiteModule.zza {
         zzb.C0027zzb zza2 = zzbVar.zza(context, str, zzbiv);
         int i = zza2.zzbiD;
         int i2 = zza2.zzbiE;
@@ -294,7 +303,7 @@ public final class DynamiteModule {
         }
     }
 
-    private static DynamiteModule zza(Context context, String str, int i) throws zza {
+    private static DynamiteModule zza(Context context, String str, int i) throws DynamiteModule.zza {
         Boolean bool;
         synchronized (DynamiteModule.class) {
             bool = zzbiq;
@@ -305,7 +314,7 @@ public final class DynamiteModule {
         throw new zza("Failed to determine which loading route to use.");
     }
 
-    private static void zza(ClassLoader classLoader) throws zza {
+    private static void zza(ClassLoader classLoader) throws DynamiteModule.zza {
         try {
             zzbis = zzb.zza.zzeb((IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(new Class[0]).newInstance(new Object[0]));
         } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e) {
@@ -313,24 +322,25 @@ public final class DynamiteModule {
         }
     }
 
-    public static int zzb(Context context, String str, boolean z) {
-        Class<?> loadClass;
-        Field declaredField;
+    public static int zzb(Context context, String str, boolean z)  throws IllegalAccessException, ClassNotFoundException, NoSuchFieldException {
+
+        Class<?> loadClass = null;
+        Field declaredField = null;
         Boolean bool;
-        synchronized (DynamiteModule.class) {
+        synchronized (DynamiteModule.class){
             Boolean bool2 = zzbiq;
             if (bool2 == null) {
-                try {
+                {
                     loadClass = context.getApplicationContext().getClassLoader().loadClass(DynamiteLoaderClassLoader.class.getName());
                     declaredField = loadClass.getDeclaredField("sClassLoader");
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException e) {
-                    String valueOf = String.valueOf(e);
-                    StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 30);
-                    sb.append("Failed to load module via V2: ");
-                    sb.append(valueOf);
-                    Log.w("DynamiteModule", sb.toString());
-                    bool2 = Boolean.FALSE;
                 }
+                    // String valueOf = String.valueOf(e);
+                    // StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 30);
+                    // sb.append("Failed to load module via V2: ");
+                    // sb.append(valueOf);
+                    // Log.w("DynamiteModule", sb.toString());
+                    // bool2 = Boolean.FALSE;
+                // }
                 synchronized (loadClass) {
                     ClassLoader classLoader = (ClassLoader) declaredField.get(null);
                     if (classLoader != null) {
@@ -378,7 +388,7 @@ public final class DynamiteModule {
         }
     }
 
-    private static DynamiteModule zzb(Context context, String str, int i) throws zza {
+    private static DynamiteModule zzb(Context context, String str, int i) throws DynamiteModule.zza {
         StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 51);
         sb.append("Selected remote version of ");
         sb.append(str);
@@ -436,7 +446,7 @@ public final class DynamiteModule {
         }
     }
 
-    private static DynamiteModule zzc(Context context, String str, int i) throws zza {
+    private static DynamiteModule zzc(Context context, String str, int i) throws DynamiteModule.zza {
         byte[] bArr;
         com.google.android.gms.dynamite.zzb zzbVar;
         StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 51);
@@ -570,7 +580,7 @@ public final class DynamiteModule {
         return this.zzbiB;
     }
 
-    public IBinder zzdM(String str) throws zza {
+    public IBinder zzdM(String str) throws DynamiteModule.zza {
         try {
             return (IBinder) this.zzbiB.getClassLoader().loadClass(str).newInstance();
         } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e) {

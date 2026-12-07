@@ -9,7 +9,7 @@ import android.content.res.Resources;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.view.MotionEvent;
-import com.google.android.gms.ads.R;
+import com.google.android.music.R;
 import com.google.android.gms.ads.internal.config.Flags;
 import java.util.ArrayList;
 import java.util.List;
@@ -108,7 +108,7 @@ public class zzpm {
                 com.google.android.gms.ads.internal.zzw.zzcX().zzb(zzpm.this.mContext, Intent.createChooser(new Intent("android.intent.action.SEND").setType("text/plain").putExtra("android.intent.extra.TEXT", zzbb), "Share via"));
             }
         });
-        builder.setNegativeButton("Close", new DialogInterface.OnClickListener(this) { // from class: com.google.android.gms.internal.zzpm.3
+        builder.setNegativeButton("Close", new DialogInterface.OnClickListener() { // from class: com.google.android.gms.internal.zzpm.3
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {
             }

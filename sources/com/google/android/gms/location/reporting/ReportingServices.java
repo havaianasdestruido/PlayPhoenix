@@ -31,7 +31,7 @@ public class ReportingServices {
 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
+        public void setResult(R obj) {
             super.zzb((zza<R>) ((Result) obj));
         }
     }

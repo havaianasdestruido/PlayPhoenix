@@ -8,6 +8,9 @@ import java.io.OutputStream;
 /* loaded from: classes2.dex */
 public abstract class StreamBasedParserBase extends JsonParserBase {
     protected byte[] _inputBuffer;
+        public StreamBasedParserBase(IOContext iOContext, int i) {
+            super(iOContext, i);
+        }
     protected InputStream _inputStream;
 
     @Override // org.codehaus.jackson.JsonParser

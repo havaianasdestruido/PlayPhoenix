@@ -385,6 +385,7 @@ public class ArtDownloader {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void handleUpdateProgress(ArtDownloadProgress progress) {
+        boolean r6 = false;
         if (LOGV) {
             String valueOf = String.valueOf(progress);
             StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 4);

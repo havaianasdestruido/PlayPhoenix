@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.dfe.proto2api.Badge;
 
 /* loaded from: classes2.dex */
-public final class SongDetails extends GeneratedMessageLite<SongDetails, Builder> implements SongDetailsOrBuilder {
+public final class SongDetails extends GeneratedMessageLite<SongDetails, SongDetails.Builder> implements SongDetailsOrBuilder {
     private static final SongDetails DEFAULT_INSTANCE;
     private static volatile Parser<SongDetails> PARSER;
     private Badge badge_;
@@ -16,7 +16,7 @@ public final class SongDetails extends GeneratedMessageLite<SongDetails, Builder
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<SongDetails, Builder> implements SongDetailsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<SongDetails, SongDetails.Builder> implements SongDetailsOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

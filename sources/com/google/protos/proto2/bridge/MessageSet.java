@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MessageSet extends GeneratedMessageLite.ExtendableMessage<MessageSet, Builder> implements MessageSetOrBuilder {
+public final class MessageSet extends GeneratedMessageLite.ExtendableMessage<MessageSet, MessageSet.Builder> implements MessageSetOrBuilder {
     private static final MessageSet DEFAULT_INSTANCE;
     private static volatile Parser<MessageSet> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class MessageSet extends GeneratedMessageLite.ExtendableMessage<Mes
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<MessageSet, Builder> implements MessageSetOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<MessageSet, MessageSet.Builder> implements MessageSetOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

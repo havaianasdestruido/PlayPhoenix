@@ -1,4 +1,5 @@
 package com.google.android.material.internal;
+import com.google.android.music.R;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -127,7 +128,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
 
     private StateListDrawable createDefaultBackground() {
         TypedValue typedValue = new TypedValue();
-        if (getContext().getTheme().resolveAttribute(android.support.v7.appcompat.R.attr.colorControlHighlight, typedValue, true)) {
+        if (getContext().getTheme().resolveAttribute(com.google.android.music.R.attr.colorControlHighlight, typedValue, true)) {
             StateListDrawable stateListDrawable = new StateListDrawable();
             stateListDrawable.addState(CHECKED_STATE_SET, new ColorDrawable(typedValue.data));
             stateListDrawable.addState(EMPTY_STATE_SET, new ColorDrawable(0));

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyAppsSecurityClearedAssistContainer extends GeneratedMessageLite<MyAppsSecurityClearedAssistContainer, Builder> implements MyAppsSecurityClearedAssistContainerOrBuilder {
+public final class MyAppsSecurityClearedAssistContainer extends GeneratedMessageLite<MyAppsSecurityClearedAssistContainer, MyAppsSecurityClearedAssistContainer.Builder> implements MyAppsSecurityClearedAssistContainerOrBuilder {
     private static final MyAppsSecurityClearedAssistContainer DEFAULT_INSTANCE;
     private static volatile Parser<MyAppsSecurityClearedAssistContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class MyAppsSecurityClearedAssistContainer extends GeneratedMessage
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MyAppsSecurityClearedAssistContainer, Builder> implements MyAppsSecurityClearedAssistContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MyAppsSecurityClearedAssistContainer, MyAppsSecurityClearedAssistContainer.Builder> implements MyAppsSecurityClearedAssistContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

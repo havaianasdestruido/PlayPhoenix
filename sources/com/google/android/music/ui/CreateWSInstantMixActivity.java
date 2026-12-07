@@ -106,29 +106,29 @@ public class CreateWSInstantMixActivity extends CreateEphemeralMixActivity {
                     remoteSeedId = mix.getRemoteSeedId();
                     break;
                 }
-                break;
-            case 2:
-                i = 3;
-                remoteSeedId = mix.getRemoteSeedId();
-                break;
-            case 3:
-                i = 4;
-                remoteSeedId = mix.getRemoteSeedId();
-                break;
-            case 4:
-                i = 5;
-                remoteSeedId = mix.getRemoteSeedId();
-                break;
-            case 5:
-                i = 8;
-                remoteSeedId = mix.getRemoteSeedId();
-                break;
-            case 6:
-                i = 9;
-                remoteSeedId = mix.getRemoteSeedId();
-                break;
-            default:
-                throw new IllegalStateException("Unhandled seed type");
+                // break;
+            // case 2:
+                // i = 3;
+                // remoteSeedId = mix.getRemoteSeedId();
+                // break;
+            // case 3:
+                // i = 4;
+                // remoteSeedId = mix.getRemoteSeedId();
+                // break;
+            // case 4:
+                // i = 5;
+                // remoteSeedId = mix.getRemoteSeedId();
+                // break;
+            // case 5:
+                // i = 8;
+                // remoteSeedId = mix.getRemoteSeedId();
+                // break;
+            // case 6:
+                // i = 9;
+                // remoteSeedId = mix.getRemoteSeedId();
+                // break;
+            // default:
+                // throw new IllegalStateException("Unhandled seed type");
         }
         return new Pair<>(remoteSeedId, Integer.valueOf(i));
     }

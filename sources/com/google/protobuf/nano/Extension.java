@@ -11,11 +11,21 @@ import java.util.List;
 
 /* loaded from: classes2.dex */
 public class Extension<M extends ExtendableMessageNano<M>, T> {
-    protected final Class<T> clazz;
+
+
+
+
+    public boolean repeated;
+
+    public int tag;
+
+    public int type;
+
+
+
+    public Class<T> clazz;
+
     protected final GeneratedMessageLite<?, ?> defaultInstance;
-    protected final boolean repeated;
-    public final int tag;
-    protected final int type;
 
     public boolean equals(Object other) {
         if (this == other) {

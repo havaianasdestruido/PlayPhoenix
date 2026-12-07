@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogLegacyLogData extends GeneratedMessageLite<DialogLegacyLogData, Builder> implements DialogLegacyLogDataOrBuilder {
+public final class DialogLegacyLogData extends GeneratedMessageLite<DialogLegacyLogData, DialogLegacyLogData.Builder> implements DialogLegacyLogDataOrBuilder {
     private static final DialogLegacyLogData DEFAULT_INSTANCE;
     private static volatile Parser<DialogLegacyLogData> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class DialogLegacyLogData extends GeneratedMessageLite<DialogLegacy
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogLegacyLogData, Builder> implements DialogLegacyLogDataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogLegacyLogData, DialogLegacyLogData.Builder> implements DialogLegacyLogDataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

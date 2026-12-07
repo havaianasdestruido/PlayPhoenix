@@ -509,7 +509,7 @@ public final class DiskLruCache implements Closeable {
         }
 
         public void set(int i, String str) throws IOException {
-            OutputStreamWriter outputStreamWriter;
+            OutputStreamWriter outputStreamWriter = null;
             OutputStreamWriter outputStreamWriter2 = null;
             try {
                 outputStreamWriter = new OutputStreamWriter(newOutputStream(i), Util.UTF_8);
@@ -520,10 +520,9 @@ public final class DiskLruCache implements Closeable {
                 outputStreamWriter.write(str);
                 Util.closeQuietly(outputStreamWriter);
             } catch (Throwable th2) {
-                th = th2;
                 outputStreamWriter2 = outputStreamWriter;
                 Util.closeQuietly(outputStreamWriter2);
-                throw th;
+                throw th2;
             }
         }
 

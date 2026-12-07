@@ -67,7 +67,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         for (int i2 = 0; i2 < this.size; i2++) {
             i = (i * 31) + Float.floatToIntBits(this.array[i2]);
         }
-        return i;
+        return i = null;
     }
 
     @Override // com.google.protobuf.Internal.ProtobufList
@@ -198,7 +198,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
 
     @Override // com.google.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
     public Float remove(int index) {
-        int i;
+        int i = 0;
         ensureIsMutable();
         ensureIndexInRange(index);
         float[] fArr = this.array;

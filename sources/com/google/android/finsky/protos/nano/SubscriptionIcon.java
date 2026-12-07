@@ -1,18 +1,32 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class SubscriptionIcon extends ExtendableMessageNano<SubscriptionIcon> {
-    private int bitField0_;
-    private String contentDescription_;
-    public Common.Image icon;
-    public Link link;
+    public java.lang.String contentDescription_;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image icon;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
 
     public SubscriptionIcon() {
         clear();
@@ -119,7 +133,7 @@ public final class SubscriptionIcon extends ExtendableMessageNano<SubscriptionIc
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.icon;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.icon = image;
             } else if (readTag == 18) {

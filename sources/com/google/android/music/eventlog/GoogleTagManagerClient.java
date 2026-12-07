@@ -1,11 +1,12 @@
 package com.google.android.music.eventlog;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Service;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Message;
 import android.text.TextUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.Arrays;
 
 /* loaded from: classes2.dex */

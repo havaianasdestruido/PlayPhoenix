@@ -11,8 +11,7 @@ import android.support.v4.view.ViewCompat;
 import android.text.TextPaint;
 import android.util.AttributeSet;
 import android.view.View;
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public class StarRatingBar extends View implements StarRatingBarDelegate {
     private String mFormattedRating;

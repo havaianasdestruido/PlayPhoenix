@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WarmWelcomeV3Container extends GeneratedMessageLite<WarmWelcomeV3Container, Builder> implements WarmWelcomeV3ContainerOrBuilder {
+public final class WarmWelcomeV3Container extends GeneratedMessageLite<WarmWelcomeV3Container, WarmWelcomeV3Container.Builder> implements WarmWelcomeV3ContainerOrBuilder {
     private static final WarmWelcomeV3Container DEFAULT_INSTANCE;
     private static volatile Parser<WarmWelcomeV3Container> PARSER;
 
@@ -12,7 +12,7 @@ public final class WarmWelcomeV3Container extends GeneratedMessageLite<WarmWelco
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<WarmWelcomeV3Container, Builder> implements WarmWelcomeV3ContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<WarmWelcomeV3Container, WarmWelcomeV3Container.Builder> implements WarmWelcomeV3ContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

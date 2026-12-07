@@ -3,7 +3,7 @@ package android.support.v4.content.res;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.os.Build;
-import android.support.compat.R;
+import com.google.android.music.R;
 import android.support.v4.provider.FontRequest;
 import android.util.Base64;
 import android.util.TypedValue;

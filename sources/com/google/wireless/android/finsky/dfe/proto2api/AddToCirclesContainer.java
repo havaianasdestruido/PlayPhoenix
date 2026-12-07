@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AddToCirclesContainer extends GeneratedMessageLite<AddToCirclesContainer, Builder> implements AddToCirclesContainerOrBuilder {
+public final class AddToCirclesContainer extends GeneratedMessageLite<AddToCirclesContainer, AddToCirclesContainer.Builder> implements AddToCirclesContainerOrBuilder {
     private static final AddToCirclesContainer DEFAULT_INSTANCE;
     private static volatile Parser<AddToCirclesContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class AddToCirclesContainer extends GeneratedMessageLite<AddToCircl
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AddToCirclesContainer, Builder> implements AddToCirclesContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AddToCirclesContainer, AddToCirclesContainer.Builder> implements AddToCirclesContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

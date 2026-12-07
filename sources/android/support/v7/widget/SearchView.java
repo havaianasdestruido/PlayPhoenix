@@ -18,7 +18,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.support.v4.view.AbsSavedState;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.CollapsibleActionView;
 import android.text.Editable;
 import android.text.SpannableStringBuilder;

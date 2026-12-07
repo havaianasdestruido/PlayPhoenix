@@ -476,61 +476,61 @@ public class TagNormalizer {
                     i5 = i3;
                 }
             }
-            this.zzMarkedPos = i;
-            if (i4 == -1 && this.zzStartRead == this.zzCurrentPos) {
-                this.zzAtEOF = true;
-                return -1;
-            }
-            if (i2 >= 0) {
-                i2 = ZZ_ACTION[i2];
-            }
-            switch (i2) {
-                case 1:
-                case 6:
-                case 12:
-                case 13:
-                case 14:
-                case 15:
-                case 16:
-                case 17:
-                case 18:
-                case 19:
-                case 20:
-                case 21:
-                case 22:
-                    break;
-                case 2:
-                    appendToken();
-                    break;
-                case 3:
-                    this.mResult.append("& ");
-                    break;
-                case 4:
-                    appendSortableNumberFromOffset(0);
-                    break;
-                case 5:
-                    appendSortableNumberFromOffset(1);
-                    break;
-                case 7:
-                    appendAcronym();
-                    break;
-                case 8:
-                    appendNameArticle();
-                    break;
-                case 9:
-                    appendSortableNumberFromOffset(2);
-                    break;
-                case 10:
-                    appendLetters();
-                    break;
-                case 11:
-                    this.mResult.append("pink ");
-                    break;
-                default:
-                    zzScanError(1);
-                    break;
-            }
-            i5 = i3;
+            // unreachable (Phase01): this.zzMarkedPos = i;
+            // if (i4 == -1 && this.zzStartRead == this.zzCurrentPos) {
+                // this.zzAtEOF = true;
+                // return -1;
+            // }
+            // if (i2 >= 0) {
+                // i2 = ZZ_ACTION[i2];
+            // }
+            // switch (i2) {
+                // case 1:
+                // case 6:
+                // case 12:
+                // case 13:
+                // case 14:
+                // case 15:
+                // case 16:
+                // case 17:
+                // case 18:
+                // case 19:
+                // case 20:
+                // case 21:
+                // case 22:
+                    // break;
+                // case 2:
+                    // appendToken();
+                    // break;
+                // case 3:
+                    // this.mResult.append("& ");
+                    // break;
+                // case 4:
+                    // appendSortableNumberFromOffset(0);
+                    // break;
+                // case 5:
+                    // appendSortableNumberFromOffset(1);
+                    // break;
+                // case 7:
+                    // appendAcronym();
+                    // break;
+                // case 8:
+                    // appendNameArticle();
+                    // break;
+                // case 9:
+                    // appendSortableNumberFromOffset(2);
+                    // break;
+                // case 10:
+                    // appendLetters();
+                    // break;
+                // case 11:
+                    // this.mResult.append("pink ");
+                    // break;
+                // default:
+                    // zzScanError(1);
+                    // break;
+            // }
+            // i5 = i3;
         }
     }
 }

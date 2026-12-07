@@ -1,4 +1,5 @@
 package com.google.android.material.floatingactionbutton;
+import com.google.android.music.R;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -23,6 +24,9 @@ import java.util.List;
 
 /* loaded from: classes.dex */
 public class ExtendedFloatingActionButton extends MaterialButton implements CoordinatorLayout.AttachedBehavior {
+        public ExtendedFloatingActionButton(android.content.Context context) {
+            super(context);
+        }
     private final CoordinatorLayout.Behavior<ExtendedFloatingActionButton> behavior;
     private final MotionStrategy extendStrategy;
     private final MotionStrategy hideStrategy;

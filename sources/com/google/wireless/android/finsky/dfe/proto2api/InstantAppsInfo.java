@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class InstantAppsInfo extends GeneratedMessageLite<InstantAppsInfo, Builder> implements InstantAppsInfoOrBuilder {
+public final class InstantAppsInfo extends GeneratedMessageLite<InstantAppsInfo, InstantAppsInfo.Builder> implements InstantAppsInfoOrBuilder {
     private static final InstantAppsInfo DEFAULT_INSTANCE;
     private static volatile Parser<InstantAppsInfo> PARSER;
 
@@ -12,7 +12,7 @@ public final class InstantAppsInfo extends GeneratedMessageLite<InstantAppsInfo,
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<InstantAppsInfo, Builder> implements InstantAppsInfoOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<InstantAppsInfo, InstantAppsInfo.Builder> implements InstantAppsInfoOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

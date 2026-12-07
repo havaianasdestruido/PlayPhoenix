@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AlbumDetails extends GeneratedMessageLite<AlbumDetails, Builder> implements AlbumDetailsOrBuilder {
+public final class AlbumDetails extends GeneratedMessageLite<AlbumDetails, AlbumDetails.Builder> implements AlbumDetailsOrBuilder {
     private static final AlbumDetails DEFAULT_INSTANCE;
     private static volatile Parser<AlbumDetails> PARSER;
 
@@ -12,7 +12,7 @@ public final class AlbumDetails extends GeneratedMessageLite<AlbumDetails, Build
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AlbumDetails, Builder> implements AlbumDetailsOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AlbumDetails, AlbumDetails.Builder> implements AlbumDetailsOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

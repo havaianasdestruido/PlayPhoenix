@@ -67,12 +67,12 @@ final class AtomParsers {
         boolean z;
         int i;
         int i2;
-        int i3;
+        int i3 = 0;
         long[] jArr;
         int[] iArr;
         long[] jArr2;
         int[] iArr2;
-        int i4;
+        int i4 = 0;
         long[] jArr3;
         int[] iArr3;
         long[] jArr4;
@@ -723,7 +723,7 @@ final class AtomParsers {
         String str;
         int i3;
         int i4;
-        String str2;
+        String str2 = null;
         String str3;
         StsdData stsdData;
         int i5;

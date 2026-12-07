@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class ReEngagementInfo extends GeneratedMessageLite<ReEngagementInfo, Builder> implements ReEngagementInfoOrBuilder {
+public final class ReEngagementInfo extends GeneratedMessageLite<ReEngagementInfo, ReEngagementInfo.Builder> implements ReEngagementInfoOrBuilder {
     private static final ReEngagementInfo DEFAULT_INSTANCE;
     private static volatile Parser<ReEngagementInfo> PARSER;
     private Link appDeepLink_;
@@ -17,7 +17,7 @@ public final class ReEngagementInfo extends GeneratedMessageLite<ReEngagementInf
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ReEngagementInfo, Builder> implements ReEngagementInfoOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ReEngagementInfo, ReEngagementInfo.Builder> implements ReEngagementInfoOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -8,7 +8,7 @@ public class ExecutorDelivery implements ResponseDelivery {
     private final Executor mResponsePoster;
 
     public ExecutorDelivery(final Handler handler) {
-        this.mResponsePoster = new Executor(this) { // from class: com.android.volley.ExecutorDelivery.1
+        this.mResponsePoster = new Executor() { // from class: com.android.volley.ExecutorDelivery.1
             @Override // java.util.concurrent.Executor
             public void execute(Runnable command) {
                 handler.post(command);

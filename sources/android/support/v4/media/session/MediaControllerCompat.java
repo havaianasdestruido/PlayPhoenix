@@ -432,45 +432,45 @@ public final class MediaControllerCompat {
                     case 1:
                         Bundle data = message.getData();
                         MediaSessionCompat.ensureClassLoader(data);
-                        Callback.this.onSessionEvent((String) message.obj, data);
+                        MediaControllerCompat.Callback.this.onSessionEvent((String) message.obj, data);
                         return;
                     case 2:
-                        Callback.this.onPlaybackStateChanged((PlaybackStateCompat) message.obj);
+                        MediaControllerCompat.Callback.this.onPlaybackStateChanged((PlaybackStateCompat) message.obj);
                         return;
                     case 3:
-                        Callback.this.onMetadataChanged((MediaMetadataCompat) message.obj);
+                        MediaControllerCompat.Callback.this.onMetadataChanged((MediaMetadataCompat) message.obj);
                         return;
                     case 4:
-                        Callback.this.onAudioInfoChanged((PlaybackInfo) message.obj);
+                        MediaControllerCompat.Callback.this.onAudioInfoChanged((PlaybackInfo) message.obj);
                         return;
                     case 5:
-                        Callback.this.onQueueChanged((List) message.obj);
+                        MediaControllerCompat.Callback.this.onQueueChanged((List) message.obj);
                         return;
                     case 6:
-                        Callback.this.onQueueTitleChanged((CharSequence) message.obj);
+                        MediaControllerCompat.Callback.this.onQueueTitleChanged((CharSequence) message.obj);
                         return;
                     case 7:
                         Bundle bundle = (Bundle) message.obj;
                         MediaSessionCompat.ensureClassLoader(bundle);
-                        Callback.this.onExtrasChanged(bundle);
+                        MediaControllerCompat.Callback.this.onExtrasChanged(bundle);
                         return;
                     case 8:
-                        Callback.this.onSessionDestroyed();
+                        MediaControllerCompat.Callback.this.onSessionDestroyed();
                         return;
                     case 9:
-                        Callback.this.onRepeatModeChanged(((Integer) message.obj).intValue());
+                        MediaControllerCompat.Callback.this.onRepeatModeChanged(((Integer) message.obj).intValue());
                         return;
                     case 10:
                     default:
                         return;
                     case 11:
-                        Callback.this.onCaptioningEnabledChanged(((Boolean) message.obj).booleanValue());
+                        MediaControllerCompat.Callback.this.onCaptioningEnabledChanged(((Boolean) message.obj).booleanValue());
                         return;
                     case 12:
-                        Callback.this.onShuffleModeChanged(((Integer) message.obj).intValue());
+                        MediaControllerCompat.Callback.this.onShuffleModeChanged(((Integer) message.obj).intValue());
                         return;
                     case 13:
-                        Callback.this.onSessionReady();
+                        MediaControllerCompat.Callback.this.onSessionReady();
                         return;
                 }
             }

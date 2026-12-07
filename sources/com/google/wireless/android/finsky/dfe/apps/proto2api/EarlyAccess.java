@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class EarlyAccess extends GeneratedMessageLite<EarlyAccess, Builder> implements EarlyAccessOrBuilder {
+public final class EarlyAccess extends GeneratedMessageLite<EarlyAccess, EarlyAccess.Builder> implements EarlyAccessOrBuilder {
     private static final EarlyAccess DEFAULT_INSTANCE;
     private static volatile Parser<EarlyAccess> PARSER;
 
@@ -12,7 +12,7 @@ public final class EarlyAccess extends GeneratedMessageLite<EarlyAccess, Builder
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<EarlyAccess, Builder> implements EarlyAccessOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<EarlyAccess, EarlyAccess.Builder> implements EarlyAccessOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

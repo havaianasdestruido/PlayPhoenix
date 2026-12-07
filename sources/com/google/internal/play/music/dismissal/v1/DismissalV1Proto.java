@@ -13,7 +13,7 @@ public final class DismissalV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Dismissal extends GeneratedMessageLite<Dismissal, Builder> implements DismissalOrBuilder {
+    public static final class Dismissal extends GeneratedMessageLite<Dismissal, Dismissal.Builder> implements DismissalOrBuilder {
         private static final Dismissal DEFAULT_INSTANCE;
         private static volatile Parser<Dismissal> PARSER;
         private String innerjamLogToken_ = "";
@@ -48,7 +48,7 @@ public final class DismissalV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Dismissal, Builder> implements DismissalOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Dismissal, Dismissal.Builder> implements DismissalOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

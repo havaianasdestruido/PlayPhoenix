@@ -5,7 +5,11 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public abstract class ExtendableMessageNano<M extends ExtendableMessageNano<M>> extends MessageNano {
-    protected FieldArray unknownFieldData;
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.protobuf.nano.MessageNano

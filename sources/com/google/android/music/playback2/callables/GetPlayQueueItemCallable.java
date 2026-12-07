@@ -1,5 +1,7 @@
 package com.google.android.music.playback2.callables;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import com.google.android.music.log.Log;
 import com.google.android.music.net.NetworkConnectivityManager;
 import com.google.android.music.net.NetworkPolicyMonitor;
@@ -8,7 +10,6 @@ import com.google.android.music.playback2.BackendManager;
 import com.google.android.music.playback2.PlayQueueItem;
 import com.google.android.music.playback2.runtime.TaskCallable;
 import com.google.android.music.utils.DebugUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class GetPlayQueueItemCallable implements TaskCallable<PlayQueueItem> {

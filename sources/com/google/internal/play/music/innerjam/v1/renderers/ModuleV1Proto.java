@@ -14,7 +14,7 @@ public final class ModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Module extends GeneratedMessageLite<Module, Builder> implements ModuleOrBuilder {
+    public static final class Module extends GeneratedMessageLite<Module, Module.Builder> implements ModuleOrBuilder {
         private static final Module DEFAULT_INSTANCE;
         private static volatile Parser<Module> PARSER;
         private int rendererCase_;
@@ -24,7 +24,7 @@ public final class ModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Module, Builder> implements ModuleOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Module, Module.Builder> implements ModuleOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

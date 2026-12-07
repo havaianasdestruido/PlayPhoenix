@@ -7,9 +7,21 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class AggregateRatingDecideBadge extends ExtendableMessageNano<AggregateRatingDecideBadge> {
-    public Link allReviewsLink;
-    private int bitField0_;
-    private String reviewsUrl_;
+    public com.google.android.finsky.protos.nano.Link allReviewsLink;
+
+    public java.lang.String reviewsUrl_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
 
     public AggregateRatingDecideBadge() {
         clear();

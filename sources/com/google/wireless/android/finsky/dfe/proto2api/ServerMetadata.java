@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ServerMetadata extends GeneratedMessageLite<ServerMetadata, Builder> implements ServerMetadataOrBuilder {
+public final class ServerMetadata extends GeneratedMessageLite<ServerMetadata, ServerMetadata.Builder> implements ServerMetadataOrBuilder {
     private static final ServerMetadata DEFAULT_INSTANCE;
     private static volatile Parser<ServerMetadata> PARSER;
     private int bitField0_;
@@ -22,7 +22,7 @@ public final class ServerMetadata extends GeneratedMessageLite<ServerMetadata, B
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ServerMetadata, Builder> implements ServerMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ServerMetadata, ServerMetadata.Builder> implements ServerMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

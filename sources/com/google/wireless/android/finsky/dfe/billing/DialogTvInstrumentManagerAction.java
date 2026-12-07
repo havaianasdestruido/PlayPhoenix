@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogTvInstrumentManagerAction extends GeneratedMessageLite<DialogTvInstrumentManagerAction, Builder> implements DialogTvInstrumentManagerActionOrBuilder {
+public final class DialogTvInstrumentManagerAction extends GeneratedMessageLite<DialogTvInstrumentManagerAction, DialogTvInstrumentManagerAction.Builder> implements DialogTvInstrumentManagerActionOrBuilder {
     private static final DialogTvInstrumentManagerAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogTvInstrumentManagerAction> PARSER;
     private int bitField0_;
@@ -17,7 +17,7 @@ public final class DialogTvInstrumentManagerAction extends GeneratedMessageLite<
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogTvInstrumentManagerAction, Builder> implements DialogTvInstrumentManagerActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogTvInstrumentManagerAction, DialogTvInstrumentManagerAction.Builder> implements DialogTvInstrumentManagerActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

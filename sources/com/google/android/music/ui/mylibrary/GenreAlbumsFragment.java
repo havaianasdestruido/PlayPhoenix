@@ -56,7 +56,7 @@ public class GenreAlbumsFragment extends MediaListRecyclerFragment {
 
             @Override // com.google.android.music.utils.async.AsyncRunner
             public void taskCompleted() {
-                FragmentActivity activity = GenreAlbumsFragment.this.getActivity();
+                FragmentActivity activity = (FragmentActivity) GenreAlbumsFragment.this.getActivity();
                 if (activity == null) {
                     return;
                 }

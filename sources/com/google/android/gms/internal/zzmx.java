@@ -109,23 +109,21 @@ public final class zzmx extends zzmo.zza {
     }
 
     private static <T> T zza(Future<T> future, Long l) {
+        RuntimeException e = null;
         try {
             return future.get(l.longValue(), TimeUnit.MILLISECONDS);
-        } catch (InterruptedException e) {
-            zzpf.w("InterruptedException caught while resolving future.", e);
+        } catch (InterruptedException e_caught) {
+            zzpf.w("InterruptedException caught while resolving future.", e_caught);
             Thread.currentThread().interrupt();
             return null;
         } catch (RuntimeException e2) {
-            e = e2;
-            zzpf.w("Exception caught while resolving future", e);
+            zzpf.w("Exception caught while resolving future", e2);
             return null;
         } catch (ExecutionException e3) {
-            e = e3;
-            zzpf.w("Exception caught while resolving future", e);
+            zzpf.w("Exception caught while resolving future", e3);
             return null;
         } catch (TimeoutException e4) {
-            e = e4;
-            zzpf.w("Exception caught while resolving future", e);
+            zzpf.w("Exception caught while resolving future", e4);
             return null;
         }
     }

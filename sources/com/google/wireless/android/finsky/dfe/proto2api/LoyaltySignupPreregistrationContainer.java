@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LoyaltySignupPreregistrationContainer extends GeneratedMessageLite<LoyaltySignupPreregistrationContainer, Builder> implements LoyaltySignupPreregistrationContainerOrBuilder {
+public final class LoyaltySignupPreregistrationContainer extends GeneratedMessageLite<LoyaltySignupPreregistrationContainer, LoyaltySignupPreregistrationContainer.Builder> implements LoyaltySignupPreregistrationContainerOrBuilder {
     private static final LoyaltySignupPreregistrationContainer DEFAULT_INSTANCE;
     private static volatile Parser<LoyaltySignupPreregistrationContainer> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class LoyaltySignupPreregistrationContainer extends GeneratedMessag
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<LoyaltySignupPreregistrationContainer, Builder> implements LoyaltySignupPreregistrationContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<LoyaltySignupPreregistrationContainer, LoyaltySignupPreregistrationContainer.Builder> implements LoyaltySignupPreregistrationContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -9,7 +9,7 @@ import java.io.IOException;
 public class k implements UiElement {
     public static final w<k> GSON_TYPE_ADAPTER = new w<k>() { // from class: com.google.ads.interactivemedia.v3.impl.data.k.1
         @Override // com.google.ads.interactivemedia.v3.a.w
-        public void write(com.google.ads.interactivemedia.v3.a.d.c cVar, k kVar) throws IOException {
+        public void write(com.google.ads.interactivemedia.v3.a.d2.c cVar, k kVar) throws IOException {
             if (kVar == null) {
                 cVar.f();
             } else {
@@ -19,8 +19,8 @@ public class k implements UiElement {
 
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // com.google.ads.interactivemedia.v3.a.w
-        public k read(com.google.ads.interactivemedia.v3.a.d.a aVar) throws IOException {
-            if (aVar.f() == com.google.ads.interactivemedia.v3.a.d.b.NULL) {
+        public k read(com.google.ads.interactivemedia.v3.a.d2.a aVar) throws IOException {
+            if (aVar.f() == com.google.ads.interactivemedia.v3.a.d2.b.NULL) {
                 aVar.j();
                 return null;
             }

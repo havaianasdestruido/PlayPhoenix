@@ -13,7 +13,7 @@ public final class ExpirationPolicyV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ExpirationPolicy extends GeneratedMessageLite<ExpirationPolicy, Builder> implements ExpirationPolicyOrBuilder {
+    public static final class ExpirationPolicy extends GeneratedMessageLite<ExpirationPolicy, ExpirationPolicy.Builder> implements ExpirationPolicyOrBuilder {
         private static final ExpirationPolicy DEFAULT_INSTANCE;
         private static volatile Parser<ExpirationPolicy> PARSER;
         private Duration pollInterval_;
@@ -41,7 +41,7 @@ public final class ExpirationPolicyV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ExpirationPolicy, Builder> implements ExpirationPolicyOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ExpirationPolicy, ExpirationPolicy.Builder> implements ExpirationPolicyOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

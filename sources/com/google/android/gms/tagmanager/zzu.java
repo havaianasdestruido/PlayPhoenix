@@ -185,7 +185,7 @@ public class zzu implements DataLayer.zzc {
                 }
                 byteArrayOutputStream.close();
                 return null;
-            } catch (Throwable th) {
+            } catch (final Throwable th) {
                 th = th;
                 objectOutputStream2 = objectOutputStream;
                 if (objectOutputStream2 != null) {
@@ -201,23 +201,24 @@ public class zzu implements DataLayer.zzc {
         } catch (IOException e5) {
             objectOutputStream = null;
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 
-    private Object zzW(byte[] bArr) {
-        ObjectInputStream objectInputStream;
+    private Object zzW(byte[] bArr) throws IOException {
+        Throwable th = null;
+        ObjectInputStream objectInputStream = null;
         ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
         ObjectInputStream objectInputStream2 = null;
         try {
             objectInputStream = new ObjectInputStream(byteArrayInputStream);
         } catch (IOException e) {
             objectInputStream = null;
-        } catch (ClassNotFoundException e2) {
+        } catch (Throwable th_c) {
             objectInputStream = null;
-        } catch (Throwable th) {
-            th = th;
         }
+            // th_caught = th_caught;
+        // }
         try {
             Object readObject = objectInputStream.readObject();
             try {
@@ -231,33 +232,28 @@ public class zzu implements DataLayer.zzc {
                 try {
                     objectInputStream.close();
                 } catch (IOException e5) {
-                    return null;
                 }
             }
             byteArrayInputStream.close();
-            return null;
         } catch (ClassNotFoundException e6) {
             if (objectInputStream != null) {
                 try {
                     objectInputStream.close();
                 } catch (IOException e7) {
-                    return null;
                 }
             }
             byteArrayInputStream.close();
-            return null;
         } catch (Throwable th2) {
-            th = th2;
             objectInputStream2 = objectInputStream;
             if (objectInputStream2 != null) {
                 try {
                     objectInputStream2.close();
                 } catch (IOException e8) {
-                    throw th;
+                    // removed redundant rethrow: throw th;
                 }
             }
             byteArrayInputStream.close();
-            throw th;
+            // removed redundant rethrow: throw th;
         }
     }
 
@@ -372,7 +368,10 @@ public class zzu implements DataLayer.zzc {
     private List<DataLayer.zza> zzaf(List<zzb> list) {
         ArrayList arrayList = new ArrayList();
         for (zzb zzbVar : list) {
-            arrayList.add(new DataLayer.zza(zzbVar.zzBp, zzW(zzbVar.zzcud)));
+            try {
+                arrayList.add(new DataLayer.zza(zzbVar.zzBp, zzW(zzbVar.zzcud)));
+            } catch (IOException e2) {
+            }
         }
         return arrayList;
     }

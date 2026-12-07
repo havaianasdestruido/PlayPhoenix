@@ -9,16 +9,38 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class TvSeasonDetails extends ExtendableMessageNano<TvSeasonDetails> {
-    private int bitField0_;
-    private String broadcaster_;
-    private String contentAppsUrl_;
-    private int episodeCount_;
-    private int expectedEpisodeCount_;
-    private boolean inProgress_;
-    private String parentDetailsUrl_;
-    private String releaseDate_;
-    private int seasonIndex_;
-    public WatchAction[] watchAction;
+    public java.lang.String broadcaster_;
+
+    public java.lang.String contentAppsUrl_;
+
+    public java.lang.String parentDetailsUrl_;
+
+    public java.lang.String releaseDate_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.android.finsky.protos.nano.WatchAction[] watchAction;
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+    public int episodeCount_;
+
+    public int expectedEpisodeCount_;
+
+    public boolean inProgress_;
+
+
+
+    public int seasonIndex_;
+
+
+
+
+
 
     public TvSeasonDetails() {
         clear();

@@ -46,7 +46,7 @@ public class SearchManagerHandler {
     }
 
     private static int getPlaylistTracksCount(DatabaseWrapper db, String listName) {
-        ColumnIndexableCursor rawQuery;
+        ColumnIndexableCursor rawQuery = null;
         ColumnIndexableCursor columnIndexableCursor = null;
         try {
             rawQuery = db.rawQuery("SELECT Id FROM LISTS WHERE Name=?", new String[]{listName}, null);
@@ -63,10 +63,9 @@ public class SearchManagerHandler {
             IOUtils.safeClose(columnIndexableCursor);
             return i2;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = rawQuery;
             IOUtils.safeClose(columnIndexableCursor);
-            throw th;
+            throw th2;
         }
     }
 

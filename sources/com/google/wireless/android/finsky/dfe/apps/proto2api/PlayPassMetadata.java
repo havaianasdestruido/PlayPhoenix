@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayPassMetadata extends GeneratedMessageLite<PlayPassMetadata, Builder> implements PlayPassMetadataOrBuilder {
+public final class PlayPassMetadata extends GeneratedMessageLite<PlayPassMetadata, PlayPassMetadata.Builder> implements PlayPassMetadataOrBuilder {
     private static final PlayPassMetadata DEFAULT_INSTANCE;
     private static volatile Parser<PlayPassMetadata> PARSER;
 
@@ -12,7 +12,7 @@ public final class PlayPassMetadata extends GeneratedMessageLite<PlayPassMetadat
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassMetadata, Builder> implements PlayPassMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PlayPassMetadata, PlayPassMetadata.Builder> implements PlayPassMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

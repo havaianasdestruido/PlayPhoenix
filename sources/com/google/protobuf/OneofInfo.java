@@ -4,8 +4,8 @@ import java.lang.reflect.Field;
 
 /* loaded from: classes2.dex */
 final class OneofInfo {
-    private final Field caseField;
-    private final Field valueField;
+    private Field caseField = null;
+    private Field valueField = null;
 
     public Field getCaseField() {
         return this.caseField;

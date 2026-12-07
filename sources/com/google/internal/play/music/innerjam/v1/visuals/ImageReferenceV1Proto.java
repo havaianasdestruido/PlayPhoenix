@@ -146,7 +146,7 @@ public final class ImageReferenceV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ImageReference extends GeneratedMessageLite<ImageReference, Builder> implements ImageReferenceOrBuilder {
+    public static final class ImageReference extends GeneratedMessageLite<ImageReference, ImageReference.Builder> implements ImageReferenceOrBuilder {
         private static final ImageReference DEFAULT_INSTANCE;
         private static volatile Parser<ImageReference> PARSER;
         private int aspectRatio_;
@@ -181,7 +181,7 @@ public final class ImageReferenceV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ImageReference, Builder> implements ImageReferenceOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ImageReference, ImageReference.Builder> implements ImageReferenceOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

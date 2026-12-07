@@ -415,7 +415,11 @@ public abstract class BaseCacheManager<ProgressType extends DownloadProgress, Re
     /* JADX INFO: Access modifiers changed from: protected */
     public UUID getSelectedStorageVolumeId() {
         try {
-            return MusicPreferences.getMusicPreferences(this.mContext, this).getSelectedStorageVolumeId();
+            try {
+                return MusicPreferences.getMusicPreferences(this.mContext, this).getSelectedStorageVolumeId();
+            } catch (Throwable e2) {
+            }
+            return null;
         } finally {
             MusicPreferences.releaseMusicPreferences(this);
         }

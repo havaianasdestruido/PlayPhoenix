@@ -96,12 +96,18 @@ public final class ProcessStats {
         return processName;
     }
 
-    public static String getCurrentProcessName() {
-        return getProcessNameFromProcFile(Process.myPid());
+    public static String getCurrentProcessName()  {
+
+        try {
+            return getProcessNameFromProcFile(Process.myPid());
+        } catch (Throwable e2) {
+        }
+        return null;
     }
 
-    private static String getProcessNameFromProcFile(int pid) {
-        BufferedReader bufferedReader;
+    private static String getProcessNameFromProcFile(int pid)  throws Throwable {
+        Throwable th = null;
+        BufferedReader bufferedReader = null;
         String str = null;
         str = null;
         str = null;
@@ -118,8 +124,8 @@ public final class ProcessStats {
                 bufferedReader = new BufferedReader(new FileReader(sb.toString()));
             } catch (IOException e) {
                 bufferedReader = null;
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th_caught) {
+                th_caught = th_caught;
             }
             try {
                 str = bufferedReader.readLine().trim();
@@ -130,7 +136,6 @@ public final class ProcessStats {
                 }
                 return str;
             } catch (Throwable th2) {
-                th = th2;
                 bufferedReader2 = bufferedReader;
                 if (bufferedReader2 != null) {
                     try {

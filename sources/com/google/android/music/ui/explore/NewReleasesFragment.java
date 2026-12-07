@@ -79,7 +79,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected String getSelectedFilterTitle() {
+    public String getSelectedFilterTitle() {
         GenreEntry genreEntry = (GenreEntry) getCurrentFilter();
         if (genreEntry == null) {
             return null;
@@ -125,7 +125,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int[] getSegmentIds() {
+    public int[] getSegmentIds() {
         if (getPreferences().isEligibleForSubscription()) {
             return new int[]{302, 300, 301};
         }
@@ -133,7 +133,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected void notifyFilterCleared() {
+    public void notifyFilterCleared() {
         notifyFilterChanged((GenreEntry) null);
     }
 
@@ -221,7 +221,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected void configureRecyclerView() {
+    public void configureRecyclerView() {
         super.configureRecyclerView();
         GridLayoutManager gridLayoutManager = new GridLayoutManager(getActivity(), getScreenColumns(), 1, false);
         gridLayoutManager.setSpanSizeLookup(new NewReleaseSpanLookup(getSegmentedAdapter(), getScreenColumns()));
@@ -230,7 +230,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int getScreenColumns() {
+    public int getScreenColumns() {
         return this.mScreenColumns;
     }
 

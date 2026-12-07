@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RewardsContainer extends GeneratedMessageLite<RewardsContainer, Builder> implements RewardsContainerOrBuilder {
+public final class RewardsContainer extends GeneratedMessageLite<RewardsContainer, RewardsContainer.Builder> implements RewardsContainerOrBuilder {
     private static final RewardsContainer DEFAULT_INSTANCE;
     private static volatile Parser<RewardsContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class RewardsContainer extends GeneratedMessageLite<RewardsContaine
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<RewardsContainer, Builder> implements RewardsContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<RewardsContainer, RewardsContainer.Builder> implements RewardsContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

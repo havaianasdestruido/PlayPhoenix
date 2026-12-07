@@ -15,6 +15,9 @@ public interface IContentFiltersService extends IInterface {
 
     /* loaded from: classes.dex */
     public static abstract class Stub extends BaseStub implements IContentFiltersService {
+        public Stub(android.content.Context context) {
+    super(null);
+}
         public static IContentFiltersService asInterface(IBinder obj) {
             if (obj == null) {
                 return null;

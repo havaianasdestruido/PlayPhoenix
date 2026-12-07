@@ -1,11 +1,12 @@
 package com.google.android.music.ui;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Activity;
 import android.view.View;
 import com.google.android.music.Factory;
 import com.google.android.music.models.SignupNavigationContext;
 import com.google.android.music.ui.tutorial.TutorialUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class SubscriptionUpsellController {

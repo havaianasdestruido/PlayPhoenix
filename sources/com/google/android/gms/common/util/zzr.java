@@ -3,6 +3,7 @@ package com.google.android.gms.common.util;
 /* loaded from: classes.dex */
 public class zzr {
     public static int zza(byte[] bArr, int i, int i2, int i3) {
+        boolean r6 = false;
         int i4 = (i2 & (-4)) + i;
         while (i < i4) {
             int i5 = ((bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | (bArr[i + 3] << 24)) * (-862048943);
@@ -13,7 +14,7 @@ public class zzr {
         int i7 = i2 & 3;
         if (i7 != 1) {
             if (i7 != 2) {
-                r6 = i7 == 3 ? (bArr[i4 + 2] & 255) << 16 : 0;
+                r6 = (i7 == 3 ? (bArr[i4 + 2] & 255) << 16 : 0) != 0;
                 int i8 = i3 ^ i2;
                 int i9 = (i8 ^ (i8 >>> 16)) * (-2048144789);
                 int i10 = (i9 ^ (i9 >>> 13)) * (-1028477387);

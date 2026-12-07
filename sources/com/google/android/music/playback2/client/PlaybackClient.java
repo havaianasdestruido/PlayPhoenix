@@ -1,5 +1,7 @@
 package com.google.android.music.playback2.client;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
@@ -24,7 +26,6 @@ import com.google.android.music.sync.google.gcm.IntentUtils;
 import com.google.android.music.utils.ApplicationVisibilityTracker;
 import com.google.android.music.utils.DebugUtils;
 import com.google.common.collect.Sets;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 

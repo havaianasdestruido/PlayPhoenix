@@ -429,6 +429,7 @@ public class MusicApiClientImpl implements MusicApiClient {
     }
 
     public <T extends MusicQueueableSyncEntity> MusicApiClient.GetResult<T> getItems(Account account, int pageSize, String etag, long updatedMin, String continuationToken, T itemInstance, boolean supportsPost, HashMap<String, Object> protocolState) throws SyncHttpException, IOException, AuthenticatorException, BadRequestException, ForbiddenException, ServiceUnavailableException, InvalidDataException, ResourceNotFoundException, NotModifiedException {
+        ConflictException e = null;
         MusicUrl musicUrl;
         HttpRequestCreator httpRequestCreator;
         InputStream inputStream;

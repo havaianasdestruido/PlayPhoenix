@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.dfe.proto2api.Link;
 
 /* loaded from: classes2.dex */
-public final class AlsoAvailableAsLink extends GeneratedMessageLite<AlsoAvailableAsLink, Builder> implements AlsoAvailableAsLinkOrBuilder {
+public final class AlsoAvailableAsLink extends GeneratedMessageLite<AlsoAvailableAsLink, AlsoAvailableAsLink.Builder> implements AlsoAvailableAsLinkOrBuilder {
     private static final AlsoAvailableAsLink DEFAULT_INSTANCE;
     private static volatile Parser<AlsoAvailableAsLink> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class AlsoAvailableAsLink extends GeneratedMessageLite<AlsoAvailabl
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AlsoAvailableAsLink, Builder> implements AlsoAvailableAsLinkOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AlsoAvailableAsLink, AlsoAvailableAsLink.Builder> implements AlsoAvailableAsLinkOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

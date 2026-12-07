@@ -204,31 +204,17 @@ public class ExploreContentProviderHelper {
         if (musicGenresResponse == null) {
             try {
                 MusicGenresResponseJson exploreGenres = client.getExploreGenres(parentGenreId);
-                if (exploreGenres != null) {
-                    try {
-                        if (exploreGenres.mGenres != null && !exploreGenres.mGenres.isEmpty() && exploreGenres.mGenres.get(0).mId != null) {
-                            contentCache.putMusicGenresResponse(parentGenreId, exploreGenres);
-                            return exploreGenres;
-                        }
-                    } catch (IOException e) {
-                        e = e;
-                        musicGenresResponse = exploreGenres;
-                        Log.w("MusicExploreCPHelper", e.getMessage(), e);
-                        return musicGenresResponse;
-                    } catch (InterruptedException e2) {
-                        e = e2;
-                        musicGenresResponse = exploreGenres;
-                        Log.w("MusicExploreCPHelper", e.getMessage(), e);
-                        return musicGenresResponse;
-                    }
+                if (exploreGenres != null && exploreGenres.mGenres != null && !exploreGenres.mGenres.isEmpty() && exploreGenres.mGenres.get(0).mId != null) {
+                    contentCache.putMusicGenresResponse(parentGenreId, exploreGenres);
+                    return exploreGenres;
                 }
-                Log.w("MusicExploreCPHelper", "Incomplete data");
-                return null;
             } catch (IOException e3) {
-                e = e3;
+                Log.w("MusicExploreCPHelper", e3.getMessage(), e3);
             } catch (InterruptedException e4) {
-                e = e4;
+                Log.w("MusicExploreCPHelper", e4.getMessage(), e4);
             }
+            Log.w("MusicExploreCPHelper", "Incomplete data");
+            return null;
         }
         return musicGenresResponse;
     }
@@ -258,5 +244,5 @@ public class ExploreContentProviderHelper {
 
     private static void invalideNewReleaseCache(Context context) {
         ContentCache.getInstance(context).removeNewReleaseResponse();
-    }
+}
 }

@@ -8,7 +8,7 @@ import java.util.concurrent.TimeUnit;
 
 /* loaded from: classes.dex */
 public class zzaag<R extends Result> extends PendingResult<R> {
-    private final Status zzaiT;
+    private Status zzaiT = null;
 
     @Override // com.google.android.gms.common.api.PendingResult
     public R await() {

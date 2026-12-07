@@ -77,7 +77,7 @@ public final class AttributedTextV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AttributedText extends GeneratedMessageLite<AttributedText, Builder> implements AttributedTextOrBuilder {
+    public static final class AttributedText extends GeneratedMessageLite<AttributedText, AttributedText.Builder> implements AttributedTextOrBuilder {
         private static final AttributedText DEFAULT_INSTANCE;
         private static volatile Parser<AttributedText> PARSER;
         private static final Internal.ListAdapter.Converter<Integer, TextDecoration> decoration_converter_ = new Internal.ListAdapter.Converter<Integer, TextDecoration>() { // from class: com.google.internal.play.music.innerjam.v1.visuals.AttributedTextV1Proto.AttributedText.1
@@ -114,7 +114,7 @@ public final class AttributedTextV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<AttributedText, Builder> implements AttributedTextOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<AttributedText, AttributedText.Builder> implements AttributedTextOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

@@ -1,5 +1,7 @@
 package com.google.android.music.ui;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.database.Cursor;
 import android.util.Log;
@@ -10,7 +12,6 @@ import com.google.android.music.document.Document;
 import com.google.android.music.ui.cardlib.layout.PlayCardClusterMetadata;
 import com.google.android.music.ui.cardlib.layout.PlayCardView;
 import com.google.android.music.ui.common.AlbumGridFragment;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class AlbumsAdapter extends FakeNthCardMediaListCardAdapter {

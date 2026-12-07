@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogLogAction extends GeneratedMessageLite<DialogLogAction, Builder> implements DialogLogActionOrBuilder {
+public final class DialogLogAction extends GeneratedMessageLite<DialogLogAction, DialogLogAction.Builder> implements DialogLogActionOrBuilder {
     private static final DialogLogAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogLogAction> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class DialogLogAction extends GeneratedMessageLite<DialogLogAction,
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogLogAction, Builder> implements DialogLogActionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogLogAction, DialogLogAction.Builder> implements DialogLogActionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

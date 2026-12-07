@@ -15,7 +15,7 @@ public final class ContentPageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ContentPage extends GeneratedMessageLite<ContentPage, Builder> implements ContentPageOrBuilder {
+    public static final class ContentPage extends GeneratedMessageLite<ContentPage, ContentPage.Builder> implements ContentPageOrBuilder {
         private static final ContentPage DEFAULT_INSTANCE;
         private static volatile Parser<ContentPage> PARSER;
         private ExpirationPolicyV1Proto.ExpirationPolicy expirationPolicy_;
@@ -68,7 +68,7 @@ public final class ContentPageV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ContentPage, Builder> implements ContentPageOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ContentPage, ContentPage.Builder> implements ContentPageOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

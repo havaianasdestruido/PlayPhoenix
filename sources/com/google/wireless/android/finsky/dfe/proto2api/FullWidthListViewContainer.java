@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class FullWidthListViewContainer extends GeneratedMessageLite<FullWidthListViewContainer, Builder> implements FullWidthListViewContainerOrBuilder {
+public final class FullWidthListViewContainer extends GeneratedMessageLite<FullWidthListViewContainer, FullWidthListViewContainer.Builder> implements FullWidthListViewContainerOrBuilder {
     private static final FullWidthListViewContainer DEFAULT_INSTANCE;
     private static volatile Parser<FullWidthListViewContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class FullWidthListViewContainer extends GeneratedMessageLite<FullW
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<FullWidthListViewContainer, Builder> implements FullWidthListViewContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<FullWidthListViewContainer, FullWidthListViewContainer.Builder> implements FullWidthListViewContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

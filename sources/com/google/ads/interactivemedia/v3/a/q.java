@@ -27,7 +27,7 @@ public final class q extends l {
             this.b = String.valueOf(((Character) obj).charValue());
             return;
         }
-        com.google.ads.interactivemedia.v3.a.b.a.a((obj instanceof Number) || b(obj));
+        com.google.ads.interactivemedia.v3.a.b2.a.a((obj instanceof Number) || b(obj));
         this.b = obj;
     }
 
@@ -55,7 +55,7 @@ public final class q extends l {
     @Override // com.google.ads.interactivemedia.v3.a.l
     public Number a() {
         Object obj = this.b;
-        return obj instanceof String ? new com.google.ads.interactivemedia.v3.a.b.f((String) this.b) : (Number) obj;
+        return obj instanceof String ? new com.google.ads.interactivemedia.v3.a.b2.f((String) this.b) : (Number) obj;
     }
 
     public boolean q() {

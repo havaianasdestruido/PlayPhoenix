@@ -1,5 +1,7 @@
 package com.google.android.music.awareness.modules;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Log;
@@ -14,7 +16,6 @@ import com.google.android.music.sync.google.model.ContextTriggerJson;
 import com.google.android.music.utils.ConfigUtils;
 import com.google.common.base.Optional;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;

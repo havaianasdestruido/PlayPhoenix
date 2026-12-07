@@ -59,34 +59,33 @@ public class Platform {
             try {
                 Class<?> cls = Class.forName("android.net.TrafficStats");
                 method2 = cls.getMethod("tagSocket", Socket.class);
-                try {
+                {
                     method = cls.getMethod("untagSocket", Socket.class);
                     try {
                         Class.forName("android.net.Network");
                         optionalMethod = new OptionalMethod(byte[].class, "getAlpnSelectedProtocol", new Class[0]);
                     } catch (ClassNotFoundException e2) {
                         optionalMethod = null;
-                    } catch (NoSuchMethodException e3) {
-                        optionalMethod = null;
                     }
-                } catch (ClassNotFoundException | NoSuchMethodException e4) {
-                    method = null;
-                    optionalMethod = null;
+                        // optionalMethod = null;
+                    // }
                 }
+                    // method = null;
+                    // optionalMethod = null;
+                // }
             } catch (ClassNotFoundException | NoSuchMethodException e5) {
                 method = null;
                 method2 = null;
                 optionalMethod = null;
             }
-            try {
+            {
                 optionalMethod4 = new OptionalMethod(null, "setAlpnProtocols", byte[].class);
-            } catch (ClassNotFoundException e6) {
-            } catch (NoSuchMethodException e7) {
-                optionalMethod2 = null;
-                optionalMethod3 = optionalMethod;
-                method3 = method;
-                return new Android(optionalMethod5, optionalMethod6, method2, method3, optionalMethod3, optionalMethod2);
             }
+                // optionalMethod2 = null;
+                // optionalMethod3 = optionalMethod;
+                // method3 = method;
+                // return new Android(optionalMethod5, optionalMethod6, method2, method3, optionalMethod3, optionalMethod2);
+            // }
             optionalMethod2 = optionalMethod4;
             optionalMethod3 = optionalMethod;
             method3 = method;

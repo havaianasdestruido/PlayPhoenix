@@ -7,9 +7,21 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PromotionCampaignStepButton extends ExtendableMessageNano<PromotionCampaignStepButton> {
-    private int bitField0_;
-    public Link link;
-    private String text_;
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public java.lang.String text_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
 
     public PromotionCampaignStepButton() {
         clear();

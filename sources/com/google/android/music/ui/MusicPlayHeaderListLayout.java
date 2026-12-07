@@ -131,7 +131,7 @@ public class MusicPlayHeaderListLayout extends PlayHeaderListLayout {
                 });
             }
         };
-        this.mRestrictionsEnabledOnClickListener = new View.OnClickListener(this) { // from class: com.google.android.music.ui.MusicPlayHeaderListLayout$$Lambda$0
+        this.mRestrictionsEnabledOnClickListener = new View.OnClickListener() { // from class: com.google.android.music.ui.MusicPlayHeaderListLayout$$Lambda$0
             private final MusicPlayHeaderListLayout arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

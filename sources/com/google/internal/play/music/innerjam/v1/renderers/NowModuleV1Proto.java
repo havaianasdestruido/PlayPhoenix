@@ -17,7 +17,7 @@ public final class NowModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NowModule extends GeneratedMessageLite<NowModule, Builder> implements NowModuleOrBuilder {
+    public static final class NowModule extends GeneratedMessageLite<NowModule, NowModule.Builder> implements NowModuleOrBuilder {
         private static final NowModule DEFAULT_INSTANCE;
         private static volatile Parser<NowModule> PARSER;
         private NowSection singleSection_;
@@ -26,7 +26,7 @@ public final class NowModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<NowModule, Builder> implements NowModuleOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<NowModule, NowModule.Builder> implements NowModuleOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -115,7 +115,7 @@ public final class NowModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NowSection extends GeneratedMessageLite<NowSection, Builder> implements NowSectionOrBuilder {
+    public static final class NowSection extends GeneratedMessageLite<NowSection, NowSection.Builder> implements NowSectionOrBuilder {
         private static final NowSection DEFAULT_INSTANCE;
         private static volatile Parser<NowSection> PARSER;
         private int contentCase_;
@@ -125,7 +125,7 @@ public final class NowModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<NowSection, Builder> implements NowSectionOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<NowSection, NowSection.Builder> implements NowSectionOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

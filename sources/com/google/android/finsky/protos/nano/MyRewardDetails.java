@@ -7,13 +7,32 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class MyRewardDetails extends ExtendableMessageNano<MyRewardDetails> {
-    private int bitField0_;
-    private String buttonLabel_;
-    private String expirationDescription_;
-    private long expirationTimeMillis_;
-    public Link linkAction;
-    public DocV2 purchaseDoc;
-    private String remainingRewardDescription_;
+    public java.lang.String buttonLabel_;
+
+    public java.lang.String expirationDescription_;
+
+    public com.google.android.finsky.protos.nano.Link linkAction;
+
+    public com.google.android.finsky.protos.nano.DocV2 purchaseDoc;
+
+    public java.lang.String remainingRewardDescription_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+
+    public int cachedSize;
+
+
+    public long expirationTimeMillis_;
+
+
+
+
+
+
+
 
     public MyRewardDetails() {
         clear();

@@ -16,7 +16,7 @@ import com.google.android.music.ui.ads.BaseActivityBannerAdsView;
 /* loaded from: classes2.dex */
 public class RadioPageActivity extends TrackUsageActivity {
     @Override // com.google.android.music.ui.TrackUsageActivity, com.google.android.music.ui.BaseActivity, com.google.android.music.lifecycle.LifecycleLoggedAppCompatActivity, android.support.v7.app.AppCompatActivity, android.support.v4.app.FragmentActivity, androidx.activity.ComponentActivity, android.support.v4.app.SupportActivity, android.app.Activity
-    protected void onCreate(Bundle savedState) {
+    public void onCreate(Bundle savedState) {
         super.onCreate(savedState);
         if (getContent() == null) {
             replaceContent(RadioContainerFragment.newInstance(getIntent()), false);

@@ -5,8 +5,7 @@ import android.content.res.TypedArray;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import com.google.android.gms.ads.AdSize;
-import com.google.android.gms.ads_lite.R;
-
+import com.google.android.music.R;
 @zzlz
 /* loaded from: classes.dex */
 public final class zzem {

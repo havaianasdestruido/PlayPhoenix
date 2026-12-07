@@ -166,9 +166,6 @@ public abstract class MapCollections<K, V> {
         }
 
         @Override // java.util.Set, java.util.Collection
-        public /* bridge */ /* synthetic */ boolean add(Object obj) {
-            return add((Map.Entry) ((Map.Entry) obj));
-        }
 
         public boolean add(Map.Entry<K, V> entry) {
             throw new UnsupportedOperationException();

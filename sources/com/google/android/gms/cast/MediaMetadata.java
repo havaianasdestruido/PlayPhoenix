@@ -100,7 +100,7 @@ public class MediaMetadata extends com.google.android.gms.common.internal.safepa
     }
 
     private void zzb(JSONObject jSONObject, String... strArr) {
-        Bundle bundle;
+        Bundle bundle = null;
         HashSet hashSet = new HashSet(Arrays.asList(strArr));
         try {
             Iterator<String> keys = jSONObject.keys();

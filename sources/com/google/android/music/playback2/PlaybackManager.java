@@ -1,5 +1,7 @@
 package com.google.android.music.playback2;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.support.v4.util.ObjectsCompat;
@@ -59,7 +61,6 @@ import com.google.android.music.utils.SilentFeedbackType;
 import com.google.android.play.utils.collections.Lists;
 import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import com.google.wireless.android.skyjam.proto.log.client.PlayerError;
 import java.io.PrintWriter;
 import java.util.ArrayList;

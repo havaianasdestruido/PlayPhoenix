@@ -1,5 +1,9 @@
 package com.google.android.gms.location.places.internal;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.location.places.PlaceLikelihood;
@@ -47,4 +51,15 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
     public PlaceLikelihood freeze() {
         return this;
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzb extends ExtendableMessageNano<zzb> {
+        public zzb clear() {
+            return this;
+        }
+
+        @Override
+        public zzb mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

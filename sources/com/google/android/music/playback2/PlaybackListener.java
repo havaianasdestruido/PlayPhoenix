@@ -1,7 +1,8 @@
 package com.google.android.music.playback2;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import com.google.android.music.playback2.players.PlayContext;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public interface PlaybackListener {

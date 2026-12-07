@@ -6,7 +6,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.dfe.modulo.ModuloContentComponent;
 
 /* loaded from: classes2.dex */
-public final class ModuloCardMetadata extends GeneratedMessageLite<ModuloCardMetadata, Builder> implements ModuloCardMetadataOrBuilder {
+public final class ModuloCardMetadata extends GeneratedMessageLite<ModuloCardMetadata, ModuloCardMetadata.Builder> implements ModuloCardMetadataOrBuilder {
     private static final ModuloCardMetadata DEFAULT_INSTANCE;
     private static volatile Parser<ModuloCardMetadata> PARSER;
     private int bitField0_;
@@ -19,7 +19,7 @@ public final class ModuloCardMetadata extends GeneratedMessageLite<ModuloCardMet
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ModuloCardMetadata, Builder> implements ModuloCardMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ModuloCardMetadata, ModuloCardMetadata.Builder> implements ModuloCardMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

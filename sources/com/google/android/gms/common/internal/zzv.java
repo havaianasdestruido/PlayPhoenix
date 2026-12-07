@@ -95,12 +95,10 @@ public interface zzv extends IInterface {
                             if (i == 34) {
                                 str3 = parcel.readString();
                                 createStringArray = null;
-                                iBinder2 = createStringArray;
+                                iBinder2 = null;
                                 iBinder = iBinder2;
                                 IBinder iBinder3 = iBinder;
-                                str = iBinder3;
-                                str2 = iBinder3;
-                                zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
+                                zza(i, zzdg, readInt, readString, str3, createStringArray, null, iBinder, str2, str);
                             } else if (i != 41 && i != 43 && i != 37 && i != 38) {
                                 switch (i) {
                                     case 5:
@@ -131,7 +129,7 @@ public interface zzv extends IInterface {
                                             str = readString3;
                                             str4 = readString2;
                                             strArr = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                                            iBinder2 = strArr;
+                                            iBinder2 = null;
                                             str2 = str4;
                                             break;
                                         }
@@ -141,8 +139,6 @@ public interface zzv extends IInterface {
                                         iBinder2 = null;
                                         iBinder = iBinder2;
                                         IBinder iBinder32 = iBinder;
-                                        str = iBinder32;
-                                        str2 = iBinder32;
                                         break;
                                     case 19:
                                         IBinder readStrongBinder = parcel.readStrongBinder();
@@ -165,14 +161,12 @@ public interface zzv extends IInterface {
                                     default:
                                         str3 = null;
                                         createStringArray = null;
-                                        iBinder2 = createStringArray;
+                                        iBinder2 = null;
                                         iBinder = iBinder2;
                                         IBinder iBinder322 = iBinder;
-                                        str = iBinder322;
-                                        str2 = iBinder322;
                                         break;
                                 }
-                                zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
+                                zza(i, zzdg, readInt, readString, str3, createStringArray, null, iBinder, str2, str);
                             }
                         }
                         String[] createStringArray2 = parcel.createStringArray();
@@ -189,7 +183,7 @@ public interface zzv extends IInterface {
                         createStringArray = createStringArray2;
                         str3 = readString4;
                         str2 = str6;
-                        zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
+                        zza(i, zzdg, readInt, readString, str3, createStringArray, null, iBinder, str2, str);
                     }
                     if (parcel.readInt() != 0) {
                         iBinder2 = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
@@ -197,18 +191,14 @@ public interface zzv extends IInterface {
                         createStringArray = null;
                         iBinder = null;
                         IBinder iBinder3222 = iBinder;
-                        str = iBinder3222;
-                        str2 = iBinder3222;
-                        zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
+                        zza(i, zzdg, readInt, readString, str3, createStringArray, null, iBinder, str2, str);
                     }
                     str3 = null;
                     createStringArray = null;
-                    iBinder2 = createStringArray;
+                    iBinder2 = null;
                     iBinder = iBinder2;
                     IBinder iBinder32222 = iBinder;
-                    str = iBinder32222;
-                    str2 = iBinder32222;
-                    zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
+                    zza(i, zzdg, readInt, readString, str3, createStringArray, null, iBinder, str2, str);
                 } else {
                     String readString5 = parcel.readString();
                     createStringArray = parcel.createStringArray();
@@ -219,16 +209,16 @@ public interface zzv extends IInterface {
                         str4 = readString5;
                         str3 = readString6;
                         strArr = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        iBinder2 = strArr;
+                        iBinder2 = null;
                         str2 = str4;
-                        zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
+                        zza(i, zzdg, readInt, readString, str3, createStringArray, null, iBinder, str2, str);
                     } else {
                         iBinder = null;
                         str = null;
                         str2 = readString5;
                         str3 = readString6;
                         iBinder2 = null;
-                        zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
+                        zza(i, zzdg, readInt, readString, str3, createStringArray, null, iBinder, str2, str);
                     }
                 }
             }

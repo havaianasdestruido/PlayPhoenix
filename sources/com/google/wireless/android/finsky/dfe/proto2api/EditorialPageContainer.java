@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class EditorialPageContainer extends GeneratedMessageLite<EditorialPageContainer, Builder> implements EditorialPageContainerOrBuilder {
+public final class EditorialPageContainer extends GeneratedMessageLite<EditorialPageContainer, EditorialPageContainer.Builder> implements EditorialPageContainerOrBuilder {
     private static final EditorialPageContainer DEFAULT_INSTANCE;
     private static volatile Parser<EditorialPageContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class EditorialPageContainer extends GeneratedMessageLite<Editorial
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<EditorialPageContainer, Builder> implements EditorialPageContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<EditorialPageContainer, EditorialPageContainer.Builder> implements EditorialPageContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

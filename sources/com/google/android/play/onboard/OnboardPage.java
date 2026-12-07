@@ -1,7 +1,6 @@
 package com.google.android.play.onboard;
 
-import com.google.android.play.R;
-
+import com.google.android.music.R;
 /* loaded from: classes2.dex */
 public interface OnboardPage {
     public static final int DK_PAGE_ID = R.id.play_onboard__OnboardPage_pageId;

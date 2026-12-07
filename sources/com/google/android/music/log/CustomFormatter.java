@@ -17,8 +17,8 @@ public class CustomFormatter extends Formatter {
 
     @Override // java.util.logging.Formatter
     public String format(LogRecord r) {
-        StringWriter stringWriter;
-        PrintWriter printWriter;
+        StringWriter stringWriter = null;
+        PrintWriter printWriter = null;
         String str = sLevelMap.get(r.getLevel());
         if (str == null) {
             str = "";
@@ -44,10 +44,9 @@ public class CustomFormatter extends Formatter {
                 sb.append(stringWriter.toString());
                 IOUtils.safeClose(printWriter);
             } catch (Throwable th2) {
-                th = th2;
                 printWriter2 = printWriter;
                 IOUtils.safeClose(printWriter2);
-                throw th;
+                throw th2;
             }
         }
         return sb.toString();

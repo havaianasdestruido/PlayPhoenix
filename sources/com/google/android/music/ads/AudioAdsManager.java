@@ -1,5 +1,7 @@
 package com.google.android.music.ads;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
@@ -10,7 +12,6 @@ import com.google.android.music.ads.AudioAdPlayerController;
 import com.google.android.music.eventlog.MusicEventLogger;
 import com.google.android.music.preferences.MusicPreferences;
 import com.google.android.music.utils.DebugUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 

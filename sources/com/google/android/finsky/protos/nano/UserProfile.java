@@ -10,7 +10,18 @@ public abstract class UserProfile {
 
     /* loaded from: classes.dex */
     public static final class UserProfileResponse extends ExtendableMessageNano<UserProfileResponse> {
-        public DocV2 userProfile;
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public com.google.android.finsky.protos.nano.DocV2 userProfile;
+
+
+        public int cachedSize;
+
+
+
+
+
+
 
         public UserProfileResponse() {
             clear();

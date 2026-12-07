@@ -9,7 +9,7 @@ import android.support.v7.widget.AppCompatTextView;
 import android.text.Spannable;
 import android.util.AttributeSet;
 import android.widget.TextView;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.data.Bound;
 import com.google.android.libraries.bind.data.BoundHelper;
 import com.google.android.libraries.bind.data.Data;

@@ -3,7 +3,7 @@ package android.support.v7.view.menu;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Parcelable;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.menu.MenuPresenter;
 import android.support.v7.view.menu.MenuView;
 import android.util.SparseArray;

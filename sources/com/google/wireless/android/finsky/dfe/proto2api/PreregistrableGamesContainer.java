@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PreregistrableGamesContainer extends GeneratedMessageLite<PreregistrableGamesContainer, Builder> implements PreregistrableGamesContainerOrBuilder {
+public final class PreregistrableGamesContainer extends GeneratedMessageLite<PreregistrableGamesContainer, PreregistrableGamesContainer.Builder> implements PreregistrableGamesContainerOrBuilder {
     private static final PreregistrableGamesContainer DEFAULT_INSTANCE;
     private static volatile Parser<PreregistrableGamesContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class PreregistrableGamesContainer extends GeneratedMessageLite<Pre
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PreregistrableGamesContainer, Builder> implements PreregistrableGamesContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PreregistrableGamesContainer, PreregistrableGamesContainer.Builder> implements PreregistrableGamesContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

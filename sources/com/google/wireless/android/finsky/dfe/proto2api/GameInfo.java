@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class GameInfo extends GeneratedMessageLite<GameInfo, Builder> implements GameInfoOrBuilder {
+public final class GameInfo extends GeneratedMessageLite<GameInfo, GameInfo.Builder> implements GameInfoOrBuilder {
     private static final GameInfo DEFAULT_INSTANCE;
     private static volatile Parser<GameInfo> PARSER;
 
@@ -12,7 +12,7 @@ public final class GameInfo extends GeneratedMessageLite<GameInfo, Builder> impl
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<GameInfo, Builder> implements GameInfoOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<GameInfo, GameInfo.Builder> implements GameInfoOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

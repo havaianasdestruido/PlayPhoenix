@@ -9,7 +9,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.support.v4.view.ViewCompat;
 import android.support.v4.widget.PopupWindowCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.menu.ShowableListMenu;
 import android.util.AttributeSet;
 import android.util.Log;

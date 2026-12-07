@@ -1,5 +1,7 @@
 package com.google.android.music.ui.mylibrary;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.database.Cursor;
 import android.database.DataSetObserver;
@@ -23,7 +25,6 @@ import com.google.android.music.ui.common.MediaListCursorAdapter;
 import com.google.android.music.ui.common.MediaListGridFragment;
 import com.google.android.music.ui.navigation.AppNavigation;
 import com.google.android.music.ui.utils.ViewUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class GenreAlbumGridViewFragment extends MediaListGridFragment {

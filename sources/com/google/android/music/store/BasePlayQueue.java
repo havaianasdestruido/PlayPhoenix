@@ -193,7 +193,6 @@ public abstract class BasePlayQueue implements PlayQueue {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         }
         IOUtils.safeClose(compileInsertStatement);
@@ -462,13 +461,12 @@ public abstract class BasePlayQueue implements PlayQueue {
                     }
                     createShuffledCursor = Store.createShuffledCursor(tracksCursor, 0, i2);
                 } catch (Throwable th2) {
-                    th = th2;
                     databaseWrapper = beginWriteTxn;
                     sQLiteStatement2 = sQLiteStatement;
                     z = false;
                     this.mStore.endWriteTxn(databaseWrapper, z);
                     IOUtils.safeClose(sQLiteStatement2);
-                    throw th;
+                    throw th2;
                 }
             } else {
                 i3 = i7;
@@ -489,11 +487,10 @@ public abstract class BasePlayQueue implements PlayQueue {
                         try {
                             sprinkleIntoQueue(databaseWrapper, i4, i9, false);
                         } catch (Throwable th3) {
-                            th = th3;
                             sQLiteStatement2 = sQLiteStatement;
                             this.mStore.endWriteTxn(databaseWrapper, z);
                             IOUtils.safeClose(sQLiteStatement2);
-                            throw th;
+                            throw th3;
                         }
                     } else {
                         databaseWrapper = beginWriteTxn;
@@ -504,16 +501,13 @@ public abstract class BasePlayQueue implements PlayQueue {
                     IOUtils.safeClose(sQLiteStatement);
                     return new PlayQueueAddResult(i4, count, i11, extras.getBoolean("set_queue_required"));
                 } catch (Throwable th4) {
-                    th = th4;
                     databaseWrapper = beginWriteTxn;
                 }
             } catch (Throwable th5) {
-                th = th5;
                 databaseWrapper = beginWriteTxn;
                 z = false;
             }
         } catch (Throwable th6) {
-            th = th6;
         }
     }
 
@@ -661,12 +655,13 @@ public abstract class BasePlayQueue implements PlayQueue {
             IOUtils.safeClose(columnIndexableCursor);
             return containerDescriptor;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     private ContainerDescriptor getContainerAndUpdatePlayState(int position, boolean shouldUpdate) {
+        boolean r2 = false;
         DatabaseWrapper beginWriteTxn = this.mStore.beginWriteTxn();
         try {
             QueueUtils.ItemIdAndOrders itemIdAndOrders = getItemIdAndOrders(beginWriteTxn, position);
@@ -934,19 +929,17 @@ public abstract class BasePlayQueue implements PlayQueue {
                     IOUtils.safeClose(sQLiteStatement);
                     return new PlayQueueAddResult(i3, count, i4);
                 } catch (Throwable th2) {
-                    th = th2;
                     basePlayQueue = this;
                 }
             } catch (Throwable th3) {
-                th = th3;
                 databaseWrapper = beginWriteTxn;
                 basePlayQueue = this;
             }
         } catch (Throwable th4) {
-            th = th4;
             databaseWrapper = beginWriteTxn;
             basePlayQueue = this;
         }
+        return null;
     }
 
     protected PlayQueueAddResult playNext(ContainerDescriptor descriptor, Cursor tracksCursor, boolean shuffleContainer, int currentQueuePlayPosition) {
@@ -1052,7 +1045,6 @@ public abstract class BasePlayQueue implements PlayQueue {
                         }
                     }
                 } catch (Throwable th2) {
-                    th = th2;
                 }
             }
             this.mStore.endWriteTxn(beginWriteTxn, true);
@@ -1294,20 +1286,17 @@ public abstract class BasePlayQueue implements PlayQueue {
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        th = th2;
                     }
                 } catch (Throwable th3) {
-                    th = th3;
                 }
             } catch (Throwable th4) {
-                th = th4;
                 cursor = null;
             }
         } catch (Throwable th5) {
-            th = th5;
             cursor = null;
             cursor2 = null;
         }
+        return false;
     }
 
     private synchronized boolean appendUpdatedContainerItems(DatabaseWrapper db, Cursor existingItemsCursor, Cursor musicCursor, long queueContainerId, long startItemOrder, long startItemUnshuffledOrder, boolean isShuffleMode) {
@@ -1486,9 +1475,9 @@ public abstract class BasePlayQueue implements PlayQueue {
             IOUtils.safeClose(columnIndexableCursor2);
             return z && z2;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = columnIndexableCursor3;
         }
+        return false;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -1792,9 +1781,9 @@ public abstract class BasePlayQueue implements PlayQueue {
             IOUtils.safeClose(playQueueCursor);
             return null;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = playQueueCursor;
         }
+        return null;
     }
 
     @Override // com.google.android.music.store.PlayQueue

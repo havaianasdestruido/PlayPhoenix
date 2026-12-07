@@ -59,9 +59,8 @@ public class ReloadStateCallable implements TaskCallable<PlayQueue> {
                 this.mWoodstockManager.update(this.mPreferences.getString("remoteRadioId", null), this.mPreferences.getBoolean("isIFL", false), this.mPreferences.getString("sessionToken", null), arrayList, this.mPreferences.getInt("numberOfSkipsAllowed", 0), this.mPreferences.getLong("skipEnforcementPeriod", 0L), this.mPreferences.getInt("numberOfPrefetchesAllowed", 0), this.mPreferences.getLong("secondsAheadForPrefetch", 0L));
                 this.mWoodstockManager.releaseLock(str);
             } catch (Throwable th2) {
-                th = th2;
                 this.mWoodstockManager.releaseLock(str);
-                throw th;
+                throw th2;
             }
         }
         z = (Gservices.getBoolean(this.mContext.getApplicationContext().getContentResolver(), "music_disable_gapless_lpaplayer", true) && isLpaPlayerPresent()) ? true : true;

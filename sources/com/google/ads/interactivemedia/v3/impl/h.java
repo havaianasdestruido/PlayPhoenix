@@ -299,7 +299,7 @@ public class h implements AdsManager {
                     break;
                 case 8:
                     String clickThruUrl = bVar.getClickThruUrl();
-                    if (!com.google.ads.interactivemedia.v3.impl.b.b.a(clickThruUrl)) {
+                    if (!com.google.ads.interactivemedia.v3.impl.b2.b.a(clickThruUrl)) {
                         h.this.f147a.d(clickThruUrl);
                         break;
                     }

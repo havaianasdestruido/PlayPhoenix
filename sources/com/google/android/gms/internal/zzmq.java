@@ -86,8 +86,8 @@ public final class zzmq extends com.google.android.gms.common.internal.safeparce
         try {
             ParcelFileDescriptor[] createPipe = ParcelFileDescriptor.createPipe();
             autoCloseOutputStream = new ParcelFileDescriptor.AutoCloseOutputStream(createPipe[1]);
-            try {
-                new Thread(new Runnable(this) { // from class: com.google.android.gms.internal.zzmq.1
+            {
+                new Thread(new Runnable() { // from class: com.google.android.gms.internal.zzmq.1
                     /* JADX WARN: Multi-variable type inference failed */
                     /* JADX WARN: Removed duplicated region for block: B:19:0x003c  */
                     /* JADX WARN: Type inference failed for: r1v1 */
@@ -157,16 +157,16 @@ public final class zzmq extends com.google.android.gms.common.internal.safeparce
                     }
                 }).start();
                 return createPipe[0];
-            } catch (IOException e) {
-                e = e;
-                zzpf.e("Error transporting the ad response", e);
-                com.google.android.gms.ads.internal.zzw.zzdb().zza(e, "LargeParcelTeleporter.pipeData.2");
-                IOUtils.closeQuietly(autoCloseOutputStream);
-                return null;
             }
+                // e = e;
+                // zzpf.e("Error transporting the ad response", e);
+                // com.google.android.gms.ads.internal.zzw.zzdb().zza(e, "LargeParcelTeleporter.pipeData.2");
+                // IOUtils.closeQuietly(autoCloseOutputStream);
+                // return null;
+            // }
         } catch (IOException e2) {
-            e = e2;
             autoCloseOutputStream = null;
         }
+        return null;
     }
 }

@@ -44,7 +44,7 @@ public final class v {
     final class AnonymousClass1<K, V> extends ai<K, Map.Entry<K, V>> {
 
         /* renamed from: a  reason: collision with root package name */
-        final /* synthetic */ com.google.c.a.b f247a;
+        /* synthetic */ com.google.c.a.b f247a = null;
 
         /* JADX INFO: Access modifiers changed from: package-private */
         @Override // com.google.c.b.ai

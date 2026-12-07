@@ -420,10 +420,9 @@ public class QueuePlayingFromHeaderView extends RelativeLayout implements View.O
                                 }
                                 this.mArtistName = str;
                             }
-                        } catch (Throwable th2) {
-                            th = th2;
+                        } catch (Throwable th_c) {
                             IOUtils.safeClose(columnIndexableCursor);
-                            throw th;
+                            throw th_c;
                         }
                     }
                     IOUtils.safeClose(columnIndexableCursor);
@@ -723,7 +722,7 @@ public class QueuePlayingFromHeaderView extends RelativeLayout implements View.O
     }
 
     private void updateInfo(ContainerDescriptor container) {
-        String str;
+        String str = null;
         Resources resources = getResources();
         int i = AnonymousClass8.$SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[container.getType().ordinal()];
         if (i == 1) {

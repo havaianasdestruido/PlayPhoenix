@@ -8,13 +8,26 @@ import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
-import com.google.ads.interactivemedia.v3.impl.data.a;
 import com.google.ads.interactivemedia.v3.impl.w;
 import com.google.ads.interactivemedia.v3.impl.x;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import com.google.protobuf.nano.ExtendableMessageNano;
+import java.io.IOException;
 
 /* compiled from: IMASDK */
 /* loaded from: classes.dex */
 public class a implements x.a {
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class AbstractC0008a extends ExtendableMessageNano<AbstractC0008a> {
+        public AbstractC0008a clear() {
+            return this;
+        }
+    
+        @Override
+        public AbstractC0008a mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+    }
 
     /* renamed from: a  reason: collision with root package name */
     private final x f116a;
@@ -37,7 +50,7 @@ public class a implements x.a {
         private c() {
         }
 
-        @Override // com.google.ads.interactivemedia.v3.impl.a.b
+        @Override // com.google.ads.interactivemedia.v3.impl.a2.b
         public long a() {
             return System.currentTimeMillis();
         }

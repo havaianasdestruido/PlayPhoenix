@@ -177,7 +177,7 @@ public final class zzbtd {
 
     private static ArrayList zza(List<Asset> list, zzbte.zza.C0066zza.C0067zza c0067zza, int i) {
         zzbte.zza.C0066zza[] c0066zzaArr;
-        Object valueOf;
+        Object valueOf = null;
         zzbte.zza[] zzaVarArr;
         ArrayList arrayList = new ArrayList(c0067zza.fk.length);
         for (zzbte.zza.C0066zza c0066zza : c0067zza.fk) {

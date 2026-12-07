@@ -247,7 +247,6 @@ public class zzy extends Thread implements SurfaceTexture.OnFrameAvailableListen
                 this.zzOA.countDown();
                 this.zzOk.start();
                 try {
-                    try {
                         this.zzOG = true;
                         while (!this.zzOH) {
                             zzit();
@@ -264,7 +263,6 @@ public class zzy extends Thread implements SurfaceTexture.OnFrameAvailableListen
                             } catch (InterruptedException e) {
                             }
                         }
-                    }
                 } catch (IllegalStateException e2) {
                     zzpf.w("SphericalVideoProcessor halted unexpectedly.");
                 }

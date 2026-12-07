@@ -12,8 +12,7 @@ import android.os.Build;
 import android.support.v4.view.ViewCompat;
 import android.view.animation.Animation;
 import android.widget.ImageView;
-import androidx.swiperefreshlayout.R;
-
+import com.google.android.music.R;
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
 public class CircleImageView extends ImageView {
@@ -109,7 +108,7 @@ public class CircleImageView extends ImageView {
 
         @Override // android.graphics.drawable.shapes.OvalShape, android.graphics.drawable.shapes.RectShape, android.graphics.drawable.shapes.Shape
         public void draw(Canvas canvas, Paint paint) {
-            int width;
+            int width = 0;
             float width2 = this.mCircleImageView.getWidth() / 2;
             float height = this.mCircleImageView.getHeight() / 2;
             canvas.drawCircle(width2, height, width2, this.mShadowPaint);

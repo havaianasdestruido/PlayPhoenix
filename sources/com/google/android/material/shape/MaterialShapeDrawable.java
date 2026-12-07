@@ -1,4 +1,5 @@
 package com.google.android.material.shape;
+import com.google.android.music.R;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -503,7 +504,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
     }
 
     private PorterDuffColorFilter calculatePaintColorTintFilter(Paint paint, boolean requiresElevationOverlay) {
-        int color;
+        int color = 0;
         int compositeElevationOverlayIfNeeded;
         if (requiresElevationOverlay && (compositeElevationOverlayIfNeeded = compositeElevationOverlayIfNeeded((color = paint.getColor()))) != color) {
             return new PorterDuffColorFilter(compositeElevationOverlayIfNeeded, PorterDuff.Mode.SRC_IN);
@@ -535,9 +536,9 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
 
     private boolean updateColorsForState(int[] state) {
         boolean z;
-        int color;
+        int color = 0;
         int colorForState;
-        int color2;
+        int color2 = 0;
         int colorForState2;
         if (this.drawableState.fillColor != null && color2 != (colorForState2 = this.drawableState.fillColor.getColorForState(state, (color2 = this.fillPaint.getColor())))) {
             this.fillPaint.setColor(colorForState2);

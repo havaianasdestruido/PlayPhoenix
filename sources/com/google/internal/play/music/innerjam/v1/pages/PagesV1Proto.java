@@ -16,7 +16,7 @@ public final class PagesV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Page extends GeneratedMessageLite<Page, Builder> implements PageOrBuilder {
+    public static final class Page extends GeneratedMessageLite<Page, Page.Builder> implements PageOrBuilder {
         private static final Page DEFAULT_INSTANCE;
         private static volatile Parser<Page> PARSER;
         private int contentTypeCase_ = 0;
@@ -79,7 +79,7 @@ public final class PagesV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<Page, Builder> implements PageOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<Page, Page.Builder> implements PageOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

@@ -140,7 +140,7 @@ public final class Sets {
         public E last() {
             SortedSet sortedSet = (SortedSet) this.unfiltered;
             while (true) {
-                ?? r1 = (Object) sortedSet.last();
+                E r1 = (E) sortedSet.last();
                 if (this.predicate.apply(r1)) {
                     return r1;
                 }

@@ -28,4 +28,5 @@ public class zzabj extends com.google.android.gms.common.internal.zzl<zzabl> {
     protected String zzeK() {
         return "com.google.android.gms.common.internal.service.ICommonService";
     }
+    public void zza(zzgx zzgxVar) {  }
 }

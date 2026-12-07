@@ -7,6 +7,8 @@ import android.text.TextUtils;
 import com.android.volley.Cache;
 import com.android.volley.Response;
 import com.android.volley.VolleyLog;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.Collections;
@@ -51,10 +53,6 @@ public abstract class Request<T> implements Comparable<Request<T>> {
     /* JADX INFO: Access modifiers changed from: protected */
     public abstract Response<T> parseNetworkResponse(NetworkResponse response);
 
-    @Override // java.lang.Comparable
-    public /* bridge */ /* synthetic */ int compareTo(Object other) {
-        return compareTo((Request) ((Request) other));
-    }
 
     public Request(int method, String url, Response.ErrorListener listener) {
         this.mEventLog = VolleyLog.MarkerLog.ENABLED ? new VolleyLog.MarkerLog() : null;

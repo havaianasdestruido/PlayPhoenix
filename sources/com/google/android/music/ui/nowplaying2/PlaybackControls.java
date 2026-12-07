@@ -1,5 +1,7 @@
 package com.google.android.music.ui.nowplaying2;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.res.Resources;
 import android.support.v4.app.FragmentActivity;
 import android.util.Log;
@@ -20,7 +22,6 @@ import com.google.android.music.ui.dialogs.WoodstockUpsellDialogFragment;
 import com.google.android.music.utils.AccessibilityUtils;
 import com.google.android.music.utils.ConfigUtils;
 import com.google.android.music.utils.PodcastUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class PlaybackControls implements View.OnClickListener {

@@ -1,5 +1,9 @@
 package com.google.android.gms.common.internal;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.os.Binder;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -111,4 +115,15 @@ public interface zzu extends IInterface {
     void zza(int i, Bundle bundle) throws RemoteException;
 
     void zza(int i, IBinder iBinder, Bundle bundle) throws RemoteException;
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzb extends ExtendableMessageNano<zzb> {
+        public zzb clear() {
+            return this;
+        }
+
+        @Override
+        public zzb mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

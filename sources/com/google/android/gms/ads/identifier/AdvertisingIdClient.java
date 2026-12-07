@@ -143,7 +143,6 @@ public class AdvertisingIdClient {
                 z = false;
             }
         } catch (Exception e2) {
-            e = e2;
             z = false;
         }
         advertisingIdClient = new AdvertisingIdClient(context, -1L, z);
@@ -230,6 +229,7 @@ public class AdvertisingIdClient {
     }
 
     public void finish() {
+        Exception e = null;
         String str;
         String str2;
         zzac.zzcV("Calling this from your main thread can lead to deadlock");
@@ -241,19 +241,18 @@ public class AdvertisingIdClient {
                 if (this.zzsn) {
                     com.google.android.gms.common.stats.zza.zzAu().zza(this.mContext, this.zzsl);
                 }
-            } catch (IllegalArgumentException e) {
-                e = e;
+            } catch (IllegalArgumentException e_caught) {
+                e_caught = e_caught;
                 str = "AdvertisingIdClient";
                 str2 = "AdvertisingIdClient unbindService failed.";
-                Log.i(str, str2, e);
+                Log.i(str, str2, e_caught);
                 this.zzsn = false;
                 this.zzsm = null;
                 this.zzsl = null;
             } catch (Throwable th) {
-                e = th;
                 str = "AdvertisingIdClient";
                 str2 = "AdvertisingIdClient unbindService failed.";
-                Log.i(str, str2, e);
+                Log.i(str, str2, th);
                 this.zzsn = false;
                 this.zzsm = null;
                 this.zzsl = null;

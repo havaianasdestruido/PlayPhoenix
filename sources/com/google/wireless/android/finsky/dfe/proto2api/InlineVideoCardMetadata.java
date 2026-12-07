@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class InlineVideoCardMetadata extends GeneratedMessageLite<InlineVideoCardMetadata, Builder> implements InlineVideoCardMetadataOrBuilder {
+public final class InlineVideoCardMetadata extends GeneratedMessageLite<InlineVideoCardMetadata, InlineVideoCardMetadata.Builder> implements InlineVideoCardMetadataOrBuilder {
     private static final InlineVideoCardMetadata DEFAULT_INSTANCE;
     private static volatile Parser<InlineVideoCardMetadata> PARSER;
     private int bitField0_;
@@ -17,7 +17,7 @@ public final class InlineVideoCardMetadata extends GeneratedMessageLite<InlineVi
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<InlineVideoCardMetadata, Builder> implements InlineVideoCardMetadataOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<InlineVideoCardMetadata, InlineVideoCardMetadata.Builder> implements InlineVideoCardMetadataOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

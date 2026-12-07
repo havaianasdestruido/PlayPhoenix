@@ -1,29 +1,60 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.LiveOpStatusDisplay;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.Timestamp;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.dfe.proto2api.LiveOpStatusDisplay;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class LiveOpsCommonInfo extends ExtendableMessageNano<LiveOpsCommonInfo> {
-    private int bitField0_;
-    public Link cardBodyLink;
-    public Link cardHeaderLink;
-    private String cardHeaderSubtitleOverride_;
-    private String eventDescription_;
-    public Timestamp eventEndTime;
-    private String eventId_;
-    public Timestamp eventStartTime;
-    public Common.Image eventTypeIcon;
-    private String eventTypeText_;
-    private String longEventDescription_;
-    private Integer statusDisplay_;
-    private boolean truncateEventDescription_;
+    public com.google.android.finsky.protos.nano.Link cardBodyLink;
+
+    public com.google.android.finsky.protos.nano.Link cardHeaderLink;
+
+    public java.lang.String cardHeaderSubtitleOverride_;
+
+    public java.lang.String eventDescription_;
+
+    public com.google.protobuf.Timestamp eventEndTime;
+
+    public java.lang.String eventId_;
+
+    public com.google.protobuf.Timestamp eventStartTime;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image eventTypeIcon;
+
+    public java.lang.String eventTypeText_;
+
+    public java.lang.String longEventDescription_;
+
+    public java.lang.Integer statusDisplay_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+    public boolean truncateEventDescription_;
+
+
+
+
 
     public LiveOpsCommonInfo() {
         clear();
@@ -248,7 +279,7 @@ public final class LiveOpsCommonInfo extends ExtendableMessageNano<LiveOpsCommon
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.eventTypeIcon;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2;
                     }
                     this.eventTypeIcon = image;
                     break;
@@ -264,7 +295,7 @@ public final class LiveOpsCommonInfo extends ExtendableMessageNano<LiveOpsCommon
                     Timestamp timestamp = (Timestamp) input.readMessageLite(Timestamp.parser());
                     Timestamp timestamp2 = this.eventStartTime;
                     if (timestamp2 != null) {
-                        timestamp = timestamp2.toBuilder().mergeFrom((Timestamp.Builder) timestamp).build();
+                        timestamp = timestamp2;
                     }
                     this.eventStartTime = timestamp;
                     break;
@@ -272,7 +303,7 @@ public final class LiveOpsCommonInfo extends ExtendableMessageNano<LiveOpsCommon
                     Timestamp timestamp3 = (Timestamp) input.readMessageLite(Timestamp.parser());
                     Timestamp timestamp4 = this.eventEndTime;
                     if (timestamp4 != null) {
-                        timestamp3 = timestamp4.toBuilder().mergeFrom((Timestamp.Builder) timestamp3).build();
+                        timestamp3 = timestamp4;
                     }
                     this.eventEndTime = timestamp3;
                     break;

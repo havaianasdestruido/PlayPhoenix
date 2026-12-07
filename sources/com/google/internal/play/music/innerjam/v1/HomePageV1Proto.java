@@ -14,7 +14,7 @@ public final class HomePageV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class HomePage extends GeneratedMessageLite<HomePage, Builder> implements HomePageOrBuilder {
+    public static final class HomePage extends GeneratedMessageLite<HomePage, HomePage.Builder> implements HomePageOrBuilder {
         private static final HomePage DEFAULT_INSTANCE;
         private static volatile Parser<HomePage> PARSER;
         private int rendererCase_ = 0;
@@ -68,7 +68,7 @@ public final class HomePageV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<HomePage, Builder> implements HomePageOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<HomePage, HomePage.Builder> implements HomePageOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

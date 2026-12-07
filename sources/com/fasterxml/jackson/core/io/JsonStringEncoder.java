@@ -10,8 +10,7 @@ public final class JsonStringEncoder {
     private static final byte[] HB = CharTypes.copyHexBytes();
 
     public JsonStringEncoder() {
-        this._qbuf = r0;
-        char[] cArr = {'\\', 0, '0', '0'};
+        this._qbuf = new char[]{'\\', '0', '0', '0'};
     }
 
     public byte[] encodeAsUTF8(String str) {

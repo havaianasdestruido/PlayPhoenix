@@ -57,7 +57,7 @@ public final class SoundSearchContract {
             IOUtils.safeClose(query);
             return null;
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 }

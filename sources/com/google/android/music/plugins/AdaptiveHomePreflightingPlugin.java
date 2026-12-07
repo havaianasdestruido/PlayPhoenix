@@ -1,5 +1,7 @@
 package com.google.android.music.plugins;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.Application;
 import com.google.android.music.Feature;
 import com.google.android.music.plugins.framework.ApplicationLifecyclePlugin;
@@ -7,7 +9,6 @@ import com.google.android.music.plugins.framework.BaseApplicationLifecyclePlugin
 import com.google.android.music.provider.repositories.AdaptiveHomeContentProviderRepository;
 import com.google.android.music.utils.async.ConcurrentAsyncManager;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes.dex */
 public class AdaptiveHomePreflightingPlugin extends BaseApplicationLifecyclePlugin {

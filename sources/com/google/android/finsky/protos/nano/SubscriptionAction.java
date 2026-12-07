@@ -1,28 +1,52 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.CancellationDialog;
+import com.google.wireless.android.finsky.dfe.proto2api.ManageDialog;
+import com.google.wireless.android.finsky.dfe.proto2api.PriceChangeDialog;
+import com.google.wireless.android.finsky.dfe.proto2api.ReactivationDialog;
+import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionAction;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.dfe.proto2api.CancellationDialog;
-import com.google.wireless.android.finsky.dfe.proto2api.ManageDialog;
-import com.google.wireless.android.finsky.dfe.proto2api.PriceChangeDialog;
-import com.google.wireless.android.finsky.dfe.proto2api.ReactivationDialog;
-import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionAction;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class SubscriptionAction extends ExtendableMessageNano<SubscriptionAction> {
     private static volatile SubscriptionAction[] _emptyArray;
-    private String actionLabel_;
-    private int bitField0_;
-    public CancellationDialog cancellationDialog;
-    public Link helpUrl;
-    public ManageDialog manageDialog;
-    public PriceChangeDialog priceChangeDialog;
-    public ReactivationDialog reactivationDialog;
-    private Integer type_;
+
+    public java.lang.String actionLabel_;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.CancellationDialog cancellationDialog;
+
+    public com.google.android.finsky.protos.nano.Link helpUrl;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ManageDialog manageDialog;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PriceChangeDialog priceChangeDialog;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ReactivationDialog reactivationDialog;
+
+    public java.lang.Integer type_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
+
 
     public static SubscriptionAction[] emptyArray() {
         if (_emptyArray == null) {
@@ -32,7 +56,6 @@ public final class SubscriptionAction extends ExtendableMessageNano<Subscription
                 }
             }
         }
-        return _emptyArray;
     }
 
     public SubscriptionAction() {
@@ -243,21 +266,21 @@ public final class SubscriptionAction extends ExtendableMessageNano<Subscription
                 CancellationDialog cancellationDialog = (CancellationDialog) input.readMessageLite(CancellationDialog.parser());
                 CancellationDialog cancellationDialog2 = this.cancellationDialog;
                 if (cancellationDialog2 != null) {
-                    cancellationDialog = cancellationDialog2.toBuilder().mergeFrom((CancellationDialog.Builder) cancellationDialog).build();
+                    cancellationDialog = cancellationDialog2;
                 }
                 this.cancellationDialog = cancellationDialog;
             } else if (readTag == 42) {
                 ReactivationDialog reactivationDialog = (ReactivationDialog) input.readMessageLite(ReactivationDialog.parser());
                 ReactivationDialog reactivationDialog2 = this.reactivationDialog;
                 if (reactivationDialog2 != null) {
-                    reactivationDialog = reactivationDialog2.toBuilder().mergeFrom((ReactivationDialog.Builder) reactivationDialog).build();
+                    reactivationDialog = reactivationDialog2;
                 }
                 this.reactivationDialog = reactivationDialog;
             } else if (readTag == 50) {
                 ManageDialog manageDialog = (ManageDialog) input.readMessageLite(ManageDialog.parser());
                 ManageDialog manageDialog2 = this.manageDialog;
                 if (manageDialog2 != null) {
-                    manageDialog = manageDialog2.toBuilder().mergeFrom((ManageDialog.Builder) manageDialog).build();
+                    manageDialog = manageDialog2;
                 }
                 this.manageDialog = manageDialog;
             } else if (readTag != 58) {
@@ -268,7 +291,7 @@ public final class SubscriptionAction extends ExtendableMessageNano<Subscription
                 PriceChangeDialog priceChangeDialog = (PriceChangeDialog) input.readMessageLite(PriceChangeDialog.parser());
                 PriceChangeDialog priceChangeDialog2 = this.priceChangeDialog;
                 if (priceChangeDialog2 != null) {
-                    priceChangeDialog = priceChangeDialog2.toBuilder().mergeFrom((PriceChangeDialog.Builder) priceChangeDialog).build();
+                    priceChangeDialog = priceChangeDialog2;
                 }
                 this.priceChangeDialog = priceChangeDialog;
             }

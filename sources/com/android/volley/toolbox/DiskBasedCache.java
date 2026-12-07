@@ -39,7 +39,7 @@ public class DiskBasedCache implements Cache {
     public DiskBasedCache(final File rootDirectory, int maxCacheSizeInBytes) {
         this.mEntries = new LinkedHashMap(16, 0.75f, true);
         this.mTotalSize = 0L;
-        this.mRootDirectorySupplier = new FileSupplier(this) { // from class: com.android.volley.toolbox.DiskBasedCache.1
+        this.mRootDirectorySupplier = new FileSupplier() { // from class: com.android.volley.toolbox.DiskBasedCache.1
             @Override // com.android.volley.toolbox.DiskBasedCache.FileSupplier
             public File get() {
                 return rootDirectory;
@@ -101,8 +101,8 @@ public class DiskBasedCache implements Cache {
 
     @Override // com.android.volley.Cache
     public synchronized void initialize() {
-        long length;
-        CountingInputStream countingInputStream;
+        long length = 0L;
+        CountingInputStream countingInputStream = null;
         File file = this.mRootDirectorySupplier.get();
         if (!file.exists()) {
             if (!file.mkdirs()) {
@@ -126,10 +126,19 @@ public class DiskBasedCache implements Cache {
                 readHeader.size = length;
                 putEntry(readHeader.key, readHeader);
                 countingInputStream.close();
-            } catch (Throwable th) {
-                countingInputStream.close();
-                throw th;
-                break;
+            } catch (final Throwable th) {
+                try {
+                    try {
+                } catch (Exception e2) {
+                }
+                    try {
+                        countingInputStream.close();
+                    } catch (Exception e2) {
+                    }
+                } catch (Exception e2) {
+                }
+                // removed redundant rethrow: throw th;
+                // unreachable (Phase01): break;
             }
         }
     }

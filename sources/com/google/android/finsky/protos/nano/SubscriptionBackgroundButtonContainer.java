@@ -7,7 +7,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class SubscriptionBackgroundButtonContainer extends ExtendableMessageNano<SubscriptionBackgroundButtonContainer> {
-    public SubscriptionButton button;
+    public com.google.android.finsky.protos.nano.SubscriptionButton button;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int cachedSize;
+
+
+
+
 
     public SubscriptionBackgroundButtonContainer() {
         clear();

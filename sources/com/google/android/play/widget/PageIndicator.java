@@ -5,7 +5,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.util.AttributeSet;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.utils.Assertions;
 
 /* loaded from: classes2.dex */

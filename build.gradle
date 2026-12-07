@@ -1,0 +1,5 @@
+// PHASE 01 root build file. AGP is pinned (see docs/PHASE_01_BUILD.md for the
+// compatibility rationale derived from docs/PHASE_00_BASELINE.md §10.3).
+plugins {
+    id 'com.android.application' version '8.2.2' apply false
+}

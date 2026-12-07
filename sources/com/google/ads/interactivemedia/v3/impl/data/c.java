@@ -1,5 +1,9 @@
 package com.google.ads.interactivemedia.v3.impl.data;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import com.google.ads.interactivemedia.v3.api.AdPodInfo;
 
 /* compiled from: IMASDK */
@@ -43,11 +47,11 @@ public class c implements AdPodInfo {
     }
 
     public int hashCode() {
-        return a.a.a.a.a.c.a(this, new String[0]);
+        return a.a.a.a.a2.c.a(this, new String[0]);
     }
 
     public boolean equals(Object obj) {
-        return a.a.a.a.a.b.a(this, obj, new String[0]);
+        return a.a.a.a.a2.b.a(this, obj, new String[0]);
     }
 
     public String toString() {
@@ -73,4 +77,15 @@ public class c implements AdPodInfo {
         sb.append("]");
         return sb.toString();
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class a extends ExtendableMessageNano<a> {
+        public a clear() {
+            return this;
+        }
+
+        @Override
+        public a mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

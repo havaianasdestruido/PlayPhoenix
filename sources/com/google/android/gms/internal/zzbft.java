@@ -22,4 +22,5 @@ public class zzbft extends zzbew<zzbfs> {
     public zzbfs zzh(IBinder iBinder) {
         return zzbfs.zza.zzig(iBinder);
     }
+    public void zza(zzgx zzgxVar) {  }
 }

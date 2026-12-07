@@ -5,7 +5,7 @@ import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import android.view.ActionMode;
 import android.view.MotionEvent;

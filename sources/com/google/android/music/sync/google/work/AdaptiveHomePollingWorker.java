@@ -1,5 +1,7 @@
 package com.google.android.music.sync.google.work;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import androidx.work.Constraints;
 import androidx.work.Data;
@@ -22,7 +24,6 @@ import com.google.android.music.utils.ConfigUtils;
 import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.concurrent.TimeUnit;
 
 /* loaded from: classes2.dex */

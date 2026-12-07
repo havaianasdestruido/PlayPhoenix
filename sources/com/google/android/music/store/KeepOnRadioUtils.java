@@ -91,8 +91,7 @@ public final class KeepOnRadioUtils {
                         String valueOf3 = String.valueOf(e4.getMessage());
                         Log.e("KeepOnRadio", valueOf3.length() != 0 ? "Interrupted while updating pinned radio. ".concat(valueOf3) : new String("Interrupted while updating pinned radio. "));
                     }
-                } catch (IOException e5) {
-                    e = e5;
+                } catch (Throwable th) {
                     str = null;
                 }
                 return z;
@@ -104,6 +103,7 @@ public final class KeepOnRadioUtils {
     }
 
     private static int replaceWithNewSongs(Store store, int account, long radioStationId, List<Track> tracks) throws SQLException {
+        boolean r0 = false;
         if (tracks == null || tracks.isEmpty()) {
             return 0;
         }
@@ -226,7 +226,6 @@ public final class KeepOnRadioUtils {
             store.endWriteTxn(beginWriteTxn, true);
             return arrayList;
         } catch (Throwable th2) {
-            th = th2;
             columnIndexableCursor = null;
         }
     }

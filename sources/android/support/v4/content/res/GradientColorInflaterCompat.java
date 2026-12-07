@@ -6,7 +6,7 @@ import android.graphics.LinearGradient;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
 import android.graphics.SweepGradient;
-import android.support.compat.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import java.io.IOException;
 import java.util.List;
@@ -86,18 +86,18 @@ public final class GradientColorInflaterCompat {
             if (r3 != 0) goto L34
             goto L12
         L34:
-            int[] r3 = android.support.compat.R.styleable.GradientColorItem
+            int[] r3 = com.google.android.music.R.styleable.GradientColorItem
             android.content.res.TypedArray r3 = android.support.v4.content.res.TypedArrayUtils.obtainAttributes(r8, r11, r10, r3)
-            int r5 = android.support.compat.R.styleable.GradientColorItem_android_color
+            int r5 = com.google.android.music.R.styleable.GradientColorItem_android_color
             boolean r5 = r3.hasValue(r5)
-            int r6 = android.support.compat.R.styleable.GradientColorItem_android_offset
+            int r6 = com.google.android.music.R.styleable.GradientColorItem_android_offset
             boolean r6 = r3.hasValue(r6)
             if (r5 == 0) goto L6a
             if (r6 == 0) goto L6a
-            int r5 = android.support.compat.R.styleable.GradientColorItem_android_color
+            int r5 = com.google.android.music.R.styleable.GradientColorItem_android_color
             r6 = 0
             int r5 = r3.getColor(r5, r6)
-            int r6 = android.support.compat.R.styleable.GradientColorItem_android_offset
+            int r6 = com.google.android.music.R.styleable.GradientColorItem_android_offset
             r7 = 0
             float r6 = r3.getFloat(r6, r7)
             r3.recycle()

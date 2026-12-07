@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class PromotionCampaignRewardDetailRow extends GeneratedMessageLite<PromotionCampaignRewardDetailRow, Builder> implements PromotionCampaignRewardDetailRowOrBuilder {
+public final class PromotionCampaignRewardDetailRow extends GeneratedMessageLite<PromotionCampaignRewardDetailRow, PromotionCampaignRewardDetailRow.Builder> implements PromotionCampaignRewardDetailRowOrBuilder {
     private static final PromotionCampaignRewardDetailRow DEFAULT_INSTANCE;
     private static volatile Parser<PromotionCampaignRewardDetailRow> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class PromotionCampaignRewardDetailRow extends GeneratedMessageLite
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PromotionCampaignRewardDetailRow, Builder> implements PromotionCampaignRewardDetailRowOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PromotionCampaignRewardDetailRow, PromotionCampaignRewardDetailRow.Builder> implements PromotionCampaignRewardDetailRowOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

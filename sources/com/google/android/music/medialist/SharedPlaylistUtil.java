@@ -16,12 +16,13 @@ public class SharedPlaylistUtil {
     /* JADX WARN: Type inference failed for: r12v1 */
     /* JADX WARN: Type inference failed for: r12v3, types: [java.io.Closeable] */
     public static SharedWithMeSongList getSharedPlaylist(Context context, String shareToken) {
+        MusicUtils.QueryException e = null;
         ColumnIndexableCursor columnIndexableCursor;
         try {
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(context, MusicContent.SharedWithMePlaylist.getUri(shareToken), PLAYLIST_COLS, null, null, null);
-            } catch (MusicUtils.QueryException e) {
-                e = e;
+            } catch (MusicUtils.QueryException e_caught) {
+                e_caught = e_caught;
                 columnIndexableCursor = null;
             } catch (Throwable th) {
                 th = th;
@@ -39,15 +40,13 @@ public class SharedPlaylistUtil {
                 IOUtils.safeClose(columnIndexableCursor);
                 return sharedWithMeSongList;
             } catch (MusicUtils.QueryException e2) {
-                e = e2;
                 Log.e("SharedPlaylistUtil", "Failed to get shared playlist", e);
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             }
         } catch (Throwable th2) {
-            th = th2;
             IOUtils.safeClose(context);
-            throw th;
+            throw th2;
         }
     }
 }

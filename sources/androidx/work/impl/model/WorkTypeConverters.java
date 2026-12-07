@@ -185,6 +185,7 @@ public class WorkTypeConverters {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:35:0x0069 -> B:36:0x006d). Please submit an issue!!! */
     public static byte[] contentUriTriggersToByteArray(ContentUriTriggers contentUriTriggers) {
+        IOException e = null;
         ObjectOutputStream objectOutputStream;
         boolean hasNext;
         ObjectOutputStream objectOutputStream2 = null;
@@ -208,8 +209,8 @@ public class WorkTypeConverters {
                             } else {
                                 try {
                                     break;
-                                } catch (IOException e) {
-                                    ThrowableExtension.printStackTrace(e);
+                                } catch (IOException e_caught) {
+                                    ThrowableExtension.printStackTrace(e_caught);
                                 }
                             }
                         }
@@ -217,7 +218,6 @@ public class WorkTypeConverters {
                         byteArrayOutputStream.close();
                         objectOutputStream2 = hasNext;
                     } catch (IOException e2) {
-                        e = e2;
                         objectOutputStream2 = objectOutputStream;
                         ThrowableExtension.printStackTrace(e);
                         if (objectOutputStream2 != null) {
@@ -247,7 +247,6 @@ public class WorkTypeConverters {
                         throw th;
                     }
                 } catch (IOException e6) {
-                    e = e6;
                 }
             } catch (IOException e7) {
                 ThrowableExtension.printStackTrace(e7);
@@ -255,7 +254,6 @@ public class WorkTypeConverters {
             }
             return byteArrayOutputStream.toByteArray();
         } catch (Throwable th2) {
-            th = th2;
             objectOutputStream = objectOutputStream2;
         }
     }

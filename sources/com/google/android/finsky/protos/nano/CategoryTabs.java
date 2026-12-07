@@ -11,10 +11,25 @@ import java.util.Arrays;
 /* loaded from: classes.dex */
 public final class CategoryTabs extends ExtendableMessageNano<CategoryTabs> {
     private static volatile CategoryTabs[] _emptyArray;
-    private int bitField0_;
-    public CategoryLink[] categoryLink;
-    private byte[] serverLogsCookie_;
-    private String tabTitle_;
+
+    public com.google.android.finsky.protos.nano.CategoryLink[] categoryLink;
+
+    public java.lang.String tabTitle_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+    public byte[] serverLogsCookie_;
+
+
+
+
+
 
     public static CategoryTabs[] emptyArray() {
         if (_emptyArray == null) {
@@ -24,7 +39,6 @@ public final class CategoryTabs extends ExtendableMessageNano<CategoryTabs> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public CategoryTabs() {

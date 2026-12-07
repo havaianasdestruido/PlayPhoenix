@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TextGroup extends GeneratedMessageLite<TextGroup, Builder> implements TextGroupOrBuilder {
+public final class TextGroup extends GeneratedMessageLite<TextGroup, TextGroup.Builder> implements TextGroupOrBuilder {
     private static final TextGroup DEFAULT_INSTANCE;
     private static volatile Parser<TextGroup> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class TextGroup extends GeneratedMessageLite<TextGroup, Builder> im
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<TextGroup, Builder> implements TextGroupOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<TextGroup, TextGroup.Builder> implements TextGroupOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

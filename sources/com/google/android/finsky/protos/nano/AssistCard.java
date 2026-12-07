@@ -10,11 +10,27 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class AssistCard extends ExtendableMessageNano<AssistCard> {
-    private int bitField0_;
-    public Action cardClickAction;
-    private String contentDescription_;
-    public DismissalOption dismissalOption;
-    public Visibility visibility;
+    public com.google.android.finsky.protos.nano.Action cardClickAction;
+
+    public java.lang.String contentDescription_;
+
+    public com.google.wireless.android.finsky.dfe.assist.dismissal.proto2api.DismissalOption dismissalOption;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public com.google.wireless.android.finsky.dfe.assist.cards.proto2api.Visibility visibility;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
 
     public AssistCard() {
         clear();
@@ -140,14 +156,14 @@ public final class AssistCard extends ExtendableMessageNano<AssistCard> {
                 Visibility visibility = (Visibility) input.readMessageLite(Visibility.parser());
                 Visibility visibility2 = this.visibility;
                 if (visibility2 != null) {
-                    visibility = visibility2.toBuilder().mergeFrom((Visibility.Builder) visibility).build();
+                    visibility = visibility2;
                 }
                 this.visibility = visibility;
             } else if (readTag == 18) {
                 DismissalOption dismissalOption = (DismissalOption) input.readMessageLite(DismissalOption.parser());
                 DismissalOption dismissalOption2 = this.dismissalOption;
                 if (dismissalOption2 != null) {
-                    dismissalOption = dismissalOption2.toBuilder().mergeFrom((DismissalOption.Builder) dismissalOption).build();
+                    dismissalOption = dismissalOption2;
                 }
                 this.dismissalOption = dismissalOption;
             } else if (readTag == 26) {

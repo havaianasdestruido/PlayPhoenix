@@ -1,5 +1,7 @@
 package com.google.android.music.playback2.remote.smartspeaker;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -46,7 +48,6 @@ import com.google.android.music.playback2.remote.RemotePlaybackClient2;
 import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.LoggableHandler;
 import com.google.common.collect.Maps;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.HashMap;

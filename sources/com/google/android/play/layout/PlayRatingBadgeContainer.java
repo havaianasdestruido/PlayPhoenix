@@ -6,7 +6,7 @@ import android.support.v7.widget.RecyclerView;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.FrameLayout;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.utils.PlayUtils;
 
 /* loaded from: classes2.dex */

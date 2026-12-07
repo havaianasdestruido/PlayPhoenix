@@ -22,7 +22,7 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.View;
-import androidx.mediarouter.R;
+import com.google.android.music.R;
 import androidx.mediarouter.media.MediaRouteSelector;
 import androidx.mediarouter.media.MediaRouter;
 import java.util.ArrayList;
@@ -398,7 +398,7 @@ public class MediaRouteButton extends View {
     }
 
     void refreshRoute() {
-        boolean z;
+        boolean z = false;
         MediaRouter.RouteInfo selectedRoute = this.mRouter.getSelectedRoute();
         boolean z2 = false;
         int connectionState = !selectedRoute.isDefaultOrBluetooth() && selectedRoute.matchesSelector(this.mSelector) ? selectedRoute.getConnectionState() : 0;
@@ -575,7 +575,7 @@ public class MediaRouteButton extends View {
 
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
-            boolean z;
+            boolean z = false;
             if ("android.net.conn.CONNECTIVITY_CHANGE".equals(intent.getAction()) && this.mIsConnected != (!intent.getBooleanExtra("noConnectivity", false))) {
                 this.mIsConnected = z;
                 for (MediaRouteButton mediaRouteButton : this.mButtons) {

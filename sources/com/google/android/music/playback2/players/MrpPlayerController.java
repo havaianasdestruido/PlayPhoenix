@@ -1,5 +1,7 @@
 package com.google.android.music.playback2.players;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
@@ -33,7 +35,6 @@ import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.LoggableHandler;
 import com.google.android.music.utils.MusicUtils;
 import com.google.android.music.utils.async.AsyncWorkers;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;

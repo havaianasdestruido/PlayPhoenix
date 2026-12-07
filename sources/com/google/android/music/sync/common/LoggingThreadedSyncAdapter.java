@@ -21,6 +21,7 @@ public abstract class LoggingThreadedSyncAdapter extends AbstractThreadedSyncAda
 
     @Override // android.content.AbstractThreadedSyncAdapter
     public void onPerformSync(Account account, Bundle extras, String authority, ContentProviderClient provider, SyncResult syncResult) {
+        Throwable th = null;
         int myUid = Process.myUid();
         long uidTxBytes = TrafficStats.getUidTxBytes(myUid);
         long uidRxBytes = TrafficStats.getUidRxBytes(myUid);
@@ -31,17 +32,16 @@ public abstract class LoggingThreadedSyncAdapter extends AbstractThreadedSyncAda
             try {
                 syncResult.stats.numParseExceptions++;
                 onLogSyncDetails(TrafficStats.getUidTxBytes(myUid) - uidTxBytes, TrafficStats.getUidRxBytes(myUid) - uidRxBytes, syncResult);
-            } catch (Throwable th) {
-                th = th;
-                Throwable th2 = th;
+            } catch (Throwable th_caught) {
+                th_caught = th_caught;
+                Throwable th2 = th_caught;
                 onLogSyncDetails(TrafficStats.getUidTxBytes(myUid) - uidTxBytes, TrafficStats.getUidRxBytes(myUid) - uidRxBytes, syncResult);
-                throw th2;
+                // removed redundant rethrow: throw th2;
             }
         } catch (Throwable th3) {
-            th = th3;
             Throwable th22 = th;
             onLogSyncDetails(TrafficStats.getUidTxBytes(myUid) - uidTxBytes, TrafficStats.getUidRxBytes(myUid) - uidRxBytes, syncResult);
-            throw th22;
+            // removed redundant rethrow: throw th22;
         }
     }
 

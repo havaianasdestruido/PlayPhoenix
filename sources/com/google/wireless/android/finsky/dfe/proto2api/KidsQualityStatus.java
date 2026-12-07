@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class KidsQualityStatus extends GeneratedMessageLite<KidsQualityStatus, Builder> implements KidsQualityStatusOrBuilder {
+public final class KidsQualityStatus extends GeneratedMessageLite<KidsQualityStatus, KidsQualityStatus.Builder> implements KidsQualityStatusOrBuilder {
     private static final KidsQualityStatus DEFAULT_INSTANCE;
     private static volatile Parser<KidsQualityStatus> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class KidsQualityStatus extends GeneratedMessageLite<KidsQualitySta
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<KidsQualityStatus, Builder> implements KidsQualityStatusOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<KidsQualityStatus, KidsQualityStatus.Builder> implements KidsQualityStatusOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

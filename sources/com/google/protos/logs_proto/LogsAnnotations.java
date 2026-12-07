@@ -214,7 +214,7 @@ public final class LogsAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MessageDetails extends GeneratedMessageLite<MessageDetails, Builder> implements MessageDetailsOrBuilder {
+    public static final class MessageDetails extends GeneratedMessageLite<MessageDetails, MessageDetails.Builder> implements MessageDetailsOrBuilder {
         private static final MessageDetails DEFAULT_INSTANCE;
         private static volatile Parser<MessageDetails> PARSER;
         private byte memoizedIsInitialized = 2;
@@ -223,7 +223,7 @@ public final class LogsAnnotations {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<MessageDetails, Builder> implements MessageDetailsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<MessageDetails, MessageDetails.Builder> implements MessageDetailsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

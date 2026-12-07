@@ -20,6 +20,9 @@ import java.util.HashSet;
 /* loaded from: classes.dex */
 public class BottomNavigationMenuView extends ViewGroup implements MenuView {
     private static final int[] CHECKED_STATE_SET = {16842912};
+        public BottomNavigationMenuView(android.content.Context context) {
+            super(context);
+        }
     private static final int[] DISABLED_STATE_SET = {-16842910};
     private final int activeItemMaxWidth;
     private final int activeItemMinWidth;

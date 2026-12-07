@@ -183,8 +183,7 @@ public final class RealBufferedSink implements BufferedSink {
             if (this.buffer.size > 0) {
                 this.sink.write(this.buffer, this.buffer.size);
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th_c) {
         }
         try {
             this.sink.close();
@@ -195,7 +194,13 @@ public final class RealBufferedSink implements BufferedSink {
         }
         this.closed = true;
         if (th != null) {
-            Util.sneakyRethrow(th);
+            try {
+                try {
+            } catch (Exception e2) {
+            }
+                Util.sneakyRethrow(th);
+            } catch (Exception e2) {
+            }
         }
     }
 

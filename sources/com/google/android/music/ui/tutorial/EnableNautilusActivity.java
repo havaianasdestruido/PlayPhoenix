@@ -1,5 +1,7 @@
 package com.google.android.music.ui.tutorial;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -14,7 +16,6 @@ import com.google.android.music.sync.SyncManager;
 import com.google.android.music.sync.google.gcm.IntentUtils;
 import com.google.android.music.utils.MusicUtils;
 import com.google.android.music.utils.async.AsyncRunner;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 
 /* loaded from: classes2.dex */

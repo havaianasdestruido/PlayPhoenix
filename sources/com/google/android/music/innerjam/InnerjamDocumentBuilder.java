@@ -1,5 +1,7 @@
 package com.google.android.music.innerjam;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.text.TextUtils;
 import android.util.Log;
@@ -15,7 +17,6 @@ import com.google.common.base.Preconditions;
 import com.google.internal.play.music.ads.v1.AdInfoV1Proto;
 import com.google.internal.play.music.innerjam.v1.visuals.ImageReferenceV1Proto;
 import com.google.protobuf.InvalidProtocolBufferException;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class InnerjamDocumentBuilder {

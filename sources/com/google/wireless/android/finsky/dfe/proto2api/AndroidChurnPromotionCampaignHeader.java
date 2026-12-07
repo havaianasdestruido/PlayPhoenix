@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AndroidChurnPromotionCampaignHeader extends GeneratedMessageLite<AndroidChurnPromotionCampaignHeader, Builder> implements AndroidChurnPromotionCampaignHeaderOrBuilder {
+public final class AndroidChurnPromotionCampaignHeader extends GeneratedMessageLite<AndroidChurnPromotionCampaignHeader, AndroidChurnPromotionCampaignHeader.Builder> implements AndroidChurnPromotionCampaignHeaderOrBuilder {
     private static final AndroidChurnPromotionCampaignHeader DEFAULT_INSTANCE;
     private static volatile Parser<AndroidChurnPromotionCampaignHeader> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class AndroidChurnPromotionCampaignHeader extends GeneratedMessageL
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<AndroidChurnPromotionCampaignHeader, Builder> implements AndroidChurnPromotionCampaignHeaderOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<AndroidChurnPromotionCampaignHeader, AndroidChurnPromotionCampaignHeader.Builder> implements AndroidChurnPromotionCampaignHeaderOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

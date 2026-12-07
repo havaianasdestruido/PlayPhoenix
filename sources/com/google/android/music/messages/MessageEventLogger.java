@@ -1,10 +1,11 @@
 package com.google.android.music.messages;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import com.google.android.music.eventlog.MusicEventLogger;
 import com.google.android.music.messages.models.MessageSlot;
 import com.google.android.music.models.innerjam.elements.Action;
 import com.google.android.music.models.innerjam.renderers.Message;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.List;
 
 /* loaded from: classes2.dex */

@@ -34,7 +34,7 @@ public class zzit {
                 if (intValue <= 0 || intValue2 < 0) {
                     com.google.android.gms.ads.internal.zzw.zzdm().zzgE();
                 } else {
-                    zzpj.zzXk.postDelayed(new Runnable(this) { // from class: com.google.android.gms.internal.zzit.zza.1
+                    zzpj.zzXk.postDelayed(new Runnable() { // from class: com.google.android.gms.internal.zzit.zza.1
                         @Override // java.lang.Runnable
                         public void run() {
                             com.google.android.gms.ads.internal.zzw.zzdm().zzgE();

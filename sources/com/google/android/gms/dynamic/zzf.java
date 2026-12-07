@@ -1,5 +1,9 @@
 package com.google.android.gms.dynamic;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import android.content.Context;
 import android.os.IBinder;
 import com.google.android.gms.common.GooglePlayServicesUtilLight;
@@ -48,4 +52,15 @@ public abstract class zzf<T> {
     }
 
     protected abstract T zzc(IBinder iBinder);
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class InterfaceC0020zzf extends ExtendableMessageNano<InterfaceC0020zzf> {
+        public InterfaceC0020zzf clear() {
+            return this;
+        }
+
+        @Override
+        public InterfaceC0020zzf mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

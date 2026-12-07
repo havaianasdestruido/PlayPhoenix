@@ -61,7 +61,7 @@ public class UIStateManager {
             UIStateManager.this.refreshAccountStatus();
         }
     };
-    private final ServiceConnection mMediaStoreImportConnection = new ServiceConnection(this) { // from class: com.google.android.music.ui.UIStateManager.2
+    private final ServiceConnection mMediaStoreImportConnection = new ServiceConnection() { // from class: com.google.android.music.ui.UIStateManager.2
         @Override // android.content.ServiceConnection
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         }
@@ -232,7 +232,7 @@ public class UIStateManager {
                 Log.i("UIStateManager", "Clearing play cache");
             }
             try {
-                this.mPlayCommonNetworkStack = new MusicNetworkStack(this.mApplicationContext, new NetworkInfoUtil.NetworkInfoCache(this) { // from class: com.google.android.music.ui.UIStateManager.9
+                this.mPlayCommonNetworkStack = new MusicNetworkStack(this.mApplicationContext, new NetworkInfoUtil.NetworkInfoCache() { // from class: com.google.android.music.ui.UIStateManager.9
                     @Override // com.google.android.play.utils.NetworkInfoUtil.NetworkInfoCache
                     public NetworkInfo getNetworkInfo(Context context) {
                         return Factory.getNetworkConnectivityMonitor(context).getNetworkInfo();

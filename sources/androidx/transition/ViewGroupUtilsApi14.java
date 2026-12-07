@@ -54,7 +54,7 @@ class ViewGroupUtilsApi14 {
         L39:
             android.animation.LayoutTransition r0 = androidx.transition.ViewGroupUtilsApi14.sEmptyLayoutTransition
             if (r6 == r0) goto L42
-            int r0 = androidx.transition.R.id.transition_layout_save
+            int r0 = com.google.android.music.R.id.transition_layout_save
             r5.setTag(r0, r6)
         L42:
             android.animation.LayoutTransition r6 = androidx.transition.ViewGroupUtilsApi14.sEmptyLayoutTransition
@@ -101,11 +101,11 @@ class ViewGroupUtilsApi14 {
             if (r2 == 0) goto L88
             r5.requestLayout()
         L88:
-            int r6 = androidx.transition.R.id.transition_layout_save
+            int r6 = com.google.android.music.R.id.transition_layout_save
             java.lang.Object r6 = r5.getTag(r6)
             android.animation.LayoutTransition r6 = (android.animation.LayoutTransition) r6
             if (r6 == 0) goto L9a
-            int r0 = androidx.transition.R.id.transition_layout_save
+            int r0 = com.google.android.music.R.id.transition_layout_save
             r5.setTag(r0, r3)
             r5.setLayoutTransition(r6)
         L9a:

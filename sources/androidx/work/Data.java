@@ -66,10 +66,11 @@ public final class Data {
     }
 
     public static byte[] toByteArray(Data data) {
+        IOException e = null;
         ObjectOutputStream objectOutputStream;
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         ObjectOutputStream objectOutputStream2 = null;
-        try {
+        {
             try {
                 objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                 try {
@@ -80,8 +81,8 @@ public final class Data {
                     }
                     try {
                         objectOutputStream.close();
-                    } catch (IOException e) {
-                        Log.e(TAG, "Error in Data#toByteArray: ", e);
+                    } catch (IOException e_caught) {
+                        Log.e(TAG, "Error in Data#toByteArray: ", e_caught);
                     }
                     try {
                         byteArrayOutputStream.close();
@@ -93,7 +94,6 @@ public final class Data {
                     }
                     throw new IllegalStateException("Data cannot occupy more than 10240 bytes when serialized");
                 } catch (IOException e3) {
-                    e = e3;
                     objectOutputStream2 = objectOutputStream;
                     Log.e(TAG, "Error in Data#toByteArray: ", e);
                     byte[] byteArray = byteArrayOutputStream.toByteArray();
@@ -127,12 +127,11 @@ public final class Data {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
                 objectOutputStream = objectOutputStream2;
             }
-        } catch (IOException e8) {
-            e = e8;
         }
+        // }
+        return null;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:53:0x004f A[EXC_TOP_SPLITTER, SYNTHETIC] */

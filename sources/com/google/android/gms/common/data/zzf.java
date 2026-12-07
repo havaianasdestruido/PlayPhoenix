@@ -1,5 +1,9 @@
 package com.google.android.gms.common.data;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import java.util.ArrayList;
 
 /* loaded from: classes.dex */
@@ -93,4 +97,15 @@ public abstract class zzf<T> extends AbstractDataBuffer<T> {
     protected String zzzi() {
         return null;
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class InterfaceC0020zzf extends ExtendableMessageNano<InterfaceC0020zzf> {
+        public InterfaceC0020zzf clear() {
+            return this;
+        }
+
+        @Override
+        public InterfaceC0020zzf mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

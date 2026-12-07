@@ -171,13 +171,13 @@ public class PlayListDatabaseRepository {
         } finally {
             compilePlayListInsertStatement.close();
         }
-        playList.setNeedsSync(true);
-        playList.setType(type);
-        playList.setShareToken(shareToken);
-        playList.setArtworkLocation(artUrl);
-        playList.setOwnerProfilePhotoUrl(ownerProfilePhotoUrl);
-        playList.setEditorArtworkUrl(editorArtworkUrl);
-        compilePlayListInsertStatement = compilePlayListInsertStatement(db);
+        // playList.setNeedsSync(true);
+        // playList.setType(type);
+        // playList.setShareToken(shareToken);
+        // playList.setArtworkLocation(artUrl);
+        // playList.setOwnerProfilePhotoUrl(ownerProfilePhotoUrl);
+        // playList.setEditorArtworkUrl(editorArtworkUrl);
+        // compilePlayListInsertStatement = compilePlayListInsertStatement(db);
     }
 
     public long insertList(SQLiteStatement insertStatement, PlayList list) {
@@ -833,8 +833,7 @@ public class PlayListDatabaseRepository {
                     i2 = i5;
                     i7 = 0;
                     i8 = 1;
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     IOUtils.safeClose(sQLiteStatement);
                     throw th;
                 }
@@ -855,8 +854,7 @@ public class PlayListDatabaseRepository {
             }
             IOUtils.safeClose(sQLiteStatement);
             return i3;
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             sQLiteStatement = compileItemInsertStatement;
         }
     }

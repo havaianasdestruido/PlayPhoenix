@@ -50,7 +50,7 @@ public final class n extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     protected final void onMeasure(int i, int i2) {
-        float f;
+        float f = 0.0f;
         int mode = View.MeasureSpec.getMode(i);
         int mode2 = View.MeasureSpec.getMode(i2);
         int size = View.MeasureSpec.getSize(i);

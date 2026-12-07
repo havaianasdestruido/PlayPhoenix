@@ -1,4 +1,6 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.DocDetails;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
@@ -13,9 +15,7 @@ import com.google.wireless.android.finsky.dfe.music.proto2api.AlbumDetails;
 import com.google.wireless.android.finsky.dfe.music.proto2api.ArtistDetails;
 import com.google.wireless.android.finsky.dfe.music.proto2api.SongDetails;
 import com.google.wireless.android.finsky.dfe.newsstand.proto2api.MagazineDetails;
-import com.google.wireless.android.finsky.dfe.proto2api.DocDetails;
 import com.google.wireless.android.finsky.dfe.video.proto2api.TvShowDetails;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
@@ -23,21 +23,58 @@ public abstract class DocDetails {
 
     /* loaded from: classes.dex */
     public static final class DocumentDetails extends ExtendableMessageNano<DocumentDetails> {
-        public AlbumDetails albumDetails;
-        public AppDetails appDetails;
-        public ArtistDetails artistDetails;
-        public BookDetails bookDetails;
-        public BookSeriesDetails bookSeriesDetails;
-        public DeveloperDetails developerDetails;
-        public MagazineDetails magazineDetails;
+        public com.google.wireless.android.finsky.dfe.music.proto2api.AlbumDetails albumDetails;
+
+        public com.google.android.finsky.protos.nano.AppDetails appDetails;
+
+        public com.google.wireless.android.finsky.dfe.music.proto2api.ArtistDetails artistDetails;
+
+        public com.google.android.finsky.protos.nano.BookDetails bookDetails;
+
+        public com.google.wireless.android.finsky.dfe.books.proto2api.BookSeriesDetails bookSeriesDetails;
+
+        public com.google.wireless.android.finsky.dfe.apps.proto2api.DeveloperDetails developerDetails;
+
+        public com.google.wireless.android.finsky.dfe.newsstand.proto2api.MagazineDetails magazineDetails;
+
         public DocDetails.PersonDetails personDetails;
-        public SongDetails songDetails;
-        public SubscriptionDetails subscriptionDetails;
-        public TalentDetails talentDetails;
-        public TvEpisodeDetails tvEpisodeDetails;
-        public TvSeasonDetails tvSeasonDetails;
-        public TvShowDetails tvShowDetails;
-        public VideoDetails videoDetails;
+
+        public com.google.wireless.android.finsky.dfe.music.proto2api.SongDetails songDetails;
+
+        public com.google.wireless.android.finsky.dfe.apps.proto2api.SubscriptionDetails subscriptionDetails;
+
+        public DocDetails.TalentDetails talentDetails;
+
+        public com.google.android.finsky.protos.nano.TvEpisodeDetails tvEpisodeDetails;
+
+        public com.google.android.finsky.protos.nano.TvSeasonDetails tvSeasonDetails;
+
+        public com.google.wireless.android.finsky.dfe.video.proto2api.TvShowDetails tvShowDetails;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public com.google.android.finsky.protos.nano.VideoDetails videoDetails;
+
+
+
+
+
+
+        public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         public DocumentDetails() {
             clear();
@@ -386,7 +423,7 @@ public abstract class DocDetails {
                         AlbumDetails albumDetails = (AlbumDetails) input.readMessageLite(AlbumDetails.parser());
                         AlbumDetails albumDetails2 = this.albumDetails;
                         if (albumDetails2 != null) {
-                            albumDetails = albumDetails2.toBuilder().mergeFrom((AlbumDetails.Builder) albumDetails).build();
+                            albumDetails = albumDetails2;
                         }
                         this.albumDetails = albumDetails;
                         break;
@@ -394,7 +431,7 @@ public abstract class DocDetails {
                         ArtistDetails artistDetails = (ArtistDetails) input.readMessageLite(ArtistDetails.parser());
                         ArtistDetails artistDetails2 = this.artistDetails;
                         if (artistDetails2 != null) {
-                            artistDetails = artistDetails2.toBuilder().mergeFrom((ArtistDetails.Builder) artistDetails).build();
+                            artistDetails = artistDetails2;
                         }
                         this.artistDetails = artistDetails;
                         break;
@@ -402,7 +439,7 @@ public abstract class DocDetails {
                         SongDetails songDetails = (SongDetails) input.readMessageLite(SongDetails.parser());
                         SongDetails songDetails2 = this.songDetails;
                         if (songDetails2 != null) {
-                            songDetails = songDetails2.toBuilder().mergeFrom((SongDetails.Builder) songDetails).build();
+                            songDetails = songDetails2;
                         }
                         this.songDetails = songDetails;
                         break;
@@ -422,7 +459,7 @@ public abstract class DocDetails {
                         SubscriptionDetails subscriptionDetails = (SubscriptionDetails) input.readMessageLite(SubscriptionDetails.parser());
                         SubscriptionDetails subscriptionDetails2 = this.subscriptionDetails;
                         if (subscriptionDetails2 != null) {
-                            subscriptionDetails = subscriptionDetails2.toBuilder().mergeFrom((SubscriptionDetails.Builder) subscriptionDetails).build();
+                            subscriptionDetails = subscriptionDetails2;
                         }
                         this.subscriptionDetails = subscriptionDetails;
                         break;
@@ -430,7 +467,7 @@ public abstract class DocDetails {
                         MagazineDetails magazineDetails = (MagazineDetails) input.readMessageLite(MagazineDetails.parser());
                         MagazineDetails magazineDetails2 = this.magazineDetails;
                         if (magazineDetails2 != null) {
-                            magazineDetails = magazineDetails2.toBuilder().mergeFrom((MagazineDetails.Builder) magazineDetails).build();
+                            magazineDetails = magazineDetails2;
                         }
                         this.magazineDetails = magazineDetails;
                         break;
@@ -438,7 +475,7 @@ public abstract class DocDetails {
                         TvShowDetails tvShowDetails = (TvShowDetails) input.readMessageLite(TvShowDetails.parser());
                         TvShowDetails tvShowDetails2 = this.tvShowDetails;
                         if (tvShowDetails2 != null) {
-                            tvShowDetails = tvShowDetails2.toBuilder().mergeFrom((TvShowDetails.Builder) tvShowDetails).build();
+                            tvShowDetails = tvShowDetails2;
                         }
                         this.tvShowDetails = tvShowDetails;
                         break;
@@ -458,7 +495,7 @@ public abstract class DocDetails {
                         DocDetails.PersonDetails personDetails = (DocDetails.PersonDetails) input.readMessageLite(DocDetails.PersonDetails.parser());
                         DocDetails.PersonDetails personDetails2 = this.personDetails;
                         if (personDetails2 != null) {
-                            personDetails = personDetails2.toBuilder().mergeFrom((DocDetails.PersonDetails.Builder) personDetails).build();
+                            personDetails = personDetails2;
                         }
                         this.personDetails = personDetails;
                         break;
@@ -472,7 +509,7 @@ public abstract class DocDetails {
                         DeveloperDetails developerDetails = (DeveloperDetails) input.readMessageLite(DeveloperDetails.parser());
                         DeveloperDetails developerDetails2 = this.developerDetails;
                         if (developerDetails2 != null) {
-                            developerDetails = developerDetails2.toBuilder().mergeFrom((DeveloperDetails.Builder) developerDetails).build();
+                            developerDetails = developerDetails2;
                         }
                         this.developerDetails = developerDetails;
                         break;
@@ -480,7 +517,7 @@ public abstract class DocDetails {
                         BookSeriesDetails bookSeriesDetails = (BookSeriesDetails) input.readMessageLite(BookSeriesDetails.parser());
                         BookSeriesDetails bookSeriesDetails2 = this.bookSeriesDetails;
                         if (bookSeriesDetails2 != null) {
-                            bookSeriesDetails = bookSeriesDetails2.toBuilder().mergeFrom((BookSeriesDetails.Builder) bookSeriesDetails).build();
+                            bookSeriesDetails = bookSeriesDetails2;
                         }
                         this.bookSeriesDetails = bookSeriesDetails;
                         break;
@@ -497,9 +534,21 @@ public abstract class DocDetails {
 
     /* loaded from: classes.dex */
     public static final class TalentDetails extends ExtendableMessageNano<TalentDetails> {
-        private int bitField0_;
-        public TalentExternalLinks externalLinks;
-        private Integer primaryRoleId_;
+        public DocDetails.TalentExternalLinks externalLinks;
+
+        public java.lang.Integer primaryRoleId_;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+
+
+
+
 
         public TalentDetails() {
             clear();
@@ -626,9 +675,22 @@ public abstract class DocDetails {
 
     /* loaded from: classes.dex */
     public static final class TalentExternalLinks extends ExtendableMessageNano<TalentExternalLinks> {
-        public Link googlePlusProfileUrl;
-        public Link[] websiteUrl;
-        public Link youtubeChannelUrl;
+        public com.google.android.finsky.protos.nano.Link googlePlusProfileUrl;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public com.google.android.finsky.protos.nano.Link[] websiteUrl;
+
+        public com.google.android.finsky.protos.nano.Link youtubeChannelUrl;
+
+        public int cachedSize;
+
+
+
+
+
+
+
 
         public TalentExternalLinks() {
             clear();
@@ -790,4 +852,26 @@ public abstract class DocDetails {
             }
         }
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class PersonDetails extends ExtendableMessageNano<PersonDetails> {
+        public PersonDetails clear() {
+            return this;
+        }
+
+        @Override
+        public PersonDetails mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class ProductDetails extends ExtendableMessageNano<ProductDetails> {
+        public ProductDetails clear() {
+            return this;
+        }
+
+        @Override
+        public ProductDetails mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

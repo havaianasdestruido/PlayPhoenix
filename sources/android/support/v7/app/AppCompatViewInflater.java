@@ -6,7 +6,7 @@ import android.content.res.TypedArray;
 import android.os.Build;
 import android.support.v4.util.ArrayMap;
 import android.support.v4.view.ViewCompat;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.view.ContextThemeWrapper;
 import android.support.v7.widget.AppCompatAutoCompleteTextView;
 import android.support.v7.widget.AppCompatButton;
@@ -320,7 +320,8 @@ public class AppCompatViewInflater {
         }
     }
 
-    private View createViewByPrefix(Context context, String str, String str2) throws ClassNotFoundException, InflateException {
+    private View createViewByPrefix(Context context, String str, String str2) throws ClassNotFoundException, InflateException, IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException {
+
         String str3;
         Constructor<? extends View> constructor = sConstructorMap.get(str);
         if (constructor == null) {
@@ -389,7 +390,7 @@ public class AppCompatViewInflater {
         }
 
         private void resolveMethod(Context context, String str) {
-            int id;
+            int id = 0;
             String str2;
             Method method;
             while (context != null) {

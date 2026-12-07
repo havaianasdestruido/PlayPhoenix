@@ -12,6 +12,15 @@ public abstract class MusicCacheMetadata {
 
     /* loaded from: classes.dex */
     public static final class CacheMetadata extends ExtendableMessageNano<CacheMetadata> {
+
+
+
+        public int cachedSize;
+
+
+
+
+
         private int bitField0_ = 0;
         private int accountId_ = 0;
         private int buildVersion_ = 0;

@@ -8,7 +8,7 @@ import android.database.DataSetObserver;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.support.v4.view.ActionProvider;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,6 +25,9 @@ import android.widget.TextView;
 /* loaded from: classes.dex */
 public class ActivityChooserView extends ViewGroup {
     private final View mActivityChooserContent;
+        public ActivityChooserView(android.content.Context context) {
+            super(context);
+        }
     final ActivityChooserViewAdapter mAdapter;
     private final Callbacks mCallbacks;
     private int mDefaultActionButtonContentDescription;
@@ -79,7 +82,7 @@ public class ActivityChooserView extends ViewGroup {
             throw new IllegalStateException("No data model. Did you call #setDataModel?");
         }
         getViewTreeObserver().addOnGlobalLayoutListener(this.mOnGlobalLayoutListener);
-        ?? r0 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;
+        int r0 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;
         int activityCount = this.mAdapter.getActivityCount();
         if (i != Integer.MAX_VALUE && activityCount > i + r0) {
             this.mAdapter.setShowFooterView(true);
@@ -200,7 +203,7 @@ public class ActivityChooserView extends ViewGroup {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public class Callbacks implements View.OnClickListener, View.OnLongClickListener, AdapterView.OnItemClickListener, PopupWindow.OnDismissListener {
-        final /* synthetic */ ActivityChooserView this$0;
+        /* synthetic */ ActivityChooserView this$0 = null;
 
         @Override // android.widget.AdapterView.OnItemClickListener
         public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
@@ -285,7 +288,7 @@ public class ActivityChooserView extends ViewGroup {
         private int mMaxActivityCount;
         private boolean mShowDefaultActivity;
         private boolean mShowFooterView;
-        final /* synthetic */ ActivityChooserView this$0;
+        /* synthetic */ ActivityChooserView this$0 = null;
 
         public void setDataModel(ActivityChooserModel activityChooserModel) {
             ActivityChooserModel dataModel = this.this$0.mAdapter.getDataModel();

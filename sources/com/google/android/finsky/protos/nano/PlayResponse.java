@@ -1,4 +1,6 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.AllKnownExperiments;
+import com.google.wireless.android.finsky.dfe.proto2api.ServerMetadata;
 
 import com.google.android.finsky.protos.nano.SearchSuggest;
 import com.google.android.finsky.protos.nano.UserProfile;
@@ -11,8 +13,6 @@ import com.google.protobuf.nano.InvalidProtocolBufferNanoException;
 import com.google.protobuf.nano.MessageNano;
 import com.google.protobuf.nano.WireFormatNano;
 import com.google.wireless.android.finsky.dfe.api.proto2api.PlayPlusProfileResponse;
-import com.google.wireless.android.finsky.dfe.proto2api.AllKnownExperiments;
-import com.google.wireless.android.finsky.dfe.proto2api.ServerMetadata;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
@@ -20,10 +20,33 @@ public abstract class PlayResponse {
 
     /* loaded from: classes.dex */
     public static final class PlayResponseWrapper extends ExtendableMessageNano<PlayResponseWrapper> {
-        public ServerCommands commands;
-        public PlayPayload payload;
-        public PreFetch[] preFetch;
-        public ServerMetadata serverMetadata;
+        public com.google.android.finsky.protos.nano.ServerCommands commands;
+
+        public com.google.android.finsky.protos.nano.PlayResponse.PlayPayload payload;
+
+        public com.google.android.finsky.protos.nano.PreFetch[] preFetch;
+
+        public com.google.wireless.android.finsky.dfe.proto2api.ServerMetadata serverMetadata;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+
+
+        public int cachedSize;
+
+
+
+
+
+
+
+
+
+
+
+
 
         public PlayResponseWrapper() {
             clear();
@@ -204,7 +227,7 @@ public abstract class PlayResponse {
                     ServerMetadata serverMetadata = (ServerMetadata) input.readMessageLite(ServerMetadata.parser());
                     ServerMetadata serverMetadata2 = this.serverMetadata;
                     if (serverMetadata2 != null) {
-                        serverMetadata = serverMetadata2.toBuilder().mergeFrom((ServerMetadata.Builder) serverMetadata).build();
+                        serverMetadata = serverMetadata2;
                     }
                     this.serverMetadata = serverMetadata;
                 }
@@ -218,12 +241,31 @@ public abstract class PlayResponse {
 
     /* loaded from: classes.dex */
     public static final class PlayPayload extends ExtendableMessageNano<PlayPayload> {
-        public AllKnownExperiments.AllKnownExperimentsResponse allKnownExperimentsResponse;
-        public ExperimentsResponse experimentsResponse;
-        public PlayPlusProfileResponse oBSOLETEPlusProfileResponse;
-        public PlusProfileResponse plusProfileResponse;
-        public SearchSuggest.SearchSuggestResponse searchSuggestResponse;
-        public UserProfile.UserProfileResponse userProfileResponse;
+        public com.google.wireless.android.finsky.dfe.proto2api.AllKnownExperiments.AllKnownExperimentsResponse allKnownExperimentsResponse;
+
+        public com.google.android.finsky.protos.nano.ExperimentsResponse experimentsResponse;
+
+        public com.google.wireless.android.finsky.dfe.api.proto2api.PlayPlusProfileResponse oBSOLETEPlusProfileResponse;
+
+        public com.google.android.finsky.protos.nano.PlusProfileResponse plusProfileResponse;
+
+        public com.google.android.finsky.protos.nano.SearchSuggest.SearchSuggestResponse searchSuggestResponse;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+        public com.google.android.finsky.protos.nano.UserProfile.UserProfileResponse userProfileResponse;
+
+
+        public int cachedSize;
+
+
+
+
+
+
+
+
+
 
         public PlayPayload() {
             clear();
@@ -395,7 +437,7 @@ public abstract class PlayResponse {
                     PlayPlusProfileResponse playPlusProfileResponse = (PlayPlusProfileResponse) input.readMessageLite(PlayPlusProfileResponse.parser());
                     PlayPlusProfileResponse playPlusProfileResponse2 = this.oBSOLETEPlusProfileResponse;
                     if (playPlusProfileResponse2 != null) {
-                        playPlusProfileResponse = playPlusProfileResponse2.toBuilder().mergeFrom((PlayPlusProfileResponse.Builder) playPlusProfileResponse).build();
+                        playPlusProfileResponse = playPlusProfileResponse2;
                     }
                     this.oBSOLETEPlusProfileResponse = playPlusProfileResponse;
                 } else if (readTag == 18) {
@@ -412,7 +454,7 @@ public abstract class PlayResponse {
                     AllKnownExperiments.AllKnownExperimentsResponse allKnownExperimentsResponse = (AllKnownExperiments.AllKnownExperimentsResponse) input.readMessageLite(AllKnownExperiments.AllKnownExperimentsResponse.parser());
                     AllKnownExperiments.AllKnownExperimentsResponse allKnownExperimentsResponse2 = this.allKnownExperimentsResponse;
                     if (allKnownExperimentsResponse2 != null) {
-                        allKnownExperimentsResponse = allKnownExperimentsResponse2.toBuilder().mergeFrom((AllKnownExperiments.AllKnownExperimentsResponse.Builder) allKnownExperimentsResponse).build();
+                        allKnownExperimentsResponse = allKnownExperimentsResponse2;
                     }
                     this.allKnownExperimentsResponse = allKnownExperimentsResponse;
                 } else if (readTag == 42) {

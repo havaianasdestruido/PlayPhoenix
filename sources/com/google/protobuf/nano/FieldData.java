@@ -9,9 +9,18 @@ import java.util.List;
 
 /* loaded from: classes2.dex */
 class FieldData implements Cloneable {
+
+
+    public java.lang.Object value;
+
+
+
+
+
+
     private Extension<?, ?> cachedExtension;
-    private List<UnknownFieldData> unknownFieldData = new ArrayList();
-    private Object value;
+
+    List<UnknownFieldData> unknownFieldData;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public void addUnknownField(UnknownFieldData unknownField) throws IOException {
@@ -164,7 +173,7 @@ class FieldData implements Cloneable {
                     int i = 0;
                     if (this.value instanceof byte[][]) {
                         byte[][] bArr = (byte[][]) this.value;
-                        byte[][] bArr2 = new byte[bArr.length];
+                        byte[][] bArr2 = new byte[bArr.length][];
                         fieldData.value = bArr2;
                         while (i < bArr.length) {
                             bArr2[i] = (byte[]) bArr[i].clone();

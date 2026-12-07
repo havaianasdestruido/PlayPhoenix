@@ -1,5 +1,7 @@
 package com.google.android.music.sync.google.gcm;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.content.Context;
 import android.net.Uri;
@@ -10,7 +12,6 @@ import com.google.android.music.Factory;
 import com.google.android.music.cloudclient.http.MusicHttpClient;
 import com.google.android.music.sync.google.MusicAuthInfo;
 import com.google.android.music.utils.DebugUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import org.apache.http.HttpEntity;

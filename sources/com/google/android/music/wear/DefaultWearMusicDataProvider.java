@@ -1,5 +1,7 @@
 package com.google.android.music.wear;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -39,7 +41,6 @@ import com.google.android.music.wear.WearUiDataProvider;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;

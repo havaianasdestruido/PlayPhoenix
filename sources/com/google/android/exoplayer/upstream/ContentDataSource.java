@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /* loaded from: classes.dex */
-public final class ContentDataSource implements UriDataSource {
+public final class ContentDataSource implements UriDataSource{
     private AssetFileDescriptor assetFileDescriptor;
     private long bytesRemaining;
     private InputStream inputStream;
@@ -67,13 +67,17 @@ public final class ContentDataSource implements UriDataSource {
             return -1;
         }
         if (j != -1) {
-            try {
+            {
                 readLength = (int) Math.min(j, readLength);
-            } catch (IOException e) {
-                throw new ContentDataSourceException(e);
             }
+                // throw new ContentDataSourceException(e);
+            // }
         }
-        int read = this.inputStream.read(buffer, offset, readLength);
+        int read = 0;
+        try {
+            read = this.inputStream.read(buffer, offset, readLength);
+        } catch (IOException e2) {
+        }
         if (read > 0) {
             long j2 = this.bytesRemaining;
             if (j2 != -1) {

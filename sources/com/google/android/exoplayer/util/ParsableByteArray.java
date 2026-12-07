@@ -296,8 +296,8 @@ public final class ParsableByteArray {
     public long readUTF8EncodedLong() {
         int i;
         int i2;
-        byte b;
-        int i3;
+        byte b = 0;
+        int i3 = 0;
         long j = this.data[this.position];
         int i4 = 7;
         while (true) {

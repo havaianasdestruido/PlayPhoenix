@@ -44,7 +44,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int[] getSegmentIds() {
+    public int[] getSegmentIds() {
         return new int[]{100, 101};
     }
 
@@ -54,7 +54,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected EmptyScreen createEmptyScreen(ViewGroup parent) {
+    public EmptyScreen createEmptyScreen(ViewGroup parent) {
         EmptyScreen createEmptyScreen = super.createEmptyScreen(parent);
         createEmptyScreen.setTopPadding(ViewUtils.getTabbedPhllSpacerHeight(getContext()));
         createEmptyScreen.configureTextView(R.string.empty_screen_connection_error_text);
@@ -69,7 +69,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected boolean isInsidePhllPager() {
+    public boolean isInsidePhllPager() {
         return true;
     }
 
@@ -163,12 +163,12 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected void notifyFilterCleared() {
+    public void notifyFilterCleared() {
         notifyFilterChanged((CategoryFilter) null);
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected String getSelectedFilterTitle() {
+    public String getSelectedFilterTitle() {
         if (getCurrentFilter() == 0) {
             return null;
         }

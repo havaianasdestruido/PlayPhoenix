@@ -3,8 +3,7 @@ package com.google.android.libraries.bind.data;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import com.google.android.libraries.bind.R;
-
+import com.google.android.music.R;
 /* loaded from: classes.dex */
 public abstract class ViewProvider {
     public static final ViewProvider DEFAULT_EMPTY_VIEW_PROVIDER = new ViewProvider() { // from class: com.google.android.libraries.bind.data.ViewProvider.1
@@ -20,7 +19,7 @@ public abstract class ViewProvider {
         }
 
         @Override // com.google.android.libraries.bind.data.ViewProvider
-        protected void onBindView(View view, int position) {
+        public void onBindView(View view, int position) {
             view.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
         }
     };
@@ -31,7 +30,7 @@ public abstract class ViewProvider {
         }
 
         @Override // com.google.android.libraries.bind.data.ViewProvider
-        protected void onBindView(View view, int position) {
+        public void onBindView(View view, int position) {
             if (view instanceof TextView) {
                 ((TextView) view).setText("Error! (replace me)");
             }

@@ -8,11 +8,11 @@ public final class NumberInput {
     static final String MAX_LONG_STR = String.valueOf(Long.MAX_VALUE);
 
     public static int parseInt(char[] cArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = 0;
         int i8 = cArr[i] - '0';
         if (i2 > 4) {
             i = i + 1 + 1 + 1 + 1;

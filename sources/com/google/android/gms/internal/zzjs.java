@@ -78,10 +78,10 @@ public class zzjs implements zzjk {
         }
     }
 
-    private zzjq zzf(List<zzqh<zzjq>> list) {
+    private zzjq zzf(List<zzqh<zzjq>> list)  throws ExecutionException, InterruptedException, RemoteException, TimeoutException {
         zzjq zzjqVar;
         zzjq zzjqVar2;
-        zzjy zzjyVar;
+        zzjy zzjyVar = null;
         synchronized (this.zzrU) {
             if (this.zzLh) {
                 return new zzjq(-1);
@@ -95,10 +95,10 @@ public class zzjs implements zzjk {
                 long currentTimeMillis = com.google.android.gms.ads.internal.zzw.zzdd().currentTimeMillis();
                 if (j2 == 0) {
                     try {
-                        try {
-                        } catch (RemoteException | InterruptedException | ExecutionException | TimeoutException e) {
-                            zzpf.w("Exception while processing an adapter; continuing with other adapters", e);
+                        {
                         }
+                            // zzpf.w("Exception while processing an adapter; continuing with other adapters", e);
+                        // }
                         if (zzqhVar2.isDone()) {
                             zzjqVar = zzqhVar2.get();
                             zzjqVar2 = zzjqVar;
@@ -168,7 +168,10 @@ public class zzjs implements zzjk {
                 next = next;
             }
         }
-        return this.zzLg != 2 ? zze(arrayList) : zzf(arrayList);
+        try {
+            return this.zzLg != 2 ? zze(arrayList) : zzf(arrayList);
+        } catch (Exception e2) {
+        }
     }
 
     @Override // com.google.android.gms.internal.zzjk

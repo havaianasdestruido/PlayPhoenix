@@ -87,7 +87,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ResolvedLink extends GeneratedMessageLite<ResolvedLink, Builder> implements ResolvedLinkOrBuilder {
+    public static final class ResolvedLink extends GeneratedMessageLite<ResolvedLink, ResolvedLink.Builder> implements ResolvedLinkOrBuilder {
         private static final ResolvedLink DEFAULT_INSTANCE;
         private static volatile Parser<ResolvedLink> PARSER;
         private int bitField0_;
@@ -107,7 +107,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ResolvedLink, Builder> implements ResolvedLinkOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ResolvedLink, ResolvedLink.Builder> implements ResolvedLinkOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -197,7 +197,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DirectPurchase extends GeneratedMessageLite<DirectPurchase, Builder> implements DirectPurchaseOrBuilder {
+    public static final class DirectPurchase extends GeneratedMessageLite<DirectPurchase, DirectPurchase.Builder> implements DirectPurchaseOrBuilder {
         private static final DirectPurchase DEFAULT_INSTANCE;
         private static volatile Parser<DirectPurchase> PARSER;
 
@@ -205,7 +205,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<DirectPurchase, Builder> implements DirectPurchaseOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<DirectPurchase, DirectPurchase.Builder> implements DirectPurchaseOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -259,7 +259,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class RedeemGiftCard extends GeneratedMessageLite<RedeemGiftCard, Builder> implements RedeemGiftCardOrBuilder {
+    public static final class RedeemGiftCard extends GeneratedMessageLite<RedeemGiftCard, RedeemGiftCard.Builder> implements RedeemGiftCardOrBuilder {
         private static final RedeemGiftCard DEFAULT_INSTANCE;
         private static volatile Parser<RedeemGiftCard> PARSER;
 
@@ -267,7 +267,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<RedeemGiftCard, Builder> implements RedeemGiftCardOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<RedeemGiftCard, RedeemGiftCard.Builder> implements RedeemGiftCardOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -321,7 +321,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FamilyCreation extends GeneratedMessageLite<FamilyCreation, Builder> implements FamilyCreationOrBuilder {
+    public static final class FamilyCreation extends GeneratedMessageLite<FamilyCreation, FamilyCreation.Builder> implements FamilyCreationOrBuilder {
         private static final FamilyCreation DEFAULT_INSTANCE;
         private static volatile Parser<FamilyCreation> PARSER;
 
@@ -329,7 +329,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<FamilyCreation, Builder> implements FamilyCreationOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<FamilyCreation, FamilyCreation.Builder> implements FamilyCreationOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -383,7 +383,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FamilyManagement extends GeneratedMessageLite<FamilyManagement, Builder> implements FamilyManagementOrBuilder {
+    public static final class FamilyManagement extends GeneratedMessageLite<FamilyManagement, FamilyManagement.Builder> implements FamilyManagementOrBuilder {
         private static final FamilyManagement DEFAULT_INSTANCE;
         private static volatile Parser<FamilyManagement> PARSER;
 
@@ -391,7 +391,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<FamilyManagement, Builder> implements FamilyManagementOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<FamilyManagement, FamilyManagement.Builder> implements FamilyManagementOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -445,7 +445,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FamilyRemoteEscalation extends GeneratedMessageLite<FamilyRemoteEscalation, Builder> implements FamilyRemoteEscalationOrBuilder {
+    public static final class FamilyRemoteEscalation extends GeneratedMessageLite<FamilyRemoteEscalation, FamilyRemoteEscalation.Builder> implements FamilyRemoteEscalationOrBuilder {
         private static final FamilyRemoteEscalation DEFAULT_INSTANCE;
         private static volatile Parser<FamilyRemoteEscalation> PARSER;
 
@@ -453,7 +453,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<FamilyRemoteEscalation, Builder> implements FamilyRemoteEscalationOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<FamilyRemoteEscalation, FamilyRemoteEscalation.Builder> implements FamilyRemoteEscalationOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -507,7 +507,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlayPassBenefits extends GeneratedMessageLite<PlayPassBenefits, Builder> implements PlayPassBenefitsOrBuilder {
+    public static final class PlayPassBenefits extends GeneratedMessageLite<PlayPassBenefits, PlayPassBenefits.Builder> implements PlayPassBenefitsOrBuilder {
         private static final PlayPassBenefits DEFAULT_INSTANCE;
         private static volatile Parser<PlayPassBenefits> PARSER;
 
@@ -515,7 +515,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<PlayPassBenefits, Builder> implements PlayPassBenefitsOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<PlayPassBenefits, PlayPassBenefits.Builder> implements PlayPassBenefitsOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -569,7 +569,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class UpdateContactEmail extends GeneratedMessageLite<UpdateContactEmail, Builder> implements UpdateContactEmailOrBuilder {
+    public static final class UpdateContactEmail extends GeneratedMessageLite<UpdateContactEmail, UpdateContactEmail.Builder> implements UpdateContactEmailOrBuilder {
         private static final UpdateContactEmail DEFAULT_INSTANCE;
         private static volatile Parser<UpdateContactEmail> PARSER;
 
@@ -577,7 +577,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<UpdateContactEmail, Builder> implements UpdateContactEmailOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<UpdateContactEmail, UpdateContactEmail.Builder> implements UpdateContactEmailOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -631,7 +631,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class UninstallManagerDestination extends GeneratedMessageLite<UninstallManagerDestination, Builder> implements UninstallManagerDestinationOrBuilder {
+    public static final class UninstallManagerDestination extends GeneratedMessageLite<UninstallManagerDestination, UninstallManagerDestination.Builder> implements UninstallManagerDestinationOrBuilder {
         private static final UninstallManagerDestination DEFAULT_INSTANCE;
         private static volatile Parser<UninstallManagerDestination> PARSER;
 
@@ -639,7 +639,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<UninstallManagerDestination, Builder> implements UninstallManagerDestinationOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<UninstallManagerDestination, UninstallManagerDestination.Builder> implements UninstallManagerDestinationOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -693,7 +693,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MyAppsLink extends GeneratedMessageLite<MyAppsLink, Builder> implements MyAppsLinkOrBuilder {
+    public static final class MyAppsLink extends GeneratedMessageLite<MyAppsLink, MyAppsLink.Builder> implements MyAppsLinkOrBuilder {
         private static final MyAppsLink DEFAULT_INSTANCE;
         private static volatile Parser<MyAppsLink> PARSER;
 
@@ -701,7 +701,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<MyAppsLink, Builder> implements MyAppsLinkOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<MyAppsLink, MyAppsLink.Builder> implements MyAppsLinkOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -755,7 +755,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ReactivateSubscription extends GeneratedMessageLite<ReactivateSubscription, Builder> implements ReactivateSubscriptionOrBuilder {
+    public static final class ReactivateSubscription extends GeneratedMessageLite<ReactivateSubscription, ReactivateSubscription.Builder> implements ReactivateSubscriptionOrBuilder {
         private static final ReactivateSubscription DEFAULT_INSTANCE;
         private static volatile Parser<ReactivateSubscription> PARSER;
         private int bitField0_;
@@ -766,7 +766,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ReactivateSubscription, Builder> implements ReactivateSubscriptionOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ReactivateSubscription, ReactivateSubscription.Builder> implements ReactivateSubscriptionOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -821,7 +821,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CancelSubscription extends GeneratedMessageLite<CancelSubscription, Builder> implements CancelSubscriptionOrBuilder {
+    public static final class CancelSubscription extends GeneratedMessageLite<CancelSubscription, CancelSubscription.Builder> implements CancelSubscriptionOrBuilder {
         private static final CancelSubscription DEFAULT_INSTANCE;
         private static volatile Parser<CancelSubscription> PARSER;
         private int bitField0_;
@@ -832,7 +832,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CancelSubscription, Builder> implements CancelSubscriptionOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CancelSubscription, CancelSubscription.Builder> implements CancelSubscriptionOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -887,7 +887,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ConfirmSubscriptionPriceChange extends GeneratedMessageLite<ConfirmSubscriptionPriceChange, Builder> implements ConfirmSubscriptionPriceChangeOrBuilder {
+    public static final class ConfirmSubscriptionPriceChange extends GeneratedMessageLite<ConfirmSubscriptionPriceChange, ConfirmSubscriptionPriceChange.Builder> implements ConfirmSubscriptionPriceChangeOrBuilder {
         private static final ConfirmSubscriptionPriceChange DEFAULT_INSTANCE;
         private static volatile Parser<ConfirmSubscriptionPriceChange> PARSER;
         private int bitField0_;
@@ -900,7 +900,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<ConfirmSubscriptionPriceChange, Builder> implements ConfirmSubscriptionPriceChangeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<ConfirmSubscriptionPriceChange, ConfirmSubscriptionPriceChange.Builder> implements ConfirmSubscriptionPriceChangeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -955,7 +955,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class UpdateSubscriptionInstrument extends GeneratedMessageLite<UpdateSubscriptionInstrument, Builder> implements UpdateSubscriptionInstrumentOrBuilder {
+    public static final class UpdateSubscriptionInstrument extends GeneratedMessageLite<UpdateSubscriptionInstrument, UpdateSubscriptionInstrument.Builder> implements UpdateSubscriptionInstrumentOrBuilder {
         private static final UpdateSubscriptionInstrument DEFAULT_INSTANCE;
         private static volatile Parser<UpdateSubscriptionInstrument> PARSER;
         private int bitField0_;
@@ -966,7 +966,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<UpdateSubscriptionInstrument, Builder> implements UpdateSubscriptionInstrumentOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<UpdateSubscriptionInstrument, UpdateSubscriptionInstrument.Builder> implements UpdateSubscriptionInstrumentOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1021,7 +1021,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SettingsLink extends GeneratedMessageLite<SettingsLink, Builder> implements SettingsLinkOrBuilder {
+    public static final class SettingsLink extends GeneratedMessageLite<SettingsLink, SettingsLink.Builder> implements SettingsLinkOrBuilder {
         private static final SettingsLink DEFAULT_INSTANCE;
         private static volatile Parser<SettingsLink> PARSER;
 
@@ -1029,7 +1029,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<SettingsLink, Builder> implements SettingsLinkOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<SettingsLink, SettingsLink.Builder> implements SettingsLinkOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1083,7 +1083,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LoyaltyHome extends GeneratedMessageLite<LoyaltyHome, Builder> implements LoyaltyHomeOrBuilder {
+    public static final class LoyaltyHome extends GeneratedMessageLite<LoyaltyHome, LoyaltyHome.Builder> implements LoyaltyHomeOrBuilder {
         private static final LoyaltyHome DEFAULT_INSTANCE;
         private static volatile Parser<LoyaltyHome> PARSER;
 
@@ -1091,7 +1091,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<LoyaltyHome, Builder> implements LoyaltyHomeOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<LoyaltyHome, LoyaltyHome.Builder> implements LoyaltyHomeOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1145,7 +1145,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LoyaltyPointsHistory extends GeneratedMessageLite<LoyaltyPointsHistory, Builder> implements LoyaltyPointsHistoryOrBuilder {
+    public static final class LoyaltyPointsHistory extends GeneratedMessageLite<LoyaltyPointsHistory, LoyaltyPointsHistory.Builder> implements LoyaltyPointsHistoryOrBuilder {
         private static final LoyaltyPointsHistory DEFAULT_INSTANCE;
         private static volatile Parser<LoyaltyPointsHistory> PARSER;
 
@@ -1153,7 +1153,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<LoyaltyPointsHistory, Builder> implements LoyaltyPointsHistoryOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<LoyaltyPointsHistory, LoyaltyPointsHistory.Builder> implements LoyaltyPointsHistoryOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1207,7 +1207,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AndroidChurnEligibleDevicesLink extends GeneratedMessageLite<AndroidChurnEligibleDevicesLink, Builder> implements AndroidChurnEligibleDevicesLinkOrBuilder {
+    public static final class AndroidChurnEligibleDevicesLink extends GeneratedMessageLite<AndroidChurnEligibleDevicesLink, AndroidChurnEligibleDevicesLink.Builder> implements AndroidChurnEligibleDevicesLinkOrBuilder {
         private static final AndroidChurnEligibleDevicesLink DEFAULT_INSTANCE;
         private static volatile Parser<AndroidChurnEligibleDevicesLink> PARSER;
 
@@ -1215,7 +1215,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<AndroidChurnEligibleDevicesLink, Builder> implements AndroidChurnEligibleDevicesLinkOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<AndroidChurnEligibleDevicesLink, AndroidChurnEligibleDevicesLink.Builder> implements AndroidChurnEligibleDevicesLinkOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -1269,7 +1269,7 @@ public final class ResolveLink {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LoyaltyRewardPackagePage extends GeneratedMessageLite<LoyaltyRewardPackagePage, Builder> implements LoyaltyRewardPackagePageOrBuilder {
+    public static final class LoyaltyRewardPackagePage extends GeneratedMessageLite<LoyaltyRewardPackagePage, LoyaltyRewardPackagePage.Builder> implements LoyaltyRewardPackagePageOrBuilder {
         private static final LoyaltyRewardPackagePage DEFAULT_INSTANCE;
         private static volatile Parser<LoyaltyRewardPackagePage> PARSER;
 
@@ -1277,7 +1277,7 @@ public final class ResolveLink {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<LoyaltyRewardPackagePage, Builder> implements LoyaltyRewardPackagePageOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<LoyaltyRewardPackagePage, LoyaltyRewardPackagePage.Builder> implements LoyaltyRewardPackagePageOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

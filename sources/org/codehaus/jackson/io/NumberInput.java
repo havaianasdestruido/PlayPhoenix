@@ -6,7 +6,7 @@ public final class NumberInput {
     static final String MAX_LONG_STR = String.valueOf(Long.MAX_VALUE);
 
     public static final int parseInt(char[] cArr, int i, int i2) {
-        int i3;
+        int i3 = 0;
         int i4 = cArr[i] - '0';
         int i5 = i2 + i;
         int i6 = i + 1;

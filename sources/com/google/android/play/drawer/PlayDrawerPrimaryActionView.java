@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.support.v7.widget.AppCompatTextView;
 import android.util.AttributeSet;
 import android.view.ViewGroup;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import com.google.android.play.drawer.PlayDrawerLayout;
 
 /* loaded from: classes2.dex */

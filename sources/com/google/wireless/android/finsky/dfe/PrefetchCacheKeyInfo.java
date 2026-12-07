@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PrefetchCacheKeyInfo extends GeneratedMessageLite<PrefetchCacheKeyInfo, Builder> implements PrefetchCacheKeyInfoOrBuilder {
+public final class PrefetchCacheKeyInfo extends GeneratedMessageLite<PrefetchCacheKeyInfo, PrefetchCacheKeyInfo.Builder> implements PrefetchCacheKeyInfoOrBuilder {
     private static final PrefetchCacheKeyInfo DEFAULT_INSTANCE;
     private static volatile Parser<PrefetchCacheKeyInfo> PARSER;
 
@@ -12,7 +12,7 @@ public final class PrefetchCacheKeyInfo extends GeneratedMessageLite<PrefetchCac
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<PrefetchCacheKeyInfo, Builder> implements PrefetchCacheKeyInfoOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<PrefetchCacheKeyInfo, PrefetchCacheKeyInfo.Builder> implements PrefetchCacheKeyInfoOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

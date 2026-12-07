@@ -7,7 +7,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class TrustedSourceContainer extends ExtendableMessageNano<TrustedSourceContainer> {
-    public DocV2 source;
+    public com.google.android.finsky.protos.nano.DocV2 source;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public TrustedSourceContainer() {
         clear();

@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.support.v7.widget.RecyclerView;
 import android.view.View;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.data.ContextDependentProperty;
 import com.google.android.libraries.bind.data.Data;
 import com.google.android.libraries.bind.data.DataView;
@@ -96,9 +96,9 @@ public final class BoundItemDecoration extends RecyclerView.ItemDecoration {
 
     /* loaded from: classes.dex */
     public static class ContextDependentDecoration {
-        final String id;
-        final BoundChildDecoration inflatedDecoration;
-        final ContextDependentProperty<BoundChildDecoration> rawDecoration;
+        String id = null;
+        BoundChildDecoration inflatedDecoration = null;
+        ContextDependentProperty<BoundChildDecoration> rawDecoration = null;
 
         public boolean equals(Object obj) {
             if (obj instanceof ContextDependentDecoration) {

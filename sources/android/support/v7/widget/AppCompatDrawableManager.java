@@ -7,7 +7,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
 import android.support.v4.graphics.ColorUtils;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.content.res.AppCompatResources;
 import android.support.v7.widget.ResourceManagerInternal;
 

@@ -1,5 +1,7 @@
 package com.google.android.music.ui;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
@@ -37,7 +39,6 @@ import com.google.android.music.utils.PermissionUtils;
 import com.google.android.music.utils.async.AsyncRunner;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Maps;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -189,7 +190,7 @@ public class HomeActivity extends BaseActivity {
         }
 
         public boolean isPrimary() {
-            switch (AnonymousClass3.$SwitchMap$com$google$android$music$ui$HomeActivity$Screen[ordinal()]) {
+            switch (HomeActivity.AnonymousClass3.$SwitchMap$com$google$android$music$ui$HomeActivity$Screen[ordinal()]) {
                 case 1:
                 case 2:
                 case 3:
@@ -217,7 +218,7 @@ public class HomeActivity extends BaseActivity {
         }
 
         public PlayMusicLogClient.PlaylogMusicClientExtension.Section getLoggingSection() {
-            switch (AnonymousClass3.$SwitchMap$com$google$android$music$ui$HomeActivity$Screen[ordinal()]) {
+            switch (HomeActivity.AnonymousClass3.$SwitchMap$com$google$android$music$ui$HomeActivity$Screen[ordinal()]) {
                 case 1:
                     return PlayMusicLogClient.PlaylogMusicClientExtension.Section.LISTEN_NOW;
                 case 2:
@@ -318,7 +319,7 @@ public class HomeActivity extends BaseActivity {
     @Override // com.google.android.music.ui.BaseActivity, com.google.android.music.lifecycle.LifecycleLoggedAppCompatActivity, android.support.v7.app.AppCompatActivity, android.support.v4.app.FragmentActivity, android.app.Activity
     public void onStart() {
         super.onStart();
-        int i = AnonymousClass3.$SwitchMap$com$google$android$music$ui$HomeActivity$Screen[this.mTargetScreen.ordinal()];
+        int i = HomeActivity.AnonymousClass3.$SwitchMap$com$google$android$music$ui$HomeActivity$Screen[this.mTargetScreen.ordinal()];
         int i2 = 2;
         if (i == 1) {
             i2 = 1;
@@ -546,7 +547,7 @@ public class HomeActivity extends BaseActivity {
         boolean isNautilusEnabled = getPreferences().isNautilusEnabled();
         boolean isNautilusOrWoodstockUser = getPreferences().isNautilusOrWoodstockUser();
         boolean isDownloadedOnlyMode = getPreferences().isDownloadedOnlyMode();
-        int i = AnonymousClass3.$SwitchMap$com$google$android$music$ui$HomeActivity$Screen[this.mCurrentScreen.ordinal()];
+        int i = HomeActivity.AnonymousClass3.$SwitchMap$com$google$android$music$ui$HomeActivity$Screen[this.mCurrentScreen.ordinal()];
         if (i == 1 || i == 2) {
             if (isDownloadedOnlyMode) {
                 return "mobile_listen_device";
@@ -580,6 +581,21 @@ public class HomeActivity extends BaseActivity {
             return "mobile_releases_free";
         } else {
             return super.getHelpContext();
+        }
+    }
+
+    static final class AnonymousClass3 {
+        static final int[] $SwitchMap$com$google$android$music$ui$HomeActivity$Screen;
+
+        static {
+            int[] arr = new int[Screen.values().length];
+            $SwitchMap$com$google$android$music$ui$HomeActivity$Screen = arr;
+            for (int i = 0; i < arr.length; i++) {
+                arr[i] = i + 1;
+            }
+        }
+
+        private AnonymousClass3() {
         }
     }
 }

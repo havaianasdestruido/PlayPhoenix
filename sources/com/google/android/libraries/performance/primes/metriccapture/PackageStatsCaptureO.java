@@ -17,6 +17,7 @@ import java.util.UUID;
 final class PackageStatsCaptureO {
     /* JADX INFO: Access modifiers changed from: package-private */
     public static PackageStats getPackageStats(Context context) {
+        RuntimeException e = null;
         UUID uuid;
         ThreadUtil.ensureBackgroundThread();
         StorageManager storageManager = (StorageManager) context.getSystemService(StorageManager.class);
@@ -33,19 +34,17 @@ final class PackageStatsCaptureO {
                     if (storageVolume.getState().equals("mounted") && (uuid = getUuid(storageVolume)) != null) {
                         try {
                             addStorageToPackageStats(packageStats, storageStatsManager.queryStatsForPackage(uuid, packageName, Process.myUserHandle()), StorageManager.UUID_DEFAULT.equals(uuid));
-                        } catch (PackageManager.NameNotFoundException | IOException | RuntimeException e) {
+                        } catch (PackageManager.NameNotFoundException | IOException | RuntimeException e2) {
                             PrimesLog.e("PackageStatsO", "queryStatsForPackage() call failed", e, new Object[0]);
                         }
                     }
                 }
                 return packageStats;
             } catch (RuntimeException e2) {
-                e = e2;
                 PrimesLog.w("PackageStatsO", "StorageStatsManager is not available", e, new Object[0]);
                 return null;
             }
         } catch (Error e3) {
-            e = e3;
             PrimesLog.w("PackageStatsO", "StorageStatsManager is not available", e, new Object[0]);
             return null;
         }

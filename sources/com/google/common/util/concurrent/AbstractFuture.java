@@ -50,8 +50,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
                 th = null;
                 th2 = th3;
                 synchronizedHelper = new SafeAtomicHelper(AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Thread.class, "thread"), AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Waiter.class, "next"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Waiter.class, "waiters"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Listener.class, "listeners"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Object.class, "value"));
-            } catch (Throwable th4) {
-                th = th4;
+            } catch (Throwable th_c) {
                 th2 = th3;
                 synchronizedHelper = new SynchronizedHelper();
             }

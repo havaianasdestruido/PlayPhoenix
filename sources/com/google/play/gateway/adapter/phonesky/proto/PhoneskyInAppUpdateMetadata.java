@@ -12,7 +12,7 @@ public final class PhoneskyInAppUpdateMetadata {
     }
 
     /* loaded from: classes2.dex */
-    public static final class InAppUpdateMetadata extends GeneratedMessageLite<InAppUpdateMetadata, Builder> implements InAppUpdateMetadataOrBuilder {
+    public static final class InAppUpdateMetadata extends GeneratedMessageLite<InAppUpdateMetadata, InAppUpdateMetadata.Builder> implements InAppUpdateMetadataOrBuilder {
         private static final InAppUpdateMetadata DEFAULT_INSTANCE;
         private static volatile Parser<InAppUpdateMetadata> PARSER;
 
@@ -20,7 +20,7 @@ public final class PhoneskyInAppUpdateMetadata {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<InAppUpdateMetadata, Builder> implements InAppUpdateMetadataOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<InAppUpdateMetadata, InAppUpdateMetadata.Builder> implements InAppUpdateMetadataOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

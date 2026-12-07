@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SubscriptionButton extends GeneratedMessageLite<SubscriptionButton, Builder> implements SubscriptionButtonOrBuilder {
+public final class SubscriptionButton extends GeneratedMessageLite<SubscriptionButton, SubscriptionButton.Builder> implements SubscriptionButtonOrBuilder {
     private static final SubscriptionButton DEFAULT_INSTANCE;
     private static volatile Parser<SubscriptionButton> PARSER;
     private int bitField0_;
@@ -15,7 +15,7 @@ public final class SubscriptionButton extends GeneratedMessageLite<SubscriptionB
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionButton, Builder> implements SubscriptionButtonOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionButton, SubscriptionButton.Builder> implements SubscriptionButtonOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ReactivationDialog extends GeneratedMessageLite<ReactivationDialog, Builder> implements ReactivationDialogOrBuilder {
+public final class ReactivationDialog extends GeneratedMessageLite<ReactivationDialog, ReactivationDialog.Builder> implements ReactivationDialogOrBuilder {
     private static final ReactivationDialog DEFAULT_INSTANCE;
     private static volatile Parser<ReactivationDialog> PARSER;
 
@@ -12,7 +12,7 @@ public final class ReactivationDialog extends GeneratedMessageLite<ReactivationD
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ReactivationDialog, Builder> implements ReactivationDialogOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ReactivationDialog, ReactivationDialog.Builder> implements ReactivationDialogOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

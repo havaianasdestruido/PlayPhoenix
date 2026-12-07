@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class BadgeLocation extends GeneratedMessageLite<BadgeLocation, Builder> implements BadgeLocationOrBuilder {
+public final class BadgeLocation extends GeneratedMessageLite<BadgeLocation, BadgeLocation.Builder> implements BadgeLocationOrBuilder {
     private static final BadgeLocation DEFAULT_INSTANCE;
     private static volatile Parser<BadgeLocation> PARSER;
 
@@ -71,7 +71,7 @@ public final class BadgeLocation extends GeneratedMessageLite<BadgeLocation, Bui
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<BadgeLocation, Builder> implements BadgeLocationOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<BadgeLocation, BadgeLocation.Builder> implements BadgeLocationOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

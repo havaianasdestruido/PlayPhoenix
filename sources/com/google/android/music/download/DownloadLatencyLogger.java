@@ -1,11 +1,12 @@
 package com.google.android.music.download;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import com.google.android.music.eventlog.MusicEventLogger;
 import com.google.android.music.log.Log;
 import com.google.android.music.utils.Clock;
 import com.google.android.music.utils.DebugUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes.dex */
 public class DownloadLatencyLogger {

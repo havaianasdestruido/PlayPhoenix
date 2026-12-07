@@ -1,5 +1,7 @@
 package com.google.android.music.search;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.app.Activity;
 import android.app.Service;
@@ -47,7 +49,6 @@ import com.google.android.music.utils.IOUtils;
 import com.google.android.music.utils.MusicUtils;
 import com.google.android.music.utils.async.AsyncRunner;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -376,73 +377,73 @@ public class VoiceActionHelper {
                                             newBuilder.songList(singleSongList);
                                             break;
                                         }
-                                        break;
-                                    case 6:
-                                        String string5 = cursor.getString("ArtistMetajamId");
-                                        newBuilder.artistMetajamId(string5);
-                                        if (QueryCallback.this.mQueryMode != 1 && QueryCallback.this.mQueryMode != 2) {
-                                            newBuilder.songList(ArtistShuffleUtils.getTracksSongListForArtist(VoiceActionHelper.this.mContext, VoiceActionHelper.this.mPrefs, VoiceActionHelper.this.mMusicCloud, string5, str));
-                                        }
-                                        newBuilder.canonicalId(canonicalIdConverter.getCanonicalIdFromSongList(new NautilusArtistSongList(string5, str)));
-                                        break;
-                                    case 7:
-                                        String string6 = cursor.getString("StoreAlbumId");
-                                        newBuilder.albumMetajamId(string6);
-                                        NautilusAlbumSongList nautilusAlbumSongList = new NautilusAlbumSongList(string6);
-                                        newBuilder.songList(nautilusAlbumSongList);
-                                        newBuilder.canonicalId(canonicalIdConverter.getCanonicalIdFromSongList(nautilusAlbumSongList));
-                                        break;
-                                    case 8:
-                                        String string7 = cursor.getString("Nid");
-                                        newBuilder.trackMetajamId(string7);
-                                        newBuilder.albumMetajamId(cursor.getString("StoreAlbumId"));
-                                        newBuilder.mixDescriptor(MusicUtils.getSongListRadioMixDescriptor(VoiceActionHelper.this.mContext, new NautilusSingleSongList(ContainerDescriptor.newSearchResultsDescriptor(string7, VoiceActionHelper.this.mSearchActivityString), string7, str)));
-                                        if (QueryCallback.this.mQueryMode != 0 && VoiceActionHelper.this.mHostActivity != null) {
-                                            newBuilder.handlingActivityClosing(true);
-                                            break;
-                                        }
-                                        break;
-                                    case 9:
-                                        String string8 = cursor.getString("genreServerId");
-                                        newBuilder.genreId(string8);
-                                        newBuilder.genreArtUrl(cursor.getString("genreArtUris", ""));
-                                        newBuilder.mixDescriptor(MixDescriptor.forRemoteSeed(string8, MixDescriptor.Type.GENRE_SEED, string3, null, false, null));
-                                        break;
-                                    case 10:
-                                        String string9 = cursor.getString("radio_name", (String) null);
-                                        newBuilder.normalizedRadioName(QueryCallback.this.mTagNormalizer.normalize(string9));
-                                        String string10 = cursor.getString("artworkUrl", (String) null);
-                                        newBuilder.artUrl(string10);
-                                        String string11 = cursor.getString("radio_seed_source_id", (String) null);
-                                        newBuilder.radioSeedId(string11);
-                                        int i3 = cursor.getInt("radio_seed_source_type", 0);
-                                        newBuilder.radioSeedType(Integer.valueOf(i3));
-                                        newBuilder.genreArtUrl(cursor.getString("genreArtUris", ""));
-                                        newBuilder.radioContentCategory(cursor.getString("radio_content_category", ""));
-                                        if (!TextUtils.isEmpty(string9) && !TextUtils.isEmpty(string11) && QueryCallback.this.mQueryMode == 0) {
-                                            newBuilder.mixDescriptor(MixDescriptor.forRemoteSeed(string11, MusicContent.RadioStations.getMixDescriptorSeedType(i3), string9, string10, true, null));
-                                            break;
-                                        }
-                                        break;
-                                    case 11:
-                                    default:
-                                        String str5 = VoiceActionHelper.TAG;
-                                        StringBuilder sb4 = new StringBuilder(String.valueOf(str).length() + 74);
-                                        sb4.append("Cannot process the result. Unknown resultType = ");
-                                        sb4.append(i);
-                                        sb4.append(", searchName = ");
-                                        sb4.append(str);
-                                        Log.w(str5, sb4.toString());
-                                        break;
-                                    case 12:
-                                        int columnIndexOrThrow3 = cursor.getColumnIndexOrThrow("series_id");
-                                        String string12 = cursor.isNull(columnIndexOrThrow3) ? null : cursor.getString(columnIndexOrThrow3);
-                                        newBuilder.podcastSeriesId(string12);
-                                        if (QueryCallback.this.mQueryMode == 0) {
-                                            newBuilder.songList(new PodcastSeriesEpisodeList(string12));
-                                            break;
-                                        }
-                                        break;
+                                        // break;
+                                    // case 6:
+                                        // String string5 = cursor.getString("ArtistMetajamId");
+                                        // newBuilder.artistMetajamId(string5);
+                                        // if (QueryCallback.this.mQueryMode != 1 && QueryCallback.this.mQueryMode != 2) {
+                                            // newBuilder.songList(ArtistShuffleUtils.getTracksSongListForArtist(VoiceActionHelper.this.mContext, VoiceActionHelper.this.mPrefs, VoiceActionHelper.this.mMusicCloud, string5, str));
+                                        // }
+                                        // newBuilder.canonicalId(canonicalIdConverter.getCanonicalIdFromSongList(new NautilusArtistSongList(string5, str)));
+                                        // break;
+                                    // case 7:
+                                        // String string6 = cursor.getString("StoreAlbumId");
+                                        // newBuilder.albumMetajamId(string6);
+                                        // NautilusAlbumSongList nautilusAlbumSongList = new NautilusAlbumSongList(string6);
+                                        // newBuilder.songList(nautilusAlbumSongList);
+                                        // newBuilder.canonicalId(canonicalIdConverter.getCanonicalIdFromSongList(nautilusAlbumSongList));
+                                        // break;
+                                    // case 8:
+                                        // String string7 = cursor.getString("Nid");
+                                        // newBuilder.trackMetajamId(string7);
+                                        // newBuilder.albumMetajamId(cursor.getString("StoreAlbumId"));
+                                        // newBuilder.mixDescriptor(MusicUtils.getSongListRadioMixDescriptor(VoiceActionHelper.this.mContext, new NautilusSingleSongList(ContainerDescriptor.newSearchResultsDescriptor(string7, VoiceActionHelper.this.mSearchActivityString), string7, str)));
+                                        // if (QueryCallback.this.mQueryMode != 0 && VoiceActionHelper.this.mHostActivity != null) {
+                                            // newBuilder.handlingActivityClosing(true);
+                                            // break;
+                                        // }
+                                        // break;
+                                    // case 9:
+                                        // String string8 = cursor.getString("genreServerId");
+                                        // newBuilder.genreId(string8);
+                                        // newBuilder.genreArtUrl(cursor.getString("genreArtUris", ""));
+                                        // newBuilder.mixDescriptor(MixDescriptor.forRemoteSeed(string8, MixDescriptor.Type.GENRE_SEED, string3, null, false, null));
+                                        // break;
+                                    // case 10:
+                                        // String string9 = cursor.getString("radio_name", (String) null);
+                                        // newBuilder.normalizedRadioName(QueryCallback.this.mTagNormalizer.normalize(string9));
+                                        // String string10 = cursor.getString("artworkUrl", (String) null);
+                                        // newBuilder.artUrl(string10);
+                                        // String string11 = cursor.getString("radio_seed_source_id", (String) null);
+                                        // newBuilder.radioSeedId(string11);
+                                        // int i3 = cursor.getInt("radio_seed_source_type", 0);
+                                        // newBuilder.radioSeedType(Integer.valueOf(i3));
+                                        // newBuilder.genreArtUrl(cursor.getString("genreArtUris", ""));
+                                        // newBuilder.radioContentCategory(cursor.getString("radio_content_category", ""));
+                                        // if (!TextUtils.isEmpty(string9) && !TextUtils.isEmpty(string11) && QueryCallback.this.mQueryMode == 0) {
+                                            // newBuilder.mixDescriptor(MixDescriptor.forRemoteSeed(string11, MusicContent.RadioStations.getMixDescriptorSeedType(i3), string9, string10, true, null));
+                                            // break;
+                                        // }
+                                        // break;
+                                    // case 11:
+                                    // default:
+                                        // String str5 = VoiceActionHelper.TAG;
+                                        // StringBuilder sb4 = new StringBuilder(String.valueOf(str).length() + 74);
+                                        // sb4.append("Cannot process the result. Unknown resultType = ");
+                                        // sb4.append(i);
+                                        // sb4.append(", searchName = ");
+                                        // sb4.append(str);
+                                        // Log.w(str5, sb4.toString());
+                                        // break;
+                                    // case 12:
+                                        // int columnIndexOrThrow3 = cursor.getColumnIndexOrThrow("series_id");
+                                        // String string12 = cursor.isNull(columnIndexOrThrow3) ? null : cursor.getString(columnIndexOrThrow3);
+                                        // newBuilder.podcastSeriesId(string12);
+                                        // if (QueryCallback.this.mQueryMode == 0) {
+                                            // newBuilder.songList(new PodcastSeriesEpisodeList(string12));
+                                            // break;
+                                        // }
+                                        // break;
                                 }
                                 QueryCallback.this.mMatchHelper.add(new MediaMatchHelper.SearchResult(cursor.getString("Artist", ""), cursor.getString("Album", ""), string3, i2, newBuilder.build()));
                                 if (QueryCallback.this.mMatchHelper.checkIsBestMatch()) {

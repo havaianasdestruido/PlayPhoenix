@@ -1320,6 +1320,7 @@ public class BrowserUtil {
     }
 
     private InternalMediaItem addPodcastSeriesItem(ColumnIndexableCursor cursor, Options options) {
+        Uri r5 = null;
         ArtDescriptor artDescriptor;
         String string = cursor.getString("series_id");
         String string2 = cursor.getString("series_title");
@@ -1732,7 +1733,7 @@ public class BrowserUtil {
 
     private Bundle getExtras(MediaId mediaId, SongList songList, Uri artUri) {
         boolean z;
-        KeepOnManager.ItemState queryItemStateForSongList;
+        KeepOnManager.ItemState queryItemStateForSongList = null;
         Bundle bundle = new Bundle();
         addCanonicalIdExtra(bundle, mediaId);
         if (!Feature.get().isMbsDownloadEnabled() || songList == null) {
@@ -1751,23 +1752,23 @@ public class BrowserUtil {
             } catch (UnsupportedOperationException e2) {
                 z = false;
             }
-            try {
+            {
                 i = (int) (queryItemStateForSongList.getDownloadFraction() * 100.0f);
-            } catch (KeepOnException e3) {
-                Log.e(TAG, "Error querying for item state");
-                bundle.putBoolean(MediaSessionConstants.EXTRA_DOWNLOADABLE, supportsOfflineCaching);
-                bundle.putBoolean(MediaSessionConstants.EXTRA_USER_SELECTED_FOR_DOWNLOAD, z);
-                bundle.putInt(MediaSessionConstants.EXTRA_PERCENT_DOWNLOADED, i);
-                addExtras(bundle, mediaId, artUri);
-                return bundle;
-            } catch (UnsupportedOperationException e4) {
-                supportsOfflineCaching = false;
-                bundle.putBoolean(MediaSessionConstants.EXTRA_DOWNLOADABLE, supportsOfflineCaching);
-                bundle.putBoolean(MediaSessionConstants.EXTRA_USER_SELECTED_FOR_DOWNLOAD, z);
-                bundle.putInt(MediaSessionConstants.EXTRA_PERCENT_DOWNLOADED, i);
-                addExtras(bundle, mediaId, artUri);
-                return bundle;
             }
+                // Log.e(TAG, "Error querying for item state");
+                // bundle.putBoolean(MediaSessionConstants.EXTRA_DOWNLOADABLE, supportsOfflineCaching);
+                // bundle.putBoolean(MediaSessionConstants.EXTRA_USER_SELECTED_FOR_DOWNLOAD, z);
+                // bundle.putInt(MediaSessionConstants.EXTRA_PERCENT_DOWNLOADED, i);
+                // addExtras(bundle, mediaId, artUri);
+                // return bundle;
+            // } catch (UnsupportedOperationException e4) {
+                // supportsOfflineCaching = false;
+                // bundle.putBoolean(MediaSessionConstants.EXTRA_DOWNLOADABLE, supportsOfflineCaching);
+                // bundle.putBoolean(MediaSessionConstants.EXTRA_USER_SELECTED_FOR_DOWNLOAD, z);
+                // bundle.putInt(MediaSessionConstants.EXTRA_PERCENT_DOWNLOADED, i);
+                // addExtras(bundle, mediaId, artUri);
+                // return bundle;
+            // }
         }
         bundle.putBoolean(MediaSessionConstants.EXTRA_DOWNLOADABLE, supportsOfflineCaching);
         bundle.putBoolean(MediaSessionConstants.EXTRA_USER_SELECTED_FOR_DOWNLOAD, z);

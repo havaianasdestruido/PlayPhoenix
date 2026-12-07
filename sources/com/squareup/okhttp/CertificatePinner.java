@@ -53,7 +53,7 @@ public final class CertificatePinner {
     }
 
     Set<ByteString> findMatchingPins(String str) {
-        int indexOf;
+        int indexOf = 0;
         Set<ByteString> set;
         Set<ByteString> set2 = this.hostnameToPins.get(str);
         if (str.indexOf(46) == str.lastIndexOf(46)) {

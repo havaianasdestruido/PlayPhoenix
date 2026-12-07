@@ -1,5 +1,7 @@
 package com.google.android.music.messages;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -15,7 +17,6 @@ import com.google.android.music.notifications.NotificationId;
 import com.google.android.music.preferences.MusicPreferences;
 import com.google.android.music.sync.google.gcm.IntentUtils;
 import com.google.common.base.Preconditions;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class SystemNotificationMessageBroadcastReceiver extends BroadcastReceiver {

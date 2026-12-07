@@ -2,7 +2,7 @@ package org.codehaus.jackson.util;
 
 /* loaded from: classes2.dex */
 public class BufferRecycler {
-    protected final byte[][] _byteBuffers = new byte[ByteBufferType.values().length];
+    protected final byte[][] _byteBuffers = new byte[ByteBufferType.values().length][];
     protected final char[][] _charBuffers = new char[CharBufferType.values().length];
 
     /* loaded from: classes2.dex */

@@ -7,13 +7,33 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class NewsArticleContainer extends ExtendableMessageNano<NewsArticleContainer> {
-    public CallToAction action;
-    private int bitField0_;
-    private String newsstandArticleId_;
-    private String publishDateString_;
-    private String publisher_;
-    private String snippet_;
-    private String title_;
+    public com.google.android.finsky.protos.nano.CallToAction action;
+
+    public java.lang.String newsstandArticleId_;
+
+    public java.lang.String publishDateString_;
+
+    public java.lang.String publisher_;
+
+    public java.lang.String snippet_;
+
+    public java.lang.String title_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
+
 
     public NewsArticleContainer() {
         clear();

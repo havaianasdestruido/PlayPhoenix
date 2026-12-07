@@ -96,7 +96,7 @@ public class ArtContentProviderHelper {
         }
         try {
             parcelFileDescriptorArr = ParcelFileDescriptor.createPipe();
-            try {
+            {
                 final ParcelFileDescriptor.AutoCloseOutputStream autoCloseOutputStream = new ParcelFileDescriptor.AutoCloseOutputStream(parcelFileDescriptorArr[1]);
                 AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable() { // from class: com.google.android.music.store.ArtContentProviderHelper.2
                     @Override // java.lang.Runnable
@@ -110,19 +110,17 @@ public class ArtContentProviderHelper {
                         }
                     }
                 });
-            } catch (IOException e) {
-                e = e;
-                Log.e("ArtCPHelper", "Could not create pipe", e);
-                if (parcelFileDescriptorArr != null) {
-                }
-                return null;
             }
+                // e = e;
+                // Log.e("ArtCPHelper", "Could not create pipe", e);
+                // if (parcelFileDescriptorArr != null) {
+                // }
+                // return null;
+            // }
         } catch (IOException e2) {
-            e = e2;
             parcelFileDescriptorArr = null;
         }
         if (parcelFileDescriptorArr != null || parcelFileDescriptorArr.length <= 0) {
-            return null;
         }
         return parcelFileDescriptorArr[0];
     }

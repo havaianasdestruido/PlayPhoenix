@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LiveReengagementContainer extends GeneratedMessageLite<LiveReengagementContainer, Builder> implements LiveReengagementContainerOrBuilder {
+public final class LiveReengagementContainer extends GeneratedMessageLite<LiveReengagementContainer, LiveReengagementContainer.Builder> implements LiveReengagementContainerOrBuilder {
     private static final LiveReengagementContainer DEFAULT_INSTANCE;
     private static volatile Parser<LiveReengagementContainer> PARSER;
 
@@ -12,7 +12,7 @@ public final class LiveReengagementContainer extends GeneratedMessageLite<LiveRe
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<LiveReengagementContainer, Builder> implements LiveReengagementContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<LiveReengagementContainer, LiveReengagementContainer.Builder> implements LiveReengagementContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

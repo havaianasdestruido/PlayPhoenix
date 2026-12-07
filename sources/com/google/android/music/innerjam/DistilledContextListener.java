@@ -1,12 +1,13 @@
 package com.google.android.music.innerjam;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.text.TextUtils;
 import com.google.android.music.cloudclient.AdaptiveHomeCloudRepository;
 import com.google.android.music.cloudclient.VersionedResponse;
 import com.google.android.music.store.ContentCache;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
 import com.google.internal.play.music.innerjam.v1.InnerJamApiV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class DistilledContextListener implements AdaptiveHomeCloudRepository.Listener {

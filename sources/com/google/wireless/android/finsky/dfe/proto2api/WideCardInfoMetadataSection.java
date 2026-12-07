@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WideCardInfoMetadataSection extends GeneratedMessageLite<WideCardInfoMetadataSection, Builder> implements WideCardInfoMetadataSectionOrBuilder {
+public final class WideCardInfoMetadataSection extends GeneratedMessageLite<WideCardInfoMetadataSection, WideCardInfoMetadataSection.Builder> implements WideCardInfoMetadataSectionOrBuilder {
     private static final WideCardInfoMetadataSection DEFAULT_INSTANCE;
     private static volatile Parser<WideCardInfoMetadataSection> PARSER;
 
@@ -12,7 +12,7 @@ public final class WideCardInfoMetadataSection extends GeneratedMessageLite<Wide
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<WideCardInfoMetadataSection, Builder> implements WideCardInfoMetadataSectionOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<WideCardInfoMetadataSection, WideCardInfoMetadataSection.Builder> implements WideCardInfoMetadataSectionOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

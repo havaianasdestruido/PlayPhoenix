@@ -1,4 +1,5 @@
 package com.google.android.material.floatingactionbutton;
+import com.google.android.music.R;
 
 import android.animation.Animator;
 import android.content.Context;
@@ -45,17 +46,17 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
     private PorterDuff.Mode backgroundTintMode;
     boolean compatPadding;
     private int customSize;
-    private final ExpandableWidgetHelper expandableWidgetHelper;
-    private final AppCompatImageHelper imageHelper;
+    private ExpandableWidgetHelper expandableWidgetHelper = null;
+    private AppCompatImageHelper imageHelper = null;
     private PorterDuff.Mode imageMode;
     private int imagePadding;
     private ColorStateList imageTint;
     private FloatingActionButtonImpl impl;
     private int maxImageSize;
     private ColorStateList rippleColor;
-    final Rect shadowPadding;
+    Rect shadowPadding = null;
     private int size;
-    private final Rect touchArea;
+    private Rect touchArea = null;
 
     /* loaded from: classes.dex */
     public static abstract class OnVisibilityChangedListener {

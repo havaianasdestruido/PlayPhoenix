@@ -7,10 +7,24 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class TopChartRankingInfo extends ExtendableMessageNano<TopChartRankingInfo> {
-    private int bitField0_;
-    public Link chartPageLink;
-    private String rankingIconText_;
-    private String rankingText_;
+    public com.google.android.finsky.protos.nano.Link chartPageLink;
+
+    public java.lang.String rankingIconText_;
+
+    public java.lang.String rankingText_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
 
     public TopChartRankingInfo() {
         clear();

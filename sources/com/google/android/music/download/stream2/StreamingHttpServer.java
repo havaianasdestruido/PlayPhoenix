@@ -205,10 +205,9 @@ public class StreamingHttpServer {
                     httpService.setParams(StreamingHttpServer.this.mParams);
                     httpService.setHandlerResolver(httpRequestHandlerRegistry);
                     httpService.handleRequest(defaultHttpServerConnection, new BasicHttpContext((HttpContext) null));
-                } catch (Exception e3) {
-                    e = e3;
-                    if (!(e instanceof ConnectionClosedException) && (!(e instanceof SocketException) || !e.getMessage().equals("Connection reset by peer"))) {
-                        String valueOf = String.valueOf(e.toString());
+                } catch (Exception e_c) {
+                    if (!(e_c instanceof ConnectionClosedException) && (!(e_c instanceof SocketException) || !e_c.getMessage().equals("Connection reset by peer"))) {
+                        String valueOf = String.valueOf(e_c.toString());
                         Log.e("StreamingHttpServer", valueOf.length() != 0 ? "HTTP server disrupted: ".concat(valueOf) : new String("HTTP server disrupted: "));
                         closeConnection(defaultHttpServerConnection);
                     }
@@ -218,10 +217,9 @@ public class StreamingHttpServer {
                     closeConnection(defaultHttpServerConnection);
                 }
                 closeConnection(defaultHttpServerConnection);
-            } catch (Throwable th3) {
-                th = th3;
+            } catch (Throwable th_c) {
                 closeConnection(defaultHttpServerConnection2);
-                throw th;
+                throw th_c;
             }
         }
 

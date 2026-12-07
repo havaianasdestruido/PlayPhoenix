@@ -98,6 +98,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback {
 
     @Override // android.os.Handler.Callback
     public boolean handleMessage(Message msg) {
+        OutOfMemoryError e = null;
         try {
             switch (msg.what) {
                 case 1:
@@ -130,21 +131,19 @@ public final class ExoPlayerImplInternal implements Handler.Callback {
                 default:
                     return false;
             }
-        } catch (ExoPlaybackException e) {
-            Log.e("ExoPlayerImplInternal", "Internal track renderer error.", e);
-            this.eventHandler.obtainMessage(4, e).sendToTarget();
+        } catch (ExoPlaybackException e_caught) {
+            Log.e("ExoPlayerImplInternal", "Internal track renderer error.", e_caught);
+            this.eventHandler.obtainMessage(4, e_caught).sendToTarget();
             stopInternal();
             return true;
         } catch (OutOfMemoryError e2) {
-            e = e2;
-            Log.e("ExoPlayerImplInternal", "Internal runtime error.", e);
-            this.eventHandler.obtainMessage(4, new ExoPlaybackException(e, true)).sendToTarget();
+            Log.e("ExoPlayerImplInternal", "Internal runtime error.", e2);
+            this.eventHandler.obtainMessage(4, new ExoPlaybackException(e2, true)).sendToTarget();
             stopInternal();
             return true;
         } catch (RuntimeException e3) {
-            e = e3;
-            Log.e("ExoPlayerImplInternal", "Internal runtime error.", e);
-            this.eventHandler.obtainMessage(4, new ExoPlaybackException(e, true)).sendToTarget();
+            Log.e("ExoPlayerImplInternal", "Internal runtime error.", e3);
+            this.eventHandler.obtainMessage(4, new ExoPlaybackException(e3, true)).sendToTarget();
             stopInternal();
             return true;
         }

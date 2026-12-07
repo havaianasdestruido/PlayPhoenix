@@ -8,6 +8,9 @@ import java.io.Writer;
 /* loaded from: classes2.dex */
 public abstract class ReaderBasedParserBase extends JsonParserBase {
     protected char[] _inputBuffer;
+        public ReaderBasedParserBase(IOContext iOContext, int i) {
+            super(iOContext, i);
+        }
     protected Reader _reader;
 
     @Override // org.codehaus.jackson.JsonParser

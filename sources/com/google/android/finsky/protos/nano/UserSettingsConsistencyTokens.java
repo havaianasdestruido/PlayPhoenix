@@ -9,14 +9,35 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class UserSettingsConsistencyTokens extends ExtendableMessageNano<UserSettingsConsistencyTokens> {
-    public ConsistencyTokenInfo[] consistencyTokenInfo;
+    private static volatile ConsistencyTokenInfo[] _emptyArray;
+    public com.google.android.finsky.protos.nano.UserSettingsConsistencyTokens.ConsistencyTokenInfo[] consistencyTokenInfo;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
 
     /* loaded from: classes.dex */
     public static final class ConsistencyTokenInfo extends ExtendableMessageNano<ConsistencyTokenInfo> {
-        private static volatile ConsistencyTokenInfo[] _emptyArray;
-        private int bitField0_;
-        private String consistencyToken_;
-        private String requestHeader_;
+
+        public java.lang.String consistencyToken_;
+
+        public java.lang.String requestHeader_;
+
+        public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+        public int bitField0_;
+
+        public int cachedSize;
+
+
+
+
+
+
 
         public static ConsistencyTokenInfo[] emptyArray() {
             if (_emptyArray == null) {
@@ -26,7 +47,6 @@ public final class UserSettingsConsistencyTokens extends ExtendableMessageNano<U
                     }
                 }
             }
-            return _emptyArray;
         }
 
         public ConsistencyTokenInfo() {

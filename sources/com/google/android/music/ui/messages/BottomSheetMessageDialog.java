@@ -143,7 +143,7 @@ public class BottomSheetMessageDialog {
             @Override // android.content.DialogInterface.OnShowListener
             public void onShow(DialogInterface dialog) {
                 if (!BottomSheetMessageDialog.this.mAnimationDisabledForTesting) {
-                    FrameLayout frameLayout = (FrameLayout) ((BottomSheetDialog) dialog).findViewById(com.google.android.material.R.id.design_bottom_sheet);
+                    FrameLayout frameLayout = (FrameLayout) ((BottomSheetDialog) dialog).findViewById(com.google.android.music.R.id.design_bottom_sheet);
                     frameLayout.setClickable(false);
                     BottomSheetBehavior.from(frameLayout).setState(3);
                 }

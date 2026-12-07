@@ -14,7 +14,7 @@ import android.os.Parcelable;
 import android.support.v4.view.TintableBackgroundView;
 import android.support.v4.view.ViewCompat;
 import android.support.v7.app.AlertDialog;
-import android.support.v7.appcompat.R;
+import com.google.android.music.R;
 import android.support.v7.content.res.AppCompatResources;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -106,7 +106,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             android.graphics.Rect r0 = new android.graphics.Rect
             r0.<init>()
             r6.mTempRect = r0
-            int[] r0 = android.support.v7.appcompat.R.styleable.Spinner
+            int[] r0 = com.google.android.music.R.styleable.Spinner
             r1 = 0
             android.support.v7.widget.TintTypedArray r0 = android.support.v7.widget.TintTypedArray.obtainStyledAttributes(r7, r8, r0, r9, r1)
             android.support.v7.widget.AppCompatBackgroundHelper r2 = new android.support.v7.widget.AppCompatBackgroundHelper
@@ -118,7 +118,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             r6.mPopupContext = r2
             goto L34
         L22:
-            int r11 = android.support.v7.appcompat.R.styleable.Spinner_popupTheme
+            int r11 = com.google.android.music.R.styleable.Spinner_popupTheme
             int r11 = r0.getResourceId(r11, r1)
             if (r11 == 0) goto L32
             android.support.v7.view.ContextThemeWrapper r2 = new android.support.v7.view.ContextThemeWrapper
@@ -175,16 +175,16 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             android.content.Context r3 = r6.mPopupContext
             r10.<init>(r3, r8, r9)
             android.content.Context r3 = r6.mPopupContext
-            int[] r4 = android.support.v7.appcompat.R.styleable.Spinner
+            int[] r4 = com.google.android.music.R.styleable.Spinner
             android.support.v7.widget.TintTypedArray r1 = android.support.v7.widget.TintTypedArray.obtainStyledAttributes(r3, r8, r4, r9, r1)
-            int r3 = android.support.v7.appcompat.R.styleable.Spinner_android_dropDownWidth
+            int r3 = com.google.android.music.R.styleable.Spinner_android_dropDownWidth
             r4 = -2
             int r3 = r1.getLayoutDimension(r3, r4)
             r6.mDropDownWidth = r3
-            int r3 = android.support.v7.appcompat.R.styleable.Spinner_android_popupBackground
+            int r3 = com.google.android.music.R.styleable.Spinner_android_popupBackground
             android.graphics.drawable.Drawable r3 = r1.getDrawable(r3)
             r10.setBackgroundDrawable(r3)
-            int r3 = android.support.v7.appcompat.R.styleable.Spinner_android_prompt
+            int r3 = com.google.android.music.R.styleable.Spinner_android_prompt
             java.lang.String r3 = r0.getString(r3)
             r10.setPromptText(r3)
             r1.recycle()
@@ -197,17 +197,17 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             android.support.v7.widget.AppCompatSpinner$DialogPopup r10 = new android.support.v7.widget.AppCompatSpinner$DialogPopup
             r10.<init>()
             r6.mPopup = r10
-            int r1 = android.support.v7.appcompat.R.styleable.Spinner_android_prompt
+            int r1 = com.google.android.music.R.styleable.Spinner_android_prompt
             java.lang.String r1 = r0.getString(r1)
             r10.setPromptText(r1)
         Lb5:
-            int r10 = android.support.v7.appcompat.R.styleable.Spinner_android_entries
+            int r10 = com.google.android.music.R.styleable.Spinner_android_entries
             java.lang.CharSequence[] r10 = r0.getTextArray(r10)
             if (r10 == 0) goto Lcd
             android.widget.ArrayAdapter r1 = new android.widget.ArrayAdapter
             r3 = 17367048(0x1090008, float:2.5162948E-38)
             r1.<init>(r7, r3, r10)
-            int r7 = android.support.v7.appcompat.R.layout.support_simple_spinner_dropdown_item
+            int r7 = com.google.android.music.R.layout.support_simple_spinner_dropdown_item
             r1.setDropDownViewResource(r7)
             r6.setAdapter(r1)
         Lcd:

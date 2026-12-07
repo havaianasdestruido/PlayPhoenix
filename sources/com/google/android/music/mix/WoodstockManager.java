@@ -94,7 +94,7 @@ public class WoodstockManager {
             this.secondsAheadAllowedForNonPrefetch = secondsAheadAllowedForNonPrefetch;
             ImmutableSet.Builder builder2 = ImmutableSet.builder();
             for (String str : soundAds) {
-                builder2.add((ImmutableSet.Builder) str);
+                builder2.add(str);
             }
             this.soundAds = builder2.build();
         }

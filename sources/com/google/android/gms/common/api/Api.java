@@ -10,7 +10,10 @@ import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.internal.zzac;
 import com.google.android.gms.common.internal.zzf;
 import com.google.android.gms.common.internal.zzr;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import com.google.protobuf.nano.ExtendableMessageNano;
 import java.io.FileDescriptor;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Collections;
 import java.util.List;
@@ -97,6 +100,17 @@ public final class Api<O extends ApiOptions> {
 
     /* loaded from: classes.dex */
     public static final class zzf<C extends zze> extends zzc<C> {
+        /* Phase01: decompiler dropped this nested proto message; structural stub */
+        public static final class InterfaceC0020zzf extends ExtendableMessageNano<InterfaceC0020zzf> {
+            public InterfaceC0020zzf clear() {
+                return this;
+            }
+        
+            @Override
+            public InterfaceC0020zzf mergeFrom(CodedInputByteBufferNano input) throws IOException {
+                return this;
+            }
+        }
     }
 
     /* loaded from: classes.dex */

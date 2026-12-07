@@ -5,7 +5,7 @@ import com.google.protobuf.Internal;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogIconTextCombinationComponent extends GeneratedMessageLite<DialogIconTextCombinationComponent, Builder> implements DialogIconTextCombinationComponentOrBuilder {
+public final class DialogIconTextCombinationComponent extends GeneratedMessageLite<DialogIconTextCombinationComponent, DialogIconTextCombinationComponent.Builder> implements DialogIconTextCombinationComponentOrBuilder {
     private static final DialogIconTextCombinationComponent DEFAULT_INSTANCE;
     private static volatile Parser<DialogIconTextCombinationComponent> PARSER;
     private int bitField0_;
@@ -22,7 +22,7 @@ public final class DialogIconTextCombinationComponent extends GeneratedMessageLi
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<DialogIconTextCombinationComponent, Builder> implements DialogIconTextCombinationComponentOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<DialogIconTextCombinationComponent, DialogIconTextCombinationComponent.Builder> implements DialogIconTextCombinationComponentOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

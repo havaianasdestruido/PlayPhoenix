@@ -25,7 +25,7 @@ public final class CeDeviceModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CeDeviceModuleList extends GeneratedMessageLite<CeDeviceModuleList, Builder> implements CeDeviceModuleListOrBuilder {
+    public static final class CeDeviceModuleList extends GeneratedMessageLite<CeDeviceModuleList, CeDeviceModuleList.Builder> implements CeDeviceModuleListOrBuilder {
         private static final CeDeviceModuleList DEFAULT_INSTANCE;
         private static volatile Parser<CeDeviceModuleList> PARSER;
         private Internal.ProtobufList<CeDeviceModule> modules_ = emptyProtobufList();
@@ -38,7 +38,7 @@ public final class CeDeviceModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceModuleList, Builder> implements CeDeviceModuleListOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceModuleList, CeDeviceModuleList.Builder> implements CeDeviceModuleListOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -131,7 +131,7 @@ public final class CeDeviceModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CeDeviceModule extends GeneratedMessageLite<CeDeviceModule, Builder> implements CeDeviceModuleOrBuilder {
+    public static final class CeDeviceModule extends GeneratedMessageLite<CeDeviceModule, CeDeviceModule.Builder> implements CeDeviceModuleOrBuilder {
         private static final CeDeviceModule DEFAULT_INSTANCE;
         private static volatile Parser<CeDeviceModule> PARSER;
         private AttributedTextV1Proto.AttributedText moduleTitle_;
@@ -174,7 +174,7 @@ public final class CeDeviceModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceModule, Builder> implements CeDeviceModuleOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceModule, CeDeviceModule.Builder> implements CeDeviceModuleOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
@@ -224,7 +224,7 @@ public final class CeDeviceModuleV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CeDeviceSection extends GeneratedMessageLite<CeDeviceSection, Builder> implements CeDeviceSectionOrBuilder {
+    public static final class CeDeviceSection extends GeneratedMessageLite<CeDeviceSection, CeDeviceSection.Builder> implements CeDeviceSectionOrBuilder {
         private static final CeDeviceSection DEFAULT_INSTANCE;
         private static volatile Parser<CeDeviceSection> PARSER;
         private int contentCase_ = 0;
@@ -279,7 +279,7 @@ public final class CeDeviceModuleV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceSection, Builder> implements CeDeviceSectionOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<CeDeviceSection, CeDeviceSection.Builder> implements CeDeviceSectionOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

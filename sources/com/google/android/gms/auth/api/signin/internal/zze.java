@@ -25,7 +25,7 @@ public final class zze {
 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
+        public void setResult(R obj) {
             super.zzb((zza<R>) ((Result) obj));
         }
     }
@@ -50,7 +50,7 @@ public final class zze {
     public static PendingResult<Status> zzb(GoogleApiClient googleApiClient, Context context) {
         zzamO.zzb("GoogleSignInCommon", "Revoking access");
         zzav(context);
-        return googleApiClient.zzb((GoogleApiClient) new zza<Status>(googleApiClient) { // from class: com.google.android.gms.auth.api.signin.internal.zze.3
+        return googleApiClient.zzb(new zza<Status>(googleApiClient) { // from class: com.google.android.gms.auth.api.signin.internal.zze.3
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzd zzdVar) throws RemoteException {
@@ -65,7 +65,7 @@ public final class zze {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzd */
-            public Status zzb(Status status) {
+            public Status zzbS(Status status) {
                 return status;
             }
         });

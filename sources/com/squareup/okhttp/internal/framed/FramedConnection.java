@@ -283,14 +283,16 @@ public final class FramedConnection implements Closeable {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void close(ErrorCode errorCode, ErrorCode errorCode2) throws IOException {
+        Object e4 = null;
+        IOException e = null;
         int i;
         FramedStream[] framedStreamArr;
         Ping[] pingArr = null;
         try {
             shutdown(errorCode);
             e = null;
-        } catch (IOException e) {
-            e = e;
+        } catch (IOException e_caught) {
+            e_caught = e_caught;
         }
         synchronized (this) {
             if (this.streams.isEmpty()) {
@@ -327,16 +329,14 @@ public final class FramedConnection implements Closeable {
             this.frameWriter.close();
         } catch (IOException e3) {
             if (e == null) {
-                e = e3;
             }
         }
         try {
             this.socket.close();
-        } catch (IOException e4) {
-            e = e4;
+        } catch (IOException e4_c) {
         }
         if (e != null) {
-            throw e;
+            throw e4;
         }
     }
 

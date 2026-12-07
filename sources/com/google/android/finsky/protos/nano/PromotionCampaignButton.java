@@ -1,18 +1,32 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignButtonStyle;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignButtonStyle;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class PromotionCampaignButton extends ExtendableMessageNano<PromotionCampaignButton> {
-    private int bitField0_;
-    public Link link;
-    public PromotionCampaignButtonStyle style;
-    private String text_;
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignButtonStyle style;
+
+    public java.lang.String text_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
 
     public PromotionCampaignButton() {
         clear();
@@ -131,7 +145,7 @@ public final class PromotionCampaignButton extends ExtendableMessageNano<Promoti
                 PromotionCampaignButtonStyle promotionCampaignButtonStyle = (PromotionCampaignButtonStyle) input.readMessageLite(PromotionCampaignButtonStyle.parser());
                 PromotionCampaignButtonStyle promotionCampaignButtonStyle2 = this.style;
                 if (promotionCampaignButtonStyle2 != null) {
-                    promotionCampaignButtonStyle = promotionCampaignButtonStyle2.toBuilder().mergeFrom((PromotionCampaignButtonStyle.Builder) promotionCampaignButtonStyle).build();
+                    promotionCampaignButtonStyle = promotionCampaignButtonStyle2;
                 }
                 this.style = promotionCampaignButtonStyle;
             }

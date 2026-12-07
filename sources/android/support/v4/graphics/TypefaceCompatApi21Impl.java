@@ -137,7 +137,11 @@ class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
         FontResourcesParserCompat.FontFileResourceEntry[] entries;
         Object newFamily = newFamily();
         for (FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry : fontFamilyFilesResourceEntry.getEntries()) {
-            File tempFile = TypefaceCompatUtil.getTempFile(context);
+            File tempFile = null;
+            try {
+                tempFile = TypefaceCompatUtil.getTempFile(context);
+            } catch (Exception e2) {
+            }
             if (tempFile == null) {
                 return null;
             }

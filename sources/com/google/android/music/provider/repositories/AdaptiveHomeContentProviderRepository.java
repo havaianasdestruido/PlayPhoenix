@@ -1,5 +1,7 @@
 package com.google.android.music.provider.repositories;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -10,7 +12,6 @@ import com.google.android.music.utils.ColumnIndexableCursor;
 import com.google.android.music.utils.IOUtils;
 import com.google.common.base.Preconditions;
 import com.google.internal.play.music.context.v1.ClientContextV1Proto;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes.dex */
 public class AdaptiveHomeContentProviderRepository {
@@ -50,8 +51,8 @@ public class AdaptiveHomeContentProviderRepository {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 
     public InnerjamScreen getAdaptiveHomeModuleByToken(ClientContextV1Proto.ClientType clientType, String moduleToken, String version) {
@@ -73,8 +74,8 @@ public class AdaptiveHomeContentProviderRepository {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
+        return null;
     }
 
     public boolean invalidateAdaptiveHome(ClientContextV1Proto.ClientType clientType) {

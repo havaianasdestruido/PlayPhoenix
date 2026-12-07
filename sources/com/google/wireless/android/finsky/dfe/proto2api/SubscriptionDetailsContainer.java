@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SubscriptionDetailsContainer extends GeneratedMessageLite<SubscriptionDetailsContainer, Builder> implements SubscriptionDetailsContainerOrBuilder {
+public final class SubscriptionDetailsContainer extends GeneratedMessageLite<SubscriptionDetailsContainer, SubscriptionDetailsContainer.Builder> implements SubscriptionDetailsContainerOrBuilder {
     private static final SubscriptionDetailsContainer DEFAULT_INSTANCE;
     private static volatile Parser<SubscriptionDetailsContainer> PARSER;
     private byte memoizedIsInitialized = 2;
@@ -13,7 +13,7 @@ public final class SubscriptionDetailsContainer extends GeneratedMessageLite<Sub
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionDetailsContainer, Builder> implements SubscriptionDetailsContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<SubscriptionDetailsContainer, SubscriptionDetailsContainer.Builder> implements SubscriptionDetailsContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

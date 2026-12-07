@@ -1,19 +1,35 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class CompletionDialog extends ExtendableMessageNano<CompletionDialog> {
-    private int bitField0_;
-    public Common.Image headerImage;
-    private String headerTitle_;
-    public Link link;
-    private String linkText_;
+    public com.google.wireless.android.finsky.proto2api.Common.Image headerImage;
+
+    public java.lang.String headerTitle_;
+
+    public com.google.android.finsky.protos.nano.Link link;
+
+    public java.lang.String linkText_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+
 
     public CompletionDialog() {
         clear();
@@ -133,7 +149,7 @@ public final class CompletionDialog extends ExtendableMessageNano<CompletionDial
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.headerImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2;
                 }
                 this.headerImage = image;
             } else if (readTag == 26) {

@@ -1,20 +1,35 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.SelectOptions;
 
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
-import com.google.wireless.android.finsky.dfe.proto2api.SelectOptions;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class InlineMiniTopChartsContainer extends ExtendableMessageNano<InlineMiniTopChartsContainer> {
-    private int bitField0_;
-    public SelectOptions categorySelection;
-    private String dataUrl_;
-    private boolean displayInstalledAppsToggle_;
-    private boolean displayTitle_;
-    private int maxRowCount_;
+    public com.google.wireless.android.finsky.dfe.proto2api.SelectOptions categorySelection;
+
+    public java.lang.String dataUrl_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+    public boolean displayInstalledAppsToggle_;
+
+    public boolean displayTitle_;
+
+    public int maxRowCount_;
+
+
+
+
 
     public InlineMiniTopChartsContainer() {
         clear();
@@ -135,7 +150,7 @@ public final class InlineMiniTopChartsContainer extends ExtendableMessageNano<In
                 SelectOptions selectOptions = (SelectOptions) input.readMessageLite(SelectOptions.parser());
                 SelectOptions selectOptions2 = this.categorySelection;
                 if (selectOptions2 != null) {
-                    selectOptions = selectOptions2.toBuilder().mergeFrom((SelectOptions.Builder) selectOptions).build();
+                    selectOptions = selectOptions2;
                 }
                 this.categorySelection = selectOptions;
             } else if (readTag == 32) {

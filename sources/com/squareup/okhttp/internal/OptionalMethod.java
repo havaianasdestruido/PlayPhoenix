@@ -77,7 +77,11 @@ class OptionalMethod<T> {
         Class<?> cls2;
         String str = this.methodName;
         if (str != null) {
-            Method publicMethod = getPublicMethod(cls, str, this.methodParams);
+            Method publicMethod = null;
+            try {
+                publicMethod = getPublicMethod(cls, str, this.methodParams);
+            } catch (NoSuchMethodException e2) {
+            }
             if (publicMethod == null || (cls2 = this.returnType) == null || cls2.isAssignableFrom(publicMethod.getReturnType())) {
                 return publicMethod;
             }
@@ -86,19 +90,21 @@ class OptionalMethod<T> {
         return null;
     }
 
-    private static Method getPublicMethod(Class<?> cls, String str, Class[] clsArr) {
-        try {
+    private static Method getPublicMethod(Class<?> cls, String str, Class[] clsArr) throws NoSuchMethodException {
+
+        {
             Method method = cls.getMethod(str, clsArr);
-            try {
+            {
                 if ((method.getModifiers() & 1) == 0) {
                     return null;
                 }
                 return method;
-            } catch (NoSuchMethodException e) {
-                return method;
-            }
-        } catch (NoSuchMethodException e2) {
-            return null;
         }
+                // return method;
+            // }
+        // } catch (NoSuchMethodException e2) {
+        // }
+        return null;
     }
 }
+    }

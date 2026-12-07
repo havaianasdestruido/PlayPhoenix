@@ -1,5 +1,8 @@
 package com.google.android.gms.tagmanager;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+
 import android.content.Context;
 import android.os.Process;
 import com.google.android.gms.ads.identifier.AdvertisingIdClient;
@@ -42,33 +45,30 @@ public class zza {
         this.zzcsP = new InterfaceC0155zza() { // from class: com.google.android.gms.tagmanager.zza.1
             @Override // com.google.android.gms.tagmanager.zza.InterfaceC0155zza
             public AdvertisingIdClient.Info zzXg() {
+                GooglePlayServicesRepairableException e = null;
                 String str;
                 try {
                     return AdvertisingIdClient.getAdvertisingIdInfo(zza.this.mContext);
-                } catch (GooglePlayServicesNotAvailableException e) {
-                    e = e;
+                } catch (GooglePlayServicesNotAvailableException e_caught) {
+                    e_caught = e_caught;
                     str = "GooglePlayServicesNotAvailableException getting Advertising Id Info";
-                    Log.w(str, e);
+                    Log.w(str, e_caught);
                     return null;
                 } catch (GooglePlayServicesRepairableException e2) {
-                    e = e2;
                     str = "GooglePlayServicesRepairableException getting Advertising Id Info";
-                    Log.w(str, e);
+                    Log.w(str, e2);
                     return null;
                 } catch (IOException e3) {
-                    e = e3;
                     str = "IOException getting Ad Id Info";
-                    Log.w(str, e);
+                    Log.w(str, e3);
                     return null;
                 } catch (IllegalStateException e4) {
-                    e = e4;
                     str = "IllegalStateException getting Advertising Id Info";
-                    Log.w(str, e);
+                    Log.w(str, e4);
                     return null;
                 } catch (Exception e5) {
-                    e = e5;
                     str = "Unknown exception. Could not get the Advertising Id Info.";
-                    Log.w(str, e);
+                    Log.w(str, e5);
                     return null;
                 }
             }
@@ -177,4 +177,26 @@ public class zza {
     public void start() {
         this.zzWP.start();
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzc extends ExtendableMessageNano<zzc> {
+        public zzc clear() {
+            return this;
+        }
+
+        @Override
+        public zzc mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class C0019zza extends ExtendableMessageNano<C0019zza> {
+        public C0019zza clear() {
+            return this;
+        }
+
+        @Override
+        public C0019zza mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

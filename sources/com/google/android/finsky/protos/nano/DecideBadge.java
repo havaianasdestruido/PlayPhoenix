@@ -1,4 +1,8 @@
 package com.google.android.finsky.protos.nano;
+import com.google.wireless.android.finsky.dfe.proto2api.ApkSizeDecideBadge;
+import com.google.wireless.android.finsky.dfe.proto2api.FamilyLibraryEligibleDecideBadge;
+import com.google.wireless.android.finsky.dfe.proto2api.RottenTomatoesDecideBadge;
+import com.google.wireless.android.finsky.proto2api.Common;
 
 import com.google.play.gateway.adapter.phonesky.proto.PhoneskyDecideBadges;
 import com.google.protobuf.CodedOutputStream;
@@ -7,29 +11,57 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.ApkSizeDecideBadge;
-import com.google.wireless.android.finsky.dfe.proto2api.FamilyLibraryEligibleDecideBadge;
-import com.google.wireless.android.finsky.dfe.proto2api.RottenTomatoesDecideBadge;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 import java.util.Arrays;
 
 /* loaded from: classes.dex */
 public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
     private static volatile DecideBadge[] _emptyArray;
-    private String accessibilityDescription_;
-    private AggregateRatingDecideBadge aggregateRating;
-    private ApkSizeDecideBadge apkSize;
-    private int bitField0_;
-    private FamilyLibraryEligibleDecideBadge familyLibraryEligible;
-    private IarcDecideBadge iarcInformation;
-    public Common.Image iconImage;
-    private PhoneskyDecideBadges.KidsQualityDecideBadge kidsQuality;
+
+    public java.lang.String accessibilityDescription_;
+
+    public com.google.android.finsky.protos.nano.AggregateRatingDecideBadge aggregateRating;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.ApkSizeDecideBadge apkSize;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.FamilyLibraryEligibleDecideBadge familyLibraryEligible;
+
+    public com.google.android.finsky.protos.nano.IarcDecideBadge iarcInformation;
+
+    public com.google.wireless.android.finsky.proto2api.Common.Image iconImage;
+
+    public com.google.play.gateway.adapter.phonesky.proto.PhoneskyDecideBadges.KidsQualityDecideBadge kidsQuality;
+
+    public com.google.wireless.android.finsky.dfe.proto2api.RottenTomatoesDecideBadge rottenTomatoes;
+
+    public java.lang.String subtitleText_;
+
+    public java.lang.String titleText_;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+
+
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+
+
+
+
+
+    public byte[] serverLogsCookie_;
+
+
+
+
+
+
     private int oneof_type_ = -1;
-    private RottenTomatoesDecideBadge rottenTomatoes;
-    private byte[] serverLogsCookie_;
-    private String subtitleText_;
-    private String titleText_;
 
     public static DecideBadge[] emptyArray() {
         if (_emptyArray == null) {
@@ -39,7 +71,6 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public DecideBadge() {
@@ -303,7 +334,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.iconImage;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2;
                     }
                     this.iconImage = image;
                     break;
@@ -319,7 +350,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     ApkSizeDecideBadge apkSizeDecideBadge = (ApkSizeDecideBadge) input.readMessageLite(ApkSizeDecideBadge.parser());
                     ApkSizeDecideBadge apkSizeDecideBadge2 = this.apkSize;
                     if (apkSizeDecideBadge2 != null) {
-                        apkSizeDecideBadge = apkSizeDecideBadge2.toBuilder().mergeFrom((ApkSizeDecideBadge.Builder) apkSizeDecideBadge).build();
+                        apkSizeDecideBadge = apkSizeDecideBadge2;
                     }
                     this.apkSize = apkSizeDecideBadge;
                     this.oneof_type_ = 0;
@@ -346,7 +377,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     FamilyLibraryEligibleDecideBadge familyLibraryEligibleDecideBadge = (FamilyLibraryEligibleDecideBadge) input.readMessageLite(FamilyLibraryEligibleDecideBadge.parser());
                     FamilyLibraryEligibleDecideBadge familyLibraryEligibleDecideBadge2 = this.familyLibraryEligible;
                     if (familyLibraryEligibleDecideBadge2 != null) {
-                        familyLibraryEligibleDecideBadge = familyLibraryEligibleDecideBadge2.toBuilder().mergeFrom((FamilyLibraryEligibleDecideBadge.Builder) familyLibraryEligibleDecideBadge).build();
+                        familyLibraryEligibleDecideBadge = familyLibraryEligibleDecideBadge2;
                     }
                     this.familyLibraryEligible = familyLibraryEligibleDecideBadge;
                     this.oneof_type_ = 3;
@@ -355,7 +386,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     RottenTomatoesDecideBadge rottenTomatoesDecideBadge = (RottenTomatoesDecideBadge) input.readMessageLite(RottenTomatoesDecideBadge.parser());
                     RottenTomatoesDecideBadge rottenTomatoesDecideBadge2 = this.rottenTomatoes;
                     if (rottenTomatoesDecideBadge2 != null) {
-                        rottenTomatoesDecideBadge = rottenTomatoesDecideBadge2.toBuilder().mergeFrom((RottenTomatoesDecideBadge.Builder) rottenTomatoesDecideBadge).build();
+                        rottenTomatoesDecideBadge = rottenTomatoesDecideBadge2;
                     }
                     this.rottenTomatoes = rottenTomatoesDecideBadge;
                     this.oneof_type_ = 4;
@@ -364,7 +395,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     PhoneskyDecideBadges.KidsQualityDecideBadge kidsQualityDecideBadge = (PhoneskyDecideBadges.KidsQualityDecideBadge) input.readMessageLite(PhoneskyDecideBadges.KidsQualityDecideBadge.parser());
                     PhoneskyDecideBadges.KidsQualityDecideBadge kidsQualityDecideBadge2 = this.kidsQuality;
                     if (kidsQualityDecideBadge2 != null) {
-                        kidsQualityDecideBadge = kidsQualityDecideBadge2.toBuilder().mergeFrom((PhoneskyDecideBadges.KidsQualityDecideBadge.Builder) kidsQualityDecideBadge).build();
+                        kidsQualityDecideBadge = kidsQualityDecideBadge2;
                     }
                     this.kidsQuality = kidsQualityDecideBadge;
                     this.oneof_type_ = 5;

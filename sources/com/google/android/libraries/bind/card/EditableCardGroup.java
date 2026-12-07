@@ -1,6 +1,6 @@
 package com.google.android.libraries.bind.card;
 
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.data.Data;
 import com.google.android.libraries.bind.logging.Logd;
 

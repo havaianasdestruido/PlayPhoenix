@@ -78,7 +78,7 @@ public class ReaderBasedJsonParser extends ParserBase {
     }
 
     @Override // com.fasterxml.jackson.core.base.ParserBase
-    protected void _releaseBuffers() throws IOException {
+    public void _releaseBuffers() throws IOException {
         char[] cArr;
         super._releaseBuffers();
         this._symbols.release();
@@ -283,28 +283,9 @@ public class ReaderBasedJsonParser extends ParserBase {
         	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
         	at jadx.core.dex.visitors.InitCodeVariables.visit(InitCodeVariables.java:29)
         */
-    private final com.fasterxml.jackson.core.JsonToken _parseFloat(
-    /*  JADX ERROR: JadxRuntimeException in pass: InitCodeVariables
-        jadx.core.utils.exceptions.JadxRuntimeException: Several immutable types in one variable: [int, char], vars: [r7v0 ??, r7v1 ??, r7v19 ??, r7v13 ??, r7v8 ??, r7v7 ??, r7v5 ??, r7v3 ??, r7v11 ??]
-        	at jadx.core.dex.visitors.InitCodeVariables.setCodeVarType(InitCodeVariables.java:107)
-        	at jadx.core.dex.visitors.InitCodeVariables.setCodeVar(InitCodeVariables.java:83)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVar(InitCodeVariables.java:74)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVar(InitCodeVariables.java:57)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
-        */
-    /*  JADX ERROR: Method generation error
-        jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r7v0 ??
-        	at jadx.core.dex.instructions.args.SSAVar.getCodeVar(SSAVar.java:227)
-        	at jadx.core.codegen.MethodGen.addMethodArguments(MethodGen.java:222)
-        	at jadx.core.codegen.MethodGen.addDefinition(MethodGen.java:167)
-        	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:372)
-        	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:306)
-        	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:272)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
-        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-        	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-        */
+    private final com.fasterxml.jackson.core.JsonToken _parseFloat(int i, int i2, int i3, boolean z, int i4) throws IOException {
+        throw new UnsupportedOperationException("PHASE01_PLACEHOLDER: com.fasterxml.jackson.core.json.ReaderBasedJsonParser._parseFloat body was not decompiled (JADX InitCodeVariables failure); reconstruct from classes.dex in Phase 02");
+    }
 
     protected final JsonToken _parseNegNumber() throws IOException {
         int i = this._inputPtr;
@@ -549,28 +530,9 @@ public class ReaderBasedJsonParser extends ParserBase {
         	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
         	at jadx.core.dex.visitors.InitCodeVariables.visit(InitCodeVariables.java:29)
         */
-    protected com.fasterxml.jackson.core.JsonToken _handleInvalidNumberStart(
-    /*  JADX ERROR: JadxRuntimeException in pass: InitCodeVariables
-        jadx.core.utils.exceptions.JadxRuntimeException: Several immutable types in one variable: [int, char], vars: [r9v0 ??, r9v1 ??, r9v5 ??]
-        	at jadx.core.dex.visitors.InitCodeVariables.setCodeVarType(InitCodeVariables.java:107)
-        	at jadx.core.dex.visitors.InitCodeVariables.setCodeVar(InitCodeVariables.java:83)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVar(InitCodeVariables.java:74)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVar(InitCodeVariables.java:57)
-        	at jadx.core.dex.visitors.InitCodeVariables.initCodeVars(InitCodeVariables.java:45)
-        */
-    /*  JADX ERROR: Method generation error
-        jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r9v0 ??
-        	at jadx.core.dex.instructions.args.SSAVar.getCodeVar(SSAVar.java:227)
-        	at jadx.core.codegen.MethodGen.addMethodArguments(MethodGen.java:222)
-        	at jadx.core.codegen.MethodGen.addDefinition(MethodGen.java:167)
-        	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:372)
-        	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:306)
-        	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:272)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
-        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-        	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-        */
+    protected com.fasterxml.jackson.core.JsonToken _handleInvalidNumberStart(int i, boolean z) throws IOException {
+        throw new UnsupportedOperationException("PHASE01_PLACEHOLDER: com.fasterxml.jackson.core.json.ReaderBasedJsonParser._handleInvalidNumberStart body was not decompiled (JADX InitCodeVariables failure); reconstruct from classes.dex in Phase 02");
+    }
 
     private final void _verifyRootSpace(int i) throws IOException {
         this._inputPtr++;

@@ -7,7 +7,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class ExperimentsResponse extends ExtendableMessageNano<ExperimentsResponse> {
-    public Targets targets;
+    public com.google.android.finsky.protos.nano.Targets targets;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public ExperimentsResponse() {
         clear();

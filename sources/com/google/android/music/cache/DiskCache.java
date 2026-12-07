@@ -275,18 +275,17 @@ public class DiskCache implements Cache {
                 return null;
             }
         } catch (IOException e2) {
-            e = e2;
             snapshot = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (final Throwable th2) {
             snapshot = null;
             IOUtils.safeClose(snapshot);
-            throw th;
+            // removed redundant rethrow: throw th2;
         }
     }
 
     @Override // com.google.android.music.cache.Cache
     public synchronized <T extends MessageLite> Entry<T> getProtoLiteEntry(String key, T defaultInstance, ReadPolicy readPolicy) {
+        IOException e = null;
         DiskLruCache.Snapshot snapshot;
         Closeable closeable;
         InputStream inputStream;
@@ -301,8 +300,8 @@ public class DiskCache implements Cache {
                 }
                 try {
                     inputStream = snapshot.getInputStream(0);
-                } catch (IOException e) {
-                    e = e;
+                } catch (IOException e_caught) {
+                    e_caught = e_caught;
                     inputStream = null;
                 } catch (Throwable th) {
                     th = th;
@@ -317,23 +316,19 @@ public class DiskCache implements Cache {
                     IOUtils.safeClose(snapshot);
                     return newEntry;
                 } catch (IOException e2) {
-                    e = e2;
                     Log.e("DiskCache", "Unable to read from cache", e);
                     IOUtils.safeClose(inputStream);
                     IOUtils.safeClose(snapshot);
                     return null;
                 }
             } catch (IOException e3) {
-                e = e3;
                 snapshot = null;
                 inputStream = null;
             } catch (Throwable th2) {
-                th = th2;
                 snapshot = null;
                 closeable = null;
             }
         } catch (Throwable th3) {
-            th = th3;
         }
     }
 
@@ -364,7 +359,6 @@ public class DiskCache implements Cache {
                 IOUtils.safeClose(inputStream);
             }
         } catch (IOException e2) {
-            e = e2;
             editor = null;
         }
     }

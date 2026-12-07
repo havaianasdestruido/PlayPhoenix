@@ -22,4 +22,5 @@ public class zzbfa extends zzbew<zzbez> {
     public zzbez zzh(IBinder iBinder) {
         return zzbez.zza.zzhU(iBinder);
     }
+    public void zza(zzgx zzgxVar) {  }
 }

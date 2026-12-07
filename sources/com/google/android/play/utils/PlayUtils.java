@@ -9,7 +9,7 @@ import android.support.v4.view.MarginLayoutParamsCompat;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import com.google.android.play.R;
+import com.google.android.music.R;
 import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;

@@ -1,5 +1,7 @@
 package com.google.android.music.sync.common;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.accounts.Account;
 import android.accounts.AuthenticatorException;
 import android.content.ContentProviderClient;
@@ -20,7 +22,6 @@ import com.google.android.music.utils.PrivacyUtil;
 import com.google.android.music.utils.async2.MusicExecutors;
 import com.google.common.collect.Maps;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.HashMap;
@@ -176,8 +177,7 @@ public abstract class AbstractSyncAdapter extends LoggingThreadedSyncAdapter {
                 }
                 MusicPreferences.releaseMusicPreferences(obj2);
                 onSyncEnd(account, this.mContext, newHashMap, true);
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 z = true;
                 MusicPreferences.releaseMusicPreferences(obj2);
                 onSyncEnd(account, this.mContext, newHashMap, z);
@@ -304,7 +304,6 @@ public abstract class AbstractSyncAdapter extends LoggingThreadedSyncAdapter {
                     if (i > 500) {
                         break;
                     }
-                    try {
                         if (this.mUseVerboseLogging) {
                             String str = this.mTag;
                             StringBuilder sb = new StringBuilder(27);
@@ -321,7 +320,6 @@ public abstract class AbstractSyncAdapter extends LoggingThreadedSyncAdapter {
                             Log.w(this.mTag, "Bailing on downstream merger thread due to an error.");
                             break;
                         }
-                    }
                 }
                 if (i > 500) {
                     if (this.mUseVerboseLogging) {
@@ -356,12 +354,10 @@ public abstract class AbstractSyncAdapter extends LoggingThreadedSyncAdapter {
                     }
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 future = null;
             }
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             future = null;
             future2 = null;
         }

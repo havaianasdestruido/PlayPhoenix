@@ -13,15 +13,36 @@ import java.util.Arrays;
 /* loaded from: classes.dex */
 public final class PreFetch extends ExtendableMessageNano<PreFetch> {
     private static volatile PreFetch[] _emptyArray;
-    private int bitField0_;
-    private String etag_;
-    private long firmCacheRpcTimeoutMs_;
-    private long firmTtl_;
-    public PrefetchCacheKeyInfo prefetchCacheKeyInfo;
-    private byte[] response_;
-    private long softTtl_;
-    private long ttl_;
-    private String url_;
+
+    public java.lang.String etag_;
+
+    public com.google.wireless.android.finsky.dfe.PrefetchCacheKeyInfo prefetchCacheKeyInfo;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public java.lang.String url_;
+
+
+    public int bitField0_;
+
+    public int cachedSize;
+
+
+    public long firmCacheRpcTimeoutMs_;
+
+    public long firmTtl_;
+
+
+    public byte[] response_;
+
+    public long softTtl_;
+
+    public long ttl_;
+
+
+
+
+
 
     public static PreFetch[] emptyArray() {
         if (_emptyArray == null) {
@@ -31,7 +52,6 @@ public final class PreFetch extends ExtendableMessageNano<PreFetch> {
                 }
             }
         }
-        return _emptyArray;
     }
 
     public String getUrl() {
@@ -221,7 +241,7 @@ public final class PreFetch extends ExtendableMessageNano<PreFetch> {
                 PrefetchCacheKeyInfo prefetchCacheKeyInfo = (PrefetchCacheKeyInfo) input.readMessageLite(PrefetchCacheKeyInfo.parser());
                 PrefetchCacheKeyInfo prefetchCacheKeyInfo2 = this.prefetchCacheKeyInfo;
                 if (prefetchCacheKeyInfo2 != null) {
-                    prefetchCacheKeyInfo = prefetchCacheKeyInfo2.toBuilder().mergeFrom((PrefetchCacheKeyInfo.Builder) prefetchCacheKeyInfo).build();
+                    prefetchCacheKeyInfo = prefetchCacheKeyInfo2;
                 }
                 this.prefetchCacheKeyInfo = prefetchCacheKeyInfo;
             }

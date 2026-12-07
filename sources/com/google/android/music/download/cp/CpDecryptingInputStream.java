@@ -97,7 +97,7 @@ public class CpDecryptingInputStream implements ChunkedInputStream {
                     i5 += 16;
                 }
             }
-            i3 = i;
+            // i3 = i;
         }
         Cipher cipher = this.mCipher;
         byte[] bArr4 = this.mIvBuffer;

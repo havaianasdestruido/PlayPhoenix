@@ -1,11 +1,12 @@
 package com.google.android.music.playback2.players;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import com.google.android.music.ads.AdInfo;
 import com.google.android.music.ads.AudioAdsManager;
 import com.google.android.music.ads.ContainerStartContext;
 import com.google.android.music.log.Log;
 import com.google.android.music.playback2.PlayQueueItem;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.io.PrintWriter;
 
 /* loaded from: classes2.dex */

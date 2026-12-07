@@ -42,7 +42,7 @@ final class OggUtil {
                     }
                 }
             }
-            input.skipFully(i);
+            // input.skipFully(i);
         }
     }
 

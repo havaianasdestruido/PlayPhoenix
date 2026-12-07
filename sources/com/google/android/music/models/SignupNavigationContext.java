@@ -1,6 +1,7 @@
 package com.google.android.music.models;
 
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 
 /* loaded from: classes2.dex */
 public enum SignupNavigationContext {

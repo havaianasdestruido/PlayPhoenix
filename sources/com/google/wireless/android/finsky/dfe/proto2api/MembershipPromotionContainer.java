@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class MembershipPromotionContainer extends GeneratedMessageLite<MembershipPromotionContainer, Builder> implements MembershipPromotionContainerOrBuilder {
+public final class MembershipPromotionContainer extends GeneratedMessageLite<MembershipPromotionContainer, MembershipPromotionContainer.Builder> implements MembershipPromotionContainerOrBuilder {
     private static final MembershipPromotionContainer DEFAULT_INSTANCE;
     private static volatile Parser<MembershipPromotionContainer> PARSER;
     private Common.Image actionIcon_;
@@ -16,7 +16,7 @@ public final class MembershipPromotionContainer extends GeneratedMessageLite<Mem
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<MembershipPromotionContainer, Builder> implements MembershipPromotionContainerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<MembershipPromotionContainer, MembershipPromotionContainer.Builder> implements MembershipPromotionContainerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

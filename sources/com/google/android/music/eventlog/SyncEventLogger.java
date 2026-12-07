@@ -1,7 +1,8 @@
 package com.google.android.music.eventlog;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import com.google.android.music.sync.google.MusicSyncAdapter;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.ArrayList;
 import java.util.List;
 

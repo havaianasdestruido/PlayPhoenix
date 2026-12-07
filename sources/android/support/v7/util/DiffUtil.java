@@ -261,9 +261,9 @@ public class DiffUtil {
                     }
                     continue;
                 }
-                i4 = snake.x;
-                i2 = snake.y;
-                i3--;
+                // i4 = snake.x;
+                // i2 = snake.y;
+                // i3--;
             }
             return false;
         }

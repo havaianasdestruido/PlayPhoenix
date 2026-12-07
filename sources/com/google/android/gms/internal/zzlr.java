@@ -90,7 +90,7 @@ public class zzlr {
                     public void zze(zzje zzjeVar) {
                         zzaVar.zze(zzjeVar);
                     }
-                }, new zzqk.zza(this) { // from class: com.google.android.gms.internal.zzlr.2
+                }, new zzqk.zza() { // from class: com.google.android.gms.internal.zzlr.2
                     @Override // com.google.android.gms.internal.zzqk.zza
                     public void run() {
                         zzaVar.zzjj();

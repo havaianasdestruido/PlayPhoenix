@@ -1,5 +1,8 @@
 package com.google.android.gms.common.util;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+
 import android.os.Process;
 import android.os.StrictMode;
 import java.io.BufferedReader;
@@ -19,10 +22,9 @@ public class zzu {
     }
 
     static String zzgx(int i) {
-        BufferedReader bufferedReader;
-        StrictMode.ThreadPolicy allowThreadDiskReads;
+        BufferedReader bufferedReader = null;
+        StrictMode.ThreadPolicy allowThreadDiskReads = null;
         BufferedReader bufferedReader2 = null;
-        r0 = null;
         String str = null;
         if (i <= 0) {
             return null;
@@ -44,12 +46,22 @@ public class zzu {
             str = bufferedReader.readLine().trim();
         } catch (IOException e2) {
         } catch (Throwable th2) {
-            th = th2;
             bufferedReader2 = bufferedReader;
             IOUtils.closeQuietly(bufferedReader2);
-            throw th;
+            throw th2;
         }
         IOUtils.closeQuietly(bufferedReader);
         return str;
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class zzb extends ExtendableMessageNano<zzb> {
+        public zzb clear() {
+            return this;
+        }
+
+        @Override
+        public zzb mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

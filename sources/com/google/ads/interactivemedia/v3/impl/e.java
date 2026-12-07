@@ -1,5 +1,9 @@
 package com.google.ads.interactivemedia.v3.impl;
 
+import com.google.protobuf.nano.ExtendableMessageNano;
+import com.google.protobuf.nano.CodedInputByteBufferNano;
+import java.io.IOException;
+
 import com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer;
 import com.google.ads.interactivemedia.v3.api.player.VideoProgressUpdate;
 import com.google.ads.interactivemedia.v3.impl.ab;
@@ -79,4 +83,15 @@ public class e implements VideoAdPlayer.VideoAdPlayerCallback, ab.b {
     void a(w.c cVar, VideoProgressUpdate videoProgressUpdate) {
         this.f142a.b(new w(w.b.videoDisplay, cVar, this.b, videoProgressUpdate));
     }
+    /* Phase01: decompiler dropped this nested proto message; structural stub */
+    public static final class a extends ExtendableMessageNano<a> {
+        public a clear() {
+            return this;
+        }
+
+        @Override
+        public a mergeFrom(CodedInputByteBufferNano input) throws IOException {
+            return this;
+        }
+        }
 }

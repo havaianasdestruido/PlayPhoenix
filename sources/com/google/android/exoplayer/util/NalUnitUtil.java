@@ -144,7 +144,7 @@ public final class NalUnitUtil {
         boolean z3;
         int i3;
         int i4;
-        float f;
+        float f = 0.0f;
         int i5;
         int i6;
         int readBits = data.readBits(8);

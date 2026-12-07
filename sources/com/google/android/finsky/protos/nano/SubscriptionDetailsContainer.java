@@ -9,7 +9,16 @@ import java.io.IOException;
 
 /* loaded from: classes.dex */
 public final class SubscriptionDetailsContainer extends ExtendableMessageNano<SubscriptionDetailsContainer> {
-    public SubscriptionDetail[] details;
+    public com.google.android.finsky.protos.nano.SubscriptionDetail[] details;
+
+    public com.google.protobuf.nano.FieldArray unknownFieldData;
+
+    public int cachedSize;
+
+
+
+
+
 
     public SubscriptionDetailsContainer() {
         clear();

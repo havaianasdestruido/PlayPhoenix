@@ -3,7 +3,7 @@ package com.google.android.music.projection;
 import com.google.android.music.projection.Projection;
 
 /* loaded from: classes2.dex */
-public class TrackListProjection extends Projection<Fields> {
+public class TrackListProjection extends Projection<TrackListProjection.Fields> {
 
     /* loaded from: classes2.dex */
     public enum Fields implements Projection.MappedField {

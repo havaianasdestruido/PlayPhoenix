@@ -25,7 +25,7 @@ public class DownloadContainerActivity extends BaseActivity {
         setTitle(getResources().getString(R.string.manage_downloads_title));
         replaceContent(new ManageDownloadsFragment(), false, "download_fragment");
         if (!Feature.get().isKeeponV2Enabled(this)) {
-            this.mKeeponSchedulingServiceConnection = new ServiceConnection(this) { // from class: com.google.android.music.ui.settings.DownloadContainerActivity.1
+            this.mKeeponSchedulingServiceConnection = new ServiceConnection() { // from class: com.google.android.music.ui.settings.DownloadContainerActivity.1
                 @Override // android.content.ServiceConnection
                 public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
                 }

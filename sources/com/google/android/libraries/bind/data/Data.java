@@ -34,7 +34,7 @@ public final class Data {
     @Deprecated
     /* loaded from: classes.dex */
     public static final class Scope {
-        private final Data data;
+        private Data data = null;
     }
 
     public static <V> Key<V> key(int key) {

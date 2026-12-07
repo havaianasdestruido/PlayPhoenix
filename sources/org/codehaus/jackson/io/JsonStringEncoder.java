@@ -16,8 +16,7 @@ public final class JsonStringEncoder {
     protected static final ThreadLocal<SoftReference<JsonStringEncoder>> _threadEncoder = new ThreadLocal<>();
 
     public JsonStringEncoder() {
-        this._quoteBuffer = r0;
-        char[] cArr = {'\\', 0, '0', '0'};
+        this._quoteBuffer = new char[]{'\\', '0', '0', '0'};
     }
 
     public static JsonStringEncoder getInstance() {

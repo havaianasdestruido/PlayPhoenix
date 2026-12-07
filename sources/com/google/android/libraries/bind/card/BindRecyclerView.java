@@ -15,7 +15,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-import com.google.android.libraries.bind.R;
+import com.google.android.music.R;
 import com.google.android.libraries.bind.data.RecyclerViewAdapter;
 import com.google.android.libraries.bind.logging.Logd;
 import com.google.android.libraries.bind.util.ParcelUtil;

@@ -1,5 +1,7 @@
 package com.google.android.music.search;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.database.Cursor;
 import android.text.TextUtils;
@@ -8,7 +10,6 @@ import com.google.android.music.api.PublicContentProviderConstants;
 import com.google.android.music.document.Document;
 import com.google.android.music.store.ExplicitType;
 import com.google.android.music.store.MusicContent;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class SearchDocumentBuilder {

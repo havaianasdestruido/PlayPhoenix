@@ -1,5 +1,7 @@
 package com.google.android.music.ui.explore;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.database.Cursor;
 import android.os.Bundle;
 import android.support.v4.app.LoaderManager;
@@ -14,7 +16,6 @@ import com.google.android.music.ui.FragmentTabInfo;
 import com.google.android.music.ui.cardlib.model.CategoryDocumentClickHandler;
 import com.google.android.music.ui.common.DocumentListFragment;
 import com.google.android.music.utils.MusicUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.util.ArrayList;
 import java.util.HashMap;
 

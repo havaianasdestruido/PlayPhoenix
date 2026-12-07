@@ -14,7 +14,7 @@ public final class DismissalApiV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SubmitDismissalRequest extends GeneratedMessageLite<SubmitDismissalRequest, Builder> implements SubmitDismissalRequestOrBuilder {
+    public static final class SubmitDismissalRequest extends GeneratedMessageLite<SubmitDismissalRequest, SubmitDismissalRequest.Builder> implements SubmitDismissalRequestOrBuilder {
         private static final SubmitDismissalRequest DEFAULT_INSTANCE;
         private static volatile Parser<SubmitDismissalRequest> PARSER;
         private ClientContextV1Proto.ClientContext clientContext_;
@@ -40,7 +40,7 @@ public final class DismissalApiV1Proto {
         }
 
         /* loaded from: classes2.dex */
-        public static final class Builder extends GeneratedMessageLite.Builder<SubmitDismissalRequest, Builder> implements SubmitDismissalRequestOrBuilder {
+        public static final class Builder extends GeneratedMessageLite.Builder<SubmitDismissalRequest, SubmitDismissalRequest.Builder> implements SubmitDismissalRequestOrBuilder {
             /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }

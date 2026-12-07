@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class Warning extends GeneratedMessageLite<Warning, Builder> implements WarningOrBuilder {
+public final class Warning extends GeneratedMessageLite<Warning, Warning.Builder> implements WarningOrBuilder {
     private static final Warning DEFAULT_INSTANCE;
     private static volatile Parser<Warning> PARSER;
     private int bitField0_;
@@ -16,7 +16,7 @@ public final class Warning extends GeneratedMessageLite<Warning, Builder> implem
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<Warning, Builder> implements WarningOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<Warning, Warning.Builder> implements WarningOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

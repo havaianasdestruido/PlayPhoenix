@@ -64,6 +64,7 @@ class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper {
     }
 
     private void verifyDatabaseFile() {
+        Throwable th = null;
         String databaseName = getDatabaseName();
         File databasePath = this.mContext.getDatabasePath(databaseName);
         DatabaseConfiguration databaseConfiguration = this.mDatabaseConfiguration;
@@ -109,12 +110,12 @@ class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper {
                     return;
                 }
             }
-        } catch (Throwable th) {
+        } catch (Throwable th_caught) {
             copyLock.unlock();
-            throw th;
+            throw th_caught;
         }
-        copyLock.unlock();
-        throw th;
+        // unreachable (Phase01): copyLock.unlock();
+        // throw th;
     }
 
     private void copyDatabaseFile(File file) throws IOException {

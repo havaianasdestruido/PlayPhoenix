@@ -7,7 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.support.v4.content.res.TypedArrayUtils;
 import android.support.v7.graphics.drawable.DrawableContainer;
-import android.support.v7.resources.R;
+import com.google.android.music.R;
 import android.support.v7.widget.ResourceManagerInternal;
 import android.util.AttributeSet;
 import android.util.StateSet;

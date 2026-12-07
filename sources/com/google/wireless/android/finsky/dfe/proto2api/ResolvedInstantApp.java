@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ResolvedInstantApp extends GeneratedMessageLite<ResolvedInstantApp, Builder> implements ResolvedInstantAppOrBuilder {
+public final class ResolvedInstantApp extends GeneratedMessageLite<ResolvedInstantApp, ResolvedInstantApp.Builder> implements ResolvedInstantAppOrBuilder {
     private static final ResolvedInstantApp DEFAULT_INSTANCE;
     private static volatile Parser<ResolvedInstantApp> PARSER;
 
@@ -12,7 +12,7 @@ public final class ResolvedInstantApp extends GeneratedMessageLite<ResolvedInsta
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<ResolvedInstantApp, Builder> implements ResolvedInstantAppOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<ResolvedInstantApp, ResolvedInstantApp.Builder> implements ResolvedInstantAppOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

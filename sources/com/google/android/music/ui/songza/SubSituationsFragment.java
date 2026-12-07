@@ -1,5 +1,7 @@
 package com.google.android.music.ui.songza;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.database.Cursor;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -28,7 +30,6 @@ import com.google.android.music.ui.common.ImmersiveModeUtils;
 import com.google.android.music.ui.common.WindowInsetsListeningFragment;
 import com.google.android.music.ui.navigation.AppNavigation;
 import com.google.android.music.ui.utils.ViewUtils;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes2.dex */
 public class SubSituationsFragment extends BaseFragment implements LoaderManager.LoaderCallbacks<Cursor>, WindowInsetsListeningFragment {

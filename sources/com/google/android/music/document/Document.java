@@ -1,5 +1,7 @@
 package com.google.android.music.document;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.res.Resources;
@@ -37,7 +39,6 @@ import com.google.android.music.utils.MetajamIdUtils;
 import com.google.android.music.utils.MusicUtils;
 import com.google.common.base.Objects;
 import com.google.common.base.Optional;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 
 /* loaded from: classes.dex */
 public class Document implements Parcelable {

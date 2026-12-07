@@ -7,7 +7,7 @@ import android.content.Intent;
 import android.content.res.Resources;
 import android.provider.CalendarContract;
 import android.text.TextUtils;
-import com.google.android.gms.ads.R;
+import com.google.android.music.R;
 import java.util.Map;
 
 @zzlz

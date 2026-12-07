@@ -1,5 +1,7 @@
 package com.google.android.music.ads;
 
+import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
+
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -29,7 +31,6 @@ import com.google.android.music.sync.google.gcm.IntentUtils;
 import com.google.android.music.utils.ConfigUtils;
 import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.SingletonManager;
-import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import java.lang.reflect.Method;
 import java.util.Collections;
 import org.json.JSONException;
@@ -466,7 +467,7 @@ public class AudioAdPlayerController implements AdErrorEvent.AdErrorListener, Ad
         if (adProgress == null) {
             j = 0;
         } else {
-            j = adProgress.getDuration() * 1000.0f;
+            j = (long) (adProgress.getDuration() * 1000.0f);
         }
         CompanionData companionData = this.mCurrentCompanionAd;
         String src = companionData == null ? "" : companionData.src();

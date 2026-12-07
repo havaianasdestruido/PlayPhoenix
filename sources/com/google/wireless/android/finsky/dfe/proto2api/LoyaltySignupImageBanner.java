@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LoyaltySignupImageBanner extends GeneratedMessageLite<LoyaltySignupImageBanner, Builder> implements LoyaltySignupImageBannerOrBuilder {
+public final class LoyaltySignupImageBanner extends GeneratedMessageLite<LoyaltySignupImageBanner, LoyaltySignupImageBanner.Builder> implements LoyaltySignupImageBannerOrBuilder {
     private static final LoyaltySignupImageBanner DEFAULT_INSTANCE;
     private static volatile Parser<LoyaltySignupImageBanner> PARSER;
 
@@ -12,7 +12,7 @@ public final class LoyaltySignupImageBanner extends GeneratedMessageLite<Loyalty
     }
 
     /* loaded from: classes2.dex */
-    public static final class Builder extends GeneratedMessageLite.Builder<LoyaltySignupImageBanner, Builder> implements LoyaltySignupImageBannerOrBuilder {
+    public static final class Builder extends GeneratedMessageLite.Builder<LoyaltySignupImageBanner, LoyaltySignupImageBanner.Builder> implements LoyaltySignupImageBannerOrBuilder {
         /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }

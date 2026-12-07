@@ -50,6 +50,7 @@ public final class DataSyncer implements Callable<Result> {
     }
 
     private Result download() {
+        RuntimeException e = null;
         Closeable closeable;
         Connection connection;
         byte[] bArr = new byte[1024];
@@ -77,9 +78,9 @@ public final class DataSyncer implements Callable<Result> {
                 Log.w("DataSyncer", "Failed to open connection");
                 try {
                     z = true ^ this.mPeerProvider.isPeerConnected(this.mApiClient, this.mRequest.remoteNodeId);
-                } catch (InterruptedException e) {
+                } catch (InterruptedException e_caught) {
                     if (DebugLog.isLoggable("DataSyncer")) {
-                        Log.d("DataSyncer", "interrupted while querying for connected peers", e);
+                        Log.d("DataSyncer", "interrupted while querying for connected peers", e_caught);
                     }
                     Result forInterrupted3 = Result.forInterrupted();
                     Utils.closeQuietly(null);
@@ -191,7 +192,6 @@ public final class DataSyncer implements Callable<Result> {
                             }
                         }
                     } catch (RuntimeException e5) {
-                        e = e5;
                         closeable = null;
                         inputStream = inputStream2;
                         try {
@@ -209,28 +209,23 @@ public final class DataSyncer implements Callable<Result> {
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        th = th2;
                         closeable = null;
                         inputStream = inputStream2;
                         Utils.closeQuietly(inputStream);
                         Utils.closeQuietly(connection);
                         Utils.closeQuietly(closeable);
-                        throw th;
+                        throw th2;
                     }
                 } catch (RuntimeException e6) {
-                    e = e6;
                     closeable = null;
                 } catch (Throwable th3) {
-                    th = th3;
                     closeable = null;
                 }
             }
         } catch (RuntimeException e7) {
-            e = e7;
             closeable = null;
             connection = null;
         } catch (Throwable th4) {
-            th = th4;
             closeable = null;
             connection = null;
         }

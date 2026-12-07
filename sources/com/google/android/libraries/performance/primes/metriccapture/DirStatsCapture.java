@@ -21,6 +21,7 @@ import logs.proto.wireless.performance.mobile.SystemHealthProto;
 public final class DirStatsCapture {
     /* JADX INFO: Access modifiers changed from: private */
     public static long subtreeSize(File[] dirContent) {
+        SecurityException e = null;
         long j;
         try {
             j = 0;
@@ -35,13 +36,12 @@ public final class DirStatsCapture {
                             j += subtreeSize(file.listFiles());
                         }
                     }
-                } catch (IOException e) {
-                    e = e;
-                    PrimesLog.w("DirStatsCapture", "failure computing subtree size", e, new Object[0]);
+                } catch (IOException e_caught) {
+                    e_caught = e_caught;
+                    PrimesLog.w("DirStatsCapture", "failure computing subtree size", e_caught, new Object[0]);
                     return j;
                 } catch (SecurityException e2) {
-                    e = e2;
-                    PrimesLog.w("DirStatsCapture", "failure computing subtree size", e, new Object[0]);
+                    PrimesLog.w("DirStatsCapture", "failure computing subtree size", e2, new Object[0]);
                     return j;
                 }
             }
@@ -185,15 +185,13 @@ public final class DirStatsCapture {
                             }
                         }
                         j2++;
-                    } catch (IOException e3) {
-                        e = e3;
-                        PrimesLog.d("DirStatsCapture", "exception while collecting DirStats for dir %s", e, dir.relativeDir);
+                    } catch (IOException e_c2) {
+                        PrimesLog.d("DirStatsCapture", "exception while collecting DirStats for dir %s", e_c2, dir.relativeDir);
                         dirPath.setSizeBytes(j);
                         this.dirStats.add(dirPath.build());
                         return j;
-                    } catch (SecurityException e4) {
-                        e = e4;
-                        PrimesLog.d("DirStatsCapture", "exception while collecting DirStats for dir %s", e, dir.relativeDir);
+                    } catch (SecurityException e_c) {
+                        PrimesLog.d("DirStatsCapture", "exception while collecting DirStats for dir %s", e_c, dir.relativeDir);
                         dirPath.setSizeBytes(j);
                         this.dirStats.add(dirPath.build());
                         return j;
