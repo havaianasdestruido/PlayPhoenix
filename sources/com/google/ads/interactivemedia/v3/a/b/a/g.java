@@ -123,7 +123,7 @@ public final class g implements x {
                     while (i < arrayList.size()) {
                         cVar.b();
                         com.google.ads.interactivemedia.v3.a.b.j.a((com.google.ads.interactivemedia.v3.a.l) arrayList.get(i), cVar);
-                        this.c.write(cVar, arrayList2.get(i));
+                        this.c.write(cVar, (V) arrayList2.get(i));
                         cVar.c();
                         i++;
                     }
@@ -133,7 +133,7 @@ public final class g implements x {
                 cVar.d();
                 while (i < arrayList.size()) {
                     cVar.a(a((com.google.ads.interactivemedia.v3.a.l) arrayList.get(i)));
-                    this.c.write(cVar, arrayList2.get(i));
+                    this.c.write(cVar, (V) arrayList2.get(i));
                     i++;
                 }
                 cVar.e();

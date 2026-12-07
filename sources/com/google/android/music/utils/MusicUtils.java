@@ -741,7 +741,9 @@ public class MusicUtils {
     public static String getNautilusArtistArtUrl(Context context, String nautilusArtistId) {
         ColumnIndexableCursor query;
         if (!TextUtils.isEmpty(nautilusArtistId) && (query = query(context, ArtistContract.getArtistArtUrlUri(nautilusArtistId), new String[]{"artworkUrl"}, null, null, null)) != null) {
+            String r1 = null;
             try {
+                
                 r1 = query.moveToFirst() ? query.getString(0) : null;
             } finally {
                 IOUtils.safeClose(query);

@@ -26,11 +26,6 @@ public class BaseFragment extends Fragment implements MusicFragment, ImmersiveMo
     NetworkPolicyMonitor mNetworkPolicyMonitor;
     private MusicPlayHeaderListLayout.BaseConfigurator mPhllConfigurator;
 
-    @Override // com.google.android.music.ui.common.ImmersiveModeUtils.ImmersiveGradientFragment
-    public /* bridge */ /* synthetic */ Activity getActivity() {
-        return super.getActivity();
-    }
-
     @Override // com.google.android.music.ui.MusicFragment
     public final Fragment getFragment() {
         return this;

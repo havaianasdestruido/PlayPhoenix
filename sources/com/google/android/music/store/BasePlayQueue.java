@@ -678,6 +678,7 @@ public abstract class BasePlayQueue implements PlayQueue {
                     return null;
                 }
             }
+            boolean r2 = false;
             ContainerDescriptor containerSummary = getContainerSummary(beginWriteTxn, itemIdAndOrders.mId);
             r2 = containerSummary != null;
             return containerSummary;

@@ -55,9 +55,9 @@ public class zzp {
                     return;
                 }
                 try {
-                    if (zzjz.this != null) {
-                        if (!zzjz.this.getOverrideClickHandling()) {
-                            zzjz.this.zzl(com.google.android.gms.dynamic.zzd.zzJ(view));
+                    if (zzjzVar != null) {
+                        if (!zzjzVar.getOverrideClickHandling()) {
+                            zzjzVar.zzl(com.google.android.gms.dynamic.zzd.zzJ(view));
                             zzaVar2 = zzaVar;
                             zzaVar2.onClick();
                             return;

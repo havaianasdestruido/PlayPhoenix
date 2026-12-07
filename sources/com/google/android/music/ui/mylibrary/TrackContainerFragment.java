@@ -83,11 +83,6 @@ public abstract class TrackContainerFragment extends BaseTrackListFragment imple
 
     protected abstract PlayableObjectListAdapter instantiateAdapter(Cursor cursor);
 
-    @Override // com.google.android.music.ui.common.ImmersiveModeUtils.ImmersiveGradientFragment
-    public /* bridge */ /* synthetic */ Activity getActivity() {
-        return super.getActivity();
-    }
-
     public static TrackContainerFragment newInstance(SongList songlist, Document doc, long highlightTrackSongId, String highlightTrackMetajamId, boolean autoPlay) {
         TrackContainerFragment trackList;
         Preconditions.checkNotNull(songlist);
@@ -474,10 +469,6 @@ public abstract class TrackContainerFragment extends BaseTrackListFragment imple
 
     /* loaded from: classes2.dex */
     public static class TrackList extends TrackContainerFragment {
-        @Override // com.google.android.music.ui.mylibrary.TrackContainerFragment, com.google.android.music.ui.common.ImmersiveModeUtils.ImmersiveGradientFragment
-        public /* bridge */ /* synthetic */ Activity getActivity() {
-            return super.getActivity();
-        }
 
         @Override // com.google.android.music.ui.mylibrary.TrackContainerFragment
         protected PlayableObjectListAdapter instantiateAdapter(Cursor cursor) {

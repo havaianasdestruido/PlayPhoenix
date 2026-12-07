@@ -67,7 +67,7 @@ public final class g {
         };
 
         <T> f<T> a() {
-            return this;
+            return (f<T>) this;
         }
     }
 

@@ -254,7 +254,7 @@ public final class e extends com.google.ads.interactivemedia.v3.a.d.a {
         return getClass().getSimpleName();
     }
 
-    public void o() throws IOException {
+    public void promoteNameToValue() throws IOException {
         a(com.google.ads.interactivemedia.v3.a.d.b.NAME);
         Map.Entry entry = (Map.Entry) ((Iterator) r()).next();
         this.c.add(entry.getValue());

@@ -22,7 +22,6 @@ public class zzu {
         BufferedReader bufferedReader;
         StrictMode.ThreadPolicy allowThreadDiskReads;
         BufferedReader bufferedReader2 = null;
-        r0 = null;
         String str = null;
         if (i <= 0) {
             return null;

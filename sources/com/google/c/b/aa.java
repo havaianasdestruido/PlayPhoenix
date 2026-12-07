@@ -7,7 +7,7 @@ import java.util.Map;
 /* compiled from: IMASDK */
 /* loaded from: classes2.dex */
 public class aa<K, V> extends j<K, V> {
-    static final aa<Object, Object> b = new aa<>(null, null, n.f234a, 0, 0);
+    static final aa<Object, Object> b = new aa<Object, Object>(null, null, n.f234a, 0, 0);
     private final transient o<K, V>[] c;
     private final transient o<K, V>[] d;
     private final transient Map.Entry<K, V>[] e;
@@ -96,9 +96,9 @@ public class aa<K, V> extends j<K, V> {
         @Override // com.google.c.b.n, java.util.Map
         public K get(Object obj) {
             if (obj != null && aa.this.d != null) {
-                for (o oVar = aa.this.d[h.a(obj.hashCode()) & aa.this.f]; oVar != null; oVar = oVar.b()) {
+                for (o oVar = aa.this.d[com.google.c.b.h.a(obj.hashCode()) & aa.this.f]; oVar != null; oVar = oVar.b()) {
                     if (obj.equals(oVar.getValue())) {
-                        return oVar.getKey();
+                        return (K) oVar.getKey();
                     }
                 }
                 return null;
@@ -121,7 +121,7 @@ public class aa<K, V> extends j<K, V> {
 
             @Override // com.google.c.b.p
             n<V, K> a() {
-                return a.this;
+                return aa.a.this;
             }
 
             @Override // com.google.c.b.p, com.google.c.b.s
@@ -137,7 +137,7 @@ public class aa<K, V> extends j<K, V> {
             @Override // com.google.c.b.s, com.google.c.b.k, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
             /* renamed from: c */
             public aj<Map.Entry<V, K>> iterator() {
-                return (aj<Map.Entry<K, V>>) d().iterator();
+                return (aj<Map.Entry<V, K>>) (Object) d().iterator();
             }
 
             @Override // com.google.c.b.k
@@ -147,7 +147,7 @@ public class aa<K, V> extends j<K, V> {
                     /* renamed from: b */
                     public Map.Entry<V, K> get(int i) {
                         Map.Entry entry = aa.this.e[i];
-                        return v.a(entry.getValue(), entry.getKey());
+                        return v.a((V) entry.getValue(), (K) entry.getKey());
                     }
 
                     @Override // com.google.c.b.i

@@ -82,7 +82,6 @@ public class PodcastEpisodeDatabaseRepository {
     public com.google.android.music.cloudclient.PodcastEpisode getByMusicId(Long musicId) {
         String[] strArr = {musicId.toString()};
         ColumnIndexableCursor columnIndexableCursor = null;
-        r12 = null;
         com.google.android.music.cloudclient.PodcastEpisode episodeFromCursor = null;
         try {
             ColumnIndexableCursor query = this.mDatabaseWrapperProvider.getDatabaseWrapper().query(false, "PODCAST_EPISODE", com.google.android.music.cloudclient.PodcastEpisode.getColumns(), "MusicId = ?", strArr, (String) null, (String) null, (String) null, (String) null);

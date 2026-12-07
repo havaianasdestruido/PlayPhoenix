@@ -50,7 +50,7 @@ final class ActivityRecreator {
                 mainHandler.post(new Runnable() { // from class: android.support.v4.app.ActivityRecreator.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        LifecycleCheckCallbacks.this.currentlyRecreatingToken = obj2;
+                        lifecycleCheckCallbacks.currentlyRecreatingToken = obj2;
                     }
                 });
                 if (needsRelaunchCall()) {

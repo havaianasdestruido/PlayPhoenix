@@ -64,7 +64,7 @@ public class a implements Closeable {
                         throw new IllegalStateException(sb.toString());
                     }
                 }
-                ((com.google.ads.interactivemedia.v3.a.b.a.e) aVar).o();
+                ((com.google.ads.interactivemedia.v3.a.b.a.e) aVar).promoteNameToValue();
             }
         };
     }

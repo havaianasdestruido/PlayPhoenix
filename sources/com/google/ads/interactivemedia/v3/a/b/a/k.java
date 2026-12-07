@@ -19,7 +19,7 @@ public final class k extends w<Time> {
         @Override // com.google.ads.interactivemedia.v3.a.x
         public <T> w<T> a(com.google.ads.interactivemedia.v3.a.f fVar, com.google.ads.interactivemedia.v3.a.c.a<T> aVar) {
             if (aVar.a() == Time.class) {
-                return new k();
+                return (w<T>) new k();
             }
             return null;
         }

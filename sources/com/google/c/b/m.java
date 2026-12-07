@@ -121,20 +121,7 @@ public abstract class m<E> extends k<E> implements List<E>, RandomAccess {
         final transient int f233a;
         final transient int b;
 
-        @Override // com.google.c.b.m, com.google.c.b.k, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-        public /* synthetic */ Iterator iterator() {
-            return super.iterator();
-        }
 
-        @Override // com.google.c.b.m, java.util.List
-        public /* synthetic */ ListIterator listIterator() {
-            return super.listIterator();
-        }
-
-        @Override // com.google.c.b.m, java.util.List
-        public /* synthetic */ ListIterator listIterator(int i) {
-            return super.listIterator(i);
-        }
 
         a(int i, int i2) {
             this.f233a = i;
@@ -162,7 +149,7 @@ public abstract class m<E> extends k<E> implements List<E>, RandomAccess {
         }
 
         @Override // com.google.c.b.k
-        boolean b() {
+        public boolean b() {
             return true;
         }
     }

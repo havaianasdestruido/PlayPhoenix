@@ -242,7 +242,7 @@ public final class Cast {
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzw */
-        public ApplicationConnectionResult zzb(final Status status) {
+        public ApplicationConnectionResult createFailedResult(final Status status) {
             return new ApplicationConnectionResult() { // from class: com.google.android.gms.cast.Cast.zza.1
                 @Override // com.google.android.gms.cast.Cast.ApplicationConnectionResult
                 public ApplicationMetadata getApplicationMetadata() {

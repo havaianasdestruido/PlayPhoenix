@@ -628,7 +628,7 @@ public abstract class BaseActivity extends LifecycleLoggedAppCompatActivity impl
     }
 
     @Override // com.google.android.music.lifecycle.LifecycleLoggedAppCompatActivity, android.app.Activity
-    protected void onRestart() {
+    public void onRestart() {
         super.onRestart();
         DebugUtils.maybeLogMethodName(DebugUtils.MusicTag.CALLS, this);
     }

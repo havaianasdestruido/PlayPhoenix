@@ -43,7 +43,7 @@ public final class b {
         if (type instanceof Class) {
             Class cls = (Class) type;
             if (cls.isArray()) {
-                cls = new a(d(cls.getComponentType()));
+                return new a(d(cls.getComponentType()));
             }
             return cls;
         } else if (type instanceof ParameterizedType) {
@@ -441,7 +441,7 @@ public final class b {
         @Override // java.lang.reflect.WildcardType
         public Type[] getLowerBounds() {
             Type type = this.b;
-            return type != null ? new Type[]{type} : b.f56a;
+            return type != null ? new Type[]{type} : com.google.ads.interactivemedia.v3.a.b.b.f56a;
         }
 
         public boolean equals(Object obj) {

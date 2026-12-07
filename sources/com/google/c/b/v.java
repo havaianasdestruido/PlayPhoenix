@@ -27,14 +27,13 @@ public final class v {
             }
         };
 
-        /* synthetic */ a(AnonymousClass1 anonymousClass1) {
-            this();
+        private a() {
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <V> com.google.c.a.b<Map.Entry<?, V>, V> a() {
-        return a.VALUE;
+        return (com.google.c.a.b<Map.Entry<?, V>, V>) (Object) a.VALUE;
     }
 
     /* JADX INFO: Add missing generic type declarations: [V, K] */
@@ -50,7 +49,7 @@ public final class v {
         @Override // com.google.c.b.ai
         /* renamed from: a */
         public Map.Entry<K, V> b(K k) {
-            return v.a(k, this.f247a.a(k));
+            return v.a(k, (V) this.f247a.a(k));
         }
     }
 

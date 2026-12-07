@@ -22,7 +22,7 @@ public final class g {
     /* renamed from: a  reason: collision with root package name */
     private com.google.ads.interactivemedia.v3.a.b.d f102a = com.google.ads.interactivemedia.v3.a.b.d.f73a;
     private u b = u.DEFAULT;
-    private e c = d.IDENTITY;
+    private e c = com.google.ads.interactivemedia.v3.a.d.IDENTITY;
     private final Map<Type, h<?>> d = new HashMap();
     private final List<x> e = new ArrayList();
     private final List<x> f = new ArrayList();

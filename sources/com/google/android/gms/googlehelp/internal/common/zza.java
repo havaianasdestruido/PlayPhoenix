@@ -52,7 +52,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */
-        public Status zzb(Status status) {
+        public Status createFailedResult(Status status) {
             return status;
         }
     }
@@ -102,7 +102,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                 List<Pair<String, String>> list2 = list;
                 GoogleApiClient googleApiClient2 = (GoogleApiClient) weakReference.get();
                 if (googleApiClient2 != null) {
-                    zza.this.zza(googleApiClient2, googleHelp, baseHelpProductSpecificData, baseFeedbackProductSpecificData, file, j);
+                    com.google.android.gms.googlehelp.internal.common.zza.this.zza(googleApiClient2, googleHelp, baseHelpProductSpecificData, baseFeedbackProductSpecificData, file, j);
                 } else {
                     Pair<String, String> create = Pair.create("gms:googlehelp:async_help_psd_failure", "null_api_client");
                     Pair<String, String> create2 = Pair.create("gms:feedback:async_feedback_psd_failure", "null_api_client");

@@ -195,7 +195,7 @@ public abstract class a implements com.google.c.a.f<Character> {
     /* compiled from: IMASDK */
     /* loaded from: classes2.dex */
     public static final class C_c extends a {
-        static final a o = new c();
+        static final a o = new C_c();
 
         private C_c() {
         }

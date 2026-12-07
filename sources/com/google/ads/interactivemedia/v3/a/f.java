@@ -32,7 +32,7 @@ public final class f {
     private final boolean j;
 
     public f() {
-        this(com.google.ads.interactivemedia.v3.a.b.d.f73a, d.IDENTITY, Collections.emptyMap(), false, false, false, true, false, false, u.DEFAULT, Collections.emptyList());
+        this(com.google.ads.interactivemedia.v3.a.b.d.f73a, com.google.ads.interactivemedia.v3.a.d.IDENTITY, Collections.emptyMap(), false, false, false, true, false, false, u.DEFAULT, Collections.emptyList());
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -197,7 +197,7 @@ public final class f {
         }
         a<?> aVar2 = map.get(aVar);
         if (aVar2 != null) {
-            return aVar2;
+            return (w<T>) aVar2;
         }
         try {
             a<?> aVar3 = new a<>();

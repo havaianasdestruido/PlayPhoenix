@@ -43,7 +43,7 @@ public class c {
     }
 
     public a c(String str) {
-        return new a(str);
+        return new a(this, str);
     }
 
     /* compiled from: IMASDK */
@@ -87,7 +87,7 @@ public class c {
 
         public StringBuilder a(StringBuilder sb, Iterator<? extends Map.Entry<?, ?>> it) {
             try {
-                a((a) sb, it);
+                a(sb, it);
                 return sb;
             } catch (IOException e) {
                 throw new AssertionError(e);

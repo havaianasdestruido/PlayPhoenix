@@ -61,7 +61,7 @@ public final class a<E> extends w<Object> {
         cVar.b();
         int length = Array.getLength(obj);
         for (int i = 0; i < length; i++) {
-            this.c.write(cVar, Array.get(obj, i));
+            this.c.write(cVar, (E) Array.get(obj, i));
         }
         cVar.c();
     }

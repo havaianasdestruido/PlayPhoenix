@@ -6,7 +6,7 @@ public abstract class j<K, V> extends n<K, V> implements c<K, V> {
     public abstract j<V, K> b();
 
     public static <K, V> j<K, V> a() {
-        return aa.b;
+        return (j<K, V>) (Object) aa.b;
     }
 
     public static <K, V> j<K, V> a(K k, V v) {

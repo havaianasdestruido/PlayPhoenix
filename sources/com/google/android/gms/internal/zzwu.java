@@ -13,6 +13,6 @@ public abstract class zzwu<R extends Result> extends zzyr.zza<R, zzwx> {
     }
 
     public void zzfq(int i) {
-        zzb((zzwu<R>) zzb(new Status(i)));
+        zzb(createFailedResult(new Status(i)));
     }
 }

@@ -1349,7 +1349,7 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
     public String getArtistNameForRadio() {
         ColumnIndexableCursor columnIndexableCursor;
         ColumnIndexableCursor columnIndexableCursor2 = null;
-        r0 = null;
+        String r0 = null;
         r0 = null;
         String string = null;
         try {

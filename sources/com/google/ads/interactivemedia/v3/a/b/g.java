@@ -32,14 +32,14 @@ public final class g<K, V> extends AbstractMap<K, V> implements Serializable {
     private b i;
 
     public g() {
-        this(g);
+        this((Comparator<? super K>) g);
     }
 
     public g(Comparator<? super K> comparator) {
         this.c = 0;
         this.d = 0;
         this.e = new d<>();
-        this.f77a = comparator == null ? g : comparator;
+        this.f77a = comparator == null ? (Comparator<? super K>) g : comparator;
     }
 
     @Override // java.util.AbstractMap, java.util.Map
@@ -66,7 +66,7 @@ public final class g<K, V> extends AbstractMap<K, V> implements Serializable {
         if (k == null) {
             throw new NullPointerException("key == null");
         }
-        d<K, V> a2 = a((g<K, V>) k, true);
+        d<K, V> a2 = a(k, true);
         V v2 = a2.g;
         a2.g = v;
         return v2;
@@ -142,9 +142,9 @@ public final class g<K, V> extends AbstractMap<K, V> implements Serializable {
 
     /* JADX WARN: Multi-variable type inference failed */
     d<K, V> a(Object obj) {
-        if (obj != 0) {
+        if (obj != null) {
             try {
-                return a((g<K, V>) obj, false);
+                return a((K) obj, false);
             } catch (ClassCastException e) {
                 return null;
             }

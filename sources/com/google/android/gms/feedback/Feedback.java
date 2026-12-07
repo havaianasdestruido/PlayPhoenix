@@ -31,7 +31,7 @@ public final class Feedback {
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */
-        public Status zzb(Status status) {
+        public Status createFailedResult(Status status) {
             return status;
         }
     }

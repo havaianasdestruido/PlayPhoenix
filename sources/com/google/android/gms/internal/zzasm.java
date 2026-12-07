@@ -93,7 +93,7 @@ public class zzasm implements Reporting {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzcy */
-            public Reporting.ReportingStateResult zzb(Status status) {
+            public Reporting.ReportingStateResult createFailedResult(Status status) {
                 return new zza(status, null);
             }
         });

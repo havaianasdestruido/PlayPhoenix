@@ -54,6 +54,6 @@ public class ab<E> extends m<E> {
     @Override // com.google.c.b.m, java.util.List
     /* renamed from: a */
     public ak<E> listIterator(int i) {
-        return t.a(this.d, this.b, this.c, i);
+        return (ak<E>) (Object) t.a(this.d, this.b, this.c, i);
     }
 }

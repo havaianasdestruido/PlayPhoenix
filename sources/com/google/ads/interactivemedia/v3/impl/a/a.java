@@ -48,7 +48,7 @@ public class a extends LinearLayout {
         textView.setGravity(16);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setSingleLine();
-        int a2 = c.a(dVar.l, getResources().getDisplayMetrics().density);
+        int a2 = com.google.ads.interactivemedia.v3.impl.a.c.a(dVar.l, getResources().getDisplayMetrics().density);
         textView.setPadding(a2, a2, a2, a2);
         addView(textView, new LinearLayout.LayoutParams(-2, -2, 1.0f));
         if (dVar.m) {

@@ -118,7 +118,7 @@ public class MediaRouteChooserDialog extends AppCompatDialog {
     }
 
     @Override // android.support.v7.app.AppCompatDialog, android.app.Dialog
-    protected void onCreate(Bundle bundle) {
+    public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.mr_chooser_dialog);
         this.mRoutes = new ArrayList<>();

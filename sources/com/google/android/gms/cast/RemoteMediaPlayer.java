@@ -108,7 +108,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
                 @Override // com.google.android.gms.internal.zzxj
                 public void zzH(long j) {
                     RemoteMediaPlayer.zzb zzbVar = RemoteMediaPlayer.zzb.this;
-                    zzbVar.zzb(((MediaChannelResult) zzbVar.zzb(new Status(2103))));
+                    zzbVar.zzb(((MediaChannelResult) zzbVar.createFailedResult(new Status(2103))));
                 }
 
                 @Override // com.google.android.gms.internal.zzxj
@@ -126,7 +126,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzy */
-        public MediaChannelResult zzb(final Status status) {
+        public MediaChannelResult createFailedResult(final Status status) {
             return new MediaChannelResult() { // from class: com.google.android.gms.cast.RemoteMediaPlayer.zzb.2
                 @Override // com.google.android.gms.common.api.Result
                 public Status getStatus() {
@@ -249,7 +249,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
                         RemoteMediaPlayer.this.zzazd.zza(this.zzazL, mediaInfo, z, j, jArr, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (IOException e) {
-                        zzb(((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) createFailedResult(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -279,7 +279,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
                         RemoteMediaPlayer.this.zzazd.zza(this.zzazL, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (zzxh.zzb | IOException e) {
-                        zzb(((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) createFailedResult(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -304,7 +304,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
                         RemoteMediaPlayer.this.zzazd.zzc(this.zzazL, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (zzxh.zzb | IOException e) {
-                        zzb(((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) createFailedResult(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -325,7 +325,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
                         RemoteMediaPlayer.this.zzazd.zzb(this.zzazL);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (IOException e) {
-                        zzb(((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) createFailedResult(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -350,7 +350,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
                         RemoteMediaPlayer.this.zzazd.zza(this.zzazL, j, i, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (zzxh.zzb | IOException e) {
-                        zzb(((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) createFailedResult(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -385,7 +385,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
                         RemoteMediaPlayer.this.zzazd.zza(this.zzazL, d, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (zzxh.zzb | IOException | IllegalArgumentException e) {
-                        zzb(((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) createFailedResult(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);

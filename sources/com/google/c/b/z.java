@@ -26,7 +26,7 @@ class z<E> extends i<E> {
     @Override // com.google.c.b.m, java.util.List
     /* renamed from: a */
     public ak<E> listIterator(int i) {
-        return (ak<? extends E>) this.b.listIterator(i);
+        return (ak<E>) (Object) this.b.listIterator(i);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

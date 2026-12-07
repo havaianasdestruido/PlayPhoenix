@@ -320,7 +320,7 @@ public class g implements AdsLoader {
             if (packageInfo == null) {
                 return null;
             }
-            return b.create(packageInfo.versionCode, activityInfo.packageName);
+            return com.google.ads.interactivemedia.v3.impl.g.b.create(packageInfo.versionCode, activityInfo.packageName);
         } catch (PackageManager.NameNotFoundException e) {
             return null;
         }

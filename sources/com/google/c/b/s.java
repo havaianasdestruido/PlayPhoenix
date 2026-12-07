@@ -10,7 +10,7 @@ public abstract class s<E> extends k<E> implements Set<E> {
     public abstract aj<E> iterator();
 
     public static <E> s<E> g() {
-        return ad.f223a;
+        return (s<E>) (Object) ad.f223a;
     }
 
     public static <E> s<E> a(E e) {
@@ -54,14 +54,14 @@ public abstract class s<E> extends k<E> implements Set<E> {
             return new i<E>() { // from class: com.google.c.b.s.a.1
                 @Override // java.util.List
                 public E get(int i) {
-                    return (E) a.this.a(i);
+                    return (E) s.a.this.a(i);
                 }
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 @Override // com.google.c.b.i
                 /* renamed from: h */
-                public a<E> a() {
-                    return a.this;
+                public s.a<E> a() {
+                    return s.a.this;
                 }
             };
         }

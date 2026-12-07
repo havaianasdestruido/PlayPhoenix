@@ -241,7 +241,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawable implement
     }
 
     @Override // android.support.v7.graphics.drawable.StateListDrawable, android.support.v7.graphics.drawable.DrawableContainer, android.graphics.drawable.Drawable
-    protected boolean onStateChange(int[] iArr) {
+    public boolean onStateChange(int[] iArr) {
         int indexOfKeyframe = this.mState.indexOfKeyframe(iArr);
         boolean z = indexOfKeyframe != getCurrentIndex() && (selectTransition(indexOfKeyframe) || selectDrawable(indexOfKeyframe));
         Drawable current = getCurrent();
@@ -615,7 +615,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawable implement
     }
 
     @Override // android.support.v7.graphics.drawable.StateListDrawable, android.support.v7.graphics.drawable.DrawableContainer
-    void setConstantState(DrawableContainer.DrawableContainerState drawableContainerState) {
+    public void setConstantState(DrawableContainer.DrawableContainerState drawableContainerState) {
         super.setConstantState(drawableContainerState);
         if (drawableContainerState instanceof AnimatedStateListState) {
             this.mState = (AnimatedStateListState) drawableContainerState;

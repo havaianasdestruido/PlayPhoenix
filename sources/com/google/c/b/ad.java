@@ -48,7 +48,7 @@ public final class ad<E> extends s<E> {
     @Override // com.google.c.b.s, com.google.c.b.k, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     /* renamed from: c */
     public aj<E> iterator() {
-        return t.a(this.c);
+        return (aj<E>) (Object) t.a(this.c);
     }
 
     @Override // com.google.c.b.k

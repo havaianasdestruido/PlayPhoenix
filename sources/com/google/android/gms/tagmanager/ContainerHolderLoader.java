@@ -107,7 +107,7 @@ public class ContainerHolderLoader extends zzyt<ContainerHolder> {
                         zzb = ContainerHolderLoader.this.zzctw;
                     } else {
                         containerHolderLoader = ContainerHolderLoader.this;
-                        zzb = ContainerHolderLoader.this.zzb(Status.zzaLf);
+                        zzb = ContainerHolderLoader.this.createFailedResult(Status.zzaLf);
                     }
                     containerHolderLoader.zzb((ContainerHolderLoader) zzb);
                 }
@@ -277,7 +277,7 @@ public class ContainerHolderLoader extends zzyt<ContainerHolder> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.android.gms.internal.zzyt
     /* renamed from: createFailedResult */
-    public ContainerHolder zzb(Status status) {
+    public ContainerHolder createFailedResult(Status status) {
         if (this.zzctw != null) {
             return this.zzctw;
         }

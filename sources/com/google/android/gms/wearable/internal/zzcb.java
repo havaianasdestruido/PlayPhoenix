@@ -66,7 +66,7 @@ public final class zzcb implements NodeApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfH */
-            public NodeApi.GetConnectedNodesResult zzb(Status status) {
+            public NodeApi.GetConnectedNodesResult createFailedResult(Status status) {
                 return new zza(status, new ArrayList());
             }
         });
@@ -84,7 +84,7 @@ public final class zzcb implements NodeApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfG */
-            public NodeApi.GetLocalNodeResult zzb(Status status) {
+            public NodeApi.GetLocalNodeResult createFailedResult(Status status) {
                 return new zzb(status, null);
             }
         });

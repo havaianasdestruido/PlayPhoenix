@@ -127,7 +127,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzd */
-            public Status zzb(Status status) {
+            public Status createFailedResult(Status status) {
                 return status;
             }
         });
@@ -145,7 +145,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzd */
-            public Status zzb(Status status) {
+            public Status createFailedResult(Status status) {
                 return status;
             }
         });
@@ -173,7 +173,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzft */
-            public Channel.GetInputStreamResult zzb(Status status) {
+            public Channel.GetInputStreamResult createFailedResult(Status status) {
                 return new zza(status, null);
             }
         });
@@ -195,7 +195,7 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
 
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfu */
-            public Channel.GetOutputStreamResult zzb(Status status) {
+            public Channel.GetOutputStreamResult createFailedResult(Status status) {
                 return new zzb(status, null);
             }
         });

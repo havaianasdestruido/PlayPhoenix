@@ -184,7 +184,7 @@ public class TopChartsFragment extends ToolbarFilterRecyclerFragment<GenreEntry>
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected void configureFakeAdapterSegment(int id) {
+    public void configureFakeAdapterSegment(int id) {
         if (id == 0) {
             getLoaderManager().restartLoader(0, null, this.mTracksCallbacks);
         } else {
@@ -193,7 +193,7 @@ public class TopChartsFragment extends ToolbarFilterRecyclerFragment<GenreEntry>
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected String getSelectedFilterTitle() {
+    public String getSelectedFilterTitle() {
         GenreEntry genreEntry = (GenreEntry) getCurrentFilter();
         if (genreEntry == null) {
             return null;
@@ -202,7 +202,7 @@ public class TopChartsFragment extends ToolbarFilterRecyclerFragment<GenreEntry>
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int[] getSegmentIds() {
+    public int[] getSegmentIds() {
         return this.mSegmentIds;
     }
 

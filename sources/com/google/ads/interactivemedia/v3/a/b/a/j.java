@@ -18,7 +18,7 @@ public final class j extends w<Date> {
         @Override // com.google.ads.interactivemedia.v3.a.x
         public <T> w<T> a(com.google.ads.interactivemedia.v3.a.f fVar, com.google.ads.interactivemedia.v3.a.c.a<T> aVar) {
             if (aVar.a() == Date.class) {
-                return new j();
+                return (w<T>) new j();
             }
             return null;
         }

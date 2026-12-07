@@ -80,7 +80,7 @@ public class zzbrm implements UdcApi {
 
             @Override // com.google.android.gms.internal.zzbrm.zza, com.google.android.gms.internal.zzbrk
             public void zze(Status status, List<SettingState> list) {
-                zzb.this.zzb((zzb) new zzbrp(status, list));
+                zzbrm.zzb.this.zzb(new zzbrp(status, list));
             }
         }
 
@@ -92,7 +92,7 @@ public class zzbrm implements UdcApi {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzfc */
-        public UdcApi.UdcConsentStatusResult zzb(final Status status) {
+        public UdcApi.UdcConsentStatusResult createFailedResult(final Status status) {
             return new UdcApi.UdcConsentStatusResult() { // from class: com.google.android.gms.internal.zzbrm.zzb.1
                 @Override // com.google.android.gms.common.api.Result
                 public Status getStatus() {
@@ -154,7 +154,7 @@ public class zzbrm implements UdcApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfb */
-            public UdcApi.UdcCacheResult zzb(Status status) {
+            public UdcApi.UdcCacheResult createFailedResult(Status status) {
                 return new zzbrn(status, null);
             }
         });

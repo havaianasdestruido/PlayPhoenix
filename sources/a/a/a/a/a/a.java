@@ -50,7 +50,7 @@ public class a {
             } else if (comparator == null) {
                 this.f3a = ((Comparable) obj).compareTo(obj2);
             } else {
-                this.f3a = comparator.compare(obj, obj2);
+                this.f3a = ((Comparator) comparator).compare(obj, obj2);
             }
             return this;
         }
