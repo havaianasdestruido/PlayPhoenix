@@ -28,6 +28,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
     protected final GeneratedMessageLite<?, ?> defaultInstance;
 
     public boolean equals(Object other) {
+        this.defaultInstance = null;
         if (this == other) {
             return true;
         }

@@ -1873,7 +1873,7 @@ public class NotificationCompat {
             Bundle bundle = new Bundle();
             if (!this.mActions.isEmpty()) {
                 if (Build.VERSION.SDK_INT >= 16) {
-                    ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.mActions.size());
+                    ArrayList<Parcelable> arrayList = new ArrayList<>(this.mActions.size());
                     Iterator<Action> it = this.mActions.iterator();
                     while (it.hasNext()) {
                         Action next = it.next();

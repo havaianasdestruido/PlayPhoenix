@@ -16,7 +16,11 @@ public class AppCompatDialog extends Dialog implements AppCompatCallback {
     private AppCompatDelegate mDelegate;
     private final KeyEventDispatcher.Component mKeyDispatcher;
 
-    public AppCompatDialog(Context context, int i) {
+        /* Phase01: implicit-super support for decompiled subclasses */
+    public AppCompatDialog() {
+    }
+
+public AppCompatDialog(Context context, int i) {
         super(context, getThemeResId(context, i));
         this.mKeyDispatcher = new KeyEventDispatcher.Component() { // from class: android.support.v7.app.AppCompatDialog.1
             @Override // android.support.v4.view.KeyEventDispatcher.Component

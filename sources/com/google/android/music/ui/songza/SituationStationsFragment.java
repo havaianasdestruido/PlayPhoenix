@@ -238,7 +238,7 @@ public class SituationStationsFragment extends BaseFragment implements LoaderMan
             ContainerStartContext build;
             PlayCardViewHolder playCardViewHolder = (PlayCardViewHolder) view.getTag();
             Document document = SituationStationsFragment.this.mParentSituationDoc == null ? SituationStationsFragment.this.mSituationDoc : SituationStationsFragment.this.mParentSituationDoc;
-            FragmentActivity activity = this.mFragment.getActivity();
+            FragmentActivity activity = (FragmentActivity) this.mFragment.getActivity();
             Document document2 = playCardViewHolder.document;
             if (document == null) {
                 build = null;

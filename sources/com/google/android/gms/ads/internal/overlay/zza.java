@@ -32,7 +32,7 @@ public class zza {
         }
     }
 
-    public boolean zza(Context context, zzc zzcVar, zzq zzqVar) {
+    public boolean zza(Context context, com.google.android.gms.ads.internal.overlay.zzc zzcVar, zzq zzqVar) {
         String str;
         int i = 0;
         if (zzcVar == null) {

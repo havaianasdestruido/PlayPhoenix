@@ -1146,7 +1146,7 @@ public class EditStyledText extends EditText {
     /* loaded from: classes.dex */
     public static class SoftKeyReceiver extends ResultReceiver {
         public SoftKeyReceiver(android.os.Handler handler) {
-            super();
+            super(handler);
         }
         int mNewEnd;
         int mNewStart;

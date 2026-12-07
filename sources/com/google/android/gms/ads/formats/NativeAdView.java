@@ -14,6 +14,8 @@ public abstract class NativeAdView extends FrameLayout {
     private final FrameLayout zzsj;
         public NativeAdView(android.content.Context context) {
             super(context);
+        this.zzsj = null;
+        this.zzsk = null;
         }
     private final zzhc zzsk;
 

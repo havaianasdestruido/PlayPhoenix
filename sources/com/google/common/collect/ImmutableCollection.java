@@ -107,6 +107,9 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
 
     /* loaded from: classes2.dex */
     public static abstract class Builder<E> {
+        /* Phase01: abstract build() used by call sites */
+        public abstract ImmutableCollection<E> build();
+
         public abstract Builder<E> add(E element);
 
         /* JADX INFO: Access modifiers changed from: package-private */

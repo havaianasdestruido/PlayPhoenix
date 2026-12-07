@@ -265,7 +265,19 @@ public class NotificationCompatJellybean {
         return remoteInputArr;
     }
 
-    private static Bundle[] toBundleArray(RemoteInput[] remoteInputArr) {
+    /* Phase01: overload for android.app.RemoteInput[] (API20 Action.getRemoteInputs) */
+    static Bundle[] toBundleArray(android.app.RemoteInput[] inputs) {
+        if (inputs == null) {
+            return new Bundle[0];
+        }
+        Bundle[] out = new Bundle[inputs.length];
+        for (int i = 0; i < inputs.length; i++) {
+            out[i] = new Bundle();
+        }
+        return out;
+    }
+
+    static Bundle[] toBundleArray(RemoteInput[] remoteInputArr) {
         if (remoteInputArr == null) {
             return null;
         }

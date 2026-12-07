@@ -59,10 +59,6 @@ public class RunNotifier {
             throw new StoppedByUserException();
         }
         new SafeNotifier(this) { // from class: org.junit.runner.notification.RunNotifier.3
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            {
-                super(this);
-            }
 
             @Override // org.junit.runner.notification.RunNotifier.SafeNotifier
             protected void notifyListener(RunListener each) throws Exception {
@@ -91,10 +87,6 @@ public class RunNotifier {
 
     public void fireTestAssumptionFailed(final Failure failure) {
         new SafeNotifier(this) { // from class: org.junit.runner.notification.RunNotifier.5
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            {
-                super(this);
-            }
 
             @Override // org.junit.runner.notification.RunNotifier.SafeNotifier
             protected void notifyListener(RunListener each) throws Exception {
@@ -105,10 +97,6 @@ public class RunNotifier {
 
     public void fireTestIgnored(final Description description) {
         new SafeNotifier(this) { // from class: org.junit.runner.notification.RunNotifier.6
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            {
-                super(this);
-            }
 
             @Override // org.junit.runner.notification.RunNotifier.SafeNotifier
             protected void notifyListener(RunListener each) throws Exception {
@@ -119,10 +107,6 @@ public class RunNotifier {
 
     public void fireTestFinished(final Description description) {
         new SafeNotifier(this) { // from class: org.junit.runner.notification.RunNotifier.7
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            {
-                super(this);
-            }
 
             @Override // org.junit.runner.notification.RunNotifier.SafeNotifier
             protected void notifyListener(RunListener each) throws Exception {

@@ -15,6 +15,7 @@ public final class SearchAdView extends ViewGroup {
     private final zzfi zzrQ;
         public SearchAdView(android.content.Context context) {
             super(context);
+        this.zzrQ = null;
         }
 
     public AdListener getAdListener() {

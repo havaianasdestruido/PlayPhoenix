@@ -19,6 +19,15 @@ public class Slider extends View {
     private ColorStateList activeTrackColor;
         public Slider(android.content.Context context) {
             super(context);
+        this.activeTrackPaint = null;
+        this.haloPaint = null;
+        this.inactiveTrackPaint = null;
+        this.label = null;
+        this.labelTextBounds = null;
+        this.labelTextPaint = null;
+        this.thumbDrawable = null;
+        this.thumbPaint = null;
+        this.ticksPaint = null;
         }
     private final Paint activeTrackPaint;
     private LabelFormatter formatter;

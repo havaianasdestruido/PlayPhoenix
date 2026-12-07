@@ -142,7 +142,7 @@ public class MenuBuilder implements SupportMenu {
         if (this.mPresenters.isEmpty()) {
             return;
         }
-        SparseArray<? extends Parcelable> sparseArray = new SparseArray<>();
+        SparseArray<Parcelable> sparseArray = new SparseArray<>();
         Iterator<WeakReference<MenuPresenter>> it = this.mPresenters.iterator();
         while (it.hasNext()) {
             WeakReference<MenuPresenter> next = it.next();
@@ -190,7 +190,7 @@ public class MenuBuilder implements SupportMenu {
 
     public void saveActionViewStates(Bundle bundle) {
         int size = size();
-        SparseArray<? extends Parcelable> sparseArray = null;
+        SparseArray<Parcelable> sparseArray = null;
         for (int i = 0; i < size; i++) {
             MenuItem item = getItem(i);
             View actionView = item.getActionView();

@@ -7,6 +7,7 @@ public class zzza extends zzys {
     private zzzl zzaKC;
         public zzza(zzzt zzztVar) {
             super(zzztVar);
+        this.zzaMK = null;
         }
     private final com.google.android.gms.common.util.zza<zzyn<?>> zzaMK;
 

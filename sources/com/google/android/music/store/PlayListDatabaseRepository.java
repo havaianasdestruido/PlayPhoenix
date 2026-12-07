@@ -720,13 +720,13 @@ public class PlayListDatabaseRepository {
     public int appendItems(DatabaseWrapper db, long playlistId, Cursor musicCursor, int maxToAdd, boolean canResetPositions, Integer sourceAccount, boolean yieldIfCongested, boolean allOrNone, boolean sync, long playGroupId, int dupeAction) {
         int i;
         int i2;
-        SQLiteStatement sQLiteStatement;
+        SQLiteStatement sQLiteStatement = null;
         int i3;
         long j;
         Item item;
         int i4;
         int i5;
-        SQLiteStatement sQLiteStatement2;
+        SQLiteStatement sQLiteStatement2 = null;
         Item item2;
         int i6;
         int i7 = 0;
@@ -803,7 +803,7 @@ public class PlayListDatabaseRepository {
                         } catch (Throwable th) {
                             th = th;
                             sQLiteStatement = sQLiteStatement2;
-                            IOUtils.safeClose(sQLiteStatement);
+                            if (sQLiteStatement != null) { sQLiteStatement.close(); }
                             throw th;
                         }
                     } else {
@@ -834,7 +834,7 @@ public class PlayListDatabaseRepository {
                     i7 = 0;
                     i8 = 1;
                 } catch (Throwable th) {
-                    IOUtils.safeClose(sQLiteStatement);
+                    if (sQLiteStatement != null) { sQLiteStatement.close(); }
                     throw th;
                 }
                 int i14 = musicCursor.getInt(i8);
@@ -852,7 +852,7 @@ public class PlayListDatabaseRepository {
                 }
                 sQLiteStatement = sQLiteStatement2;
             }
-            IOUtils.safeClose(sQLiteStatement);
+            if (sQLiteStatement != null) { sQLiteStatement.close(); }
             return i3;
         } catch (Throwable th) {
             sQLiteStatement = compileItemInsertStatement;

@@ -26,6 +26,11 @@ import java.util.List;
 public class ExtendedFloatingActionButton extends MaterialButton implements CoordinatorLayout.AttachedBehavior {
         public ExtendedFloatingActionButton(android.content.Context context) {
             super(context);
+        this.behavior = null;
+        this.extendStrategy = null;
+        this.hideStrategy = null;
+        this.showStrategy = null;
+        this.shrinkStrategy = null;
         }
     private final CoordinatorLayout.Behavior<ExtendedFloatingActionButton> behavior;
     private final MotionStrategy extendStrategy;

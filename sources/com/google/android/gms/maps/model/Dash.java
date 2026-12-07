@@ -5,6 +5,7 @@ public final class Dash extends PatternItem {
     public final float length;
         public Dash(int i, Float f) {
             super(i, f);
+        this.length = 0.0f;
         }
 
     @Override // com.google.android.gms.maps.model.PatternItem

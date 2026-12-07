@@ -30,6 +30,10 @@ public class SlidingPaneLayout extends ViewGroup {
     private boolean mCanSlide;
         public SlidingPaneLayout(android.content.Context context) {
             super(context);
+        this.mDragHelper = null;
+        this.mOverhangSize = 0;
+        this.mPostedRunnables = null;
+        this.mTmpRect = null;
         }
     private int mCoveredFadeColor;
     private boolean mDisplayListReflectionLoaded;

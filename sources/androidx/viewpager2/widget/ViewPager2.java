@@ -20,6 +20,8 @@ public final class ViewPager2 extends ViewGroup {
     static boolean sFeatureEnhancedA11yEnabled = true;
         public ViewPager2(android.content.Context context) {
             super(context);
+        this.mTmpChildRect = null;
+        this.mTmpContainerRect = null;
         }
     AccessibilityProvider mAccessibilityProvider;
     int mCurrentItem;

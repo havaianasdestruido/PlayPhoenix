@@ -142,7 +142,7 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r1v2 */
     /* JADX WARN: Type inference failed for: r1v4, types: [java.io.Closeable] */
     /* JADX WARN: Type inference failed for: r1v8 */
-    private Result retrieveMetajamAlbumResultFromServer(final String metajamId) {
+    private Result retrieveMetajamAlbumResultFromServer(final String metajamId) throws Throwable {
         ColumnIndexableCursor columnIndexableCursor;
         int r1 = AlbumContract.getAudioInNautilusAlbumCount(this.mContext, metajamId, false) > 0 ? 1 : 0;
         if (r1 == 0) {
@@ -157,7 +157,6 @@ public class MetajamLookupHelper {
             } catch (Throwable th) {
                 th = th;
                 r1 = 0;
-                IOUtils.safeClose(r1);
                 throw th;
             }
             try {
@@ -177,7 +176,6 @@ public class MetajamLookupHelper {
                 return null;
             }
         } catch (Throwable th2) {
-            IOUtils.safeClose(r1);
             throw th2;
         }
     }
@@ -188,7 +186,7 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r1v2 */
     /* JADX WARN: Type inference failed for: r1v3 */
     /* JADX WARN: Type inference failed for: r1v5, types: [java.io.Closeable] */
-    private Result retrieveMetajamArtistResultFromServer(final String metajamId) {
+    private Result retrieveMetajamArtistResultFromServer(final String metajamId) throws Throwable {
         ColumnIndexableCursor columnIndexableCursor;
         int r1 = 0;
         r1 = (ArtistContract.getTopSongsCountByArtist(this.mContext, metajamId, false) > 0 || ArtistContract.getAlbumsByNautilusArtistCount(this.mContext, metajamId, false) > 0) ? 1 : 1;
@@ -204,7 +202,6 @@ public class MetajamLookupHelper {
             } catch (Throwable th) {
                 th = th;
                 r1 = 0;
-                IOUtils.safeClose(r1);
                 throw th;
             }
             try {
@@ -224,7 +221,6 @@ public class MetajamLookupHelper {
                 return null;
             }
         } catch (Throwable th2) {
-            IOUtils.safeClose(r1);
             throw th2;
         }
     }
@@ -288,7 +284,7 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r0v1, types: [com.google.android.music.mix.MixDescriptor$Type] */
     /* JADX WARN: Type inference failed for: r0v2 */
     /* JADX WARN: Type inference failed for: r0v4, types: [java.io.Closeable] */
-    private Result retrieveMetajamStationResultFromServer(final OpenMetajamItemInfo openMetajamItemInfo) {
+    private Result retrieveMetajamStationResultFromServer(final OpenMetajamItemInfo openMetajamItemInfo) throws Throwable {
         ColumnIndexableCursor columnIndexableCursor;
         MixDescriptor.Type typeFromMetajamId = MusicContent.RadioStations.getTypeFromMetajamId(openMetajamItemInfo.getItemId());
         if (typeFromMetajamId != MixDescriptor.Type.CURATED_SEED) {
@@ -302,7 +298,6 @@ public class MetajamLookupHelper {
             } catch (Throwable th) {
                 th = th;
                 typeFromMetajamId = 0;
-                IOUtils.safeClose(typeFromMetajamId);
                 throw th;
             }
             try {
@@ -329,7 +324,6 @@ public class MetajamLookupHelper {
                 return null;
             }
         } catch (Throwable th2) {
-            IOUtils.safeClose(typeFromMetajamId);
             throw th2;
         }
     }
@@ -394,7 +388,7 @@ public class MetajamLookupHelper {
     /* JADX WARN: Type inference failed for: r0v1, types: [boolean] */
     /* JADX WARN: Type inference failed for: r0v2 */
     /* JADX WARN: Type inference failed for: r0v4, types: [java.io.Closeable] */
-    private Result retrieveMetajamStationResult(final OpenMetajamItemInfo openMetajamItemInfo) {
+    private Result retrieveMetajamStationResult(final OpenMetajamItemInfo openMetajamItemInfo) throws Throwable {
         ColumnIndexableCursor columnIndexableCursor;
         boolean isNautilusOrWoodstockUser = this.mMusicPreferences.isNautilusOrWoodstockUser();
         if (isNautilusOrWoodstockUser == 0) {
@@ -409,7 +403,6 @@ public class MetajamLookupHelper {
             } catch (Throwable th) {
                 th = th;
                 isNautilusOrWoodstockUser = (0) != 0;
-                IOUtils.safeClose(isNautilusOrWoodstockUser);
                 throw th;
             }
             try {
@@ -427,7 +420,6 @@ public class MetajamLookupHelper {
                 return null;
             }
         } catch (Throwable th2) {
-            IOUtils.safeClose(isNautilusOrWoodstockUser);
             throw th2;
         }
     }

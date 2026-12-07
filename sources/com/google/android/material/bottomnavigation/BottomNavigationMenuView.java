@@ -22,6 +22,15 @@ public class BottomNavigationMenuView extends ViewGroup implements MenuView {
     private static final int[] CHECKED_STATE_SET = {16842912};
         public BottomNavigationMenuView(android.content.Context context) {
             super(context);
+        this.activeItemMaxWidth = 0;
+        this.activeItemMinWidth = 0;
+        this.inactiveItemMaxWidth = 0;
+        this.inactiveItemMinWidth = 0;
+        this.itemHeight = 0;
+        this.itemPool = null;
+        this.itemTextColorDefault = null;
+        this.onClickListener = null;
+        this.set = null;
         }
     private static final int[] DISABLED_STATE_SET = {-16842910};
     private final int activeItemMaxWidth;

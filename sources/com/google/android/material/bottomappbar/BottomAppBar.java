@@ -34,6 +34,8 @@ public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedB
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_BottomAppBar;
         public BottomAppBar(android.content.Context context) {
             super(context);
+        this.fabOffsetEndMode = 0;
+        this.materialShapeDrawable = null;
         }
     private int animatingModeChangeCounter;
     private ArrayList<AnimationListener> animationListeners;

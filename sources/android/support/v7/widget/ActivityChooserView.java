@@ -27,6 +27,15 @@ public class ActivityChooserView extends ViewGroup {
     private final View mActivityChooserContent;
         public ActivityChooserView(android.content.Context context) {
             super(context);
+        this.mActivityChooserContent = null;
+        this.mAdapter = null;
+        this.mCallbacks = null;
+        this.mDefaultActivityButton = null;
+        this.mExpandActivityOverflowButton = null;
+        this.mExpandActivityOverflowButtonImage = null;
+        this.mListPopupMaxWidth = 0;
+        this.mModelDataSetObserver = null;
+        this.mOnGlobalLayoutListener = null;
         }
     final ActivityChooserViewAdapter mAdapter;
     private final Callbacks mCallbacks;

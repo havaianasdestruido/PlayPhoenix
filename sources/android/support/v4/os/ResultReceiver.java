@@ -9,6 +9,13 @@ import android.support.v4.os.IResultReceiver;
 
 /* loaded from: classes.dex */
 public class ResultReceiver implements Parcelable {
+    /* Phase01: ctors referenced by MediaBrowserCompat receivers */
+    public ResultReceiver() {
+    }
+
+    public ResultReceiver(android.os.Handler handler) {
+    }
+
     public static final Parcelable.Creator<ResultReceiver> CREATOR = new Parcelable.Creator<ResultReceiver>() { // from class: android.support.v4.os.ResultReceiver.1
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // android.os.Parcelable.Creator

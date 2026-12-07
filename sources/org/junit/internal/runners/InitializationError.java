@@ -8,6 +8,7 @@ public class InitializationError extends Exception {
     private final List<Throwable> fErrors;
 
     public List<Throwable> getCauses() {
+        this.fErrors = null;
         return this.fErrors;
     }
 }

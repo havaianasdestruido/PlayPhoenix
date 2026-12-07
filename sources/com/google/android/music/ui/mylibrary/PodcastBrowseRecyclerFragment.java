@@ -169,14 +169,14 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
     public String getSelectedFilterTitle() {
-        if (getCurrentFilter() == 0) {
+        if (getCurrentFilter() == null) {
             return null;
         }
         return ((CategoryFilter) getCurrentFilter()).displayName();
     }
 
     private String getCurrentFilterId() {
-        return getCurrentFilter() == 0 ? this.mBrowseId : ((CategoryFilter) getCurrentFilter()).id();
+        return getCurrentFilter() == null ? this.mBrowseId : ((CategoryFilter) getCurrentFilter()).id();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

@@ -5,6 +5,8 @@ public final class CustomCap extends Cap {
     public final BitmapDescriptor bitmapDescriptor;
         public CustomCap(int i) {
             super(i);
+        this.bitmapDescriptor = null;
+        this.refWidth = 0.0f;
         }
     public final float refWidth;
 
