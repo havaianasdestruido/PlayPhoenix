@@ -16,24 +16,24 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install pinned Android SDK packages
-        run: sdkmanager 'platforms;android-29' 'build-tools;34.0.0' 'platform-tools'
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-unset}}"
+          command -v sdkmanager
+          sdkmanager --install 'platforms;android-29' 'build-tools;34.0.0' 'platform-tools'
 
       - name: Verify baseline and Phase 01 resource materialization
         run: |
@@ -47,7 +47,7 @@ jobs:
 
       - name: Upload debug APK
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: playphoenix-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
