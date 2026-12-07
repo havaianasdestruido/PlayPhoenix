@@ -98,7 +98,8 @@ abstract class GenerateLibraryRAliasesTask extends DefaultTask {
 
 def decodedResDir = layout.buildDirectory.dir("generated/res/decodedRes")
 def syncDecodedResources = tasks.register("syncDecodedResources", Sync) {
-    description = "Syncs resources/res into build/ excluding values/public.xml (pinned IDs incompatible with AAPT2)."
+    description = "Syncs resources/res into build/ excluding values/public.xml and normalizing JADX XML artifacts."
+    filteringCharset = "UTF-8"
     from(rootProject.file("resources/res")) {
         // Phase 00 public-only symbols (139 standalone IDs + nowplaying_art_page alias)
         // are materialized in app/src/main/res/ before excluding values/public.xml.
@@ -107,6 +108,39 @@ def syncDecodedResources = tasks.register("syncDecodedResources", Sync) {
         // merged into app/src/main/res/values-ldrtl-v17/styles.xml (all 29 styles kept).
         exclude "values-ldrtl/styles.xml"
         exclude "values-ldrtl-v17/styles.xml"
+
+        // JADX 1.4.x escaped quotes in strings.xml but left raw &apos;/&quot; in 20
+        // arrays.xml and plurals.xml files, triggering NPE in AGP's TableExtractor.
+        filesMatching(["values*/arrays.xml", "values*/plurals.xml"]) {
+            filter { String line ->
+                if (line.contains("<item") && (line.contains("&apos;") || line.contains("&quot;"))) {
+                    return line
+                        .replaceAll('(?<!\\\\)&apos;', '\\\\&apos;')
+                        .replaceAll('(?<!\\\\)&quot;', '\\\\&quot;')
+                }
+                return line
+            }
+        }
+
+        // JADX emitted ARSC ATTR_MIN (0x01000001) as an invalid <item> inside <attr name="itemMaxLines">.
+        filesMatching("values/attrs.xml") {
+            filter { String line ->
+                if (line.contains('name="itemMaxLines" format="integer"')) {
+                    return line.replace('format="integer"', 'format="integer" min="1"')
+                }
+                if (line.contains('name="?0x1000001" value="1"')) {
+                    return ""
+                }
+                return line
+            }
+        }
+
+        // Upstream Malay translation omitted the second '%' in play_percent_downloaded (%1$d% -> %1$d%%).
+        filesMatching("values-ms-rMY/strings.xml") {
+            filter { String line ->
+                line.replace('>%1$d% dimuat turun<', '>%1$d%% dimuat turun<')
+            }
+        }
     }
     into(decodedResDir)
 }
@@ -162,6 +196,8 @@ android {
             // Release signing must be configured outside the repository; debug key only for local builds.
             minifyEnabled = false
             shrinkResources = false
+            // Snapshot PNGs (incl. 177 compiled 9-patches with npTc chunks) are already pre-crunched.
+            crunchPngs = false
         }
     }
 
