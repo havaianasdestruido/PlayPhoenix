@@ -410,7 +410,7 @@ public class MetajamLookupHelper {
             }
         } catch (Throwable th) {
             IOUtils.safeClose(null);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 

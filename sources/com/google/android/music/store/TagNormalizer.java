@@ -454,6 +454,7 @@ public class TagNormalizer {
                     if (zzRefill2) {
                         cArr = cArr4;
                         i4 = -1;
+                        break;
                     } else {
                         i4 = Character.codePointAt(cArr4, i9, i3);
                         i6 = i9 + Character.charCount(i4);
@@ -468,12 +469,15 @@ public class TagNormalizer {
                         if ((i11 & 8) == 8) {
                             i = i6;
                             i2 = i10;
+                            break;
                         } else {
                             i = i6;
                             i2 = i10;
                         }
                     }
                     i5 = i3;
+                } else {
+                    break;
                 }
             }
             this.zzMarkedPos = i;

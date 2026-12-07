@@ -332,6 +332,7 @@ public final class DynamiteModule {
                     bool2 = Boolean.FALSE;
                 }
                 synchronized (loadClass) {
+                    try {
                     ClassLoader classLoader = (ClassLoader) declaredField.get(null);
                     if (classLoader != null) {
                         if (classLoader != ClassLoader.getSystemClassLoader()) {
@@ -363,6 +364,7 @@ public final class DynamiteModule {
                     bool = Boolean.FALSE;
                     bool2 = bool;
                     zzbiq = bool2;
+                    } catch (IllegalAccessException e4) { bool2 = Boolean.FALSE; zzbiq = bool2; }
                 }
             }
             if (bool2.booleanValue()) {

@@ -55,7 +55,7 @@ public class zzgu extends zzgw {
                     iObjectWrapper = this.zzGx.zzhq();
                 }
             } catch (RemoteException e) {
-                zzqf.zzb("Failed to call getView", e);
+                android.util.Log.w("Ads", "Failed to call getView", e);
             }
             if (iObjectWrapper != null) {
                 return (View) com.google.android.gms.dynamic.zzd.zzI(iObjectWrapper);

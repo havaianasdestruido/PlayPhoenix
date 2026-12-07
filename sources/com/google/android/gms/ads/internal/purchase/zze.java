@@ -59,6 +59,8 @@ public class zze extends zzla.zza implements ServiceConnection {
                 this.zzPp.recordPlayBillingResolution(zzd);
                 this.mActivity.finish();
                 zza(this.zzPp.getProductId(), z, i2, intent);
+            } catch (RemoteException e) {
+                zzpf.w("Fail to process purchase result.", e);
             } finally {
                 this.zzPs = null;
             }

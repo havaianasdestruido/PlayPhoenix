@@ -40,7 +40,7 @@ public final class ImageManager {
     public final class ImageReceiver extends ResultReceiver {
         ImageReceiver(android.os.Handler handler) { super(handler); }
         private Uri mUri;
-        private final ArrayList<com.google.android.gms.common.images.zza> zzaQv;
+        private ArrayList<com.google.android.gms.common.images.zza> zzaQv;
         final /* synthetic */ ImageManager zzaQw;
 
         @Override // android.os.ResultReceiver

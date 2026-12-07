@@ -178,11 +178,10 @@ class MusicDownstreamReader extends DownstreamReader {
                         return;
                     }
                     return;
-                } catch (InterruptedException e3) {
-                    throw new SoftSyncException("Interrupted while putting into merge queue: ", e3);
+                } finally {
                 }
             }
-            this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(serverEntity, syncablePlaylistEntry));
+            try { this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(serverEntity, syncablePlaylistEntry)); } catch (InterruptedException e3) { throw new SoftSyncException("Interrupted while putting into merge queue: ", e3); }
         } finally {
             this.mStore.endRead(beginRead);
         }

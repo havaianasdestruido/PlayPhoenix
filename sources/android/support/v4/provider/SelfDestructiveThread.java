@@ -71,10 +71,11 @@ public class SelfDestructiveThread {
                 } catch (Exception e) {
                     obj = null;
                 }
+                final Object finalObj = obj;
                 handler.post(new Runnable() { // from class: android.support.v4.provider.SelfDestructiveThread.2.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        replyCallback.onReply((T) obj);
+                        replyCallback.onReply((T) finalObj);
                     }
                 });
             }

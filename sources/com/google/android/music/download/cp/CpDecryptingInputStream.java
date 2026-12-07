@@ -95,6 +95,8 @@ public class CpDecryptingInputStream implements ChunkedInputStream {
                     System.arraycopy(bArr3, i5 - 16, bArr3, i5, 16);
                     incrementBigEndianly(this.mIvBuffer, i5, 16);
                     i5 += 16;
+                } else {
+                    break;
                 }
             }
             i3 = i;

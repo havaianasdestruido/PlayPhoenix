@@ -1700,10 +1700,10 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
         PackageManager packageManager = getContext().getPackageManager();
         for (String str : packages) {
             try {
-            } finally {
-            }
-            if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) {
-                return true;
+                if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) {
+                    return true;
+                }
+            } catch (PackageManager.NameNotFoundException ignored) {
             }
         }
         return false;

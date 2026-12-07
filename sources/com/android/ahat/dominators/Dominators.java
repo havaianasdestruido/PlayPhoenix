@@ -247,7 +247,10 @@ public class Dominators<Node> {
                             nodeS6.domS = nodeS7.domS;
                             nodeS6.domS.dominated.add(nodeS6);
                             i--;
+                            break;
                         }
+                    } else {
+                        break;
                     }
                 }
                 i++;

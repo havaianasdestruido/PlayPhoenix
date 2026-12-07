@@ -543,6 +543,7 @@ public class MusicApiClientImpl implements MusicApiClient {
         } catch (Throwable th) {
             inputStream = null;
         }
+        throw new AssertionError();
     }
 
     @Override // com.google.android.music.sync.api.MusicApiClient

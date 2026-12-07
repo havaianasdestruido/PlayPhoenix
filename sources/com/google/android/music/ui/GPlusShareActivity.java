@@ -175,6 +175,7 @@ public class GPlusShareActivity extends LifecycleLoggedActivity {
                 } catch (IOException e2) {
                     Log.e("GPlusShareMusic", e2.getMessage(), e2);
                 }
+                try {
                 if (statusCode >= 200 && statusCode < 300) {
                     SharePreviewResponse parseFromJsonInputStream = SharePreviewResponse.parseFromJsonInputStream(execute.getEntity().getContent());
                     if (GPlusShareActivity.LOGV) {
@@ -197,6 +198,9 @@ public class GPlusShareActivity extends LifecycleLoggedActivity {
                     Log.i("GPlusShareMusic", valueOf3.length() != 0 ? "Response: ".concat(valueOf3) : new String("Response: "));
                 }
                 bufferedReader.close();
+                } catch (IOException e3) {
+                    Log.e("GPlusShareMusic", e3.getMessage(), e3);
+                }
                 newMusicHttpClient.close();
                 return null;
             } finally {

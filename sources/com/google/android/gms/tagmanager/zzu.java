@@ -232,7 +232,7 @@ public class zzu implements DataLayer.zzc {
                     return null;
                 }
             }
-            byteArrayInputStream.close();
+            try { byteArrayInputStream.close(); } catch (IOException ignored) {}
             return null;
         } catch (ClassNotFoundException e6) {
             if (objectInputStream != null) {
@@ -242,7 +242,7 @@ public class zzu implements DataLayer.zzc {
                     return null;
                 }
             }
-            byteArrayInputStream.close();
+            try { byteArrayInputStream.close(); } catch (IOException ignored) {}
             return null;
         } catch (Throwable th) {
             objectInputStream2 = objectInputStream;
@@ -253,7 +253,7 @@ public class zzu implements DataLayer.zzc {
                     throw th;
                 }
             }
-            byteArrayInputStream.close();
+            try { byteArrayInputStream.close(); } catch (IOException ignored) {}
             throw th;
         }
     }

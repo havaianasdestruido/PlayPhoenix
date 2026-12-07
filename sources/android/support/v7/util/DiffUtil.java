@@ -248,7 +248,6 @@ public class DiffUtil {
                             return true;
                         }
                     }
-                    continue;
                 } else {
                     for (int i10 = i2 - 1; i10 >= i8; i10--) {
                         if (this.mCallback.areItemsTheSame(i5, i10)) {
@@ -259,7 +258,6 @@ public class DiffUtil {
                             return true;
                         }
                     }
-                    continue;
                 }
                 i4 = snake.x;
                 i2 = snake.y;

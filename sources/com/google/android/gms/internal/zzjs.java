@@ -108,10 +108,13 @@ public class zzjs implements zzjk {
                                 zzjqVar3 = zzjqVar2;
                             }
                         }
+                    } catch (Exception e) {
+                        zzpf.w("Exception while waiting for response", e);
                     } finally {
                         Math.max(j2 - (com.google.android.gms.ads.internal.zzw.zzdd().currentTimeMillis() - currentTimeMillis), 0L);
                     }
                 }
+                try {
                 zzjqVar = zzqhVar2.get(j2, TimeUnit.MILLISECONDS);
                 zzjqVar2 = zzjqVar;
                 this.zzLj.add(zzjqVar2);
@@ -119,6 +122,9 @@ public class zzjs implements zzjk {
                     i = zzjyVar.zzhj();
                     zzqhVar = zzqhVar2;
                     zzjqVar3 = zzjqVar2;
+                }
+                } catch (Exception e) {
+                    zzpf.w("Exception while waiting for response", e);
                 }
             }
             zza(zzqhVar);
