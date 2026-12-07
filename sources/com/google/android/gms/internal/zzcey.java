@@ -45,7 +45,7 @@ public final class zzcey extends zzcfz<zzcey> {
     }
 
     @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-    protected int computeSerializedSize() {
+    public int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
         int i = this.type;
         if (i != 0) {

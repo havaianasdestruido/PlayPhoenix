@@ -206,7 +206,7 @@ final class RollingSampleBuffer {
         private long[] timesUs = new long[1000];
         private int[] flags = new int[1000];
         private int[] sizes = new int[1000];
-        private byte[][] encryptionKeys = new byte[1000];
+        private byte[][] encryptionKeys = new byte[1000][];
 
         public void clear() {
             this.absoluteReadIndex = 0;
@@ -281,7 +281,7 @@ final class RollingSampleBuffer {
                 long[] jArr2 = new long[i2];
                 int[] iArr = new int[i2];
                 int[] iArr2 = new int[i2];
-                byte[][] bArr = new byte[i2];
+                byte[][] bArr = new byte[i2][];
                 int i3 = this.capacity - this.relativeReadIndex;
                 System.arraycopy(this.offsets, this.relativeReadIndex, jArr, 0, i3);
                 System.arraycopy(this.timesUs, this.relativeReadIndex, jArr2, 0, i3);

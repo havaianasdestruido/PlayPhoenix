@@ -442,10 +442,7 @@ public class MusicPublicContentProvider extends LazyInitializedContentProvider {
 
     /* loaded from: classes.dex */
     private static class StreamingMobileQualitySettings extends SettingsProvider {
-        private StreamingMobileQualitySettings() {
-            super();
-        }
-
+        private StreamingMobileQualitySettings()
         @Override // com.google.android.music.api.MusicPublicContentProvider.SettingsProvider
         public String getName() {
             return PublicContentProviderConstants.Preferences.STREAMING_MOBILE_QUALITY_COLUMN;
@@ -518,10 +515,7 @@ public class MusicPublicContentProvider extends LazyInitializedContentProvider {
 
     /* loaded from: classes.dex */
     private static class StreamingWifiQualitySettings extends SettingsProvider {
-        private StreamingWifiQualitySettings() {
-            super();
-        }
-
+        private StreamingWifiQualitySettings()
         @Override // com.google.android.music.api.MusicPublicContentProvider.SettingsProvider
         public String getName() {
             return PublicContentProviderConstants.Preferences.STREAMING_WIFI_QUALITY_COLUMN;
@@ -594,10 +588,7 @@ public class MusicPublicContentProvider extends LazyInitializedContentProvider {
 
     /* loaded from: classes.dex */
     private static class DownloadQualitySettings extends SettingsProvider {
-        private DownloadQualitySettings() {
-            super();
-        }
-
+        private DownloadQualitySettings()
         @Override // com.google.android.music.api.MusicPublicContentProvider.SettingsProvider
         public String getName() {
             return "DownloadQuality";

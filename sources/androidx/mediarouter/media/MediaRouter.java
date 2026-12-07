@@ -1667,7 +1667,7 @@ public final class MediaRouter {
 
             private void invokeCallback(CallbackRecord callbackRecord, int i, Object obj, int i2) {
                 MediaRouter mediaRouter = callbackRecord.mRouter;
-                Callback callback = callbackRecord.mCallback;
+                MediaRouter.Callback callback = callbackRecord.mCallback;
                 int i3 = 65280 & i;
                 if (i3 != 256) {
                     if (i3 == 512) {

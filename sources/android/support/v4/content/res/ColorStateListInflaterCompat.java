@@ -51,7 +51,7 @@ public final class ColorStateListInflaterCompat {
         int depth;
         int i = 1;
         int depth2 = xmlPullParser.getDepth() + 1;
-        int[][] iArr = new int[20];
+        int[][] iArr = new int[20][];
         int[] iArr2 = new int[20];
         int i2 = 0;
         while (true) {
@@ -92,7 +92,7 @@ public final class ColorStateListInflaterCompat {
             }
         }
         int[] iArr4 = new int[i2];
-        int[][] iArr5 = new int[i2];
+        int[][] iArr5 = new int[i2][];
         System.arraycopy(iArr2, 0, iArr4, 0, i2);
         System.arraycopy(iArr, 0, iArr5, 0, i2);
         return new ColorStateList(iArr5, iArr4);

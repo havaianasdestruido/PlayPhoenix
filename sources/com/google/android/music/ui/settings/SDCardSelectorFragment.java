@@ -259,10 +259,7 @@ public class SDCardSelectorFragment extends DialogFragment implements AdapterVie
         TextView mPathView;
         TextView mStorageTypeView;
 
-        private DebugViewHolder() {
-            super();
-        }
-
+        private DebugViewHolder()
         @Override // com.google.android.music.ui.settings.SDCardSelectorFragment.ViewHolder
         void update(CacheLocation location) {
             super.update(location);

@@ -156,7 +156,7 @@ public class StateListDrawable extends DrawableContainer {
         @Override // android.support.v7.graphics.drawable.DrawableContainer.DrawableContainerState
         void mutate() {
             int[][] iArr = this.mStateSets;
-            int[][] iArr2 = new int[iArr.length];
+            int[][] iArr2 = new int[iArr.length][];
             for (int length = iArr.length - 1; length >= 0; length--) {
                 int[][] iArr3 = this.mStateSets;
                 iArr2[length] = iArr3[length] != null ? (int[]) iArr3[length].clone() : null;
@@ -196,7 +196,7 @@ public class StateListDrawable extends DrawableContainer {
         @Override // android.support.v7.graphics.drawable.DrawableContainer.DrawableContainerState
         public void growArray(int i, int i2) {
             super.growArray(i, i2);
-            int[][] iArr = new int[i2];
+            int[][] iArr = new int[i2][];
             System.arraycopy(this.mStateSets, 0, iArr, 0, i);
             this.mStateSets = iArr;
         }

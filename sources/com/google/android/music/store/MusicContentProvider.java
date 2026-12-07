@@ -1299,30 +1299,30 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
             }
         } else if (match == 601) {
             boolean deletePlaylist = this.mStore.deletePlaylist(context, Long.parseLong(uri.getLastPathSegment()));
-            i = deletePlaylist;
+            i = deletePlaylist ? 1 : 0;
             if (z2) {
                 contentResolver.notifyChange(MusicContent.Playlists.RECENTS_URI, (ContentObserver) null, false);
-                i = deletePlaylist;
+                i = deletePlaylist ? 1 : 0;
             }
         } else if (match == 603) {
-            i = this.mStore.deletePlaylistItem(Long.parseLong(uri.getPathSegments().get(1)), Long.parseLong(uri.getPathSegments().get(3)));
+            i = this.mStore.deletePlaylistItem(Long.parseLong(uri.getPathSegments().get(1)), Long.parseLong(uri.getPathSegments().get(3))) ? 1 : 0;
         } else if (match == 962) {
-            i = this.mStore.removeKeepOnWearOptOut(uri.getPathSegments().get(4), Long.parseLong(uri.getPathSegments().get(2)));
+            i = this.mStore.removeKeepOnWearOptOut(uri.getPathSegments().get(4), Long.parseLong(uri.getPathSegments().get(2))) ? 1 : 0;
         } else if (match == 972) {
-            i = this.mStore.removeSideloadedWearOptInForAlbum(uri.getPathSegments().get(4), Long.parseLong(uri.getPathSegments().get(2)));
+            i = this.mStore.removeSideloadedWearOptInForAlbum(uri.getPathSegments().get(4), Long.parseLong(uri.getPathSegments().get(2))) ? 1 : 0;
         } else if (match == 974) {
-            i = this.mStore.removeSideloadedWearOptInForList(uri.getPathSegments().get(4), Long.parseLong(uri.getPathSegments().get(2)));
+            i = this.mStore.removeSideloadedWearOptInForList(uri.getPathSegments().get(4), Long.parseLong(uri.getPathSegments().get(2))) ? 1 : 0;
         } else if (match == 1122) {
-            i = new RemoteSearchSuggestHandler(getContext(), this.mStore, this.mExecutor, uri.getLastPathSegment(), 0, null, 0, new CancellationSignal()).deleteSuggest();
+            i = new RemoteSearchSuggestHandler(getContext(), this.mStore, this.mExecutor, uri.getLastPathSegment(), 0, null, 0, new CancellationSignal()).deleteSuggest() ? 1 : 0;
         } else if (match == 1500) {
             z = false;
-            i = this.mStore.deleteRemoteMusicAndPlaylists(false);
+            i = this.mStore.deleteRemoteMusicAndPlaylists(false) ? 1 : 0;
         } else if (match == 1701) {
             boolean deleteById = RadioStation.deleteById(this.mStore, Long.parseLong(uri.getLastPathSegment()));
-            i = deleteById;
+            i = deleteById ? 1 : 0;
             if (z2) {
                 contentResolver.notifyChange(MusicContent.RadioStations.RECENTS_URI, (ContentObserver) null, false);
-                i = deleteById;
+                i = deleteById ? 1 : 0;
             }
         } else {
             String valueOf = String.valueOf(uri.toString());
@@ -1402,7 +1402,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                             return 0;
                         }
                     }
-                    i = this.mStore.setIsRadioStationInLibrary(parseLong2, intValue);
+                    i = this.mStore.setIsRadioStationInLibrary(parseLong2, intValue) ? 1 : 0;
                 } else if (match == 1800) {
                     MainstageContentProviderHelper.dismissItem(context, this.mStore, uri, getStreamingAccount());
                     context.getContentResolver().notifyChange(MusicContent.Recent.CONTENT_URI, null);

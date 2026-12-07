@@ -44,7 +44,7 @@ public class zzcw<T> extends zzbv.zza {
             /* renamed from: zza */
             public void zzw(DataApi.DataListener dataListener) {
                 try {
-                    dataListener.onDataChanged(new DataEventBuffer(DataHolder.this));
+                    dataListener.onDataChanged(new DataEventBuffer(dataHolder));
                 } finally {
                     dataHolder.close();
                 }
@@ -52,7 +52,7 @@ public class zzcw<T> extends zzbv.zza {
 
             @Override // com.google.android.gms.internal.zzzw.zzc
             public void zzxO() {
-                DataHolder.this.close();
+                dataHolder.close();
             }
         };
     }
@@ -62,7 +62,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zza */
             public void zzw(NodeApi.ConnectedNodesListener connectedNodesListener) {
-                connectedNodesListener.onConnectedNodes(list);
+                connectedNodesListener.onConnectedNodes((List) list);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc
@@ -76,7 +76,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zza */
             public void zzw(MessageApi.MessageListener messageListener) {
-                messageListener.onMessageReceived(zzbz.this);
+                messageListener.onMessageReceived(zzbzVar);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc
@@ -90,7 +90,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zza */
             public void zzw(AmsApi.AmsListener amsListener) {
-                amsListener.onEntityUpdate(zzh.this);
+                amsListener.onEntityUpdate(zzhVar);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc
@@ -104,7 +104,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zza */
             public void zzw(AncsApi.AncsListener ancsListener) {
-                ancsListener.onNotificationReceived(zzk.this);
+                ancsListener.onNotificationReceived(zzkVar);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc
@@ -118,7 +118,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zza */
             public void zzw(CapabilityApi.CapabilityListener capabilityListener) {
-                capabilityListener.onCapabilityChanged(zzo.this);
+                capabilityListener.onCapabilityChanged(zzoVar);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc
@@ -132,7 +132,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zzb */
             public void zzw(ChannelApi.ChannelListener channelListener) {
-                zzs.this.zza(channelListener);
+                zzsVar.zza(channelListener);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc
@@ -146,7 +146,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zza */
             public void zzw(NodeApi.NodeListener nodeListener) {
-                nodeListener.onPeerConnected(zzcc.this);
+                nodeListener.onPeerConnected(zzccVar);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc
@@ -160,7 +160,7 @@ public class zzcw<T> extends zzbv.zza {
             @Override // com.google.android.gms.internal.zzzw.zzc
             /* renamed from: zza */
             public void zzw(NodeApi.NodeListener nodeListener) {
-                nodeListener.onPeerDisconnected(zzcc.this);
+                nodeListener.onPeerDisconnected(zzccVar);
             }
 
             @Override // com.google.android.gms.internal.zzzw.zzc

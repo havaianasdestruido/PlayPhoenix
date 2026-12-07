@@ -86,7 +86,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
 
     @Override // com.google.protobuf.MessageLiteOrBuilder
     public final boolean isInitialized() {
-        return isInitialized(this, Boolean.TRUE.booleanValue());
+        return isInitialized((MessageType) this, Boolean.TRUE.booleanValue());
     }
 
     @Override // com.google.protobuf.MessageLite
@@ -224,13 +224,13 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
 
         protected BuilderType internalMergeFrom(MessageType message) {
-            return mergeFrom((Builder<MessageType, BuilderType>) message);
+            return mergeFrom(message);
         }
 
         public BuilderType mergeFrom(MessageType message) {
             copyOnWrite();
             mergeFromInstance(this.instance, message);
-            return this;
+            return (BuilderType) this;
         }
 
         private void mergeFromInstance(MessageType dest, MessageType src) {
@@ -247,7 +247,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             copyOnWrite();
             try {
                 Protobuf.getInstance().schemaFor(this.instance).mergeFrom(this.instance, input, offset, offset + length, new ArrayDecoders.Registers(extensionRegistry));
-                return this;
+                return (BuilderType) this;
             } catch (InvalidProtocolBufferException e) {
                 throw e;
             } catch (IOException e2) {
@@ -262,7 +262,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             copyOnWrite();
             try {
                 Protobuf.getInstance().schemaFor(this.instance).mergeFrom(this.instance, CodedInputStreamReader.forCodedInput(input), extensionRegistry);
-                return this;
+                return (BuilderType) this;
             } catch (RuntimeException e) {
                 if (e.getCause() instanceof IOException) {
                     throw ((IOException) e.getCause());
@@ -458,7 +458,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     /* JADX WARN: Type inference failed for: r1v1, types: [com.google.protobuf.Internal$IntList] */
     public static Internal.IntList mutableCopy(Internal.IntList list) {
         int size = list.size();
-        return list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+        return (Internal.LongList) list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -470,7 +470,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     /* JADX WARN: Type inference failed for: r1v1, types: [com.google.protobuf.Internal$LongList] */
     public static Internal.LongList mutableCopy(Internal.LongList list) {
         int size = list.size();
-        return list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+        return (Internal.LongList) list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -481,7 +481,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     /* JADX INFO: Access modifiers changed from: protected */
     public static <E> Internal.ProtobufList<E> mutableCopy(Internal.ProtobufList<E> list) {
         int size = list.size();
-        return list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+        return (Internal.LongList) list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
     }
 
     /* loaded from: classes2.dex */

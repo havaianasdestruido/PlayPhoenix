@@ -301,10 +301,7 @@ public final class MediaBrowserCompat {
 
         /* loaded from: classes.dex */
         private class SubscriptionCallbackApi26 extends SubscriptionCallbackApi21 {
-            SubscriptionCallbackApi26() {
-                super();
-            }
-
+            SubscriptionCallbackApi26()
             @Override // android.media.browse.MediaBrowser.SubscriptionCallback
             public void onChildrenLoaded(String str, List<MediaBrowser.MediaItem> list, Bundle bundle) {
                 MediaSessionCompat.ensureClassLoader(bundle);

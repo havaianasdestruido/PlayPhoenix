@@ -29,7 +29,7 @@ public final class PrimesApiProvider {
         return newInstance(application, new PrimesConfigurationsProvider() { // from class: com.google.android.libraries.performance.primes.PrimesApiProvider.1
             @Override // com.google.android.libraries.performance.primes.PrimesConfigurationsProvider
             public PrimesConfigurations get() {
-                return PrimesConfigurations.newBuilder().mergeFrom(PrimesConfigurations.this).setMetricTransmitter(transmitter).build();
+                return PrimesConfigurations.newBuilder().mergeFrom(configurations).setMetricTransmitter(transmitter).build();
             }
         });
     }

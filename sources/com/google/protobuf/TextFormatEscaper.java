@@ -73,7 +73,7 @@ public final class TextFormatEscaper {
 
             @Override // com.google.protobuf.TextFormatEscaper.ByteSequence
             public byte byteAt(int offset) {
-                return ByteString.this.byteAt(offset);
+                return input.byteAt(offset);
             }
         });
     }

@@ -35,57 +35,57 @@ final class AutoValue_ClusteredSearchHelper extends ClusteredSearchHelper {
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    Context getContext() {
+    public Context getContext() {
         return this.context;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    String getQuery() {
+    public String getQuery() {
         return this.query;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    int getMaxResults() {
+    public int getMaxResults() {
         return this.maxResults;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    String getVoiceActionParam() {
+    public String getVoiceActionParam() {
         return this.voiceActionParam;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    ExecutorService getExecutor() {
+    public ExecutorService getExecutor() {
         return this.executor;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    List<String> getProjectionList() {
+    public List<String> getProjectionList() {
         return this.projectionList;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    int getTimeoutInMillis() {
+    public int getTimeoutInMillis() {
         return this.timeoutInMillis;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    int getFilterIndex() {
+    public int getFilterIndex() {
         return this.filterIndex;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    boolean isGlobalSearch() {
+    public boolean isGlobalSearch() {
         return this.globalSearch;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    CancellationSignal getCancellationSignal() {
+    public CancellationSignal getCancellationSignal() {
         return this.cancellationSignal;
     }
 
     @Override // com.google.android.music.search.ClusteredSearchHelper
-    int getSearchResultType() {
+    public int getSearchResultType() {
         return this.searchResultType;
     }
 

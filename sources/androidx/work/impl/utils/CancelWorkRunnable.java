@@ -66,7 +66,7 @@ public abstract class CancelWorkRunnable implements Runnable {
                 workDatabase.beginTransaction();
                 try {
                     for (String str2 : workDatabase.workSpecDao().getUnfinishedWorkWithTag(str)) {
-                        cancel(WorkManagerImpl.this, str2);
+                        cancel(workManagerImpl, str2);
                     }
                     workDatabase.setTransactionSuccessful();
                     workDatabase.endTransaction();
@@ -87,7 +87,7 @@ public abstract class CancelWorkRunnable implements Runnable {
                 workDatabase.beginTransaction();
                 try {
                     for (String str2 : workDatabase.workSpecDao().getUnfinishedWorkWithName(str)) {
-                        cancel(WorkManagerImpl.this, str2);
+                        cancel(workManagerImpl, str2);
                     }
                     workDatabase.setTransactionSuccessful();
                     workDatabase.endTransaction();

@@ -66,10 +66,7 @@ public final class HealthStatsProtos {
     public static class CounterOps extends ProtoStatsOps<Long, BatteryMetric.Counter> {
         private static final CounterOps INSTANCE = new CounterOps();
 
-        private CounterOps() {
-            super();
-        }
-
+        private CounterOps()
         /* JADX INFO: Access modifiers changed from: package-private */
         @Override // com.google.android.libraries.performance.primes.battery.HealthStatsProtos.ProtoStatsOps
         public BatteryMetric.Counter subtract(BatteryMetric.Counter a2, BatteryMetric.Counter b) {
@@ -94,10 +91,7 @@ public final class HealthStatsProtos {
     public static final class TimerOps extends ProtoStatsOps<TimerStat, BatteryMetric.Timer> {
         private static final TimerOps INSTANCE = new TimerOps();
 
-        private TimerOps() {
-            super();
-        }
-
+        private TimerOps()
         /* JADX INFO: Access modifiers changed from: package-private */
         @Override // com.google.android.libraries.performance.primes.battery.HealthStatsProtos.ProtoStatsOps
         public BatteryMetric.Timer convert(String name, TimerStat timerStat) {
@@ -125,10 +119,7 @@ public final class HealthStatsProtos {
     public static final class PackageHealthProtoOps extends ProtoStatsOps<HealthStats, BatteryMetric.PackageHealthProto> {
         private static final PackageHealthProtoOps INSTANCE = new PackageHealthProtoOps();
 
-        private PackageHealthProtoOps() {
-            super();
-        }
-
+        private PackageHealthProtoOps()
         /* JADX INFO: Access modifiers changed from: package-private */
         @Override // com.google.android.libraries.performance.primes.battery.HealthStatsProtos.ProtoStatsOps
         public BatteryMetric.PackageHealthProto convert(String name, HealthStats stats) {
@@ -153,10 +144,7 @@ public final class HealthStatsProtos {
     public static final class ProcessHealthProtoOps extends ProtoStatsOps<HealthStats, BatteryMetric.ProcessHealthProto> {
         private static final ProcessHealthProtoOps INSTANCE = new ProcessHealthProtoOps();
 
-        private ProcessHealthProtoOps() {
-            super();
-        }
-
+        private ProcessHealthProtoOps()
         /* JADX INFO: Access modifiers changed from: package-private */
         @Override // com.google.android.libraries.performance.primes.battery.HealthStatsProtos.ProtoStatsOps
         public BatteryMetric.ProcessHealthProto convert(String name, HealthStats stats) {
@@ -181,10 +169,7 @@ public final class HealthStatsProtos {
     public static final class ServiceHealthProtoOps extends ProtoStatsOps<HealthStats, BatteryMetric.ServiceHealthProto> {
         private static final ServiceHealthProtoOps INSTANCE = new ServiceHealthProtoOps();
 
-        private ServiceHealthProtoOps() {
-            super();
-        }
-
+        private ServiceHealthProtoOps()
         /* JADX INFO: Access modifiers changed from: package-private */
         @Override // com.google.android.libraries.performance.primes.battery.HealthStatsProtos.ProtoStatsOps
         public BatteryMetric.ServiceHealthProto convert(String name, HealthStats stats) {

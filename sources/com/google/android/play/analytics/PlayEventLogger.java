@@ -656,7 +656,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         if (arrayList.isEmpty()) {
             return null;
         }
-        byte[][] bArr = new byte[arrayList.size()];
+        byte[][] bArr = new byte[arrayList.size()][];
         arrayList.toArray(bArr);
         return bArr;
     }

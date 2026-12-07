@@ -670,10 +670,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager implements Rec
 
         public abstract void recycle();
 
-        private LineInfo() {
-            super();
-        }
-    }
+        private LineInfo()    }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */

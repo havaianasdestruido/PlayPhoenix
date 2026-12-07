@@ -74,7 +74,7 @@ final class MaterialCalendarGridView extends GridView {
 
     @Override // android.widget.GridView, android.widget.AdapterView
     /* renamed from: getAdapter */
-    public ListAdapter getAdapter2() {
+    public MonthAdapter getAdapter2() {
         return (MonthAdapter) super.getAdapter();
     }
 

@@ -793,10 +793,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         static final long WAITER_NEXT_OFFSET;
         static final long WAITER_THREAD_OFFSET;
 
-        private UnsafeAtomicHelper() {
-            super();
-        }
-
+        private UnsafeAtomicHelper()
         static {
             Unsafe unsafe;
             try {
@@ -905,10 +902,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
     /* loaded from: classes2.dex */
     private static final class SynchronizedHelper extends AtomicHelper {
-        private SynchronizedHelper() {
-            super();
-        }
-
+        private SynchronizedHelper()
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
         void putThread(Waiter waiter, Thread newValue) {
             waiter.thread = newValue;

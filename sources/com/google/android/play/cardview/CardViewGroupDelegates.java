@@ -41,10 +41,7 @@ public class CardViewGroupDelegates {
 
     /* loaded from: classes2.dex */
     private static class CardViewGroupL extends CardViewGroupEclairMr1 {
-        private CardViewGroupL() {
-            super();
-        }
-
+        private CardViewGroupL()
         @Override // com.google.android.play.cardview.CardViewGroupDelegates.CardViewGroupEclairMr1, com.google.android.play.cardview.CardViewGroupDelegate
         public void initialize(View cardView, Context context, AttributeSet attrs, int defStyle) {
             TypedArray styledAttrs = getStyledAttrs(context, attrs, defStyle);

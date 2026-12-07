@@ -648,10 +648,7 @@ public class FloatingActionButtonImpl {
 
     /* loaded from: classes.dex */
     private class ResetElevationAnimation extends ShadowAnimatorImpl {
-        ResetElevationAnimation() {
-            super();
-        }
-
+        ResetElevationAnimation()
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.ShadowAnimatorImpl
         protected float getTargetShadowSize() {
             return FloatingActionButtonImpl.this.elevation;
@@ -660,10 +657,7 @@ public class FloatingActionButtonImpl {
 
     /* loaded from: classes.dex */
     private class ElevateToHoveredFocusedTranslationZAnimation extends ShadowAnimatorImpl {
-        ElevateToHoveredFocusedTranslationZAnimation() {
-            super();
-        }
-
+        ElevateToHoveredFocusedTranslationZAnimation()
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.ShadowAnimatorImpl
         protected float getTargetShadowSize() {
             return FloatingActionButtonImpl.this.elevation + FloatingActionButtonImpl.this.hoveredFocusedTranslationZ;
@@ -672,10 +666,7 @@ public class FloatingActionButtonImpl {
 
     /* loaded from: classes.dex */
     private class ElevateToPressedTranslationZAnimation extends ShadowAnimatorImpl {
-        ElevateToPressedTranslationZAnimation() {
-            super();
-        }
-
+        ElevateToPressedTranslationZAnimation()
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.ShadowAnimatorImpl
         protected float getTargetShadowSize() {
             return FloatingActionButtonImpl.this.elevation + FloatingActionButtonImpl.this.pressedTranslationZ;
@@ -684,10 +675,7 @@ public class FloatingActionButtonImpl {
 
     /* loaded from: classes.dex */
     private class DisabledElevationAnimation extends ShadowAnimatorImpl {
-        DisabledElevationAnimation(final FloatingActionButtonImpl this$0) {
-            super();
-        }
-
+        DisabledElevationAnimation(final FloatingActionButtonImpl this$0)
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.ShadowAnimatorImpl
         protected float getTargetShadowSize() {
             return 0.0f;

@@ -261,7 +261,7 @@ public class AppNavigation {
         Futures.addCallback(listeningDecorator.submit((Callable) new Callable<String>() { // from class: com.google.android.music.ui.navigation.AppNavigation.1
             @Override // java.util.concurrent.Callable
             public String call() throws Exception {
-                SongList songList2 = SongList.this;
+                SongList songList2 = songList;
                 if (songList2 instanceof NautilusAlbumSongList) {
                     return ((NautilusAlbumSongList) songList2).getAlbumArtist(context);
                 }

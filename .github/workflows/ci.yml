@@ -126,17 +126,20 @@ jobs:
                       if len(cat_samples) >= 30:
                           break
               emit("notice", "Category samples:\n" + "\n".join(cat_samples))
-              # Emit compact error lines grouped by top files (up to 9 warning + 4 notice annotations = ~48 KB)
+              # Emit compact error lines grouped by top files (up to 9 warning + 6 notice + 8 error = ~85 KB!)
               top_lines = []
               for frel, _cnt in files.most_common():
+                  short = frel.replace("com/google/android/", "cga/").replace("com/google/", "cg/").replace("android/support/", "as/")
                   for p, ln, msg, blk in blocks:
                       if (p.split("/sources/")[-1] if "/sources/" in p else p) == frel:
-                          src = blk[1].strip()[:80] if len(blk) > 1 else ""
-                          top_lines.append(f"{frel}:{ln}: {msg} || {src}")
-              slots = ["warning"] * 9 + ["notice"] * 4
+                          extra = ""
+                          if msg == "cannot find symbol":
+                              extra = " [" + next((b.strip().replace("symbol:   ", "").replace("symbol: ", "") for b in blk if b.strip().startswith("symbol:")), "") + "]"
+                          top_lines.append(f"{short}:{ln}: {msg[:75]}{extra}")
+              slots = ["warning"] * 9 + ["notice"] * 5 + ["error"] * 8
               chunk, clen, si = [], 0, 0
               for tl in top_lines:
-                  if clen + len(tl) + 1 > 3700:
+                  if clen + len(tl) + 1 > 3750:
                       emit(slots[si], "\n".join(chunk))
                       si += 1
                       if si >= len(slots):

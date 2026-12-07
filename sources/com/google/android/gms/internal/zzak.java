@@ -37,7 +37,7 @@ public interface zzak {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int[] iArr;
             int computeSerializedSize = super.computeSerializedSize() + zzcfy.zzac(1, this.type);
             String str = this.string;

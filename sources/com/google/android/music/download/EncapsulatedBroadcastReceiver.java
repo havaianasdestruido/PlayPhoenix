@@ -14,7 +14,7 @@ public abstract class EncapsulatedBroadcastReceiver {
         @Override // com.google.android.music.lifecycle.LifecycleLoggedBroadcastReceiver, android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
             super.onReceive(context, intent);
-            EncapsulatedmInternalReceiver.onBroadcastReceived(context, intent);
+            EncapsulatedBroadcastReceiver.this.onBroadcastReceived(context, intent);
         }
     };
 
