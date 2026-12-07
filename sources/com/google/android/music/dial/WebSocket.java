@@ -707,9 +707,7 @@ public class WebSocket {
                 Log.e("DIAL:WebSocket", "exception in onConnectable", e);
                 return 2;
             }
-        } catch (SSLException e2) {
-            Log.e("DIAL:WebSocket", "exception in onConnectable", e2);
-            return 4;
+        } finally {
         }
     }
 
@@ -750,13 +748,9 @@ public class WebSocket {
                     Log.e("DIAL:WebSocket", "onReadable IOException.", e2);
                     return 2;
                 }
-            } catch (ClosedChannelException e3) {
-                Log.e("DIAL:WebSocket", String.format("ClosedChannelException when state was %d", Integer.valueOf(this.mState)));
-                return 1;
+            } finally {
             }
-        } catch (SSLException e4) {
-            Log.e("DIAL:WebSocket", "onReadable SSLException.", e4);
-            return 4;
+        } finally {
         }
     }
 
@@ -803,9 +797,7 @@ public class WebSocket {
                 Log.e("DIAL:WebSocket", "onWritable IOException.", e2);
                 return 2;
             }
-        } catch (ClosedChannelException e3) {
-            Log.e("DIAL:WebSocket", String.format("ClosedChannelException when state was %d", Integer.valueOf(this.mState)));
-            return 1;
+        } finally {
         }
     }
 
@@ -833,7 +825,7 @@ public class WebSocket {
     }
 
     private synchronized boolean sslEngineCanRead() {
-        boolean z;
+        boolean z = false;
         if (!this.mSSLEngine.isInboundDone()) {
             z = this.mSSLEngine.isOutboundDone() ? false : true;
         }
@@ -917,7 +909,7 @@ public class WebSocket {
     }
 
     private synchronized boolean sslEngineCanWrite() {
-        boolean z;
+        boolean z = false;
         if (!this.mSSLEngine.isOutboundDone()) {
             z = this.mSSLEngine.isInboundDone() ? false : true;
         }

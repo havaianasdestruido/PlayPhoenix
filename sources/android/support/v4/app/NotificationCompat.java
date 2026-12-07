@@ -1019,7 +1019,7 @@ public class NotificationCompat {
         }
 
         private Message findLatestIncomingMessage() {
-            List<Message> list;
+            List<Message> list = null;
             for (int size = this.mMessages.size() - 1; size >= 0; size--) {
                 Message message = this.mMessages.get(size);
                 if (message.getPerson() != null && !TextUtils.isEmpty(message.getPerson().getName())) {

@@ -178,7 +178,7 @@ public class DownloadQueueContentProviderHelper {
 
     private static Cursor getAutoPlaylistsCursor(Context context, DatabaseWrapper db, String[] inColumns, CancellationSignal cancellationSignal, String condition, String order) {
         int count;
-        Throwable th;
+        Throwable th = null;
         MatrixCursor matrixCursor;
         MatrixCursor matrixCursor2;
         String str = " WHERE KEEPON.AutoListId IS NOT NULL";
@@ -209,7 +209,7 @@ public class DownloadQueueContentProviderHelper {
                 IOUtils.safeClose(rawQuery);
                 IOUtils.safeClose(matrixCursor);
                 IOUtils.safeClose(matrixCursor2);
-                throw th;
+                if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
             }
         }
         long[] jArr = new long[count];
@@ -255,5 +255,6 @@ public class DownloadQueueContentProviderHelper {
             th = th4;
             matrixCursor2 = null;
         }
+        throw new AssertionError();
     }
 }

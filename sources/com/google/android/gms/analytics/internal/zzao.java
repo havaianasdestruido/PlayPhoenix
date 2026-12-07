@@ -117,7 +117,7 @@ public class zzao {
     }
 
     public static MessageDigest zzbJ(String str) {
-        MessageDigest messageDigest;
+        MessageDigest messageDigest = null;
         for (int i = 0; i < 2; i++) {
             try {
                 messageDigest = MessageDigest.getInstance(str);

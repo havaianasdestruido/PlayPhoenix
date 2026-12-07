@@ -76,8 +76,7 @@ public class zzga {
         }
         FileOutputStream fileOutputStream = null;
         try {
-        } catch (IOException e) {
-            zzpf.w("CsiReporter: Cannot close file: sdk_csi_data.txt.", e);
+        } finally {
         }
         try {
             try {

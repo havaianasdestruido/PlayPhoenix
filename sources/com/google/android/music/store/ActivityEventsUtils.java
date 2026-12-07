@@ -776,6 +776,7 @@ public class ActivityEventsUtils {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError();
     }
 
     private static void removeFile(Context context, ContentIdentifier trackId) {

@@ -1115,7 +1115,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
     @Override // com.google.android.music.provider.LazyInitializedContentProvider
     protected Uri insertImpl(Uri uri, ContentValues values) {
         boolean isNautilusId;
-        Uri insert;
+        Uri insert = null;
         long createPlaylist;
         checkWritePermission();
         Optional<DelegatedContentProvider> delegatedContentProvider = getDelegatedContentProvider(uri);
@@ -1169,15 +1169,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                 } else {
                     try {
                         insert = MusicContent.Playlists.Members.getPlaylistItemUri(parseLong, appendPlaylistItem);
-                    } catch (FileNotFoundException e) {
-                        e = e;
-                        j = appendPlaylistItem;
-                        Log.e("MusicContentProvider", "Failed to insert playlist item", e);
-                        insert = null;
-                        if (insert != null) {
-                            context.getContentResolver().notifyChange(insert, (ContentObserver) null, true);
-                        }
-                        return insert;
+                    } finally {
                     }
                 }
                 j = appendPlaylistItem;
@@ -1708,9 +1700,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
         PackageManager packageManager = getContext().getPackageManager();
         for (String str : packages) {
             try {
-            } catch (PackageManager.NameNotFoundException e) {
-                String valueOf = String.valueOf(str);
-                Log.w("MusicContentProvider", valueOf.length() != 0 ? "Could not find ApplicationInfo for package: ".concat(valueOf) : new String("Could not find ApplicationInfo for package: "));
+            } finally {
             }
             if ((packageManager.getApplicationInfo(str, 0).flags & 1) != 0) {
                 return true;

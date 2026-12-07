@@ -389,7 +389,7 @@ public class AppCompatViewInflater {
         }
 
         private void resolveMethod(Context context, String str) {
-            int id;
+            int id = 0;
             String str2;
             Method method;
             while (context != null) {

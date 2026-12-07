@@ -206,6 +206,7 @@ public final class CrashMetricService extends AbstractMetricService implements P
             return delete;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x002c  */

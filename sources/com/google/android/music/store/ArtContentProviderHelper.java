@@ -110,12 +110,7 @@ public class ArtContentProviderHelper {
                         }
                     }
                 });
-            } catch (IOException e) {
-                e = e;
-                Log.e("ArtCPHelper", "Could not create pipe", e);
-                if (parcelFileDescriptorArr != null) {
-                }
-                return null;
+            } finally {
             }
         } catch (IOException e) {
             parcelFileDescriptorArr = null;

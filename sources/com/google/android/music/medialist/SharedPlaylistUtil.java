@@ -16,7 +16,7 @@ public class SharedPlaylistUtil {
     /* JADX WARN: Type inference failed for: r12v1 */
     /* JADX WARN: Type inference failed for: r12v3, types: [java.io.Closeable] */
     public static SharedWithMeSongList getSharedPlaylist(Context context, String shareToken) {
-        ColumnIndexableCursor columnIndexableCursor;
+        ColumnIndexableCursor columnIndexableCursor = null;
         try {
             try {
                 columnIndexableCursor = MusicUtils.safeQuery(context, MusicContent.SharedWithMePlaylist.getUri(shareToken), PLAYLIST_COLS, null, null, null);
@@ -37,14 +37,11 @@ public class SharedPlaylistUtil {
                 SharedWithMeSongList sharedWithMeSongList = new SharedWithMeSongList(-1L, shareToken, columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.NAME, (String) null), columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.DESCRIPTION, (String) null), columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.OWNER_NAME, (String) null), columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.ART_URL, (String) null), columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.OWNER_PROFILE_PHOTO_URL, (String) null));
                 IOUtils.safeClose(columnIndexableCursor);
                 return sharedWithMeSongList;
-            } catch (MusicUtils.QueryException e) {
-                Log.e("SharedPlaylistUtil", "Failed to get shared playlist", e);
-                IOUtils.safeClose(columnIndexableCursor);
-                return null;
+            } finally {
             }
         } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 }

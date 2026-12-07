@@ -96,9 +96,9 @@ public final class BoundItemDecoration extends RecyclerView.ItemDecoration {
 
     /* loaded from: classes.dex */
     public static class ContextDependentDecoration {
-        final String id;
-        final BoundChildDecoration inflatedDecoration;
-        final ContextDependentProperty<BoundChildDecoration> rawDecoration;
+        String id;
+        BoundChildDecoration inflatedDecoration;
+        ContextDependentProperty<BoundChildDecoration> rawDecoration;
 
         public boolean equals(Object obj) {
             if (obj instanceof ContextDependentDecoration) {

@@ -1031,7 +1031,7 @@ public class WebmExtractor implements Extractor {
             int i;
             int i2;
             MediaFormat createImageFormat;
-            int i3;
+            int i3 = 0;
             float f;
             ColorInfo colorInfo;
             int i4;

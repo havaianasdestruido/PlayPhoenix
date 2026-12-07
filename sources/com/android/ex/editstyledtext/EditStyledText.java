@@ -474,7 +474,7 @@ public class EditStyledText extends EditText {
         private int mState;
         private boolean mTextIsFinishedFlag;
         private boolean mWaitInputFlag;
-        final /* synthetic */ EditStyledText this$0;
+        /* synthetic */ EditStyledText this$0;
 
         public void onAction(int mode) {
             onAction(mode, true);
@@ -1061,7 +1061,7 @@ public class EditStyledText extends EditText {
     private class StyledTextConverter {
         private EditStyledText mEST;
         private StyledTextHtmlConverter mHtml;
-        final /* synthetic */ EditStyledText this$0;
+        /* synthetic */ EditStyledText this$0;
 
         public void setStyledTextHtmlConverter(StyledTextHtmlConverter html) {
             this.mHtml = html;

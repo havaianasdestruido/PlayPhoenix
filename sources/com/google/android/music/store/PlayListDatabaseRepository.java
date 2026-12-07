@@ -137,7 +137,7 @@ public class PlayListDatabaseRepository {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public PlayList createPlayList(DatabaseWrapper db, int sourceAccount, String name, String description, String ownerName, int type, String shareToken, String artUrl, String ownerProfilePhotoUrl, String editorArtworkUrl) {
-        SQLiteStatement compilePlayListInsertStatement;
+        SQLiteStatement compilePlayListInsertStatement = null;
         PlayList playList = new PlayList();
         playList.setSourceAccount(sourceAccount);
         playList.setName(name);
@@ -720,14 +720,14 @@ public class PlayListDatabaseRepository {
     public int appendItems(DatabaseWrapper db, long playlistId, Cursor musicCursor, int maxToAdd, boolean canResetPositions, Integer sourceAccount, boolean yieldIfCongested, boolean allOrNone, boolean sync, long playGroupId, int dupeAction) {
         int i;
         int i2;
-        SQLiteStatement sQLiteStatement;
+        SQLiteStatement sQLiteStatement = null;
         int i3;
         long j;
         Item item;
         int i4;
         int i5;
         SQLiteStatement sQLiteStatement2;
-        Item item2;
+        Item item2 = null;
         int i6;
         int i7 = 0;
         if (musicCursor == null) {
@@ -857,6 +857,7 @@ public class PlayListDatabaseRepository {
         } catch (Throwable th) {
             sQLiteStatement = compileItemInsertStatement;
         }
+        throw new AssertionError();
     }
 
     private CacheLocationManager.UuidAndRelativePath getUuidAndRelativeFilePath(String absolutePath) {

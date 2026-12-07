@@ -81,7 +81,7 @@ public class zzjs implements zzjk {
     private zzjq zzf(List<zzqh<zzjq>> list) {
         zzjq zzjqVar;
         zzjq zzjqVar2;
-        zzjy zzjyVar;
+        zzjy zzjyVar = null;
         synchronized (this.zzrU) {
             if (this.zzLh) {
                 return new zzjq(-1);
@@ -96,8 +96,7 @@ public class zzjs implements zzjk {
                 if (j2 == 0) {
                     try {
                         try {
-                        } catch (RemoteException | InterruptedException | ExecutionException | TimeoutException e) {
-                            zzpf.w("Exception while processing an adapter; continuing with other adapters", e);
+                        } finally {
                         }
                         if (zzqhVar2.isDone()) {
                             zzjqVar = zzqhVar2.get();

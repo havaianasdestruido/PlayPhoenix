@@ -46,11 +46,12 @@ public class AddToLibraryHelper {
                 errorMessage = getInformationalMessage();
             }
             if (errorMessage != null) {
+                final String finalMsg = errorMessage;
                 MusicUtils.runOnUiThread(new Runnable() { // from class: com.google.android.music.store.AddToLibraryHelper.Result.1
                     @Override // java.lang.Runnable
                     public void run() {
                         if (MusicUtils.isContextValid(context)) {
-                            Toast.makeText(context, errorMessage, 0).show();
+                            Toast.makeText(context, finalMsg, 0).show();
                         }
                     }
                 }, context);

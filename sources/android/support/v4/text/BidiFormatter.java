@@ -318,7 +318,7 @@ public final class BidiFormatter {
         }
 
         private byte skipTagForward() {
-            char charAt;
+            char charAt = 0;
             int i = this.charIndex;
             while (true) {
                 int i2 = this.charIndex;
@@ -351,7 +351,7 @@ public final class BidiFormatter {
         }
 
         private byte skipTagBackward() {
-            char charAt;
+            char charAt = 0;
             int i = this.charIndex;
             while (true) {
                 int i2 = this.charIndex;

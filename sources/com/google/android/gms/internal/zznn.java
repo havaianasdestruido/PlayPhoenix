@@ -203,6 +203,7 @@ public class zznn extends com.google.android.gms.ads.internal.zzb implements zzo
             }
         } catch (Exception e) {
         }
+        throw new AssertionError();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

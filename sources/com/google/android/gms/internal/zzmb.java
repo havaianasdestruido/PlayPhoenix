@@ -77,8 +77,8 @@ public class zzmb extends zzpe implements zzmc.zza {
 
     @Override // com.google.android.gms.internal.zzmc.zza
     public void zza(zzmi zzmiVar) {
-        zzej zzb;
-        JSONObject jSONObject;
+        zzej zzb = null;
+        JSONObject jSONObject = null;
         zzpf.d("Received ad response.");
         this.zzPF = zzmiVar;
         long elapsedRealtime = com.google.android.gms.ads.internal.zzw.zzdd().elapsedRealtime();

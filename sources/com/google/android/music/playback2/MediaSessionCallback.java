@@ -544,7 +544,7 @@ public class MediaSessionCallback extends MediaSessionCompat.Callback implements
     /* JADX INFO: Access modifiers changed from: private */
     public void playMediaId(final MediaId mediaId, boolean playShuffled) {
         MixDescriptor forRemoteSeed;
-        int queuePosition;
+        int queuePosition = 0;
         int type = mediaId.getType();
         if (type == 5) {
             MixDescriptor.Type mixDescriptorSeedType = MusicContent.RadioStations.getMixDescriptorSeedType(Integer.parseInt(mediaId.getExtData()));

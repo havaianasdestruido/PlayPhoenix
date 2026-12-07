@@ -701,17 +701,13 @@ public final class ExtractorSampleSource implements SampleSource, SampleSource.S
                 }
                 Extractor extractor2 = extractorArr[i];
                 try {
-                } catch (EOFException e) {
-                } catch (Throwable th) {
-                    input.resetPeekPosition();
-                    throw th;
+                } finally {
                 }
                 if (extractor2.sniff(input)) {
                     this.extractor = extractor2;
                     input.resetPeekPosition();
                     break;
                 }
-                continue;
                 input.resetPeekPosition();
                 i++;
             }

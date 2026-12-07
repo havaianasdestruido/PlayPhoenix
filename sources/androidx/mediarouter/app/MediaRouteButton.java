@@ -575,7 +575,7 @@ public class MediaRouteButton extends View {
 
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
-            boolean z;
+            boolean z = false;
             if ("android.net.conn.CONNECTIVITY_CHANGE".equals(intent.getAction()) && this.mIsConnected != (!intent.getBooleanExtra("noConnectivity", false))) {
                 this.mIsConnected = z;
                 for (MediaRouteButton mediaRouteButton : this.mButtons) {

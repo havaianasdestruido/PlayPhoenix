@@ -82,7 +82,7 @@ public final class zzmq extends com.google.android.gms.common.internal.safeparce
     }
 
     protected <T> ParcelFileDescriptor zzj(final byte[] bArr) {
-        final ParcelFileDescriptor.AutoCloseOutputStream autoCloseOutputStream;
+        ParcelFileDescriptor.AutoCloseOutputStream autoCloseOutputStream;
         try {
             ParcelFileDescriptor[] createPipe = ParcelFileDescriptor.createPipe();
             autoCloseOutputStream = new ParcelFileDescriptor.AutoCloseOutputStream(createPipe[1]);
@@ -157,15 +157,11 @@ public final class zzmq extends com.google.android.gms.common.internal.safeparce
                     }
                 }).start();
                 return createPipe[0];
-            } catch (IOException e) {
-                e = e;
-                zzpf.e("Error transporting the ad response", e);
-                com.google.android.gms.ads.internal.zzw.zzdb().zza(e, "LargeParcelTeleporter.pipeData.2");
-                IOUtils.closeQuietly(autoCloseOutputStream);
-                return null;
+            } finally {
             }
         } catch (IOException e) {
             autoCloseOutputStream = null;
         }
+        throw new AssertionError();
     }
 }

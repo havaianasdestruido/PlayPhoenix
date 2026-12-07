@@ -396,7 +396,7 @@ public class ManagedBitmapCache implements InternalBitmapProvider {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public class ReferenceQueueThread extends Thread {
-        final /* synthetic */ ManagedBitmapCache this$0;
+        /* synthetic */ ManagedBitmapCache this$0;
 
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {

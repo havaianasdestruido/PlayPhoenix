@@ -402,6 +402,7 @@ public class RadioContainerLookupRunner implements AsyncRunner {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError();
     }
 
     public static void getRadioPageClusterTypesAndTitles(Context context, String seedId, MixDescriptor.Type seedType, List<MusicContent.RadioStations.ContainerPageClusterType> clusterTypes, List<String> clusterTitles) {

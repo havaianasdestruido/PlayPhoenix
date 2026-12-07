@@ -541,8 +541,8 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
 
     @Override // com.google.android.gms.common.api.GoogleApiClient
     public void zzb(zzaaq zzaaqVar) {
-        String str;
-        Exception exc;
+        String str = null;
+        Exception exc = null;
         this.zzaMk.lock();
         try {
             if (this.zzaNy == null) {

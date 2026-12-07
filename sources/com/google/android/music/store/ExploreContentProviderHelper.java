@@ -210,15 +210,7 @@ public class ExploreContentProviderHelper {
                             contentCache.putMusicGenresResponse(parentGenreId, exploreGenres);
                             return exploreGenres;
                         }
-                    } catch (IOException e) {
-                        e = e;
-                        musicGenresResponse = exploreGenres;
-                        Log.w("MusicExploreCPHelper", e.getMessage(), e);
-                        return musicGenresResponse;
-                    } catch (InterruptedException e) {
-                        musicGenresResponse = exploreGenres;
-                        Log.w("MusicExploreCPHelper", e.getMessage(), e);
-                        return musicGenresResponse;
+                    } finally {
                     }
                 }
                 Log.w("MusicExploreCPHelper", "Incomplete data");

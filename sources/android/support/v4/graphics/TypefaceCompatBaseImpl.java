@@ -103,19 +103,13 @@ public class TypefaceCompatBaseImpl {
                 Typeface createFromInputStream = createFromInputStream(context, inputStream);
                 TypefaceCompatUtil.closeQuietly(inputStream);
                 return createFromInputStream;
-            } catch (IOException e) {
-                TypefaceCompatUtil.closeQuietly(inputStream);
-                return null;
-            } catch (Throwable th) {
-                th = th;
-                inputStream2 = inputStream;
-                TypefaceCompatUtil.closeQuietly(inputStream2);
-                throw th;
+            } finally {
             }
         } catch (IOException e2) {
             inputStream = null;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     private FontResourcesParserCompat.FontFileResourceEntry findBestEntry(FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, int i) {

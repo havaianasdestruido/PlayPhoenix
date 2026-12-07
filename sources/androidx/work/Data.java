@@ -128,8 +128,9 @@ public final class Data {
             } catch (Throwable th) {
                 objectOutputStream = objectOutputStream2;
             }
-        } catch (IOException e) {
+        } finally {
         }
+        throw new AssertionError();
     }
 
     /* JADX WARN: Removed duplicated region for block: B:53:0x004f A[EXC_TOP_SPLITTER, SYNTHETIC] */

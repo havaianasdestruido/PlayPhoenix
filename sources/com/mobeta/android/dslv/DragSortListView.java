@@ -1197,7 +1197,7 @@ public class DragSortListView extends ListView {
     }
 
     private void updateScrollStarts() {
-        int height;
+        int height = 0;
         int paddingTop = getPaddingTop();
         float height2 = (getHeight() - paddingTop) - getPaddingBottom();
         float f = paddingTop;

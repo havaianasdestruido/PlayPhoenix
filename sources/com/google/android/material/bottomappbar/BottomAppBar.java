@@ -41,10 +41,10 @@ public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedB
     AnimatorListenerAdapter fabAnimationListener;
     private int fabAnimationMode;
     private boolean fabAttached;
-    private final int fabOffsetEndMode;
+    private int fabOffsetEndMode;
     TransformationCallback<FloatingActionButton> fabTransformationCallback;
     private boolean hideOnScroll;
-    private final MaterialShapeDrawable materialShapeDrawable;
+    private MaterialShapeDrawable materialShapeDrawable;
     private Animator menuAnimator;
     private Animator modeAnimator;
 
@@ -490,8 +490,8 @@ public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedB
 
     /* loaded from: classes.dex */
     public static class Behavior extends HideBottomViewOnScrollBehavior<BottomAppBar> {
-        private final Rect fabContentRect;
-        private final View.OnLayoutChangeListener fabLayoutListener;
+        private Rect fabContentRect;
+        private View.OnLayoutChangeListener fabLayoutListener;
         private WeakReference<BottomAppBar> viewRef;
 
         public Behavior() {

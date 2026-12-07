@@ -51,5 +51,6 @@ abstract class MaxFreeSpaceDeletionStrategy extends BaseDeletionStrategy {
         } catch (Throwable th) {
             cursor = null;
         }
+        throw new AssertionError();
     }
 }

@@ -114,6 +114,7 @@ public class HelpFeedbackUtil {
         } catch (Throwable th) {
             fileInputStream = null;
         }
+        throw new AssertionError();
     }
 
     private static Account getAccount() {

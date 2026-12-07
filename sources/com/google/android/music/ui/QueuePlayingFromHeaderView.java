@@ -395,7 +395,7 @@ public class QueuePlayingFromHeaderView extends RelativeLayout implements View.O
             @Override // com.google.android.music.utils.async.AsyncRunner
             public void backgroundTask() {
                 ColumnIndexableCursor columnIndexableCursor;
-                Throwable th;
+                Throwable th = null;
                 long localId = container.getLocalId();
                 if (localId < 0) {
                     String valueOf = String.valueOf(QueuePlayingFromHeaderView.this.mContainerDescriptor);
@@ -722,7 +722,7 @@ public class QueuePlayingFromHeaderView extends RelativeLayout implements View.O
     }
 
     private void updateInfo(ContainerDescriptor container) {
-        String str;
+        String str = null;
         Resources resources = getResources();
         int i = AnonymousClass8.$SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[container.getType().ordinal()];
         if (i == 1) {

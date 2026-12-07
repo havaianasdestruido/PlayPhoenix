@@ -67,7 +67,7 @@ public class zzpz {
     }
 
     public String zza(StackTraceElement[] stackTraceElementArr, String str) {
-        int i;
+        int i = 0;
         int i2;
         String str2;
         while (true) {

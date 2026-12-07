@@ -13,13 +13,13 @@ public final class NearbyAlertRequest extends com.google.android.gms.common.inte
     private final int zzbFo;
     @Deprecated
     private final PlaceFilter zzbFp;
-    private final NearbyAlertFilter zzbFq;
+    private NearbyAlertFilter zzbFq;
     private final boolean zzbFr;
     private final int zzbFs;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public NearbyAlertRequest(int i, int i2, int i3, PlaceFilter placeFilter, NearbyAlertFilter nearbyAlertFilter, boolean z, int i4, int i5) {
-        NearbyAlertFilter createNearbyAlertFilterWithPlaceTypes;
+        NearbyAlertFilter createNearbyAlertFilterWithPlaceTypes = null;
         this.mPriority = 110;
         this.mVersionCode = i;
         this.zzbDm = i2;

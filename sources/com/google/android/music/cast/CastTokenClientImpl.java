@@ -215,19 +215,14 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
                     Log.w("MusicCast", "Unable to fetch cast token from server!", e);
                     MusicRequest.releaseResponse(httpPost, httpResponse);
                     return null;
-                } catch (InterruptedException e) {
-                    Log.w("MusicCast", "Unable to fetch cast token from server!", e);
-                    MusicRequest.releaseResponse(httpPost, httpResponse);
-                    return null;
                 }
             } catch (Throwable th3) {
                 th = th3;
                 str = remoteEndpointId;
             }
-        } catch (UnsupportedEncodingException e5) {
-            Log.w("MusicCast", "Could not encode params -- should not happen!", e5);
-            return null;
+        } finally {
         }
+        throw new AssertionError();
     }
 
     @Override // com.google.android.music.cast.CastTokenClient

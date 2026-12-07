@@ -741,7 +741,7 @@ public class DrawerLayout extends ViewGroup {
     @Override // android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         WindowInsets rootWindowInsets;
-        int i5;
+        int i5 = 0;
         float f;
         int i6;
         this.mInLayout = true;

@@ -44,7 +44,7 @@ public final class DirStatsCapture {
                     return j;
                 }
             }
-        } catch (IOException | SecurityException e3) {
+        } catch (SecurityException e3) {
             j = 0;
         }
         return j;
@@ -153,14 +153,14 @@ public final class DirStatsCapture {
         /* JADX WARN: Type inference failed for: r2v6, types: [int] */
         private long scanDir(Dir dir) throws IOException {
             long j;
-            Throwable e;
-            File[] listFiles;
+            Throwable e = null;
+            File[] listFiles = null;
             SystemHealthProto.PackageMetric.DirStats.Builder dirPath = SystemHealthProto.PackageMetric.DirStats.newBuilder().setDirPath(dir.relativeDir);
             long j2 = 0;
             j2 = 0;
             try {
                 listFiles = dir.getFile().listFiles();
-            } catch (IOException | SecurityException e2) {
+            } catch (SecurityException e2) {
                 j = j2;
                 e = e2;
             }

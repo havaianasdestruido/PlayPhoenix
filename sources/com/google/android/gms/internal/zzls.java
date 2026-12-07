@@ -198,8 +198,8 @@ public class zzls implements Callable<zzow> {
                 zzhy zzhyVar = new zzhy() { // from class: com.google.android.gms.internal.zzls.1.1
                     @Override // com.google.android.gms.internal.zzhy
                     public void zza(zzqr zzqrVar, Map<String, String> map) {
-                        JSONObject jSONObject;
-                        boolean z;
+                        JSONObject jSONObject = null;
+                        boolean z = false;
                         try {
                             String str2 = map.get("success");
                             String str3 = map.get("failure");
@@ -218,7 +218,7 @@ public class zzls implements Callable<zzow> {
                             if (z) {
                                 JSONArray optJSONArray = jSONObject.optJSONArray("ads");
                                 if (optJSONArray != null && optJSONArray.length() > 0) {
-                                    zzqeVar.zzi(optJSONArray.getJSONObject(0));
+                                    try { zzqeVar.zzi(optJSONArray.getJSONObject(0)); } catch (JSONException e) { zzpf.e("Error parsing json", e); }
                                     return;
                                 }
                                 zzls.this.zzY(3);

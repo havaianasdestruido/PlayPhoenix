@@ -114,7 +114,7 @@ public class zzcgo {
     }
 
     private static boolean zzq(Context context, Intent intent) {
-        List<ResolveInfo> queryIntentActivities;
+        List<ResolveInfo> queryIntentActivities = null;
         try {
             queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 64);
         } catch (RuntimeException e) {

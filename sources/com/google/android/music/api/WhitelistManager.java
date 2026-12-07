@@ -198,9 +198,7 @@ public class WhitelistManager {
                 Log.e("WhitelistManager", "Certificate generation exception");
                 return false;
             }
-        } catch (CertificateException e4) {
-            Log.e("WhitelistManager", "Missing CertificateFactory");
-            return false;
+        } finally {
         }
     }
 

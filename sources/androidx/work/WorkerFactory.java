@@ -9,7 +9,7 @@ public abstract class WorkerFactory {
     public abstract ListenableWorker createWorker(Context context, String str, WorkerParameters workerParameters);
 
     public final ListenableWorker createWorkerWithDefaultFallback(Context context, String str, WorkerParameters workerParameters) {
-        ListenableWorker listenableWorker;
+        ListenableWorker listenableWorker = null;
         ListenableWorker createWorker = createWorker(context, str, workerParameters);
         if (createWorker == null) {
             Class cls = null;

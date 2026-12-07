@@ -47,17 +47,17 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
     private PorterDuff.Mode backgroundTintMode;
     boolean compatPadding;
     private int customSize;
-    private final ExpandableWidgetHelper expandableWidgetHelper;
-    private final AppCompatImageHelper imageHelper;
+    private ExpandableWidgetHelper expandableWidgetHelper;
+    private AppCompatImageHelper imageHelper;
     private PorterDuff.Mode imageMode;
     private int imagePadding;
     private ColorStateList imageTint;
     private FloatingActionButtonImpl impl;
     private int maxImageSize;
     private ColorStateList rippleColor;
-    final Rect shadowPadding;
+    Rect shadowPadding;
     private int size;
-    private final Rect touchArea;
+    private Rect touchArea;
 
     /* loaded from: classes.dex */
     public static abstract class OnVisibilityChangedListener {
@@ -703,7 +703,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
 
     /* loaded from: classes.dex */
     class TransformationCallbackWrapper<T extends FloatingActionButton> implements FloatingActionButtonImpl.InternalTransformationCallback {
-        private final TransformationCallback<T> listener;
+        private TransformationCallback<T> listener;
 
         TransformationCallbackWrapper(TransformationCallback<T> listener) {
             this.listener = listener;

@@ -171,7 +171,7 @@ class MusicDownstreamReader extends DownstreamReader {
             }
             if (track != null) {
                 try {
-                    this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(track, null));
+                    try { this.mMergeQueue.put(new AbstractSyncAdapter.DownstreamMergeQueueEntry(track, null)); } catch (InterruptedException e) { throw new SoftSyncException(e); }
                 } catch (ClosableBlockingQueue.QueueClosedException e2) {
                     if (Log.isLoggable("MusicSyncAdapter", 2)) {
                         Log.v("MusicSyncAdapter", "Failed to put an entry into the merge queue.  Bailing.");

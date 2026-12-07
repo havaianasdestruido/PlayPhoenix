@@ -6,7 +6,7 @@ import com.google.android.gms.common.ConnectionResult;
 public class zzza extends zzys {
     zzza(zzzt z) { super(z); }
     private zzzl zzaKC;
-    private final com.google.android.gms.common.util.zza<zzyn<?>> zzaMK;
+    private com.google.android.gms.common.util.zza<zzyn<?>> zzaMK;
 
     @Override // com.google.android.gms.internal.zzys, com.google.android.gms.internal.zzzs
     public void onStart() {

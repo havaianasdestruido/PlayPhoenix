@@ -106,6 +106,7 @@ public final class GoogleSettingsContract {
                 } catch (Throwable th) {
                 }
             }
+            throw new AssertionError();
         }
 
         private static void putCache(UriCacheValue uriCacheValue, Object obj, String str, String str2) {

@@ -60,16 +60,7 @@ public class zzn extends zzd {
                     }
                     return false;
                 }
-            } catch (FileNotFoundException e4) {
-                zze("Error creating clientId file", e4);
-                if (fileOutputStream != null) {
-                    try {
-                        fileOutputStream.close();
-                    } catch (IOException e5) {
-                        zze("Failed to close clientId writing stream", e5);
-                    }
-                }
-                return false;
+            } finally {
             }
         } catch (Throwable th) {
             if (fileOutputStream != null) {

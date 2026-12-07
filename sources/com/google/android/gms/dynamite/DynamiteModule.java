@@ -314,8 +314,8 @@ public final class DynamiteModule {
     }
 
     public static int zzb(Context context, String str, boolean z) {
-        Class<?> loadClass;
-        Field declaredField;
+        Class<?> loadClass = null;
+        Field declaredField = null;
         Boolean bool;
         synchronized (DynamiteModule.class) {
             Boolean bool2 = zzbiq;
@@ -323,7 +323,7 @@ public final class DynamiteModule {
                 try {
                     loadClass = context.getApplicationContext().getClassLoader().loadClass(DynamiteLoaderClassLoader.class.getName());
                     declaredField = loadClass.getDeclaredField("sClassLoader");
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException e) {
+                } catch (ClassNotFoundException | NoSuchFieldException e) {
                     String valueOf = String.valueOf(e);
                     StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 30);
                     sb.append("Failed to load module via V2: ");

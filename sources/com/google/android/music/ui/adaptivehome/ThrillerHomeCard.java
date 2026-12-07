@@ -75,7 +75,7 @@ public class ThrillerHomeCard extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        int i;
+        int i = 0;
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
         int measuredWidth = getMeasuredWidth();
         float f = measuredWidth;

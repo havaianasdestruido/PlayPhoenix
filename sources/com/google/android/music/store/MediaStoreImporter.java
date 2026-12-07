@@ -579,7 +579,7 @@ public class MediaStoreImporter {
     }
 
     private void importMediaStoreGenre(TagNormalizer normalizer, HashSet<Long> audioIds) {
-        ColumnIndexableCursor columnIndexableCursor;
+        ColumnIndexableCursor columnIndexableCursor = null;
         ColumnIndexableCursor columnIndexableCursor2;
         DatabaseWrapper databaseWrapper;
         if (audioIds == null || !audioIds.isEmpty()) {
@@ -794,9 +794,9 @@ public class MediaStoreImporter {
         boolean z2;
         boolean z3;
         Cursor cursor;
-        boolean z4;
-        ContentObserver contentObserver;
-        boolean z5;
+        boolean z4 = false;
+        ContentObserver contentObserver = null;
+        boolean z5 = false;
         PlayList playList = new PlayList();
         String sourceId = String.valueOf(mediaStorePlaylistId);
         SQLiteStatement valueOf = null;
@@ -904,7 +904,7 @@ public class MediaStoreImporter {
             z = false;
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z);
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
         try {
             if (!z) {

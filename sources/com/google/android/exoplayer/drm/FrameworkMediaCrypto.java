@@ -4,7 +4,7 @@ import android.media.MediaCrypto;
 
 /* loaded from: classes.dex */
 public final class FrameworkMediaCrypto implements ExoMediaCrypto {
-    private final MediaCrypto mediaCrypto;
+    private MediaCrypto mediaCrypto;
 
     public MediaCrypto getWrappedMediaCrypto() {
         return this.mediaCrypto;

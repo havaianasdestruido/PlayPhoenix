@@ -182,6 +182,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
         processAtomEnded(position);
         if (z) {
         }
+        throw new AssertionError();
     }
 
     private void processAtomEnded(long atomEndPosition) throws ParserException {

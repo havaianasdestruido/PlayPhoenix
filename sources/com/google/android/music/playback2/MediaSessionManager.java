@@ -187,7 +187,7 @@ public class MediaSessionManager implements MusicPlaybackService.Listener {
         this.mMediaSession.setPlaybackState(builder.build());
     }
 
-    private void updateMediaSessionPlaystate(int playerState, long positionMillis, final String errorMsg, final int toastMsgIdExtra) {
+    private void updateMediaSessionPlaystate(int playerState, long positionMillis, String errorMsg, final int toastMsgIdExtra) {
         int i;
         PlayQueueItem queueItem = this.mState.getQueueItem();
         float f = 0.0f;

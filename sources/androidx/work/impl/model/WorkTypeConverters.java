@@ -208,8 +208,7 @@ public class WorkTypeConverters {
                             } else {
                                 try {
                                     break;
-                                } catch (IOException e) {
-                                    ThrowableExtension.printStackTrace(e);
+                                } finally {
                                 }
                             }
                         }
@@ -255,6 +254,7 @@ public class WorkTypeConverters {
         } catch (Throwable th) {
             objectOutputStream = objectOutputStream2;
         }
+        throw new AssertionError();
     }
 
     /* JADX WARN: Removed duplicated region for block: B:55:0x005c A[EXC_TOP_SPLITTER, SYNTHETIC] */

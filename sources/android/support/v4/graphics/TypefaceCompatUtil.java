@@ -28,9 +28,7 @@ public class TypefaceCompatUtil {
         String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
         for (int i = 0; i < 100; i++) {
             File file = new File(cacheDir, str + i);
-            if (file.createNewFile()) {
-                return file;
-            }
+            try { if (file.createNewFile()) { return file; } } catch (IOException ignored) {}
         }
         return null;
     }
@@ -119,6 +117,7 @@ public class TypefaceCompatUtil {
             }
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     public static boolean copyToFile(File file, Resources resources, int i) {

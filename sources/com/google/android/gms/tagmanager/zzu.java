@@ -202,26 +202,25 @@ public class zzu implements DataLayer.zzc {
             objectOutputStream = null;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     private Object zzW(byte[] bArr) {
-        ObjectInputStream objectInputStream;
+        ObjectInputStream objectInputStream = null;
         ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
         ObjectInputStream objectInputStream2 = null;
         try {
             objectInputStream = new ObjectInputStream(byteArrayInputStream);
         } catch (IOException e) {
             objectInputStream = null;
-        } catch (ClassNotFoundException e2) {
-            objectInputStream = null;
         } catch (Throwable th) {
-            th = th;
+            objectInputStream = null;
         }
         try {
             Object readObject = objectInputStream.readObject();
             try {
                 objectInputStream.close();
-                byteArrayInputStream.close();
+                try { byteArrayInputStream.close(); } catch (IOException ignored) {}
             } catch (IOException e3) {
             }
             return readObject;

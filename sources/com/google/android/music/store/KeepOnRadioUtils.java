@@ -91,8 +91,7 @@ public final class KeepOnRadioUtils {
                         String valueOf3 = String.valueOf(e4.getMessage());
                         Log.e("KeepOnRadio", valueOf3.length() != 0 ? "Interrupted while updating pinned radio. ".concat(valueOf3) : new String("Interrupted while updating pinned radio. "));
                     }
-                } catch (IOException e) {
-                    str = null;
+                } finally {
                 }
                 return z;
             } finally {
@@ -227,6 +226,7 @@ public final class KeepOnRadioUtils {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError();
     }
 
     private static void addMusicIdsOfCachedSubmittedRadioSongs(DatabaseWrapper db, long radioStationId, ArrayList<Long> musicIds) {

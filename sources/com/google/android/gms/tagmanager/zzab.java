@@ -19,7 +19,7 @@ class zzab extends FunctionCallImplementation {
     @Override // com.google.android.gms.tagmanager.FunctionCallImplementation
     public zzak.zza evaluate(Map<String, zzak.zza> map) {
         String str;
-        byte[] decode;
+        byte[] decode = null;
         String encodeToString;
         zzak.zza zzaVar = map.get(zzcuq);
         if (zzaVar == null || zzaVar == zzcw.zzYM()) {

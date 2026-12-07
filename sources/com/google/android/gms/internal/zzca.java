@@ -30,14 +30,13 @@ public abstract class zzca implements Callable {
     @Override // java.util.concurrent.Callable
     /* renamed from: zzbj */
     public Void call() throws Exception {
-        long nanoTime;
-        Method zzb;
+        long nanoTime = 0L;
+        Method zzb = null;
         try {
             nanoTime = System.nanoTime();
             zzb = this.zzpy.zzb(this.className, this.zzrb);
             this.zzrd = zzb;
-        } catch (IllegalAccessException e) {
-        } catch (InvocationTargetException e2) {
+        } finally {
         }
         if (zzb == null) {
             return null;

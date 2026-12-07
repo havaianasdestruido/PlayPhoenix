@@ -352,7 +352,7 @@ public final class MediaBrowserCompat {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
     public static class MediaBrowserImplBase implements MediaBrowserImpl, MediaBrowserServiceCallbackImpl {
-        final ConnectionCallback mCallback;
+        ConnectionCallback mCallback;
         Messenger mCallbacksMessenger;
         final Context mContext;
         private Bundle mExtras;
@@ -963,7 +963,7 @@ public final class MediaBrowserCompat {
     /* loaded from: classes.dex */
     private static class ItemReceiver extends ResultReceiver {
         ItemReceiver(android.os.Parcel in) { super(in); }
-        private final ItemCallback mCallback;
+        private ItemCallback mCallback;
         private final String mMediaId;
 
         @Override // android.support.v4.os.ResultReceiver
@@ -987,7 +987,7 @@ public final class MediaBrowserCompat {
     /* loaded from: classes.dex */
     private static class SearchResultReceiver extends ResultReceiver {
         SearchResultReceiver(android.os.Parcel in) { super(in); }
-        private final SearchCallback mCallback;
+        private SearchCallback mCallback;
         private final Bundle mExtras;
         private final String mQuery;
 
@@ -1016,8 +1016,8 @@ public final class MediaBrowserCompat {
     /* loaded from: classes.dex */
     private static class CustomActionResultReceiver extends ResultReceiver {
         CustomActionResultReceiver(android.os.Parcel in) { super(in); }
-        private final String mAction;
-        private final CustomActionCallback mCallback;
+        private String mAction;
+        private CustomActionCallback mCallback;
         private final Bundle mExtras;
 
         @Override // android.support.v4.os.ResultReceiver

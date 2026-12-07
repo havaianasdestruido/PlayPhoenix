@@ -76,7 +76,7 @@ final class PreInitPrimesApi implements PrimesApi {
     /* renamed from: com.google.android.libraries.performance.primes.PreInitPrimesApi$1  reason: invalid class name */
     /* loaded from: classes.dex */
     class AnonymousClass1 implements ScheduledApiCall {
-        final /* synthetic */ Runnable val$runnable;
+        /* synthetic */ Runnable val$runnable;
 
         @Override // com.google.android.libraries.performance.primes.PreInitPrimesApi.ScheduledApiCall
         public void callApi(ConfiguredPrimesApi primesApi) {

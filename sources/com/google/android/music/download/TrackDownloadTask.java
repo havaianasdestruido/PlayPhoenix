@@ -275,66 +275,6 @@ public class TrackDownloadTask extends BaseDownloadTask<TrackDownloadRequest, Tr
                             iArr5[i5] = iArr5[i5] + packetLatencyCounts5[i5];
                             i5++;
                         }
-                    } catch (ServiceUnavailableException e7) {
-                        logServiceUnavailableEvent();
-                        setServerSpecificRetryTime(e7.getRetryAfterInSeconds());
-                        if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {
-                            this.mFirstByteLatencyMillis = this.mMplayHandler.getFirstByteLatencyMillis();
-                            this.mReceivedFirstByte = true;
-                        }
-                        int[] packetLatencyCounts6 = this.mMplayHandler.getPacketLatencyCounts();
-                        int i6 = 0;
-                        while (true) {
-                            int[] iArr6 = this.mPacketLatencyCounts;
-                            if (i6 >= iArr6.length) {
-                                this.mMplayHandler.releaseConnection();
-                                return 2;
-                            }
-                            iArr6[i6] = iArr6[i6] + packetLatencyCounts6[i6];
-                            i6++;
-                        }
-                    } catch (HttpResponseException e8) {
-                        int statusCode = e8.getStatusCode();
-                        logHttpErrorEvent(statusCode);
-                        if (statusCode < 400 || statusCode >= 500) {
-                            if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {
-                                this.mFirstByteLatencyMillis = this.mMplayHandler.getFirstByteLatencyMillis();
-                                this.mReceivedFirstByte = true;
-                            }
-                            int[] packetLatencyCounts7 = this.mMplayHandler.getPacketLatencyCounts();
-                            int i7 = 0;
-                            while (true) {
-                                int[] iArr7 = this.mPacketLatencyCounts;
-                                if (i7 >= iArr7.length) {
-                                    break;
-                                }
-                                iArr7[i7] = iArr7[i7] + packetLatencyCounts7[i7];
-                                i7++;
-                            }
-                        } else {
-                            if (statusCode == 401) {
-                                updateFailed(4);
-                            } else if (statusCode == 404) {
-                                updateFailed(12);
-                            } else {
-                                updateFailed(1);
-                            }
-                            if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {
-                                this.mFirstByteLatencyMillis = this.mMplayHandler.getFirstByteLatencyMillis();
-                                this.mReceivedFirstByte = true;
-                            }
-                            int[] packetLatencyCounts8 = this.mMplayHandler.getPacketLatencyCounts();
-                            int i8 = 0;
-                            while (true) {
-                                int[] iArr8 = this.mPacketLatencyCounts;
-                                if (i8 >= iArr8.length) {
-                                    this.mMplayHandler.releaseConnection();
-                                    return 5;
-                                }
-                                iArr8[i8] = iArr8[i8] + packetLatencyCounts8[i8];
-                                i8++;
-                            }
-                        }
                     }
                     if (!this.mMplayHandler.downloadSucceeded()) {
                         if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {
@@ -377,88 +317,9 @@ public class TrackDownloadTask extends BaseDownloadTask<TrackDownloadRequest, Tr
                         iArr10[i10] = iArr10[i10] + packetLatencyCounts10[i10];
                         i10++;
                     }
-                } catch (WoodstockMissingSessionTokenException e9) {
-                    if (((TrackDownloadRequest) this.mDownloadRequest).getPriority() == TrackDownloadRequest.PRIORITY_STREAM) {
-                        if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {
-                            this.mFirstByteLatencyMillis = this.mMplayHandler.getFirstByteLatencyMillis();
-                            this.mReceivedFirstByte = true;
-                        }
-                        int[] packetLatencyCounts11 = this.mMplayHandler.getPacketLatencyCounts();
-                        int i11 = 0;
-                        while (true) {
-                            int[] iArr11 = this.mPacketLatencyCounts;
-                            if (i11 >= iArr11.length) {
-                                this.mMplayHandler.releaseConnection();
-                                return 1;
-                            }
-                            iArr11[i11] = iArr11[i11] + packetLatencyCounts11[i11];
-                            i11++;
-                        }
-                    } else {
-                        if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {
-                            this.mFirstByteLatencyMillis = this.mMplayHandler.getFirstByteLatencyMillis();
-                            this.mReceivedFirstByte = true;
-                        }
-                        int[] packetLatencyCounts12 = this.mMplayHandler.getPacketLatencyCounts();
-                        int i12 = 0;
-                        while (true) {
-                            int[] iArr12 = this.mPacketLatencyCounts;
-                            if (i12 >= iArr12.length) {
-                                this.mMplayHandler.releaseConnection();
-                                return 5;
-                            }
-                            iArr12[i12] = iArr12[i12] + packetLatencyCounts12[i12];
-                            i12++;
-                        }
-                    }
-                } catch (InterruptedIOException e10) {
-                    InterruptedException interruptedException = new InterruptedException();
-                    interruptedException.initCause(e10);
-                    throw interruptedException;
+                } finally {
                 }
-            } catch (UnsupportedAudioTypeException e11) {
-                String valueOf6 = String.valueOf(e11.getAudioType());
-                Log.e("TrackDownloadTask", valueOf6.length() != 0 ? "Download failed because of unsupported audio type: ".concat(valueOf6) : new String("Download failed because of unsupported audio type: "));
-                updateFailed(8);
-                if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {
-                    this.mFirstByteLatencyMillis = this.mMplayHandler.getFirstByteLatencyMillis();
-                    this.mReceivedFirstByte = true;
-                }
-                int[] packetLatencyCounts13 = this.mMplayHandler.getPacketLatencyCounts();
-                int i13 = 0;
-                while (true) {
-                    int[] iArr13 = this.mPacketLatencyCounts;
-                    if (i13 >= iArr13.length) {
-                        this.mMplayHandler.releaseConnection();
-                        return 5;
-                    }
-                    iArr13[i13] = iArr13[i13] + packetLatencyCounts13[i13];
-                    i13++;
-                }
-            } catch (SocketTimeoutException e12) {
-                if (this.LOGV) {
-                    String valueOf7 = String.valueOf(getDownloadRequest());
-                    StringBuilder sb5 = new StringBuilder(String.valueOf(valueOf7).length() + 29);
-                    sb5.append("Download: \"");
-                    sb5.append(valueOf7);
-                    sb5.append("\" socket timed out");
-                    Log.i("TrackDownloadTask", sb5.toString());
-                }
-                if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {
-                    this.mFirstByteLatencyMillis = this.mMplayHandler.getFirstByteLatencyMillis();
-                    this.mReceivedFirstByte = true;
-                }
-                int[] packetLatencyCounts14 = this.mMplayHandler.getPacketLatencyCounts();
-                int i14 = 0;
-                while (true) {
-                    int[] iArr14 = this.mPacketLatencyCounts;
-                    if (i14 >= iArr14.length) {
-                        this.mMplayHandler.releaseConnection();
-                        return 3;
-                    }
-                    iArr14[i14] = iArr14[i14] + packetLatencyCounts14[i14];
-                    i14++;
-                }
+            } finally {
             }
         } catch (Throwable th) {
             if (!this.mReceivedFirstByte && this.mMplayHandler.getFirstByteLatencyMillis() > 0) {

@@ -80,6 +80,8 @@ public class WebSocketMultiplexer {
                 try {
                     WebSocketMultiplexer.this.mStartupLatch.countDown();
                     WebSocketMultiplexer.this.selectorLoop();
+                } catch (IOException e) {
+                    Log.e("WebSocketMultiplexer", "Selector loop error", e);
                 } finally {
                     try {
                     } finally {

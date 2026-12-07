@@ -283,6 +283,7 @@ public class MusicEventLogger {
         } else {
             return playEventLoggerWrapper;
         }
+        throw new AssertionError();
     }
 
     public void flush() {

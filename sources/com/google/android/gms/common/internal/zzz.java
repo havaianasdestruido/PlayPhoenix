@@ -19,7 +19,7 @@ public class zzz {
     }
 
     private static void zzbe(Context context) {
-        Bundle bundle;
+        Bundle bundle = null;
         synchronized (zzuq) {
             if (zzPZ) {
                 return;

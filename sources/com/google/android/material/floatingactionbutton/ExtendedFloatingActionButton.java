@@ -25,13 +25,13 @@ import java.util.List;
 public class ExtendedFloatingActionButton extends MaterialButton implements CoordinatorLayout.AttachedBehavior {
     public ExtendedFloatingActionButton(android.content.Context context) { super(context); }
     public ExtendedFloatingActionButton(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
-    private final CoordinatorLayout.Behavior<ExtendedFloatingActionButton> behavior;
-    private final MotionStrategy extendStrategy;
-    private final MotionStrategy hideStrategy;
+    private CoordinatorLayout.Behavior<ExtendedFloatingActionButton> behavior;
+    private MotionStrategy extendStrategy;
+    private MotionStrategy hideStrategy;
     private boolean isExtended;
     private boolean isUsingPillCorner;
-    private final MotionStrategy showStrategy;
-    private final MotionStrategy shrinkStrategy;
+    private MotionStrategy showStrategy;
+    private MotionStrategy shrinkStrategy;
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_ExtendedFloatingActionButton_Icon;
     static final Property<View, Float> WIDTH = new Property<View, Float>(Float.class, "width") { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.4
         @Override // android.util.Property

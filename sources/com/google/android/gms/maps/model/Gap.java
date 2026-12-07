@@ -3,7 +3,7 @@ package com.google.android.gms.maps.model;
 /* loaded from: classes.dex */
 public final class Gap extends PatternItem {
     public Gap(float length) { super(2, Float.valueOf(length)); }
-    public final float length;
+    public float length;
 
     @Override // com.google.android.gms.maps.model.PatternItem
     public String toString() {

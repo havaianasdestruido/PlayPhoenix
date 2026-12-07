@@ -43,8 +43,8 @@ public final class WearMetadataSyncTask {
                     }
                     return;
                 } finally {
+                    build.disconnect();
                 }
-                build.disconnect();
             }
         });
     }

@@ -18,17 +18,17 @@ public class Slider extends View {
     public Slider(android.content.Context context) { super(context); }
     public Slider(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private ColorStateList activeTrackColor;
-    private final Paint activeTrackPaint;
+    private Paint activeTrackPaint;
     private LabelFormatter formatter;
-    private final Paint haloPaint;
+    private Paint haloPaint;
     private int haloRadius;
     private ColorStateList inactiveTrackColor;
-    private final Paint inactiveTrackPaint;
-    private final Drawable label;
+    private Paint inactiveTrackPaint;
+    private Drawable label;
     private int labelHeight;
     private String labelText;
-    private final Rect labelTextBounds;
-    private final Paint labelTextPaint;
+    private Rect labelTextBounds;
+    private Paint labelTextPaint;
     private int labelTextTopOffset;
     private int labelTopOffset;
     private int labelWidth;
@@ -36,14 +36,14 @@ public class Slider extends View {
     private float stepSize;
     private ColorStateList textColor;
     private ColorStateList thumbColor;
-    private final MaterialShapeDrawable thumbDrawable;
+    private MaterialShapeDrawable thumbDrawable;
     private boolean thumbIsPressed;
-    private final Paint thumbPaint;
+    private Paint thumbPaint;
     private float thumbPosition;
     private int thumbRadius;
     private ColorStateList tickColor;
     private float[] ticksCoordinates;
-    private final Paint ticksPaint;
+    private Paint ticksPaint;
     private int trackSidePadding;
     private int trackTop;
     private int trackTopDiscrete;
@@ -69,7 +69,7 @@ public class Slider extends View {
     /* renamed from: com.google.android.material.slider.Slider$1  reason: invalid class name */
     /* loaded from: classes.dex */
     public class AnonymousClass1 implements View.OnFocusChangeListener {
-        final /* synthetic */ Slider this$0;
+        /* synthetic */ Slider this$0;
 
         @Override // android.view.View.OnFocusChangeListener
         public void onFocusChange(View v, boolean hasFocus) {
@@ -287,7 +287,7 @@ public class Slider extends View {
     }
 
     private void drawTrack(Canvas canvas, int width, int top) {
-        int i;
+        int i = 0;
         float f = this.trackSidePadding + (this.thumbPosition * width);
         if (f < i + width) {
             float f2 = top;

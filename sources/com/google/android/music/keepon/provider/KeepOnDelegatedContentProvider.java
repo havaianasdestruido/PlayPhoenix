@@ -106,7 +106,7 @@ public class KeepOnDelegatedContentProvider extends BaseDelegatedContentProvider
                 bool = true;
                 try {
                     valueOf = Float.valueOf(((float) byItem.getDownloadedSongCount()) / ((float) byItem.getSongCount()));
-                } catch (DataNotFoundException e) {
+                } finally {
                 }
             } catch (Throwable th) {
                 this.mStore.endRead(beginRead);

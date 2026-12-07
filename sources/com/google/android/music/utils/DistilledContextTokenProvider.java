@@ -13,7 +13,7 @@ public class DistilledContextTokenProvider {
 
     public String getDistilledContext() {
         ColumnIndexableCursor columnIndexableCursor;
-        Throwable th;
+        Throwable th = null;
         MusicUtils.assertNotMainThread();
         String str = null;
         try {
@@ -34,5 +34,6 @@ public class DistilledContextTokenProvider {
             columnIndexableCursor = null;
             th = th3;
         }
+        throw new AssertionError();
     }
 }

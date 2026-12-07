@@ -2665,7 +2665,7 @@ public interface zzaj {
         @Override // com.google.android.gms.internal.zzcgg
         /* renamed from: zzu */
         public zzi mergeFrom(zzcfx zzcfxVar) throws IOException {
-            zzcgg zzcggVar;
+            zzcgg zzcggVar = null;
             while (true) {
                 int zzamJ = zzcfxVar.zzamJ();
                 if (zzamJ == 0) {

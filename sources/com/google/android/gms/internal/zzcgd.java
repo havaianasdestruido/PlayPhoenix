@@ -89,7 +89,7 @@ public class zzcgd implements Cloneable {
 
     /* renamed from: zzanf */
     public final zzcgd clone() {
-        Object clone;
+        Object clone = null;
         zzcgd zzcgdVar = new zzcgd();
         try {
             zzcgdVar.Gn = this.Gn;

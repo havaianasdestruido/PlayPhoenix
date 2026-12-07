@@ -58,5 +58,6 @@ public final class SoundSearchContract {
             return null;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 }

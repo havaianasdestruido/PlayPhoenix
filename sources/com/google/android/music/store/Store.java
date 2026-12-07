@@ -451,7 +451,7 @@ public class Store extends BaseStore {
 
     public Pair<String, String> getPlaylistRemoteIdAndVersion(long playlistId) {
         ColumnIndexableCursor columnIndexableCursor;
-        Throwable th;
+        Throwable th = null;
         DatabaseWrapper beginRead = beginRead();
         try {
             columnIndexableCursor = beginRead.query("LISTS", new String[]{"SourceId", "_sync_version"}, "Id=? AND SourceAccount != 0", new String[]{Long.toString(playlistId)}, (String) null, (String) null, (String) null);
@@ -476,6 +476,7 @@ public class Store extends BaseStore {
             columnIndexableCursor = null;
             th = th3;
         }
+        throw new AssertionError();
     }
 
     public ContentIdentifier getPreferredMusicId(ContentIdentifier id, int preference) throws FileNotFoundException {
@@ -614,6 +615,7 @@ public class Store extends BaseStore {
             return contentIdentifier;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     public void updateStreamAuthId(long id, String streamAuthId) {
@@ -1190,7 +1192,7 @@ public class Store extends BaseStore {
 
     public long getTotalCachedSize(int type) {
         ColumnIndexableCursor columnIndexableCursor;
-        ColumnIndexableCursor query;
+        ColumnIndexableCursor query = null;
         if (type == 0 || type == 300) {
             return 0L;
         }
@@ -1654,6 +1656,7 @@ public class Store extends BaseStore {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError();
     }
 
     public long getMostRecentPlayDate() {
@@ -2233,6 +2236,7 @@ public class Store extends BaseStore {
         } catch (Throwable th) {
             columnIndexableCursor = null;
         }
+        throw new AssertionError();
     }
 
     public RemoteTrackId getServerTrackId(long musicId) throws FileNotFoundException {
@@ -2388,6 +2392,7 @@ public class Store extends BaseStore {
             return null;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     public static int computeAccountHash(Account account) {
@@ -2495,7 +2500,7 @@ public class Store extends BaseStore {
     public int caqAppendPlayQueueToPlaylist(long playlistId, boolean isInCloudQueueMode, int dupeAction) {
         DatabaseWrapper databaseWrapper;
         PlayQueue localPlayQueue;
-        Cursor queueCursor;
+        Cursor queueCursor = null;
         boolean z;
         Store store = this;
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
@@ -2588,10 +2593,11 @@ public class Store extends BaseStore {
             return null;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     public static String getAlbumMetajamId(DatabaseWrapper db, long albumId) {
-        Throwable th;
+        Throwable th = null;
         ColumnIndexableCursor columnIndexableCursor;
         String[] strArr = {"max(StoreAlbumId)"};
         String[] strArr2 = {Long.toString(albumId)};
@@ -2614,6 +2620,7 @@ public class Store extends BaseStore {
             th = th3;
             columnIndexableCursor = null;
         }
+        throw new AssertionError();
     }
 
     /* loaded from: classes2.dex */
@@ -3205,8 +3212,7 @@ public class Store extends BaseStore {
                     } finally {
                         IOUtils.safeClose(query);
                     }
-                } catch (ProviderException e) {
-                    clientSyncState = null;
+                } finally {
                 }
                 if (query.moveToFirst()) {
                     String string = query.getString(0);
@@ -3221,19 +3227,11 @@ public class Store extends BaseStore {
                                     String valueOf = String.valueOf(string);
                                     throw new IllegalArgumentException(valueOf.length() != 0 ? "Can't update record in _sync_state table for ID: ".concat(valueOf) : new String("Can't update record in _sync_state table for ID: "));
                                 }
-                            } catch (ProviderException e2) {
-                                String valueOf2 = String.valueOf(clientSyncState);
-                                String valueOf3 = String.valueOf(clientSyncState2);
-                                StringBuilder sb = new StringBuilder(String.valueOf(valueOf2).length() + 52 + String.valueOf(valueOf3).length());
-                                sb.append("Can't update client sync state. original: ");
-                                sb.append(valueOf2);
-                                sb.append(" updated: ");
-                                sb.append(valueOf3);
-                                Log.e("MusicStore", sb.toString());
+                            } finally {
                             }
                         }
                     } catch (InvalidProtocolBufferNanoException e3) {
-                        throw new ProviderException(e3);
+                        throw new RuntimeException(e3);
                     }
                 }
             }
@@ -3920,14 +3918,14 @@ public class Store extends BaseStore {
         }
 
         private void upgradeFrom96(DatabaseWrapper db) {
-            ColumnIndexableCursor columnIndexableCursor;
+            ColumnIndexableCursor columnIndexableCursor = null;
             ColumnIndexableCursor columnIndexableCursor2;
-            String str;
-            ContentValues contentValues;
-            String str2;
+            String str = null;
+            ContentValues contentValues = null;
+            String str2 = null;
             String str3;
             ContentValues contentValues2;
-            String str4;
+            String str4 = null;
             File file = new File(Store.this.getContext().getFilesDir(), "artwork");
             File file2 = new File(new File(Store.this.getContext().getFilesDir(), "artwork2"), "folder");
             if (!file2.exists()) {
@@ -3985,42 +3983,11 @@ public class Store extends BaseStore {
                                                                 try {
                                                                     contentValues2.put(str3, Integer.valueOf(i2));
                                                                     db.insertWithOnConflict("ARTWORK_CACHE", null, contentValues2, 5);
-                                                                } catch (IOException e) {
-                                                                    String valueOf2 = String.valueOf(file3);
-                                                                    String valueOf3 = String.valueOf(file4);
-                                                                    StringBuilder sb3 = new StringBuilder(String.valueOf(valueOf2).length() + 33 + String.valueOf(valueOf3).length());
-                                                                    sb3.append("IOException moving file from ");
-                                                                    sb3.append(valueOf2);
-                                                                    sb3.append(" to ");
-                                                                    sb3.append(valueOf3);
-                                                                    Log.e("MusicStore", sb3.toString());
-                                                                    IOUtils.safeClose(query2);
-                                                                    query = columnIndexableCursor3;
-                                                                    str6 = str3;
-                                                                    contentValues3 = contentValues2;
-                                                                    i = 1;
-                                                                    str5 = str4;
+                                                                } finally {
                                                                 }
-                                                            } catch (IOException e2) {
-                                                                str3 = str6;
+                                                            } finally {
                                                             }
-                                                        } catch (IOException e3) {
-                                                            str3 = str6;
-                                                            str4 = str7;
-                                                            String valueOf22 = String.valueOf(file3);
-                                                            String valueOf32 = String.valueOf(file4);
-                                                            StringBuilder sb32 = new StringBuilder(String.valueOf(valueOf22).length() + 33 + String.valueOf(valueOf32).length());
-                                                            sb32.append("IOException moving file from ");
-                                                            sb32.append(valueOf22);
-                                                            sb32.append(" to ");
-                                                            sb32.append(valueOf32);
-                                                            Log.e("MusicStore", sb32.toString());
-                                                            IOUtils.safeClose(query2);
-                                                            query = columnIndexableCursor3;
-                                                            str6 = str3;
-                                                            contentValues3 = contentValues2;
-                                                            i = 1;
-                                                            str5 = str4;
+                                                        } finally {
                                                         }
                                                     } catch (IOException e4) {
                                                         str3 = str6;
@@ -4139,14 +4106,14 @@ public class Store extends BaseStore {
         }
 
         private void upgradeFrom104(DatabaseWrapper db) {
-            ColumnIndexableCursor columnIndexableCursor;
+            ColumnIndexableCursor columnIndexableCursor = null;
             String str;
             ColumnIndexableCursor columnIndexableCursor2;
-            String str2;
-            CacheUtils.ArtworkPathResolver artworkPathResolver;
-            String str3;
-            CacheUtils.ArtworkPathResolver artworkPathResolver2;
-            ColumnIndexableCursor columnIndexableCursor3;
+            String str2 = null;
+            CacheUtils.ArtworkPathResolver artworkPathResolver = null;
+            String str3 = null;
+            CacheUtils.ArtworkPathResolver artworkPathResolver2 = null;
+            ColumnIndexableCursor columnIndexableCursor3 = null;
             String str4 = "AlbumArtLocation";
             CacheUtils.ArtworkPathResolver artworkPathResolver3 = new CacheUtils.ArtworkPathResolver(Store.this.getContext());
             int i = 0;
@@ -4214,24 +4181,7 @@ public class Store extends BaseStore {
                                                         sb4.append(" to ");
                                                         sb4.append(valueOf3);
                                                         Log.v("MusicStore", sb4.toString());
-                                                    } catch (IOException e) {
-                                                        String valueOf4 = String.valueOf(resolveArtworkPath);
-                                                        String valueOf5 = String.valueOf(file);
-                                                        StringBuilder sb5 = new StringBuilder(String.valueOf(valueOf4).length() + 90 + String.valueOf(valueOf5).length());
-                                                        sb5.append("Got IOException moving ");
-                                                        sb5.append(valueOf4);
-                                                        sb5.append(" to ");
-                                                        sb5.append(valueOf5);
-                                                        sb5.append(" during upgrade.  File will be orphaned until cleanup job runs.");
-                                                        Log.e("MusicStore", sb5.toString());
-                                                        ContentValues contentValues = new ContentValues();
-                                                        contentValues.put("RemoteLocation", removeFifeUrlOptions);
-                                                        contentValues.put("LocalLocation", new File(parentFile, sb2).toString());
-                                                        hashMap.put(string, contentValues);
-                                                        artworkPathResolver3 = artworkPathResolver2;
-                                                        query = columnIndexableCursor3;
-                                                        str4 = str3;
-                                                        i = 0;
+                                                    } finally {
                                                     }
                                                 }
                                             } catch (IOException e2) {
@@ -4998,8 +4948,8 @@ public class Store extends BaseStore {
     public long createFollowedSharedPlaylist(Account account, String playlistName, String playlistDescription, String playlistOwnerName, String shareToken, String artUrl, String ownerProfilePhotoUrl, String editorArtwork, List<SyncablePlaylistEntry> entries) {
         DatabaseWrapper databaseWrapper;
         boolean z;
-        long listIdByShareToken;
-        DatabaseWrapper databaseWrapper2;
+        long listIdByShareToken = 0L;
+        DatabaseWrapper databaseWrapper2 = null;
         if (entries == null || entries.isEmpty()) {
             Log.w("MusicStore", "Missing playlist entries");
             return 0L;
@@ -5139,6 +5089,7 @@ public class Store extends BaseStore {
             return string;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -5246,7 +5197,7 @@ public class Store extends BaseStore {
 
     long createPlaylistForSuggestedSeed(DatabaseWrapper db, int sourceAccount, String sourceId, String playlistName, List<Track> tracks, String artUrl) throws DataNotFoundException {
         ColumnIndexableCursor columnIndexableCursor;
-        String[] strArr;
+        String[] strArr = null;
         long j;
         try {
             clearInvalidPlaylistRefsFromSuggestedSeeds(db);
@@ -5479,6 +5430,7 @@ public class Store extends BaseStore {
             return j;
         } catch (Throwable th) {
         }
+        throw new AssertionError();
     }
 
     public boolean setIsRadioStationInLibrary(long stationId, int addToLibrary) {

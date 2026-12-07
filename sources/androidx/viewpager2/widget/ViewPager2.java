@@ -36,8 +36,8 @@ public final class ViewPager2 extends ViewGroup {
     private RecyclerView.ItemAnimator mSavedItemAnimator;
     private boolean mSavedItemAnimatorPresent;
     ScrollEventAdapter mScrollEventAdapter;
-    private final Rect mTmpChildRect;
-    private final Rect mTmpContainerRect;
+    private Rect mTmpChildRect;
+    private Rect mTmpContainerRect;
     private boolean mUserInputEnabled;
 
     /* loaded from: classes.dex */
@@ -397,8 +397,8 @@ public final class ViewPager2 extends ViewGroup {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public static class SmoothScrollToPosition implements Runnable {
-        private final int mPosition;
-        private final RecyclerView mRecyclerView;
+        private int mPosition;
+        private RecyclerView mRecyclerView;
 
         SmoothScrollToPosition(int i, RecyclerView recyclerView) {
             this.mPosition = i;

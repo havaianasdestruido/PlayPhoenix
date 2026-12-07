@@ -305,7 +305,7 @@ public class zzah extends zzd {
     }
 
     private boolean zzg(zzab zzabVar) {
-        String str;
+        String str = null;
         zzaf zznr;
         String str2;
         com.google.android.gms.common.internal.zzac.zzC(zzabVar);

@@ -622,7 +622,7 @@ public abstract class DialDevice implements Handler.Callback, WebSocket.Listener
     }
 
     private WebSocket setupSocket() {
-        WebSocket createWebSocket;
+        WebSocket createWebSocket = null;
         if (LOGV) {
             Log.v("DIAL:DialDevice", String.format("setupSocket %s", this.mRemoteDeviceInfo));
         }

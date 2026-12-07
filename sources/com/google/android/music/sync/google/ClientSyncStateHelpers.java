@@ -41,8 +41,7 @@ public class ClientSyncStateHelpers {
                     try {
                         if (query.moveToNext()) {
                         }
-                    } catch (InvalidProtocolBufferNanoException e) {
-                        throw new ProviderException(e);
+                    } finally {
                     }
                 } finally {
                     IOUtils.safeClose(query);

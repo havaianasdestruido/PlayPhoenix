@@ -117,7 +117,7 @@ public class zzpj {
     }
 
     private void zza(JSONObject jSONObject, String str, Object obj) throws JSONException {
-        Collection<?> asList;
+        Collection<?> asList = null;
         if (obj instanceof Bundle) {
             obj = zzj((Bundle) obj);
         } else if (obj instanceof Map) {

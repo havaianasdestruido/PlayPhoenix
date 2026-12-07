@@ -39,7 +39,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
     private int mPendingScrollPosition;
     private int mPendingScrollPositionOffset;
     private boolean mRespectChildLayoutRequests;
-    private final List<ParagraphInfo> mSections;
+    private List<ParagraphInfo> mSections;
     private boolean mTrueAnchorAtPositionZero;
     private OnViewRenderedListener mViewRenderedListener;
     private boolean mWasViewRenderedListenerAutoRegistered;

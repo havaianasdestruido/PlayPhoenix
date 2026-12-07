@@ -14,7 +14,7 @@ public final class zzp {
     private static final Pattern zzaVa = Pattern.compile("[\\\\\"/\b\f\n\r\t]");
 
     public static String zzdh(String str) {
-        String str2;
+        String str2 = null;
         if (TextUtils.isEmpty(str)) {
             return str;
         }

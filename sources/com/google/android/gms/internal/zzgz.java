@@ -139,10 +139,10 @@ public class zzgz extends zzhc.zza implements View.OnClickListener, View.OnTouch
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        zzgv zzgvVar;
-        String str;
-        Map<String, WeakReference<View>> map;
-        FrameLayout frameLayout;
+        zzgv zzgvVar = null;
+        String str = null;
+        Map<String, WeakReference<View>> map = null;
+        FrameLayout frameLayout = null;
         synchronized (this.zzrU) {
             if (this.zzGp == null) {
                 return;

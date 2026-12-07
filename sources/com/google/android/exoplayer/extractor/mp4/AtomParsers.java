@@ -721,9 +721,9 @@ final class AtomParsers {
         int readUnsignedFixedPoint1616;
         int i2;
         String str;
-        int i3;
-        int i4;
-        String str2;
+        int i3 = 0;
+        int i4 = 0;
+        String str2 = null;
         String str3;
         StsdData stsdData;
         int i5;

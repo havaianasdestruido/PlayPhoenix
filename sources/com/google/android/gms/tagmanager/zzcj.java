@@ -109,8 +109,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
                 this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
                 return;
             }
-        } catch (IOException e2) {
-            Log.w("Error closing stream for reading resource from disk");
+        } finally {
         }
         try {
             try {
@@ -137,7 +136,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
             } catch (IOException e5) {
                 Log.w(str);
             }
-            throw th;
+            if (th instanceof RuntimeException) { throw (RuntimeException) th; } if (th instanceof Error) { throw (Error) th; } throw new RuntimeException(th);
         }
     }
 
@@ -240,5 +239,6 @@ public class zzcj implements ContainerHolderLoader.zzf {
             sb4.append(i);
             sb = sb4.toString();
         }
+        throw new AssertionError();
     }
 }
