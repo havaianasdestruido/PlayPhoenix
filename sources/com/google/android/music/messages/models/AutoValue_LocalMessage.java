@@ -208,7 +208,7 @@ final class AutoValue_LocalMessage extends LocalMessage {
             return this;
         }
 
-   public      public LocalMessage.Builder shouldOverrideFrequencyCap(boolean shouldOverrideFrequencyCap) {
+   public LocalMessage.Builder shouldOverrideFrequencyCap(boolean shouldOverrideFrequencyCap) {
             this.shouldOverrideFrequencyCap = Boolean.valueOf(shouldOverrideFrequencyCap);
             return this;
         }

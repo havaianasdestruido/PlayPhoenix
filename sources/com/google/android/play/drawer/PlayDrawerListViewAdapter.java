@@ -172,7 +172,7 @@ public class PlayDrawerListViewAdapter extends BaseAdapter implements PlayDrawer
     public int getCount() {
         int i;
         if (this.mShowAccountSwitcher) {
-            i = this.mHasAccounts;
+            i = (this.mHasAccounts) ? 1 : 0;
         } else {
             i = 1;
         }

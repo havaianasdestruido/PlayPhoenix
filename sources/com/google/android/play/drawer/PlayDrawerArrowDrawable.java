@@ -43,9 +43,9 @@ public class PlayDrawerArrowDrawable extends DrawerArrowDrawable {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
             this.mDrawerArrowAnimator = ofFloat;
             if (state != 0) {
-                j = (1.0f - progress) * 350.0f;
+                j = (long) ((1.0f - progress) * 350.0f);
             } else {
-                j = progress * 350.0f;
+                j = (long) (progress * 350.0f);
             }
             ofFloat.setDuration(j);
             this.mDrawerArrowAnimator.setInterpolator(BakedBezierInterpolator.INSTANCE);

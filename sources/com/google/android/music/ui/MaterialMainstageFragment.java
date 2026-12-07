@@ -605,7 +605,7 @@ public class MaterialMainstageFragment extends BaseFragment implements LoaderMan
 
         private void updateRecentActivityCard(MultiRowClusterViewHolder viewHolder) {
             int i;
-            int i2 = !shouldShowRecommendationCluster();
+            int i2 = (!shouldShowRecommendationCluster()) ? 1 : 0;
             MultiRowClusterView multiRowClusterView = viewHolder.headerView;
             int count = this.mRecentCardCursor.getCount();
             multiRowClusterView.setShownCardCount(count + i2);
