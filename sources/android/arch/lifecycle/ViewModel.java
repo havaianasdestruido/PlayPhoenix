@@ -37,7 +37,7 @@ public abstract class ViewModel {
             }
         }
         if (obj != null) {
-            t = obj;
+            t = (T) obj;
         }
         if (this.mCleared) {
             closeWithRuntimeException(t);

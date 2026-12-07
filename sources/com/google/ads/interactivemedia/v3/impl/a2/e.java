@@ -122,7 +122,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
             this.j.a(str);
         } else if (i == 4) {
             this.j.a(str);
-            this.i = b.SKIPPABLE;
+            this.i = com.google.ads.interactivemedia.v3.impl.a2.b.SKIPPABLE;
             for (a aVar : this.b) {
                 aVar.b();
             }
@@ -196,13 +196,13 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
             this.e.b(new w(w.b.i18n, w.c.learnMore, this.d));
         }
         if (ad.isSkippable()) {
-            this.i = b.WAITING_TO_SKIP;
+            this.i = com.google.ads.interactivemedia.v3.impl.a2.b.WAITING_TO_SKIP;
             this.f126a.setVisibility(0);
             HashMap hashMap = new HashMap(1);
             hashMap.put("seconds", 5);
             this.e.b(new w(w.b.i18n, w.c.preSkipButton, this.d, hashMap));
         } else {
-            this.i = b.NOT_SKIPPABLE;
+            this.i = com.google.ads.interactivemedia.v3.impl.a2.b.NOT_SKIPPABLE;
             FrameLayout frameLayout = this.f126a;
             if (frameLayout != null) {
                 frameLayout.setVisibility(4);
@@ -228,7 +228,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
             this.e.b(new w(w.b.i18n, w.c.adRemainingTime, this.d, hashMap));
         }
         this.g = duration;
-        if (this.i != b.WAITING_TO_SKIP) {
+        if (this.i != com.google.ads.interactivemedia.v3.impl.a2.b.WAITING_TO_SKIP) {
             return;
         }
         float currentTime = 5.0f - videoProgressUpdate.getCurrentTime();
@@ -251,7 +251,7 @@ public class e extends RelativeLayout implements View.OnClickListener, ab.b, x.d
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        if (view == this.f126a && this.i == b.SKIPPABLE) {
+        if (view == this.f126a && this.i == com.google.ads.interactivemedia.v3.impl.a2.b.SKIPPABLE) {
             for (a aVar : this.b) {
                 aVar.a();
             }

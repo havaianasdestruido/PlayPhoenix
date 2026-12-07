@@ -47,11 +47,11 @@ public class c implements AdPodInfo {
     }
 
     public int hashCode() {
-        return a.a.a.a.a2.c.a(this, new String[0]);
+        return a1.a.a.a.a2.c.a(this, new String[0]);
     }
 
     public boolean equals(Object obj) {
-        return a.a.a.a.a2.b.a(this, obj, new String[0]);
+        return a1.a.a.a.a2.b.a(this, obj, new String[0]);
     }
 
     public String toString() {

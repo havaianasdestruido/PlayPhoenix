@@ -548,7 +548,14 @@ public abstract class Metalog {
         }
         /* Phase01: decompiler dropped enum; rebuilt from dex */
         public enum Exception {
-            UNKNOWN(0);
+            UNKNOWN(0),
+            FAILED_CREATE_FILE_FILE_NOT_FOUND_EXCEPTION(2),
+            FAILED_CREATE_FILE_IO_EXCEPTION(3),
+            FAILED_READ_LOGS_FROM_LOCAL_FILE(4),
+            FAILED_SERIALIZE_LOG(5),
+            FAILED_WRITE_LOGS_TO_LOCAL_FILE(6),
+            INVALID_DEVICE_ID(7),
+            NULL_DEVICE_ID(8);
             private final int value;
 
             Exception(int value) {
@@ -1113,7 +1120,15 @@ public abstract class Metalog {
         /* Phase01: decompiler dropped nested type; structural stub */
         /* Phase01: decompiler dropped enum; rebuilt from dex */
         public enum Exception {
-            UNKNOWN(0);
+            UNKNOWN(0),
+            FAILED_CLOSE_FILE_IO_EXCEPTION(2),
+            FAILED_CONNECT_TO_ODYSSEY(3),
+            FAILED_GET_AUTH_TOKEN_AUTHENTICATOR_EXCEPTION(4),
+            FAILED_GET_AUTH_TOKEN_ILLEGAL_ARGUMENT_EXCEPTION(5),
+            FAILED_GET_AUTH_TOKEN_IO_EXCEPTION(6),
+            FAILED_GET_AUTH_TOKEN_OPERATION_CANCELLED_EXCEPTION(7),
+            FAILED_UPLOAD_LOGS_TO_ODYSSEY(8),
+            INVALID_RETRY_AFTER_FIELD(9);
             private final int value;
 
             Exception(int value) {

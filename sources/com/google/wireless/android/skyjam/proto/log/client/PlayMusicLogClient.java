@@ -681,6 +681,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String callingPackageName_;
                 public void setCallingPackageName(String value) {
                     value.getClass();
                     this.bitField0_ |= 2;
@@ -4817,6 +4818,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String pcampaignId_;
                 public void setPcampaignId(String value) {
                     value.getClass();
                     this.bitField0_ |= 4;
@@ -7200,6 +7202,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String trackId_;
             public void setTrackId(String value) {
                 value.getClass();
                 this.bitField0_ |= 1;
@@ -7207,6 +7210,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String albumId_;
             public void setAlbumId(String value) {
                 value.getClass();
                 this.bitField0_ |= 2;
@@ -7221,6 +7225,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String playlistId_;
             public void setPlaylistId(String value) {
                 value.getClass();
                 this.bitField0_ |= 8;
@@ -7228,6 +7233,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String genreId_;
             public void setGenreId(String value) {
                 value.getClass();
                 this.bitField0_ |= 16;
@@ -7235,6 +7241,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String artistId_;
             public void setArtistId(String value) {
                 value.getClass();
                 this.bitField0_ |= 32;
@@ -7242,6 +7249,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String situationId_;
             public void setSituationId(String value) {
                 value.getClass();
                 this.bitField0_ |= 64;
@@ -7249,6 +7257,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String subSituationId_;
             public void setSubSituationId(String value) {
                 value.getClass();
                 this.bitField0_ |= 128;
@@ -7256,6 +7265,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String browseCategoryId_;
             public void setBrowseCategoryId(String value) {
                 value.getClass();
                 this.bitField0_ |= 256;
@@ -7263,6 +7273,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String videoId_;
             public void setVideoId(String value) {
                 value.getClass();
                 this.bitField0_ |= NotificationCompat.FLAG_GROUP_SUMMARY;
@@ -7270,6 +7281,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String podcastSeriesId_;
             public void setPodcastSeriesId(String value) {
                 value.getClass();
                 this.bitField0_ |= 1024;
@@ -7277,6 +7289,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String podcastPodlistId_;
             public void setPodcastPodlistId(String value) {
                 value.getClass();
                 this.bitField0_ |= 2048;
@@ -7284,6 +7297,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String podcastEpisodeId_;
             public void setPodcastEpisodeId(String value) {
                 value.getClass();
                 this.bitField0_ |= 4096;
@@ -7722,6 +7736,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String genreId_;
             public void setGenreId(String value) {
                 value.getClass();
                 this.bitField0_ |= 2;
@@ -7729,6 +7744,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String albumMetajamId_;
             public void setAlbumMetajamId(String value) {
                 value.getClass();
                 this.bitField0_ |= 4;
@@ -7736,6 +7752,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String trackMetajamId_;
             public void setTrackMetajamId(String value) {
                 value.getClass();
                 this.bitField0_ |= 8;
@@ -7743,6 +7760,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String artistMetajamId_;
             public void setArtistMetajamId(String value) {
                 value.getClass();
                 this.bitField0_ |= 16;
@@ -7750,6 +7768,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String trackLockerId_;
             public void setTrackLockerId(String value) {
                 value.getClass();
                 this.bitField0_ |= 32;
@@ -7757,6 +7776,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String playlistId_;
             public void setPlaylistId(String value) {
                 value.getClass();
                 this.bitField0_ |= 64;
@@ -7764,6 +7784,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String curatedStationId_;
             public void setCuratedStationId(String value) {
                 value.getClass();
                 this.bitField0_ |= 128;
@@ -8234,6 +8255,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String action_;
             public void setAction(String value) {
                 value.getClass();
                 this.bitField0_ |= 1;
@@ -8241,6 +8263,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String voiceQuery_;
             public void setVoiceQuery(String value) {
                 value.getClass();
                 this.bitField0_ |= 2;
@@ -8248,6 +8271,7 @@ public final class PlayMusicLogClient {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            private String voiceQueryDeepLink_;
             public void setVoiceQueryDeepLink(String value) {
                 value.getClass();
                 this.bitField0_ |= 4;
@@ -8516,6 +8540,7 @@ public final class PlayMusicLogClient {
                     }
 
                     /* JADX INFO: Access modifiers changed from: private */
+                    private String title_;
                     public void setTitle(String value) {
                         value.getClass();
                         this.bitField0_ |= 1;
@@ -8523,6 +8548,7 @@ public final class PlayMusicLogClient {
                     }
 
                     /* JADX INFO: Access modifiers changed from: private */
+                    private String album_;
                     public void setAlbum(String value) {
                         value.getClass();
                         this.bitField0_ |= 2;
@@ -8530,6 +8556,7 @@ public final class PlayMusicLogClient {
                     }
 
                     /* JADX INFO: Access modifiers changed from: private */
+                    private String artist_;
                     public void setArtist(String value) {
                         value.getClass();
                         this.bitField0_ |= 4;
@@ -8925,6 +8952,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String failingUrl_;
                 public void setFailingUrl(String value) {
                     value.getClass();
                     this.bitField0_ |= 1;
@@ -9786,6 +9814,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String invitationId_;
                 public void setInvitationId(String value) {
                     value.getClass();
                     this.bitField0_ |= 2;
@@ -10029,6 +10058,7 @@ public final class PlayMusicLogClient {
                     }
 
                     /* JADX INFO: Access modifiers changed from: private */
+                    private String explicitSearchQuery_;
                     public void setExplicitSearchQuery(String value) {
                         value.getClass();
                         this.bitField0_ |= 1;
@@ -11442,6 +11472,7 @@ public final class PlayMusicLogClient {
                     }
 
                     /* JADX INFO: Access modifiers changed from: private */
+                    private String backendDocid_;
                     public void setBackendDocid(String value) {
                         value.getClass();
                         this.bitField0_ |= 2;
@@ -11449,6 +11480,7 @@ public final class PlayMusicLogClient {
                     }
 
                     /* JADX INFO: Access modifiers changed from: private */
+                    private String offerId_;
                     public void setOfferId(String value) {
                         value.getClass();
                         this.bitField0_ |= 4;
@@ -13845,6 +13877,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String itemId_;
                 public void setItemId(String value) {
                     value.getClass();
                     this.bitField0_ |= 4;
@@ -14350,6 +14383,7 @@ public final class PlayMusicLogClient {
                 /* JADX INFO: Access modifiers changed from: private */
                 /* loaded from: classes2.dex */
                 public static final class SmartSpeakerStatusCodeVerifier implements Internal.EnumVerifier {
+                    static final Internal.EnumVerifier INSTANCE = new SmartSpeakerStatusCodeVerifier();
 
 
                     private SmartSpeakerStatusCodeVerifier() {
@@ -14393,6 +14427,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String message_;
                 public void setMessage(String value) {
                     value.getClass();
                     this.bitField0_ |= 2;
@@ -14544,6 +14579,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String appContext_;
                 public void setAppContext(String value) {
                     value.getClass();
                     this.bitField0_ |= 16;
@@ -14551,6 +14587,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String appId_;
                 public void setAppId(String value) {
                     value.getClass();
                     this.bitField0_ |= 8;
@@ -14558,6 +14595,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String sessionId_;
                 public void setSessionId(String value) {
                     value.getClass();
                     this.bitField0_ |= 4;
@@ -14600,6 +14638,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String routeName_;
                 public void setRouteName(String value) {
                     value.getClass();
                     this.bitField0_ |= 1;
@@ -14607,6 +14646,7 @@ public final class PlayMusicLogClient {
                 }
 
                 /* JADX INFO: Access modifiers changed from: private */
+                private String routeId_;
                 public void setRouteId(String value) {
                     value.getClass();
                     this.bitField0_ |= 2;

@@ -221,32 +221,32 @@ public class a implements Closeable {
         }
         switch (i) {
             case 1:
-                return b.BEGIN_OBJECT;
+                return com.google.ads.interactivemedia.v3.a.d2.b.BEGIN_OBJECT;
             case 2:
-                return b.END_OBJECT;
+                return com.google.ads.interactivemedia.v3.a.d2.b.END_OBJECT;
             case 3:
-                return b.BEGIN_ARRAY;
+                return com.google.ads.interactivemedia.v3.a.d2.b.BEGIN_ARRAY;
             case 4:
-                return b.END_ARRAY;
+                return com.google.ads.interactivemedia.v3.a.d2.b.END_ARRAY;
             case 5:
             case 6:
-                return b.BOOLEAN;
+                return com.google.ads.interactivemedia.v3.a.d2.b.BOOLEAN;
             case 7:
-                return b.NULL;
+                return com.google.ads.interactivemedia.v3.a.d2.b.NULL;
             case 8:
             case 9:
             case 10:
             case 11:
-                return b.STRING;
+                return com.google.ads.interactivemedia.v3.a.d2.b.STRING;
             case 12:
             case 13:
             case 14:
-                return b.NAME;
+                return com.google.ads.interactivemedia.v3.a.d2.b.NAME;
             case 15:
             case 16:
-                return b.NUMBER;
+                return com.google.ads.interactivemedia.v3.a.d2.b.NUMBER;
             case 17:
-                return b.END_DOCUMENT;
+                return com.google.ads.interactivemedia.v3.a.d2.b.END_DOCUMENT;
             default:
                 throw new AssertionError();
         }

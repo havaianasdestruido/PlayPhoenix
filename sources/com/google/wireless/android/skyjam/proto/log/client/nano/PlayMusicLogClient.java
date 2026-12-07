@@ -5854,6 +5854,7 @@ public abstract class PlayMusicLogClient {
                 }
                 /* Phase01: decompiler dropped this nested proto message; structural stub */
                 public static final class Builder extends ExtendableMessageNano<Builder> {
+                    public int code;
                     public Builder setCode(int code) {
                         return this;
                     }
