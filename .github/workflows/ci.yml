@@ -92,50 +92,67 @@ jobs:
             SINGLE_OUT="$(python3 - <<'DIAG'
           import subprocess, os
           from pathlib import Path
-          env_txt = Path("/tmp/jc_env.txt").read_text() if Path("/tmp/jc_env.txt").exists() else "MISSING"
-          print(env_txt[:2000])
-          # Parse boot & cp and test MediaRouterJellybean with AGP's exact boot/cp
           boot = os.environ["ANDROID_HOME"] + "/platforms/android-29/android.jar"
-          cp_jars = []
-          for line in env_txt.splitlines():
-              if line.startswith("cp=["):
-                  cp_jars = [x.strip() for x in line[4:-1].split(",") if x.strip()]
-              elif line.startswith("boot=["):
-                  boot = ":".join(x.strip() for x in line[6:-1].split(",") if x.strip())
-          # Check if ANY jar on cp or boot has java/lang/Object.class
-          import zipfile
-          for j in boot.split(":") + cp_jars:
-              p = Path(j)
-              if p.is_file() and p.suffix == ".jar":
-                  with zipfile.ZipFile(p) as zf:
-                      hits = [n for n in zf.namelist() if n.endswith("/Object.class") or n == "Object.class" or n.startswith("java/lang/")]
-                      if hits and "android.jar" not in j:
-                          print("JAR_JLN:", p.name, hits[:5])
-          # Run standalone javac on ALL sources with AGP's exact cp+boot and count total errors & Object errors
+          log_lines = Path("/tmp/gradle-build.log").read_text(errors="replace").splitlines()
+          fi = next((i for i, l in enumerate(log_lines) if "class Object" in l), -1)
+          print(f"FIRST_OBJ_LINE={fi}")
+          if fi >= 0:
+              print("AROUND_FIRST_OBJ:")
+              for l in log_lines[max(0, fi-15):fi+10]:
+                  print("  ", l.replace("/home/runner/work/PlayPhoenix/PlayPhoenix/", ""))
           EXCL = ("junit/","org/junit/","org/hamcrest/","android/support/multidex/","javax/inject/","com/jakewharton/disklrucache/","com/squareup/okhttp/","okio/","org/codehaus/jackson/","com/fasterxml/jackson/","com/android/volley/")
           all_java = sorted(str(p) for p in Path("sources").rglob("*.java")
                             if not p.relative_to("sources").as_posix().endswith("/R.java")
                             and not p.relative_to("sources").as_posix().startswith(EXCL))
-          gen_java = sorted(str(p) for p in Path("app/build/generated").rglob("*.java"))
-          Path("/tmp/jc_args.txt").write_text("\n".join(all_java + gen_java))
-          r = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot,
-                              "-cp", ":".join(cp_jars), "-Xmaxerrs", "50000", "-nowarn",
-                              "-encoding", "UTF-8", "-d", "/tmp/jc_test", "@/tmp/jc_args.txt"],
-                             capture_output=True, text=True)
-          el = [l for l in r.stderr.splitlines() if ": error:" in l]
-          obj_el = [l for l in r.stderr.splitlines() if "symbol:   class Object" in l or "symbol: class Object" in l]
-          print(f"CLI_JAVAC_EXACT: total_errs={len(el)} obj_errs={len(obj_el)} rc={r.returncode}")
-          # Also check without cp_jars
-          r2 = subprocess.run(["javac", "-source", "8", "-target", "8",
-                               "-bootclasspath", os.environ["ANDROID_HOME"] + "/platforms/android-29/android.jar",
-                               "-Xmaxerrs", "50000", "-nowarn", "-encoding", "UTF-8",
-                               "-d", "/tmp/jc_test", "@/tmp/jc_args.txt"],
-                              capture_output=True, text=True)
-          obj2 = [l for l in r2.stderr.splitlines() if "symbol:   class Object" in l or "symbol: class Object" in l]
-          el2 = [l for l in r2.stderr.splitlines() if ": error:" in l]
-          print(f"CLI_JAVAC_NOCP: total_errs={len(el2)} obj_errs={len(obj2)}")
-          # If CLI_JAVAC_NOCP also has obj_errs, check first 50 chars of java_version and javac -version
-          print("FIRST_OBJ_IN_LOG:", next((i for i, l in enumerate(Path("/tmp/gradle-build.log").read_text(errors="replace").splitlines()) if "class Object" in l), -1))
+          def has_obj_err(batch):
+              if not batch:
+                  return False
+              uniq = list(dict.fromkeys(batch + ["sources/androidx/mediarouter/media/MediaRouterJellybean.java"]))
+              Path("/tmp/jc_args.txt").write_text("\n".join(uniq))
+              r = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot,
+                                  "-Xmaxerrs", "50000", "-nowarn", "-encoding", "UTF-8",
+                                  "-d", "/tmp/jc_test", "@/tmp/jc_args.txt"],
+                                 capture_output=True, text=True)
+              return "symbol:   class Object" in r.stderr or "symbol: class Object" in r.stderr
+          # Bisect using delta debugging (works for single file or tiny pair)
+          cur = all_java
+          if has_obj_err(cur):
+              lo, hi = 0, len(cur)
+              while hi - lo > 1:
+                  mid = (lo + hi) // 2
+                  if has_obj_err(cur[lo:mid]):
+                      hi = mid
+                  elif has_obj_err(cur[mid:hi]):
+                      lo = mid
+                  else:
+                      # Split into 8 chunks and drop unneeded chunks
+                      print(f"MULTI [{lo}:{hi}] len={hi-lo}")
+                      chunks = [cur[lo+i:lo+i+max(1,(hi-lo)//8)] for i in range(0, hi-lo, max(1,(hi-lo)//8))]
+                      kept = list(chunks)
+                      for c in list(kept):
+                          cand = [x for g in kept if g is not c for x in g]
+                          if has_obj_err(cand):
+                              kept.remove(c)
+                      cur = [x for g in kept for x in g]
+                      print(f"REDUCED len={len(cur)} sample={cur[:5]}")
+                      break
+              else:
+                  print("SINGLE CULPRIT:", cur[lo])
+          else:
+              print("NO OBJ ERR WITHOUT GEN!")
+              gen_java = sorted(str(p) for p in Path("app/build/generated").rglob("*.java"))
+              print("WITH GEN:", has_obj_err(all_java + gen_java))
+              # Bisect gen_java
+              lo, hi = 0, len(gen_java)
+              while hi - lo > 1:
+                  mid = (lo + hi) // 2
+                  if has_obj_err(gen_java[lo:mid]):
+                      hi = mid
+                  elif has_obj_err(gen_java[mid:hi]):
+                      lo = mid
+                  else:
+                      break
+              print("GEN CULPRIT:", gen_java[lo:min(hi, lo+5)])
           DIAG
           )"
             python3 - "$LOG" "$SINGLE_OUT" <<'PY'
