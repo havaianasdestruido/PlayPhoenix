@@ -962,7 +962,11 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class ItemReceiver extends ResultReceiver {
-        ItemReceiver() { super(null); }
+        ItemReceiver() {
+
+            super(null);
+
+        }
         private final ItemCallback mCallback;
         private final String mMediaId;
 
@@ -986,7 +990,11 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class SearchResultReceiver extends ResultReceiver {
-        SearchResultReceiver() { super(null); }
+        SearchResultReceiver() {
+
+            super(null);
+
+        }
         private final SearchCallback mCallback;
         private final Bundle mExtras;
         private final String mQuery;
@@ -1015,7 +1023,11 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class CustomActionResultReceiver extends ResultReceiver {
-        CustomActionResultReceiver() { super(null); }
+        CustomActionResultReceiver() {
+
+            super(null);
+
+        }
         private final String mAction;
         private final CustomActionCallback mCallback;
         private final Bundle mExtras;

@@ -710,7 +710,7 @@ public final class ArrayDecoders {
                     if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
                         unknownFieldSetLite = null;
                     }
-                    UnknownFieldSetLite unknownFieldSetLite2 = (UnknownFieldSetLite) SchemaUtil.filterUnknownEnumList(i2, (List<Integer>) intArrayList4, extension.descriptor.getEnumType(), unknownFieldSetLite, (UnknownFieldSchema<UT, UnknownFieldSetLite>) unknownFieldSchema);
+                    UnknownFieldSetLite unknownFieldSetLite2 = (UnknownFieldSetLite) SchemaUtil.filterUnknownEnumList(i2, (List<Integer>) intArrayList4, extension.descriptor.getEnumType(), unknownFieldSetLite, (UnknownFieldSchema<UnknownFieldSetLite, UnknownFieldSetLite>) unknownFieldSchema);
                     if (unknownFieldSetLite2 != null) {
                         message.unknownFields = unknownFieldSetLite2;
                     }

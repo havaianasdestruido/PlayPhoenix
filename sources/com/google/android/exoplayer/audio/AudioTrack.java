@@ -167,7 +167,7 @@ public final class AudioTrack {
         }
         long nanoTime = System.nanoTime() / 1000;
         if (this.audioTimestampSet) {
-            return framesToDurationUs(this.audioTrackUtil.getTimestampFramePosition() + durationUsToFrames((long) (((float) (nanoTime - (this.audioTrackUtil.getTimestampNanoTime() / 1000))) * this.audioTrackUtil.getPlaybackSpeed())) + this.startMediaTimeUs;
+            return framesToDurationUs(this.audioTrackUtil.getTimestampFramePosition() + durationUsToFrames((long) (((float) (nanoTime - (this.audioTrackUtil.getTimestampNanoTime() / 1000))) * this.audioTrackUtil.getPlaybackSpeed()))) + this.startMediaTimeUs;
         }
         if (this.playheadOffsetCount == 0) {
             j = this.audioTrackUtil.getPlaybackHeadPositionUs() + this.startMediaTimeUs;
