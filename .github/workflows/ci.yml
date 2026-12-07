@@ -66,7 +66,7 @@ jobs:
         run: |
           set -o pipefail
           LOG="/tmp/gradle-build.log"
-          if ! ./gradlew --no-daemon --console=plain -PjavacMaxErrs=5000 :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "${LOG}"; then
+          if ! ./gradlew --no-daemon --console=plain -PjavacMaxErrs=25000 :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "${LOG}"; then
             python3 - "${LOG}" <<'PY'
           import collections, re, sys
           from pathlib import Path
@@ -76,20 +76,40 @@ jobs:
               msg = body.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')[:3800]
               print(f"::{level} title={title}::{msg}")
           tasks = [l for l in lines if l.startswith('> Task ')]
-          emit('error', 'Gradle tasks tail', '\n'.join(tasks[-40:]))
-          fail_idx = next((i for i, l in enumerate(lines) if 'FAILURE:' in l or '* What went wrong:' in l), None)
-          if fail_idx is not None:
-              emit('error', 'Gradle failure summary', '\n'.join(lines[fail_idx:fail_idx+60]))
-          errs = [l for l in lines if ': error:' in l or 'ERROR:' in l]
-          if errs:
-              cats = collections.Counter(re.sub(r'^.*?: error:\s*', '', e) for e in errs)
-              files = collections.Counter(re.sub(r'^.*?/PlayPhoenix/', '', e.split(':', 1)[0]) for e in errs)
-              emit('error', f'Total error lines: {len(errs)} across {len(files)} files (top categories)',
-                   '\n'.join(f'{c:4d}  {k}' for k, c in cats.most_common(35)))
-              emit('error', f'Top error files ({len(files)} total)',
-                   '\n'.join(f'{c:4d}  {k}' for k, c in files.most_common(45)))
-              for chunk_i in range(0, min(len(errs), 150), 30):
-                  emit('error', f'Errors {chunk_i+1}-{chunk_i+30}', '\n'.join(errs[chunk_i:chunk_i+30]))
+          emit('error', 'Gradle tasks tail', '\n'.join(tasks[-25:]))
+          err_idxs = [i for i, l in enumerate(lines) if ': error:' in l or 'ERROR:' in l]
+          if err_idxs:
+              cats = collections.Counter()
+              syms = collections.Counter()
+              buckets = collections.Counter()
+              files = set()
+              for i in err_idxs:
+                  l = lines[i]
+                  f = re.sub(r'^.*?/PlayPhoenix/', '', l.split(':', 1)[0])
+                  files.add(f)
+                  parts = f.split('/')
+                  b = '/'.join(parts[1:5]) if parts[0] == 'sources' else parts[0]
+                  buckets[b] += 1
+                  msg = re.sub(r'^.*?: error:\s*', '', l)
+                  cats[msg] += 1
+                  if msg == 'cannot find symbol':
+                      sym = next((lines[j].strip() for j in range(i+1, min(i+5, len(lines))) if lines[j].strip().startswith('symbol:')), '')
+                      syms[sym] += 1
+              emit('error', f'Summary: {len(err_idxs)} errors in {len(files)} files (buckets)',
+                   '\n'.join(f'{c:5d}  {k}' for k, c in buckets.most_common(40)))
+              emit('error', 'Top error messages',
+                   '\n'.join(f'{c:5d}  {k}' for k, c in cats.most_common(40)))
+              emit('error', 'Top cannot-find-symbol targets',
+                   '\n'.join(f'{c:5d}  {k}' for k, c in syms.most_common(45)))
+              for target in ['MusicUrl.java', 'Store.java', 'AppStateStreamParams.java', 'RecyclerView.java']:
+                  blocks = []
+                  for i in err_idxs:
+                      if target in lines[i]:
+                          blocks.append('\n'.join(lines[i:i+5]))
+                          if len(blocks) >= 3:
+                              break
+                  if blocks:
+                      emit('error', f'Samples: {target}', '\n---\n'.join(blocks))
           else:
               emit('error', 'Log tail', '\n'.join(lines[-80:]))
           PY
