@@ -91,94 +91,38 @@ jobs:
       - name: Assemble debug APK
         run: |
           set +e
-          ./gradlew --no-daemon :app:compileDebugJavaWithJavac -PmaxJavacErrs=50000 > /tmp/build.log 2>&1
+          ./gradlew --no-daemon :app:compileDebugJavaWithJavac -PmaxJavacErrs=200 > /tmp/build.log 2>&1
           rc=$?
           tail -n 120 /tmp/build.log
           if [ "$rc" -ne 0 ]; then
             python3 - <<'PY'
-          import pathlib, re
-          from collections import Counter
-          txt = pathlib.Path("/tmp/build.log").read_text(errors="replace")
-          lines = txt.splitlines()
-          errs = []
-          syms = Counter()
-          buckets = Counter()
-          err_files = Counter()
-          msgs = Counter()
+          import pathlib
+          lines = pathlib.Path("/tmp/build.log").read_text(errors="replace").splitlines()
+          out = ["FIRST_120_ERROR_LINES:"]
+          first_err = next((i for i, l in enumerate(lines) if ": error:" in l or "FAILURE:" in l), 0)
+          out.extend(lines[max(0, first_err-5):first_err+85])
+          out.append("--- REMOTE_TRACK_ID ---")
           for i, l in enumerate(lines):
-              if ": error:" not in l:
-                  continue
-              errs.append(l)
-              f = l.split(":", 1)[0].split("PlayPhoenix/", 1)[-1]
-              err_files[f] += 1
-              m = l.split(": error:", 1)[1].strip()
-              msgs[m] += 1
-              rel = f.replace("sources/", "")
-              parts = rel.split("/")
-              if rel.startswith("com/google/android/music/"):
-                  b = "app:music"
-              elif rel.startswith("com/google/android/gms/"):
-                  b = "gms"
-              elif rel.startswith("com/google/protobuf/"):
-                  b = "protobuf"
-              elif rel.startswith("com/google/common/"):
-                  b = "guava/flogger"
-              elif rel.startswith("com/google/ads/"):
-                  b = "ads"
-              elif rel.startswith("com/google/wireless/"):
-                  b = "wireless_protos"
-              elif rel.startswith("com/google/internal/"):
-                  b = "internal_protos"
-              elif rel.startswith("android/support/"):
-                  b = "android.support"
-              elif rel.startswith("androidx/"):
-                  b = "androidx"
-              elif rel.startswith("com/google/android/material/"):
-                  b = "material"
-              elif rel.startswith("com/google/android/exoplayer/"):
-                  b = "exoplayer1"
-              elif rel.startswith("com/google/android/play/"):
-                  b = "play"
-              elif rel.startswith("com/google/android/libraries/"):
-                  b = "libraries"
-              elif rel.startswith("com/google/android/finsky/"):
-                  b = "finsky"
-              elif rel.startswith("logs/"):
-                  b = "logs_protos"
-              elif rel.startswith("app/build/"):
-                  b = "generated_R"
-              else:
-                  b = "/".join(parts[:3])
-              buckets[b] += 1
-              if "cannot find symbol" in m:
-                  for j in range(i+1, min(i+5, len(lines))):
-                      if "symbol:" in lines[j]:
-                          syms[lines[j].strip()] += 1
-                          break
-          summary = [
-              f"TOTAL_JAVAC_ERRORS={len(errs)} UNIQUE_FILES={len(err_files)}",
-              "BY_BUCKET:",
-              *[f"  {c:5d} {b}" for b, c in buckets.most_common(30)],
-              "TOP_MISSING_SYMBOLS:",
-              *[f"  {c:5d} {s[:90]}" for s, c in syms.most_common(45)],
-              "TOP_ERROR_KINDS:",
-              *[f"  {c:5d} {k[:90]}" for k, c in msgs.most_common(25)],
-              "SAMPLE_APP_MUSIC_ERRORS:",
-          ]
-          app_seen = 0
-          for i, l in enumerate(lines):
-              if "sources/com/google/android/music/" in l and ": error:" in l:
-                  summary.append("  " + l.split("sources/com/google/android/music/", 1)[1][:120])
-                  if i+2 < len(lines) and "symbol:" in lines[i+2]:
-                      summary.append("    " + lines[i+2].strip()[:100])
-                  app_seen += 1
-                  if app_seen >= 20:
-                      break
-          blob = "\n".join(summary)
+              if "RemoteTrackId" in l:
+                  out.extend(lines[i:i+6])
+                  break
+          import subprocess, os
+          jar = os.path.join(os.environ.get("ANDROID_HOME",""), "platforms/android-29/android.jar")
+          r = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", jar, "-d", "/tmp/tcls", "sources/com/google/android/music/cloudclient/RemoteTrackId.java"], capture_output=True, text=True)
+          out.append(f"SINGLE_FILE_RC={r.returncode} STDERR={r.stderr[:400]}")
+          # Also test without coreLibraryDesugaring? No, print gradle --info javac args if any
+          for l in lines:
+              if "android.jar" in l or "Fatal Error" in l or "java.lang.Object" in l:
+                  out.append("META: " + l[:160])
+          blob = "\n".join(out)
           for i in range(0, min(len(blob), 18000), 2000):
               part = blob[i:i+2000].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
               print(f"::error title=build_diag_{i//2000}::{part}")
           PY
+          echo "=== SINGLE FILE JAVAC TEST ==="
+          javac -version
+          javap -cp "$ANDROID_HOME/platforms/android-29/android.jar" java.lang.Object | head -n 5
+          ls -lh "$ANDROID_HOME/platforms/android-29/android.jar"
           fi
           exit "$rc"
 
