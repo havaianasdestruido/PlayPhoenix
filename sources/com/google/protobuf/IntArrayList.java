@@ -74,7 +74,7 @@ public final class IntArrayList extends AbstractProtobufList<Integer> implements
         return i;
     }
 
-    @Override // com.google.protobuf.Internal.ProtobufList
+    // @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
     public Internal.ProtobufList<Integer> mutableCopyWithCapacity2(int capacity) {
         if (capacity < this.size) {

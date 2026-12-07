@@ -55,7 +55,7 @@ public final class zzah implements DataApi {
         boolean z = false;
         com.google.android.gms.common.internal.zzac.zzb(uri != null, "uri must not be null");
         com.google.android.gms.common.internal.zzac.zzb((i == 0 || i == 1) ? true : true, "invalid filter type");
-        return googleApiClient.zza(new zzm<DataApi.DeleteDataItemsResult>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzah.7
+        return googleApiClient.zza(new zzm<DataApi.DeleteDataItemsResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzah.7
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -66,14 +66,14 @@ public final class zzah implements DataApi {
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfD */
             public DataApi.DeleteDataItemsResult zzb(Status status) {
-                return new zzb(status, 0);
+                return new zzah.zzb(status, 0);
             }
         });
     }
 
     @Override // com.google.android.gms.wearable.DataApi
     public PendingResult<DataItemBuffer> getDataItems(GoogleApiClient googleApiClient) {
-        return googleApiClient.zza(new zzm<DataItemBuffer>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzah.5
+        return googleApiClient.zza(new zzm<DataItemBuffer>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzah.5
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -98,7 +98,7 @@ public final class zzah implements DataApi {
         boolean z = false;
         com.google.android.gms.common.internal.zzac.zzb(uri != null, "uri must not be null");
         com.google.android.gms.common.internal.zzac.zzb((i == 0 || i == 1) ? true : true, "invalid filter type");
-        return googleApiClient.zza(new zzm<DataItemBuffer>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzah.6
+        return googleApiClient.zza(new zzm<DataItemBuffer>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzah.6
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {
@@ -116,7 +116,7 @@ public final class zzah implements DataApi {
 
     @Override // com.google.android.gms.wearable.DataApi
     public PendingResult<DataApi.DataItemResult> putDataItem(GoogleApiClient googleApiClient, final PutDataRequest putDataRequest) {
-        return googleApiClient.zza(new zzm<DataApi.DataItemResult>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzah.1
+        return googleApiClient.zza(new zzm<DataApi.DataItemResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzah.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {

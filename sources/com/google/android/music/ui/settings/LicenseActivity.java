@@ -34,7 +34,7 @@ public class LicenseActivity extends LifecycleLoggedActivity {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = LicenseActivity.this;
             }
 
             @Override // com.google.common.base.Function
@@ -46,7 +46,7 @@ public class LicenseActivity extends LifecycleLoggedActivity {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = LicenseActivity.this;
             }
 
             @Override // com.google.common.base.Function

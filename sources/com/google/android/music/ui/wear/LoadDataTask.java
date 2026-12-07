@@ -68,7 +68,7 @@ final class LoadDataTask extends AsyncTask<Void, Void, LoadDataTask.LoadDataResu
             boolean z = false;
             for (WearTrack wearTrack : this.mMusicDataProvider.getTracks(wearMediaList)) {
                 if (this.mSupportedFileTypes.contains(Integer.valueOf(wearTrack.fileType))) {
-                    builder2.put((ImmutableListMultimap.Builder) wearMediaList, (WearMediaList) wearTrack);
+                    builder2.put(wearMediaList, wearTrack);
                     z = true;
                 }
             }

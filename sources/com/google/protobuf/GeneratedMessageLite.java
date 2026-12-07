@@ -313,7 +313,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     }
 
     public static <ContainingType extends MessageLite, Type> GeneratedExtension<ContainingType, Type> newRepeatedGeneratedExtension(final ContainingType containingTypeDefaultInstance, final MessageLite messageDefaultInstance, final Internal.EnumLiteMap<?> enumTypeMap, final int number, final WireFormat.FieldType type, final boolean isPacked, final Class singularType) {
-        return new GeneratedExtension<>(containingTypeDefaultInstance, Collections.emptyList(), messageDefaultInstance, new ExtensionDescriptor(enumTypeMap, number, type, true, isPacked), singularType);
+        return new GeneratedExtension(containingTypeDefaultInstance, Collections.emptyList(), messageDefaultInstance, new ExtensionDescriptor(enumTypeMap, number, type, true, isPacked), singularType);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -365,7 +365,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         /* JADX WARN: Multi-variable type inference failed */
         @Override // com.google.protobuf.FieldSet.FieldDescriptorLite
         public MessageLite.Builder internalMergeFrom(MessageLite.Builder to, MessageLite from) {
-            return ((Builder) to).mergeFrom((Builder) ((GeneratedMessageLite) from));
+            return ((Builder) to).mergeFrom((GeneratedMessageLite) from);
         }
 
         @Override // com.google.protobuf.FieldSet.FieldDescriptorLite
@@ -458,7 +458,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     /* JADX WARN: Type inference failed for: r1v1, types: [com.google.protobuf.Internal$IntList] */
     public static Internal.IntList mutableCopy(Internal.IntList list) {
         int size = list.size();
-        return (Internal.LongList) list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+        return (Internal.IntList) list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -481,7 +481,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     /* JADX INFO: Access modifiers changed from: protected */
     public static <E> Internal.ProtobufList<E> mutableCopy(Internal.ProtobufList<E> list) {
         int size = list.size();
-        return (Internal.LongList) list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
+        return list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
     }
 
     /* loaded from: classes2.dex */

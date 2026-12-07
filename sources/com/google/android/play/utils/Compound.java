@@ -51,6 +51,7 @@ public final class Compound {
         int i = typedValue.type;
         if (i == 4) {
             float f = typedValue.getFloat();
+        int r2;
             if (isSize && f < 0.0f) {
                 String positionDescription2 = typedArray.getPositionDescription();
                 StringBuilder sb2 = new StringBuilder(String.valueOf(positionDescription2).length() + 55 + String.valueOf(attrName).length());

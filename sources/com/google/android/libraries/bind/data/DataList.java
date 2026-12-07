@@ -297,7 +297,7 @@ public class DataList {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = DataList.this;
             }
 
             @Override // java.lang.Runnable

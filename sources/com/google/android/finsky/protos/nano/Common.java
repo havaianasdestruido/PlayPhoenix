@@ -628,7 +628,7 @@ public abstract class Common {
                         com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.parser());
                         com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms subscriptionTerms2 = this.subscriptionTerms;
                         if (subscriptionTerms2 != null) {
-                            subscriptionTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) subscriptionTerms2.toBuilder()).mergeFrom((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) subscriptionTerms)).build();
+                            subscriptionTerms = (com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) ((com.google.wireless.android.finsky.proto2api.Common.SubscriptionTerms.Builder) subscriptionTerms2.toBuilder()).mergeFrom(subscriptionTerms)).build();
                         }
                         this.subscriptionTerms = subscriptionTerms;
                         break;

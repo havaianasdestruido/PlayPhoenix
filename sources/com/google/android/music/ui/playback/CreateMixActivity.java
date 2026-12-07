@@ -210,7 +210,7 @@ public class CreateMixActivity extends LifecycleLoggedFragmentActivity implement
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = CreateMixActivity.this;
                 }
 
                 @Override // java.lang.Runnable

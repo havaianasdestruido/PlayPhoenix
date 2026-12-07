@@ -43,7 +43,7 @@ public class Queue implements Executor {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = Queue.this;
             }
 
             @Override // java.util.concurrent.Executor
@@ -66,7 +66,7 @@ public class Queue implements Executor {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = Queue.this;
             }
 
             @Override // java.util.concurrent.Executor

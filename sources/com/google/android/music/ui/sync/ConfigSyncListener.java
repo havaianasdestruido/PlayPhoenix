@@ -40,7 +40,7 @@ public class ConfigSyncListener implements SharedPreferences.OnSharedPreferenceC
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = ConfigSyncListener.this;
                 }
 
                 @Override // java.lang.Runnable
@@ -60,7 +60,7 @@ public class ConfigSyncListener implements SharedPreferences.OnSharedPreferenceC
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = ConfigSyncListener.this;
                 }
 
                 @Override // java.lang.Runnable

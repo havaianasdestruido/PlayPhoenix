@@ -1193,7 +1193,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
 
         @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior
-        int getScrollRange(View v) {
+        public int getScrollRange(View v) {
             if (v instanceof AppBarLayout) {
                 return ((AppBarLayout) v).getTotalScrollRange();
             }

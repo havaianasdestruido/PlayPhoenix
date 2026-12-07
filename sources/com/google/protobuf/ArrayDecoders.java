@@ -213,7 +213,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeVarint32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeVarint32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         intArrayList.addInt(registers.int1);
@@ -229,7 +229,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeVarint64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeVarint64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint64 = decodeVarint64(data, position, registers);
         longArrayList.addLong(registers.long1);
@@ -245,7 +245,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeFixed32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeFixed32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         IntArrayList intArrayList = (IntArrayList) list;
         intArrayList.addInt(decodeFixed32(data, position));
         int i = position + 4;
@@ -261,7 +261,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeFixed64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeFixed64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         LongArrayList longArrayList = (LongArrayList) list;
         longArrayList.addLong(decodeFixed64(data, position));
         int i = position + 8;
@@ -277,7 +277,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeFloatList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeFloatList(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         FloatArrayList floatArrayList = (FloatArrayList) list;
         floatArrayList.addFloat(decodeFloat(data, position));
         int i = position + 4;
@@ -293,7 +293,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeDoubleList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeDoubleList(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         DoubleArrayList doubleArrayList = (DoubleArrayList) list;
         doubleArrayList.addDouble(decodeDouble(data, position));
         int i = position + 8;
@@ -309,7 +309,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeBoolList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeBoolList(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         BooleanArrayList booleanArrayList = (BooleanArrayList) list;
         int decodeVarint64 = decodeVarint64(data, position, registers);
         booleanArrayList.addBoolean(registers.long1 != 0);
@@ -325,7 +325,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeSInt32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeSInt32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         intArrayList.addInt(CodedInputStream.decodeZigZag32(registers.int1));
@@ -341,7 +341,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeSInt64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    public static int decodeSInt64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint64 = decodeVarint64(data, position, registers);
         longArrayList.addLong(CodedInputStream.decodeZigZag64(registers.long1));
@@ -357,7 +357,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedVarint32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedVarint32List(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -372,7 +372,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedVarint64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedVarint64List(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -387,7 +387,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedFixed32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedFixed32List(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -402,7 +402,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedFixed64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedFixed64List(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -417,7 +417,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedFloatList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedFloatList(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         FloatArrayList floatArrayList = (FloatArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -432,7 +432,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedDoubleList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedDoubleList(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         DoubleArrayList doubleArrayList = (DoubleArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -447,7 +447,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedBoolList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedBoolList(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         BooleanArrayList booleanArrayList = (BooleanArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -462,7 +462,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedSInt32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedSInt32List(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -477,7 +477,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedSInt64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodePackedSInt64List(byte[] data, int position, Internal.ProtobufList list, Registers registers) throws IOException {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -492,7 +492,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeStringList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws InvalidProtocolBufferException {
+    public static int decodeStringList(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) throws InvalidProtocolBufferException {
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1;
         if (i < 0) {
@@ -525,7 +525,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeStringListRequireUtf8(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws InvalidProtocolBufferException {
+    public static int decodeStringListRequireUtf8(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) throws InvalidProtocolBufferException {
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1;
         if (i < 0) {
@@ -566,7 +566,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeBytesList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws InvalidProtocolBufferException {
+    public static int decodeBytesList(int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) throws InvalidProtocolBufferException {
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1;
         if (i < 0) {
@@ -605,7 +605,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeMessageList(Schema<?> schema, int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodeMessageList(Schema<?> schema, int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) throws IOException {
         int decodeMessageField = decodeMessageField(schema, data, position, limit, registers);
         list.add(registers.object1);
         while (decodeMessageField < limit) {
@@ -620,7 +620,7 @@ public final class ArrayDecoders {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeGroupList(Schema schema, int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    public static int decodeGroupList(Schema schema, int tag, byte[] data, int position, int limit, Internal.ProtobufList list, Registers registers) throws IOException {
         int i = (tag & (-8)) | 4;
         int decodeGroupField = decodeGroupField(schema, data, position, limit, i, registers);
         list.add(registers.object1);

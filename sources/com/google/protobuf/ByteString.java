@@ -97,7 +97,7 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
     ByteString() {
     }
 
-    @Override // java.lang.Iterable
+    // @Override // java.lang.Iterable
     /* renamed from: iterator */
     public Iterator<Byte> iterator2() {
         return new AbstractByteIterator() { // from class: com.google.protobuf.ByteString.1
@@ -334,7 +334,7 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
         }
 
         @Override // com.google.protobuf.ByteString
-        final void writeTo(ByteOutput output) throws IOException {
+        public final void writeTo(ByteOutput output) throws IOException {
             output.writeLazy(this.bytes, getOffsetIntoBytes(), size());
         }
 

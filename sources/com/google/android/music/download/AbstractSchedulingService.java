@@ -58,7 +58,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
         @Override // com.google.android.music.download.IDownloadProgressListener
         public void onDownloadProgress(DownloadProgress progress) throws RemoteException {
             if (AbstractSchedulingService.this.mState != ServiceState.FINISHED) {
-                AbstractSchedulingService.this.sendUpdateProgressMessage(progress);
+                AbstractSchedulingService.this.sendUpdateProgressMessage((ProgressType) progress);
             }
         }
     };
@@ -210,7 +210,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
                     }
                 }
             } else if (i == 3) {
-                handleProgress((DownloadProgress) msg.obj);
+                handleProgress((ProgressType) msg.obj);
             } else if (i == 4) {
                 handleUpdateEnabled((DisableReason) msg.obj);
             } else if (i == 5) {
@@ -223,7 +223,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
             Store store = Store.getInstance(AbstractSchedulingService.this.getApplicationContext());
             for (DownloadRequest downloadRequest : AbstractSchedulingService.this.mRequests) {
                 if (!store.shouldKeepOn(downloadRequest.getId().getId())) {
-                    AbstractSchedulingService.this.mDownloadQueueManager.removeRequest(downloadRequest);
+                    AbstractSchedulingService.this.mDownloadQueueManager.removeRequest((RequestType) downloadRequest);
                     AbstractSchedulingService.this.mRequests.remove(downloadRequest);
                 }
             }
@@ -320,7 +320,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
                                 Object idFromProgress = AbstractSchedulingService.this.getIdFromProgress(progress);
                                 if (!AbstractSchedulingService.this.mBlacklistedIds.containsKey(idFromProgress)) {
                                     if (AbstractSchedulingService.this.mBlacklistedIds.size() < i2) {
-                                        AbstractSchedulingService.this.mBlacklistedIds.put(idFromProgress, Long.valueOf(System.currentTimeMillis()));
+                                        AbstractSchedulingService.this.mBlacklistedIds.put((IdType) idFromProgress, Long.valueOf(System.currentTimeMillis()));
                                         if (AbstractSchedulingService.LOGV) {
                                             Log.d(AbstractSchedulingService.this.TAG, String.format("Blacklisting id=%s blacklist=[%s]", progress.getId(), blackListToString()));
                                         }
@@ -352,7 +352,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
                         }
                     }
                     if (downloadRequest != null) {
-                        AbstractSchedulingService.this.notifyDownloadFailed(downloadRequest, progress);
+                        AbstractSchedulingService.this.notifyDownloadFailed((RequestType) downloadRequest, (ProgressType) progress);
                     }
                 } else {
                     synchronized (AbstractSchedulingService.this.mRequests) {
@@ -370,7 +370,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
                         }
                     }
                     if (downloadRequest != null) {
-                        AbstractSchedulingService.this.notifyDownloadCompleted(downloadRequest, progress);
+                        AbstractSchedulingService.this.notifyDownloadCompleted((RequestType) downloadRequest, (ProgressType) progress);
                     }
                     if (AbstractSchedulingService.LOGV) {
                         String str2 = AbstractSchedulingService.this.TAG;
@@ -688,7 +688,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = AbstractSchedulingService.this;
             }
 
             @Override // java.lang.Runnable
@@ -717,7 +717,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = AbstractSchedulingService.this;
             }
 
             @Override // java.lang.Runnable

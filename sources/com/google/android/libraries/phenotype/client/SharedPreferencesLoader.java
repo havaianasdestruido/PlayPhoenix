@@ -18,7 +18,7 @@ public final class SharedPreferencesLoader implements FlagLoader {
 
         /* JADX INFO: Access modifiers changed from: package-private */
         {
-            this.arg$1 = this;
+            this.arg$1 = SharedPreferencesLoader.this;
         }
 
         @Override // android.content.SharedPreferences.OnSharedPreferenceChangeListener

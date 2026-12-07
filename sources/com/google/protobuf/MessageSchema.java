@@ -1844,7 +1844,7 @@ public final class MessageSchema<T> implements Schema<T> {
         return schema.getSerializedSize(schema.getFromMessage(message));
     }
 
-    private static List<?> listAt(Object message, long offset) {
+    private static List listAt(Object message, long offset) {
         return (List) UnsafeUtil.getObject(message, offset);
     }
 
@@ -2122,21 +2122,21 @@ public final class MessageSchema<T> implements Schema<T> {
                 i = i4;
             } else {
                 i = ArrayDecoders.decodeVarint32(b, data, i4, registers);
-                b = registers.int1;
+                b = (byte) registers.int1;
             }
             int i5 = b >>> 3;
             int i6 = b & 7;
             if (i5 == 1) {
                 if (i6 == metadata.keyType.getWireType()) {
                     decodeVarint32 = decodeMapEntryValue(data, i, limit, metadata.keyType, null, registers);
-                    k = registers.object1;
+                    k = (K) registers.object1;
                 } else {
                     decodeVarint32 = ArrayDecoders.skipField(b, data, i, limit, registers);
                 }
             } else {
                 if (i5 == 2 && i6 == metadata.valueType.getWireType()) {
                     decodeVarint32 = decodeMapEntryValue(data, i, limit, metadata.valueType, metadata.defaultValue.getClass(), registers);
-                    v = registers.object1;
+                    v = (V) registers.object1;
                 }
                 decodeVarint32 = ArrayDecoders.skipField(b, data, i, limit, registers);
             }
@@ -2532,7 +2532,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     i5 = i24;
                 } else {
                     i5 = ArrayDecoders.decodeVarint32(b2, bArr, i24, registers3);
-                    b = registers3.int1;
+                    b = (byte) registers3.int1;
                 }
                 int i25 = b >>> 3;
                 int i26 = b & 7;
@@ -3166,7 +3166,7 @@ public final class MessageSchema<T> implements Schema<T> {
                 i = i11;
             } else {
                 i = ArrayDecoders.decodeVarint32(b2, bArr, i11, registers2);
-                b = registers2.int1;
+                b = (byte) registers2.int1;
             }
             int i12 = b >>> 3;
             int i13 = b & 7;
@@ -3688,7 +3688,7 @@ public final class MessageSchema<T> implements Schema<T> {
         if (this.mapFieldSchema.forMapMetadata(getMapFieldDefaultEntry(pos)).valueType.getJavaType() != WireFormat.JavaType.MESSAGE) {
             return true;
         }
-        Schema<T> schema = 0;
+        Schema<T> schema = null;
         for (Object obj : forMapData.values()) {
             if (schema == null) {
                 schema = Protobuf.getInstance().schemaFor((Class) obj.getClass());

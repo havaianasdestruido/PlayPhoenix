@@ -44,7 +44,7 @@ public class zzyr {
 
         public final void zzb(A a2) throws DeadObjectException {
             try {
-                zza((zza<R, A>) a2);
+                zza(a2);
             } catch (DeadObjectException e) {
                 zze(e);
                 throw e;

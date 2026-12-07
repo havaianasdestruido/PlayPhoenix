@@ -290,7 +290,7 @@ public final class CrashMetricService extends AbstractMetricService implements P
 
                     /* JADX INFO: Access modifiers changed from: package-private */
                     {
-                        this.arg$1 = this;
+                        this.arg$1 = CrashMetricService.AnonymousClass1.this;
                     }
 
                     @Override // java.lang.Runnable

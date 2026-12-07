@@ -70,7 +70,7 @@ public abstract class CancelWorkRunnable implements Runnable {
                     }
                     workDatabase.setTransactionSuccessful();
                     workDatabase.endTransaction();
-                    reschedulePendingWorkers(WorkManagerImpl.this);
+                    reschedulePendingWorkers(workManagerImpl);
                 } catch (Throwable th) {
                     workDatabase.endTransaction();
                     throw th;
@@ -92,7 +92,7 @@ public abstract class CancelWorkRunnable implements Runnable {
                     workDatabase.setTransactionSuccessful();
                     workDatabase.endTransaction();
                     if (z) {
-                        reschedulePendingWorkers(WorkManagerImpl.this);
+                        reschedulePendingWorkers(workManagerImpl);
                     }
                 } catch (Throwable th) {
                     workDatabase.endTransaction();

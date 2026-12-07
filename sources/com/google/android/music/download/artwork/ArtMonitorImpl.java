@@ -178,7 +178,7 @@ public class ArtMonitorImpl implements ArtMonitor {
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = ArtMonitorImpl.this;
                 }
 
                 @Override // java.lang.Runnable
@@ -224,7 +224,7 @@ public class ArtMonitorImpl implements ArtMonitor {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = ArtMonitorImpl.this;
             }
 
             @Override // java.lang.Runnable

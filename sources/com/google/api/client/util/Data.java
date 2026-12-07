@@ -23,7 +23,7 @@ public class Data {
     private static final ConcurrentHashMap<Class<?>, Object> NULL_CACHE;
     public static final Boolean NULL_BOOLEAN = new Boolean(true);
     public static final String NULL_STRING = new String();
-    public static final Character NULL_CHARACTER = new Character(0);
+    public static final Character NULL_CHARACTER = new Character((char) 0);
     public static final Byte NULL_BYTE = new Byte((byte) 0);
     public static final Short NULL_SHORT = new Short((short) 0);
     public static final Integer NULL_INTEGER = new Integer(0);
@@ -155,7 +155,7 @@ public class Data {
                 }
             } else {
                 Map map = (Map) obj2;
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                for (Map.Entry<?, ?> entry : ((Map<?, ?>) obj).entrySet()) {
                     map.put(entry.getKey(), clone(entry.getValue()));
                 }
             }

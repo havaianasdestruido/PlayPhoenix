@@ -539,7 +539,7 @@ public abstract class FilterRules {
                         MessageSet messageSet = (MessageSet) input.readMessageLite(MessageSet.parser());
                         MessageSet messageSet2 = this.backendAvailability;
                         if (messageSet2 != null) {
-                            messageSet = (MessageSet) ((MessageSet.Builder) ((MessageSet.Builder) messageSet2.toBuilder()).mergeFrom((MessageSet.Builder) messageSet)).build();
+                            messageSet = (MessageSet) ((MessageSet.Builder) ((MessageSet.Builder) messageSet2.toBuilder()).mergeFrom(messageSet)).build();
                         }
                         this.backendAvailability = messageSet;
                         break;

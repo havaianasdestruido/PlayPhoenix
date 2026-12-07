@@ -254,7 +254,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
                 MessageSet messageSet = (MessageSet) input.readMessageLite(MessageSet.parser());
                 MessageSet messageSet2 = this.purchasedBundle;
                 if (messageSet2 != null) {
-                    messageSet = (MessageSet) ((MessageSet.Builder) ((MessageSet.Builder) messageSet2.toBuilder()).mergeFrom((MessageSet.Builder) messageSet)).build();
+                    messageSet = (MessageSet) ((MessageSet.Builder) ((MessageSet.Builder) messageSet2.toBuilder()).mergeFrom(messageSet)).build();
                 }
                 this.purchasedBundle = messageSet;
             }

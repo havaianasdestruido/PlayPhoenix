@@ -42,12 +42,12 @@ public abstract class ListFieldSchema {
         }
 
         @Override // com.google.protobuf.ListFieldSchema
-        <L> List<L> mutableListAt(Object message, long offset) {
+        public <L> List<L> mutableListAt(Object message, long offset) {
             return mutableListAt(message, offset, 10);
         }
 
         @Override // com.google.protobuf.ListFieldSchema
-        void makeImmutableListAt(Object message, long offset) {
+        public void makeImmutableListAt(Object message, long offset) {
             Object unmodifiableList;
             List list = (List) UnsafeUtil.getObject(message, offset);
             if (list instanceof LazyStringList) {
@@ -105,7 +105,7 @@ public abstract class ListFieldSchema {
         }
 
         @Override // com.google.protobuf.ListFieldSchema
-        <E> void mergeListsAt(Object msg, Object otherMsg, long offset) {
+        public <E> void mergeListsAt(Object msg, Object otherMsg, long offset) {
             List list = getList(otherMsg, offset);
             List mutableListAt = mutableListAt(msg, offset, list.size());
             int size = mutableListAt.size();
@@ -131,7 +131,7 @@ public abstract class ListFieldSchema {
         }
 
         @Override // com.google.protobuf.ListFieldSchema
-        <L> List<L> mutableListAt(Object message, long offset) {
+        public <L> List<L> mutableListAt(Object message, long offset) {
             Internal.ProtobufList protobufList = getProtobufList(message, offset);
             if (!protobufList.isModifiable()) {
                 int size = protobufList.size();
@@ -143,14 +143,14 @@ public abstract class ListFieldSchema {
         }
 
         @Override // com.google.protobuf.ListFieldSchema
-        void makeImmutableListAt(Object message, long offset) {
+        public void makeImmutableListAt(Object message, long offset) {
             getProtobufList(message, offset).makeImmutable();
         }
 
         /* JADX WARN: Multi-variable type inference failed */
         /* JADX WARN: Type inference failed for: r0v2, types: [com.google.protobuf.Internal$ProtobufList] */
         @Override // com.google.protobuf.ListFieldSchema
-        <E> void mergeListsAt(Object msg, Object otherMsg, long offset) {
+        public <E> void mergeListsAt(Object msg, Object otherMsg, long offset) {
             Internal.ProtobufList<E> protobufList = getProtobufList(msg, offset);
             Internal.ProtobufList<E> protobufList2 = getProtobufList(otherMsg, offset);
             int size = protobufList.size();

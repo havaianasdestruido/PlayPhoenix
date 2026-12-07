@@ -572,11 +572,11 @@ public final class CodedOutputStreamWriter implements Writer {
             case 1:
                 V v = map.get(Boolean.FALSE);
                 if (v != null) {
-                    writeDeterministicBooleanMapEntry(fieldNumber, false, v, metadata);
+                    writeDeterministicBooleanMapEntry(fieldNumber, false, v, (MapEntryLite.Metadata<Boolean, V>) metadata);
                 }
                 V v2 = map.get(Boolean.TRUE);
                 if (v2 != null) {
-                    writeDeterministicBooleanMapEntry(fieldNumber, true, v2, metadata);
+                    writeDeterministicBooleanMapEntry(fieldNumber, true, v2, (MapEntryLite.Metadata<Boolean, V>) metadata);
                     return;
                 }
                 return;
@@ -585,17 +585,17 @@ public final class CodedOutputStreamWriter implements Writer {
             case 4:
             case 5:
             case 6:
-                writeDeterministicIntegerMap(fieldNumber, metadata, map);
+                writeDeterministicIntegerMap(fieldNumber, (MapEntryLite.Metadata<Integer, V>) metadata, (Map<Integer, V>) map);
                 return;
             case 7:
             case 8:
             case 9:
             case 10:
             case 11:
-                writeDeterministicLongMap(fieldNumber, metadata, map);
+                writeDeterministicLongMap(fieldNumber, (MapEntryLite.Metadata<Long, V>) metadata, (Map<Long, V>) map);
                 return;
             case 12:
-                writeDeterministicStringMap(fieldNumber, metadata, map);
+                writeDeterministicStringMap(fieldNumber, (MapEntryLite.Metadata<String, V>) metadata, (Map<String, V>) map);
                 return;
             default:
                 String valueOf = String.valueOf(metadata.keyType);

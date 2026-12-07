@@ -111,7 +111,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
     }
 
     @Override // com.google.android.music.ui.tutorial.TutorialListActivity, com.google.android.music.lifecycle.LifecycleLoggedFragmentActivity, android.support.v4.app.FragmentActivity, android.app.Activity
-    protected void onDestroy() {
+    public void onDestroy() {
         cancelAuthTask();
         super.onDestroy();
     }
@@ -315,7 +315,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = TutorialSelectAccountActivity.this;
             }
 
             @Override // android.content.DialogInterface.OnClickListener
@@ -329,7 +329,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = TutorialSelectAccountActivity.this;
                 }
 
                 @Override // android.content.DialogInterface.OnDismissListener

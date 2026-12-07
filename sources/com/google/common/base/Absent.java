@@ -7,7 +7,7 @@ public final class Absent<T> extends Optional<T> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <T> Optional<T> withType() {
-        return INSTANCE;
+        return (Optional<T>) INSTANCE;
     }
 
     private Absent() {

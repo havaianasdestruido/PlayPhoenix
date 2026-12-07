@@ -71,7 +71,7 @@ public final class Predicates {
         };
 
         <T> Predicate<T> withNarrowedType() {
-            return this;
+            return (Predicate<T>) this;
         }
     }
 

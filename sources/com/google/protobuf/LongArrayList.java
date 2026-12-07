@@ -74,7 +74,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return i;
     }
 
-    @Override // com.google.protobuf.Internal.ProtobufList
+    // @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
     public Internal.ProtobufList<Long> mutableCopyWithCapacity2(int capacity) {
         if (capacity < this.size) {

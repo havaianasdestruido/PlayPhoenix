@@ -63,7 +63,7 @@ public final class MemoryMetricService extends AbstractMetricService {
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = MemoryMetricService.this;
                 }
 
                 @Override // com.google.android.libraries.performance.primes.MemoryMetricMonitor.Callback

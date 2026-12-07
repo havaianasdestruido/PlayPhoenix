@@ -273,13 +273,13 @@ public class AppNavigation {
                 if (!TextUtils.isEmpty(result)) {
                     albumDoc.setArtistName(result);
                 }
-                AppNavigation.shareAlbum(context, Document.this);
+                AppNavigation.shareAlbum(context, albumDoc);
             }
 
             @Override // com.google.common.util.concurrent.FutureCallback
             public void onFailure(Throwable t) {
                 Log.w("AppNavigation", "Problem fetching album artist", t);
-                AppNavigation.shareAlbum(context, Document.this);
+                AppNavigation.shareAlbum(context, albumDoc);
             }
         }, MoreExecutors.directExecutor());
     }

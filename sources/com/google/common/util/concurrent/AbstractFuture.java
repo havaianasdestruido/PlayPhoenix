@@ -193,7 +193,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             if (AbstractFuture.GENERATE_CANCELLATION_CAUSES) {
                 CAUSELESS_CANCELLED = null;
                 CAUSELESS_INTERRUPTED = null;
-                return;
+                if (false) throw new AssertionError();
             }
             CAUSELESS_CANCELLED = new Cancellation(false, null);
             CAUSELESS_INTERRUPTED = new Cancellation(true, null);

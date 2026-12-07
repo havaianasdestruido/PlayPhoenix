@@ -59,7 +59,7 @@ public class ArtDownloader {
         this.mListeners = Collections.synchronizedSet(new HashSet());
         this.mActiveRequests = new SimpleArrayMap<>();
         this.mActiveLowMemRequests = new HashSet();
-        this.mLowMemCache = new LruCache<String, LowMemoryArtInfo>(this, 4194304) { // from class: com.google.android.music.download.artwork.ArtDownloader.1
+        this.mLowMemCache = new LruCache<String, LowMemoryArtInfo>(4194304) { // from class: com.google.android.music.download.artwork.ArtDownloader.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // android.support.v4.util.LruCache
             public int sizeOf(String key, LowMemoryArtInfo value) {

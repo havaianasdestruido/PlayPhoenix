@@ -51,7 +51,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback {
         this.minRebufferUs = minRebufferMs * 1000;
         this.selectedTrackIndices = Arrays.copyOf(selectedTrackIndices, selectedTrackIndices.length);
         this.enabledRenderers = new ArrayList(selectedTrackIndices.length);
-        this.trackFormats = new MediaFormat[selectedTrackIndices.length];
+        this.trackFormats = new MediaFormat[selectedTrackIndices.length][];
         PriorityHandlerThread priorityHandlerThread = new PriorityHandlerThread("ExoPlayerImplInternal:Handler", -16);
         this.internalPlaybackThread = priorityHandlerThread;
         priorityHandlerThread.start();
@@ -194,7 +194,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback {
             }
             TrackRenderer trackRenderer2 = trackRendererArr2[i2];
             int trackCount = trackRenderer2.getTrackCount();
-            MediaFormat[] mediaFormatArr = new MediaFormat[trackCount];
+            MediaFormat[] mediaFormatArr = new MediaFormat[trackCount][];
             for (int i3 = 0; i3 < trackCount; i3++) {
                 mediaFormatArr[i3] = trackRenderer2.getFormat(i3);
             }

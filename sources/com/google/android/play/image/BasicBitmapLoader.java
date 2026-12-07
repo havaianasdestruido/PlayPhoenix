@@ -258,7 +258,7 @@ public class BasicBitmapLoader implements BitmapLoader {
             public void onResponse(Object obj) {
                 this.arg$1.lambda$get$0$BasicBitmapLoader(this.arg$2, (Bitmap) obj);
             }
-        }, new Response.ErrorListener(this, sizeAdjustedUrl) { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$1
+        }, new Response.ErrorListener() { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$1
             private final BasicBitmapLoader arg$1;
             private final String arg$2;
 

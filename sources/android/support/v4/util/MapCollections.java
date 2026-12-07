@@ -508,7 +508,7 @@ public abstract class MapCollections<K, V> {
             tArr = (T[]) ((Object[]) Array.newInstance(tArr.getClass().getComponentType(), colGetSize));
         }
         for (int i2 = 0; i2 < colGetSize; i2++) {
-            tArr[i2] = colGetEntry(i2, i);
+            tArr[i2] = (T) colGetEntry(i2, i);
         }
         if (tArr.length > colGetSize) {
             tArr[colGetSize] = null;

@@ -309,7 +309,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
     public final void zzQ(Status status) {
         synchronized (this.zzaLL) {
             if (!isReady()) {
-                zzb((zzyt<R>) zzb(status));
+                zzb(zzb(status));
                 this.zzaLS = true;
             }
         }

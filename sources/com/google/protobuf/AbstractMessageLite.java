@@ -98,7 +98,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
 
     /* loaded from: classes2.dex */
     public static abstract class Builder<MessageType extends AbstractMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> implements MessageLite.Builder {
-        @Override // 
+        // @Override // 
         /* renamed from: clone */
         public abstract BuilderType mo8clone();
 

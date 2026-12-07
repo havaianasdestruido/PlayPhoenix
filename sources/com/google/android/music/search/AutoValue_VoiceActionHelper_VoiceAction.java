@@ -16,17 +16,17 @@ final class AutoValue_VoiceActionHelper_VoiceAction extends VoiceActionHelper.Vo
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceAction
-    Intent intent() {
+    public Intent intent() {
         return this.intent;
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceAction
-    Boolean closeActivity() {
+    public Boolean closeActivity() {
         return this.closeActivity;
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceAction
-    VoiceQueryNavigation navigation() {
+    public VoiceQueryNavigation navigation() {
         return this.navigation;
     }
 
