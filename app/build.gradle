@@ -45,6 +45,7 @@ abstract class SyncLegacyResourcesTask extends DefaultTask {
 
     @TaskAction
     void syncResources() {
+        File outRoot = outputDir.get().asFile
         fsOps.sync { spec ->
             spec.from(sourceDir)
             spec.exclude(
@@ -54,7 +55,66 @@ abstract class SyncLegacyResourcesTask extends DefaultTask {
                     'values-ldrtl/styles.xml',
                     'values-ldrtl-v17/styles.xml',
             )
-            spec.into(outputDir)
+            spec.into(outRoot)
+        }
+
+        // Narrow JADX 1.4.x decoding normalizations required for AAPT2 compilation:
+        // 1. Replace raw ATTR_MIN pseudo-item `?0x1000001` on `itemMaxLines` with `min="1"`.
+        File attrsFile = new File(outRoot, 'values/attrs.xml')
+        if (attrsFile.isFile()) {
+            String attrsText = attrsFile.getText('UTF-8')
+            String before = '<attr name="itemMaxLines" format="integer">\n        <item name="?0x1000001" value="1" />\n    </attr>'
+            String after = '<attr name="itemMaxLines" format="integer" min="1" />'
+            String updated = attrsText.replace(before, after)
+            if (updated == attrsText) {
+                throw new IllegalStateException("Expected JADX ?0x1000001 pattern not found in ${attrsFile}")
+            }
+            attrsFile.setText(updated, 'UTF-8')
+        }
+
+        // 2. Backslash-escape unescaped &apos; and &quot; inside <array>/<plurals> <item> text
+        //    (JADX escapes <string> values, but leaves raw apostrophes/quotes inside <item>).
+        Pattern itemPattern = Pattern.compile('(<item(?:\\s+quantity="[^"]+")?>)([^<]*)(</item>)')
+        Pattern unescApos = Pattern.compile('(?<!\\\\)&apos;')
+        Pattern unescQuot = Pattern.compile('(?<!\\\\)&quot;')
+        outRoot.eachDir { File dir ->
+            if (!dir.name.startsWith('values')) return
+            for (String fname : ['arrays.xml', 'plurals.xml']) {
+                File f = new File(dir, fname)
+                if (!f.isFile()) continue
+                String text = f.getText('UTF-8')
+                Matcher m = itemPattern.matcher(text)
+                StringBuffer sb = new StringBuffer(text.length() + 64)
+                boolean changed = false
+                while (m.find()) {
+                    String body = m.group(2)
+                    String fixed = unescQuot.matcher(unescApos.matcher(body).replaceAll('\\\\&apos;')).replaceAll('\\\\&quot;')
+                    if (fixed != body) changed = true
+                    m.appendReplacement(sb, Matcher.quoteReplacement(m.group(1) + fixed + m.group(3)))
+                }
+                m.appendTail(sb)
+                if (changed) {
+                    f.setText(sb.toString(), 'UTF-8')
+                }
+            }
+        }
+
+        // 3. Mark literal non-positional '%' strings decoded without formatted="false".
+        File baseStrings = new File(outRoot, 'values/strings.xml')
+        if (baseStrings.isFile()) {
+            String s = baseStrings.getText('UTF-8')
+            baseStrings.setText(
+                    s.replace('<string name="songs_corpus_section_data">', '<string name="songs_corpus_section_data" formatted="false">'),
+                    'UTF-8'
+            )
+        }
+        File msStrings = new File(outRoot, 'values-ms-rMY/strings.xml')
+        if (msStrings.isFile()) {
+            String s = msStrings.getText('UTF-8')
+            msStrings.setText(
+                    s.replace('<string name="play_percent_downloaded">', '<string name="play_percent_downloaded" formatted="false">'),
+                    'UTF-8'
+            )
         }
     }
 }

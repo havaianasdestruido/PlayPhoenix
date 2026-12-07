@@ -79,8 +79,8 @@ jobs:
             python3 - <<'PY'
           import pathlib
           txt = pathlib.Path("/tmp/res.log").read_text(errors="replace")
-          lines = [l for l in txt.splitlines() if any(k in l for k in ("error:", "ERROR", "FAILURE:", "> ", "Caused by:"))]
-          chunk = "\n".join(lines[:120]) or "\n".join(txt.splitlines()[-80:])
+          lines = [l for l in txt.splitlines() if any(k in l for k in ("error:", "ERROR", "FAILURE:", "> ", "Caused by:", "at com.android.aapt"))]
+          chunk = "\n".join(lines[:140]) or "\n".join(txt.splitlines()[-80:])
           for i in range(0, min(len(chunk), 16000), 2000):
               part = chunk[i:i+2000].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
               print(f"::error title=res_diag_{i//2000}::{part}")
