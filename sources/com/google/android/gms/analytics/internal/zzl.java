@@ -682,7 +682,7 @@ public class zzl extends zzd {
             try {
                 this.zzaej.setTransactionSuccessful();
                 this.zzaej.endTransaction();
-                throw th;
+                throw new RuntimeException();
             } catch (SQLiteException e11) {
                 zze("Failed to commit local dispatch transaction", e11);
                 zzok();

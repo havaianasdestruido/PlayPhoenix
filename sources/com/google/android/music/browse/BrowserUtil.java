@@ -1329,7 +1329,7 @@ public class BrowserUtil {
             artDescriptor = null;
         } else {
             String string4 = cursor.getString("series_art");
-            r5 = TextUtils.isEmpty(string4) ? null : Uri.parse(string4);
+            Uri r5 = TextUtils.isEmpty(string4) ? null : Uri.parse(string4);
             artDescriptor = getArtDescriptor(DocumentFactory.makePodcastSeriesDocument(string, string2, string4), ArtType.PLAY_CARD, options.artSize);
         }
         Log.d(TAG, string2);

@@ -2,6 +2,10 @@ package com.google.protobuf;
 
 /* loaded from: classes2.dex */
 public abstract class AbstractMutableMessageLite implements MutableMessageLite {
+    @Override
+    public MutableMessageLite clone() {
+        throw new UnsupportedOperationException();
+    }
     private boolean isMutable = true;
     protected int cachedSize = -1;
 

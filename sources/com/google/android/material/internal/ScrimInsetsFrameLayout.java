@@ -7,6 +7,9 @@ import android.widget.FrameLayout;
 
 /* loaded from: classes.dex */
 public class ScrimInsetsFrameLayout extends FrameLayout {
+    public ScrimInsetsFrameLayout() {
+        super(null);
+    }
     public ScrimInsetsFrameLayout(android.content.Context c) {
         super(c);
     }

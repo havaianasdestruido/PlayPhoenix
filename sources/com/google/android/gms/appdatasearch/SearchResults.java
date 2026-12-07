@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 
 /* loaded from: classes.dex */
-public class SearchResults extends com.google.android.gms.common.internal.safeparcel.zza implements Iterable<Result> {
+public class SearchResults extends com.google.android.gms.common.internal.safeparcel.zza implements Iterable<SearchResults.Result> {
     public static final Parcelable.Creator<SearchResults> CREATOR = new zzab();
     final String mErrorMessage;
     final Bundle[] zzahA;
@@ -40,7 +40,7 @@ public class SearchResults extends com.google.android.gms.common.internal.safepa
         }
 
         private zza zzbN(String str) {
-            HashMap hashMap = this.zzahO.zzahS[SearchResults.this.zzahC[this.zzahP]];
+            Map hashMap = this.zzahO.zzahS[SearchResults.this.zzahC[this.zzahP]];
             if (hashMap == null) {
                 Map[] mapArr = this.zzahO.zzahS;
                 int i = SearchResults.this.zzahC[this.zzahP];

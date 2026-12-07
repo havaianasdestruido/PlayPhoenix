@@ -362,7 +362,7 @@ public class DfeRequest<T extends MessageNano> extends Request<PlayResponse.Play
                 if (this.mAllowMultipleResponses || !this.mResponseDelivered) {
                     Response.Listener<T> listener = this.mListener;
                     if (listener != null) {
-                        listener.onResponse(parsedResponseFromWrapper);
+                        ((Response.Listener) listener).onResponse(parsedResponseFromWrapper);
                     }
                     this.mResponseDelivered = true;
                     return;

@@ -109,11 +109,11 @@ public final class Loader {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public final class LoadTask extends Handler implements Runnable {
-        private final Callback callback;
+        private final Loader.Callback callback;
         private volatile Thread executorThread;
         private final Loadable loadable;
 
-        public LoadTask(Looper looper, Loadable loadable, Callback callback) {
+        public LoadTask(Looper looper, Loadable loadable, Loader.Callback callback) {
             super(looper);
             this.loadable = loadable;
             this.callback = callback;

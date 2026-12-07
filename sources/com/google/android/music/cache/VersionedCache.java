@@ -39,7 +39,7 @@ public class VersionedCache {
         if (protoLiteEntry == null) {
             return null;
         }
-        return VersionedEntry.newBuilder().entry(protoLiteEntry).version(resolveVersion).build();
+        return VersionedEntry.<T>newBuilder().entry(protoLiteEntry).version(resolveVersion).build();
     }
 
     public synchronized void setExpirationForVersion(String key, String version, long expirationMillis) {

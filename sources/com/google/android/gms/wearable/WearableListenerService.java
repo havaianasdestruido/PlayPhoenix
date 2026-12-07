@@ -168,7 +168,7 @@ public abstract class WearableListenerService extends Service implements AmsApi.
             zza(new Runnable() { // from class: com.google.android.gms.wearable.WearableListenerService.zzc.5
                 @Override // java.lang.Runnable
                 public void run() {
-                    WearableListenerService.this.onConnectedNodes(list);
+                    WearableListenerService.this.onConnectedNodes((List) list);
                 }
             }, "onConnectedNodes", list);
         }

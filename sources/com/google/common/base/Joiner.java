@@ -46,7 +46,7 @@ public class Joiner {
 
     public final StringBuilder appendTo(StringBuilder builder, Iterator<?> parts) {
         try {
-            appendTo((Joiner) builder, parts);
+            appendTo(builder, parts);
             return builder;
         } catch (IOException e) {
             throw new AssertionError(e);
@@ -68,6 +68,9 @@ public class Joiner {
     /* renamed from: com.google.common.base.Joiner$1  reason: invalid class name */
     /* loaded from: classes2.dex */
     class AnonymousClass1 extends Joiner {
+        AnonymousClass1(Joiner p) {
+            super(p);
+        }
         final /* synthetic */ Joiner this$0;
         final /* synthetic */ String val$nullText;
 

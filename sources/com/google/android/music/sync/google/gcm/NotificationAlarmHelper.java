@@ -64,7 +64,7 @@ class NotificationAlarmHelper {
         }
         GregorianCalendar gregorianCalendar3 = new GregorianCalendar(this.mStartDate.mYear, this.mStartDate.mMonth, this.mStartDate.mDay, this.mEndTime.mHour, this.mEndTime.mMinute, this.mEndTime.mSecond);
         if (now.before(gregorianCalendar)) {
-            return new Pair<>(gregorianCalendar, gregorianCalendar3);
+            return new Pair<Calendar, Calendar>(gregorianCalendar, gregorianCalendar3);
         }
         if (isBefore) {
             gregorianCalendar2 = new GregorianCalendar(this.mEndDate.mYear, this.mEndDate.mMonth, this.mEndDate.mDay, this.mEndTime.mHour, this.mEndTime.mMinute, this.mEndTime.mSecond);

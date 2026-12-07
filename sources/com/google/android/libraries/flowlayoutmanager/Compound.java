@@ -83,6 +83,7 @@ public final class Compound {
             throw new IllegalArgumentException(sb3.toString());
         } else if (i == 5) {
             float dimension = typedValue.getDimension(typedArray.getResources().getDisplayMetrics());
+        int r2 = 0;
             if (!isSize || dimension >= 1.0f) {
                 r2 = Math.round(dimension);
             } else if (dimension < 0.0f) {

@@ -5,7 +5,7 @@ import com.google.android.gms.internal.zzb;
 /* loaded from: classes.dex */
 public class zzn<T> {
     public final T result;
-    public final zzb.zza zzae;
+    public final com.google.android.gms.internal.zzb.zza zzae;
     public final zzs zzaf;
     public boolean zzag;
 
@@ -26,14 +26,14 @@ public class zzn<T> {
         this.zzaf = zzsVar;
     }
 
-    private zzn(T t, zzb.zza zzaVar) {
+    private zzn(T t, com.google.android.gms.internal.zzb.zza zzaVar) {
         this.zzag = false;
         this.result = t;
         this.zzae = zzaVar;
         this.zzaf = null;
     }
 
-    public static <T> zzn<T> zza(T t, zzb.zza zzaVar) {
+    public static <T> zzn<T> zza(T t, com.google.android.gms.internal.zzb.zza zzaVar) {
         return new zzn<>(t, zzaVar);
     }
 

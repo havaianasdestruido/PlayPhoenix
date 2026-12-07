@@ -91,7 +91,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
         }
         E next = elements.next();
         if (!elements.hasNext()) {
-            return of((Object) next);
+            return of(next);
         }
         return new Builder().add((Builder) next).addAll((Iterator) elements).build();
     }
@@ -107,7 +107,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
         Preconditions.checkNotNull(comparator);
         Object[] array = Iterables.toArray(elements);
         ObjectArrays.checkElementsNotNull(array);
-        Arrays.sort(array, comparator);
+        Arrays.sort(array, (Comparator) comparator);
         return asImmutableList(array);
     }
 

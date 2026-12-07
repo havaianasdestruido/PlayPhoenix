@@ -113,7 +113,7 @@ public abstract class ImmutableMap<K, V> implements Serializable, Map<K, V> {
                     entryArr[i2] = new AbstractMap.SimpleImmutableEntry(objArr[i3], objArr[i3 + 1]);
                     i2++;
                 }
-                Arrays.sort(entryArr, 0, i, Ordering.from(this.valueComparator).onResultOf(Maps.valueFunction()));
+                Arrays.sort(entryArr, 0, i, Ordering.from((Comparator) this.valueComparator).onResultOf((com.google.common.base.Function) Maps.valueFunction()));
                 for (int i4 = 0; i4 < this.size; i4++) {
                     int i5 = i4 * 2;
                     this.alternatingKeysAndValues[i5] = entryArr[i4].getKey();

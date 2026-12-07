@@ -31,7 +31,7 @@ public final class zzabh implements zzabg {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzabj zzabjVar) throws RemoteException {
-                ((zzabl) zzabjVar.zzzw()).zza(new zza(this));
+                ((zzabl) zzabjVar.zzzw()).zza(new zzabh.zza(this));
             }
         });
     }

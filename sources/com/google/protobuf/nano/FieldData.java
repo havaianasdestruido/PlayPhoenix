@@ -47,7 +47,7 @@ class FieldData implements Cloneable {
         } else {
             valueFrom = this.cachedExtension.getValueFrom(Collections.singletonList(unknownField));
         }
-        setValue(this.cachedExtension, valueFrom);
+        setValue((Extension<?, Object>) this.cachedExtension, valueFrom);
     }
 
     /* JADX WARN: Multi-variable type inference failed */

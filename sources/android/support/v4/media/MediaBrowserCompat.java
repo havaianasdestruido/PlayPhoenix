@@ -964,7 +964,7 @@ public final class MediaBrowserCompat {
     private static class ItemReceiver extends ResultReceiver {
         ItemReceiver() {
 
-            super((android.os.Handler) null);
+            super((android.os.Parcel) null);
 
         }
         private final ItemCallback mCallback;
@@ -992,7 +992,7 @@ public final class MediaBrowserCompat {
     private static class SearchResultReceiver extends ResultReceiver {
         SearchResultReceiver() {
 
-            super((android.os.Handler) null);
+            super((android.os.Parcel) null);
 
         }
         private final SearchCallback mCallback;
@@ -1025,7 +1025,7 @@ public final class MediaBrowserCompat {
     private static class CustomActionResultReceiver extends ResultReceiver {
         CustomActionResultReceiver() {
 
-            super((android.os.Handler) null);
+            super((android.os.Parcel) null);
 
         }
         private final String mAction;

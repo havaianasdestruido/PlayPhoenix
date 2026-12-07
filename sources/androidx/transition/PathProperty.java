@@ -18,7 +18,7 @@ class PathProperty<T> extends Property<T, Float> {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // android.util.Property
     public /* bridge */ /* synthetic */ void set(Object obj, Float f) {
-        set2((PathProperty<T>) obj, f);
+        set2((T) obj, f);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

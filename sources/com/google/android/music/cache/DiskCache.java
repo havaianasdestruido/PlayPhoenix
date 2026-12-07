@@ -310,7 +310,7 @@ public class DiskCache implements Cache {
                     throw th;
                 }
                 try {
-                    Entry<T> newEntry = newEntry(key, defaultInstance.getParserForType().parseFrom(inputStream), snapshot, readPolicy);
+                    Entry<T> newEntry = (Entry<T>) newEntry(key, defaultInstance.getParserForType().parseFrom(inputStream), snapshot, readPolicy);
                     IOUtils.safeClose(inputStream);
                     IOUtils.safeClose(snapshot);
                     return newEntry;
@@ -398,7 +398,7 @@ public class DiskCache implements Cache {
         try {
             MusicCacheMetadata.CacheMetadata parseFrom = MusicCacheMetadata.CacheMetadata.parseFrom(ByteStreams.toByteArray(inputStream));
             IOUtils.safeClose(inputStream);
-            Entry<T> build = Entry.newBuilder().key(key).value(value).accountId(parseFrom.getAccountId()).buildVersion(parseFrom.getBuildVersion()).creationTime(parseFrom.getCreationTime()).expirationMilliseconds(parseFrom.getExpirationMilliseconds()).build();
+            Entry<T> build = Entry.<T>newBuilder().key(key).value(value).accountId(parseFrom.getAccountId()).buildVersion(parseFrom.getBuildVersion()).creationTime(parseFrom.getCreationTime()).expirationMilliseconds(parseFrom.getExpirationMilliseconds()).build();
             if (readPolicy.isReadAllowed(this.mReadContextFactory.getCurrentReadContext(), build)) {
                 return build;
             }

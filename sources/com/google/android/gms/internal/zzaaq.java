@@ -170,7 +170,7 @@ public class zzaaq<R extends Result> extends TransformedResult<R> implements Res
     /* JADX WARN: Multi-variable type inference failed */
     public void zza(PendingResult<?> pendingResult) {
         synchronized (this.zzaLL) {
-            this.zzaOX = pendingResult;
+            this.zzaOX = (PendingResult<R>) pendingResult;
             zzyP();
         }
     }

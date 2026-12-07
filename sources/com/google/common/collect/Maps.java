@@ -38,12 +38,12 @@ public final class Maps {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <K> Function<Map.Entry<K, ?>, K> keyFunction() {
-        return EntryFunction.KEY;
+        return (Function) EntryFunction.KEY;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <V> Function<Map.Entry<?, V>, V> valueFunction() {
-        return EntryFunction.VALUE;
+        return (Function) EntryFunction.VALUE;
     }
 
     static <K, V> Iterator<K> keyIterator(Iterator<Map.Entry<K, V>> entryIterator) {
@@ -139,7 +139,7 @@ public final class Maps {
         }
 
         boolean apply(Object key, V value) {
-            return this.predicate.apply(Maps.immutableEntry(key, value));
+            return ((Predicate) this.predicate).apply(Maps.immutableEntry(key, value));
         }
 
         @Override // java.util.AbstractMap, java.util.Map
@@ -273,7 +273,7 @@ public final class Maps {
 
         @Override // com.google.common.collect.Maps.AbstractFilteredMap, java.util.AbstractMap, java.util.Map
         public boolean containsKey(Object key) {
-            return this.unfiltered.containsKey(key) && this.keyPredicate.apply(key);
+            return this.unfiltered.containsKey(key) && ((Predicate) this.keyPredicate).apply(key);
         }
     }
 
@@ -359,7 +359,7 @@ public final class Maps {
         }
 
         /* loaded from: classes2.dex */
-        class KeySet extends KeySet<K, V> {
+        class KeySet extends Maps.KeySet<K, V> {
             KeySet() {
                 super(FilteredEntryMap.this);
             }

@@ -30,7 +30,8 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         try {
             synchronizedHelper = new SafeAtomicHelper(AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Thread.class, "thread"), AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Waiter.class, "next"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Waiter.class, "waiters"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Listener.class, "listeners"), AtomicReferenceFieldUpdater.newUpdater(AbstractFuture.class, Object.class, "value"));
             th = null;
-        } catch (Throwable th) {
+        } catch (Throwable th2) {
+            th = th2;
             th = th;
             synchronizedHelper = new SynchronizedHelper();
         }

@@ -52,7 +52,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
     static final String WIDGET_PACKAGE_NAME;
     static final ThreadLocal<Map<String, Constructor<Behavior>>> sConstructors;
     private static final Pools.Pool<Rect> sRectPool;
-    private OnApplyWindowInsetsListener mApplyWindowInsetsListener;
+    private android.support.v4.view.OnApplyWindowInsetsListener mApplyWindowInsetsListener;
     private final int[] mBehaviorConsumed;
     private View mBehaviorTouchView;
     private final DirectedAcyclicGraph<View> mChildDag;
@@ -487,7 +487,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
             }
             Constructor<Behavior> constructor = map.get(str);
             if (constructor == null) {
-                constructor = Class.forName(str, false, context.getClassLoader()).getConstructor(CONSTRUCTOR_PARAMS);
+                constructor = (Constructor<Behavior>) Class.forName(str, false, context.getClassLoader()).getConstructor(CONSTRUCTOR_PARAMS);
                 constructor.setAccessible(true);
                 map.put(str, constructor);
             }
@@ -1855,7 +1855,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
         if (ViewCompat.getFitsSystemWindows(this)) {
             if (this.mApplyWindowInsetsListener == null) {
-                this.mApplyWindowInsetsListener = new OnApplyWindowInsetsListener() { // from class: androidx.coordinatorlayout.widget.CoordinatorLayout.1
+                this.mApplyWindowInsetsListener = new android.support.v4.view.OnApplyWindowInsetsListener() { // from class: androidx.coordinatorlayout.widget.CoordinatorLayout.1
                     @Override // android.support.v4.view.OnApplyWindowInsetsListener
                     public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                         return CoordinatorLayout.this.setWindowInsets(windowInsetsCompat);

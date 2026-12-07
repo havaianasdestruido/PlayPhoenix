@@ -74,7 +74,7 @@ public class zzbrm implements UdcApi {
         protected zza zzcFA;
 
         /* loaded from: classes.dex */
-        protected final class zza extends zza {
+        protected final class zza extends zzbrm.zza {
             protected zza() {
             }
 
@@ -141,13 +141,13 @@ public class zzbrm implements UdcApi {
 
     @Override // com.google.android.gms.udc.UdcApi
     public PendingResult<UdcApi.UdcCacheResult> getCachedSettings(GoogleApiClient googleApiClient, final UdcCacheRequest udcCacheRequest) {
-        return googleApiClient.zza(new zze<UdcApi.UdcCacheResult>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
+        return googleApiClient.zza(new zze<UdcApi.UdcCacheResult>(googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
             @Override // com.google.android.gms.internal.zzbrm.zze
             protected void zza(Context context, zzbrl zzbrlVar) throws RemoteException {
-                zzbrlVar.zza(new zza() { // from class: com.google.android.gms.internal.zzbrm.5.1
+                zzbrlVar.zza(new zzbrm.zza() { // from class: com.google.android.gms.internal.zzbrm.5.1
                     @Override // com.google.android.gms.internal.zzbrm.zza, com.google.android.gms.internal.zzbrk
                     public void zza(Status status, UdcCacheResponse udcCacheResponse) {
-                        zzb(new zzbrn(status, udcCacheResponse));
+                        setResult(new zzbrn(status, udcCacheResponse));
                     }
                 }, udcCacheRequest);
             }

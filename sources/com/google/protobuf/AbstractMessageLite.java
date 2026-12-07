@@ -115,7 +115,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
                 CodedInputStream newInstance = CodedInputStream.newInstance(data, off, len);
                 mergeFrom(newInstance, extensionRegistry);
                 newInstance.checkLastTagWas(0);
-                return this;
+                return (BuilderType) this;
             } catch (InvalidProtocolBufferException e) {
                 throw e;
             } catch (IOException e2) {
@@ -179,7 +179,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             if (!getDefaultInstanceForType().getClass().isInstance(other)) {
                 throw new IllegalArgumentException("mergeFrom(MessageLite) can only merge messages of the same type.");
             }
-            return (BuilderType) internalMergeFrom((AbstractMessageLite) other);
+            return (BuilderType) internalMergeFrom((MessageType) other);
         }
 
         private String getReadingExceptionMessage(String target) {

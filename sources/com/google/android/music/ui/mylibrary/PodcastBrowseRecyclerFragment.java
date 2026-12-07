@@ -54,7 +54,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected EmptyScreen createEmptyScreen(ViewGroup parent) {
+    public EmptyScreen createEmptyScreen(ViewGroup parent) {
         EmptyScreen createEmptyScreen = super.createEmptyScreen(parent);
         createEmptyScreen.setTopPadding(ViewUtils.getTabbedPhllSpacerHeight(getContext()));
         createEmptyScreen.configureTextView(R.string.empty_screen_connection_error_text);

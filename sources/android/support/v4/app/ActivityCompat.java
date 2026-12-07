@@ -226,7 +226,7 @@ public class ActivityCompat extends ContextCompat {
             return this.mCallback.onCreateSnapshotView(context, parcelable);
         }
 
-        @Override // android.app.SharedElementCallback
+        // @Override // android.app.SharedElementCallback
         public void onSharedElementsArrived(List<String> list, List<View> list2, final SharedElementCallback.OnSharedElementsReadyListener onSharedElementsReadyListener) {
             this.mCallback.onSharedElementsArrived(list, list2, new SharedElementCallback.OnSharedElementsReadyListener() { // from class: android.support.v4.app.ActivityCompat.SharedElementCallback21Impl.1
                 @Override // android.support.v4.app.SharedElementCallback.OnSharedElementsReadyListener

@@ -111,7 +111,7 @@ public class zzaob extends com.google.android.gms.common.internal.zzl<zzaog> {
 
     @Override // com.google.android.gms.common.internal.zzf
     public void zza(zzaog zzaogVar) {
-        super.zza((zzaob) zzaogVar);
+        super.zza(zzaogVar);
         this.zzaNm.zzw(zzwi());
     }
 

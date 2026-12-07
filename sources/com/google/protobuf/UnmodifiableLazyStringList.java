@@ -40,7 +40,7 @@ public class UnmodifiableLazyStringList extends AbstractList<String> implements 
             ListIterator<String> iter;
 
             {
-                this.iter = Unmodifiablelist.list.listIterator(index);
+                this.iter = UnmodifiableLazyStringList.this.list.listIterator(index);
             }
 
             @Override // java.util.ListIterator, java.util.Iterator

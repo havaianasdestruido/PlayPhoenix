@@ -10,7 +10,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
     public abstract ImmutableBiMap<V, K> inverse();
 
     public static <K, V> ImmutableBiMap<K, V> of() {
-        return RegularImmutableBiMap.EMPTY;
+        return (ImmutableBiMap<K, V>) (ImmutableBiMap) RegularImmutableBiMap.EMPTY;
     }
 
     /* loaded from: classes2.dex */
@@ -25,7 +25,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
 
         @Override // com.google.common.collect.ImmutableMap.Builder
         public Builder<K, V> put(K key, V value) {
-            super.put((Builder<K, V>) key, (K) value);
+            super.put(key, value);
             return this;
         }
 

@@ -182,7 +182,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
                 if (status.isSuccess() && zzzh.this.isConnected()) {
                     zzzh.this.reconnect();
                 }
-                zzaalVar.zzb((zzaal) status);
+                zzaalVar.zzb(status);
                 if (z) {
                     googleApiClient.disconnect();
                 }
@@ -314,7 +314,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
             GoogleApiClient build = new GoogleApiClient.Builder(this.mContext).addApi(zzabf.API).addConnectionCallbacks(new GoogleApiClient.ConnectionCallbacks() { // from class: com.google.android.gms.internal.zzzh.2
                 @Override // com.google.android.gms.common.api.GoogleApiClient.ConnectionCallbacks
                 public void onConnected(Bundle bundle) {
-                    zzzh.this.zza(atomicReference.get(), zzaalVar, true);
+                    zzzh.this.zza((GoogleApiClient) atomicReference.get(), zzaalVar, true);
                 }
 
                 @Override // com.google.android.gms.common.api.GoogleApiClient.ConnectionCallbacks
@@ -323,7 +323,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
             }).addOnConnectionFailedListener(new GoogleApiClient.OnConnectionFailedListener() { // from class: com.google.android.gms.internal.zzzh.3
                 @Override // com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
                 public void onConnectionFailed(ConnectionResult connectionResult) {
-                    zzaalVar.zzb((zzaal) new Status(8));
+                    zzaalVar.zzb(new Status(8));
                 }
             }).setHandler(this.zzaNr).build();
             atomicReference.set(build);
@@ -481,7 +481,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
             if (this.zzaNn == null) {
                 this.zzaMy.add(t);
             } else {
-                t = (T) this.zzaNn.zza((zzzq) t);
+                t = (T) this.zzaNn.zza(t);
             }
             return t;
         } finally {
@@ -607,7 +607,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
     @Override // com.google.android.gms.internal.zzzq.zza
     public void zzu(Bundle bundle) {
         while (!this.zzaMy.isEmpty()) {
-            zzb((zzzh) this.zzaMy.remove());
+            zzb(this.zzaMy.remove());
         }
         this.zzaNm.zzw(bundle);
     }

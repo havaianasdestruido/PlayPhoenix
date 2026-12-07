@@ -11,7 +11,7 @@ class zzak extends FunctionCallImplementation {
     }
 
     @Override // com.google.android.gms.tagmanager.FunctionCallImplementation
-    public zzak.zza evaluate(Map<String, zzak.zza> map) {
+    public com.google.android.gms.internal.zzak.zza evaluate(Map<String, com.google.android.gms.internal.zzak.zza> map) {
         return zzcw.zzab("4.00");
     }
 

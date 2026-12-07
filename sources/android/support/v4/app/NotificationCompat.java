@@ -1872,9 +1872,9 @@ public class NotificationCompat {
                     while (it.hasNext()) {
                         Action next = it.next();
                         if (Build.VERSION.SDK_INT >= 20) {
-                            arrayList.add(getActionFromActionCompat(next));
+                            ((ArrayList) arrayList).add(getActionFromActionCompat(next));
                         } else if (Build.VERSION.SDK_INT >= 16) {
-                            arrayList.add(NotificationCompatJellybean.getBundleForAction(next));
+                            ((ArrayList) arrayList).add(NotificationCompatJellybean.getBundleForAction(next));
                         }
                     }
                     bundle.putParcelableArrayList(KEY_ACTIONS, arrayList);
@@ -2327,7 +2327,7 @@ public class NotificationCompat {
             bundle.putParcelableArray(KEY_MESSAGES, parcelableArr);
             RemoteInput remoteInput = unreadConversation.getRemoteInput();
             if (remoteInput != null) {
-                bundle.putParcelable(KEY_REMOTE_INPUT, new RemoteInput.Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras()).build());
+                bundle.putParcelable(KEY_REMOTE_INPUT, new android.app.RemoteInput.Builder(remoteInput.getResultKey()).setLabel(remoteInput.getLabel()).setChoices(remoteInput.getChoices()).setAllowFreeFormInput(remoteInput.getAllowFreeFormInput()).addExtras(remoteInput.getExtras()).build());
             }
             bundle.putParcelable(KEY_ON_REPLY, unreadConversation.getReplyPendingIntent());
             bundle.putParcelable(KEY_ON_READ, unreadConversation.getReadPendingIntent());

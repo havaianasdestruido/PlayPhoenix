@@ -2,7 +2,6 @@ package com.google.android.gms.people.protomodel;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.common.internal.safeparcel.zzb;
 import java.util.ArrayList;
 
 /* loaded from: classes.dex */

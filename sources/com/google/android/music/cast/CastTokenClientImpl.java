@@ -204,7 +204,7 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
                     return null;
                 } catch (Throwable th2) {
                     th = th2;
-                    MusicRequest.releaseResponse(httpPost, str);
+                    MusicRequest.releaseResponse(httpPost, (HttpResponse) null);
                     throw th;
                 }
                 try {

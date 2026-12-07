@@ -169,11 +169,11 @@ public abstract class MediaList implements Parcelable {
 
     static Class<MediaList> thawClass(String name) throws ClassNotFoundException {
         try {
-            return Class.forName(name);
+            return (Class<? extends MediaList>) Class.forName(name);
         } catch (ClassNotFoundException e) {
             if (name.startsWith("com.android.music.")) {
                 String valueOf = String.valueOf(name.substring("com.android.music.".length()));
-                return Class.forName(valueOf.length() != 0 ? "com.google.android.music.".concat(valueOf) : new String("com.google.android.music."));
+                return (Class<? extends MediaList>) Class.forName(valueOf.length() != 0 ? "com.google.android.music.".concat(valueOf) : new String("com.google.android.music."));
             }
             throw e;
         }

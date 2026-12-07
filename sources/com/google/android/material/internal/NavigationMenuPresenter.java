@@ -106,7 +106,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         Bundle bundle = new Bundle();
         if (this.menuView != null) {
             SparseArray<? extends Parcelable> sparseArray = new SparseArray<>();
-            this.menuView.saveHierarchyState(sparseArray);
+            this.menuView.saveHierarchyState((SparseArray) sparseArray);
             bundle.putSparseParcelableArray("android:menu:list", sparseArray);
         }
         NavigationMenuAdapter navigationMenuAdapter = this.adapter;
@@ -115,7 +115,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
         if (this.headerLayout != null) {
             SparseArray<? extends Parcelable> sparseArray2 = new SparseArray<>();
-            this.headerLayout.saveHierarchyState(sparseArray2);
+            this.headerLayout.saveHierarchyState((SparseArray) sparseArray2);
             bundle.putSparseParcelableArray("android:menu:header", sparseArray2);
         }
         return bundle;
@@ -270,7 +270,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
-    public class NavigationMenuAdapter extends RecyclerView.Adapter<NavigationMenuAdapter.ViewHolder> {
+    public class NavigationMenuAdapter extends RecyclerView.Adapter<ViewHolder> {
         private MenuItemImpl checkedItem;
         private final ArrayList<NavigationMenuItem> items;
         final /* synthetic */ NavigationMenuPresenter this$0;
@@ -479,7 +479,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
                     if (actionView != null) {
                         ParcelableSparseArray parcelableSparseArray = new ParcelableSparseArray();
                         actionView.saveHierarchyState(parcelableSparseArray);
-                        sparseArray.put(menuItem.getItemId(), parcelableSparseArray);
+                        ((SparseArray) sparseArray).put(menuItem.getItemId(), parcelableSparseArray);
                     }
                 }
             }

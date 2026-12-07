@@ -68,6 +68,7 @@ public abstract class zzys extends zzzs implements DialogInterface.OnCancelListe
     @Override // com.google.android.gms.internal.zzzs
     public void onActivityResult(int i, int i2, Intent intent) {
         if (i != 1) {
+        boolean r0 = false;
             if (i == 2) {
                 int isGooglePlayServicesAvailable = this.zzaKS.isGooglePlayServicesAvailable(getActivity());
                 r0 = isGooglePlayServicesAvailable == 0;

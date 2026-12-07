@@ -114,7 +114,7 @@ public final class KeepOnRadioUtils {
             }
             RadioStation.deleteNewSongs(beginWriteTxn, radioStationId);
             int addRadioSongs = RadioStation.addRadioSongs(beginWriteTxn, radioStationId, tryToInsertOrUpdateExternalSongs);
-            r0 = addRadioSongs > 0;
+            boolean r0 = addRadioSongs > 0;
             return addRadioSongs;
         } finally {
             store.endWriteTxn(beginWriteTxn, false);

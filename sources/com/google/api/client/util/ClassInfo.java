@@ -108,7 +108,7 @@ public final class ClassInfo {
                 treeSet.add(name);
             }
         }
-        Class<? super Object> superclass = cls.getSuperclass();
+        Class<?> superclass = cls.getSuperclass();
         if (superclass != null) {
             ClassInfo of2 = of(superclass, z);
             treeSet.addAll(of2.names);

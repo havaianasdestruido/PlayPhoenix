@@ -470,7 +470,7 @@ public abstract class BasePlayQueue implements PlayQueue {
                 }
             } else {
                 i3 = i7;
-                createShuffledCursor = tracksCursor;
+                createShuffledCursor = (MatrixCursor) tracksCursor;
             }
             try {
                 int i9 = i3;
@@ -674,7 +674,7 @@ public abstract class BasePlayQueue implements PlayQueue {
                 }
             }
             ContainerDescriptor containerSummary = getContainerSummary(beginWriteTxn, itemIdAndOrders.mId);
-            r2 = containerSummary != null;
+            boolean r2 = containerSummary != null;
             return containerSummary;
         } catch (FileNotFoundException e) {
             Log.e("BasePlayQueue", "Failed to make the current song as Play", e);

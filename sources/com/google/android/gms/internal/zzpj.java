@@ -195,7 +195,7 @@ public class zzpj {
             boolean isDrawingCacheEnabled = view.isDrawingCacheEnabled();
             view.setDrawingCacheEnabled(true);
             Bitmap drawingCache = view.getDrawingCache();
-            r0 = drawingCache != null ? Bitmap.createBitmap(drawingCache) : null;
+            Bitmap r0 = drawingCache != null ? Bitmap.createBitmap(drawingCache) : null;
             view.setDrawingCacheEnabled(isDrawingCacheEnabled);
         } catch (RuntimeException e) {
             zzpf.e("Fail to capture the web view", e);

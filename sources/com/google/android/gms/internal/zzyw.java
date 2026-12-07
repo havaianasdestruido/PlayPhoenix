@@ -398,9 +398,9 @@ public final class zzyw implements zzzq {
                 t.zzP(new Status(4, null, zzxF()));
                 return t;
             }
-            return (T) this.zzaMc.zza((zzzj) t);
+            return (T) this.zzaMc.zza(t);
         }
-        return (T) this.zzaMb.zza((zzzj) t);
+        return (T) this.zzaMb.zza(t);
     }
 
     @Override // com.google.android.gms.internal.zzzq
@@ -430,9 +430,9 @@ public final class zzyw implements zzzq {
                 t.zzP(new Status(4, null, zzxF()));
                 return t;
             }
-            return (T) this.zzaMc.zzb((zzzj) t);
+            return (T) this.zzaMc.zzb(t);
         }
-        return (T) this.zzaMb.zzb((zzzj) t);
+        return (T) this.zzaMb.zzb(t);
     }
 
     @Override // com.google.android.gms.internal.zzzq

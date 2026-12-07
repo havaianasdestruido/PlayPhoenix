@@ -70,7 +70,7 @@ public abstract class GoogleApiClient {
 
         /* JADX WARN: Multi-variable type inference failed */
         private static <C extends Api.zze, O> C zza(Api.zza<C, O> zzaVar, Object obj, Context context, Looper looper, com.google.android.gms.common.internal.zzg zzgVar, ConnectionCallbacks connectionCallbacks, OnConnectionFailedListener onConnectionFailedListener) {
-            return (O) (zzaVar.zza(context, looper, zzgVar, obj, connectionCallbacks, onConnectionFailedListener));
+            return zzaVar.zza(context, looper, zzgVar, (O) obj, connectionCallbacks, onConnectionFailedListener);
         }
 
         private void zzh(GoogleApiClient googleApiClient) {

@@ -73,7 +73,7 @@ public abstract class ListFieldSchema {
             List<L> list = getList(message, offset);
             if (list.isEmpty()) {
                 if (list instanceof LazyStringList) {
-                    arrayList = new LazyStringArrayList(additionalCapacity);
+                    arrayList = (List) new LazyStringArrayList(additionalCapacity);
                 } else if ((list instanceof PrimitiveNonBoxingCollection) && (list instanceof Internal.ProtobufList)) {
                     arrayList = ((Internal.ProtobufList) list).mutableCopyWithCapacity(additionalCapacity);
                 } else {
@@ -90,7 +90,7 @@ public abstract class ListFieldSchema {
                 LazyStringArrayList lazyStringArrayList = new LazyStringArrayList(list.size() + additionalCapacity);
                 lazyStringArrayList.addAll((UnmodifiableLazyStringList) list);
                 UnsafeUtil.putObject(message, offset, lazyStringArrayList);
-                return lazyStringArrayList;
+                return (List<L>) (List) lazyStringArrayList;
             } else if ((list instanceof PrimitiveNonBoxingCollection) && (list instanceof Internal.ProtobufList)) {
                 Internal.ProtobufList protobufList = (Internal.ProtobufList) list;
                 if (!protobufList.isModifiable()) {

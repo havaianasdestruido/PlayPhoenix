@@ -10,7 +10,7 @@ import java.util.Map;
 public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> implements ListMultimap<K, V> {
 
     public static <K, V> ImmutableListMultimap<K, V> of() {
-        return EmptyImmutableListMultimap.INSTANCE;
+        return (ImmutableListMultimap<K, V>) (ImmutableListMultimap) EmptyImmutableListMultimap.INSTANCE;
     }
 
     public static <K, V> Builder<K, V> builder() {
@@ -22,7 +22,7 @@ public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> impleme
 
         @Override // com.google.common.collect.ImmutableMultimap.Builder
         public Builder<K, V> put(K key, V value) {
-            super.put((Builder<K, V>) key, (K) value);
+            super.put(key, value);
             return this;
         }
 

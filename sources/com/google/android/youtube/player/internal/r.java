@@ -138,7 +138,7 @@ public abstract class r<T extends IInterface> implements t {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: classes2.dex */
-    public final class d extends c.a {
+    public final class d extends com.google.android.youtube.player.internal.c.a {
         protected d() {
         }
 
@@ -232,7 +232,7 @@ public abstract class r<T extends IInterface> implements t {
 
     protected final void b(IBinder iBinder) {
         try {
-            a(i.a.a(iBinder), new d());
+            a(com.google.android.youtube.player.internal.i.a.a(iBinder), new d());
         } catch (RemoteException e2) {
             Log.w("YouTubeClient", "service died");
         }

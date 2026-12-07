@@ -16,7 +16,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
     public abstract UnmodifiableIterator<E> iterator();
 
     public static <E> ImmutableSet<E> of() {
-        return RegularImmutableSet.EMPTY;
+        return (ImmutableSet<E>) (ImmutableSet) RegularImmutableSet.EMPTY;
     }
 
     public static <E> ImmutableSet<E> of(E element) {
@@ -54,7 +54,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
     public static <E> ImmutableSet<E> construct(int n, Object... elements) {
         if (n != 0) {
             if (n == 1) {
-                return of(elements[0]);
+                return (ImmutableSet<E>) of(elements[0]);
             }
             int chooseTableSize = chooseTableSize(n);
             Object[] objArr = new Object[chooseTableSize];
@@ -136,7 +136,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         int length = elements.length;
         if (length != 0) {
             if (length == 1) {
-                return of((Object) elements[0]);
+                return of(elements[0]);
             }
             return construct(elements.length, (Object[]) elements.clone());
         }
@@ -231,7 +231,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             Preconditions.checkNotNull(elements);
             if (this.hashTable != null) {
                 for (E e : elements) {
-                    add((Builder<E>) e);
+                    add(e);
                 }
             } else {
                 super.addAll((Iterable) elements);
@@ -243,7 +243,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         public Builder<E> addAll(Iterator<? extends E> elements) {
             Preconditions.checkNotNull(elements);
             while (elements.hasNext()) {
-                add((Builder<E>) elements.next());
+                add(elements.next());
             }
             return this;
         }
@@ -253,7 +253,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             int i = this.size;
             if (i != 0) {
                 if (i == 1) {
-                    return ImmutableSet.of(this.contents[0]);
+                    return (ImmutableSet<E>) ImmutableSet.of(this.contents[0]);
                 }
                 if (this.hashTable == null || ImmutableSet.chooseTableSize(this.size) != this.hashTable.length) {
                     construct = ImmutableSet.construct(this.size, this.contents);

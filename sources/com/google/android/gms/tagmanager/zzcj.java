@@ -101,6 +101,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
             return;
         }
         try {
+        FileInputStream e = null;
             try {
                 e = new FileInputStream(zzYi());
             } catch (FileNotFoundException e) {

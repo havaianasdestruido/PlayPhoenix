@@ -109,7 +109,7 @@ public class AddToPlaylistFragment extends PlaylistDialogFragment implements Loa
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showDuplicateSongWarning(final PlaylistDialogFragment.PlayListInfo item) {
-        int i = !this.mSongsToAdd.hasMultipleEntries();
+        int i = !this.mSongsToAdd.hasMultipleEntries() ? 1 : 0;
         AddDuplicateSongWarningFragment newInstance = AddDuplicateSongWarningFragment.newInstance(this.mSongsToAdd, getResources().getQuantityString(R.plurals.Nadding_dupe_song_to_playlist_dialog_title, i), getResources().getQuantityString(R.plurals.Nadding_dupe_song_to_playlist_dialog_message, i), item.id, item.name);
         FragmentUtils.copyTargetFragment(this, newInstance);
         FragmentUtils.addFragment(getActivity(), newInstance, null);

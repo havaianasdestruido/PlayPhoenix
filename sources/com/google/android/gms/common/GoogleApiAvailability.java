@@ -217,8 +217,8 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
                 Log.w("GoogleApiAvailability", "Missing resolution for ConnectionResult.RESOLUTION_REQUIRED. Call GoogleApiAvailability#showErrorNotification(Context, ConnectionResult) instead.");
             }
         } else {
-            String zzh = zzh.zzh(context, i);
-            String zzj = zzh.zzj(context, i);
+            String zzh = com.google.android.gms.common.internal.zzh.zzh(context, i);
+            String zzj = com.google.android.gms.common.internal.zzh.zzj(context, i);
             Resources resources = context.getResources();
             if (com.google.android.gms.common.util.zzi.zzbh(context)) {
                 zzac.zzav(zzt.zzAX());

@@ -837,7 +837,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
                 parent.onMeasureChild(child, parentWidthMeasureSpec, widthUsed, View.MeasureSpec.makeMeasureSpec(0, 0), heightUsed);
                 return true;
             }
-            return super.onMeasureChild(parent, (CoordinatorLayout) child, parentWidthMeasureSpec, widthUsed, parentHeightMeasureSpec, heightUsed);
+            return super.onMeasureChild(parent, child, parentWidthMeasureSpec, widthUsed, parentHeightMeasureSpec, heightUsed);
         }
 
         public boolean onLayoutChild(CoordinatorLayout parent, T abl, int layoutDirection) {
@@ -1054,13 +1054,13 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         public void onRestoreInstanceState(CoordinatorLayout parent, T appBarLayout, Parcelable state) {
             if (state instanceof SavedState) {
                 SavedState savedState = (SavedState) state;
-                super.onRestoreInstanceState(parent, (CoordinatorLayout) appBarLayout, savedState.getSuperState());
+                super.onRestoreInstanceState(parent, appBarLayout, savedState.getSuperState());
                 this.offsetToChildIndexOnLayout = savedState.firstVisibleChildIndex;
                 this.offsetToChildIndexOnLayoutPerc = savedState.firstVisibleChildPercentageShown;
                 this.offsetToChildIndexOnLayoutIsMinHeight = savedState.firstVisibleChildAtMinimumHeight;
                 return;
             }
-            super.onRestoreInstanceState(parent, (CoordinatorLayout) appBarLayout, state);
+            super.onRestoreInstanceState(parent, appBarLayout, state);
             this.offsetToChildIndexOnLayout = -1;
         }
 

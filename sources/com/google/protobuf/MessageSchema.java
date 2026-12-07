@@ -2300,7 +2300,7 @@ public final class MessageSchema<T> implements Schema<T> {
             unsafe.putObject(message, fieldOffset, newMapField);
             object = newMapField;
         }
-        return decodeMapEntry(data, position, limit, this.mapFieldSchema.forMapMetadata(mapFieldDefaultEntry), this.mapFieldSchema.forMutableMapData(object), registers);
+        return decodeMapEntry(data, position, limit, (MapEntryLite.Metadata) this.mapFieldSchema.forMapMetadata(mapFieldDefaultEntry), (Map) this.mapFieldSchema.forMutableMapData(object), registers);
     }
 
     private int parseOneofField(T message, byte[] data, int position, int limit, int tag, int number, int wireType, int typeAndOffset, int fieldType, long fieldOffset, int bufferPosition, ArrayDecoders.Registers registers) throws IOException {
@@ -3693,7 +3693,7 @@ public final class MessageSchema<T> implements Schema<T> {
             if (schema == null) {
                 schema = Protobuf.getInstance().schemaFor((Class) obj.getClass());
             }
-            boolean isInitialized = (T) (((Schema) schema).isInitialized(obj));
+            boolean isInitialized = ((Schema) schema).isInitialized(obj);
             schema = schema;
             if (!isInitialized) {
                 return false;

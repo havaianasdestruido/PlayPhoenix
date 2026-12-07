@@ -42,7 +42,7 @@ public class HprofGraph implements Dominators.Graph<DominatorsComputation.Node> 
             ArrayList arrayList = new ArrayList(childCount);
             for (int i = 0; i < childCount; i++) {
                 int childValue = hprofObject.getChildValue(this.parseContext, i);
-                HprofClass hprofClass = this.parseResult.getClassInstances().get(childValue);
+                HprofClass hprofClass = (HprofClass) this.parseResult.getClassInstances().get(childValue);
                 if (hprofClass == null) {
                     hprofClass = this.parseResult.getClasses().get(childValue);
                 }

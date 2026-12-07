@@ -412,6 +412,7 @@ public class ArtDownloader {
                     throw new IllegalArgumentException(sb2.toString());
                 }
             } else if (this.mActiveLowMemRequests.contains(remoteUrl)) {
+                boolean r6 = false;
                 if (isInLowMemoryCache(remoteUrl, requestFromProgress.getBucketedSize()) || insertIntoLowMemCache(requestFromProgress)) {
                     r6 = true;
                 }

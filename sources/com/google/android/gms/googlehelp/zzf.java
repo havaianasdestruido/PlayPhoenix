@@ -39,10 +39,10 @@ public class zzf {
             @Override // android.os.AsyncTask
             public Void doInBackground(Void... voidArr) {
                 if (googleApiClient.blockingConnect().isSuccess()) {
-                    zzaVar.zzn(googleApiClient).setResultCallback(new ResultCallback<Status>() { // from class: com.google.android.gms.googlehelp.zzf.2.1
+                    zzaVar.zzn(googleApiClient).setResultCallback(new ResultCallback<com.google.android.gms.common.api.Status>() { // from class: com.google.android.gms.googlehelp.zzf.2.1
                         @Override // com.google.android.gms.common.api.ResultCallback
                         /* renamed from: zzx */
-                        public void onResult(Status status) {
+                        public void onResult(com.google.android.gms.common.api.com.google.android.gms.common.api.Status status) {
                             if (!status.isSuccess()) {
                                 zzaVar.zzJs();
                             }

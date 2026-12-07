@@ -58,7 +58,7 @@ public class DatabaseRepositoryHelper<T> {
     }
 
     public long insert(T item) {
-        return insert((Collection) ImmutableList.of(item)).get(0).longValue();
+        return ((Long) insert((Collection) ImmutableList.of(item)).get(0)).longValue();
     }
 
     public List<Long> insert(Collection<T> items) {

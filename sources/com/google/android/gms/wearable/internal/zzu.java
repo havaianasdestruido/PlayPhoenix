@@ -97,8 +97,8 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
         this.mPath = (String) com.google.android.gms.common.internal.zzac.zzC(str3);
     }
 
-    private static zzb.zza<ChannelApi.ChannelListener> zza(final String str, final IntentFilter[] intentFilterArr) {
-        return new zzb.zza<ChannelApi.ChannelListener>() { // from class: com.google.android.gms.wearable.internal.zzu.7
+    private static com.google.android.gms.wearable.internal.zzb.zza<ChannelApi.ChannelListener> zza(final String str, final IntentFilter[] intentFilterArr) {
+        return new com.google.android.gms.wearable.internal.zzb.zza<ChannelApi.ChannelListener>() { // from class: com.google.android.gms.wearable.internal.zzu.7
             /* renamed from: zza  reason: avoid collision after fix types in other method */
             public void zza2(zzcv zzcvVar, zzyr.zzb<Status> zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
                 zzcvVar.zza(zzbVar, channelListener, zzzwVar, str, intentFilterArr);
