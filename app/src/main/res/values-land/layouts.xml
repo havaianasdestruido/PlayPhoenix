@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated deterministically by scripts/generate_phase01_resources.py.
+     Do not edit by hand; update the generator and re-run. -->
+<!-- Restores layout aliases dropped by JADX from binary resources.arsc
+     (Phase 00 §6.4: nowplaying_art_page). -->
+<resources>
+    <item name="nowplaying_art_page" type="layout">@layout/nowplaying_art_page_mutant</item>
+</resources>
