@@ -747,7 +747,6 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         private Drawable mIcon;
         private int mPosition;
         private CharSequence mText;
-        /* synthetic */ WindowDecorActionBar this$0;
 
         public ActionBar.TabListener getCallback() {
             return this.mCallback;
@@ -775,7 +774,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
 
         @Override // android.support.v7.app.ActionBar.Tab
         public void select() {
-            this.this$0.selectTab(this);
+            WindowDecorActionBar.this.selectTab(this);
         }
 
         @Override // android.support.v7.app.ActionBar.Tab

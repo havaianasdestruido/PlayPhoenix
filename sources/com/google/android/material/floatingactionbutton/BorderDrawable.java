@@ -144,11 +144,10 @@ class BorderDrawable extends Drawable {
 
     /* loaded from: classes.dex */
     private class BorderState extends Drawable.ConstantState {
-        /* synthetic */ BorderDrawable this$0;
 
         @Override // android.graphics.drawable.Drawable.ConstantState
         public Drawable newDrawable() {
-            return this.this$0;
+            return BorderDrawable.this;
         }
 
         @Override // android.graphics.drawable.Drawable.ConstantState
