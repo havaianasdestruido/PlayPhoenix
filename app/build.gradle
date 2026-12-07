@@ -247,7 +247,31 @@ abstract class SyncImaSdkTask extends DefaultTask {
                 refPat : Pattern.compile("(\\bnew\\s+)?(?<![.\\w])" + Pattern.quote(r[0]) + "\\.(" + r[2] + ")\\b(\\s*\\(?)"),
             ]
         }
-        Pattern segPat = Pattern.compile('("(?:\\\\.|[^"\\\\])*"|//[^\\n]*|/\\*[\\s\\S]*?\\*/)')
+        Closure<String> rewriteCode = { String code ->
+            String s = code
+            for (Map rule : compiled) {
+                Matcher rm = ((Pattern) rule.refPat).matcher(s)
+                if (!rm.find()) {
+                    continue
+                }
+                StringBuffer rb = new StringBuffer(s.length() + 64)
+                rm.reset()
+                while (rm.find()) {
+                    String newKw = rm.group(1) ?: ''
+                    String subCls = rm.group(2)
+                    String trail = rm.group(3) ?: ''
+                    boolean isCall = trail.endsWith('(')
+                    if (!newKw.isEmpty() || !isCall) {
+                        rm.appendReplacement(rb, Matcher.quoteReplacement("${newKw}${rule.newPkg}.${subCls}${trail}"))
+                    } else {
+                        rm.appendReplacement(rb, Matcher.quoteReplacement(rm.group(0)))
+                    }
+                }
+                rm.appendTail(rb)
+                s = rb.toString()
+            }
+            return s
+        }
 
         ['a/a/a', 'com/google/ads/interactivemedia', 'com/google/b'].each { String sub ->
             File subDir = new File(srcRoot, sub)
@@ -275,41 +299,47 @@ abstract class SyncImaSdkTask extends DefaultTask {
                         break
                     }
                 }
-                // Rewrite import and code references outside string literals and // line comments
-                Matcher sm = segPat.matcher(text)
-                StringBuffer outBuf = new StringBuffer(text.length() + 128)
-                int last = 0
-                Closure<String> rewriteCode = { String code ->
-                    String s = code
-                    for (Map rule : compiled) {
-                        Matcher rm = ((Pattern) rule.refPat).matcher(s)
-                        if (!rm.find()) {
-                            continue
-                        }
-                        StringBuffer rb = new StringBuffer(s.length() + 64)
-                        rm.reset()
-                        while (rm.find()) {
-                            String newKw = rm.group(1) ?: ''
-                            String subCls = rm.group(2)
-                            String trail = rm.group(3) ?: ''
-                            boolean isCall = trail.endsWith('(')
-                            if (!newKw.isEmpty() || !isCall) {
-                                rm.appendReplacement(rb, Matcher.quoteReplacement("${newKw}${rule.newPkg}.${subCls}${trail}"))
-                            } else {
-                                rm.appendReplacement(rb, Matcher.quoteReplacement(rm.group(0)))
+                // Linear O(n) scan to rewrite only code segments (skip strings, chars, // and /* */ comments)
+                StringBuilder outBuf = new StringBuilder(text.length() + 128)
+                int len = text.length()
+                int codeStart = 0
+                int i = 0
+                while (i < len) {
+                    char c = text.charAt(i)
+                    if (c == '"' as char || c == '\'' as char) {
+                        if (i > codeStart) outBuf.append(rewriteCode(text.substring(codeStart, i)))
+                        int start = i++
+                        while (i < len) {
+                            char sc = text.charAt(i++)
+                            if (sc == '\\' as char && i < len) {
+                                i++
+                            } else if (sc == c) {
+                                break
                             }
                         }
-                        rm.appendTail(rb)
-                        s = rb.toString()
+                        outBuf.append(text, start, i)
+                        codeStart = i
+                    } else if (c == '/' as char && i + 1 < len && text.charAt(i + 1) == '/' as char) {
+                        if (i > codeStart) outBuf.append(rewriteCode(text.substring(codeStart, i)))
+                        int start = i
+                        int nl = text.indexOf('\n', i + 2)
+                        i = (nl < 0) ? len : nl
+                        outBuf.append(text, start, i)
+                        codeStart = i
+                    } else if (c == '/' as char && i + 1 < len && text.charAt(i + 1) == '*' as char) {
+                        if (i > codeStart) outBuf.append(rewriteCode(text.substring(codeStart, i)))
+                        int start = i
+                        int end = text.indexOf('*/', i + 2)
+                        i = (end < 0) ? len : end + 2
+                        outBuf.append(text, start, i)
+                        codeStart = i
+                    } else {
+                        i++
                     }
-                    return s
                 }
-                while (sm.find()) {
-                    outBuf.append(rewriteCode(text.substring(last, sm.start())))
-                    outBuf.append(sm.group(0))
-                    last = sm.end()
+                if (codeStart < len) {
+                    outBuf.append(rewriteCode(text.substring(codeStart)))
                 }
-                outBuf.append(rewriteCode(text.substring(last)))
 
                 File target = new File(outRoot, outRel)
                 target.parentFile.mkdirs()
