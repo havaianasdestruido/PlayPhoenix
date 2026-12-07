@@ -36,7 +36,6 @@ import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.nano.MessageNano;
 import com.google.wireless.android.play.logging.proto.Metalog;
 import com.google.wireless.android.play.logging.proto.OrientationTypeProto;
-import com.google.wireless.android.play.logging.proto.PlayLoggingClient;
 import com.google.wireless.android.play.playlog.proto.ClientAnalytics;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -55,7 +54,7 @@ import java.util.zip.GZIPOutputStream;
 
 /* loaded from: classes2.dex */
 public final class PlayEventLogger implements EventLoggerInterface, PlayRollingFileStream.WriteCallbacks<PlayLoggingClient.PlayLogEvent> {
-    private static PlayLoggingClient.ClientInfo sSimpleEventClientInfo;
+    private static com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo sSimpleEventClientInfo;
     private final Account mAccount;
     private volatile boolean mAlwaysFlushBeforeUpload;
     private final long mAndroidId;
@@ -84,7 +83,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     private final long mInitClientTimeOffset;
     private final boolean mIsDeviceInRetailMode;
     private final boolean mIsMultiSimDevice;
-    private PlayLoggingClient.ActiveExperiments mLastSentExperiments;
+    private com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments mLastSentExperiments;
     private final ClientAnalytics.LogRequest.LogSource mLogSource;
     private LogUploadListener mLogUploadListener;
     private final String mLoggingId;
@@ -110,7 +109,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     private volatile String mTestId;
     private final String mTimestampServerUrl;
     private final String mUserAgent;
-    private static final PlayLoggingClient.ActiveExperiments EMPTY_EXPERIMENTS = PlayLoggingClient.ActiveExperiments.getDefaultInstance();
+    private static final com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments EMPTY_EXPERIMENTS = com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments.getDefaultInstance();
     private static final HashSet<Account> sInstantiatedAccounts = new HashSet<>();
     private static final Object cachedClientInfoLock = new Object();
     private static final Object CLIENT_SERVER_TIME_ADJUSTMENT_LOCK = new Object();
@@ -187,13 +186,13 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
 
     /* loaded from: classes2.dex */
     public enum PairedInfo {
-        UNKNOWN(PlayLoggingClient.AndroidClientInfo.PairedDeviceType.UNKNOWN),
-        ANDROID(PlayLoggingClient.AndroidClientInfo.PairedDeviceType.ANDROID),
-        IOS(PlayLoggingClient.AndroidClientInfo.PairedDeviceType.IOS);
+        UNKNOWN(com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.PairedDeviceType.UNKNOWN),
+        ANDROID(com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.PairedDeviceType.ANDROID),
+        IOS(com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.PairedDeviceType.IOS);
         
-        private final PlayLoggingClient.AndroidClientInfo.PairedDeviceType pairedDeviceType;
+        private final com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.PairedDeviceType pairedDeviceType;
 
-        PairedInfo(PlayLoggingClient.AndroidClientInfo.PairedDeviceType protovalue) {
+        PairedInfo(com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.PairedDeviceType protovalue) {
             this.pairedDeviceType = protovalue;
         }
 
@@ -201,20 +200,20 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             return this != UNKNOWN;
         }
 
-        public PlayLoggingClient.AndroidClientInfo.PairedDeviceType getProtoValue() {
+        public com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.PairedDeviceType getProtoValue() {
             return this.pairedDeviceType;
         }
     }
 
     /* loaded from: classes2.dex */
     public enum DistributionAgreement {
-        UNKNOWN(PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement.UNKNOWN_AGREEMENT),
-        MADA(PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement.MADA),
-        EMADA(PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement.EMADA);
+        UNKNOWN(com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement.UNKNOWN_AGREEMENT),
+        MADA(com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement.MADA),
+        EMADA(com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement.EMADA);
         
-        private final PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement deviceDistributionAgreement;
+        private final com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement deviceDistributionAgreement;
 
-        DistributionAgreement(PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement protovalue) {
+        DistributionAgreement(com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement protovalue) {
             this.deviceDistributionAgreement = protovalue;
         }
 
@@ -222,7 +221,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             return this != UNKNOWN;
         }
 
-        public PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement getProtoValue() {
+        public com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.DeviceDistributionAgreement getProtoValue() {
             return this.deviceDistributionAgreement;
         }
     }
@@ -369,11 +368,11 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     }
 
     @Deprecated
-    public void logEvent(String tag, PlayLoggingClient.ActiveExperiments experiments, MessageNano sourceExtension, long eventTimeMs, String... extras) {
+    public void logEvent(String tag, com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments experiments, MessageNano sourceExtension, long eventTimeMs, String... extras) {
         logEvent(tag, experiments, MessageNano.toByteArray(sourceExtension), eventTimeMs, null, extras);
     }
 
-    public void logSystemHealthMetric(final PlayLoggingClient.ActiveExperiments experiments, final PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealthMetric, final long eventTimeMs) {
+    public void logSystemHealthMetric(final com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments experiments, final PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealthMetric, final long eventTimeMs) {
         if (this.mDeferEventCreationToHandlerThread) {
             this.mHandler.post(new Runnable() { // from class: com.google.android.play.analytics.PlayEventLogger.3
                 @Override // java.lang.Runnable
@@ -387,17 +386,17 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void generateAndLogSystemHealthEvent(PlayLoggingClient.ActiveExperiments experiments, long eventTimeMs, PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealthMetric) {
+    public void generateAndLogSystemHealthEvent(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments experiments, long eventTimeMs, PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealthMetric) {
         PlayLoggingClient.PlayLogEvent generateEvent = generateEvent(experiments, eventTimeMs);
         generateEvent.systemHealth = systemHealthMetric;
         this.mHandler.obtainMessage(2, generateEvent).sendToTarget();
     }
 
-    public void logSystemHealthMetric(PlayLoggingClient.ActiveExperiments experiments, PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealthMetric) {
+    public void logSystemHealthMetric(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments experiments, PlaySystemHealthMetricProto.PlaySystemHealthMetric systemHealthMetric) {
         logSystemHealthMetric(experiments, systemHealthMetric, System.currentTimeMillis());
     }
 
-    private void logEvent(final String tag, final PlayLoggingClient.ActiveExperiments experiments, final byte[] sourceExtension, final long eventTimeMs, final PlayLoggingClient.PlayCommonInfo playCommonInfo, final String... extras) {
+    private void logEvent(final String tag, final com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments experiments, final byte[] sourceExtension, final long eventTimeMs, final PlayLoggingClient.PlayCommonInfo playCommonInfo, final String... extras) {
         if (this.mDeferEventCreationToHandlerThread) {
             this.mHandler.post(new Runnable() { // from class: com.google.android.play.analytics.PlayEventLogger.4
                 @Override // java.lang.Runnable
@@ -411,7 +410,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void generateAndLogEvent(String tag, PlayLoggingClient.ActiveExperiments experiments, byte[] sourceExtension, long eventTimeMs, PlayLoggingClient.PlayCommonInfo playCommonInfo, String[] extras) {
+    public void generateAndLogEvent(String tag, com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments experiments, byte[] sourceExtension, long eventTimeMs, PlayLoggingClient.PlayCommonInfo playCommonInfo, String[] extras) {
         Assertions.checkState(extras == null || extras.length % 2 == 0, "Extras must be null or of even length.");
         PlayLoggingClient.PlayLogEvent generateEvent = generateEvent(experiments, eventTimeMs);
         generateEvent.setTag(tag);
@@ -437,7 +436,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         this.mHandler.obtainMessage(2, generateEvent).sendToTarget();
     }
 
-    PlayLoggingClient.PlayLogEvent generateEvent(PlayLoggingClient.ActiveExperiments experiments, long eventTimeMs) {
+    PlayLoggingClient.PlayLogEvent generateEvent(com.google.wireless.android.play.logging.proto.PlayLoggingClient.ActiveExperiments experiments, long eventTimeMs) {
         PlayLoggingClient.PlayLogEvent playLogEvent = this.mDisableEventProtoRecycling ? new PlayLoggingClient.PlayLogEvent() : this.mProtoCache.obtainEvent();
         playLogEvent.setEventTimeMs(eventTimeMs);
         playLogEvent.setTimezoneOffsetSeconds(TimeZone.getDefault().getRawOffset() / 1000);
@@ -849,7 +848,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
     private void handleResponseBodyQuietly(HttpURLConnection connection) {
         try {
             InputStream inputStream = connection.getInputStream();
-            PlayLoggingClient.LogResponse parseFrom = PlayLoggingClient.LogResponse.parseFrom(createByteArrayFrom(inputStream, connection.getContentLength()), ExtensionRegistryLite.getEmptyRegistry());
+            com.google.wireless.android.play.logging.proto.PlayLoggingClient.LogResponse parseFrom = com.google.wireless.android.play.logging.proto.PlayLoggingClient.LogResponse.parseFrom(createByteArrayFrom(inputStream, connection.getContentLength()), ExtensionRegistryLite.getEmptyRegistry());
             if (this.mDebugModeDelayBetweenUploadMs > 0) {
                 setNextUploadTimeAfter(this.mDebugModeDelayBetweenUploadMs);
             } else if (parseFrom.getNextRequestWaitMillis() >= 0) {
@@ -991,8 +990,8 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         playCommonInfo.setIsDeviceInRetailMode(true);
     }
 
-    private PlayLoggingClient.ClientInfo getFullClientInfo() {
-        PlayLoggingClient.AndroidClientInfo.Builder deviceId = PlayLoggingClient.AndroidClientInfo.newBuilder().setAndroidId(this.mAndroidId).setDeviceId(this.mDeviceId);
+    private com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo getFullClientInfo() {
+        com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.Builder deviceId = com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.newBuilder().setAndroidId(this.mAndroidId).setDeviceId(this.mDeviceId);
         if (!TextUtils.isEmpty(this.mLoggingId)) {
             deviceId.setLoggingId(this.mLoggingId);
         }
@@ -1029,17 +1028,17 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
         if (distributionAgreement != null && distributionAgreement.shouldPopulate()) {
             deviceId.setDeviceDistributionAgreement(this.mDeviceDistributionAgreement.getProtoValue());
         }
-        return PlayLoggingClient.ClientInfo.newBuilder().setAndroidClientInfo(deviceId).setClientType(ClientAnalytics.ClientInfo.ClientType.ANDROID).build();
+        return com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo.newBuilder().setAndroidClientInfo(deviceId).setClientType(ClientAnalytics.ClientInfo.ClientType.ANDROID).build();
     }
 
-    private PlayLoggingClient.ClientInfo getCachedSimpleClientInfo() {
+    private com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo getCachedSimpleClientInfo() {
         synchronized (cachedClientInfoLock) {
             if (sSimpleEventClientInfo == null) {
-                PlayLoggingClient.AndroidClientInfo.Builder newBuilder = PlayLoggingClient.AndroidClientInfo.newBuilder();
+                com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.Builder newBuilder = com.google.wireless.android.play.logging.proto.PlayLoggingClient.AndroidClientInfo.newBuilder();
                 if (!TextUtils.isEmpty(this.mAppVersion)) {
                     newBuilder.setApplicationBuild(this.mAppVersion);
                 }
-                sSimpleEventClientInfo = PlayLoggingClient.ClientInfo.newBuilder().setAndroidClientInfo(newBuilder).build();
+                sSimpleEventClientInfo = com.google.wireless.android.play.logging.proto.PlayLoggingClient.ClientInfo.newBuilder().setAndroidClientInfo(newBuilder).build();
             }
         }
         return sSimpleEventClientInfo;

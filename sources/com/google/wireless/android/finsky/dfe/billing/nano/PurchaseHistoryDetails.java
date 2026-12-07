@@ -7,7 +7,6 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protos.proto2.bridge.MessageSet;
 import com.google.wireless.android.finsky.dfe.billing.proto2api.PurchaseOrderAction;
-import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
 /* loaded from: classes2.dex */
@@ -16,7 +15,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
     public Common.Offer offer;
     public PurchaseOrderAction primaryAction;
     private String purchaseDetailsHtml_;
-    public Common.Image purchaseDetailsImage;
+    public com.google.wireless.android.finsky.proto2api.Common.Image purchaseDetailsImage;
     private String purchaseStatus_;
     private long purchaseTimestampMsec_;
     public MessageSet purchasedBundle;
@@ -53,7 +52,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
             int i2 = i & 1;
             int i3 = purchaseHistoryDetails.bitField0_;
             if (i2 == (i3 & 1) && this.purchaseTimestampMsec_ == purchaseHistoryDetails.purchaseTimestampMsec_ && (i & 2) == (i3 & 2) && this.titleBylineHtml_.equals(purchaseHistoryDetails.titleBylineHtml_) && (this.bitField0_ & 4) == (purchaseHistoryDetails.bitField0_ & 4) && this.purchaseDetailsHtml_.equals(purchaseHistoryDetails.purchaseDetailsHtml_)) {
-                Common.Image image = this.purchaseDetailsImage;
+                com.google.wireless.android.finsky.proto2api.Common.Image image = this.purchaseDetailsImage;
                 if (image == null) {
                     if (purchaseHistoryDetails.purchaseDetailsImage != null) {
                         return false;
@@ -109,7 +108,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
     public int hashCode() {
         long j = this.purchaseTimestampMsec_;
         int hashCode = ((((((527 + getClass().getName().hashCode()) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + this.titleBylineHtml_.hashCode()) * 31) + this.purchaseDetailsHtml_.hashCode();
-        Common.Image image = this.purchaseDetailsImage;
+        com.google.wireless.android.finsky.proto2api.Common.Image image = this.purchaseDetailsImage;
         int i = 0;
         int hashCode2 = (hashCode * 31) + (image == null ? 0 : image.hashCode());
         Common.Offer offer = this.offer;
@@ -144,7 +143,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
         if ((this.bitField0_ & 2) != 0) {
             output.writeString(7, this.titleBylineHtml_);
         }
-        Common.Image image = this.purchaseDetailsImage;
+        com.google.wireless.android.finsky.proto2api.Common.Image image = this.purchaseDetailsImage;
         if (image != null) {
             output.writeMessageLite(9, image);
         }
@@ -183,7 +182,7 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
         if ((this.bitField0_ & 2) != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(7, this.titleBylineHtml_);
         }
-        Common.Image image = this.purchaseDetailsImage;
+        com.google.wireless.android.finsky.proto2api.Common.Image image = this.purchaseDetailsImage;
         if (image != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(9, image);
         }
@@ -227,10 +226,10 @@ public final class PurchaseHistoryDetails extends ExtendableMessageNano<Purchase
                 this.titleBylineHtml_ = input.readString();
                 this.bitField0_ |= 2;
             } else if (readTag == 74) {
-                Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
-                Common.Image image2 = this.purchaseDetailsImage;
+                com.google.wireless.android.finsky.proto2api.Common.Image image = (com.google.wireless.android.finsky.proto2api.Common.Image) input.readMessageLite(com.google.wireless.android.finsky.proto2api.Common.Image.parser());
+                com.google.wireless.android.finsky.proto2api.Common.Image image2 = this.purchaseDetailsImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2.toBuilder().mergeFrom((com.google.wireless.android.finsky.proto2api.Common.Image.Builder) image).build();
                 }
                 this.purchaseDetailsImage = image;
             } else if (readTag == 82) {

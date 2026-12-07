@@ -85,7 +85,11 @@ jobs:
               files = set()
               for i in err_idxs:
                   l = lines[i]
-                  f = re.sub(r'^.*?/PlayPhoenix/', '', l.split(':', 1)[0])
+                  f = l.split(':', 1)[0]
+                  if '/sources/' in f:
+                      f = 'sources/' + f.split('/sources/', 1)[1]
+                  elif '/app/build/' in f:
+                      f = 'app/build/' + f.split('/app/build/', 1)[1]
                   files.add(f)
                   parts = f.split('/')
                   b = '/'.join(parts[1:5]) if parts[0] == 'sources' else parts[0]
@@ -101,15 +105,24 @@ jobs:
                    '\n'.join(f'{c:5d}  {k}' for k, c in cats.most_common(40)))
               emit('error', 'Top cannot-find-symbol targets',
                    '\n'.join(f'{c:5d}  {k}' for k, c in syms.most_common(45)))
-              for target in ['MusicUrl.java', 'Store.java', 'AppStateStreamParams.java', 'RecyclerView.java']:
-                  blocks = []
-                  for i in err_idxs:
-                      if target in lines[i]:
-                          blocks.append('\n'.join(lines[i:i+5]))
-                          if len(blocks) >= 3:
-                              break
-                  if blocks:
-                      emit('error', f'Samples: {target}', '\n---\n'.join(blocks))
+              emit('error', 'First 16 errors (full blocks)',
+                   '\n---\n'.join('\n'.join(lines[i:i+4]) for i in err_idxs[:16]))
+              non_obj = []
+              for i in err_idxs:
+                  blk = '\n'.join(lines[i:i+4])
+                  if 'class Object' not in blk and 'method getClass()' not in blk and 'symbol: class Builder' not in blk and 'symbol:   class Builder' not in blk:
+                      non_obj.append(blk)
+                      if len(non_obj) >= 14:
+                          break
+              emit('error', 'First 14 non-Object/Builder errors', '\n---\n'.join(non_obj))
+              obj_files = [lines[i] for i in err_idxs if 'class Object' in '\n'.join(lines[i:i+4])][:20]
+              emit('error', 'First 20 Object errors', '\n'.join(obj_files))
+              import subprocess, os
+              sdk = os.environ.get('ANDROID_HOME', os.environ.get('ANDROID_SDK_ROOT', ''))
+              bcp = f'{sdk}/platforms/android-29/android.jar'
+              os.makedirs('/tmp/t_rs', exist_ok=True)
+              r = subprocess.run(['javac', '-source', '8', '-target', '8', '-bootclasspath', bcp, '-d', '/tmp/t_rs', 'sources/com/google/android/gms/common/api/ResultStore.java'], capture_output=True, text=True)
+              emit('error', 'Standalone javac ResultStore probe', f'rc={r.returncode} bcp={bcp} exists={os.path.exists(bcp)}\n{r.stderr[:1500]}')
           else:
               emit('error', 'Log tail', '\n'.join(lines[-80:]))
           PY

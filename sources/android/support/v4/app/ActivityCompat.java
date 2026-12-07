@@ -1,7 +1,6 @@
 package android.support.v4.app;
 
 import android.app.Activity;
-import android.app.SharedElementCallback;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
@@ -228,7 +227,7 @@ public class ActivityCompat extends ContextCompat {
         }
 
         @Override // android.app.SharedElementCallback
-        public void onSharedElementsArrived(List<String> list, List<View> list2, final SharedElementCallback.OnSharedElementsReadyListener onSharedElementsReadyListener) {
+        public void onSharedElementsArrived(List<String> list, List<View> list2, final android.app.SharedElementCallback.OnSharedElementsReadyListener onSharedElementsReadyListener) {
             this.mCallback.onSharedElementsArrived(list, list2, new SharedElementCallback.OnSharedElementsReadyListener() { // from class: android.support.v4.app.ActivityCompat.SharedElementCallback21Impl.1
                 @Override // android.support.v4.app.SharedElementCallback.OnSharedElementsReadyListener
                 public void onSharedElementsReady() {

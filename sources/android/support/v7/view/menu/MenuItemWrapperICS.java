@@ -7,7 +7,6 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.support.v4.internal.view.SupportMenuItem;
-import android.support.v4.view.ActionProvider;
 import android.util.Log;
 import android.view.ActionProvider;
 import android.view.CollapsibleActionView;
@@ -427,7 +426,7 @@ public class MenuItemWrapperICS extends BaseMenuWrapper implements MenuItem {
 
     /* loaded from: classes.dex */
     private class ActionProviderWrapperJB extends ActionProviderWrapper implements ActionProvider.VisibilityListener {
-        private ActionProvider.VisibilityListener mListener;
+        private android.support.v4.view.ActionProvider.VisibilityListener mListener;
 
         ActionProviderWrapperJB(Context context, android.view.ActionProvider actionProvider) {
             super(context, actionProvider);
@@ -454,14 +453,14 @@ public class MenuItemWrapperICS extends BaseMenuWrapper implements MenuItem {
         }
 
         @Override // android.support.v4.view.ActionProvider
-        public void setVisibilityListener(ActionProvider.VisibilityListener visibilityListener) {
+        public void setVisibilityListener(android.support.v4.view.ActionProvider.VisibilityListener visibilityListener) {
             this.mListener = visibilityListener;
             this.mInner.setVisibilityListener(visibilityListener != null ? this : null);
         }
 
         @Override // android.view.ActionProvider.VisibilityListener
         public void onActionProviderVisibilityChanged(boolean z) {
-            ActionProvider.VisibilityListener visibilityListener = this.mListener;
+            android.support.v4.view.ActionProvider.VisibilityListener visibilityListener = this.mListener;
             if (visibilityListener != null) {
                 visibilityListener.onActionProviderVisibilityChanged(z);
             }

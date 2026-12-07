@@ -7,7 +7,6 @@ import android.support.v4.util.SimpleArrayMap;
 import android.support.v7.view.ActionMode;
 import android.support.v7.view.menu.MenuItemWrapperICS;
 import android.support.v7.view.menu.MenuWrapperICS;
-import android.view.ActionMode;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -112,11 +111,11 @@ public class SupportActionModeWrapper extends android.view.ActionMode {
     /* loaded from: classes.dex */
     public static class CallbackWrapper implements ActionMode.Callback {
         final Context mContext;
-        final ActionMode.Callback mWrappedCallback;
+        final android.view.ActionMode.Callback mWrappedCallback;
         final ArrayList<SupportActionModeWrapper> mActionModes = new ArrayList<>();
         final SimpleArrayMap<Menu, Menu> mMenus = new SimpleArrayMap<>();
 
-        public CallbackWrapper(Context context, ActionMode.Callback callback) {
+        public CallbackWrapper(Context context, android.view.ActionMode.Callback callback) {
             this.mContext = context;
             this.mWrappedCallback = callback;
         }
