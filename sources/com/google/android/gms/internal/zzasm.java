@@ -87,7 +87,7 @@ public class zzasm implements Reporting {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzasl zzaslVar) throws RemoteException {
-                zzb((AnonymousClass1) new zza(Status.zzaLc, zzaslVar.zzg(account)));
+                zzb(new zza(Status.zzaLc, zzaslVar.zzg(account)));
             }
 
             /* JADX INFO: Access modifiers changed from: protected */

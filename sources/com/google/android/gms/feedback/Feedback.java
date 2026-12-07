@@ -29,10 +29,6 @@ public final class Feedback {
             super(Feedback.API, googleApiClient);
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zza) ((Status) obj));
-        }
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */
@@ -47,7 +43,7 @@ public final class Feedback {
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzaoh zzaohVar) throws RemoteException {
                 zzaohVar.zzb(feedbackOptions);
-                zzb((AnonymousClass8) Status.zzaLc);
+                zzb(Status.zzaLc);
             }
         });
     }
@@ -58,7 +54,7 @@ public final class Feedback {
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzaoh zzaohVar) throws RemoteException {
                 zzaohVar.zza(feedbackOptions);
-                zzb((AnonymousClass6) Status.zzaLc);
+                zzb(Status.zzaLc);
             }
         });
     }

@@ -221,7 +221,7 @@ public class Store extends BaseStore {
     }
 
     @Override // com.google.android.music.store.BaseStore
-    protected DatabaseWrapper downgrade(String path) {
+    public DatabaseWrapper downgrade(String path) {
         this.mMediaStoreImporter.invalidateMediaStoreImport(getContext());
         return super.downgrade(path);
     }
@@ -581,7 +581,6 @@ public class Store extends BaseStore {
         DbUtils.appendIN(sb, acceptableDomains);
         String str = preference == 0 ? " DESC, " : " ASC, ";
         ColumnIndexableCursor columnIndexableCursor = null;
-        r5 = null;
         ContentIdentifier contentIdentifier = null;
         try {
             String sb2 = sb.toString();
@@ -621,6 +620,7 @@ public class Store extends BaseStore {
     public void updateStreamAuthId(long id, String streamAuthId) {
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
         ContentValues contentValues = new ContentValues();
+        boolean r2 = false;
         try {
             contentValues.put("LocalCopyStreamAuthId", streamAuthId);
             contentValues.put("LocalCopyStreamAuthTimestampMillisec", Long.valueOf(System.currentTimeMillis()));
@@ -661,6 +661,7 @@ public class Store extends BaseStore {
             strArr = useTTL ? new String[]{Long.toString(currentTimeMillis)} : null;
         }
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
+        boolean r5 = false;
         try {
             ColumnIndexableCursor query = beginWriteTxn.query("MUSIC", strArr2, str, strArr, (String) null, (String) null, (String) null);
             while (query != null && query.moveToNext()) {
@@ -1797,7 +1798,7 @@ public class Store extends BaseStore {
 
     private int deleteLockerTracks(List<Pair<Integer, String>> sourceAccountAndSourceIdPairs) {
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
-        final HashSet newHashSet = Sets.newHashSet();
+        final HashSet<String> newHashSet = Sets.newHashSet();
         try {
             int i = 0;
             for (Pair<Integer, String> pair : sourceAccountAndSourceIdPairs) {
@@ -2190,6 +2191,7 @@ public class Store extends BaseStore {
             return null;
         }
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
+        boolean r10 = false;
         try {
             columnIndexableCursor = beginWriteTxn.query("ARTWORK_CACHE", new String[]{"LocalLocation", "LocalLocationStorageType", "BucketedSize", "VolumeUUID"}, "RemoteLocation=?", new String[]{remoteUrl}, (String) null, (String) null, (String) null);
             if (columnIndexableCursor != null) {
@@ -3156,7 +3158,7 @@ public class Store extends BaseStore {
                     upgradeFrom135(databaseWrapper);
                     i = 136;
                 }
-                DatabaseUpgradeHelper.runUpgrade(databaseWrapper, i, newVersion, ImmutableList.of((MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV137(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV138(oldVersion), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV139(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV140(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV141(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV142(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV143(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV144(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV145(Store.this.getContext(), CacheLocationManager.getInstance(Store.this.getContext())), new MusicDatabaseUpgradeV146()));
+                DatabaseUpgradeHelper.runUpgrade(databaseWrapper, i, newVersion, ImmutableList.of(new MusicDatabaseUpgradeV137(), new MusicDatabaseUpgradeV138(oldVersion), new MusicDatabaseUpgradeV139(), new MusicDatabaseUpgradeV140(), new MusicDatabaseUpgradeV141(), new MusicDatabaseUpgradeV142(), new MusicDatabaseUpgradeV143(), new MusicDatabaseUpgradeV144(), new MusicDatabaseUpgradeV145(Store.this.getContext(), CacheLocationManager.getInstance(Store.this.getContext())), new MusicDatabaseUpgradeV146()));
                 postImportProcessing(databaseWrapper);
             } finally {
                 long uptimeMillis2 = SystemClock.uptimeMillis() - uptimeMillis;
@@ -4272,7 +4274,7 @@ public class Store extends BaseStore {
             while (it.hasNext()) {
                 db.delete("ARTWORK_CACHE", "RemoteLocation=?", new String[]{(String) it.next()});
             }
-            for (Map.Entry entry : hashMap.entrySet()) {
+            for (Map.Entry<?, ?> entry : ((Map<?, ?>) hashMap).entrySet()) {
                 db.updateWithOnConflict("ARTWORK_CACHE", (ContentValues) entry.getValue(), "RemoteLocation=?", new String[]{(String) entry.getKey()}, 5);
             }
             HashMap hashMap2 = new HashMap();
@@ -4292,7 +4294,7 @@ public class Store extends BaseStore {
                 }
                 IOUtils.safeClose(columnIndexableCursor4);
                 ContentValues contentValues3 = new ContentValues();
-                for (Map.Entry entry2 : hashMap2.entrySet()) {
+                for (Map.Entry<?, ?> entry2 : ((Map<?, ?>) hashMap2).entrySet()) {
                     int intValue = ((Integer) entry2.getKey()).intValue();
                     contentValues3.put(str, (String) entry2.getValue());
                     db.updateWithOnConflict("MUSIC", contentValues3, "Id=?", new String[]{String.valueOf(intValue)}, 5);
@@ -5118,7 +5120,6 @@ public class Store extends BaseStore {
         DatabaseWrapper beginRead = beginRead();
         String[] strArr = {String.valueOf(playlistId), String.valueOf(71)};
         ColumnIndexableCursor columnIndexableCursor = null;
-        r11 = null;
         String string = null;
         try {
             ColumnIndexableCursor query = beginRead.query("LISTS", new String[]{"ShareToken"}, "Id=?  AND ListType=?", strArr, (String) null, (String) null, (String) null, (String) null);

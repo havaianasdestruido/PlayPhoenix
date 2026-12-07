@@ -34,11 +34,6 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
             super(com.google.android.gms.googlehelp.zzf.API, googleApiClient);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((AbstractC0033zza<R>) ((Result) obj));
-        }
 
         protected abstract void zza(Context context, zzd zzdVar) throws RemoteException;
 
@@ -98,7 +93,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                         }
                         intent.putExtra("EXTRA_GOOGLE_HELP", googleHelp).putExtra("EXTRA_START_TICK", nanoTime);
                         activity.startActivityForResult(intent, 123);
-                        zzb((AnonymousClass1) Status.zzaLc);
+                        zzb(Status.zzaLc);
                     }
                 };
             }
@@ -150,7 +145,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                     zzdVar.zza(bundle, j, googleHelp, new SimpleGoogleHelpCallbacks() { // from class: com.google.android.gms.googlehelp.internal.common.zza.6.1
                         @Override // com.google.android.gms.googlehelp.internal.common.SimpleGoogleHelpCallbacks, com.google.android.gms.googlehelp.internal.common.IGoogleHelpCallbacks
                         public void onAsyncPsdSaved() {
-                            zzb((AnonymousClass6) Status.zzaLc);
+                            zzb(Status.zzaLc);
                         }
                     });
                 } catch (Exception e) {
@@ -170,7 +165,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                     zzdVar.zza(feedbackOptions, bundle, j, googleHelp, new SimpleGoogleHelpCallbacks() { // from class: com.google.android.gms.googlehelp.internal.common.zza.8.1
                         @Override // com.google.android.gms.googlehelp.internal.common.SimpleGoogleHelpCallbacks, com.google.android.gms.googlehelp.internal.common.IGoogleHelpCallbacks
                         public void onAsyncPsbdSaved() {
-                            zzb((AnonymousClass8) Status.zzaLc);
+                            zzb(Status.zzaLc);
                         }
                     });
                 } catch (Exception e) {
@@ -190,7 +185,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                     zzdVar.zzb(bundle, j, googleHelp, new SimpleGoogleHelpCallbacks() { // from class: com.google.android.gms.googlehelp.internal.common.zza.7.1
                         @Override // com.google.android.gms.googlehelp.internal.common.SimpleGoogleHelpCallbacks, com.google.android.gms.googlehelp.internal.common.IGoogleHelpCallbacks
                         public void onAsyncPsdSaved() {
-                            zzb((AnonymousClass7) Status.zzaLc);
+                            zzb(Status.zzaLc);
                         }
                     });
                 } catch (Exception e) {

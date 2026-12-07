@@ -113,11 +113,6 @@ public class zzbrm implements UdcApi {
             super(Udc.API, googleApiClient);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zze<R>) ((Result) obj));
-        }
 
         protected abstract void zza(Context context, zzbrl zzbrlVar) throws RemoteException;
 
@@ -152,7 +147,7 @@ public class zzbrm implements UdcApi {
                 zzbrlVar.zza(new zza() { // from class: com.google.android.gms.internal.zzbrm.5.1
                     @Override // com.google.android.gms.internal.zzbrm.zza, com.google.android.gms.internal.zzbrk
                     public void zza(Status status, UdcCacheResponse udcCacheResponse) {
-                        zzb((AnonymousClass5) new zzbrn(status, udcCacheResponse));
+                        zzb(new zzbrn(status, udcCacheResponse));
                     }
                 }, udcCacheRequest);
             }

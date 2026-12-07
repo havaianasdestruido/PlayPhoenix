@@ -41,7 +41,6 @@ public final class zzmx extends zzmo.zza {
     /* JADX WARN: Code restructure failed: missing block: B:85:0x01e0, code lost:
         com.google.android.gms.ads.internal.zzw.zzdb().zza(r0, "AdRequestServiceImpl.loadAdAsync.qs");
         com.google.android.gms.internal.zzpf.w("Error fetching qs signals. Continuing.", r0);
-        r4 = null;
      */
     /* JADX WARN: Code restructure failed: missing block: B:88:0x01f7, code lost:
         r0 = move-exception;
@@ -49,7 +48,6 @@ public final class zzmx extends zzmo.zza {
     /* JADX WARN: Code restructure failed: missing block: B:89:0x01f8, code lost:
         com.google.android.gms.ads.internal.zzw.zzdb().zza(r0, "AdRequestServiceImpl.loadAdAsync.ds");
         com.google.android.gms.internal.zzpf.w("Error fetching drt signals. Continuing.", r0);
-        r13 = null;
      */
     /* JADX WARN: Removed duplicated region for block: B:153:0x014f A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:44:0x011e  */

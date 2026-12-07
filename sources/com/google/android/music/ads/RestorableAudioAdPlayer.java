@@ -11,4 +11,6 @@ public interface RestorableAudioAdPlayer extends VideoAdPlayer {
     void prepareAdDownloadAsync();
 
     void setVolume(float vol);
+
+    void stopAd();
 }

@@ -107,13 +107,13 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             this.zzazL = new zzxj() { // from class: com.google.android.gms.cast.RemoteMediaPlayer.zzb.1
                 @Override // com.google.android.gms.internal.zzxj
                 public void zzH(long j) {
-                    zzb zzbVar = zzb.this;
-                    zzbVar.zzb((zzb) ((MediaChannelResult) zzbVar.zzb(new Status(2103))));
+                    RemoteMediaPlayer.zzb zzbVar = RemoteMediaPlayer.zzb.this;
+                    zzbVar.zzb(zzbVar.zzb(new Status(2103)));
                 }
 
                 @Override // com.google.android.gms.internal.zzxj
                 public void zza(long j, int i, Object obj) {
-                    zzb.this.zzb((zzb) new zzc(new Status(i), obj instanceof JSONObject ? (JSONObject) obj : null));
+                    RemoteMediaPlayer.zzb.this.zzb(new zzc(new Status(i), obj instanceof JSONObject ? (JSONObject) obj : null));
                 }
             };
         }
@@ -242,14 +242,14 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
-                zza zzaVar;
+                RemoteMediaPlayer.zza zzaVar;
                 synchronized (RemoteMediaPlayer.this.zzrU) {
                     RemoteMediaPlayer.this.zzaze.zze(googleApiClient);
                     try {
                         RemoteMediaPlayer.this.zzazd.zza(this.zzazL, mediaInfo, z, j, jArr, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (IOException e) {
-                        zzb((AnonymousClass12) ((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) zzb(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -272,14 +272,14 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
-                zza zzaVar;
+                RemoteMediaPlayer.zza zzaVar;
                 synchronized (RemoteMediaPlayer.this.zzrU) {
                     RemoteMediaPlayer.this.zzaze.zze(googleApiClient);
                     try {
                         RemoteMediaPlayer.this.zzazd.zza(this.zzazL, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (zzxh.zzb | IOException e) {
-                        zzb((AnonymousClass17) ((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) zzb(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -297,14 +297,14 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
-                zza zzaVar;
+                RemoteMediaPlayer.zza zzaVar;
                 synchronized (RemoteMediaPlayer.this.zzrU) {
                     RemoteMediaPlayer.this.zzaze.zze(googleApiClient);
                     try {
                         RemoteMediaPlayer.this.zzazd.zzc(this.zzazL, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (zzxh.zzb | IOException e) {
-                        zzb((AnonymousClass19) ((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) zzb(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -318,14 +318,14 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
-                zza zzaVar;
+                RemoteMediaPlayer.zza zzaVar;
                 synchronized (RemoteMediaPlayer.this.zzrU) {
                     RemoteMediaPlayer.this.zzaze.zze(googleApiClient);
                     try {
                         RemoteMediaPlayer.this.zzazd.zzb(this.zzazL);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (IOException e) {
-                        zzb((AnonymousClass23) ((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) zzb(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -343,14 +343,14 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
-                zza zzaVar;
+                RemoteMediaPlayer.zza zzaVar;
                 synchronized (RemoteMediaPlayer.this.zzrU) {
                     RemoteMediaPlayer.this.zzaze.zze(googleApiClient);
                     try {
                         RemoteMediaPlayer.this.zzazd.zza(this.zzazL, j, i, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (zzxh.zzb | IOException e) {
-                        zzb((AnonymousClass20) ((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) zzb(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
@@ -378,14 +378,14 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
-                zza zzaVar;
+                RemoteMediaPlayer.zza zzaVar;
                 synchronized (RemoteMediaPlayer.this.zzrU) {
                     RemoteMediaPlayer.this.zzaze.zze(googleApiClient);
                     try {
                         RemoteMediaPlayer.this.zzazd.zza(this.zzazL, d, jSONObject);
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     } catch (zzxh.zzb | IOException | IllegalArgumentException e) {
-                        zzb((AnonymousClass21) ((MediaChannelResult) zzb(new Status(2100))));
+                        zzb(((MediaChannelResult) zzb(new Status(2100))));
                         zzaVar = RemoteMediaPlayer.this.zzaze;
                     }
                     zzaVar.zze(null);
