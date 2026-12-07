@@ -736,6 +736,7 @@ public class zzj extends zzd implements Closeable {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public void zzz(long j) {

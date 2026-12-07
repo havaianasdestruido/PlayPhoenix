@@ -351,8 +351,8 @@ public abstract class zzb extends zza implements com.google.android.gms.ads.inte
     }
 
     protected boolean zza(zzef zzefVar, zzow zzowVar, boolean z) {
-        zzt zztVar;
-        long j;
+        zzt zztVar = null;
+        long j = 0L;
         if (!z && this.zzsL.zzdB()) {
             if (zzowVar.zzKA > 0) {
                 zztVar = this.zzsK;

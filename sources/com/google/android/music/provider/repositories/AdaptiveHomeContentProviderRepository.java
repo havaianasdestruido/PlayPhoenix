@@ -52,6 +52,7 @@ public class AdaptiveHomeContentProviderRepository {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public InnerjamScreen getAdaptiveHomeModuleByToken(ClientContextV1Proto.ClientType clientType, String moduleToken, String version) {
@@ -75,6 +76,7 @@ public class AdaptiveHomeContentProviderRepository {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public boolean invalidateAdaptiveHome(ClientContextV1Proto.ClientType clientType) {

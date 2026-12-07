@@ -549,6 +549,7 @@ public class MusicUpstreamReader extends UpstreamReader {
             /* JADX unused: th = th2; */
             cursor = null;
         }
+        return 0;
     }
 
     private int fillQueueWithPodcastSeriesChanges() throws SoftSyncException {
@@ -579,5 +580,6 @@ public class MusicUpstreamReader extends UpstreamReader {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return 0;
     }
 }

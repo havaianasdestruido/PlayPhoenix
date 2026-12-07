@@ -158,6 +158,7 @@ public class ContentDiskCache {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public synchronized <T extends MessageLite> T getProtoLite(String key, T defaultInstance) {

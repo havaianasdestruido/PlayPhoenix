@@ -154,8 +154,8 @@ public class GPlusShareActivity extends LifecycleLoggedActivity {
         }
 
         private SharePreviewResponse createShareUrl() {
-            HttpResponse execute;
-            int statusCode;
+            HttpResponse execute = null;
+            int statusCode = 0;
             GPlusShareActivity gPlusShareActivity = GPlusShareActivity.this;
             MusicAuthInfo musicAuthInfo = new MusicAuthInfo(gPlusShareActivity);
             String valueOf = String.valueOf(Gservices.getLong(GPlusShareActivity.this.getApplicationContext().getContentResolver(), "android_id", 0L));

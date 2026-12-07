@@ -513,6 +513,7 @@ public abstract class BasePlayQueue implements PlayQueue {
         } catch (Throwable th6) {
             /* JADX unused: th = th6; */
         }
+        return null;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
@@ -662,6 +663,7 @@ public abstract class BasePlayQueue implements PlayQueue {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     private ContainerDescriptor getContainerAndUpdatePlayState(int position, boolean shouldUpdate) {
@@ -946,6 +948,7 @@ public abstract class BasePlayQueue implements PlayQueue {
             databaseWrapper = beginWriteTxn;
             basePlayQueue = this;
         }
+        return null;
     }
 
     protected PlayQueueAddResult playNext(ContainerDescriptor descriptor, Cursor tracksCursor, boolean shuffleContainer, int currentQueuePlayPosition) {
@@ -1307,6 +1310,7 @@ public abstract class BasePlayQueue implements PlayQueue {
             cursor = null;
             cursor2 = null;
         }
+        return false;
     }
 
     private synchronized boolean appendUpdatedContainerItems(DatabaseWrapper db, Cursor existingItemsCursor, Cursor musicCursor, long queueContainerId, long startItemOrder, long startItemUnshuffledOrder, boolean isShuffleMode) {
@@ -1488,6 +1492,7 @@ public abstract class BasePlayQueue implements PlayQueue {
             /* JADX unused: th = th2; */
             columnIndexableCursor = columnIndexableCursor3;
         }
+        return false;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -1794,6 +1799,7 @@ public abstract class BasePlayQueue implements PlayQueue {
             /* JADX unused: th = th2; */
             columnIndexableCursor = playQueueCursor;
         }
+        return null;
     }
 
     @Override // com.google.android.music.store.PlayQueue

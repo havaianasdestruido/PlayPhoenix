@@ -125,6 +125,7 @@ public class Rpc {
             /* JADX unused: e = e2; */
             str = "Unable to encode string";
         }
+        return null;
     }
 
     private static boolean zza(PackageManager packageManager) {

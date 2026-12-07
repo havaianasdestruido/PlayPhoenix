@@ -69,7 +69,7 @@ public class PodcastUtils {
     /* JADX WARN: Type inference failed for: r8v1 */
     /* JADX WARN: Type inference failed for: r8v3, types: [java.io.Closeable] */
     public static String getSeriesIdForEpisode(Context context, String episodeId) {
-        ColumnIndexableCursor columnIndexableCursor;
+        ColumnIndexableCursor columnIndexableCursor = null;
         MusicUtils.assertNotMainThread();
         try {
             try {
@@ -82,23 +82,18 @@ public class PodcastUtils {
                 IOUtils.safeClose((java.io.Closeable) null);
                 throw th;
             }
-            try {
+            {
                 if (columnIndexableCursor.moveToFirst()) {
                     String string = columnIndexableCursor.getString("episode_series_id", (String) null);
                     IOUtils.safeClose(columnIndexableCursor);
                     return string;
                 }
-            } catch (MusicUtils.QueryException e2) {
-                String valueOf = String.valueOf(episodeId);
-                Log.e("PodcastUtils", valueOf.length() != 0 ? "Unable to retrieve podcast series id for episode: ".concat(valueOf) : new String("Unable to retrieve podcast series id for episode: "), e2);
-                IOUtils.safeClose(columnIndexableCursor);
-                return null;
             }
             IOUtils.safeClose(columnIndexableCursor);
             return null;
         } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
-            throw th;
+            if (th instanceof RuntimeException) throw (RuntimeException) th; if (th instanceof Error) throw (Error) th; throw new RuntimeException(th);
         }
     }
 

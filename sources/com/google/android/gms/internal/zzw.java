@@ -388,6 +388,7 @@ public class zzw implements com.google.android.gms.internal.zzb {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     @Override // com.google.android.gms.internal.zzb

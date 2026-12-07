@@ -111,10 +111,10 @@ public class MusicUserContentBinder extends IUserContentService.Stub {
         long j2;
         long j3;
         int i;
-        SongList albumSongList;
+        SongList albumSongList = null;
         boolean z;
-        Uri albumArtUri;
-        boolean z2;
+        Uri albumArtUri = null;
+        boolean z2 = false;
         int i2 = 2;
         boolean isLoggable = Log.isLoggable("MusicUserContentService", 2);
         int i3 = 0;

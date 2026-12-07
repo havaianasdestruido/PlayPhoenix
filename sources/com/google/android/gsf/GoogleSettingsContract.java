@@ -108,6 +108,7 @@ public final class GoogleSettingsContract {
                     /* JADX unused: th = th2; */
                 }
             }
+            return null;
         }
 
         private static void putCache(UriCacheValue uriCacheValue, Object obj, String str, String str2) {

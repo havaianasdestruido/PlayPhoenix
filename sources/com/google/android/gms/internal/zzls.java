@@ -198,8 +198,8 @@ public class zzls implements Callable<zzow> {
                 zzhy zzhyVar = new zzhy() { // from class: com.google.android.gms.internal.zzls.1.1
                     @Override // com.google.android.gms.internal.zzhy
                     public void zza(zzqr zzqrVar, Map<String, String> map) {
-                        JSONObject jSONObject;
-                        boolean z;
+                        JSONObject jSONObject = null;
+                        boolean z = false;
                         try {
                             String str2 = map.get("success");
                             String str3 = map.get("failure");

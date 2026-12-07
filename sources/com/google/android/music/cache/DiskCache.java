@@ -280,8 +280,9 @@ public class DiskCache implements Cache {
         } catch (Throwable th) {
             snapshot = null;
             IOUtils.safeClose(snapshot);
-            throw th;
+            if (th instanceof RuntimeException) throw (RuntimeException) th; if (th instanceof Error) throw (Error) th; throw new RuntimeException(th);
         }
+        return null;
     }
 
     @Override // com.google.android.music.cache.Cache
@@ -300,9 +301,6 @@ public class DiskCache implements Cache {
                 }
                 try {
                     inputStream = snapshot.getInputStream(0);
-                } catch (IOException e) {
-                    e = e;
-                    inputStream = null;
                 } catch (Throwable th) {
                     th = th;
                     closeable = null;
@@ -333,6 +331,7 @@ public class DiskCache implements Cache {
         } catch (Throwable th3) {
             /* JADX unused: th = th3; */
         }
+        return null;
     }
 
     @Override // com.google.android.music.cache.Cache

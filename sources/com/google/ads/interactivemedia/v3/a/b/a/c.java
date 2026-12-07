@@ -46,17 +46,7 @@ public final class c extends w<Date> {
     }
 
     private synchronized Date a(String str) {
-        try {
-        } catch (ParseException e) {
-            try {
-                return this.b.parse(str);
-            } catch (ParseException e2) {
-                try {
-                    return this.d.parse(str);
-                } catch (ParseException e3) {
-                    throw new t(str, e3);
-                }
-            }
+        {
         }
         return this.c.parse(str);
     }

@@ -52,5 +52,6 @@ abstract class MaxFreeSpaceDeletionStrategy extends BaseDeletionStrategy {
             /* JADX unused: th = th2; */
             cursor = null;
         }
+        return false;
     }
 }

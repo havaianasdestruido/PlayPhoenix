@@ -243,7 +243,7 @@ public class DataLayer {
     static Long zzjI(String str) {
         long j;
         long j2;
-        long j3;
+        long j3 = 0L;
         Matcher matcher = zzctM.matcher(str);
         if (!matcher.matches()) {
             String valueOf = String.valueOf(str);

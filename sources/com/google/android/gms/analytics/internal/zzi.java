@@ -55,6 +55,7 @@ public class zzi extends zzd {
                     this.zzadZ = zzacVar;
                 } else {
                     zzi.this.zzbu("onServiceConnected received after the timeout limit");
+                    final zzac finalZzacVar = zzacVar;
                     zzi.this.zznt().zzg(new Runnable() { // from class: com.google.android.gms.analytics.internal.zzi.zza.1
                         @Override // java.lang.Runnable
                         public void run() {
@@ -62,7 +63,7 @@ public class zzi extends zzd {
                                 return;
                             }
                             zzi.this.zzbs("Connected to service after a timeout");
-                            zzi.this.zza(zzacVar);
+                            zzi.this.zza(finalZzacVar);
                         }
                     });
                 }
@@ -73,7 +74,8 @@ public class zzi extends zzd {
         @Override // android.content.ServiceConnection
         public void onServiceDisconnected(final ComponentName componentName) {
             com.google.android.gms.common.internal.zzac.zzcU("AnalyticsServiceConnection.onServiceDisconnected");
-            zzi.this.zznt().zzg(new Runnable() { // from class: com.google.android.gms.analytics.internal.zzi.zza.2
+            final zzac finalZzacVar = zzacVar;
+                    zzi.this.zznt().zzg(new Runnable() { // from class: com.google.android.gms.analytics.internal.zzi.zza.2
                 @Override // java.lang.Runnable
                 public void run() {
                     zzi.this.onServiceDisconnected(componentName);

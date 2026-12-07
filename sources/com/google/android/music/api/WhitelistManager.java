@@ -161,7 +161,7 @@ public class WhitelistManager {
         if (packageInfo == null) {
             return false;
         }
-        try {
+        {
             try {
                 try {
                     byte[] digest = MessageDigest.getInstance("SHA1").digest(((X509Certificate) CertificateFactory.getInstance("X509").generateCertificate(new ByteArrayInputStream(packageInfo.signatures[0].toByteArray()))).getEncoded());
@@ -198,9 +198,6 @@ public class WhitelistManager {
                 Log.e("WhitelistManager", "Certificate generation exception");
                 return false;
             }
-        } catch (CertificateException e4) {
-            Log.e("WhitelistManager", "Missing CertificateFactory");
-            return false;
         }
     }
 

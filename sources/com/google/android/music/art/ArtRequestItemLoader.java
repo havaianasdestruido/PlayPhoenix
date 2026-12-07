@@ -139,7 +139,7 @@ public class ArtRequestItemLoader {
     }
 
     private void cacheArtUrlFD(String artUrl, int requestedSize, boolean sync) {
-        ParcelFileDescriptor artFileDescriptorSync;
+        ParcelFileDescriptor artFileDescriptorSync = null;
         ParcelFileDescriptor parcelFileDescriptor = this.mFilesCache.get(artUrl, requestedSize);
         if (parcelFileDescriptor != null) {
             handleArtLoadSuccessful(artUrl, parcelFileDescriptor, requestedSize);

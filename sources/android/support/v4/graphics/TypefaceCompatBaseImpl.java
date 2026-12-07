@@ -103,9 +103,6 @@ public class TypefaceCompatBaseImpl {
                 Typeface createFromInputStream = createFromInputStream(context, inputStream);
                 TypefaceCompatUtil.closeQuietly(inputStream);
                 return createFromInputStream;
-            } catch (IOException e) {
-                TypefaceCompatUtil.closeQuietly(inputStream);
-                return null;
             } catch (Throwable th) {
                 th = th;
                 inputStream2 = inputStream;
@@ -117,6 +114,7 @@ public class TypefaceCompatBaseImpl {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     private FontResourcesParserCompat.FontFileResourceEntry findBestEntry(FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, int i) {

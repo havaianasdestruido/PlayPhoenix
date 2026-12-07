@@ -110,10 +110,10 @@ public class zzjt implements zzjk {
                         }
                     } catch (Throwable th) {
                         obj = obj2;
-                        throw th;
+                        if (th instanceof RuntimeException) throw (RuntimeException) th; if (th instanceof Error) throw (Error) th; throw new RuntimeException(th);
                     }
                 }
-                return zzjqVar;
+               return zzjqVar = null;
             }
         }
         if (!arrayList.isEmpty()) {

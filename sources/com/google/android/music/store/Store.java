@@ -476,6 +476,7 @@ public class Store extends BaseStore {
             columnIndexableCursor = null;
             th = th3;
         }
+        return null;
     }
 
     public ContentIdentifier getPreferredMusicId(ContentIdentifier id, int preference) throws FileNotFoundException {
@@ -615,6 +616,7 @@ public class Store extends BaseStore {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public void updateStreamAuthId(long id, String streamAuthId) {
@@ -1192,7 +1194,7 @@ public class Store extends BaseStore {
 
     public long getTotalCachedSize(int type) {
         ColumnIndexableCursor columnIndexableCursor;
-        ColumnIndexableCursor query;
+        ColumnIndexableCursor query = null;
         if (type == 0 || type == 300) {
             return 0L;
         }
@@ -1657,6 +1659,7 @@ public class Store extends BaseStore {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     public long getMostRecentPlayDate() {
@@ -2237,6 +2240,7 @@ public class Store extends BaseStore {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     public RemoteTrackId getServerTrackId(long musicId) throws FileNotFoundException {
@@ -2393,6 +2397,7 @@ public class Store extends BaseStore {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public static int computeAccountHash(Account account) {
@@ -2500,7 +2505,7 @@ public class Store extends BaseStore {
     public int caqAppendPlayQueueToPlaylist(long playlistId, boolean isInCloudQueueMode, int dupeAction) {
         DatabaseWrapper databaseWrapper;
         PlayQueue localPlayQueue;
-        Cursor queueCursor;
+        Cursor queueCursor = null;
         boolean z;
         Store store = this;
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
@@ -2594,6 +2599,7 @@ public class Store extends BaseStore {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public static String getAlbumMetajamId(DatabaseWrapper db, long albumId) {
@@ -2620,6 +2626,7 @@ public class Store extends BaseStore {
             th = th3;
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     /* loaded from: classes2.dex */
@@ -3926,14 +3933,14 @@ public class Store extends BaseStore {
         }
 
         private void upgradeFrom96(DatabaseWrapper db) {
-            ColumnIndexableCursor columnIndexableCursor;
+            ColumnIndexableCursor columnIndexableCursor = null;
             ColumnIndexableCursor columnIndexableCursor2;
-            String str;
-            ContentValues contentValues;
-            String str2;
+            String str = null;
+            ContentValues contentValues = null;
+            String str2 = null;
             String str3;
             ContentValues contentValues2;
-            String str4;
+            String str4 = null;
             File file = new File(Store.this.getContext().getFilesDir(), "artwork");
             File file2 = new File(new File(Store.this.getContext().getFilesDir(), "artwork2"), "folder");
             if (!file2.exists()) {
@@ -3985,7 +3992,7 @@ public class Store extends BaseStore {
                                                             String valueOf = String.valueOf(sb2);
                                                             String concat = valueOf.length() != 0 ? "artwork2/folder/".concat(valueOf) : new String("artwork2/folder/");
                                                             str4 = str7;
-                                                            try {
+                                                            {
                                                                 contentValues2.put(str4, concat);
                                                                 str3 = str6;
                                                                 try {
@@ -4007,8 +4014,6 @@ public class Store extends BaseStore {
                                                                     i = 1;
                                                                     str5 = str4;
                                                                 }
-                                                            } catch (IOException e2) {
-                                                                str3 = str6;
                                                             }
                                                         } catch (IOException e3) {
                                                             str3 = str6;
@@ -4148,14 +4153,14 @@ public class Store extends BaseStore {
         }
 
         private void upgradeFrom104(DatabaseWrapper db) {
-            ColumnIndexableCursor columnIndexableCursor;
+            ColumnIndexableCursor columnIndexableCursor = null;
             String str;
             ColumnIndexableCursor columnIndexableCursor2;
-            String str2;
-            CacheUtils.ArtworkPathResolver artworkPathResolver;
-            String str3;
-            CacheUtils.ArtworkPathResolver artworkPathResolver2;
-            ColumnIndexableCursor columnIndexableCursor3;
+            String str2 = null;
+            CacheUtils.ArtworkPathResolver artworkPathResolver = null;
+            String str3 = null;
+            CacheUtils.ArtworkPathResolver artworkPathResolver2 = null;
+            ColumnIndexableCursor columnIndexableCursor3 = null;
             String str4 = "AlbumArtLocation";
             CacheUtils.ArtworkPathResolver artworkPathResolver3 = new CacheUtils.ArtworkPathResolver(Store.this.getContext());
             int i = 0;
@@ -5008,8 +5013,8 @@ public class Store extends BaseStore {
     public long createFollowedSharedPlaylist(Account account, String playlistName, String playlistDescription, String playlistOwnerName, String shareToken, String artUrl, String ownerProfilePhotoUrl, String editorArtwork, List<SyncablePlaylistEntry> entries) {
         DatabaseWrapper databaseWrapper;
         boolean z;
-        long listIdByShareToken;
-        DatabaseWrapper databaseWrapper2;
+        long listIdByShareToken = 0L;
+        DatabaseWrapper databaseWrapper2 = null;
         if (entries == null || entries.isEmpty()) {
             Log.w("MusicStore", "Missing playlist entries");
             return 0L;
@@ -5150,6 +5155,7 @@ public class Store extends BaseStore {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -5257,7 +5263,7 @@ public class Store extends BaseStore {
 
     long createPlaylistForSuggestedSeed(DatabaseWrapper db, int sourceAccount, String sourceId, String playlistName, List<Track> tracks, String artUrl) throws DataNotFoundException {
         ColumnIndexableCursor columnIndexableCursor;
-        String[] strArr;
+        String[] strArr = null;
         long j;
         try {
             clearInvalidPlaylistRefsFromSuggestedSeeds(db);
@@ -5492,6 +5498,7 @@ public class Store extends BaseStore {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return 0L;
     }
 
     public boolean setIsRadioStationInLibrary(long stationId, int addToLibrary) {

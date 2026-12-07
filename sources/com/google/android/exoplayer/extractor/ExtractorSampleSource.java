@@ -701,7 +701,6 @@ public final class ExtractorSampleSource implements SampleSource, SampleSource.S
                 }
                 Extractor extractor2 = extractorArr[i];
                 try {
-                } catch (EOFException e) {
                 } catch (Throwable th) {
                     input.resetPeekPosition();
                     throw th;

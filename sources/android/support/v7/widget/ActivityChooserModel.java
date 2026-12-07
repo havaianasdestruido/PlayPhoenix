@@ -292,8 +292,8 @@ public class ActivityChooserModel extends DataSetObservable {
 
     /* JADX WARN: Not initialized variable reg: 1, insn: 0x00c6: IF  (r1 I:??[int, boolean, OBJECT, ARRAY, byte, short, char]) == (0 ??[int, boolean, OBJECT, ARRAY, byte, short, char])  -> B:49:0x00cd, block:B:45:0x00c6 */
     private void readHistoricalDataImpl() {
-        FileInputStream fileInputStream;
-        try {
+        FileInputStream fileInputStream = null;
+        {
             try {
                 try {
                     FileInputStream openFileInput = this.mContext.openFileInput(this.mHistoryFileName);
@@ -346,7 +346,6 @@ public class ActivityChooserModel extends DataSetObservable {
                 }
             } catch (IOException e4) {
             }
-        } catch (FileNotFoundException e5) {
         }
     }
 
@@ -416,7 +415,7 @@ public class ActivityChooserModel extends DataSetObservable {
                         } catch (IOException e4) {
                         }
                     }
-                    throw th;
+                    if (th instanceof RuntimeException) throw (RuntimeException) th; if (th instanceof Error) throw (Error) th; throw new RuntimeException(th);
                 }
             } catch (FileNotFoundException e5) {
                 String str5 = ActivityChooserModel.LOG_TAG;

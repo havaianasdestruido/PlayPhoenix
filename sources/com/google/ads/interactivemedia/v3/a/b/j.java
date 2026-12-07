@@ -14,7 +14,7 @@ import java.io.Writer;
 public final class j {
     public static l a(com.google.ads.interactivemedia.v3.a.d.a aVar) throws p {
         boolean z;
-        try {
+        {
             try {
                 aVar.f();
                 z = false;
@@ -25,9 +25,6 @@ public final class j {
             } catch (NumberFormatException e3) {
                 throw new t(e3);
             }
-        } catch (EOFException e4) {
-            /* JADX unused: e = e4; */
-            z = true;
         }
         try {
             return com.google.ads.interactivemedia.v3.a.b.a.m.P.read(aVar);

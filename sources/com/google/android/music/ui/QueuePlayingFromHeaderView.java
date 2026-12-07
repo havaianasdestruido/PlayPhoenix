@@ -722,7 +722,7 @@ public class QueuePlayingFromHeaderView extends RelativeLayout implements View.O
     }
 
     private void updateInfo(ContainerDescriptor container) {
-        String str;
+        String str = null;
         Resources resources = getResources();
         int i = AnonymousClass8.$SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[container.getType().ordinal()];
         if (i == 1) {

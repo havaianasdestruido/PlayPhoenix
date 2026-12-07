@@ -141,6 +141,7 @@ public class BlacklistItemDatabaseRepository {
             /* JADX unused: th = th2; */
             z = false;
         }
+        return false;
     }
 
     public boolean blacklistSeries(Account account, String seriesMetajamId, int reason) {
@@ -181,6 +182,7 @@ public class BlacklistItemDatabaseRepository {
         } else {
             throw new IllegalArgumentException("Trying to blacklist a series without series id");
         }
+        return false;
     }
 
     public boolean blacklistPodlist(Account account, String podlistMetajamId, int reason) {
@@ -221,6 +223,7 @@ public class BlacklistItemDatabaseRepository {
         } else {
             throw new IllegalArgumentException("Trying to blacklist a series without series id");
         }
+        return false;
     }
 
     public boolean blacklistRadio(Account account, String radioRemoteId, String radioSeedId, int radioSeedType, int reason) {
@@ -267,5 +270,6 @@ public class BlacklistItemDatabaseRepository {
         } else {
             throw new IllegalArgumentException("Trying to blacklist a radio station without radio seed id/type");
         }
+        return false;
     }
 }

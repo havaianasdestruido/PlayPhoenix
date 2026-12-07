@@ -249,7 +249,7 @@ public interface zzcgl {
         @Override // com.google.android.gms.internal.zzcgg
         /* renamed from: zzbf */
         public zza mergeFrom(zzcfx zzcfxVar) throws IOException {
-            int zzBw;
+            int zzBw = 0;
             long zzamM;
             long zzamM2;
             while (true) {
@@ -1220,7 +1220,7 @@ public interface zzcgl {
         @Override // com.google.android.gms.internal.zzcgg
         /* renamed from: zzbi */
         public zzd mergeFrom(zzcfx zzcfxVar) throws IOException {
-            zzcgg zzcggVar;
+            zzcgg zzcggVar = null;
             while (true) {
                 int zzamJ = zzcfxVar.zzamJ();
                 switch (zzamJ) {

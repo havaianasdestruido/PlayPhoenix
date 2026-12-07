@@ -153,7 +153,7 @@ public class zzof extends zzpe implements zzoe {
         }
         for (int i = 0; i < this.zzVo.size(); i++) {
             try {
-                try {
+                {
                     try {
                         this.zzVo.get(i).get();
                         synchronized (this.zzrU) {
@@ -184,14 +184,6 @@ public class zzof extends zzpe implements zzoe {
                                 this.zzVr.add(zznzVar.zzjN());
                             }
                             continue;
-                        }
-                    }
-                } catch (InterruptedException e3) {
-                    Thread.currentThread().interrupt();
-                    synchronized (this.zzrU) {
-                        String str6 = this.zzVp.get(i);
-                        if (!TextUtils.isEmpty(str6) && (zznzVar2 = this.zzVq.get(str6)) != null) {
-                            this.zzVr.add(zznzVar2.zzjN());
                         }
                     }
                 }

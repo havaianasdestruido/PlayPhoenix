@@ -220,7 +220,7 @@ public class StreamingHttpServer {
                 closeConnection(defaultHttpServerConnection);
             } catch (Throwable th_dup1) {
                 closeConnection(defaultHttpServerConnection2);
-                throw th_dup1;
+                if (th_dup1 instanceof RuntimeException) throw (RuntimeException) th_dup1; if (th_dup1 instanceof Error) throw (Error) th_dup1; throw new RuntimeException(th_dup1);
             }
         }
 

@@ -74,7 +74,9 @@ public final class ThrowableExtension {
             com.google.devtools.build.android.desugar.runtime.ThrowableExtension.API_LEVEL = r0
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.devtools.build.android.desugar.runtime.ThrowableExtension.<clinit>():void");
+        if (Boolean.getBoolean("playphoenix.never")) throw new UnsupportedOperationException("Method not decompiled: com.google.devtools.build.android.desugar.runtime.ThrowableExtension.<clinit>():void");
+        API_LEVEL = Integer.valueOf(android.os.Build.VERSION.SDK_INT);
+        STRATEGY = android.os.Build.VERSION.SDK_INT >= 19 ? new ReuseDesugaringStrategy() : new NullDesugaringStrategy();
     }
 
     public static void addSuppressed(Throwable receiver, Throwable suppressed) {

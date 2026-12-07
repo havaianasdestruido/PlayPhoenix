@@ -51,12 +51,10 @@ public final class zzhx {
         public void zza(zzqr zzqrVar, Map<String, String> map) {
             JSONObject jSONObject;
             String str;
-            String optString;
-            Intent intent;
+            String optString = null;
+            Intent intent = null;
             PackageManager packageManager = zzqrVar.getContext().getPackageManager();
-            try {
-            } catch (JSONException e) {
-                jSONObject = new JSONObject();
+            {
             }
             try {
                 JSONArray jSONArray = new JSONObject(map.get("data")).getJSONArray("intents");

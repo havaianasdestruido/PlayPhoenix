@@ -36,15 +36,12 @@ public class zze extends zzla.zza implements ServiceConnection {
 
     @Override // com.google.android.gms.internal.zzla
     public void onActivityResult(int i, int i2, Intent intent) {
-        int zzd;
+        int zzd = 0;
         if (i == 1001) {
             boolean z = false;
             try {
-                try {
+                {
                     zzd = zzw.zzdl().zzd(intent);
-                } catch (RemoteException e) {
-                    zzpf.w("Fail to process purchase result.");
-                    this.mActivity.finish();
                 }
                 if (i2 == -1) {
                     zzw.zzdl();

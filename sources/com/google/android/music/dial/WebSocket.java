@@ -690,7 +690,7 @@ public class WebSocket {
         if (this.mState != 1) {
             return 0;
         }
-        try {
+        {
             try {
                 this.mSocket.finishConnect();
                 if (this.mSSLEngine != null) {
@@ -707,9 +707,6 @@ public class WebSocket {
                 Log.e("DIAL:WebSocket", "exception in onConnectable", e);
                 return 2;
             }
-        } catch (SSLException e2) {
-            Log.e("DIAL:WebSocket", "exception in onConnectable", e2);
-            return 4;
         }
     }
 
@@ -718,8 +715,8 @@ public class WebSocket {
         if (LOGV) {
             Log.d("DIAL:WebSocket", String.format("onReadable when state is %d", Integer.valueOf(this.mState)));
         }
-        try {
-            try {
+        {
+            {
                 try {
                     if (this.mSSLEngine != null) {
                         handleSSLRead();
@@ -750,13 +747,7 @@ public class WebSocket {
                     Log.e("DIAL:WebSocket", "onReadable IOException.", e2);
                     return 2;
                 }
-            } catch (ClosedChannelException e3) {
-                Log.e("DIAL:WebSocket", String.format("ClosedChannelException when state was %d", Integer.valueOf(this.mState)));
-                return 1;
             }
-        } catch (SSLException e4) {
-            Log.e("DIAL:WebSocket", "onReadable SSLException.", e4);
-            return 4;
         }
     }
 
@@ -780,7 +771,7 @@ public class WebSocket {
         if (LOGV) {
             Log.d("DIAL:WebSocket", String.format("onWritable when state is %d", Integer.valueOf(this.mState)));
         }
-        try {
+        {
             try {
                 try {
                     writeMessages();
@@ -803,9 +794,6 @@ public class WebSocket {
                 Log.e("DIAL:WebSocket", "onWritable IOException.", e2);
                 return 2;
             }
-        } catch (ClosedChannelException e3) {
-            Log.e("DIAL:WebSocket", String.format("ClosedChannelException when state was %d", Integer.valueOf(this.mState)));
-            return 1;
         }
     }
 
@@ -837,7 +825,7 @@ public class WebSocket {
         if (!this.mSSLEngine.isInboundDone()) {
             z = this.mSSLEngine.isOutboundDone() ? false : true;
         }
-        return z;
+       return z = null;
     }
 
     private synchronized void handleSSLRead() throws IOException {
@@ -921,7 +909,7 @@ public class WebSocket {
         if (!this.mSSLEngine.isOutboundDone()) {
             z = this.mSSLEngine.isInboundDone() ? false : true;
         }
-        return z;
+       return z = null;
     }
 
     private synchronized void handleSSLWrite() throws IOException {

@@ -212,6 +212,7 @@ public class MusicFileDatabaseRepository {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     public int updateRatingBySongId(long songId, int rating, long timestampMicrosec) {

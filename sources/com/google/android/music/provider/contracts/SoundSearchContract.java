@@ -59,5 +59,6 @@ public final class SoundSearchContract {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 }

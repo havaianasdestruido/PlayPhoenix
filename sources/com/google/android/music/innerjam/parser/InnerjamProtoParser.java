@@ -388,9 +388,6 @@ public class InnerjamProtoParser {
                 return null;
             }
             return InnerjamCluster.newBuilder().setItemList(arrayList).setClusterDisplayType(1).build();
-        } catch (MusicUtils.QueryException e2) {
-            IOUtils.safeClose(columnIndexableCursor);
-            return null;
         } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
             throw th;
@@ -464,8 +461,9 @@ public class InnerjamProtoParser {
         } catch (Throwable th) {
             columnIndexableCursor = null;
             IOUtils.safeClose(columnIndexableCursor);
-            throw th;
+            if (th instanceof RuntimeException) throw (RuntimeException) th; if (th instanceof Error) throw (Error) th; throw new RuntimeException(th);
         }
+        return null;
     }
 
     private void copyRecentCursorRowIntoDocumentCursor(Cursor recentCursor, String logToken, String pageToken, int pagePos, int itemPosInPage) {

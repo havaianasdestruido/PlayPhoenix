@@ -46,7 +46,7 @@ public interface zzae {
         @Override // com.google.android.gms.internal.zzcgg
         /* renamed from: zza */
         public zza mergeFrom(zzcfx zzcfxVar) throws IOException {
-            zzcgg zzcggVar;
+            zzcgg zzcggVar = null;
             while (true) {
                 int zzamJ = zzcfxVar.zzamJ();
                 if (zzamJ == 0) {

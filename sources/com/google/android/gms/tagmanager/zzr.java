@@ -49,6 +49,7 @@ class zzr extends FunctionCallImplementation {
             sb2.append(valueOf);
             sb = sb2.toString();
         }
+        return null;
     }
 
     @Override // com.google.android.gms.tagmanager.FunctionCallImplementation

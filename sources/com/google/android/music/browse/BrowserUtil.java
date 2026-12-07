@@ -1733,7 +1733,7 @@ public class BrowserUtil {
 
     private Bundle getExtras(MediaId mediaId, SongList songList, Uri artUri) {
         boolean z;
-        KeepOnManager.ItemState queryItemStateForSongList;
+        KeepOnManager.ItemState queryItemStateForSongList = null;
         Bundle bundle = new Bundle();
         addCanonicalIdExtra(bundle, mediaId);
         if (!Feature.get().isMbsDownloadEnabled() || songList == null) {
@@ -1754,13 +1754,6 @@ public class BrowserUtil {
             }
             try {
                 i = (int) (queryItemStateForSongList.getDownloadFraction() * 100.0f);
-            } catch (KeepOnException e3) {
-                Log.e(TAG, "Error querying for item state");
-                bundle.putBoolean(MediaSessionConstants.EXTRA_DOWNLOADABLE, supportsOfflineCaching);
-                bundle.putBoolean(MediaSessionConstants.EXTRA_USER_SELECTED_FOR_DOWNLOAD, z);
-                bundle.putInt(MediaSessionConstants.EXTRA_PERCENT_DOWNLOADED, i);
-                addExtras(bundle, mediaId, artUri);
-                return bundle;
             } catch (UnsupportedOperationException e4) {
                 supportsOfflineCaching = false;
                 bundle.putBoolean(MediaSessionConstants.EXTRA_DOWNLOADABLE, supportsOfflineCaching);

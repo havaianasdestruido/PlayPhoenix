@@ -1183,7 +1183,7 @@ public class CloudQueuePlayQueue extends BasePlayQueue {
     }
 
     private Optional<Map<Long, String>> getLocalRadioSeedIdToCloudQueueIdMap(DatabaseWrapper db, ContainerDescriptor descriptor, int currentPlayPosition) {
-        Optional fromNullable;
+        Optional fromNullable = null;
         String str;
         if (descriptor == null || descriptor.getType() != ContainerDescriptor.Type.RADIO) {
             return Optional.absent();

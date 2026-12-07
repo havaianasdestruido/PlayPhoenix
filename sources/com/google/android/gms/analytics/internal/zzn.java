@@ -34,7 +34,7 @@ public class zzn extends zzd {
         com.google.android.gms.common.internal.zzac.zzcV("ClientId should be saved from worker thread");
         FileOutputStream fileOutputStream = null;
         try {
-            try {
+            {
                 try {
                     zza("Storing clientId", str);
                     fileOutputStream = context.openFileOutput("gaClientId", 0);
@@ -60,16 +60,6 @@ public class zzn extends zzd {
                     }
                     return false;
                 }
-            } catch (FileNotFoundException e4) {
-                zze("Error creating clientId file", e4);
-                if (fileOutputStream != null) {
-                    try {
-                        fileOutputStream.close();
-                    } catch (IOException e5) {
-                        zze("Failed to close clientId writing stream", e5);
-                    }
-                }
-                return false;
             }
         } catch (Throwable th) {
             if (fileOutputStream != null) {

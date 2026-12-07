@@ -766,5 +766,6 @@ public class ArtistContainerFragment extends MediaListRecyclerFragment implement
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 }

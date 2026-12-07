@@ -155,7 +155,7 @@ public final class DirStatsCapture {
         private long scanDir(Dir dir) throws IOException {
             long j;
             Throwable e;
-            File[] listFiles;
+            File[] listFiles = null;
             SystemHealthProto.PackageMetric.DirStats.Builder dirPath = SystemHealthProto.PackageMetric.DirStats.newBuilder().setDirPath(dir.relativeDir);
             long j2 = 0;
             j2 = 0;

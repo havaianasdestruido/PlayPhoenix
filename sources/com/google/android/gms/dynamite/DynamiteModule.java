@@ -314,8 +314,8 @@ public final class DynamiteModule {
     }
 
     public static int zzb(Context context, String str, boolean z) {
-        Class<?> loadClass;
-        Field declaredField;
+        Class<?> loadClass = null;
+        Field declaredField = null;
         Boolean bool;
         synchronized (DynamiteModule.class) {
             Boolean bool2 = zzbiq;

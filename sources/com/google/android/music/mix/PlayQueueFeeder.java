@@ -315,7 +315,7 @@ public class PlayQueueFeeder extends LoggableHandler {
         RadioFeedResponse radioFeed;
         String str;
         List<Track> list;
-        String str2;
+        String str2 = null;
         int contentFilter = this.mMusicPreferences.getContentFilter();
         boolean z = mix.getType() == MixDescriptor.Type.LUCKY_RADIO;
         if (isInitialRequest) {
@@ -575,7 +575,7 @@ public class PlayQueueFeeder extends LoggableHandler {
                 syncableRadioStation.mSeed = RadioSeed.createRadioSeed(remoteSeedId, seedType);
                 RadioEditStationsResponse createRadioStation = this.mCloudClient.createRadioStation(syncableRadioStation, includeFeed, maxSize, contentFilter, mix.getSearchEntryContext());
                 if (RadioEditStationsResponse.validateResponse(createRadioStation)) {
-                    try {
+                    {
                         if (createRadioStation.mMutateResponses != null && createRadioStation.mMutateResponses.size() != 0) {
                             RadioEditStationsResponse.MutateResponse mutateResponse = createRadioStation.mMutateResponses.get(0);
                             if (ConfigUtils.isWoodstockUser()) {
@@ -658,11 +658,6 @@ public class PlayQueueFeeder extends LoggableHandler {
                         }
                         Log.wtf("PlayQueueFeeder", "createRadioStation: Missing mutate stations response", new Throwable());
                         return null;
-                    } catch (IOException e) {
-                        e = e;
-                        pair = null;
-                        Log.e("PlayQueueFeeder", "Failed to create radio station: ", e);
-                        return pair;
                     }
                 }
                 return null;

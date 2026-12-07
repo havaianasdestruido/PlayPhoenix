@@ -1380,6 +1380,7 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -232,6 +232,7 @@ public final class DataSyncer implements Callable<DataSyncer.Result> {
             closeable = null;
             connection = null;
         }
+        return null;
     }
 
     public final void cancel() {

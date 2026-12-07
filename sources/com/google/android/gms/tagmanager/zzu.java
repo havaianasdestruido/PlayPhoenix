@@ -203,17 +203,16 @@ public class zzu implements DataLayer.zzc {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     private Object zzW(byte[] bArr) {
-        ObjectInputStream objectInputStream;
+        ObjectInputStream objectInputStream = null;
         ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
         ObjectInputStream objectInputStream2 = null;
         try {
             objectInputStream = new ObjectInputStream(byteArrayInputStream);
         } catch (IOException e) {
-            objectInputStream = null;
-        } catch (ClassNotFoundException e2) {
             objectInputStream = null;
         } catch (Throwable th) {
             th = th;

@@ -132,16 +132,13 @@ public class NotificationCompatJellybean {
     }
 
     public static NotificationCompat.Action getAction(Notification notification, int i) {
-        Object[] actionObjectsLocked;
+        Object[] actionObjectsLocked = null;
         Bundle bundle;
         SparseArray sparseParcelableArray;
         synchronized (sActionsLock) {
             try {
-                try {
+                {
                     actionObjectsLocked = getActionObjectsLocked(notification);
-                } catch (IllegalAccessException e) {
-                    Log.e(TAG, "Unable to access notification actions", e);
-                    sActionsAccessFailed = true;
                 }
                 if (actionObjectsLocked == null) {
                     return null;

@@ -19,7 +19,7 @@ public class ParcelUtils {
     }
 
     public static <T extends Parcelable> T restoreFromParcel(Parcel src) {
-        Object obj;
+        Object obj = null;
         String readString = src.readString();
         Constructor<?> constructor = sConstructors.get(readString);
         if (constructor == null) {

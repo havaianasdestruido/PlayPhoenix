@@ -325,7 +325,7 @@ public class MediaSessionCompat {
     }
 
     static PlaybackStateCompat getStateWithUpdatedPosition(PlaybackStateCompat playbackStateCompat, MediaMetadataCompat mediaMetadataCompat) {
-        long lastPositionUpdateTime;
+        long lastPositionUpdateTime = 0L;
         long j;
         if (playbackStateCompat != null) {
             long j2 = -1;

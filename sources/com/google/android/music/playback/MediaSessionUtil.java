@@ -173,5 +173,6 @@ public class MediaSessionUtil {
             /* JADX unused: th = th2; */
             cursor = null;
         }
+        return null;
     }
 }

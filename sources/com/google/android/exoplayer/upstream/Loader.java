@@ -148,9 +148,7 @@ public final class Loader {
             } catch (Exception e4) {
                 Log.e("LoadTask", "Unexpected exception loading stream", e4);
                 obtainMessage(1, new UnexpectedLoaderException(e4)).sendToTarget();
-            } catch (OutOfMemoryError e5) {
-                Log.e("LoadTask", "OutOfMemory error loading stream", e5);
-                obtainMessage(1, new UnexpectedLoaderException(e5)).sendToTarget();
+
             }
         }
 

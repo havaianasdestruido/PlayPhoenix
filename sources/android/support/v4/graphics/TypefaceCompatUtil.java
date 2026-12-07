@@ -121,6 +121,7 @@ public class TypefaceCompatUtil {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return false;
     }
 
     public static boolean copyToFile(File file, Resources resources, int i) {

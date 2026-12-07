@@ -286,7 +286,7 @@ public class Slider extends View {
     }
 
     private void drawTrack(Canvas canvas, int width, int top) {
-        int i;
+        int i = 0;
         float f = this.trackSidePadding + (this.thumbPosition * width);
         if (f < i + width) {
             float f2 = top;

@@ -105,5 +105,6 @@ public class SharedPreviewClient {
             Log.e("SharedPreviewClient", "Exception: ", e2);
             return null;
         }
+        return null;
     }
 }

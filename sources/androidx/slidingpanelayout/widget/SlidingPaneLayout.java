@@ -487,6 +487,7 @@ public class SlidingPaneLayout extends ViewGroup {
                 return true;
             }
         }
+        return false;
     }
 
     @Override // android.view.View

@@ -284,6 +284,7 @@ public class MusicEventLogger {
         } else {
             return playEventLoggerWrapper;
         }
+        return null;
     }
 
     public void flush() {

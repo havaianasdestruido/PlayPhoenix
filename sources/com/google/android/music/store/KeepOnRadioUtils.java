@@ -54,7 +54,7 @@ public final class KeepOnRadioUtils {
             Object obj = new Object();
             MusicPreferences musicPreferences = MusicPreferences.getMusicPreferences(context, obj);
             try {
-                try {
+                {
                     try {
                         try {
                             Account streamingAccount = musicPreferences.getStreamingAccount();
@@ -91,9 +91,6 @@ public final class KeepOnRadioUtils {
                         String valueOf3 = String.valueOf(e4.getMessage());
                         Log.e("KeepOnRadio", valueOf3.length() != 0 ? "Interrupted while updating pinned radio. ".concat(valueOf3) : new String("Interrupted while updating pinned radio. "));
                     }
-                } catch (IOException e5) {
-                    /* JADX unused: e = e5; */
-                    str = null;
                 }
                 return z;
             } finally {
@@ -230,6 +227,7 @@ public final class KeepOnRadioUtils {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     private static void addMusicIdsOfCachedSubmittedRadioSongs(DatabaseWrapper db, long radioStationId, ArrayList<Long> musicIds) {

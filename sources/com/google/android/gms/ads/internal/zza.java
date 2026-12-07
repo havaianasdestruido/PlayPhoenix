@@ -292,12 +292,9 @@ public abstract class zza extends zzew.zza implements com.google.android.gms.ads
         String str = "";
         int i = 1;
         if (zzojVar != null) {
-            try {
+            {
                 str = zzojVar.type;
                 i = zzojVar.zzVx;
-            } catch (RemoteException e) {
-                zzpf.w("Could not call RewardedVideoAdListener.onRewarded().", e);
-                return;
             }
         }
         this.zzsL.zzwc.zza(new zznl(str, i));

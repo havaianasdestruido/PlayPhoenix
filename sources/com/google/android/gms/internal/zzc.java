@@ -28,8 +28,8 @@ public class zzc extends Thread {
     @Override // java.lang.Thread, java.lang.Runnable
     public void run() {
         final zzl<?> take;
-        zzb.zza zza;
-        BlockingQueue<zzl<?>> blockingQueue;
+        zzb.zza zza = null;
+        BlockingQueue<zzl<?>> blockingQueue = null;
         if (DEBUG) {
             zzt.zza("start new dispatcher", new Object[0]);
         }

@@ -69,7 +69,7 @@ public final class Data {
         ObjectOutputStream objectOutputStream;
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         ObjectOutputStream objectOutputStream2 = null;
-        try {
+        {
             try {
                 objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                 try {
@@ -129,9 +129,8 @@ public final class Data {
                 /* JADX unused: th = th2; */
                 objectOutputStream = objectOutputStream2;
             }
-        } catch (IOException e8) {
-            /* JADX unused: e = e8; */
         }
+        return null;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:53:0x004f A[EXC_TOP_SPLITTER, SYNTHETIC] */

@@ -298,7 +298,7 @@ public class zzp {
 
     private static String zzb(zzha zzhaVar) {
         String str;
-        IObjectWrapper zzfY;
+        IObjectWrapper zzfY = null;
         try {
             zzfY = zzhaVar.zzfY();
         } catch (RemoteException e) {

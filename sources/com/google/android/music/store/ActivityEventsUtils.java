@@ -778,6 +778,7 @@ public class ActivityEventsUtils {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     private static void removeFile(Context context, ContentIdentifier trackId) {

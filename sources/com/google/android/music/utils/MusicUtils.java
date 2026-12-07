@@ -284,6 +284,7 @@ public class MusicUtils {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     private static Pair<String, String> getFirstTrackMetajamIdAndArt(Context context, NautilusSongList nautilusList) {
@@ -314,6 +315,7 @@ public class MusicUtils {
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     public static MixDescriptor getSongListRadioMixDescriptor(Context context, SongList songList) {

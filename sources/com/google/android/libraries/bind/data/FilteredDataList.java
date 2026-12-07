@@ -11,7 +11,7 @@ public class FilteredDataList extends DataList {
     private static final Logd LOGD = Logd.get(FilteredDataList.class);
     private int currentSourceDataVersion;
     private int[] equalityFields;
-    protected final Filter filter;
+    protected Filter filter;
     private DataObserver refreshObserver;
     protected DataList sourceList;
 
@@ -86,7 +86,7 @@ public class FilteredDataList extends DataList {
 
     /* loaded from: classes.dex */
     static class FilterRefreshTask extends RefreshTask {
-        protected final Filter filter;
+        protected Filter filter;
         final int newSourceDataVersion;
         final DataException sourceException;
         final Snapshot sourceSnapshot;

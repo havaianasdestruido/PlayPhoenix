@@ -535,9 +535,9 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
 
     private boolean updateColorsForState(int[] state) {
         boolean z;
-        int color;
+        int color = 0;
         int colorForState;
-        int color2;
+        int color2 = 0;
         int colorForState2;
         if (this.drawableState.fillColor != null && color2 != (colorForState2 = this.drawableState.fillColor.getColorForState(state, (color2 = this.fillPaint.getColor())))) {
             this.fillPaint.setColor(colorForState2);

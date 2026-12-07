@@ -64,7 +64,7 @@ public class LinearSnapHelper extends SnapHelper {
             i6 = 0;
         }
         if (i6 >= itemCount) {
-            return i3;
+           return i3 = null;
         }
         return i6;
     }

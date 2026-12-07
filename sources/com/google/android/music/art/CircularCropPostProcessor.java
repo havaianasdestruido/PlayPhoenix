@@ -76,5 +76,6 @@ public class CircularCropPostProcessor extends BaseArtPostProcessor {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 }

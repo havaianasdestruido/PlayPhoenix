@@ -86,8 +86,6 @@ public abstract class UpstreamSender implements Callable<UpstreamSender.Upstream
         try {
             uploadEvents();
             return upstreamSenderResult;
-        } catch (InterruptedException e4) {
-            throw new SoftSyncException("Upstream sender thread interrupted.  Bailing. ", e4);
         } catch (RuntimeException e5) {
             String valueOf = String.valueOf(e5.getLocalizedMessage());
             String concat = valueOf.length() != 0 ? "Upstream sender thread threw an unknown error.  Bailing. ".concat(valueOf) : new String("Upstream sender thread threw an unknown error.  Bailing. ");

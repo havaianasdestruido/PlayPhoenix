@@ -52,6 +52,7 @@ public class PodcastEpisodeDatabaseRepository {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public com.google.android.music.cloudclient.PodcastEpisode getEpisode(DatabaseWrapper db, String episodeMetajamId) {
@@ -77,6 +78,7 @@ public class PodcastEpisodeDatabaseRepository {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public com.google.android.music.cloudclient.PodcastEpisode getByMusicId(Long musicId) {
@@ -102,6 +104,7 @@ public class PodcastEpisodeDatabaseRepository {
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 
     public List<Long> tryToInsertOrUpdatePodcastEpisodes(int sourceAccount, List<com.google.android.music.cloudclient.PodcastEpisode> episodes) {

@@ -1631,7 +1631,7 @@ public class ViewPager extends ViewGroup {
 
     @Override // android.view.View
     protected void onDraw(Canvas canvas) {
-        int width;
+        int width = 0;
         float f;
         float f2;
         float f3;

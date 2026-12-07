@@ -328,5 +328,6 @@ public final class CpuProfilingService extends AbstractMetricService implements 
         } catch (Throwable th2) {
             /* JADX unused: th = th2; */
         }
+        return null;
     }
 }

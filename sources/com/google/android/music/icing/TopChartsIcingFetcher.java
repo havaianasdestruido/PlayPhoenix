@@ -242,7 +242,7 @@ public class TopChartsIcingFetcher {
     }
 
     private boolean shouldFullyRetrieveCharts() {
-        double d;
+        double d = 0.0d;
         long downloadTimestampSec = this.mFetcherConfig.getDownloadTimestampSec();
         long seconds = TimeUnit.MILLISECONDS.toSeconds(this.mClock.nowAsDate().getTime());
         int updatePeriodSec = this.mFetcherConfig.getUpdatePeriodSec();

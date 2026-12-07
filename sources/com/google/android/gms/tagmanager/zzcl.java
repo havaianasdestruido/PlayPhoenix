@@ -434,7 +434,7 @@ public class zzcl {
     }
 
     private zzbt<Set<zzbph.zza>> zza(Set<zzbph.zze> set, Set<String> set2, zza zzaVar, zzck zzckVar) {
-        boolean z;
+        boolean z = false;
         Set<zzbph.zza> hashSet = new HashSet<>();
         Set<zzbph.zza> hashSet2 = new HashSet<>();
         while (true) {
@@ -508,7 +508,7 @@ public class zzcl {
     }
 
     zzbt<Boolean> zza(zzbph.zze zzeVar, Set<String> set, zzcg zzcgVar) {
-        boolean z;
+        boolean z = false;
         while (true) {
             for (zzbph.zza zzaVar : zzeVar.zzZR()) {
                 zzbt<Boolean> zza2 = zza(zzaVar, set, zzcgVar.zzXM());

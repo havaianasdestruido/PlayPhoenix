@@ -255,5 +255,6 @@ public class DownloadQueueContentProviderHelper {
             th = th4;
             matrixCursor2 = null;
         }
+        return null;
     }
 }

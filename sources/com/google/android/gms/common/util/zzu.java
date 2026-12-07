@@ -19,8 +19,8 @@ public class zzu {
     }
 
     static String zzgx(int i) {
-        BufferedReader bufferedReader;
-        StrictMode.ThreadPolicy allowThreadDiskReads;
+        BufferedReader bufferedReader = null;
+        StrictMode.ThreadPolicy allowThreadDiskReads = null;
         BufferedReader bufferedReader2 = null;
         String str = null;
         if (i <= 0) {

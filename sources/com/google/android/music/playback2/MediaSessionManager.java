@@ -170,7 +170,7 @@ public class MediaSessionManager implements MusicPlaybackService.Listener {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void setErrorPlaystate(final String errorMsg) {
+    public void setErrorPlaystate(String errorMsg) {
         updateMediaSessionPlaystate(-1, 0L, errorMsg, 0);
     }
 
@@ -187,7 +187,7 @@ public class MediaSessionManager implements MusicPlaybackService.Listener {
         this.mMediaSession.setPlaybackState(builder.build());
     }
 
-    private void updateMediaSessionPlaystate(int playerState, long positionMillis, final String errorMsg, final int toastMsgIdExtra) {
+    private void updateMediaSessionPlaystate(int playerState, long positionMillis, String errorMsg, final int toastMsgIdExtra) {
         int i;
         PlayQueueItem queueItem = this.mState.getQueueItem();
         float f = 0.0f;

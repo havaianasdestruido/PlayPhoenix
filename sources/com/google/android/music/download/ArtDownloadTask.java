@@ -94,19 +94,6 @@ public class ArtDownloadTask extends BaseDownloadTask<ArtDownloadRequest, ArtDow
             }
             getDownloadRequest().getFileLocation().getFullPath().delete();
             throw e;
-        } catch (HttpResponseException e2) {
-            int statusCode = e2.getStatusCode();
-            logHttpErrorEvent(statusCode);
-            if (LOGV) {
-                String str = this.mRewrittenArtUrl;
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 79);
-                sb.append("Art download request returned HTTP error: statusCode=");
-                sb.append(statusCode);
-                sb.append(", rewrittenUrl=");
-                sb.append(str);
-                Log.w("ArtDownloadTask", sb.toString());
-            }
-            return 1;
         }
     }
 

@@ -442,6 +442,7 @@ public final class MusicContent extends MusicContentApi {
                 /* JADX unused: th = th2; */
                 columnIndexableCursor = null;
             }
+            return null;
         }
 
         public static Uri getPlaylistTracksUri(final long playlistId, final String shareToken, final int type) {
@@ -851,6 +852,7 @@ public final class MusicContent extends MusicContentApi {
                 /* JADX unused: th = th2; */
                 columnIndexableCursor = null;
             }
+            return null;
         }
 
         public static String getTrackMetajamIdFromLockerId(Context context, String trackLockerId) {
@@ -877,6 +879,7 @@ public final class MusicContent extends MusicContentApi {
             } catch (Throwable th2) {
                 /* JADX unused: th = th2; */
             }
+            return null;
         }
 
         public static boolean isLockerTrackStation(MixDescriptor.Type type, String id) {

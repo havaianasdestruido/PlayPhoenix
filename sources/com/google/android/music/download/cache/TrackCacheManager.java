@@ -139,11 +139,11 @@ public class TrackCacheManager extends BaseCacheManager<TrackDownloadProgress, T
 
     @Override // com.google.android.music.download.cache.BaseCacheManager
     protected void handleClearOrphanedFiles() {
-        HashSet hashSet;
-        HashSet hashSet2;
-        HashMap hashMap;
-        HashSet hashSet3;
-        Collection<CacheLocation> collection;
+        HashSet hashSet = null;
+        HashSet hashSet2 = null;
+        HashMap hashMap = null;
+        HashSet hashSet3 = null;
+        Collection<CacheLocation> collection = null;
         UUID uuid;
         Collection<CacheLocation> collection2;
         File file;
@@ -407,6 +407,7 @@ public class TrackCacheManager extends BaseCacheManager<TrackDownloadProgress, T
             /* JADX unused: th = th2; */
             columnIndexableCursor = null;
         }
+        return null;
     }
 
     @Override // com.google.android.music.download.cache.BaseCacheManager, com.google.android.music.download.cache.ICacheManager

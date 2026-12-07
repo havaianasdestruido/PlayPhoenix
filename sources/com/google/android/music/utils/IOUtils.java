@@ -68,6 +68,7 @@ public final class IOUtils {
             /* JADX unused: th = th2; */
             byteArrayOutputStream = null;
         }
+        return null;
     }
 
     public static String getFileExtension(File file) {

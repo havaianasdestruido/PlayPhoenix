@@ -117,6 +117,7 @@ public class HelpFeedbackUtil {
             /* JADX unused: th = th2; */
             fileInputStream = null;
         }
+        return null;
     }
 
     private static Account getAccount() {

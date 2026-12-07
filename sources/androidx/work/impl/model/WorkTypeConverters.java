@@ -206,10 +206,8 @@ public class WorkTypeConverters {
                                 objectOutputStream.writeUTF(next.getUri().toString());
                                 objectOutputStream.writeBoolean(next.shouldTriggerForDescendants());
                             } else {
-                                try {
+                                {
                                     break;
-                                } catch (IOException e) {
-                                    ThrowableExtension.printStackTrace(e);
                                 }
                             }
                         }
@@ -257,6 +255,7 @@ public class WorkTypeConverters {
             /* JADX unused: th = th2; */
             objectOutputStream = objectOutputStream2;
         }
+        return null;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:55:0x005c A[EXC_TOP_SPLITTER, SYNTHETIC] */
