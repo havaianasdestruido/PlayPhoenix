@@ -49,6 +49,17 @@ class Phase01ResourceTests(unittest.TestCase):
             "{http://schemas.android.com/apk/res/android}name"
         ])
 
+    def test_redundant_ldrtl_v17_styles_are_consolidated(self):
+        base = ROOT / "resources/res/values-ldrtl/styles.xml"
+        redundant = ROOT / "resources/res/values-ldrtl-v17/styles.xml"
+        self.assertFalse(redundant.exists())
+        root = ET.parse(base).getroot()
+        styles = [node.attrib["name"] for node in root.findall("style")]
+        self.assertEqual(29, len(styles))
+        self.assertEqual(len(styles), len(set(styles)))
+        self.assertIn("PlayDrawerList", styles)
+        self.assertIn("PlayCardViewGroup", styles)
+
     def test_committed_materialization_matches_generator(self):
         self.assertEqual([], phase01.stale_paths())
 

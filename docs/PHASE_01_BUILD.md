@@ -17,7 +17,8 @@ The following Phase 00 risks have been addressed in the actual build inputs:
 - `scripts/materialize_phase01_resources.py` produced declarations for all 296 public-only IDs and all three `nowplaying_art_page` layout configurations; the unmaterialized `values/public.xml` was removed.
 - The app-owned `R.styleable` sets used by app Java are restored in `phase01_app_styleables.xml` using the attribute order from the app `R.java` arrays.
 - The duplicate `<original-package>` declaration was removed from the decoded manifest.
-- `tests/test_phase01_resources.py` and the audit ratchet guard the symbol count, alias targets, styleable sets, and manifest cleanup.
+- AAPT2 exposed an equivalent-qualifier collision between `values-ldrtl` and `values-ldrtl-v17`. The latter qualifier is redundant because layout-direction resources are API 17+, so its 14 duplicate style definitions were selected over their older copies, its one unique style was retained, and the duplicate file was removed.
+- `tests/test_phase01_resources.py` and the audit ratchet guard the symbol count, alias targets, styleable sets, manifest cleanup, and ldrtl qualifier consolidation.
 
 The helper supports `--check` to verify that committed generated XML matches its evidence inputs. It intentionally does not rewrite any original APK, DEX, source, or resource payload.
 
