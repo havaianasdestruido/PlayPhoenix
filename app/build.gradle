@@ -157,7 +157,7 @@ def syncDecodedResources = tasks.register("syncDecodedResources", Sync) {
 
 def platformStubsDir = layout.buildDirectory.dir("generated/compileStubs/classes")
 def compilePlatformStubs = tasks.register("compilePlatformStubs", JavaCompile) {
-    description = "Compiles compile-only stubs for hidden runtime classes (VMStack, Memory, Unsafe)."
+    description = "Compiles compile-only stubs for hidden runtime classes (VMStack, Memory, Unsafe, IPackageStatsObserver)."
     source = fileTree("src/compileStubs/java")
     classpath = files()
     destinationDirectory.set(platformStubsDir)
@@ -165,6 +165,14 @@ def compilePlatformStubs = tasks.register("compilePlatformStubs", JavaCompile) {
     targetCompatibility = JavaVersion.VERSION_1_8.toString()
     options.encoding = "UTF-8"
     options.compilerArgs += ["-Xlint:none"]
+}
+
+def packagePlatformStubsJar = tasks.register("packagePlatformStubsJar", Jar) {
+    description = "Packages compile-only hidden platform stubs into a JAR for AGP's compile classpath."
+    dependsOn(compilePlatformStubs)
+    from(platformStubsDir)
+    archiveFileName.set("platform-stubs.jar")
+    destinationDirectory.set(layout.buildDirectory.dir("generated/compileStubs/libs"))
 }
 
 android {
@@ -326,7 +334,7 @@ afterEvaluate {
     tasks.matching { t ->
         t.name.startsWith("compile") && t.name.endsWith("JavaWithJavac")
     }.configureEach {
-        dependsOn(compilePlatformStubs)
+        dependsOn(packagePlatformStubsJar)
         options.encoding = "UTF-8"
         options.compilerArgs += ["-Xmaxerrs", "50000"]
     }
@@ -336,9 +344,7 @@ dependencies {
     coreLibraryDesugaring libs.desugar.jdk.libs
 
     // Compile-only hidden runtime stubs (never packaged into APK).
-    compileOnly files(platformStubsDir) {
-        builtBy compilePlatformStubs
-    }
+    compileOnly files(packagePlatformStubsJar)
 
     // Pinned Maven replacements for standalone decompiled vendor libraries.
     implementation libs.support.multidex
