@@ -1,0 +1,138 @@
+name: Phase 01 ECJ
+
+on:
+  push:
+    branches: [ "main", "arena/**" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ecj:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Cache toolchain
+        id: cache-tc
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/tc/ecj.jar
+            ~/tc/android-29.jar
+          key: tc-phase01-${{ runner.os }}-v1
+
+      - name: Fetch ECJ 4.6.1
+        if: steps.cache-tc.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/tc
+          curl -fsSL -o ~/tc/ecj.jar \
+            https://repo1.maven.org/maven2/org/eclipse/jdt/core/compiler/ecj/4.6.1/ecj-4.6.1.jar
+
+      - name: Fetch android-29 platform jar
+        if: steps.cache-tc.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o ~/tc/android-29.jar \
+            https://dl.google.com/android/repository/platform-29_r05.zip || true
+          if [ ! -s ~/tc/android-29.jar ] || ! unzip -t ~/tc/android-29.jar >/dev/null 2>&1; then
+            # Fallback: android.jar from the SDK packages repository index
+            curl -fsSL -o ~/tc/platform.zip \
+              https://dl.google.com/android/repository/platform-29_r05.zip
+            unzip -o -j ~/tc/platform.zip 'android-*/android.jar' -d ~/tc
+            mv ~/tc/android.jar ~/tc/android-29.jar
+          fi
+
+      - name: Build http-legacy shim jar
+        run: |
+          mkdir -p ~/tc/http
+          find sources/http sources/tools -name '*.java' > /tmp/http-srcs.txt 2>/dev/null || true
+          if [ -s /tmp/http-srcs.txt ]; then
+            javac -nowarn -source 1.8 -target 1.8 \
+              -bootclasspath ~/tc/android-29.jar \
+              -d ~/tc/http @/tmp/http-srcs.txt || true
+            jar cf ~/tc/http-legacy.jar -C ~/tc/http .
+          else
+            jar cf ~/tc/http-legacy.jar -C ~/tc .
+          fi
+
+      - name: Build hidden-API stubs jar
+        run: |
+          if [ -f scripts/build_hidden_api_stubs.sh ]; then
+            bash scripts/build_hidden_api_stubs.sh || true
+          fi
+
+      - name: Generate source list
+        run: |
+          mkdir -p build
+          find sources -name '*.java' | LC_ALL=C sort > build/p01-sources.txt
+          echo "Java files: $(wc -l < build/p01-sources.txt)"
+
+      - name: Run ECJ
+        run: |
+          set +e
+          java -jar ~/tc/ecj.jar \
+            -source 1.8 -target 1.8 \
+            -bootclasspath ~/tc/android-29.jar \
+            -cp "$HOME/tc/http-legacy.jar:stubs/hidden-api-stubs.jar" \
+            -d build/p01-classes \
+            @build/p01-sources.txt > build/p01-ecj.log 2>&1
+          echo "EXIT=$?" >> "$GITHUB_STEP_SUMMARY"
+          tail -3 build/p01-ecj.log | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summarize
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import re, collections, pathlib
+          txt = pathlib.Path('build/p01-ecj.log').read_text(errors='replace')
+          blocks = re.split(r'(?m)^\s*\d+\. ERROR in ', txt)[1:]
+          files = set(); msgs = collections.Counter()
+          for b in blocks:
+              lines = b.splitlines()
+              m = re.match(r'(\S+) \(at line (\d+)\)', lines[0])
+              if not m: continue
+              files.add(m.group(1))
+              for i, l in enumerate(lines[1:], 1):
+                  if l.strip() and set(l.strip()) <= {'^'}:
+                      msgs[lines[i+1].strip()] += 1; break
+          syn = sum(n for m,n in msgs.items() if m.startswith('Syntax'))
+          must = sum(n for m,n in msgs.items() if 'must implement' in m or 'must override' in m)
+          print(f"| metric | value |")
+          print(f"|---|---|")
+          print(f"| errors | {sum(msgs.values())} |")
+          print(f"| files | {len(files)} |")
+          print(f"| syntax | {syn} |")
+          print(f"| must-implement | {must} |")
+          print(f"| unhandled | {sum(n for m,n in msgs.items() if m.startswith('Unhandled'))} |")
+          PY
+
+      - name: Gate — syntax must be zero
+        run: |
+          python3 - <<'PY'
+          import re, sys, pathlib
+          txt = pathlib.Path('build/p01-ecj.log').read_text(errors='replace')
+          blocks = re.split(r'(?m)^\s*\d+\. ERROR in ', txt)[1:]
+          syn = 0
+          for b in blocks:
+              lines = b.splitlines()
+              for i, l in enumerate(lines[1:], 1):
+                  if l.strip() and set(l.strip()) <= {'^'}:
+                      if lines[i+1].strip().startswith('Syntax'):
+                          syn += 1
+                      break
+          print(f"syntax errors: {syn}")
+          sys.exit(1 if syn else 0)
+          PY
+
+      - name: Upload ECJ log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p01-ecj-log
+          path: build/p01-ecj.log
+          retention-days: 14

@@ -2,8 +2,8 @@
 
 PlayPhoenix is a recovery project turning a decompiled snapshot of **Google Play Music 8.22.8261-1.P** (`com.google.android.music`, versionCode `82611`) into a reproducible, offline-capable local Android music player built with Gradle and verified on GitHub Actions.
 
-> **Current status — PHASE 00 complete (baseline established).**
-> The repository is **not yet buildable**: there is no Gradle project or wrapper yet, and the decompiled Java contains known syntax errors, type-inference defects, and 330 `Method not decompiled` stubs (several on startup/library paths). Gradle setup is [Phase 01](PLAN.md#phase-01--port-to-a-conventional-gradle-android-project); compilation/runtime repairs and emulator acceptance are [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
+> **Current status — PHASE 01 in progress (Gradle project + ECJ fix-to-zero).**
+> Gradle project/wrapper, hidden-API stubs, resource mapping, and the class-rename/metalog repairs are in place. The decompiled tree compiles with **ECJ 4.6.1 from 12,957 errors down to 2,390 (0 syntax errors)**; the fix-to-zero campaign continues (see [`docs/PHASE_01_BUILD.md`](docs/PHASE_01_BUILD.md) for the harness, progress table, and remaining clusters). CI runs the harness on every push (`.github/workflows/phase01-ecj.yml`), gating on zero syntax errors. Emulator acceptance remains [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
 
 ## Origin and provenance
 
