@@ -25,6 +25,7 @@ import java.util.List;
 public class ExtendedFloatingActionButton extends MaterialButton implements CoordinatorLayout.AttachedBehavior {
     public ExtendedFloatingActionButton(android.content.Context c) {
         super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     private final CoordinatorLayout.Behavior<ExtendedFloatingActionButton> behavior;
     private final MotionStrategy extendStrategy;

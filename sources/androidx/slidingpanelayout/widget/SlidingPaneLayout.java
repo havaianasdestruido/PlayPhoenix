@@ -29,6 +29,7 @@ import java.util.ArrayList;
 public class SlidingPaneLayout extends ViewGroup {
     public SlidingPaneLayout(android.content.Context c) {
         super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     private boolean mCanSlide;
     private int mCoveredFadeColor;

@@ -4,6 +4,7 @@ package com.google.android.gms.maps.model;
 public final class CustomCap extends Cap {
     public CustomCap() {
         super(3);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     public final BitmapDescriptor bitmapDescriptor;
     public final float refWidth;

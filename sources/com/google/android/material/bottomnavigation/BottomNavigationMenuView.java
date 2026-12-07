@@ -21,6 +21,7 @@ import java.util.HashSet;
 public class BottomNavigationMenuView extends ViewGroup implements MenuView {
     public BottomNavigationMenuView(android.content.Context c) {
         super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     private static final int[] CHECKED_STATE_SET = {16842912};
     private static final int[] DISABLED_STATE_SET = {-16842910};

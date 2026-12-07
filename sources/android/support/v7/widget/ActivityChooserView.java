@@ -26,6 +26,7 @@ import android.widget.TextView;
 public class ActivityChooserView extends ViewGroup {
     public ActivityChooserView(android.content.Context c) {
         super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     private final View mActivityChooserContent;
     final ActivityChooserViewAdapter mAdapter;

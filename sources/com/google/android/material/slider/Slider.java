@@ -17,6 +17,7 @@ import com.google.android.material.shape.ShapeAppearanceModel;
 public class Slider extends View {
     public Slider(android.content.Context c) {
         super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     private ColorStateList activeTrackColor;
     private final Paint activeTrackPaint;

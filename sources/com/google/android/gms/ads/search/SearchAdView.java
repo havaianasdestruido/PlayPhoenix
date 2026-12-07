@@ -14,6 +14,7 @@ import com.google.android.gms.internal.zzqa;
 public final class SearchAdView extends ViewGroup {
     public SearchAdView(android.content.Context c) {
         super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     private final zzfi zzrQ;
 

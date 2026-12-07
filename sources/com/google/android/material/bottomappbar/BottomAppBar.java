@@ -32,6 +32,7 @@ import java.util.List;
 public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedBehavior {
     public BottomAppBar(android.content.Context c) {
         super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_BottomAppBar;
     private int animatingModeChangeCounter;

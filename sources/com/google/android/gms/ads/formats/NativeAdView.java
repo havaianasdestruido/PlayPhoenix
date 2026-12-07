@@ -13,6 +13,7 @@ import com.google.android.gms.internal.zzqa;
 public abstract class NativeAdView extends FrameLayout {
     public NativeAdView(android.content.Context c) {
         super(c);
+        throw new UnsupportedOperationException("Stripped ctor");
     }
     private final FrameLayout zzsj;
     private final zzhc zzsk;
