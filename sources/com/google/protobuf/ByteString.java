@@ -57,10 +57,10 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
             /* JADX WARN: Type inference failed for: r1v0, types: [com.google.protobuf.ByteString$ByteIterator] */
             @Override // java.util.Comparator
             public int compare(ByteString former, ByteString latter) {
-                ByteIterator iterator2 = former.iterator2();
-                ByteIterator iterator22 = latter.iterator2();
-                while (iterator2.hasNext() && iterator22.hasNext()) {
-                    int compare = Integer.compare(ByteString.toInt(iterator2.nextByte()), ByteString.toInt(iterator22.nextByte()));
+                ByteIterator iterator = former.iterator();
+                ByteIterator iterator2 = latter.iterator();
+                while (iterator.hasNext() && iterator2.hasNext()) {
+                    int compare = Integer.compare(ByteString.toInt(iterator.nextByte()), ByteString.toInt(iterator2.nextByte()));
                     if (compare != 0) {
                         return compare;
                     }
@@ -101,7 +101,7 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
     /* renamed from: iterator */
     /* PHASE 01 fix: DEX proto is iterator():ByteIterator (covariant override);
      * the decompiled Iterator<Byte> return hid nextByte() from callers. */
-    public ByteIterator iterator2() {
+    public ByteIterator iterator() {
         return new AbstractByteIterator() { // from class: com.google.protobuf.ByteString.1
             private final int limit;
             private int position = 0;

@@ -43,7 +43,11 @@ public abstract class AbstractMetajamPlayUrlAction extends UrlPlayAction {
         OpenMetajamItemInfo openMetajamItemInfo = new OpenMetajamItemInfo();
         openMetajamItemInfo.setItemId(uri.getLastPathSegment());
         openMetajamItemInfo.setLockerOnly(this.mLockerOnly);
-        MetajamLookupHelper.Result process = new MetajamLookupHelper(input.getContext(), input.getOpenMetajamItemCallback(), input.getMusicPreferences(), null, this.mOnLaunchTutorialCallback).process(openMetajamItemInfo);
+        MetajamLookupHelper.Result process = null;
+        try {
+            process = new MetajamLookupHelper(input.getContext(), input.getOpenMetajamItemCallback(), input.getMusicPreferences(), null, this.mOnLaunchTutorialCallback).process(openMetajamItemInfo);
+        } catch (Throwable th) {
+        }
         if (LOGV) {
             String valueOf2 = String.valueOf(process);
             StringBuilder sb2 = new StringBuilder(String.valueOf(valueOf2).length() + 9);

@@ -362,7 +362,7 @@ public final class Maps {
         }
 
         /* loaded from: classes2.dex */
-        class KeySet extends KeySet<K, V> {
+        class KeySet extends Maps.KeySet<K, V> {
             KeySet() {
                 super(FilteredEntryMap.this);
             }

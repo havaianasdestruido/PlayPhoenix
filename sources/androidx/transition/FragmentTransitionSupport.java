@@ -20,7 +20,7 @@ public class FragmentTransitionSupport extends FragmentTransitionImpl {
         if (obj == null) {
             return null;
         }
-        return ((Transition) obj).mo4clone();
+        return ((Transition) obj).clone();
     }
 
     @Override // android.support.v4.app.FragmentTransitionImpl

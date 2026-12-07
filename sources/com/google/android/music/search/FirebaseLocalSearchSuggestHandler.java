@@ -70,9 +70,9 @@ public class FirebaseLocalSearchSuggestHandler extends SearchSuggestHandler {
                 Log.d("LocalSearchSuggest", sb.toString());
                 return null;
             }
-            Iterator<SearchResults.Result> iterator2 = querySuggest.documents.iterator2();
-            while (iterator2.hasNext()) {
-                ByteBuffer sectionAsBlob = iterator2.next().getSectionAsBlob("thing_proto");
+            Iterator<SearchResults.Result> iterator = querySuggest.documents.iterator();
+            while (iterator.hasNext()) {
+                ByteBuffer sectionAsBlob = iterator.next().getSectionAsBlob("thing_proto");
                 byte[] bArr = new byte[sectionAsBlob.remaining()];
                 sectionAsBlob.get(bArr);
                 try {

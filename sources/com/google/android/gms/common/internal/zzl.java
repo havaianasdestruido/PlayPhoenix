@@ -16,6 +16,11 @@ import java.util.Set;
 
 /* loaded from: classes.dex */
 public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zze, zzm.zza {
+    /* Phase01: Api.zze abstract method (dex: zza(Api.zzf.InterfaceC0020zzf)) */
+    @Override
+    public void zza(Api.zzf.InterfaceC0020zzf r0) {
+    }
+
     private final zzg zzaMp;
     private final Account zzagc;
     private final Set<Scope> zzamH;
@@ -44,12 +49,12 @@ public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zz
         return new zzf.zzb() { // from class: com.google.android.gms.common.internal.zzl.1
             @Override // com.google.android.gms.common.internal.zzf.zzb
             public void onConnected(Bundle bundle) {
-                GoogleApiClient.ConnectionCallbacks.this.onConnected(bundle);
+                connectionCallbacks.onConnected(bundle);
             }
 
             @Override // com.google.android.gms.common.internal.zzf.zzb
             public void onConnectionSuspended(int i) {
-                GoogleApiClient.ConnectionCallbacks.this.onConnectionSuspended(i);
+                connectionCallbacks.onConnectionSuspended(i);
             }
         };
     }
@@ -61,7 +66,7 @@ public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zz
         return new zzf.zzc() { // from class: com.google.android.gms.common.internal.zzl.2
             @Override // com.google.android.gms.common.internal.zzf.zzc
             public void onConnectionFailed(ConnectionResult connectionResult) {
-                GoogleApiClient.OnConnectionFailedListener.this.onConnectionFailed(connectionResult);
+                onConnectionFailedListener.onConnectionFailed(connectionResult);
             }
         };
     }

@@ -7,7 +7,7 @@ public abstract class AbstractMutableMessageLite implements MutableMessageLite {
 
     @Override // com.google.protobuf.MutableMessageLite
     /* renamed from: clone */
-    public MutableMessageLite m9clone() {
+    public MutableMessageLite clone() {
         throw new UnsupportedOperationException("clone() should be implemented by subclasses.");
     }
 

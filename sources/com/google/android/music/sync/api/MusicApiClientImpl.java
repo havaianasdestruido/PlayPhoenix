@@ -529,7 +529,7 @@ public class MusicApiClientImpl implements MusicApiClient {
                         return getResult;
                     }
                     throw new IOException("Received an empty entity body in a getEntity request.");
-                } catch (InvalidDataException e) {
+                } catch (InvalidDataException e4) {
                     e = e;
                     String valueOf2 = String.valueOf(e.getMessage());
                     throw new IOException(valueOf2.length() != 0 ? "Invalid data on fetch from server: ".concat(valueOf2) : new String("Invalid data on fetch from server: "));

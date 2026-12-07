@@ -166,7 +166,7 @@ class FieldData implements Cloneable {
             }
             if (this.value != null) {
                 if (this.value instanceof MessageNano) {
-                    fieldData.value = ((MessageNano) this.value).mo11clone();
+                    fieldData.value = ((MessageNano) this.value).clone();
                 } else if (this.value instanceof byte[]) {
                     fieldData.value = ((byte[]) this.value).clone();
                 } else {
@@ -194,7 +194,7 @@ class FieldData implements Cloneable {
                         MessageNano[] messageNanoArr2 = new MessageNano[messageNanoArr.length];
                         fieldData.value = messageNanoArr2;
                         while (i < messageNanoArr.length) {
-                            messageNanoArr2[i] = messageNanoArr[i].mo11clone();
+                            messageNanoArr2[i] = messageNanoArr[i].clone();
                             i++;
                         }
                     }

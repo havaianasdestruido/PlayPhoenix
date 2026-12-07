@@ -1976,7 +1976,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
 
         @Override // android.support.v7.view.WindowCallbackWrapper, android.view.Window.Callback
-        public android.view.ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
+        public android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback callback) {
             if (Build.VERSION.SDK_INT >= 23) {
                 return null;
             }
@@ -1986,7 +1986,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return super.onWindowStartingActionMode(callback);
         }
 
-        final android.view.ActionMode startAsSupportActionMode(ActionMode.Callback callback) {
+        final android.view.ActionMode startAsSupportActionMode(android.view.ActionMode.Callback callback) {
             SupportActionModeWrapper.CallbackWrapper callbackWrapper = new SupportActionModeWrapper.CallbackWrapper(AppCompatDelegateImpl.this.mContext, callback);
             android.support.v7.view.ActionMode startSupportActionMode = AppCompatDelegateImpl.this.startSupportActionMode(callbackWrapper);
             if (startSupportActionMode != null) {
@@ -1996,7 +1996,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
 
         @Override // android.support.v7.view.WindowCallbackWrapper, android.view.Window.Callback
-        public android.view.ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int i) {
+        public android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback callback, int i) {
             if (AppCompatDelegateImpl.this.isHandleNativeActionModesEnabled() && i == 0) {
                 return startAsSupportActionMode(callback);
             }

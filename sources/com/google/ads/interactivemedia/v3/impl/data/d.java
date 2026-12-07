@@ -153,7 +153,7 @@ final class d extends com.google.ads.interactivemedia.v3.impl.data.a {
 
     /* compiled from: IMASDK */
     /* loaded from: classes.dex */
-    static final class a implements a.b {
+    static final class a implements com.google.ads.interactivemedia.v3.impl.data.a.b {
         /* Phase01: decompiler dropped this nested proto message; structural stub */
         public static final class b extends ExtendableMessageNano<b> {
         public java.lang.String adId;
@@ -219,55 +219,55 @@ final class d extends com.google.ads.interactivemedia.v3.impl.data.a {
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b queryId(String str) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b queryId(String str) {
             this.queryId = str;
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b eventId(String str) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b eventId(String str) {
             this.eventId = str;
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b vastEvent(String str) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b vastEvent(String str) {
             this.vastEvent = str;
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b appState(String str) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b appState(String str) {
             this.appState = str;
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b nativeTime(long j) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeTime(long j) {
             this.nativeTime = Long.valueOf(j);
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b nativeVolume(double d) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeVolume(double d) {
             this.nativeVolume = Double.valueOf(d);
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b nativeViewHidden(boolean z) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeViewHidden(boolean z) {
             this.nativeViewHidden = Boolean.valueOf(z);
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b nativeViewBounds(a.AbstractC0008a abstractC0008a) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeViewBounds(a.AbstractC0008a abstractC0008a) {
             this.nativeViewBounds = abstractC0008a;
             return this;
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.a.b
-        public a.b nativeViewVisibleBounds(a.AbstractC0008a abstractC0008a) {
+        public com.google.ads.interactivemedia.v3.impl.data.a.b nativeViewVisibleBounds(a.AbstractC0008a abstractC0008a) {
             this.nativeViewVisibleBounds = abstractC0008a;
             return this;
         }

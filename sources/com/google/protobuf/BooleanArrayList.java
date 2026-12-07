@@ -72,7 +72,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
 
     @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Boolean> mutableCopyWithCapacity2(int capacity) {
+    public Internal.ProtobufList<Boolean> mutableCopyWithCapacity(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
         }

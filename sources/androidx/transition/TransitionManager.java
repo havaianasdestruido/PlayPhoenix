@@ -126,10 +126,10 @@ public class TransitionManager {
             if (transition == null) {
                 transition = sDefaultTransition;
             }
-            Transition mo4clone = transition.mo4clone();
-            sceneChangeSetup(viewGroup, mo4clone);
+            Transition clone = transition.clone();
+            sceneChangeSetup(viewGroup, clone);
             Scene.setCurrentScene(viewGroup, null);
-            sceneChangeRunTransition(viewGroup, mo4clone);
+            sceneChangeRunTransition(viewGroup, clone);
         }
     }
 }

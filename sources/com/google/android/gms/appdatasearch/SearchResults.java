@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 
 /* loaded from: classes.dex */
-public class SearchResults extends com.google.android.gms.common.internal.safeparcel.zza implements Iterable<Result> {
+public class SearchResults extends com.google.android.gms.common.internal.safeparcel.zza implements Iterable<SearchResults.Result> {
     public static final Parcelable.Creator<SearchResults> CREATOR = new zzab();
     final String mErrorMessage;
     final Bundle[] zzahA;
@@ -170,7 +170,7 @@ public class SearchResults extends com.google.android.gms.common.internal.safepa
 
     @Override // java.lang.Iterable
     /* renamed from: iterator */
-    public Iterator<Result> iterator2() {
+    public Iterator<Result> iterator() {
         return new ResultIterator();
     }
 

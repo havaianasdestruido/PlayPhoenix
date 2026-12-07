@@ -72,7 +72,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
 
     @Override // com.google.protobuf.Internal.ProtobufList
     /* renamed from: mutableCopyWithCapacity */
-    public Internal.ProtobufList<Double> mutableCopyWithCapacity2(int capacity) {
+    public Internal.ProtobufList<Double> mutableCopyWithCapacity(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
         }

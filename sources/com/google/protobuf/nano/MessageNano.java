@@ -69,7 +69,7 @@ public abstract class MessageNano {
 
     @Override // 
     /* renamed from: clone */
-    public MessageNano mo11clone() throws CloneNotSupportedException {
+    public MessageNano clone() throws CloneNotSupportedException {
         return (MessageNano) super.clone();
     }
 }

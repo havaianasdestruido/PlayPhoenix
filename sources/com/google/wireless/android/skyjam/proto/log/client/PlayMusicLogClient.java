@@ -12354,9 +12354,6 @@ public final class PlayMusicLogClient {
             private int totalWaitBeforeRetryingLatencyMillis_;
             private String trackId_ = "";
             private String trackRemoteId_ = "";
-            private String initialHttpUrl_ = "";
-            private String finalHttpUrl_ = "";
-            private String httpRangeHeaderValue_ = "";
 
             /* loaded from: classes2.dex */
             public interface DownloadPacketLatencyInfoOrBuilder extends MessageLiteOrBuilder {
