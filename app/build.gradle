@@ -145,6 +145,10 @@ android {
         coreLibraryDesugaringEnabled = true
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     buildTypes {
         debug {
             minifyEnabled = false
@@ -178,7 +182,9 @@ android {
                 exclude "org/hamcrest/**"
 
                 // Exclude standalone vendor trees replaced by pinned Maven artifacts below
-                // (384 files total; see docs/PHASE_01_GRADLE_PORT.md for exact provenance).
+                // (256 files total; see docs/PHASE_01_GRADLE_PORT.md for exact provenance).
+                // Note: ExoPlayer 1.5.16 (com/google/android/exoplayer/**) was JCenter-only
+                // and is absent from Maven Central and Google Maven, so it stays in-tree.
                 exclude "android/support/multidex/**"
                 exclude "javax/inject/**"
                 exclude "com/jakewharton/disklrucache/**"
@@ -187,7 +193,6 @@ android {
                 exclude "org/codehaus/jackson/**"
                 exclude "com/fasterxml/jackson/**"
                 exclude "com/android/volley/**"
-                exclude "com/google/android/exoplayer/**"
             }
 
             // Overlay materialized resources (ids.xml, layout aliases, declare-styleables)
@@ -294,7 +299,6 @@ dependencies {
     implementation libs.jackson1.core
     implementation libs.jackson2.core
     implementation libs.volley
-    implementation libs.exoplayer1
 
     // JVM unit tests.
     testImplementation libs.junit

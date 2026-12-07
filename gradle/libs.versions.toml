@@ -18,8 +18,7 @@ okhttp = "2.7.2"
 okio = "1.6.0"
 jackson1 = "1.9.4"
 jackson2 = "2.9.10"
-volley = "1.1.1"
-exoplayer1 = "r1.5.16"
+volley = "1.2.1"
 
 # Unit testing
 junit = "4.13.2"
@@ -36,7 +35,6 @@ okio = { group = "com.squareup.okio", name = "okio", version.ref = "okio" }
 jackson1-core = { group = "org.codehaus.jackson", name = "jackson-core-asl", version.ref = "jackson1" }
 jackson2-core = { group = "com.fasterxml.jackson.core", name = "jackson-core", version.ref = "jackson2" }
 volley = { group = "com.android.volley", name = "volley", version.ref = "volley" }
-exoplayer1 = { group = "com.google.android.exoplayer", name = "exoplayer", version.ref = "exoplayer1" }
 
 # JVM unit test libraries
 junit = { group = "junit", name = "junit", version.ref = "junit" }
