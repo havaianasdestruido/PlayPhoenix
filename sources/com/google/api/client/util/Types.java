@@ -128,7 +128,7 @@ public class Types {
     /* JADX WARN: Type inference failed for: r0v0, types: [java.lang.reflect.GenericDeclaration] */
     public static Type resolveTypeVariable(List<Type> list, TypeVariable<?> typeVariable) {
         Type resolveTypeVariable;
-        ?? genericDeclaration = typeVariable.getGenericDeclaration();
+        java.lang.reflect.GenericDeclaration genericDeclaration = typeVariable.getGenericDeclaration();
         if (genericDeclaration instanceof Class) {
             Class cls = (Class) genericDeclaration;
             int size = list.size();

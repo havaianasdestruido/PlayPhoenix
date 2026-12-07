@@ -136,7 +136,6 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         int i7;
         int i8;
         int i9;
-        ?? r13;
         int mode = View.MeasureSpec.getMode(i2);
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
@@ -169,20 +168,18 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
                 int i22 = i18 + 1;
                 if (!z3) {
                     i9 = i22;
-                    r13 = 0;
                 } else {
                     int i23 = this.mGeneratedItemPadding;
                     i9 = i22;
-                    r13 = 0;
                     childAt.setPadding(i23, 0, i23, 0);
                 }
                 LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-                layoutParams.expanded = r13;
-                layoutParams.extraPixels = r13;
-                layoutParams.cellsUsed = r13;
-                layoutParams.expandable = r13;
-                layoutParams.leftMargin = r13;
-                layoutParams.rightMargin = r13;
+                layoutParams.expanded = false;
+                layoutParams.extraPixels = 0;
+                layoutParams.cellsUsed = 0;
+                layoutParams.expandable = false;
+                layoutParams.leftMargin = 0;
+                layoutParams.rightMargin = 0;
                 layoutParams.preventEdgeOffset = z3 && ((ActionMenuItemView) childAt).hasText();
                 int measureChildForCells = measureChildForCells(childAt, i14, layoutParams.isOverflowButton ? 1 : i15, childMeasureSpec, paddingTop);
                 int max = Math.max(i19, measureChildForCells);

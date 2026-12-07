@@ -57,8 +57,8 @@ public abstract class ByteString implements Serializable, Iterable<Byte> {
             /* JADX WARN: Type inference failed for: r1v0, types: [com.google.protobuf.ByteString$ByteIterator] */
             @Override // java.util.Comparator
             public int compare(ByteString former, ByteString latter) {
-                ?? iterator2 = former.iterator2();
-                ?? iterator22 = latter.iterator2();
+                ByteIterator iterator2 = former.iterator2();
+                ByteIterator iterator22 = latter.iterator2();
                 while (iterator2.hasNext() && iterator22.hasNext()) {
                     int compare = Integer.compare(ByteString.toInt(iterator2.nextByte()), ByteString.toInt(iterator22.nextByte()));
                     if (compare != 0) {
