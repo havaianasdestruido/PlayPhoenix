@@ -94,6 +94,14 @@ abstract class SyncLegacyResourcesTask extends DefaultTask {
                 msStrings.setText(msText.replace(brokenStr, '<string name="play_percent_downloaded">%1$d%% dimuat turun</string>'), 'UTF-8')
             }
         }
+        // JADX printed raw enum integer 0x7fffffff instead of enum name 'undefined' on 7 layout_flmMargin* items.
+        File stylesFile = new File(outRoot, 'values/styles.xml')
+        if (stylesFile.isFile()) {
+            String stylesText = stylesFile.getText('UTF-8')
+            if (stylesText.contains('>0x7fffffff</item>')) {
+                stylesFile.setText(stylesText.replace('>0x7fffffff</item>', '>undefined</item>'), 'UTF-8')
+            }
+        }
     }
 }
 
