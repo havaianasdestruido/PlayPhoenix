@@ -46,7 +46,7 @@ android {
         }
     }
 
-    packaging {
+    packagingOptions {
         resources {
             excludes += [
                 'META-INF/CERT.RSA',
