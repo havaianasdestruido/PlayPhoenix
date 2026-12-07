@@ -91,8 +91,7 @@ public class ContentDiskCache {
                     if (fileOutputStream != null) {
                         try {
                             fileOutputStream.close();
-                        } catch (IOException e2) {
-                            e = e2;
+                        } catch (IOException e) {
                             str = "ContentDiskCache";
                             str2 = "error closing output file";
                             Log.wtf(str, str2, e);
@@ -112,17 +111,14 @@ public class ContentDiskCache {
                 }
                 try {
                     fileOutputStream2.close();
-                } catch (IOException e4) {
-                    e = e4;
+                } catch (IOException e) {
                     str = "ContentDiskCache";
                     str2 = "error closing output file";
                     Log.wtf(str, str2, e);
                 }
-            } catch (IOException e5) {
-                e = e5;
+            } catch (IOException e) {
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 
@@ -140,7 +136,7 @@ public class ContentDiskCache {
                     fileInputStream = null;
                 } catch (Throwable th) {
                     th = th;
-                    Closeables.closeQuietly(null);
+                    Closeables.closeQuietly((java.io.InputStream) null);
                     throw th;
                 }
                 try {
@@ -150,16 +146,14 @@ public class ContentDiskCache {
                     }
                     Closeables.closeQuietly(fileInputStream);
                     return entry;
-                } catch (IOException e2) {
-                    e = e2;
+                } catch (IOException e) {
                     Log.e("ContentDiskCache", "error reading from file", e);
                     Closeables.closeQuietly(fileInputStream);
                     return null;
                 }
             }
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

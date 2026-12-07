@@ -149,14 +149,14 @@ public class zzcl {
         this.zzcvW = new HashSet(zzcVar.zzZM());
         this.zzctb = dataLayer;
         this.zzcvQ = zzaeVar;
-        this.zzcvU = new zzm().zza(1048576, new zzm.zza<zzbph.zza, zzbt<zzak.zza>>(this) { // from class: com.google.android.gms.tagmanager.zzcl.1
+        this.zzcvU = new zzm().zza(1048576, new zzm.zza<zzbph.zza, zzbt<zzak.zza>>() { // from class: com.google.android.gms.tagmanager.zzcl.1
             @Override // com.google.android.gms.tagmanager.zzm.zza
             /* renamed from: zza */
             public int sizeOf(zzbph.zza zzaVar3, zzbt<zzak.zza> zzbtVar) {
                 return zzbtVar.getObject().zzann();
             }
         });
-        this.zzcvV = new zzm().zza(1048576, new zzm.zza<String, zzb>(this) { // from class: com.google.android.gms.tagmanager.zzcl.2
+        this.zzcvV = new zzm().zza(1048576, new zzm.zza<String, zzb>() { // from class: com.google.android.gms.tagmanager.zzcl.2
             @Override // com.google.android.gms.tagmanager.zzm.zza
             /* renamed from: zza */
             public int sizeOf(String str, zzb zzbVar) {
@@ -532,7 +532,7 @@ public class zzcl {
     }
 
     zzbt<Set<zzbph.zza>> zza(String str, Set<zzbph.zze> set, final Map<zzbph.zze, List<zzbph.zza>> map, final Map<zzbph.zze, List<String>> map2, final Map<zzbph.zze, List<zzbph.zza>> map3, final Map<zzbph.zze, List<String>> map4, Set<String> set2, zzck zzckVar) {
-        return zza(set, set2, new zza(this) { // from class: com.google.android.gms.tagmanager.zzcl.3
+        return zza(set, set2, new zza() { // from class: com.google.android.gms.tagmanager.zzcl.3
             @Override // com.google.android.gms.tagmanager.zzcl.zza
             public void zza(zzbph.zze zzeVar, Set<zzbph.zza> set3, Set<zzbph.zza> set4, zzcg zzcgVar) {
                 List list = (List) map.get(zzeVar);
@@ -552,7 +552,7 @@ public class zzcl {
     }
 
     zzbt<Set<zzbph.zza>> zza(Set<zzbph.zze> set, zzck zzckVar) {
-        return zza(set, new HashSet(), new zza(this) { // from class: com.google.android.gms.tagmanager.zzcl.4
+        return zza(set, new HashSet(), new zza() { // from class: com.google.android.gms.tagmanager.zzcl.4
             @Override // com.google.android.gms.tagmanager.zzcl.zza
             public void zza(zzbph.zze zzeVar, Set<zzbph.zza> set2, Set<zzbph.zza> set3, zzcg zzcgVar) {
                 set2.addAll(zzeVar.zzZS());

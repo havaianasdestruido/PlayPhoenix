@@ -130,8 +130,7 @@ public class MetajamLookupHelper {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(null);
             throw th;
         }
@@ -357,8 +356,7 @@ public class MetajamLookupHelper {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(null);
             throw th;
         }
@@ -427,8 +425,7 @@ public class MetajamLookupHelper {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(null);
             throw th;
         }
@@ -460,8 +457,7 @@ public class MetajamLookupHelper {
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(null);
             throw th;
         }

@@ -80,8 +80,7 @@ public class DBUtil {
                 fileChannel.close();
             }
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             if (fileChannel != null) {
                 fileChannel.close();
             }

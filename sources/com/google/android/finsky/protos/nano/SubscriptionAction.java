@@ -9,7 +9,6 @@ import com.google.wireless.android.finsky.dfe.proto2api.CancellationDialog;
 import com.google.wireless.android.finsky.dfe.proto2api.ManageDialog;
 import com.google.wireless.android.finsky.dfe.proto2api.PriceChangeDialog;
 import com.google.wireless.android.finsky.dfe.proto2api.ReactivationDialog;
-import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionAction;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
@@ -41,7 +40,7 @@ public final class SubscriptionAction extends ExtendableMessageNano<Subscription
 
     public SubscriptionAction clear() {
         this.bitField0_ = 0;
-        this.type_ = SubscriptionAction.Type.UNKNOWN == null ? null : Integer.valueOf(SubscriptionAction.Type.UNKNOWN.getNumber());
+        this.type_ = com.google.wireless.android.finsky.dfe.proto2api.SubscriptionAction.Type.UNKNOWN == null ? null : Integer.valueOf(com.google.wireless.android.finsky.dfe.proto2api.SubscriptionAction.Type.UNKNOWN.getNumber());
         this.actionLabel_ = "";
         this.helpUrl = null;
         this.cancellationDialog = null;

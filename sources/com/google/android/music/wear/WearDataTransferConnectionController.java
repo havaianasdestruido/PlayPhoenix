@@ -132,8 +132,7 @@ public final class WearDataTransferConnectionController {
                     Closeables.closeQuietly(this.mInputStream);
                     try {
                         this.mOutputStream.close();
-                    } catch (IOException e3) {
-                        e = e3;
+                    } catch (IOException e) {
                         valueOf = String.valueOf(this.mDescription);
                         if (valueOf.length() == 0) {
                             str = new String("IOException while closing output stream for ");

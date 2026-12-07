@@ -364,8 +364,7 @@ public class MediaPlayerController implements PlayerController {
                     try {
                         this.mPlayer.setDataSource(fileInputStream.getFD());
                         IOUtils.safeClose(fileInputStream);
-                    } catch (IOException e9) {
-                        e = e9;
+                    } catch (IOException e) {
                         mediaPlayerDataSource = fileInputStream;
                         String valueOf11 = String.valueOf(e);
                         StringBuilder sb11 = new StringBuilder(String.valueOf(valueOf11).length() + 12);
@@ -378,8 +377,7 @@ public class MediaPlayerController implements PlayerController {
                         handleException(e);
                         IOUtils.safeClose(mediaPlayerDataSource);
                         return;
-                    } catch (IllegalArgumentException e10) {
-                        e = e10;
+                    } catch (IllegalArgumentException e) {
                         mediaPlayerDataSource = fileInputStream;
                         String valueOf12 = String.valueOf(e);
                         StringBuilder sb12 = new StringBuilder(String.valueOf(valueOf12).length() + 25);
@@ -389,8 +387,7 @@ public class MediaPlayerController implements PlayerController {
                         handleException(e);
                         IOUtils.safeClose(mediaPlayerDataSource);
                         return;
-                    } catch (IllegalStateException e11) {
-                        e = e11;
+                    } catch (IllegalStateException e) {
                         mediaPlayerDataSource = fileInputStream;
                         String valueOf13 = String.valueOf(e);
                         StringBuilder sb13 = new StringBuilder(String.valueOf(valueOf13).length() + 22);
@@ -406,15 +403,11 @@ public class MediaPlayerController implements PlayerController {
                         IOUtils.safeClose(mediaPlayerDataSource);
                         throw th;
                     }
-                } catch (IOException e12) {
-                    e = e12;
-                } catch (IllegalArgumentException e13) {
-                    e = e13;
-                } catch (IllegalStateException e14) {
-                    e = e14;
+                } catch (IOException e) {
+                } catch (IllegalArgumentException e) {
+                } catch (IllegalStateException e) {
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
             }
         }
         if (LOGV) {
@@ -745,8 +738,7 @@ public class MediaPlayerController implements PlayerController {
                         try {
                             this.mNextPlayer.setDataSource(fileInputStream.getFD());
                             IOUtils.safeClose(fileInputStream);
-                        } catch (IOException e4) {
-                            e = e4;
+                        } catch (IOException e) {
                             mediaPlayerDataSource = fileInputStream;
                             String valueOf6 = String.valueOf(e);
                             StringBuilder sb6 = new StringBuilder(String.valueOf(valueOf6).length() + 12);
@@ -761,11 +753,9 @@ public class MediaPlayerController implements PlayerController {
                             IOUtils.safeClose(mediaPlayerDataSource);
                             throw th;
                         }
-                    } catch (IOException e5) {
-                        e = e5;
+                    } catch (IOException e) {
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                 }
             }
             final MediaPlayerWrapper mediaPlayerWrapper3 = this.mNextPlayer;

@@ -33,12 +33,10 @@ public class RecommendationHistoryManager {
         } catch (HttpResponseException e) {
             Log.e("RecomHistoryMngr", "API error deleting recommendations", e);
             notifyUiThread(context, listener, 3);
-        } catch (IOException e2) {
-            e = e2;
+        } catch (IOException e) {
             Log.e("RecomHistoryMngr", "Network error deleting recommendations", e);
             notifyUiThread(context, listener, 2);
-        } catch (InterruptedException e3) {
-            e = e3;
+        } catch (InterruptedException e) {
             Log.e("RecomHistoryMngr", "Network error deleting recommendations", e);
             notifyUiThread(context, listener, 2);
         }

@@ -144,8 +144,7 @@ public class AccessibilityNodeInfoCompat {
                             Log.e("A11yActionCompat", "Failed to execute command with argument class ViewCommandArgument: " + name, e);
                             return this.mCommand.perform(view, commandArguments);
                         }
-                    } catch (Exception e2) {
-                        e = e2;
+                    } catch (Exception e) {
                     }
                 }
                 return this.mCommand.perform(view, commandArguments);

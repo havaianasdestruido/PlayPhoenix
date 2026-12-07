@@ -13,7 +13,6 @@ import com.google.wireless.android.finsky.dfe.music.proto2api.AlbumDetails;
 import com.google.wireless.android.finsky.dfe.music.proto2api.ArtistDetails;
 import com.google.wireless.android.finsky.dfe.music.proto2api.SongDetails;
 import com.google.wireless.android.finsky.dfe.newsstand.proto2api.MagazineDetails;
-import com.google.wireless.android.finsky.dfe.proto2api.DocDetails;
 import com.google.wireless.android.finsky.dfe.video.proto2api.TvShowDetails;
 import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
@@ -30,7 +29,7 @@ public abstract class DocDetails {
         public BookSeriesDetails bookSeriesDetails;
         public DeveloperDetails developerDetails;
         public MagazineDetails magazineDetails;
-        public DocDetails.PersonDetails personDetails;
+        public com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails personDetails;
         public SongDetails songDetails;
         public SubscriptionDetails subscriptionDetails;
         public TalentDetails talentDetails;
@@ -158,7 +157,7 @@ public abstract class DocDetails {
                 } else if (!tvEpisodeDetails.equals(documentDetails.tvEpisodeDetails)) {
                     return false;
                 }
-                DocDetails.PersonDetails personDetails = this.personDetails;
+                com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails personDetails = this.personDetails;
                 if (personDetails == null) {
                     if (documentDetails.personDetails != null) {
                         return false;
@@ -223,7 +222,7 @@ public abstract class DocDetails {
             int hashCode11 = (hashCode10 * 31) + (tvSeasonDetails == null ? 0 : tvSeasonDetails.hashCode());
             TvEpisodeDetails tvEpisodeDetails = this.tvEpisodeDetails;
             int hashCode12 = (hashCode11 * 31) + (tvEpisodeDetails == null ? 0 : tvEpisodeDetails.hashCode());
-            DocDetails.PersonDetails personDetails = this.personDetails;
+            com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails personDetails = this.personDetails;
             int hashCode13 = (hashCode12 * 31) + (personDetails == null ? 0 : personDetails.hashCode());
             TalentDetails talentDetails = this.talentDetails;
             int hashCode14 = (hashCode13 * 31) + (talentDetails == null ? 0 : talentDetails.hashCode());
@@ -283,7 +282,7 @@ public abstract class DocDetails {
             if (tvEpisodeDetails != null) {
                 output.writeMessage(11, tvEpisodeDetails);
             }
-            DocDetails.PersonDetails personDetails = this.personDetails;
+            com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails personDetails = this.personDetails;
             if (personDetails != null) {
                 output.writeMessageLite(12, personDetails);
             }
@@ -350,7 +349,7 @@ public abstract class DocDetails {
             if (tvEpisodeDetails != null) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(11, tvEpisodeDetails);
             }
-            DocDetails.PersonDetails personDetails = this.personDetails;
+            com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails personDetails = this.personDetails;
             if (personDetails != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(12, personDetails);
             }
@@ -455,8 +454,8 @@ public abstract class DocDetails {
                         input.readMessage(this.tvEpisodeDetails);
                         break;
                     case 98:
-                        DocDetails.PersonDetails personDetails = (DocDetails.PersonDetails) input.readMessageLite(DocDetails.PersonDetails.parser());
-                        DocDetails.PersonDetails personDetails2 = this.personDetails;
+                        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails personDetails = (com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails.parser());
+                        com.google.wireless.android.finsky.dfe.proto2api.DocDetails.PersonDetails personDetails2 = this.personDetails;
                         if (personDetails2 != null) {
                             personDetails = personDetails2.toBuilder().mergeFrom(personDetails).build();
                         }

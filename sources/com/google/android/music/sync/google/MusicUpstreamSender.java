@@ -858,8 +858,7 @@ public class MusicUpstreamSender extends UpstreamSender {
                 }
                 throw th;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 

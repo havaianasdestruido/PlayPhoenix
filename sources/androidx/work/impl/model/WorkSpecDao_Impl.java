@@ -398,8 +398,7 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
             query.close();
             roomSQLiteQuery.release();
             return workSpec;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             query.close();
             roomSQLiteQuery.release();
             throw th;
@@ -669,8 +668,7 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
             query.close();
             roomSQLiteQuery.release();
             return arrayList;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             query.close();
             roomSQLiteQuery.release();
             throw th;
@@ -805,8 +803,7 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
             query.close();
             roomSQLiteQuery.release();
             return arrayList;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             query.close();
             roomSQLiteQuery.release();
             throw th;
@@ -941,8 +938,7 @@ public final class WorkSpecDao_Impl implements WorkSpecDao {
             query.close();
             roomSQLiteQuery.release();
             return arrayList;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             query.close();
             roomSQLiteQuery.release();
             throw th;

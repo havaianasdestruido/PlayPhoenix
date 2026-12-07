@@ -174,10 +174,8 @@ public class zza extends zzd {
                 String str2 = new String(bArr, 0, read);
                 try {
                     openFileInput.close();
-                } catch (FileNotFoundException e2) {
-                    e = e2;
-                } catch (IOException e3) {
-                    e = e3;
+                } catch (FileNotFoundException e) {
+                } catch (IOException e) {
                     str = str2;
                     zzd("Error reading Hash file, deleting it", e);
                     getContext().deleteFile(e);

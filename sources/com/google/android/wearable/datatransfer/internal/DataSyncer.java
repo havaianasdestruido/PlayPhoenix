@@ -190,8 +190,7 @@ public final class DataSyncer implements Callable<Result> {
                                 return forPermanentFailure4;
                             }
                         }
-                    } catch (RuntimeException e5) {
-                        e = e5;
+                    } catch (RuntimeException e) {
                         closeable = null;
                         inputStream = inputStream2;
                         try {
@@ -208,8 +207,7 @@ public final class DataSyncer implements Callable<Result> {
                             Utils.closeQuietly(closeable);
                             throw th;
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
+                    } catch (Throwable th) {
                         closeable = null;
                         inputStream = inputStream2;
                         Utils.closeQuietly(inputStream);
@@ -217,20 +215,16 @@ public final class DataSyncer implements Callable<Result> {
                         Utils.closeQuietly(closeable);
                         throw th;
                     }
-                } catch (RuntimeException e6) {
-                    e = e6;
+                } catch (RuntimeException e) {
                     closeable = null;
-                } catch (Throwable th3) {
-                    th = th3;
+                } catch (Throwable th) {
                     closeable = null;
                 }
             }
-        } catch (RuntimeException e7) {
-            e = e7;
+        } catch (RuntimeException e) {
             closeable = null;
             connection = null;
-        } catch (Throwable th4) {
-            th = th4;
+        } catch (Throwable th) {
             closeable = null;
             connection = null;
         }

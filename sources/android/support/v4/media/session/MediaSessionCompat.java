@@ -519,11 +519,11 @@ public class MediaSessionCompat {
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 MediaSessionImpl mediaSessionImpl;
-                if (message.what != 1 || (mediaSessionImpl = Callback.this.mSessionImpl.get()) == null) {
+                if (message.what != 1 || (mediaSessionImpl = MediaSessionCompat.Callback.this.mSessionImpl.get()) == null) {
                     return;
                 }
                 mediaSessionImpl.setCurrentControllerInfo((MediaSessionManager.RemoteUserInfo) message.obj);
-                Callback.this.handleMediaPlayPauseKeySingleTapIfPending();
+                MediaSessionCompat.Callback.this.handleMediaPlayPauseKeySingleTapIfPending();
                 mediaSessionImpl.setCurrentControllerInfo(null);
             }
         }

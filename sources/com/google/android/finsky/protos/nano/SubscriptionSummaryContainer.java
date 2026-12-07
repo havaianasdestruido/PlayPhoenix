@@ -5,7 +5,6 @@ import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionIconText;
-import com.google.wireless.android.finsky.dfe.proto2api.SubscriptionSummaryContainer;
 import java.io.IOException;
 
 /* loaded from: classes.dex */
@@ -39,7 +38,7 @@ public final class SubscriptionSummaryContainer extends ExtendableMessageNano<Su
         this.secondaryButton = null;
         this.link = null;
         this.unmanageableToast_ = "";
-        this.warningRenderType_ = SubscriptionSummaryContainer.WarningRenderType.UNKNOWN_WARNING_RENDER_TYPE == null ? null : Integer.valueOf(SubscriptionSummaryContainer.WarningRenderType.UNKNOWN_WARNING_RENDER_TYPE.getNumber());
+        this.warningRenderType_ = com.google.wireless.android.finsky.dfe.proto2api.SubscriptionSummaryContainer.WarningRenderType.UNKNOWN_WARNING_RENDER_TYPE == null ? null : Integer.valueOf(com.google.wireless.android.finsky.dfe.proto2api.SubscriptionSummaryContainer.WarningRenderType.UNKNOWN_WARNING_RENDER_TYPE.getNumber());
         this.unknownFieldData = null;
         this.cachedSize = -1;
         return this;

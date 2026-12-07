@@ -637,14 +637,12 @@ public abstract class zzf<T extends IInterface> {
         } catch (DeadObjectException e) {
             Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
             zzfW(1);
-        } catch (RemoteException e2) {
-            e = e2;
+        } catch (RemoteException e) {
             Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
             zza(8, (IBinder) null, (Bundle) null, this.zzaRw.get());
         } catch (SecurityException e3) {
             throw e3;
-        } catch (RuntimeException e4) {
-            e = e4;
+        } catch (RuntimeException e) {
             Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
             zza(8, (IBinder) null, (Bundle) null, this.zzaRw.get());
         }

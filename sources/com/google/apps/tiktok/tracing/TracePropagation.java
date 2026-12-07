@@ -14,7 +14,7 @@ public final class TracePropagation {
         return new Runnable() { // from class: com.google.apps.tiktok.tracing.TracePropagation.1
             @Override // java.lang.Runnable
             public void run() {
-                Trace trace2 = Tracer.set(Trace.this);
+                Trace trace2 = Tracer.set(trace);
                 try {
                     runnable.run();
                 } finally {

@@ -62,8 +62,7 @@ public class SearchManagerHandler {
             int i2 = columnIndexableCursor.getInt(0);
             IOUtils.safeClose(columnIndexableCursor);
             return i2;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = rawQuery;
             IOUtils.safeClose(columnIndexableCursor);
             throw th;

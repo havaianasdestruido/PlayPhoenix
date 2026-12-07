@@ -29,11 +29,9 @@ public final class SystemProperties {
         }
         try {
             method2 = cls.getMethod("getInt", String.class, Integer.TYPE);
-        } catch (Exception e2) {
-            e = e2;
+        } catch (Exception e) {
             method2 = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             method2 = null;
             sGetStringMethod = method;
             sGetIntMethod = method2;
@@ -43,15 +41,13 @@ public final class SystemProperties {
         try {
             try {
                 method3 = cls.getMethod("getLong", String.class, Long.TYPE);
-            } catch (Throwable th3) {
-                th = th3;
+            } catch (Throwable th) {
                 sGetStringMethod = method;
                 sGetIntMethod = method2;
                 sGetLongMethod = null;
                 throw th;
             }
-        } catch (Exception e3) {
-            e = e3;
+        } catch (Exception e) {
             ThrowableExtension.printStackTrace(e);
             sGetStringMethod = method;
             sGetIntMethod = method2;

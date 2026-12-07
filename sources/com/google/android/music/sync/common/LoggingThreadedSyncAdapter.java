@@ -37,8 +37,7 @@ public abstract class LoggingThreadedSyncAdapter extends AbstractThreadedSyncAda
                 onLogSyncDetails(TrafficStats.getUidTxBytes(myUid) - uidTxBytes, TrafficStats.getUidRxBytes(myUid) - uidRxBytes, syncResult);
                 throw th2;
             }
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             Throwable th22 = th;
             onLogSyncDetails(TrafficStats.getUidTxBytes(myUid) - uidTxBytes, TrafficStats.getUidRxBytes(myUid) - uidRxBytes, syncResult);
             throw th22;

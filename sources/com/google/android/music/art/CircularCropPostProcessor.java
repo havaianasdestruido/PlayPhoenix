@@ -73,8 +73,7 @@ public class CircularCropPostProcessor extends BaseArtPostProcessor {
                 provider.returnBitmap(bitmap);
             }
             return new Pair<>(result, null);
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
         }
     }
 }

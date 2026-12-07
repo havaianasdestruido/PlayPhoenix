@@ -274,11 +274,9 @@ public class DiskCache implements Cache {
                 IOUtils.safeClose(snapshot);
                 return null;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (IOException e) {
             snapshot = null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             snapshot = null;
             IOUtils.safeClose(snapshot);
             throw th;
@@ -316,24 +314,20 @@ public class DiskCache implements Cache {
                     IOUtils.safeClose(inputStream);
                     IOUtils.safeClose(snapshot);
                     return newEntry;
-                } catch (IOException e2) {
-                    e = e2;
+                } catch (IOException e) {
                     Log.e("DiskCache", "Unable to read from cache", e);
                     IOUtils.safeClose(inputStream);
                     IOUtils.safeClose(snapshot);
                     return null;
                 }
-            } catch (IOException e3) {
-                e = e3;
+            } catch (IOException e) {
                 snapshot = null;
                 inputStream = null;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 snapshot = null;
                 closeable = null;
             }
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
         }
     }
 
@@ -363,8 +357,7 @@ public class DiskCache implements Cache {
                 }
                 IOUtils.safeClose(inputStream);
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (IOException e) {
             editor = null;
         }
     }

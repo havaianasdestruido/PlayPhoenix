@@ -245,8 +245,7 @@ public class DfeRequest<T extends MessageNano> extends Request<PlayResponse.Play
                         }
                         throw th;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     gZIPInputStream = null;
                 }
             } else {

@@ -178,8 +178,7 @@ public class zzpn {
             zzpf.e(str4, e);
             zzc.cancel(true);
             return null;
-        } catch (TimeoutException e2) {
-            e = e2;
+        } catch (TimeoutException e) {
             str3 = "Timeout while retriving a response from: ";
             valueOf = String.valueOf(str);
             if (valueOf.length() == 0) {

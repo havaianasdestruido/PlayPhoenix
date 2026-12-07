@@ -7,7 +7,7 @@ import com.google.android.music.mix.MixDescriptor;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes2.dex */
-public final class AutoValue_MixDescriptor extends C$AutoValue_MixDescriptor {
+public final class AutoValue_MixDescriptor extends C$$AutoValue_MixDescriptor {
     public static final Parcelable.Creator<AutoValue_MixDescriptor> CREATOR = new Parcelable.Creator<AutoValue_MixDescriptor>() { // from class: com.google.android.music.mix.AutoValue_MixDescriptor.1
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // android.os.Parcelable.Creator
@@ -24,7 +24,8 @@ public final class AutoValue_MixDescriptor extends C$AutoValue_MixDescriptor {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public AutoValue_MixDescriptor(final long localSeedId, final String remoteSeedId, final long localRadioId, final MixDescriptor.Type type, final String name, final String artLocation, final boolean recommendation, final String searchEntryContext, final ContainerStartContext startContext, final boolean lockerOnly) {
-        new C$$AutoValue_MixDescriptor(localSeedId, remoteSeedId, localRadioId, type, name, artLocation, recommendation, searchEntryContext, startContext, lockerOnly) { // from class: com.google.android.music.mix.$AutoValue_MixDescriptor
+        super(localSeedId, remoteSeedId, localRadioId, type, name, artLocation, recommendation, searchEntryContext, startContext, lockerOnly);
+    }
             @Override // com.google.android.music.mix.C$$AutoValue_MixDescriptor
             public String toString() {
                 long localSeedId2 = getLocalSeedId();
@@ -78,8 +79,6 @@ public final class AutoValue_MixDescriptor extends C$AutoValue_MixDescriptor {
                 }
                 return false;
             }
-        };
-    }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel dest, int flags) {

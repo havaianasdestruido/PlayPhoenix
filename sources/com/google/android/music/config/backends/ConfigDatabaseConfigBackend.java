@@ -38,7 +38,7 @@ public class ConfigDatabaseConfigBackend implements ConfigBackend {
             }
             ImmutableList.Builder builder = new ImmutableList.Builder();
             while (queryByType.moveToNext()) {
-                builder.add((ImmutableList.Builder) ConfigEntry.create(queryByType.getString(0), queryByType.getString(1)));
+                builder.add(ConfigEntry.create(queryByType.getString(0), queryByType.getString(1)));
             }
             ImmutableList build = builder.build();
             IOUtils.safeClose(queryByType);

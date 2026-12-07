@@ -110,16 +110,14 @@ public final class CacheLocation {
                     try {
                         outputStreamWriter.write(randomUUID.toString());
                         IOUtils.safeClose(outputStreamWriter);
-                    } catch (IOException e2) {
-                        e = e2;
+                    } catch (IOException e) {
                         Log.e("CacheLocation", String.format("Unable to write volume ID file at path: %s, got %s", new File(this.mPath, "._playmusicid"), e));
                         IOUtils.safeClose(outputStreamWriter);
                         randomUUID = null;
                         return randomUUID;
                     }
                     return randomUUID;
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     IOUtils.safeClose(outputStreamWriter);
                     throw th;
                 }

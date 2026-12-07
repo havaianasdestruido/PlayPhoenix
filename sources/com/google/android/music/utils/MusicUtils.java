@@ -280,8 +280,7 @@ public class MusicUtils {
             }
             IOUtils.safeClose(columnIndexableCursor);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }
@@ -310,8 +309,7 @@ public class MusicUtils {
             }
             IOUtils.safeClose(columnIndexableCursor);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             columnIndexableCursor = null;
         }
     }

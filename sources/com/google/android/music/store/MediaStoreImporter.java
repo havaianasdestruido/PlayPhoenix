@@ -652,13 +652,11 @@ public class MediaStoreImporter {
                                             try {
                                                 this.mStore.endWriteTxn(databaseWrapper, true);
                                                 this.mResolver.notifyChange(GenreContract.CONTENT_URI, (ContentObserver) null, false);
-                                            } catch (Throwable th2) {
-                                                th = th2;
+                                            } catch (Throwable th) {
                                                 IOUtils.safeClose(columnIndexableCursor2);
                                                 throw th;
                                             }
-                                        } catch (Throwable th3) {
-                                            th = th3;
+                                        } catch (Throwable th) {
                                             this.mStore.endWriteTxn(databaseWrapper, false);
                                             throw th;
                                         }
@@ -667,8 +665,7 @@ public class MediaStoreImporter {
                                     }
                                     IOUtils.safeClose(columnIndexableCursor2);
                                 }
-                            } catch (Throwable th4) {
-                                th = th4;
+                            } catch (Throwable th) {
                                 columnIndexableCursor2 = query2;
                             }
                         } else {
@@ -896,16 +893,14 @@ public class MediaStoreImporter {
                     }
                 }
                 z = mediaStoreItemCursor.isAfterLast();
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Throwable th) {
                 valueOf = null;
                 z = false;
                 IOUtils.safeClose(valueOf);
                 this.mStore.endWriteTxn(beginWriteTxn, z);
                 throw th;
             }
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             z = false;
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z);
@@ -943,16 +938,13 @@ public class MediaStoreImporter {
                                 z5 = true;
                                 this.mUpdatedPlaylistCount++;
                             }
-                        } catch (Throwable th4) {
-                            th = th4;
+                        } catch (Throwable th) {
                             IOUtils.safeClose(cursor);
                             throw th;
                         }
-                    } catch (Throwable th5) {
-                        th = th5;
+                    } catch (Throwable th) {
                     }
-                } catch (Throwable th6) {
-                    th = th6;
+                } catch (Throwable th) {
                     cursor = null;
                 }
             } else if (LOGV) {
@@ -973,8 +965,7 @@ public class MediaStoreImporter {
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z5);
             this.mResolver.notifyChange(musicStorePlaylistId == null ? MusicContent.Playlists.CONTENT_URI : MusicContent.Playlists.getPlaylistUri(musicStorePlaylistId.longValue()), contentObserver, z4);
-        } catch (Throwable th7) {
-            th = th7;
+        } catch (Throwable th) {
             IOUtils.safeClose(valueOf);
             this.mStore.endWriteTxn(beginWriteTxn, z);
             throw th;

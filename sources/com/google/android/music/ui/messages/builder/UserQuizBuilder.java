@@ -21,7 +21,7 @@ public class UserQuizBuilder implements LocalMessageBuilder {
             return Optional.absent();
         }
         final Context context = localMessageContext.getContext();
-        return Optional.of(LocalMessage.newBuilder().id("UserQuiz").loggingId("info_card_new_user_quiz").titleString(context.getString(R.string.info_card_title_user_quiz)).contentString(context.getString(R.string.info_card_content_user_quiz)).dismissString(context.getString(R.string.info_card_ignore_user_quiz)).actionString(context.getString(R.string.info_card_confirm_user_quiz)).action(new LocalMessage.Action(this) { // from class: com.google.android.music.ui.messages.builder.UserQuizBuilder.1
+        return Optional.of(LocalMessage.newBuilder().id("UserQuiz").loggingId("info_card_new_user_quiz").titleString(context.getString(R.string.info_card_title_user_quiz)).contentString(context.getString(R.string.info_card_content_user_quiz)).dismissString(context.getString(R.string.info_card_ignore_user_quiz)).actionString(context.getString(R.string.info_card_confirm_user_quiz)).action(new LocalMessage.Action() { // from class: com.google.android.music.ui.messages.builder.UserQuizBuilder.1
             @Override // com.google.android.music.messages.models.LocalMessage.Action
             public void performAction() {
                 AppNavigation.startQuiz(context);

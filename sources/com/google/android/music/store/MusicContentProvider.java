@@ -1181,8 +1181,7 @@ public class MusicContentProvider extends LazyInitializedContentProvider {
                     }
                 }
                 j = appendPlaylistItem;
-            } catch (FileNotFoundException e2) {
-                e = e2;
+            } catch (FileNotFoundException e) {
             }
         } else if (match == 960) {
             String asString3 = values.getAsString("WearNodeId");

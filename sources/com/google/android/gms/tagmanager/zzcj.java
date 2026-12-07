@@ -108,8 +108,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
                 this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
                 return;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (IOException e) {
             Log.w("Error closing stream for reading resource from disk");
         }
         try {

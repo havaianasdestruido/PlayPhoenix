@@ -169,8 +169,7 @@ public class MediaSessionUtil {
             }
             IOUtils.safeClose(cursor);
             return arrayList;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             cursor = null;
         }
     }

@@ -5,7 +5,6 @@ import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignStep;
 import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
@@ -42,7 +41,7 @@ public final class PromotionCampaignStep extends ExtendableMessageNano<Promotion
         this.contentHtml_ = "";
         this.image = null;
         this.button = null;
-        this.completionStage_ = PromotionCampaignStep.CompletionStage.UNKNOWN_COMPLETION_STAGE == null ? null : Integer.valueOf(PromotionCampaignStep.CompletionStage.UNKNOWN_COMPLETION_STAGE.getNumber());
+        this.completionStage_ = com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignStep.CompletionStage.UNKNOWN_COMPLETION_STAGE == null ? null : Integer.valueOf(com.google.wireless.android.finsky.dfe.proto2api.PromotionCampaignStep.CompletionStage.UNKNOWN_COMPLETION_STAGE.getNumber());
         this.unknownFieldData = null;
         this.cachedSize = -1;
         return this;

@@ -1715,8 +1715,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
                     paragraphInfo = paragraphInfo2;
                 }
                 i2 = i3;
-            } catch (RuntimeException e2) {
-                e = e2;
+            } catch (RuntimeException e) {
             }
         }
         return i;

@@ -328,9 +328,9 @@ public final class ManageWearDownloadsOneDeviceController {
             }
             ListItem listItem = new ListItem(next, j > 0 ? (((float) j2) * 100.0f) / ((float) j) : 0.0f, j, z);
             if (next.isSideloaded()) {
-                builder2.add((ImmutableList.Builder) listItem);
+                builder2.add(listItem);
             } else {
-                builder.add((ImmutableList.Builder) listItem);
+                builder.add(listItem);
             }
         }
         updateStorageGraphValues(hashSet);

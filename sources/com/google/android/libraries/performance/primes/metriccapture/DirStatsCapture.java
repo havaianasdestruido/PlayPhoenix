@@ -39,8 +39,7 @@ public final class DirStatsCapture {
                     e = e;
                     PrimesLog.w("DirStatsCapture", "failure computing subtree size", e, new Object[0]);
                     return j;
-                } catch (SecurityException e2) {
-                    e = e2;
+                } catch (SecurityException e) {
                     PrimesLog.w("DirStatsCapture", "failure computing subtree size", e, new Object[0]);
                     return j;
                 }
@@ -185,14 +184,12 @@ public final class DirStatsCapture {
                             }
                         }
                         j2++;
-                    } catch (IOException e3) {
-                        e = e3;
+                    } catch (IOException e) {
                         PrimesLog.d("DirStatsCapture", "exception while collecting DirStats for dir %s", e, dir.relativeDir);
                         dirPath.setSizeBytes(j);
                         this.dirStats.add(dirPath.build());
                         return j;
-                    } catch (SecurityException e4) {
-                        e = e4;
+                    } catch (SecurityException e) {
                         PrimesLog.d("DirStatsCapture", "exception while collecting DirStats for dir %s", e, dir.relativeDir);
                         dirPath.setSizeBytes(j);
                         this.dirStats.add(dirPath.build());

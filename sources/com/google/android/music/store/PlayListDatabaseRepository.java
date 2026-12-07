@@ -833,8 +833,7 @@ public class PlayListDatabaseRepository {
                     i2 = i5;
                     i7 = 0;
                     i8 = 1;
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     IOUtils.safeClose(sQLiteStatement);
                     throw th;
                 }
@@ -855,8 +854,7 @@ public class PlayListDatabaseRepository {
             }
             IOUtils.safeClose(sQLiteStatement);
             return i3;
-        } catch (Throwable th3) {
-            th = th3;
+        } catch (Throwable th) {
             sQLiteStatement = compileItemInsertStatement;
         }
     }

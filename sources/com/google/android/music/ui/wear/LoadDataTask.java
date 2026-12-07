@@ -73,7 +73,7 @@ final class LoadDataTask extends AsyncTask<Void, Void, LoadDataResult> {
                 }
             }
             if (z && isOptedOut(wearMediaList)) {
-                builder.add((ImmutableSet.Builder) wearMediaList);
+                builder.add(wearMediaList);
             }
         }
         if (Log.isLoggable("WearLoadDataTask", 3)) {
