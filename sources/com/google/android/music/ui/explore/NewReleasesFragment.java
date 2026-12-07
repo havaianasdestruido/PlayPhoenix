@@ -51,7 +51,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
     @Override // android.support.v4.app.Fragment
     public void onAttach(Context context) {
         super.onAttach(context);
-        this.mNewReleaseGenresFetchRunnable = new GenreEntry.GenreFetcherRunnable(this, context, this, R.string.top_menu_new_releases) { // from class: com.google.android.music.ui.explore.NewReleasesFragment.1
+        this.mNewReleaseGenresFetchRunnable = new GenreEntry.GenreFetcherRunnable(context, this, R.string.top_menu_new_releases) { // from class: com.google.android.music.ui.explore.NewReleasesFragment.1
             @Override // com.google.android.music.ui.common.GenreEntry.GenreFetcherRunnable
             protected List<GenreRefJson> fetchGenres(Context context2) {
                 GetNewReleaseGenresResponseJson getNewReleaseGenresResponseJson;
@@ -280,7 +280,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
 
     /* loaded from: classes2.dex */
     private class NewReleasePhllConfigurator extends GenericRecyclerPhllConfigurator {
-        private NewReleasePhllConfigurator(final NewReleasesFragment this$0, BaseActivity activity) {
+        private NewReleasePhllConfigurator(BaseActivity activity) {
             super(activity);
         }
 

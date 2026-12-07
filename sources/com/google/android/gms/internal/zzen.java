@@ -109,7 +109,7 @@ public class zzen {
     }
 
     public zzew zza(final Context context, final zzej zzejVar, final String str) {
-        return (zzew) zza(context, false, (zza<Object>) new zza<zzew>() { // from class: com.google.android.gms.internal.zzen.2
+        return (zzew) zza(context, false, (zza) new zza<zzew>() { // from class: com.google.android.gms.internal.zzen.2
 
             @Override // com.google.android.gms.internal.zzen.zza
             /* renamed from: zza */
@@ -131,7 +131,7 @@ public class zzen {
     }
 
     public zzew zza(final Context context, final zzej zzejVar, final String str, final zzjv zzjvVar) {
-        return (zzew) zza(context, false, (zza<Object>) new zza<zzew>() { // from class: com.google.android.gms.internal.zzen.1
+        return (zzew) zza(context, false, (zza) new zza<zzew>() { // from class: com.google.android.gms.internal.zzen.1
 
             @Override // com.google.android.gms.internal.zzen.zza
             /* renamed from: zza */
@@ -166,7 +166,7 @@ public class zzen {
     }
 
     public zzeu zzb(final Context context, final String str, final zzjv zzjvVar) {
-        return (zzeu) zza(context, false, (zza<Object>) new zza<zzeu>() { // from class: com.google.android.gms.internal.zzen.4
+        return (zzeu) zza(context, false, (zza) new zza<zzeu>() { // from class: com.google.android.gms.internal.zzen.4
 
             @Override // com.google.android.gms.internal.zzen.zza
             /* renamed from: zzc */
@@ -188,7 +188,7 @@ public class zzen {
     }
 
     public zzew zzb(final Context context, final zzej zzejVar, final String str, final zzjv zzjvVar) {
-        return (zzew) zza(context, false, (zza<Object>) new zza<zzew>() { // from class: com.google.android.gms.internal.zzen.3
+        return (zzew) zza(context, false, (zza) new zza<zzew>() { // from class: com.google.android.gms.internal.zzen.3
 
             @Override // com.google.android.gms.internal.zzen.zza
             /* renamed from: zza */

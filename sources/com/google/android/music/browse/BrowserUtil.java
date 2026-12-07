@@ -744,7 +744,7 @@ public class BrowserUtil {
         }
         List<ArtRequest> fetchArtwork = this.mBatchedArtFetcher.fetchArtwork(arrayList, LOAD_SINGLE_ART_REQUESTS_TIMEOUT_MILLIS);
         ArrayList arrayList2 = new ArrayList(1);
-        arrayList2.add(arrayList.get(0).buildMediaItem());
+        arrayList2.add(((InternalMediaItem) arrayList.get(0)).buildMediaItem());
         if (arrayList2.size() > 1) {
             Log.w(TAG, "getMediaItem should only return one MediaItem");
         }
@@ -893,6 +893,7 @@ public class BrowserUtil {
         } else {
             string = this.mContext.getString(R.string.radio_im_feeling_lucky_reason2_offline_downloaded);
         }
+        Uri r5 = null;
         if (!options.includeArt) {
             artDescriptor = null;
         } else {
@@ -1395,7 +1396,7 @@ public class BrowserUtil {
         if (arrayList.isEmpty()) {
             return null;
         }
-        return arrayList.get(0).buildMediaItem().getMediaId();
+        return ((InternalMediaItem) arrayList.get(0)).buildMediaItem().getMediaId();
     }
 
     private String getTopLevelWorkingOutSituationId(Uri configUri, Options options) {
@@ -1405,7 +1406,7 @@ public class BrowserUtil {
         if (arrayList.isEmpty()) {
             return null;
         }
-        return arrayList.get(0).buildMediaItem().getMediaId();
+        return ((InternalMediaItem) arrayList.get(0)).buildMediaItem().getMediaId();
     }
 
     private void addSubSituationItems(List<InternalMediaItem> internalMediaItems, Uri mediaUri, Options options) {

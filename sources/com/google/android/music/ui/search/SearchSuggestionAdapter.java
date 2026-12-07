@@ -138,7 +138,7 @@ public class SearchSuggestionAdapter extends RecyclerView.Adapter<SearchSuggesti
 
     @Override // android.support.v7.widget.RecyclerView.Adapter
     public void onViewRecycled(SuggestionViewHolder holder) {
-        super.onViewRecycled((SearchSuggestionAdapter) holder);
+        super.onViewRecycled(holder);
         if (holder.playButton != null) {
             holder.playButton.reset();
         }

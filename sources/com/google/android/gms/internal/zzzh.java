@@ -182,7 +182,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
                 if (status.isSuccess() && zzzh.this.isConnected()) {
                     zzzh.this.reconnect();
                 }
-                zzaalVar.zzb((zzaal) status);
+                zzaalVar.zzb(status);
                 if (z) {
                     googleApiClient.disconnect();
                 }
@@ -607,7 +607,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
     @Override // com.google.android.gms.internal.zzzq.zza
     public void zzu(Bundle bundle) {
         while (!this.zzaMy.isEmpty()) {
-            zzb((zzzh) this.zzaMy.remove());
+            zzb(this.zzaMy.remove());
         }
         this.zzaNm.zzw(bundle);
     }

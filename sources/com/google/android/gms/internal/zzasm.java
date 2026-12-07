@@ -94,7 +94,7 @@ public class zzasm implements Reporting {
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzcy */
             public Reporting.ReportingStateResult createFailedResult(Status status) {
-                return new zza(status, null);
+                return new zzasm.zza(status, null);
             }
         });
     }

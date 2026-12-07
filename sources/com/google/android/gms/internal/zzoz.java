@@ -158,7 +158,7 @@ public class zzoz implements zzdg.zzb, zzph.zzb {
             ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
             Iterator<zzox> it = this.zzWo.iterator();
             while (it.hasNext()) {
-                arrayList.add(it.next().toBundle());
+                ((ArrayList) arrayList).add(it.next().toBundle());
             }
             bundle.putParcelableArrayList("ads", arrayList);
             zzpbVar.zza(this.zzWo);

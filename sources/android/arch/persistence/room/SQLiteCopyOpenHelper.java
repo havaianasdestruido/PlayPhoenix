@@ -113,8 +113,6 @@ class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper {
             copyLock.unlock();
             throw th;
         }
-        copyLock.unlock();
-        throw th;
     }
 
     private void copyDatabaseFile(File file) throws IOException {

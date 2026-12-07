@@ -5,12 +5,12 @@ import android.content.Intent;
 import android.os.IBinder;
 import android.os.Looper;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.zzk;
+import com.google.android.gms.auth.api.signin.internal.com.google.android.gms.auth.api.signin.internal.zzk;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.Scope;
 
 /* loaded from: classes.dex */
-public class zzd extends com.google.android.gms.common.internal.zzl<zzk> {
+public class zzd extends com.google.android.gms.common.internal.zzl<com.google.android.gms.auth.api.signin.internal.zzk> {
     private final GoogleSignInOptions zzamN;
 
     public zzd(Context context, Looper looper, com.google.android.gms.common.internal.zzg zzgVar, GoogleSignInOptions googleSignInOptions, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
@@ -29,8 +29,8 @@ public class zzd extends com.google.android.gms.common.internal.zzl<zzk> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.google.android.gms.common.internal.zzf
     /* renamed from: zzaZ */
-    public zzk zzh(IBinder iBinder) {
-        return zzk.zza.zzbb(iBinder);
+    public com.google.android.gms.auth.api.signin.internal.zzk zzh(IBinder iBinder) {
+        return com.google.android.gms.auth.api.signin.internal.zzk.zza.zzbb(iBinder);
     }
 
     @Override // com.google.android.gms.common.internal.zzf

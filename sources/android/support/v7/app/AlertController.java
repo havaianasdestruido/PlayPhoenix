@@ -403,7 +403,7 @@ public class AlertController {
             }
             return;
         }
-        final View view2 = null;
+        View view2 = null;
         if (findViewById != null && (i & 1) == 0) {
             viewGroup.removeView(findViewById);
             findViewById = null;
@@ -413,18 +413,20 @@ public class AlertController {
         } else {
             view2 = findViewById2;
         }
-        if (findViewById != null || view2 != null) {
+        final View topInd = findViewById;
+        final View botInd = view2;
+        if (topInd != null || botInd != null) {
             if (this.mMessage != null) {
                 this.mScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() { // from class: android.support.v7.app.AlertController.2
                     @Override // android.support.v4.widget.NestedScrollView.OnScrollChangeListener
                     public void onScrollChange(NestedScrollView nestedScrollView, int i3, int i4, int i5, int i6) {
-                        AlertController.manageScrollIndicators(nestedScrollView, findViewById, view2);
+                        AlertController.manageScrollIndicators(nestedScrollView, topInd, botInd);
                     }
                 });
                 this.mScrollView.post(new Runnable() { // from class: android.support.v7.app.AlertController.3
                     @Override // java.lang.Runnable
                     public void run() {
-                        AlertController.manageScrollIndicators(AlertController.this.mScrollView, findViewById, view2);
+                        AlertController.manageScrollIndicators(AlertController.this.mScrollView, topInd, botInd);
                     }
                 });
                 return;
@@ -438,13 +440,13 @@ public class AlertController {
 
                     @Override // android.widget.AbsListView.OnScrollListener
                     public void onScroll(AbsListView absListView, int i3, int i4, int i5) {
-                        AlertController.manageScrollIndicators(absListView, findViewById, view2);
+                        AlertController.manageScrollIndicators(absListView, topInd, botInd);
                     }
                 });
                 this.mListView.post(new Runnable() { // from class: android.support.v7.app.AlertController.5
                     @Override // java.lang.Runnable
                     public void run() {
-                        AlertController.manageScrollIndicators(AlertController.this.mListView, findViewById, view2);
+                        AlertController.manageScrollIndicators(AlertController.this.mListView, topInd, botInd);
                     }
                 });
                 return;

@@ -192,6 +192,7 @@ public class MediaRouteControllerDialog extends AlertDialog {
             r1.mAccelerateDecelerateInterpolator = r2
             return
         */
+        super((android.content.Context) null, 0);
         throw new UnsupportedOperationException("Method not decompiled: androidx.mediarouter.app.MediaRouteControllerDialog.<init>(android.content.Context, int):void");
     }
 

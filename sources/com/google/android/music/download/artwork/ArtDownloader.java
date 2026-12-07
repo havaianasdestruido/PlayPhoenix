@@ -297,6 +297,7 @@ public class ArtDownloader {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void handleDownload(final String remoteUrl, int requestedSize, boolean isPrefetch) {
+            boolean r6 = false;
         ArtDownloadRequest artDownloadRequest;
         if (LOGV) {
             String valueOf = String.valueOf(remoteUrl);

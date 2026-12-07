@@ -1300,6 +1300,7 @@ public class EditStyledText extends EditText {
 
         /* loaded from: classes.dex */
         public static class RescalableImageSpan extends ImageSpan {
+            public RescalableImageSpan(Drawable d) { super(d); this.MAXWIDTH = 0; }
             private final int MAXWIDTH;
             Uri mContentUri;
             private Context mContext;

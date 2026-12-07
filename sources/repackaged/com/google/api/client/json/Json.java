@@ -193,7 +193,7 @@ public class Json {
                     if (obj == null) {
                         obj = ClassInfo.newCollectionInstance(fieldClass);
                     }
-                    parseArray(parser, obj, ClassInfo.getCollectionParameter(field), customizeParser);
+                    parseArray(parser, (java.util.Collection) obj, ClassInfo.getCollectionParameter(field), customizeParser);
                     return obj;
                 }
                 String valueOf = String.valueOf(fieldClass);

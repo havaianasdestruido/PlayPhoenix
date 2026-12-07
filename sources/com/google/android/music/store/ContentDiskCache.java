@@ -142,7 +142,7 @@ public class ContentDiskCache {
                 try {
                     MessageLite parseDelimitedFrom = defaultInstance.getParserForType().parseDelimitedFrom(fileInputStream);
                     if (parseDelimitedFrom != null) {
-                        entry = Entry.create(parseDelimitedFrom, getExpirationTimeMillis(cacheFileForKey));
+                        entry = (Entry<T>) Entry.create(parseDelimitedFrom, getExpirationTimeMillis(cacheFileForKey));
                     }
                     Closeables.closeQuietly(fileInputStream);
                     return entry;

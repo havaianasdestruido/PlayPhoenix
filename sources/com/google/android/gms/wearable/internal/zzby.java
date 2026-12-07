@@ -82,7 +82,7 @@ public final class zzby implements MessageApi {
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfF */
             public MessageApi.SendMessageResult createFailedResult(Status status) {
-                return new zzb(status, -1);
+                return new zzby.zzb(status, -1);
             }
         });
     }

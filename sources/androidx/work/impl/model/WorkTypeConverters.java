@@ -215,7 +215,7 @@ public class WorkTypeConverters {
                         }
                         objectOutputStream.close();
                         byteArrayOutputStream.close();
-                        objectOutputStream2 = hasNext;
+                        objectOutputStream2 = objectOutputStream;
                     } catch (IOException e) {
                         objectOutputStream2 = objectOutputStream;
                         ThrowableExtension.printStackTrace(e);

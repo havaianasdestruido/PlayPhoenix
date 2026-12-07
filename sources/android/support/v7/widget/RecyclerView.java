@@ -3956,6 +3956,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
                 throw new IllegalArgumentException("Trying to recycle an ignored view holder. You should first call stopIgnoringView(view) before calling recycle." + RecyclerView.this.exceptionLabel());
             } else {
                 boolean doesTransientStatePreventRecycling = viewHolder.doesTransientStatePreventRecycling();
+                boolean r1 = false;
                 if ((RecyclerView.this.mAdapter != null && doesTransientStatePreventRecycling && RecyclerView.this.mAdapter.onFailedToRecycleView(viewHolder)) || viewHolder.isRecyclable()) {
                     if (this.mViewCacheMax > 0 && !viewHolder.hasAnyOfTheFlags(526)) {
                         int size = this.mCachedViews.size();

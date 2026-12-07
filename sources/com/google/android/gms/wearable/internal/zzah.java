@@ -66,7 +66,7 @@ public final class zzah implements DataApi {
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfD */
             public DataApi.DeleteDataItemsResult createFailedResult(Status status) {
-                return new zzb(status, 0);
+                return new zzah.zzb(status, 0);
             }
         });
     }
@@ -126,7 +126,7 @@ public final class zzah implements DataApi {
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfA */
             public DataApi.DataItemResult createFailedResult(Status status) {
-                return new zza(status, null);
+                return new zzah.zza(status, null);
             }
         });
     }

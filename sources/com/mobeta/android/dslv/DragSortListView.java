@@ -720,6 +720,7 @@ public class DragSortListView extends ListView {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes2.dex */
     public class LiftAnimator extends SmoothAnimator {
+        public LiftAnimator(float smoothness, int duration) { super(smoothness, duration); this.this$0 = DragSortListView.this; }
         private float mFinalDragDeltaY;
         private float mInitDragDeltaY;
         final /* synthetic */ DragSortListView this$0;

@@ -606,9 +606,7 @@ public final class PlayEventLogger implements EventLoggerInterface, PlayRollingF
             if (readSerializedLogEvents == null) {
                 PlayCommonLog.w("Thought we had files ready to send, but didn't", new Object[0]);
                 MetalogHelper metalogHelper = this.mMetalogHelper;
-                if (tempBufferSize <= 0) {
-                    boolean r1 = false;
-                }
+                boolean r1 = tempBufferSize > 0;
                 metalogHelper.incrementUploadSkippedCount(r1);
                 return false;
             }

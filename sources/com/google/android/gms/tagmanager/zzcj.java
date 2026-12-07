@@ -100,15 +100,16 @@ public class zzcj implements ContainerHolderLoader.zzf {
             this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
             return;
         }
+        FileInputStream e = null;
         try {
             try {
                 e = new FileInputStream(zzYi());
-            } catch (FileNotFoundException e) {
+            } catch (FileNotFoundException e1) {
                 Log.d("Failed to find the resource in the disk");
                 this.zzcvF.zza(zzbe.zza.NOT_AVAILABLE);
                 return;
             }
-        } catch (IOException e) {
+        } catch (IOException e2) {
             Log.w("Error closing stream for reading resource from disk");
         }
         try {
@@ -171,7 +172,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
                     try {
                         fileOutputStream.close();
                         return true;
-                    } catch (IOException e) {
+                    } catch (IOException e2) {
                         Log.w("error closing stream for writing resource to disk");
                         return true;
                     }
@@ -221,7 +222,7 @@ public class zzcj implements ContainerHolderLoader.zzf {
                     return zza;
                 }
                 return zzX(byteArrayOutputStream.toByteArray());
-            } catch (IOException e) {
+            } catch (IOException e2) {
                 String valueOf2 = String.valueOf(this.mContext.getResources().getResourceName(i));
                 StringBuilder sb3 = new StringBuilder(String.valueOf(valueOf2).length() + 67);
                 sb3.append("Error reading the default container with resource ID ");

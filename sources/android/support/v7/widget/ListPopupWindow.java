@@ -469,9 +469,10 @@ public class ListPopupWindow implements ShowableListMenu {
                 view.measure(View.MeasureSpec.makeMeasureSpec(i5, i3), 0);
                 LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) view.getLayoutParams();
                 i = view.getMeasuredHeight() + layoutParams2.topMargin + layoutParams2.bottomMargin;
-                dropDownListView = linearLayout;
+                this.mPopup.setContentView(linearLayout);
+            } else {
+                this.mPopup.setContentView(dropDownListView);
             }
-            this.mPopup.setContentView(dropDownListView);
         } else {
             ViewGroup viewGroup = (ViewGroup) this.mPopup.getContentView();
             View view2 = this.mPromptView;

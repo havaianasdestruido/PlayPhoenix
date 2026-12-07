@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.internal.safeparcel.zzb;
 
 /* loaded from: classes.dex */
 public class zzc implements Parcelable.Creator<zzb> {
@@ -19,18 +18,18 @@ public class zzc implements Parcelable.Creator<zzb> {
     @Override // android.os.Parcelable.Creator
     /* renamed from: zzpt */
     public zzb createFromParcel(Parcel parcel) {
-        int zzdA = com.google.android.gms.common.internal.safeparcel.zzb.zzdA(parcel);
+        int zzdA = com.google.android.gms.common.internal.safeparcel.com.google.android.gms.common.internal.safeparcel.zzb.zzdA(parcel);
         Status status = null;
         Bundle bundle = null;
         while (parcel.dataPosition() < zzdA) {
-            int zzdz = com.google.android.gms.common.internal.safeparcel.zzb.zzdz(parcel);
-            int zzgg = com.google.android.gms.common.internal.safeparcel.zzb.zzgg(zzdz);
+            int zzdz = com.google.android.gms.common.internal.safeparcel.com.google.android.gms.common.internal.safeparcel.zzb.zzdz(parcel);
+            int zzgg = com.google.android.gms.common.internal.safeparcel.com.google.android.gms.common.internal.safeparcel.zzb.zzgg(zzdz);
             if (zzgg == 1) {
-                status = (Status) com.google.android.gms.common.internal.safeparcel.zzb.zza(parcel, zzdz, Status.CREATOR);
+                status = (Status) com.google.android.gms.common.internal.safeparcel.com.google.android.gms.common.internal.safeparcel.zzb.zza(parcel, zzdz, Status.CREATOR);
             } else if (zzgg != 2) {
-                com.google.android.gms.common.internal.safeparcel.zzb.zzb(parcel, zzdz);
+                com.google.android.gms.common.internal.safeparcel.com.google.android.gms.common.internal.safeparcel.zzb.zzb(parcel, zzdz);
             } else {
-                bundle = com.google.android.gms.common.internal.safeparcel.zzb.zzs(parcel, zzdz);
+                bundle = com.google.android.gms.common.internal.safeparcel.com.google.android.gms.common.internal.safeparcel.zzb.zzs(parcel, zzdz);
             }
         }
         if (parcel.dataPosition() == zzdA) {
@@ -39,7 +38,7 @@ public class zzc implements Parcelable.Creator<zzb> {
         StringBuilder sb = new StringBuilder(37);
         sb.append("Overread allowed size end=");
         sb.append(zzdA);
-        throw new zzb.zza(sb.toString(), parcel);
+        throw new com.google.android.gms.common.internal.safeparcel.zzb.zza(sb.toString(), parcel);
     }
 
     @Override // android.os.Parcelable.Creator

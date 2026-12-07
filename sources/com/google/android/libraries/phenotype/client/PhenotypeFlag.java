@@ -245,6 +245,7 @@ public abstract class PhenotypeFlag<T> {
     /* renamed from: com.google.android.libraries.phenotype.client.PhenotypeFlag$1  reason: invalid class name */
     /* loaded from: classes.dex */
     class AnonymousClass1 extends PhenotypeFlag<Long> {
+        AnonymousClass1(Factory factory, String name, Long defaultValue) { super(factory, name, defaultValue); }
         /* JADX INFO: Access modifiers changed from: package-private */
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // com.google.android.libraries.phenotype.client.PhenotypeFlag

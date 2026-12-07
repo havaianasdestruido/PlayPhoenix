@@ -183,7 +183,6 @@ public class MediaQueueItem extends com.google.android.gms.common.internal.safep
                 }
             }
             z3 = true;
-            break;
         } else {
             jArr = null;
         }

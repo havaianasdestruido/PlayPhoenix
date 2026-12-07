@@ -580,7 +580,6 @@ public class Store extends BaseStore {
         DbUtils.appendIN(sb, acceptableDomains);
         String str = preference == 0 ? " DESC, " : " ASC, ";
         ColumnIndexableCursor columnIndexableCursor = null;
-        r5 = null;
         ContentIdentifier contentIdentifier = null;
         try {
             String sb2 = sb.toString();
@@ -620,6 +619,7 @@ public class Store extends BaseStore {
     public void updateStreamAuthId(long id, String streamAuthId) {
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
         ContentValues contentValues = new ContentValues();
+        boolean r2 = false;
         try {
             contentValues.put("LocalCopyStreamAuthId", streamAuthId);
             contentValues.put("LocalCopyStreamAuthTimestampMillisec", Long.valueOf(System.currentTimeMillis()));
@@ -660,6 +660,7 @@ public class Store extends BaseStore {
             strArr = useTTL ? new String[]{Long.toString(currentTimeMillis)} : null;
         }
         DatabaseWrapper beginWriteTxn = beginWriteTxn();
+        boolean r5 = false;
         try {
             ColumnIndexableCursor query = beginWriteTxn.query("MUSIC", strArr2, str, strArr, (String) null, (String) null, (String) null);
             while (query != null && query.moveToNext()) {
@@ -2192,7 +2193,8 @@ public class Store extends BaseStore {
         try {
             columnIndexableCursor = beginWriteTxn.query("ARTWORK_CACHE", new String[]{"LocalLocation", "LocalLocationStorageType", "BucketedSize", "VolumeUUID"}, "RemoteLocation=?", new String[]{remoteUrl}, (String) null, (String) null, (String) null);
             if (columnIndexableCursor != null) {
-                try {
+                boolean r10 = false;
+        try {
                     if (columnIndexableCursor.moveToFirst()) {
                         str = columnIndexableCursor.getString(0);
                         i = columnIndexableCursor.getInt(1);
@@ -3154,7 +3156,7 @@ public class Store extends BaseStore {
                     upgradeFrom135(databaseWrapper);
                     i = 136;
                 }
-                DatabaseUpgradeHelper.runUpgrade(databaseWrapper, i, newVersion, ImmutableList.<com.google.android.music.store.upgrades.DatabaseUpgrade>of(new MusicDatabaseUpgradeV137(), new MusicDatabaseUpgradeV138(oldVersion), new MusicDatabaseUpgradeV139(), new MusicDatabaseUpgradeV140(), new MusicDatabaseUpgradeV141(), new MusicDatabaseUpgradeV142(), new MusicDatabaseUpgradeV143(), new MusicDatabaseUpgradeV144(), new MusicDatabaseUpgradeV145(Store.this.getContext(), CacheLocationManager.getInstance(Store.this.getContext())), new MusicDatabaseUpgradeV146()));
+                DatabaseUpgradeHelper.runUpgrade(databaseWrapper, i, newVersion, ImmutableList.<DatabaseUpgrade>of(new MusicDatabaseUpgradeV137(), new MusicDatabaseUpgradeV138(oldVersion), new MusicDatabaseUpgradeV139(), new MusicDatabaseUpgradeV140(), new MusicDatabaseUpgradeV141(), new MusicDatabaseUpgradeV142(), new MusicDatabaseUpgradeV143(), new MusicDatabaseUpgradeV144(), new MusicDatabaseUpgradeV145(Store.this.getContext(), CacheLocationManager.getInstance(Store.this.getContext())), new MusicDatabaseUpgradeV146()));
                 postImportProcessing(databaseWrapper);
             } finally {
                 long uptimeMillis2 = SystemClock.uptimeMillis() - uptimeMillis;
@@ -5116,7 +5118,6 @@ public class Store extends BaseStore {
         DatabaseWrapper beginRead = beginRead();
         String[] strArr = {String.valueOf(playlistId), String.valueOf(71)};
         ColumnIndexableCursor columnIndexableCursor = null;
-        r11 = null;
         String string = null;
         try {
             ColumnIndexableCursor query = beginRead.query("LISTS", new String[]{"ShareToken"}, "Id=?  AND ListType=?", strArr, (String) null, (String) null, (String) null, (String) null);

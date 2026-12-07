@@ -70,6 +70,7 @@ public class MediaRouteChooserDialog extends AppCompatDialog {
             r1.mCallback = r2
             return
         */
+        super((android.content.Context) null, 0);
         throw new UnsupportedOperationException("Method not decompiled: androidx.mediarouter.app.MediaRouteChooserDialog.<init>(android.content.Context, int):void");
     }
 

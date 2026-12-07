@@ -240,7 +240,7 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
                 }
                 zzd(this.zzaKY);
                 this.zzJ = true;
-                zzc(zzb(Status.zzaLg));
+                zzc(createFailedResult(Status.zzaLg));
             }
         }
     }

@@ -201,7 +201,7 @@ public final class ClearcutLogger {
         if (arrayList == null) {
             return null;
         }
-        return (byte[][]) arrayList.toArray(new byte[0]);
+        return (byte[][]) arrayList.toArray(new byte[0][]);
     }
 
     public LogEventBuilder newEvent(byte[] bArr) {

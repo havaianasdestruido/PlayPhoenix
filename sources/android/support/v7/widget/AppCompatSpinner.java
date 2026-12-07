@@ -31,8 +31,6 @@ import android.widget.SpinnerAdapter;
 
 /* loaded from: classes.dex */
 public class AppCompatSpinner extends Spinner implements TintableBackgroundView {
-    public AppCompatSpinner(android.content.Context context) { super(context); }
-    public AppCompatSpinner(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private static final int[] ATTRS_ANDROID_SPINNERMODE = {16843505};
     private final AppCompatBackgroundHelper mBackgroundTintHelper;
     int mDropDownWidth;
@@ -224,6 +222,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             r7.loadFromAttributes(r8, r9)
             return
         */
+        super(r7, r8, r9);
         throw new UnsupportedOperationException("Method not decompiled: android.support.v7.widget.AppCompatSpinner.<init>(android.content.Context, android.util.AttributeSet, int, int, android.content.res.Resources$Theme):void");
     }
 

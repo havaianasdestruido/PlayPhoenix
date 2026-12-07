@@ -76,6 +76,7 @@ public class MediaRouteDynamicChooserDialog extends AppCompatDialog {
             r1.mUpdateRoutesDelayMs = r2
             return
         */
+        super((android.content.Context) null, 0);
         throw new UnsupportedOperationException("Method not decompiled: androidx.mediarouter.app.MediaRouteDynamicChooserDialog.<init>(android.content.Context, int):void");
     }
 

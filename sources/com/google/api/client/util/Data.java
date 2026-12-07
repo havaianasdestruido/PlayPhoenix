@@ -68,9 +68,9 @@ public class Data {
                     } else if (cls.isEnum()) {
                         FieldInfo fieldInfo = ClassInfo.of(cls).getFieldInfo(null);
                         Preconditions.checkNotNull(fieldInfo, "enum missing constant with @NullValue annotation: %s", cls);
-                        t = fieldInfo.enumValue();
+                        t = (T) fieldInfo.enumValue();
                     } else {
-                        t = Types.newInstance(cls);
+                        t = (T) Types.newInstance(cls);
                     }
                     NULL_CACHE.put(cls, t);
                 }

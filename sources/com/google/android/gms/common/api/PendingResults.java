@@ -9,7 +9,7 @@ public final class PendingResults {
     public static PendingResult<Status> immediatePendingResult(Status status) {
         zzac.zzb(status, "Result must not be null");
         zzaal zzaalVar = new zzaal(Looper.getMainLooper());
-        zzaalVar.zzb((zzaal) status);
+        zzaalVar.zzb(status);
         return zzaalVar;
     }
 }

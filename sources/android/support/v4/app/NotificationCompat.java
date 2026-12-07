@@ -776,7 +776,7 @@ public class NotificationCompat {
         }
 
         public BigPictureStyle setBigContentTitle(CharSequence charSequence) {
-            this.mBigContentTitle = NotificationCompat.NotificationCompat.Builder.limitCharSequenceLength(charSequence);
+            this.mBigContentTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
@@ -1448,7 +1448,7 @@ public class NotificationCompat {
             if (iconCompat != null && iconCompat.getType() == 2) {
                 this.icon = iconCompat.getResId();
             }
-            this.title = Builder.limitCharSequenceLength(charSequence);
+            this.title = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.actionIntent = pendingIntent;
             this.mExtras = bundle == null ? new Bundle() : bundle;
             this.mRemoteInputs = remoteInputArr;
@@ -1536,7 +1536,7 @@ public class NotificationCompat {
                 this.mAllowGeneratedReplies = true;
                 this.mShowsUserInterface = true;
                 this.mIcon = iconCompat;
-                this.mTitle = Builder.limitCharSequenceLength(charSequence);
+                this.mTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
                 this.mIntent = pendingIntent;
                 this.mExtras = bundle;
                 this.mRemoteInputs = remoteInputArr == null ? null : new ArrayList<>(Arrays.asList(remoteInputArr));

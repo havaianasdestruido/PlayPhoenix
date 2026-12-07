@@ -113,7 +113,7 @@ public final class Loader {
         private volatile Thread executorThread;
         private final Loadable loadable;
 
-        public LoadTask(Looper looper, Loadable loadable, Callback callback) {
+        public LoadTask(Looper looper, Loadable loadable, Loader.Callback callback) {
             super(looper);
             this.loadable = loadable;
             this.callback = callback;

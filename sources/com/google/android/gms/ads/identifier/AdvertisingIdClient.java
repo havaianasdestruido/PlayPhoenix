@@ -249,10 +249,7 @@ public class AdvertisingIdClient {
                 this.zzsm = null;
                 this.zzsl = null;
             } catch (Throwable th) {
-                e = th;
-                str = "AdvertisingIdClient";
-                str2 = "AdvertisingIdClient unbindService failed.";
-                Log.i(str, str2, e);
+                Log.i("AdvertisingIdClient", "AdvertisingIdClient unbindService failed.", th);
                 this.zzsn = false;
                 this.zzsm = null;
                 this.zzsl = null;

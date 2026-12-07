@@ -45,6 +45,7 @@ public class BoundImageView extends AppCompatImageView implements Bound {
         this.boundHelper.updateBoundData(data);
         Data.Key<Uri> key = this.bindImageUriKey;
         Drawable drawable = null;
+            boolean r3 = true;
         if (key != null) {
             Object obj = data == null ? null : data.get(key, getContext());
             if (obj instanceof Uri) {
@@ -66,7 +67,7 @@ public class BoundImageView extends AppCompatImageView implements Bound {
             } else if (obj2 instanceof Number) {
                 int intValue = ((Number) obj2).intValue();
                 if (Util.objectsEqual(this.currentDrawableRef, Integer.valueOf(intValue))) {
-                    boolean r3 = false;
+                    r3 = false;
                 } else {
                     this.currentDrawableRef = Integer.valueOf(intValue);
                     drawable = AppCompatResources.getDrawable(getContext(), intValue);

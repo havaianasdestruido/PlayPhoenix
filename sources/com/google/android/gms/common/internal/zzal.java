@@ -6,6 +6,7 @@ import com.google.android.gms.common.api.Api;
 
 /* loaded from: classes.dex */
 public class zzal<T extends IInterface> extends zzl<T> {
+    zzal() { super(null, null, 0, null, null, null); }
     private final Api.zzg<T> zzaSL;
 
     public Api.zzg<T> zzAh() {

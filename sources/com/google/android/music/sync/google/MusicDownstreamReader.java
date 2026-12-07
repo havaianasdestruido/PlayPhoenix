@@ -44,10 +44,10 @@ class MusicDownstreamReader extends DownstreamReader {
 
     @Override // com.google.android.music.sync.common.DownstreamReader
     public void processServerEntity(QueueableSyncEntity serverEntity) throws HardSyncException, SoftSyncException {
-        SyncablePlaylistEntry syncablePlaylistEntry;
+        QueueableSyncEntity syncablePlaylistEntry;
         Track track;
         Pair<String, Integer> pair;
-        SyncablePlaylistEntry syncablePlaylistEntry2;
+        QueueableSyncEntity syncablePlaylistEntry2;
         DatabaseWrapper beginRead = this.mStore.beginRead();
         try {
             if (serverEntity instanceof Track) {

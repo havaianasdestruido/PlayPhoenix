@@ -19,7 +19,7 @@ final class BlockingServiceConnection<T> implements ServiceConnection {
 
     @Override // android.content.ServiceConnection
     public void onServiceConnected(ComponentName name, IBinder service) {
-        this.mBinder.set(service);
+        this.mBinder.set((T) service);
         this.mLatch.countDown();
     }
 

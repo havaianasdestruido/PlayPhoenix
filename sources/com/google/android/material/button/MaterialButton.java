@@ -216,7 +216,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
     }
 
     @Override // android.support.v7.widget.AppCompatButton, android.widget.TextView
-    protected void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
         super.onTextChanged(charSequence, i, i1, i2);
         updateIconPosition();
     }

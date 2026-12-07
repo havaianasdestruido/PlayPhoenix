@@ -341,7 +341,7 @@ public abstract class zzf<T extends IInterface> {
                     return false;
                 }
                 IInterface zzh = zzf.this.zzh(this.zzaRC);
-                if (zzh == null || !zzf.this.zza(2, 3, (int) zzh)) {
+                if (zzh == null || !zzf.this.zza(2, 3, (T) zzh)) {
                     return false;
                 }
                 Bundle zzwi = zzf.this.zzwi();
@@ -411,7 +411,7 @@ public abstract class zzf<T extends IInterface> {
             } else if (i == 2) {
                 zzzq();
             } else if (i == 3) {
-                zza((zzf<T>) t);
+                zza(t);
             }
         }
     }
@@ -422,7 +422,7 @@ public abstract class zzf<T extends IInterface> {
             if (this.zzaRr != i) {
                 return false;
             }
-            zza(i2, (int) t);
+            zza(i2, t);
             return true;
         }
     }

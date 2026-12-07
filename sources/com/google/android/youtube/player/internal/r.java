@@ -130,7 +130,7 @@ public abstract class r<T extends IInterface> implements t {
                     }
                 } catch (RemoteException e) {
                 }
-                r.this.a();
+                r.this.disconnectService();
                 r.this.a(YouTubeInitializationResult.INTERNAL_ERROR);
             }
         }
@@ -138,7 +138,7 @@ public abstract class r<T extends IInterface> implements t {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* loaded from: classes2.dex */
-    public final class d extends c.a {
+    public final class d extends com.google.android.youtube.player.internal.c.a {
         protected d() {
         }
 
@@ -182,7 +182,7 @@ public abstract class r<T extends IInterface> implements t {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void a() {
+    public void disconnectService() {
         ServiceConnection serviceConnection = this.j;
         if (serviceConnection != null) {
             try {
@@ -232,7 +232,7 @@ public abstract class r<T extends IInterface> implements t {
 
     protected final void b(IBinder iBinder) {
         try {
-            a(i.a.a(iBinder), new d());
+            a(com.google.android.youtube.player.internal.i.a.a(iBinder), new d());
         } catch (RemoteException e2) {
             Log.w("YouTubeClient", "service died");
         }
@@ -251,7 +251,7 @@ public abstract class r<T extends IInterface> implements t {
             }
             this.i.clear();
         }
-        a();
+        disconnectService();
     }
 
     @Override // com.google.android.youtube.player.internal.t
@@ -266,7 +266,7 @@ public abstract class r<T extends IInterface> implements t {
         Intent intent = new Intent(c()).setPackage(z.a(this.b));
         if (this.j != null) {
             Log.e("YouTubeClient", "Calling connect() while still connected, missing disconnect().");
-            a();
+            disconnectService();
         }
         e eVar = new e();
         this.j = eVar;

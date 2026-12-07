@@ -186,7 +186,6 @@ public class zza extends zzd {
             }
         } catch (FileNotFoundException e4) {
         } catch (IOException e5) {
-            e = e5;
         }
         return str;
     }

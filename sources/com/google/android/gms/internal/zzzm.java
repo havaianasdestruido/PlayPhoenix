@@ -37,7 +37,7 @@ public class zzzm<O extends Api.ApiOptions> extends zzzd {
 
     @Override // com.google.android.gms.common.api.GoogleApiClient
     public <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T zzb(T t) {
-        return (T) this.zzaOn.doWrite((com.google.android.gms.common.api.zzd<O>) t);
+        return (T) this.zzaOn.doWrite(t);
     }
 
     @Override // com.google.android.gms.common.api.GoogleApiClient

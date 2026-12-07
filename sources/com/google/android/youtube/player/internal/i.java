@@ -80,7 +80,7 @@ public interface i extends IInterface {
                 c0184a = null;
             } else {
                 IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.youtube.player.internal.IConnectionCallbacks");
-                c0184a = (queryLocalInterface == null || !(queryLocalInterface instanceof c)) ? new c.a.C0184a(readStrongBinder) : (c) queryLocalInterface;
+                c0184a = (c) ((queryLocalInterface == null || !(queryLocalInterface instanceof c)) ? new c.a.C0184a(readStrongBinder) : queryLocalInterface);
             }
             a(c0184a, parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null);
             parcel2.writeNoException();

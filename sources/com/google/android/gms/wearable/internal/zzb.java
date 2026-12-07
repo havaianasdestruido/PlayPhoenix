@@ -16,7 +16,7 @@ final class zzb<T> extends zzm<Status> {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
     public interface zza<T> {
-        void zza(zzcv zzcvVar, zzyr.zzb<Status> zzbVar, T t, zzzw<T> zzzwVar) throws RemoteException;
+        void zza(zzcv zzcvVar, zzyr.com.google.android.gms.internal.zzyr.zzb<Status> zzbVar, T t, zzzw<T> zzzwVar) throws RemoteException;
     }
 
     private zzb(GoogleApiClient googleApiClient, T t, zzzw<T> zzzwVar, zza<T> zzaVar) {

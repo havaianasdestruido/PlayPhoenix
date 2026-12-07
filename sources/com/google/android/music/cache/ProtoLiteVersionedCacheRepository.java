@@ -80,7 +80,7 @@ public class ProtoLiteVersionedCacheRepository<P, R extends MessageLite> {
     private void notifyFreshContentLoaded(P params, VersionedResponse<R> versionedResponse) {
         synchronized (this.mListenerList) {
             for (Listener<P, R> listener : this.mListenerList) {
-                ((CacheRepository.Listener) listener).onFreshContentLoaded(params, versionedResponse);
+                ((Listener) listener).onFreshContentLoaded(params, versionedResponse);
             }
         }
     }
@@ -88,7 +88,7 @@ public class ProtoLiteVersionedCacheRepository<P, R extends MessageLite> {
     private void notifyCachedContentLoaded(P params, VersionedResponse<R> versionedResponse) {
         synchronized (this.mListenerList) {
             for (Listener<P, R> listener : this.mListenerList) {
-                ((CacheRepository.Listener) listener).onCachedContentLoaded(params, versionedResponse);
+                ((Listener) listener).onCachedContentLoaded(params, versionedResponse);
             }
         }
     }

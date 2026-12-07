@@ -4,6 +4,7 @@ import com.google.android.gms.common.ConnectionResult;
 
 /* loaded from: classes.dex */
 public class zzza extends zzys {
+    zzza(zzzt z) { super(z); }
     private zzzl zzaKC;
     private final com.google.android.gms.common.util.zza<zzyn<?>> zzaMK;
 

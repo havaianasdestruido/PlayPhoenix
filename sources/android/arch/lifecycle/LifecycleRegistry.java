@@ -235,7 +235,7 @@ public class LifecycleRegistry extends Lifecycle {
         while (iteratorWithAdditions.hasNext() && !this.mNewEventOccurred) {
             Map.Entry next = iteratorWithAdditions.next();
             ObserverWithState observerWithState = (ObserverWithState) next.getValue();
-            while (observerWithState.mState.compareTo(this.mState) < 0 && !this.mNewEventOccurred && this.mObserverMap.contains(next.getKey())) {
+            while (observerWithState.mState.compareTo(this.mState) < 0 && !this.mNewEventOccurred && this.mObserverMap.contains((LifecycleObserver) next.getKey())) {
                 pushParentState(observerWithState.mState);
                 observerWithState.dispatchEvent(lifecycleOwner, upEvent(observerWithState.mState));
                 popParentState();

@@ -130,7 +130,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                     zzdVar.zza((GoogleHelp) intent.getParcelableExtra("EXTRA_GOOGLE_HELP"), zzw, zzJy());
                 } catch (Exception e) {
                     Log.e("gH_GoogleHelpApiImpl", "Starting help failed!", e);
-                    zzQ(zza.zzbzc);
+                    zzQ(com.google.android.gms.googlehelp.internal.common.zza.zzbzc);
                 }
             }
         });
@@ -150,7 +150,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                     });
                 } catch (Exception e) {
                     Log.e("gH_GoogleHelpApiImpl", "Requesting to save the async help psd failed!", e);
-                    zzQ(zza.zzbzc);
+                    zzQ(com.google.android.gms.googlehelp.internal.common.zza.zzbzc);
                 }
             }
         });
@@ -170,7 +170,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                     });
                 } catch (Exception e) {
                     Log.e("gH_GoogleHelpApiImpl", "Requesting to save the async feedback psbd failed!", e);
-                    zzQ(zza.zzbzc);
+                    zzQ(com.google.android.gms.googlehelp.internal.common.zza.zzbzc);
                 }
             }
         });
@@ -190,7 +190,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
                     });
                 } catch (Exception e) {
                     Log.e("gH_GoogleHelpApiImpl", "Requesting to save the async feedback psd failed!", e);
-                    zzQ(zza.zzbzc);
+                    zzQ(com.google.android.gms.googlehelp.internal.common.zza.zzbzc);
                 }
             }
         });

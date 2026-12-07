@@ -8,9 +8,9 @@ import java.nio.charset.UnsupportedCharsetException;
 /* loaded from: classes.dex */
 public final class zzxf {
     public static final Api.zzf<zzwx> zzaHe = new Api.zzf<>();
-    public static final Api.zzf<Object> zzaHf = new Api.zzf<>();
-    public static final Api.zzf<Object> zzaHg = new Api.zzf<>();
-    public static final Api.zzf<Object> zzaHh = new Api.zzf<>();
+    public static final Api.zzf zzaHf = new Api.zzf();
+    public static final Api.zzf zzaHg = new Api.zzf();
+    public static final Api.zzf zzaHh = new Api.zzf();
     public static final Charset zzaHi;
     public static final String zzaHj;
 

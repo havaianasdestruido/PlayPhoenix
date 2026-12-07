@@ -156,7 +156,7 @@ public class AsyncCursor extends AbstractCursor {
             printf(sb.toString());
         }
         sendMessageToHandler(1);
-        this.mUriObserver = new CursorFragmentObserver();
+        this.mUriObserver = new CursorFragmentObserver(this);
         this.mContext.getContentResolver().registerContentObserver(uri, true, this.mUriObserver);
         this.mCreatedFromTrace = new Throwable().getStackTrace();
     }

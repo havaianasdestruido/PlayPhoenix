@@ -164,7 +164,7 @@ public class TopChartsFragment extends ToolbarFilterRecyclerFragment<GenreEntry>
     @Override // android.support.v4.app.Fragment
     public void onAttach(Context context) {
         super.onAttach(context);
-        this.mTopChartGenresFetchRunnable = new GenreEntry.GenreFetcherRunnable(this, context, this, R.string.top_menu_top_charts) { // from class: com.google.android.music.ui.explore.TopChartsFragment.3
+        this.mTopChartGenresFetchRunnable = new GenreEntry.GenreFetcherRunnable(context, this, R.string.top_menu_top_charts) { // from class: com.google.android.music.ui.explore.TopChartsFragment.3
             @Override // com.google.android.music.ui.common.GenreEntry.GenreFetcherRunnable
             protected List<GenreRefJson> fetchGenres(Context context2) {
                 TopChartAllGenresJson topChartAllGenresJson;
@@ -224,7 +224,7 @@ public class TopChartsFragment extends ToolbarFilterRecyclerFragment<GenreEntry>
         SegmentedRecyclerAdapter.AdapterSegment adapterSegment = this.mAdapters.get(Integer.valueOf(id));
         if (adapterSegment == null) {
             if (id == 0) {
-                adapterSegment = new TopChartsTracksAdapter();
+                adapterSegment = new TopChartsTracksAdapter(this);
             } else if (id == 1) {
                 adapterSegment = new TopChartsAlbumsAdapter(this);
             }

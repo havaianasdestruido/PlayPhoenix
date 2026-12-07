@@ -310,7 +310,7 @@ public class DiskCache implements Cache {
                     throw th;
                 }
                 try {
-                    Entry<T> newEntry = newEntry(key, defaultInstance.getParserForType().parseFrom(inputStream), snapshot, readPolicy);
+                    Entry<T> newEntry = newEntry(key, (T) defaultInstance.getParserForType().parseFrom(inputStream), snapshot, readPolicy);
                     IOUtils.safeClose(inputStream);
                     IOUtils.safeClose(snapshot);
                     return newEntry;

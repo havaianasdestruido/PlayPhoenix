@@ -115,7 +115,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
         if (this.headerLayout != null) {
             SparseArray<? extends Parcelable> sparseArray2 = new SparseArray<>();
-            this.headerLayout.saveHierarchyState(sparseArray2);
+            this.headerLayout.saveHierarchyState((SparseArray) sparseArray2);
             bundle.putSparseParcelableArray("android:menu:header", sparseArray2);
         }
         return bundle;
@@ -479,7 +479,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
                     if (actionView != null) {
                         ParcelableSparseArray parcelableSparseArray = new ParcelableSparseArray();
                         actionView.saveHierarchyState(parcelableSparseArray);
-                        sparseArray.put(menuItem.getItemId(), parcelableSparseArray);
+                        ((SparseArray) sparseArray).put(menuItem.getItemId(), parcelableSparseArray);
                     }
                 }
             }

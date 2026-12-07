@@ -79,7 +79,7 @@ public class MusicWearableListenerService extends LifecycleLoggedWearableDataLis
 
     /* loaded from: classes2.dex */
     private final class MyGoogleApiClientCallbacks implements GoogleApiClient.ConnectionCallbacks {
-        private MyGoogleApiClientCallbacks(final MusicWearableListenerService this$0) {
+        private MyGoogleApiClientCallbacks() {
         }
 
         @Override // com.google.android.gms.common.api.GoogleApiClient.ConnectionCallbacks

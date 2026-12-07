@@ -48,7 +48,7 @@ public class zzlq extends zzpe {
     public void zzcz() {
         zzqh zza;
         int i = 0;
-        final zzow zzowVar = null;
+        zzow zzowVar = null;
         try {
             synchronized (this.zzrU) {
                 zza = zzpi.zza(this.zzPV);
