@@ -54,7 +54,7 @@ public class QueryCall {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzbex
         public void zza(zzbfy zzbfyVar) throws RemoteException {
-            zzbfyVar.zzVV().zza(this.zzcqn, new zzbga((zzyr.zzb) this, Response.class));
+            zzbfyVar.zzVV().zza(this.zzcqn, new zzbga((com.google.android.gms.internal.zzyr.zzb) this, Response.class));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */

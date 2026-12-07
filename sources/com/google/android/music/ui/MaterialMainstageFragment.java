@@ -137,7 +137,7 @@ public class MaterialMainstageFragment extends BaseFragment implements LoaderMan
         super.onActivityCreated(savedInstanceState);
         this.mRecyclerView.setLayoutManager(new StaggeredGridLayoutManager(getResources().getInteger(R.integer.large_card_columns), 1));
         this.mRecyclerView.addItemDecoration(new MainstageItemDecoration(getResources()));
-        RecyclerAdapter recyclerAdapter = new RecyclerAdapter(this.mMusicEventLogger, getNetworkConnectivityMonitor(), this.mMusicPreferences);
+        RecyclerAdapter recyclerAdapter = new RecyclerAdapter(this, this.mMusicEventLogger, getNetworkConnectivityMonitor(), this.mMusicPreferences);
         this.mRecyclerAdapter = recyclerAdapter;
         recyclerAdapter.setHasStableIds(true);
         this.mTopSituationsAdapter = new SituationCardHelper.TopSituationsAdapter(this);

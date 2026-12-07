@@ -462,4 +462,39 @@ public abstract class ContainerDescriptor implements Parcelable {
         }
         document.setId(j);
     }
+
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type;
+        static {
+            int[] iArr = new int[Type.values().length];
+            $SwitchMap$com$google$android$music$store$ContainerDescriptor$Type = iArr;
+            iArr[Type.RADIO.ordinal()] = 1;
+            iArr[Type.LUCKY_RADIO.ordinal()] = 2;
+            iArr[Type.CACHED_MUSIC_PLAYLIST.ordinal()] = 3;
+            iArr[Type.RECENTLY_ADDED_PLAYLIST.ordinal()] = 4;
+            iArr[Type.STORE_PLAYLIST.ordinal()] = 5;
+            iArr[Type.THUMBS_UP_PLAYLIST.ordinal()] = 6;
+            iArr[Type.ALL_SONGS_MY_LIBRARY.ordinal()] = 7;
+            iArr[Type.KEPT_AND_CACHED_MUSIC_PLAYLIST.ordinal()] = 8;
+            iArr[Type.ALL_SIDELOADED.ordinal()] = 9;
+            iArr[Type.PODCAST_SERIES.ordinal()] = 10;
+            iArr[Type.NAUTILUS_ALBUM.ordinal()] = 11;
+            iArr[Type.ALBUM.ordinal()] = 12;
+            iArr[Type.NAUTILUS_ARTIST.ordinal()] = 13;
+            iArr[Type.ARTIST.ordinal()] = 14;
+            iArr[Type.ARTIST_SHUFFLE.ordinal()] = 15;
+            iArr[Type.TOP_SONGS_ARTIST.ordinal()] = 16;
+            iArr[Type.SHARED_WITH_ME_PLAYLIST.ordinal()] = 17;
+            iArr[Type.PLAYLIST.ordinal()] = 18;
+            iArr[Type.ALL_SONGS_IN_A_GENRE.ordinal()] = 19;
+            iArr[Type.NAUTILUS_SINGLE_SONG.ordinal()] = 20;
+            iArr[Type.SINGLE_SONG.ordinal()] = 21;
+            iArr[Type.SEARCH_RESULTS.ordinal()] = 22;
+            iArr[Type.SINGLE_PODCAST_EPISODE.ordinal()] = 23;
+            iArr[Type.PODCAST_PODLIST.ordinal()] = 24;
+            iArr[Type.TOP_SONGS_GENRE.ordinal()] = 25;
+            iArr[Type.TOP_SONGS_IN_ALL_ACCESS.ordinal()] = 26;
+            iArr[Type.WS_INSTANT_MIX.ordinal()] = 27;
+        }
+    }
 }

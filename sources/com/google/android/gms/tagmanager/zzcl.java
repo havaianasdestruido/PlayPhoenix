@@ -194,7 +194,7 @@ public class zzcl {
         zza(new zzy());
         zza(new zzab());
         zza(new zzaf(this));
-        zza(new zzak());
+        zza(new com.google.android.gms.tagmanager.zzak());
         zza(new zzal());
         zza(new zzax(context));
         zza(new zzay());

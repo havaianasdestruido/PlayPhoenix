@@ -165,10 +165,6 @@ public abstract class MapCollections<K, V> {
         EntrySet() {
         }
 
-        public /* bridge */ /* synthetic */ boolean add(Object obj) {
-            return add((Map.Entry) ((Map.Entry) obj));
-        }
-
         public boolean add(Map.Entry<K, V> entry) {
             throw new UnsupportedOperationException();
         }

@@ -53,8 +53,8 @@ class NotificationAlarmHelper {
     }
 
     Pair<GregorianCalendar, GregorianCalendar> getNextNotificationWindow(GregorianCalendar now) {
-        Object gregorianCalendar;
-        Object gregorianCalendar2;
+        GregorianCalendar gregorianCalendar;
+        GregorianCalendar gregorianCalendar2;
         boolean isBefore = this.mStartTime.isBefore(this.mEndTime);
         if (isBefore) {
             gregorianCalendar = new GregorianCalendar(this.mStartDate.mYear, this.mStartDate.mMonth, this.mStartDate.mDay, this.mStartTime.mHour, this.mStartTime.mMinute, this.mStartTime.mSecond);
@@ -64,7 +64,7 @@ class NotificationAlarmHelper {
         }
         GregorianCalendar gregorianCalendar3 = new GregorianCalendar(this.mStartDate.mYear, this.mStartDate.mMonth, this.mStartDate.mDay, this.mEndTime.mHour, this.mEndTime.mMinute, this.mEndTime.mSecond);
         if (now.before(gregorianCalendar)) {
-            return new Pair<java.util.Calendar, java.util.Calendar>(gregorianCalendar, gregorianCalendar3);
+            return new Pair<GregorianCalendar, GregorianCalendar>(gregorianCalendar, gregorianCalendar3);
         }
         if (isBefore) {
             gregorianCalendar2 = new GregorianCalendar(this.mEndDate.mYear, this.mEndDate.mMonth, this.mEndDate.mDay, this.mEndTime.mHour, this.mEndTime.mMinute, this.mEndTime.mSecond);

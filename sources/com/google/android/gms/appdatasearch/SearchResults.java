@@ -169,7 +169,8 @@ public class SearchResults extends com.google.android.gms.common.internal.safepa
     }
 
     /* renamed from: iterator */
-    public Iterator<Result> iterator2() {
+    @Override
+    public Iterator<Result> iterator() {
         return new ResultIterator();
     }
 

@@ -81,6 +81,6 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         ListAdapter adapter = getAdapter();
         setAdapter(null);
         setText(convertSelectionToString(selectedItem));
-        setAdapter(adapter);
+        setAdapter((ListAdapter & Filterable) adapter);
     }
 }

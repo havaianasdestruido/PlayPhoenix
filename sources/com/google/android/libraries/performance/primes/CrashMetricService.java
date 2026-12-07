@@ -287,16 +287,9 @@ public final class CrashMetricService extends AbstractMetricService implements P
             CrashMetricService.this.setActiveComponentName(null);
             if (CrashMetricService.this.deferPrimesStats.get()) {
                 PrimesExecutors.handleFuture(CrashMetricService.this.getListeningScheduledExecutorService().submit(new Runnable() { // from class: com.google.android.libraries.performance.primes.CrashMetricService$1$$Lambda$0
-                    private final CrashMetricService.AnonymousClass1 arg$1;
-
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    {
-                        this.arg$1 = this;
-                    }
-
                     @Override // java.lang.Runnable
                     public void run() {
-                        this.arg$1.lambda$onAppToBackground$0$CrashMetricService$1();
+                        lambda$onAppToBackground$0$CrashMetricService$1();
                     }
                 }));
             }

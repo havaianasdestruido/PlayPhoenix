@@ -38,7 +38,7 @@ public class zzc implements Parcelable.Creator<zzb> {
         StringBuilder sb = new StringBuilder(37);
         sb.append("Overread allowed size end=");
         sb.append(zzdA);
-        throw new zzb.zza(sb.toString(), parcel);
+        throw new com.google.android.gms.common.internal.safeparcel.zzb.zza(sb.toString(), parcel);
     }
 
     @Override // android.os.Parcelable.Creator

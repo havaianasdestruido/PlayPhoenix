@@ -2,7 +2,7 @@ package com.google.android.gms.maps.model;
 
 /* loaded from: classes.dex */
 public final class CustomCap extends Cap {
-    public CustomCap(BitmapDescriptor b, float w) { super(b, w); }
+    public CustomCap(BitmapDescriptor b, float w) { super(3); }
     public final BitmapDescriptor bitmapDescriptor;
     public final float refWidth;
 

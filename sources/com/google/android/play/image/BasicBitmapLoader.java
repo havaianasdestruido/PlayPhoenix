@@ -256,7 +256,7 @@ public class BasicBitmapLoader implements BitmapLoader {
 
             @Override // com.android.volley.Response.Listener
             public void onResponse(Object obj) {
-                this.arg$1.lambda$get$0$BasicBitmapLoader(this.arg$2, (Bitmap) obj);
+                this.arg$1.lambda$get$0$BasicBitmapLoader((Bitmap) obj, this.arg$2);
             }
         }, new Response.ErrorListener() { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$1
             private final BasicBitmapLoader arg$1;

@@ -491,10 +491,7 @@ public abstract class e extends d {
             throw new a(e3);
         } catch (IOException e4) {
             throw new a(e4);
-        } catch (ClassNotFoundException e5) {
-            throw new a(e5);
-        } catch (NoSuchMethodException e6) {
-            throw new a(e6);
+
         } catch (NullPointerException e7) {
             throw new a(e7);
         }

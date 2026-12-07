@@ -129,7 +129,7 @@ public class MyRadioFragment extends MediaListRecyclerFragment {
             } else {
                 string = getString(R.string.radio_my_stations_title);
             }
-            this.mMyStationsAdapter = new RadioRecyclerAdapter(string, this.mContextMenuDelegate, 102);
+            this.mMyStationsAdapter = new RadioRecyclerAdapter(this, string, this.mContextMenuDelegate, 102);
         }
         return this.mMyStationsAdapter;
     }
@@ -142,7 +142,7 @@ public class MyRadioFragment extends MediaListRecyclerFragment {
             } else {
                 string = getString(R.string.radio_recent_stations_title);
             }
-            RadioRecyclerAdapter radioRecyclerAdapter = new RadioRecyclerAdapter(string, this.mContextMenuDelegate, 101);
+            RadioRecyclerAdapter radioRecyclerAdapter = new RadioRecyclerAdapter(this, string, this.mContextMenuDelegate, 101);
             this.mRecentStationsAdapter = radioRecyclerAdapter;
             radioRecyclerAdapter.setSegmentParameters(0, 4);
         }
@@ -169,7 +169,7 @@ public class MyRadioFragment extends MediaListRecyclerFragment {
         private final QueuedImpressionLoggingHelper mImpressionLoggingHelper;
         private final int mSegmentId;
 
-        private RadioRecyclerAdapter(final MyRadioFragment this$0, Fragment fragment, String title, PlayCardView.ContextMenuDelegate menuDelegate, int segmentId) {
+        private RadioRecyclerAdapter(Fragment fragment, String title, PlayCardView.ContextMenuDelegate menuDelegate, int segmentId) {
             super(fragment.getActivity(), title, null, menuDelegate);
             this.mSegmentId = segmentId;
             this.mImpressionLoggingHelper = new QueuedImpressionLoggingHelper(fragment, Factory.getMusicEventLogger(fragment.getContext()));

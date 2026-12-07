@@ -237,7 +237,6 @@ public class AdvertisingIdClient {
             if (this.mContext == null || this.zzsl == null) {
                 return;
             }
-            Throwable e = null;
             try {
                 if (this.zzsn) {
                     com.google.android.gms.common.stats.zza.zzAu().zza(this.mContext, this.zzsl);
@@ -251,10 +250,9 @@ public class AdvertisingIdClient {
                 this.zzsm = null;
                 this.zzsl = null;
             } catch (Throwable th) {
-                e = th;
                 str = "AdvertisingIdClient";
                 str2 = "AdvertisingIdClient unbindService failed.";
-                Log.i(str, str2, e);
+                Log.i(str, str2, th);
                 this.zzsn = false;
                 this.zzsm = null;
                 this.zzsl = null;

@@ -92,7 +92,7 @@ public class DataLayer {
             }
 
             @Override // com.google.android.gms.tagmanager.DataLayer.zzc
-            public void zza(List<zza> list, long j) {
+            public void zza(List<DataLayer.zza> list, long j) {
             }
 
             @Override // com.google.android.gms.tagmanager.DataLayer.zzc

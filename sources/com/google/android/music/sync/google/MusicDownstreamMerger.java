@@ -329,8 +329,6 @@ class MusicDownstreamMerger extends DownstreamMerger {
                 Log.w("MusicSyncAdapter", valueOf2.length() != 0 ? "Failed to process a playlist entry update for item id: ".concat(valueOf2) : new String("Failed to process a playlist entry update for item id: "));
                 return false;
             }
-            Log.e(this.mTag, "Unable to merge a playlist entry.  Skipping entry.", e);
-            return false;
         }
 
         private boolean processMergePlaylistImpl(SyncablePlaylist serverPlaylist, SyncablePlaylist clientPlaylist) {
@@ -605,8 +603,6 @@ class MusicDownstreamMerger extends DownstreamMerger {
                 sb6.append(valueOf3);
                 throw new InvalidDataException(sb6.toString());
             }
-            Log.e(this.mTag, "Unable to merge a radio station.  Skipping.", e);
-            return false;
         }
 
         private boolean processMergeBlacklistItemImpl(SyncableBlacklistItem serverBlacklistItem, SyncableBlacklistItem clientBlacklistItem) {

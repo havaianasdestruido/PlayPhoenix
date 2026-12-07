@@ -280,7 +280,7 @@ public class NewReleasesFragment extends ToolbarFilterRecyclerFragment<GenreEntr
 
     /* loaded from: classes2.dex */
     private class NewReleasePhllConfigurator extends GenericRecyclerPhllConfigurator {
-        private NewReleasePhllConfigurator(final NewReleasesFragment this$0, BaseActivity activity) {
+        private NewReleasePhllConfigurator(BaseActivity activity) {
             super(activity);
         }
 

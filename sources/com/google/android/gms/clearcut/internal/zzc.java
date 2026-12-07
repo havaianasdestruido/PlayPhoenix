@@ -15,7 +15,7 @@ public class zzc extends zzl<com.google.android.gms.clearcut.internal.zzh> {
         super(context, looper, 40, zzgVar, connectionCallbacks, onConnectionFailedListener);
     }
 
-    public void zza(zzg zzgVar, LogEventParcelable logEventParcelable) throws RemoteException {
+    public void zza(com.google.android.gms.clearcut.internal.zzg zzgVar, LogEventParcelable logEventParcelable) throws RemoteException {
         ((com.google.android.gms.clearcut.internal.zzh) zzzw()).zza(zzgVar, logEventParcelable);
     }
 

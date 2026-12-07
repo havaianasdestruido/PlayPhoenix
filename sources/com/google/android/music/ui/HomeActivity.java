@@ -582,4 +582,26 @@ public class HomeActivity extends BaseActivity {
             return super.getHelpContext();
         }
     }
+
+    static /* synthetic */ class AnonymousClass3 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$android$music$ui$HomeActivity$Screen;
+        static {
+            int[] iArr = new int[Screen.values().length];
+            $SwitchMap$com$google$android$music$ui$HomeActivity$Screen = iArr;
+            iArr[Screen.MAINSTAGE.ordinal()] = 1;
+            iArr[Screen.ADAPTIVE_HOME.ordinal()] = 2;
+            iArr[Screen.RECENTS.ordinal()] = 3;
+            iArr[Screen.PODCASTS.ordinal()] = 4;
+            iArr[Screen.MY_LIBRARY.ordinal()] = 5;
+            iArr[Screen.BROWSE_STATIONS.ordinal()] = 6;
+            iArr[Screen.TOP_CHARTS.ordinal()] = 7;
+            iArr[Screen.NEW_RELEASES.ordinal()] = 8;
+            iArr[Screen.SHOP.ordinal()] = 9;
+            iArr[Screen.UPGRADE_TO_FAMILY.ordinal()] = 10;
+            iArr[Screen.SETTINGS.ordinal()] = 11;
+            iArr[Screen.HELP.ordinal()] = 12;
+            iArr[Screen.NO_CONTENT.ordinal()] = 13;
+            iArr[Screen.ACCOUNT.ordinal()] = 14;
+        }
+    }
 }

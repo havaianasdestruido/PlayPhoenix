@@ -224,7 +224,7 @@ public class TopChartsFragment extends ToolbarFilterRecyclerFragment<GenreEntry>
         SegmentedRecyclerAdapter.AdapterSegment adapterSegment = this.mAdapters.get(Integer.valueOf(id));
         if (adapterSegment == null) {
             if (id == 0) {
-                adapterSegment = new TopChartsTracksAdapter();
+                adapterSegment = new TopChartsTracksAdapter(this);
             } else if (id == 1) {
                 adapterSegment = new TopChartsAlbumsAdapter(this);
             }

@@ -181,8 +181,7 @@ public abstract class r<T extends IInterface> implements t {
         this.f201a = new a();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void a() {
+    private void a() {
         ServiceConnection serviceConnection = this.j;
         if (serviceConnection != null) {
             try {

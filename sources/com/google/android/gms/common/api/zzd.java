@@ -123,13 +123,13 @@ public abstract class zzd<O extends Api.ApiOptions> {
 
     private <A extends Api.zzb, T extends zzyr.zza<? extends Result, A>> T zza(int i, T t) {
         t.zzxu();
-        this.zzaKC.zza((zzd) this, i, t);
+        this.zzaKC.zza(this, i, (zzyr.zza<? extends Result, Api.zzb>) t);
         return t;
     }
 
     private <TResult, A extends Api.zzb> Task<TResult> zza(int i, zzaao<A, TResult> zzaaoVar) {
         TaskCompletionSource<TResult> taskCompletionSource = new TaskCompletionSource<>();
-        this.zzaKC.zza((zzd) this, i, zzaaoVar, taskCompletionSource, this.zzaKB);
+        this.zzaKC.zza(this, i, (zzaao<Api.zzb, TResult>) zzaaoVar, taskCompletionSource, this.zzaKB);
         return taskCompletionSource.getTask();
     }
 

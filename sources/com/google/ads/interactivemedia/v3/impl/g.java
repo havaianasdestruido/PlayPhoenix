@@ -101,7 +101,7 @@ public class g implements AdsLoader {
         /* renamed from: a */
         public void onPostExecute(String str) {
             this.b.setAdTagUrl(str);
-            g.this.mFieldB.b(new w(w.b.adsLoader, w.c.requestAds, this.c, com.google.ads.interactivemedia.v3.impl.data.i.create(this.mFieldB, g.this.c(), g.this.d(), g.this.i, g.this.e(), g.this.f())));
+            g.this.mFieldB.b(new w(w.b.adsLoader, w.c.requestAds, this.c, com.google.ads.interactivemedia.v3.impl.data.i.create(this.b, g.this.c(), g.this.d(), g.this.i, g.this.e(), g.this.f())));
         }
     }
 

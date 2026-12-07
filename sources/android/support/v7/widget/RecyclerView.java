@@ -3942,6 +3942,7 @@ public class RecyclerView extends ViewGroup implements NestedScrollingChild2, Ne
 
         void recycleViewHolderInternal(ViewHolder viewHolder) {
             boolean z;
+            boolean r1 = false;
             if (viewHolder.isScrap() || viewHolder.itemView.getParent() != null) {
                 StringBuilder sb = new StringBuilder();
                 sb.append("Scrapped or attached views may not be recycled. isScrap:");
