@@ -4,6 +4,7 @@ package com.google.android.gms.maps.model;
 public final class Dash extends PatternItem {
     public Dash(float len) {
         super(0, Float.valueOf(len));
+        this.length = len;
     }
     public final float length;
 
