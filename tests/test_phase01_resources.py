@@ -52,7 +52,10 @@ class Phase01ResourceTests(unittest.TestCase):
     def test_redundant_ldrtl_v17_styles_are_consolidated(self):
         base = ROOT / "resources/res/values-ldrtl/styles.xml"
         redundant = ROOT / "resources/res/values-ldrtl-v17/styles.xml"
+        qualifier_marker = ROOT / "resources/res/values-ldrtl-v17/phase01_empty.xml"
         self.assertFalse(redundant.exists())
+        self.assertEqual("resources", ET.parse(qualifier_marker).getroot().tag)
+        self.assertEqual(0, len(ET.parse(qualifier_marker).getroot()))
         root = ET.parse(base).getroot()
         styles = [node.attrib["name"] for node in root.findall("style")]
         self.assertEqual(29, len(styles))
