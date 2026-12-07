@@ -87,7 +87,7 @@ public class c {
 
         public StringBuilder a(StringBuilder sb, Iterator<? extends Map.Entry<?, ?>> it) {
             try {
-                a(sb, it);
+                a((Appendable) sb, it);
                 return sb;
             } catch (IOException e) {
                 throw new AssertionError(e);
