@@ -1,0 +1,62 @@
+{
+  "description": "Phase 00 snapshot integrity manifest. `immutable_files` must never change; `phase00_mutable_trees` record the initial decompilation state and are enforced only with --strict-snapshot so reviewed Phase 01-03 repairs remain possible.",
+  "fixture": {
+    "path": "tests/fixtures/tone_440hz_2s.wav",
+    "sha256": "a7b6b3b123aedd12cf935cad0ae7a05bab3b5117b0702ae6e6b57e029559ef69",
+    "size_bytes": 176444
+  },
+  "immutable_files": {
+    "bin/og/com.google.android.music_8.22.8261-1.P-82611_minAPI16(nodpi)_apkmirror.com.apk": {
+      "sha256": "472eb568f6dc618dbfe8837d885888c98b7d25db8e775f0b87fabe5b61a6bb01",
+      "size_bytes": 15921930
+    },
+    "resources/META-INF/CERT.RSA": {
+      "sha256": "d005b03afc212bac4280efd8a4786515a7c4acf0be6619fc08f4da3eaa1a6c34",
+      "size_bytes": 1580
+    },
+    "resources/android-support-multidex.version.txt": {
+      "sha256": "3ae251d4d9d7d6cac914ff1377606ff45e67317dcee62020c5fd797a009f6be4",
+      "size_bytes": 53
+    },
+    "resources/build-data.properties": {
+      "sha256": "28f93b2fad7991a497060107c75c0424d81509a504a14b0cd9061d064459c232",
+      "size_bytes": 1052
+    },
+    "resources/classes.dex": {
+      "sha256": "70f6e65bebe12a5f734f1123794b2beb0b12a4a61cc0d8ef1d6ad029aca7ae6c",
+      "size_bytes": 9997872
+    },
+    "resources/classes2.dex": {
+      "sha256": "9350a71d24127e366fc5baee556f00ef0a2289dd603e5c4180f633fa33ca3c17",
+      "size_bytes": 8239764
+    }
+  },
+  "phase00_mutable_trees": {
+    "PLAN.md": {
+      "bytes": 11181,
+      "files": 1,
+      "tree_sha256": "ea7618999b454eed391e01e0ffe9d30e3292fa1ad45449f393c2c68eaea54e84"
+    },
+    "resources/AndroidManifest.xml": {
+      "bytes": 56717,
+      "files": 1,
+      "tree_sha256": "235e44dc9d05a134652d34e79f91d2e7149343e6c01e5cb0b44adbe2da59a05c"
+    },
+    "resources/assets": {
+      "bytes": 9309,
+      "files": 5,
+      "tree_sha256": "39deb3b1e163dca6c1b5e83513ad9c14e527f47713a68fa914a299d6d0434bb5"
+    },
+    "resources/res": {
+      "bytes": 11461028,
+      "files": 3498,
+      "tree_sha256": "f823a90a0a18dea964843cdde4df042638773107024a4a64d51fe018bac53dda"
+    },
+    "sources": {
+      "bytes": 46221796,
+      "files": 7587,
+      "tree_sha256": "813b57ed94caab919d8f6f873c553b1acc8974625dc297c3ec4d551441277727"
+    }
+  },
+  "schema": 1
+}

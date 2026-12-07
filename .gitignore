@@ -1,0 +1,54 @@
+# Gradle and Android build outputs — generated files never belong in Git
+.gradle/
+build/
+**/build/
+.cxx/
+.externalNativeBuild/
+captures/
+out/
+output-metadata.json
+
+# Generated packages / DEX / compiled classes.
+# Note: the original reference APK in bin/og/ and resources/classes*.dex are
+# already tracked from the initial import and remain immutable reference inputs
+# (enforced by scripts/phase00_audit.py). Never add NEW binaries to Git.
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Machine-local Android SDK / IDE configuration
+local.properties
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Signing material and machine-local secrets — never commit new keys.
+# The legacy resources/com/google/api/client/googleapis/google.jks was already
+# tracked in main from the original APK extraction; Phase 00 leaves it untouched,
+# Phase 01 excludes it from packaging, and Phase 02 untracks it (see docs/PHASE_00_BASELINE.md M-06).
+*.keystore
+*.jks
+keystore.properties
+signing.properties
+secrets.properties
+google-services.json
+
+# Python tooling caches (stdlib audit and fixture generator)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Sandbox / agent scratch directories
+.arena/
