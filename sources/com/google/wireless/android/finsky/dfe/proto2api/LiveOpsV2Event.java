@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LiveOpsV2Event extends GeneratedMessageLite<LiveOpsV2Event, Builder> implements LiveOpsV2EventOrBuilder {
+public final class LiveOpsV2Event extends GeneratedMessageLite<LiveOpsV2Event, LiveOpsV2Event.Builder> implements LiveOpsV2EventOrBuilder {
     private static final LiveOpsV2Event DEFAULT_INSTANCE;
     private static volatile Parser<LiveOpsV2Event> PARSER;
     private byte memoizedIsInitialized = 2;

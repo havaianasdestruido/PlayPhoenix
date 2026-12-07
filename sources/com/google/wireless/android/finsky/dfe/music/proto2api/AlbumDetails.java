@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AlbumDetails extends GeneratedMessageLite<AlbumDetails, Builder> implements AlbumDetailsOrBuilder {
+public final class AlbumDetails extends GeneratedMessageLite<AlbumDetails, AlbumDetails.Builder> implements AlbumDetailsOrBuilder {
     private static final AlbumDetails DEFAULT_INSTANCE;
     private static volatile Parser<AlbumDetails> PARSER;
 

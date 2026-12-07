@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class CertificateSet extends GeneratedMessageLite<CertificateSet, Builder> implements CertificateSetOrBuilder {
+public final class CertificateSet extends GeneratedMessageLite<CertificateSet, CertificateSet.Builder> implements CertificateSetOrBuilder {
     private static final CertificateSet DEFAULT_INSTANCE;
     private static volatile Parser<CertificateSet> PARSER;
 

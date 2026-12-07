@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class VideoCollectionContainer extends GeneratedMessageLite<VideoCollectionContainer, Builder> implements VideoCollectionContainerOrBuilder {
+public final class VideoCollectionContainer extends GeneratedMessageLite<VideoCollectionContainer, VideoCollectionContainer.Builder> implements VideoCollectionContainerOrBuilder {
     private static final VideoCollectionContainer DEFAULT_INSTANCE;
     private static volatile Parser<VideoCollectionContainer> PARSER;
 

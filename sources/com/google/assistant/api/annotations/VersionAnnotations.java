@@ -27,7 +27,7 @@ public final class VersionAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class VersionRange extends GeneratedMessageLite<VersionRange, Builder> implements VersionRangeOrBuilder {
+    public static final class VersionRange extends GeneratedMessageLite<VersionRange, VersionRange.Builder> implements VersionRangeOrBuilder {
         private static final VersionRange DEFAULT_INSTANCE;
         private static volatile Parser<VersionRange> PARSER;
 
@@ -128,7 +128,7 @@ public final class VersionAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class VersionRangeList extends GeneratedMessageLite<VersionRangeList, Builder> implements VersionRangeListOrBuilder {
+    public static final class VersionRangeList extends GeneratedMessageLite<VersionRangeList, VersionRangeList.Builder> implements VersionRangeListOrBuilder {
         private static final VersionRangeList DEFAULT_INSTANCE;
         private static volatile Parser<VersionRangeList> PARSER;
 
@@ -190,7 +190,7 @@ public final class VersionAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class VersionLog extends GeneratedMessageLite<VersionLog, Builder> implements VersionLogOrBuilder {
+    public static final class VersionLog extends GeneratedMessageLite<VersionLog, VersionLog.Builder> implements VersionLogOrBuilder {
         private static final VersionLog DEFAULT_INSTANCE;
         private static volatile Parser<VersionLog> PARSER;
 

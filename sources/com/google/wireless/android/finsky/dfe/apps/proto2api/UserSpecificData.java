@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class UserSpecificData extends GeneratedMessageLite<UserSpecificData, Builder> implements UserSpecificDataOrBuilder {
+public final class UserSpecificData extends GeneratedMessageLite<UserSpecificData, UserSpecificData.Builder> implements UserSpecificDataOrBuilder {
     private static final UserSpecificData DEFAULT_INSTANCE;
     private static volatile Parser<UserSpecificData> PARSER;
 

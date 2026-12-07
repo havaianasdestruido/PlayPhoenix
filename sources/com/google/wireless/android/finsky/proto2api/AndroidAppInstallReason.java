@@ -14,7 +14,7 @@ public final class AndroidAppInstallReason {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AndroidInstallRequestReason extends GeneratedMessageLite<AndroidInstallRequestReason, Builder> implements AndroidInstallRequestReasonOrBuilder {
+    public static final class AndroidInstallRequestReason extends GeneratedMessageLite<AndroidInstallRequestReason, AndroidInstallRequestReason.Builder> implements AndroidInstallRequestReasonOrBuilder {
         private static final AndroidInstallRequestReason DEFAULT_INSTANCE;
         private static volatile Parser<AndroidInstallRequestReason> PARSER;
         public static final GeneratedMessageLite.GeneratedExtension<MessageSet, AndroidInstallRequestReason> messageSetExtension;

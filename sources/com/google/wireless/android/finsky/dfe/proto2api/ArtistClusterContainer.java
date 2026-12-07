@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ArtistClusterContainer extends GeneratedMessageLite<ArtistClusterContainer, Builder> implements ArtistClusterContainerOrBuilder {
+public final class ArtistClusterContainer extends GeneratedMessageLite<ArtistClusterContainer, ArtistClusterContainer.Builder> implements ArtistClusterContainerOrBuilder {
     private static final ArtistClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<ArtistClusterContainer> PARSER;
 

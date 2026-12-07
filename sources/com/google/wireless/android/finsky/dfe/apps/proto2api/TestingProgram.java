@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class TestingProgram extends GeneratedMessageLite<TestingProgram, Builder> implements TestingProgramOrBuilder {
+public final class TestingProgram extends GeneratedMessageLite<TestingProgram, TestingProgram.Builder> implements TestingProgramOrBuilder {
     private static final TestingProgram DEFAULT_INSTANCE;
     private static volatile Parser<TestingProgram> PARSER;
     private int bitField0_;

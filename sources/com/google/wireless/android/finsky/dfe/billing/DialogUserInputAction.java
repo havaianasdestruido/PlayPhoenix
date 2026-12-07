@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DialogUserInputAction extends GeneratedMessageLite<DialogUserInputAction, Builder> implements DialogUserInputActionOrBuilder {
+public final class DialogUserInputAction extends GeneratedMessageLite<DialogUserInputAction, DialogUserInputAction.Builder> implements DialogUserInputActionOrBuilder {
     private static final DialogUserInputAction DEFAULT_INSTANCE;
     private static volatile Parser<DialogUserInputAction> PARSER;
     private int bitField0_;

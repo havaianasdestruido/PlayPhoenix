@@ -24,7 +24,7 @@ public final class NumberedItemV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NumberedItemList extends GeneratedMessageLite<NumberedItemList, Builder> implements NumberedItemListOrBuilder {
+    public static final class NumberedItemList extends GeneratedMessageLite<NumberedItemList, NumberedItemList.Builder> implements NumberedItemListOrBuilder {
         private static final NumberedItemList DEFAULT_INSTANCE;
         private static volatile Parser<NumberedItemList> PARSER;
         private int itemDividerLineColorTypeCase_;
@@ -132,7 +132,7 @@ public final class NumberedItemV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NumberedItemDescriptor extends GeneratedMessageLite<NumberedItemDescriptor, Builder> implements NumberedItemDescriptorOrBuilder {
+    public static final class NumberedItemDescriptor extends GeneratedMessageLite<NumberedItemDescriptor, NumberedItemDescriptor.Builder> implements NumberedItemDescriptorOrBuilder {
         private static final NumberedItemDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<NumberedItemDescriptor> PARSER;
         private String a11YText_ = "";

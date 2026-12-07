@@ -9,7 +9,7 @@ import com.google.android.music.navigation.OpenMetajamItemCallback;
 import com.google.android.music.preferences.MusicPreferences;
 
 /* loaded from: classes.dex */
-public abstract class UrlPlayAction implements UrlAction<Input, Result> {
+public abstract class UrlPlayAction implements UrlAction<UrlPlayAction.Input, UrlPlayAction.Result> {
 
     /* loaded from: classes.dex */
     public static abstract class Result {

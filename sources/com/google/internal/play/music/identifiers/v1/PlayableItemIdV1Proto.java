@@ -17,7 +17,7 @@ public final class PlayableItemIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PlayableItemId extends GeneratedMessageLite<PlayableItemId, Builder> implements PlayableItemIdOrBuilder {
+    public static final class PlayableItemId extends GeneratedMessageLite<PlayableItemId, PlayableItemId.Builder> implements PlayableItemIdOrBuilder {
         private static final PlayableItemId DEFAULT_INSTANCE;
         private static volatile Parser<PlayableItemId> PARSER;
         private int typeCase_ = 0;

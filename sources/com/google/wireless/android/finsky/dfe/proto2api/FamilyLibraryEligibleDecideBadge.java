@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class FamilyLibraryEligibleDecideBadge extends GeneratedMessageLite<FamilyLibraryEligibleDecideBadge, Builder> implements FamilyLibraryEligibleDecideBadgeOrBuilder {
+public final class FamilyLibraryEligibleDecideBadge extends GeneratedMessageLite<FamilyLibraryEligibleDecideBadge, FamilyLibraryEligibleDecideBadge.Builder> implements FamilyLibraryEligibleDecideBadgeOrBuilder {
     private static final FamilyLibraryEligibleDecideBadge DEFAULT_INSTANCE;
     private static volatile Parser<FamilyLibraryEligibleDecideBadge> PARSER;
     private int bitField0_;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AuditingRule extends GeneratedMessageLite<AuditingRule, Builder> implements AuditingRuleOrBuilder {
+public final class AuditingRule extends GeneratedMessageLite<AuditingRule, AuditingRule.Builder> implements AuditingRuleOrBuilder {
     private static final AuditingRule DEFAULT_INSTANCE;
     private static volatile Parser<AuditingRule> PARSER;
 

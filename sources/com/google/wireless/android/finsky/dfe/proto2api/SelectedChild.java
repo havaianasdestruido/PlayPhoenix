@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SelectedChild extends GeneratedMessageLite<SelectedChild, Builder> implements SelectedChildOrBuilder {
+public final class SelectedChild extends GeneratedMessageLite<SelectedChild, SelectedChild.Builder> implements SelectedChildOrBuilder {
     private static final SelectedChild DEFAULT_INSTANCE;
     private static volatile Parser<SelectedChild> PARSER;
 

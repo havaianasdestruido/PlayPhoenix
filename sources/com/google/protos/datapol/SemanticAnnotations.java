@@ -376,7 +376,7 @@ public final class SemanticAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Qualifier extends GeneratedMessageLite<Qualifier, Builder> implements QualifierOrBuilder {
+    public static final class Qualifier extends GeneratedMessageLite<Qualifier, Qualifier.Builder> implements QualifierOrBuilder {
         private static final Qualifier DEFAULT_INSTANCE;
         private static volatile Parser<Qualifier> PARSER;
 
@@ -477,7 +477,7 @@ public final class SemanticAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LocationQualifier extends GeneratedMessageLite<LocationQualifier, Builder> implements LocationQualifierOrBuilder {
+    public static final class LocationQualifier extends GeneratedMessageLite<LocationQualifier, LocationQualifier.Builder> implements LocationQualifierOrBuilder {
         private static final LocationQualifier DEFAULT_INSTANCE;
         private static volatile Parser<LocationQualifier> PARSER;
 
@@ -539,7 +539,7 @@ public final class SemanticAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class FieldDetails extends GeneratedMessageLite<FieldDetails, Builder> implements FieldDetailsOrBuilder {
+    public static final class FieldDetails extends GeneratedMessageLite<FieldDetails, FieldDetails.Builder> implements FieldDetailsOrBuilder {
         private static final FieldDetails DEFAULT_INSTANCE;
         private static volatile Parser<FieldDetails> PARSER;
         private static final Internal.ListAdapter.Converter<Integer, SemanticType> semanticType_converter_ = new Internal.ListAdapter.Converter<Integer, SemanticType>() { // from class: com.google.protos.datapol.SemanticAnnotations.FieldDetails.1
@@ -608,7 +608,7 @@ public final class SemanticAnnotations {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MessageDetails extends GeneratedMessageLite<MessageDetails, Builder> implements MessageDetailsOrBuilder {
+    public static final class MessageDetails extends GeneratedMessageLite<MessageDetails, MessageDetails.Builder> implements MessageDetailsOrBuilder {
         private static final MessageDetails DEFAULT_INSTANCE;
         private static volatile Parser<MessageDetails> PARSER;
         private static final Internal.ListAdapter.Converter<Integer, SemanticType> semanticType_converter_ = new Internal.ListAdapter.Converter<Integer, SemanticType>() { // from class: com.google.protos.datapol.SemanticAnnotations.MessageDetails.1

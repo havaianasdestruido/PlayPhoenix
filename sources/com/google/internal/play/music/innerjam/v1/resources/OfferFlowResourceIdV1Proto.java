@@ -12,7 +12,7 @@ public final class OfferFlowResourceIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class OfferFlowResourceId extends GeneratedMessageLite<OfferFlowResourceId, Builder> implements OfferFlowResourceIdOrBuilder {
+    public static final class OfferFlowResourceId extends GeneratedMessageLite<OfferFlowResourceId, OfferFlowResourceId.Builder> implements OfferFlowResourceIdOrBuilder {
         private static final OfferFlowResourceId DEFAULT_INSTANCE;
         private static volatile Parser<OfferFlowResourceId> PARSER;
         private String couponCode_ = "";

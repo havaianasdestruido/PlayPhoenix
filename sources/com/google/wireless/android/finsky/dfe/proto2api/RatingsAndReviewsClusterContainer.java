@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class RatingsAndReviewsClusterContainer extends GeneratedMessageLite<RatingsAndReviewsClusterContainer, Builder> implements RatingsAndReviewsClusterContainerOrBuilder {
+public final class RatingsAndReviewsClusterContainer extends GeneratedMessageLite<RatingsAndReviewsClusterContainer, RatingsAndReviewsClusterContainer.Builder> implements RatingsAndReviewsClusterContainerOrBuilder {
     private static final RatingsAndReviewsClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<RatingsAndReviewsClusterContainer> PARSER;
 

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TopChartRankingInfo extends GeneratedMessageLite<TopChartRankingInfo, Builder> implements TopChartRankingInfoOrBuilder {
+public final class TopChartRankingInfo extends GeneratedMessageLite<TopChartRankingInfo, TopChartRankingInfo.Builder> implements TopChartRankingInfoOrBuilder {
     private static final TopChartRankingInfo DEFAULT_INSTANCE;
     private static volatile Parser<TopChartRankingInfo> PARSER;
     private int bitField0_;

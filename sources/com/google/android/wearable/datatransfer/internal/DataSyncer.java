@@ -18,7 +18,7 @@ import java.util.concurrent.TimeoutException;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes2.dex */
-public final class DataSyncer implements Callable<Result> {
+public final class DataSyncer implements Callable<DataSyncer.Result> {
     private final GoogleApiClient mApiClient;
     private boolean mCancelled;
     private final WearableDataApiClient mClient;

@@ -174,7 +174,7 @@ public class PodcastPodlistEpisodeList extends PodcastEpisodeList {
     }
 
     /* loaded from: classes2.dex */
-    public static class MetadataProjection extends Projection<Fields> {
+    public static class MetadataProjection extends Projection<MetadataProjection.Fields> {
 
         /* loaded from: classes2.dex */
         public enum Fields implements Projection.MappedField {

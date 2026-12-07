@@ -8,7 +8,6 @@ import com.google.protobuf.nano.InvalidProtocolBufferNanoException;
 import com.google.protobuf.nano.MessageNano;
 import com.google.wireless.android.skyjam.proto.log.client.DownloadEventInfo;
 import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
-import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
 import java.io.IOException;
 
 /* loaded from: classes2.dex */
@@ -28,23 +27,23 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
     public PlayMusicLogClient.PlaylogMusicClientExtension.WoodstockSessionInfo woodstockSessionInfo;
     public Long clientId = null;
     public Long parentClientId = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEvent = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo navigationEvent = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo signupEvent = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEvent = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo navigationEvent = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo signupEvent = null;
     public Long obfuscatedGaiaId = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo queueEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo queueEventInfo = null;
     public String strObfuscatedGaiaId = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEvent = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo activityEvent = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo debugEventInfo = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo gcmEventInfo = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo pinningEventInfo = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo latencyEventInfo = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo innerjamEventInfo = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo syncEventInfo = null;
-    public PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEvent = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo activityEvent = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo debugEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo gcmEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo pinningEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo latencyEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo innerjamEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo syncEventInfo = null;
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = null;
 
     public MusicClientEvent() {
         this.cachedSize = -1;
@@ -52,11 +51,11 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
 
     @Override // com.google.protobuf.nano.ExtendableMessageNano, com.google.protobuf.nano.MessageNano
     public void writeTo(CodedOutputByteBufferNano output) throws IOException {
-        PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo = this.playerEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo = this.playerEvent;
         if (playerEventInfo != null) {
             output.writeMessage(1, playerEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo navigationEventInfo = this.navigationEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo navigationEventInfo = this.navigationEvent;
         if (navigationEventInfo != null) {
             output.writeMessage(3, navigationEventInfo);
         }
@@ -64,7 +63,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (downloadEventInfo != null) {
             output.writeMessageLite(4, downloadEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo signupEventInfo = this.signupEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo signupEventInfo = this.signupEvent;
         if (signupEventInfo != null) {
             output.writeMessage(5, signupEventInfo);
         }
@@ -80,7 +79,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (uploadEventInfo != null) {
             output.writeMessageLite(8, uploadEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo queueEventInfo = this.queueEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo queueEventInfo = this.queueEventInfo;
         if (queueEventInfo != null) {
             output.writeMessage(9, queueEventInfo);
         }
@@ -96,7 +95,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (castEventInfo != null) {
             output.writeMessageLite(12, castEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = this.adEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = this.adEvent;
         if (adEventInfo != null) {
             output.writeMessage(13, adEventInfo);
         }
@@ -104,19 +103,19 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (woodstockSessionInfo != null) {
             output.writeMessageLite(14, woodstockSessionInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo activityEventInfo = this.activityEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo activityEventInfo = this.activityEvent;
         if (activityEventInfo != null) {
             output.writeMessage(15, activityEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo debugEventInfo = this.debugEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo debugEventInfo = this.debugEventInfo;
         if (debugEventInfo != null) {
             output.writeMessage(16, debugEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo gcmEventInfo = this.gcmEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo gcmEventInfo = this.gcmEventInfo;
         if (gcmEventInfo != null) {
             output.writeMessage(17, gcmEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = this.notificationEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = this.notificationEventInfo;
         if (notificationEventInfo != null) {
             output.writeMessage(18, notificationEventInfo);
         }
@@ -128,7 +127,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (giftEventInfo != null) {
             output.writeMessageLite(20, giftEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo = this.castSenderEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo = this.castSenderEventInfo;
         if (castSenderEventInfo != null) {
             output.writeMessage(21, castSenderEventInfo);
         }
@@ -136,7 +135,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (databaseResetEventInfo != null) {
             output.writeMessageLite(22, databaseResetEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo pinningEventInfo = this.pinningEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo pinningEventInfo = this.pinningEventInfo;
         if (pinningEventInfo != null) {
             output.writeMessage(23, pinningEventInfo);
         }
@@ -144,19 +143,19 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (playbackLatencyEventInfo != null) {
             output.writeMessageLite(24, playbackLatencyEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo latencyEventInfo = this.latencyEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo latencyEventInfo = this.latencyEventInfo;
         if (latencyEventInfo != null) {
             output.writeMessage(25, latencyEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo innerjamEventInfo = this.innerjamEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo innerjamEventInfo = this.innerjamEventInfo;
         if (innerjamEventInfo != null) {
             output.writeMessage(26, innerjamEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo syncEventInfo = this.syncEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo syncEventInfo = this.syncEventInfo;
         if (syncEventInfo != null) {
             output.writeMessage(27, syncEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = this.androidGpmApiUseInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = this.androidGpmApiUseInfo;
         if (androidGpmApiUseInfo != null) {
             output.writeMessage(28, androidGpmApiUseInfo);
         }
@@ -187,11 +186,11 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
     @Override // com.google.protobuf.nano.ExtendableMessageNano, com.google.protobuf.nano.MessageNano
     public int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo = this.playerEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo = this.playerEvent;
         if (playerEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, playerEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo navigationEventInfo = this.navigationEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo navigationEventInfo = this.navigationEvent;
         if (navigationEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(3, navigationEventInfo);
         }
@@ -199,7 +198,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (downloadEventInfo != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(4, downloadEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo signupEventInfo = this.signupEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo signupEventInfo = this.signupEvent;
         if (signupEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(5, signupEventInfo);
         }
@@ -215,7 +214,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (uploadEventInfo != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(8, uploadEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo queueEventInfo = this.queueEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo queueEventInfo = this.queueEventInfo;
         if (queueEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(9, queueEventInfo);
         }
@@ -231,7 +230,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (castEventInfo != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(12, castEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = this.adEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = this.adEvent;
         if (adEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(13, adEventInfo);
         }
@@ -239,19 +238,19 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (woodstockSessionInfo != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(14, woodstockSessionInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo activityEventInfo = this.activityEvent;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo activityEventInfo = this.activityEvent;
         if (activityEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(15, activityEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo debugEventInfo = this.debugEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo debugEventInfo = this.debugEventInfo;
         if (debugEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(16, debugEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo gcmEventInfo = this.gcmEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo gcmEventInfo = this.gcmEventInfo;
         if (gcmEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(17, gcmEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = this.notificationEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = this.notificationEventInfo;
         if (notificationEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(18, notificationEventInfo);
         }
@@ -263,7 +262,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (giftEventInfo != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(20, giftEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo = this.castSenderEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo = this.castSenderEventInfo;
         if (castSenderEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(21, castSenderEventInfo);
         }
@@ -271,7 +270,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (databaseResetEventInfo != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(22, databaseResetEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo pinningEventInfo = this.pinningEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo pinningEventInfo = this.pinningEventInfo;
         if (pinningEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(23, pinningEventInfo);
         }
@@ -279,19 +278,19 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
         if (playbackLatencyEventInfo != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(24, playbackLatencyEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo latencyEventInfo = this.latencyEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo latencyEventInfo = this.latencyEventInfo;
         if (latencyEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(25, latencyEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo innerjamEventInfo = this.innerjamEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo innerjamEventInfo = this.innerjamEventInfo;
         if (innerjamEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(26, innerjamEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo syncEventInfo = this.syncEventInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo syncEventInfo = this.syncEventInfo;
         if (syncEventInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(27, syncEventInfo);
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = this.androidGpmApiUseInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = this.androidGpmApiUseInfo;
         if (androidGpmApiUseInfo != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(28, androidGpmApiUseInfo);
         }
@@ -327,13 +326,13 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     return this;
                 case 10:
                     if (this.playerEvent == null) {
-                        this.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
+                        this.playerEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
                     }
                     input.readMessage(this.playerEvent);
                     break;
                 case 26:
                     if (this.navigationEvent == null) {
-                        this.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+                        this.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
                     }
                     input.readMessage(this.navigationEvent);
                     break;
@@ -347,7 +346,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     break;
                 case 42:
                     if (this.signupEvent == null) {
-                        this.signupEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
+                        this.signupEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
                     }
                     input.readMessage(this.signupEvent);
                     break;
@@ -375,7 +374,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     break;
                 case 74:
                     if (this.queueEventInfo == null) {
-                        this.queueEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo();
+                        this.queueEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo();
                     }
                     input.readMessage(this.queueEventInfo);
                     break;
@@ -400,7 +399,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     break;
                 case 106:
                     if (this.adEvent == null) {
-                        this.adEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
+                        this.adEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
                     }
                     input.readMessage(this.adEvent);
                     break;
@@ -414,25 +413,25 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     break;
                 case 122:
                     if (this.activityEvent == null) {
-                        this.activityEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo();
+                        this.activityEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo();
                     }
                     input.readMessage(this.activityEvent);
                     break;
                 case 130:
                     if (this.debugEventInfo == null) {
-                        this.debugEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo();
+                        this.debugEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo();
                     }
                     input.readMessage(this.debugEventInfo);
                     break;
                 case 138:
                     if (this.gcmEventInfo == null) {
-                        this.gcmEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo();
+                        this.gcmEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo();
                     }
                     input.readMessage(this.gcmEventInfo);
                     break;
                 case 146:
                     if (this.notificationEventInfo == null) {
-                        this.notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
+                        this.notificationEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
                     }
                     input.readMessage(this.notificationEventInfo);
                     break;
@@ -454,7 +453,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     break;
                 case 170:
                     if (this.castSenderEventInfo == null) {
-                        this.castSenderEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo();
+                        this.castSenderEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo();
                     }
                     input.readMessage(this.castSenderEventInfo);
                     break;
@@ -468,7 +467,7 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     break;
                 case 186:
                     if (this.pinningEventInfo == null) {
-                        this.pinningEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo();
+                        this.pinningEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo();
                     }
                     input.readMessage(this.pinningEventInfo);
                     break;
@@ -482,25 +481,25 @@ public final class MusicClientEvent extends ExtendableMessageNano<MusicClientEve
                     break;
                 case 202:
                     if (this.latencyEventInfo == null) {
-                        this.latencyEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
+                        this.latencyEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
                     }
                     input.readMessage(this.latencyEventInfo);
                     break;
                 case 210:
                     if (this.innerjamEventInfo == null) {
-                        this.innerjamEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo();
+                        this.innerjamEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo();
                     }
                     input.readMessage(this.innerjamEventInfo);
                     break;
                 case 218:
                     if (this.syncEventInfo == null) {
-                        this.syncEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo();
+                        this.syncEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo();
                     }
                     input.readMessage(this.syncEventInfo);
                     break;
                 case 226:
                     if (this.androidGpmApiUseInfo == null) {
-                        this.androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
+                        this.androidGpmApiUseInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
                     }
                     input.readMessage(this.androidGpmApiUseInfo);
                     break;

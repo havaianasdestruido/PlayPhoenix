@@ -18,7 +18,7 @@ public final class SearchSuggest {
     }
 
     /* loaded from: classes2.dex */
-    public static final class SuggestType extends GeneratedMessageLite<SuggestType, Builder> implements SuggestTypeOrBuilder {
+    public static final class SuggestType extends GeneratedMessageLite<SuggestType, SuggestType.Builder> implements SuggestTypeOrBuilder {
         private static final SuggestType DEFAULT_INSTANCE;
         private static volatile Parser<SuggestType> PARSER;
 
@@ -161,7 +161,7 @@ public final class SearchSuggest {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NavSuggestion extends GeneratedMessageLite<NavSuggestion, Builder> implements NavSuggestionOrBuilder {
+    public static final class NavSuggestion extends GeneratedMessageLite<NavSuggestion, NavSuggestion.Builder> implements NavSuggestionOrBuilder {
         private static final NavSuggestion DEFAULT_INSTANCE;
         private static volatile Parser<NavSuggestion> PARSER;
         private int bitField0_;

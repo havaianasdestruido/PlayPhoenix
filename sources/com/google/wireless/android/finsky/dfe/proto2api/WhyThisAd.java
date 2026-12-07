@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class WhyThisAd extends GeneratedMessageLite<WhyThisAd, Builder> implements WhyThisAdOrBuilder {
+public final class WhyThisAd extends GeneratedMessageLite<WhyThisAd, WhyThisAd.Builder> implements WhyThisAdOrBuilder {
     private static final WhyThisAd DEFAULT_INSTANCE;
     private static volatile Parser<WhyThisAd> PARSER;
     private Link adSettingsUrl_;

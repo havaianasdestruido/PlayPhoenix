@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LiveOpsMetadata extends GeneratedMessageLite<LiveOpsMetadata, Builder> implements LiveOpsMetadataOrBuilder {
+public final class LiveOpsMetadata extends GeneratedMessageLite<LiveOpsMetadata, LiveOpsMetadata.Builder> implements LiveOpsMetadataOrBuilder {
     private static final LiveOpsMetadata DEFAULT_INSTANCE;
     private static volatile Parser<LiveOpsMetadata> PARSER;
 

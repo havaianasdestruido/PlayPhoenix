@@ -9,7 +9,7 @@ import com.google.protobuf.WireFormat;
 import com.google.wireless.android.finsky.dfe.billing.DialogViewGravity;
 
 /* loaded from: classes2.dex */
-public final class DialogViewProperties extends GeneratedMessageLite<DialogViewProperties, Builder> implements DialogViewPropertiesOrBuilder {
+public final class DialogViewProperties extends GeneratedMessageLite<DialogViewProperties, DialogViewProperties.Builder> implements DialogViewPropertiesOrBuilder {
     private static final DialogViewProperties DEFAULT_INSTANCE;
     private static volatile Parser<DialogViewProperties> PARSER;
     private static final Internal.ListAdapter.Converter<Integer, DialogViewGravity.Id> gravity_converter_ = new Internal.ListAdapter.Converter<Integer, DialogViewGravity.Id>() { // from class: com.google.wireless.android.finsky.dfe.billing.DialogViewProperties.1

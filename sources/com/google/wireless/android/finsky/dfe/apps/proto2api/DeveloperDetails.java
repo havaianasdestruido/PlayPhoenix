@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class DeveloperDetails extends GeneratedMessageLite<DeveloperDetails, Builder> implements DeveloperDetailsOrBuilder {
+public final class DeveloperDetails extends GeneratedMessageLite<DeveloperDetails, DeveloperDetails.Builder> implements DeveloperDetailsOrBuilder {
     private static final DeveloperDetails DEFAULT_INSTANCE;
     private static volatile Parser<DeveloperDetails> PARSER;
 

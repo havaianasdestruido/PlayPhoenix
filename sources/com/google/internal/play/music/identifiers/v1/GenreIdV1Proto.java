@@ -12,7 +12,7 @@ public final class GenreIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class GenreId extends GeneratedMessageLite<GenreId, Builder> implements GenreIdOrBuilder {
+    public static final class GenreId extends GeneratedMessageLite<GenreId, GenreId.Builder> implements GenreIdOrBuilder {
         private static final GenreId DEFAULT_INSTANCE;
         private static volatile Parser<GenreId> PARSER;
         private String id_ = "";

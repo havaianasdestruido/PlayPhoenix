@@ -6,7 +6,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class PromotionCampaignStep extends GeneratedMessageLite<PromotionCampaignStep, Builder> implements PromotionCampaignStepOrBuilder {
+public final class PromotionCampaignStep extends GeneratedMessageLite<PromotionCampaignStep, PromotionCampaignStep.Builder> implements PromotionCampaignStepOrBuilder {
     private static final PromotionCampaignStep DEFAULT_INSTANCE;
     private static volatile Parser<PromotionCampaignStep> PARSER;
     private int bitField0_;

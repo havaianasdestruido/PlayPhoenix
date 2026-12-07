@@ -3,7 +3,7 @@ package com.google.protobuf;
 import com.google.protobuf.GeneratedMessageLite;
 
 /* loaded from: classes2.dex */
-public final class Any extends GeneratedMessageLite<Any, Builder> implements AnyOrBuilder {
+public final class Any extends GeneratedMessageLite<Any, Any.Builder> implements AnyOrBuilder {
     private static final Any DEFAULT_INSTANCE;
     private static volatile Parser<Any> PARSER;
     private String typeUrl_ = "";

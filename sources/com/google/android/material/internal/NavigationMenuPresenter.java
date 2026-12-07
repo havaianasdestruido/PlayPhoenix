@@ -270,7 +270,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
-    public class NavigationMenuAdapter extends RecyclerView.Adapter<ViewHolder> {
+    public class NavigationMenuAdapter extends RecyclerView.Adapter<NavigationMenuAdapter.ViewHolder> {
         private MenuItemImpl checkedItem;
         private final ArrayList<NavigationMenuItem> items;
         final /* synthetic */ NavigationMenuPresenter this$0;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class SuggestionReasons extends GeneratedMessageLite<SuggestionReasons, Builder> implements SuggestionReasonsOrBuilder {
+public final class SuggestionReasons extends GeneratedMessageLite<SuggestionReasons, SuggestionReasons.Builder> implements SuggestionReasonsOrBuilder {
     private static final SuggestionReasons DEFAULT_INSTANCE;
     private static volatile Parser<SuggestionReasons> PARSER;
 

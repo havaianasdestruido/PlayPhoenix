@@ -77,7 +77,7 @@ public final class MetadataV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PageRequestMetadata extends GeneratedMessageLite<PageRequestMetadata, Builder> implements PageRequestMetadataOrBuilder {
+    public static final class PageRequestMetadata extends GeneratedMessageLite<PageRequestMetadata, PageRequestMetadata.Builder> implements PageRequestMetadataOrBuilder {
         private static final PageRequestMetadata DEFAULT_INSTANCE;
         private static volatile Parser<PageRequestMetadata> PARSER;
         private ClientContextV1Proto.ClientContext clientContext_;
@@ -204,7 +204,7 @@ public final class MetadataV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PageMetadata extends GeneratedMessageLite<PageMetadata, Builder> implements PageMetadataOrBuilder {
+    public static final class PageMetadata extends GeneratedMessageLite<PageMetadata, PageMetadata.Builder> implements PageMetadataOrBuilder {
         private static final PageMetadata DEFAULT_INSTANCE;
         private static volatile Parser<PageMetadata> PARSER;
         private int contentState_;

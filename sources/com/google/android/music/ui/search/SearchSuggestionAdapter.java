@@ -26,7 +26,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /* loaded from: classes2.dex */
-public class SearchSuggestionAdapter extends RecyclerView.Adapter<SuggestionViewHolder> implements PlaySearchAdapter {
+public class SearchSuggestionAdapter extends RecyclerView.Adapter<SearchSuggestionAdapter.SuggestionViewHolder> implements PlaySearchAdapter {
     private EntitySuggestPlayButton.EntityPlaybackListener mEntityPlaybackListener;
     private final List<MusicSuggestionModel> mItems = new ArrayList();
     private final MusicEventLogger mMusicEventLogger;

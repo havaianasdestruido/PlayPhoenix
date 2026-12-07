@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TrustedSourceContainer extends GeneratedMessageLite<TrustedSourceContainer, Builder> implements TrustedSourceContainerOrBuilder {
+public final class TrustedSourceContainer extends GeneratedMessageLite<TrustedSourceContainer, TrustedSourceContainer.Builder> implements TrustedSourceContainerOrBuilder {
     private static final TrustedSourceContainer DEFAULT_INSTANCE;
     private static volatile Parser<TrustedSourceContainer> PARSER;
     private int bitField0_;

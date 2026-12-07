@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class CallToAction extends GeneratedMessageLite<CallToAction, Builder> implements CallToActionOrBuilder {
+public final class CallToAction extends GeneratedMessageLite<CallToAction, CallToAction.Builder> implements CallToActionOrBuilder {
     private static final CallToAction DEFAULT_INSTANCE;
     private static volatile Parser<CallToAction> PARSER;
     private int bitField0_;

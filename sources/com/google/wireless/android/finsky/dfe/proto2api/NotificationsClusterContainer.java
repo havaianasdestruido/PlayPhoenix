@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class NotificationsClusterContainer extends GeneratedMessageLite<NotificationsClusterContainer, Builder> implements NotificationsClusterContainerOrBuilder {
+public final class NotificationsClusterContainer extends GeneratedMessageLite<NotificationsClusterContainer, NotificationsClusterContainer.Builder> implements NotificationsClusterContainerOrBuilder {
     private static final NotificationsClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<NotificationsClusterContainer> PARSER;
     private byte memoizedIsInitialized = 2;

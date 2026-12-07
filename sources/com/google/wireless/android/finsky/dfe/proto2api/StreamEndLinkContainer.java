@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class StreamEndLinkContainer extends GeneratedMessageLite<StreamEndLinkContainer, Builder> implements StreamEndLinkContainerOrBuilder {
+public final class StreamEndLinkContainer extends GeneratedMessageLite<StreamEndLinkContainer, StreamEndLinkContainer.Builder> implements StreamEndLinkContainerOrBuilder {
     private static final StreamEndLinkContainer DEFAULT_INSTANCE;
     private static volatile Parser<StreamEndLinkContainer> PARSER;
     private int bitField0_;

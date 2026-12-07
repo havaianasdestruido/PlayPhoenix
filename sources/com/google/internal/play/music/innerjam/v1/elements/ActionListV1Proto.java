@@ -78,7 +78,7 @@ public final class ActionListV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class Action extends GeneratedMessageLite<Action, Builder> implements ActionOrBuilder {
+    public static final class Action extends GeneratedMessageLite<Action, Action.Builder> implements ActionOrBuilder {
         private static final Action DEFAULT_INSTANCE;
         private static volatile Parser<Action> PARSER;
         private int typeCase_ = 0;
@@ -288,7 +288,7 @@ public final class ActionListV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DismissalOption extends GeneratedMessageLite<DismissalOption, Builder> implements DismissalOptionOrBuilder {
+    public static final class DismissalOption extends GeneratedMessageLite<DismissalOption, DismissalOption.Builder> implements DismissalOptionOrBuilder {
         private static final DismissalOption DEFAULT_INSTANCE;
         private static volatile Parser<DismissalOption> PARSER;
         private String dismissalToken_ = "";
@@ -355,7 +355,7 @@ public final class ActionListV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class StartPlayableItem extends GeneratedMessageLite<StartPlayableItem, Builder> implements StartPlayableItemOrBuilder {
+    public static final class StartPlayableItem extends GeneratedMessageLite<StartPlayableItem, StartPlayableItem.Builder> implements StartPlayableItemOrBuilder {
         private static final StartPlayableItem DEFAULT_INSTANCE;
         private static volatile Parser<StartPlayableItem> PARSER;
         private PlayableItemIdV1Proto.PlayableItemId itemId_;
@@ -423,7 +423,7 @@ public final class ActionListV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class InternalUrl extends GeneratedMessageLite<InternalUrl, Builder> implements InternalUrlOrBuilder {
+    public static final class InternalUrl extends GeneratedMessageLite<InternalUrl, InternalUrl.Builder> implements InternalUrlOrBuilder {
         private static final InternalUrl DEFAULT_INSTANCE;
         private static volatile Parser<InternalUrl> PARSER;
         private String url_ = "";
@@ -490,7 +490,7 @@ public final class ActionListV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ExternalUrl extends GeneratedMessageLite<ExternalUrl, Builder> implements ExternalUrlOrBuilder {
+    public static final class ExternalUrl extends GeneratedMessageLite<ExternalUrl, ExternalUrl.Builder> implements ExternalUrlOrBuilder {
         private static final ExternalUrl DEFAULT_INSTANCE;
         private static volatile Parser<ExternalUrl> PARSER;
         private String url_ = "";
@@ -557,7 +557,7 @@ public final class ActionListV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class RequestCapability extends GeneratedMessageLite<RequestCapability, Builder> implements RequestCapabilityOrBuilder {
+    public static final class RequestCapability extends GeneratedMessageLite<RequestCapability, RequestCapability.Builder> implements RequestCapabilityOrBuilder {
         private static final RequestCapability DEFAULT_INSTANCE;
         private static volatile Parser<RequestCapability> PARSER;
         private CapabilityIdV1Proto.CapabilityId capabilityId_;
@@ -625,7 +625,7 @@ public final class ActionListV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class NavigationAction extends GeneratedMessageLite<NavigationAction, Builder> implements NavigationActionOrBuilder {
+    public static final class NavigationAction extends GeneratedMessageLite<NavigationAction, NavigationAction.Builder> implements NavigationActionOrBuilder {
         private static final NavigationAction DEFAULT_INSTANCE;
         private static volatile Parser<NavigationAction> PARSER;
         private int destinationCase_ = 0;

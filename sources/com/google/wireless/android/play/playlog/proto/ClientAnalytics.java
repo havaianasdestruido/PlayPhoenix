@@ -60,7 +60,7 @@ public final class ClientAnalytics {
     }
 
     /* loaded from: classes2.dex */
-    public static final class ClientInfo extends GeneratedMessageLite<ClientInfo, Builder> implements ClientInfoOrBuilder {
+    public static final class ClientInfo extends GeneratedMessageLite<ClientInfo, ClientInfo.Builder> implements ClientInfoOrBuilder {
         private static final ClientInfo DEFAULT_INSTANCE;
         private static volatile Parser<ClientInfo> PARSER;
         public static final GeneratedMessageLite.GeneratedExtension<MessageSet, ClientInfo> messageSetExtension;
@@ -246,7 +246,7 @@ public final class ClientAnalytics {
     }
 
     /* loaded from: classes2.dex */
-    public static final class LogRequest extends GeneratedMessageLite.ExtendableMessage<LogRequest, Builder> implements LogRequestOrBuilder {
+    public static final class LogRequest extends GeneratedMessageLite.ExtendableMessage<LogRequest, LogRequest.Builder> implements LogRequestOrBuilder {
         private static final LogRequest DEFAULT_INSTANCE;
         private static volatile Parser<LogRequest> PARSER;
         private byte memoizedIsInitialized = 2;

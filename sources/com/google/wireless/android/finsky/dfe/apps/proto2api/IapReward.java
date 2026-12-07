@@ -5,7 +5,7 @@ import com.google.protobuf.Parser;
 import com.google.wireless.android.finsky.proto2api.Common;
 
 /* loaded from: classes2.dex */
-public final class IapReward extends GeneratedMessageLite<IapReward, Builder> implements IapRewardOrBuilder {
+public final class IapReward extends GeneratedMessageLite<IapReward, IapReward.Builder> implements IapRewardOrBuilder {
     private static final IapReward DEFAULT_INSTANCE;
     private static volatile Parser<IapReward> PARSER;
     private int bitField0_;

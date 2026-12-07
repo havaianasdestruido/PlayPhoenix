@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class LoyaltySignupPreregistrationContainer extends GeneratedMessageLite<LoyaltySignupPreregistrationContainer, Builder> implements LoyaltySignupPreregistrationContainerOrBuilder {
+public final class LoyaltySignupPreregistrationContainer extends GeneratedMessageLite<LoyaltySignupPreregistrationContainer, LoyaltySignupPreregistrationContainer.Builder> implements LoyaltySignupPreregistrationContainerOrBuilder {
     private static final LoyaltySignupPreregistrationContainer DEFAULT_INSTANCE;
     private static volatile Parser<LoyaltySignupPreregistrationContainer> PARSER;
     private byte memoizedIsInitialized = 2;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyAppsSecurityAlertAssistContainer extends GeneratedMessageLite<MyAppsSecurityAlertAssistContainer, Builder> implements MyAppsSecurityAlertAssistContainerOrBuilder {
+public final class MyAppsSecurityAlertAssistContainer extends GeneratedMessageLite<MyAppsSecurityAlertAssistContainer, MyAppsSecurityAlertAssistContainer.Builder> implements MyAppsSecurityAlertAssistContainerOrBuilder {
     private static final MyAppsSecurityAlertAssistContainer DEFAULT_INSTANCE;
     private static volatile Parser<MyAppsSecurityAlertAssistContainer> PARSER;
 

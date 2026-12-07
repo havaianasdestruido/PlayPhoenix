@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class ImmersiveBannerClusterContainer extends GeneratedMessageLite<ImmersiveBannerClusterContainer, Builder> implements ImmersiveBannerClusterContainerOrBuilder {
+public final class ImmersiveBannerClusterContainer extends GeneratedMessageLite<ImmersiveBannerClusterContainer, ImmersiveBannerClusterContainer.Builder> implements ImmersiveBannerClusterContainerOrBuilder {
     private static final ImmersiveBannerClusterContainer DEFAULT_INSTANCE;
     private static volatile Parser<ImmersiveBannerClusterContainer> PARSER;
 

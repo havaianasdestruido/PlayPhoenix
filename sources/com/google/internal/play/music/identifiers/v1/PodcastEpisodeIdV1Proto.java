@@ -16,7 +16,7 @@ public final class PodcastEpisodeIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class PodcastEpisodeId extends GeneratedMessageLite<PodcastEpisodeId, Builder> implements PodcastEpisodeIdOrBuilder {
+    public static final class PodcastEpisodeId extends GeneratedMessageLite<PodcastEpisodeId, PodcastEpisodeId.Builder> implements PodcastEpisodeIdOrBuilder {
         private static final PodcastEpisodeId DEFAULT_INSTANCE;
         private static volatile Parser<PodcastEpisodeId> PARSER;
         private int typeCase_ = 0;
@@ -152,7 +152,7 @@ public final class PodcastEpisodeIdV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class CatalogPodcastEpisodeId extends GeneratedMessageLite<CatalogPodcastEpisodeId, Builder> implements CatalogPodcastEpisodeIdOrBuilder {
+    public static final class CatalogPodcastEpisodeId extends GeneratedMessageLite<CatalogPodcastEpisodeId, CatalogPodcastEpisodeId.Builder> implements CatalogPodcastEpisodeIdOrBuilder {
         private static final CatalogPodcastEpisodeId DEFAULT_INSTANCE;
         private static volatile Parser<CatalogPodcastEpisodeId> PARSER;
         private String metajamCompactKey_ = "";

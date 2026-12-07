@@ -18,7 +18,7 @@ public final class TextButtonV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class TextButtonDescriptor extends GeneratedMessageLite<TextButtonDescriptor, Builder> implements TextButtonDescriptorOrBuilder {
+    public static final class TextButtonDescriptor extends GeneratedMessageLite<TextButtonDescriptor, TextButtonDescriptor.Builder> implements TextButtonDescriptorOrBuilder {
         private static final TextButtonDescriptor DEFAULT_INSTANCE;
         private static volatile Parser<TextButtonDescriptor> PARSER;
         private ColorV1Proto.Color backgroundColor_;

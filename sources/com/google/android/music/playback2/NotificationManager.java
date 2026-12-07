@@ -8,7 +8,6 @@ import android.graphics.BitmapFactory;
 import android.os.Build;
 import android.support.v4.app.NotificationCompat;
 import android.support.v4.content.ContextCompat;
-import android.support.v4.media.app.NotificationCompat;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -176,7 +175,7 @@ public class NotificationManager implements MusicPlaybackService.Listener {
         if (!z3 && !isCurrentTrackPodcast && !z2) {
             addLNotificationAction(builder, wearableExtender3, i5, 0, R.string.accessibility_thumbsDown, pendingIntent2);
         }
-        NotificationCompat.MediaStyle mediaStyle = new NotificationCompat.MediaStyle();
+        android.support.v4.media.app.NotificationCompat.MediaStyle mediaStyle = new android.support.v4.media.app.NotificationCompat.MediaStyle();
         if (!z3) {
             mediaStyle.setShowActionsInCompactView(i2, i6, i3);
         }

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TagLinksContainer extends GeneratedMessageLite<TagLinksContainer, Builder> implements TagLinksContainerOrBuilder {
+public final class TagLinksContainer extends GeneratedMessageLite<TagLinksContainer, TagLinksContainer.Builder> implements TagLinksContainerOrBuilder {
     private static final TagLinksContainer DEFAULT_INSTANCE;
     private static volatile Parser<TagLinksContainer> PARSER;
 

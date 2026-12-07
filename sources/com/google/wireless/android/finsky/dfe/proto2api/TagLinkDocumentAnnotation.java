@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class TagLinkDocumentAnnotation extends GeneratedMessageLite<TagLinkDocumentAnnotation, Builder> implements TagLinkDocumentAnnotationOrBuilder {
+public final class TagLinkDocumentAnnotation extends GeneratedMessageLite<TagLinkDocumentAnnotation, TagLinkDocumentAnnotation.Builder> implements TagLinkDocumentAnnotationOrBuilder {
     private static final TagLinkDocumentAnnotation DEFAULT_INSTANCE;
     private static volatile Parser<TagLinkDocumentAnnotation> PARSER;
 

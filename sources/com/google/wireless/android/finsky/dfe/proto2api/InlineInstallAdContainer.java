@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class InlineInstallAdContainer extends GeneratedMessageLite<InlineInstallAdContainer, Builder> implements InlineInstallAdContainerOrBuilder {
+public final class InlineInstallAdContainer extends GeneratedMessageLite<InlineInstallAdContainer, InlineInstallAdContainer.Builder> implements InlineInstallAdContainerOrBuilder {
     private static final InlineInstallAdContainer DEFAULT_INSTANCE;
     private static volatile Parser<InlineInstallAdContainer> PARSER;
 

@@ -74,31 +74,41 @@ jobs:
           from pathlib import Path
           boot = os.environ["ANDROID_HOME"] + "/platforms/android-29/android.jar"
           stubs = "app/build/generated/compileStubs/libs/platform-stubs.jar"
-          r = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot, "-cp", stubs, "-d", "/tmp/jc_test",
-                              "sources/androidx/mediarouter/media/MediaRouterJellybean.java",
-                              "sources/com/google/android/libraries/performance/primes/metriccapture/PackageStatsCapture.java"],
-                             capture_output=True, text=True)
-          print("stubs_exists=", Path(stubs).exists(), "size=", Path(stubs).stat().st_size if Path(stubs).exists() else 0)
-          for line in (r.stderr + r.stdout).splitlines()[:8]:
-              print("  ", line)
-          r2 = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot, "-cp", stubs, "-Xmaxerrs", "50", "-d", "/tmp/jc_test",
-                               "sources/androidx/mediarouter/media/MediaRouterJellybean.java"] +
-                              sorted(str(p) for p in Path("sources/a").rglob("*.java")),
-                              capture_output=True, text=True)
-          print("with_a_has_Object_err=", "class Object" in r2.stderr)
-          # Check if compiling GeneratedMessageLite + EntityList shows Object err
-          r3 = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot, "-cp", stubs, "-Xmaxerrs", "20", "-d", "/tmp/jc_test",
-                               "sources/androidx/mediarouter/media/MediaRouterJellybean.java"] +
-                              sorted(str(p) for p in Path("sources/com/google/protobuf").rglob("*.java")) +
-                              ["sources/com/google/play/music/entitybrowser/v1/EntityList.java",
-                               "sources/com/google/play/music/entitybrowser/v1/EntityListOrBuilder.java"],
-                              capture_output=True, text=True)
-          print("with_proto_has_Object_err=", "class Object" in r3.stderr, "first_err=", next((l for l in r3.stderr.splitlines() if "error:" in l), "NONE"))
-          # Check which generated files exist in app/build/generated
-          for g in sorted(Path("app/build/generated").rglob("*.class"))[:10]:
-              print("  gen_cls:", g)
-          for g in sorted(Path("app/build/generated").rglob("*.jar"))[:10]:
-              print("  gen_jar:", g)
+          log_txt = Path("/tmp/gradle-build.log").read_text(errors="replace")
+          if "symbol:   class Object" in log_txt:
+              # Test top-level package buckets alongside MediaRouterJellybean to find what poisons java.lang.Object
+              EXCL = ("junit/","org/junit/","org/hamcrest/","android/support/multidex/","javax/inject/","com/jakewharton/disklrucache/","com/squareup/okhttp/","okio/","org/codehaus/jackson/","com/fasterxml/jackson/","com/android/volley/")
+              all_java = sorted(str(p) for p in Path("sources").rglob("*.java")
+                                if not p.relative_to("sources").as_posix().endswith("/R.java")
+                                and not p.relative_to("sources").as_posix().startswith(EXCL))
+              def triggers(batch):
+                  argf = Path("/tmp/jc_args.txt")
+                  uniq = list(dict.fromkeys(["sources/androidx/mediarouter/media/MediaRouterJellybean.java"] + batch))
+                  argf.write_text("\n".join(uniq))
+                  r = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot, "-cp", stubs,
+                                      "-Xmaxerrs", "5000", "-nowarn", "-d", "/tmp/jc_test", f"@{argf}"],
+                                     capture_output=True, text=True)
+                  return "MediaRouterJellybean.java:" in r.stderr and "class Object" in r.stderr
+              is_all = triggers(all_java)
+              print("all_java_triggers=", is_all, "count=", len(all_java))
+              if is_all:
+                  lo, hi = 0, len(all_java)
+                  while hi - lo > 1:
+                      mid = (lo + hi) // 2
+                      if triggers(all_java[lo:mid]):
+                          hi = mid
+                      elif triggers(all_java[mid:hi]):
+                          lo = mid
+                      else:
+                          print(f"needs_both_halves [{lo}:{mid}] & [{mid}:{hi}]")
+                          break
+                  print("CULPRIT:", all_java[lo:min(hi, lo+10)])
+              else:
+                  # Check AGP javac flags via --info? Print generated java files & classpath jars
+                  gen_java = sorted(str(p) for p in Path("app/build/generated").rglob("*.java"))
+                  print("gen_java_count=", len(gen_java), "with_gen=", triggers(all_java + gen_java))
+          else:
+              print("NO symbol: class Object errors!")
           DIAG
           )"
             python3 - "$LOG" "$SINGLE_OUT" <<'PY'

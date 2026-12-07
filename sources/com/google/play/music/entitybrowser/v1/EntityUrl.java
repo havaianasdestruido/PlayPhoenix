@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class EntityUrl extends GeneratedMessageLite<EntityUrl, Builder> implements EntityUrlOrBuilder {
+public final class EntityUrl extends GeneratedMessageLite<EntityUrl, EntityUrl.Builder> implements EntityUrlOrBuilder {
     private static final EntityUrl DEFAULT_INSTANCE;
     private static volatile Parser<EntityUrl> PARSER;
     private String url_ = "";

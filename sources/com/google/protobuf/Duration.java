@@ -3,7 +3,7 @@ package com.google.protobuf;
 import com.google.protobuf.GeneratedMessageLite;
 
 /* loaded from: classes2.dex */
-public final class Duration extends GeneratedMessageLite<Duration, Builder> implements DurationOrBuilder {
+public final class Duration extends GeneratedMessageLite<Duration, Duration.Builder> implements DurationOrBuilder {
     private static final Duration DEFAULT_INSTANCE;
     private static volatile Parser<Duration> PARSER;
     private int nanos_;

@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MultiRowContainer extends GeneratedMessageLite<MultiRowContainer, Builder> implements MultiRowContainerOrBuilder {
+public final class MultiRowContainer extends GeneratedMessageLite<MultiRowContainer, MultiRowContainer.Builder> implements MultiRowContainerOrBuilder {
     private static final MultiRowContainer DEFAULT_INSTANCE;
     private static volatile Parser<MultiRowContainer> PARSER;
 

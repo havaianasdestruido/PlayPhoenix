@@ -28,7 +28,7 @@ public final class MemoryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MemoryUsageMetric extends GeneratedMessageLite.ExtendableMessage<MemoryUsageMetric, Builder> implements MemoryUsageMetricOrBuilder {
+    public static final class MemoryUsageMetric extends GeneratedMessageLite.ExtendableMessage<MemoryUsageMetric, MemoryUsageMetric.Builder> implements MemoryUsageMetricOrBuilder {
         private static final MemoryUsageMetric DEFAULT_INSTANCE;
         private static volatile Parser<MemoryUsageMetric> PARSER;
         private int bitField0_;
@@ -273,7 +273,7 @@ public final class MemoryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class MemoryStats extends GeneratedMessageLite<MemoryStats, Builder> implements MemoryStatsOrBuilder {
+    public static final class MemoryStats extends GeneratedMessageLite<MemoryStats, MemoryStats.Builder> implements MemoryStatsOrBuilder {
         private static final MemoryStats DEFAULT_INSTANCE;
         private static volatile Parser<MemoryStats> PARSER;
         private AndroidMemoryStats androidMemoryStats_;
@@ -350,7 +350,7 @@ public final class MemoryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class AndroidMemoryStats extends GeneratedMessageLite<AndroidMemoryStats, Builder> implements AndroidMemoryStatsOrBuilder {
+    public static final class AndroidMemoryStats extends GeneratedMessageLite<AndroidMemoryStats, AndroidMemoryStats.Builder> implements AndroidMemoryStatsOrBuilder {
         private static final AndroidMemoryStats DEFAULT_INSTANCE;
         private static volatile Parser<AndroidMemoryStats> PARSER;
         private int availableMemoryKb_;
@@ -673,7 +673,7 @@ public final class MemoryMetric {
     }
 
     /* loaded from: classes2.dex */
-    public static final class DeviceStats extends GeneratedMessageLite<DeviceStats, Builder> implements DeviceStatsOrBuilder {
+    public static final class DeviceStats extends GeneratedMessageLite<DeviceStats, DeviceStats.Builder> implements DeviceStatsOrBuilder {
         private static final DeviceStats DEFAULT_INSTANCE;
         private static volatile Parser<DeviceStats> PARSER;
         private int bitField0_;

@@ -2,8 +2,6 @@ package com.google.android.finsky.protos.nano;
 
 import android.support.v4.app.FragmentTransaction;
 import android.support.v4.app.NotificationCompat;
-import com.google.android.finsky.protos.nano.Common;
-import com.google.android.finsky.protos.nano.DocDetails;
 import com.google.android.finsky.protos.nano.FilterRules;
 import com.google.android.finsky.protos.nano.SearchBehaviorProto;
 import com.google.play.gateway.adapter.phonesky.proto.PhoneskyBackend;
@@ -49,7 +47,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
     private String debugInfo_;
     private String descriptionHtml_;
     private String descriptionTitle_;
-    public DocDetails.DocumentDetails details;
+    public com.google.android.finsky.protos.nano.DocDetails.DocumentDetails details;
     private boolean detailsReusable_;
     private String detailsUrl_;
     private Integer docType_;
@@ -59,7 +57,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
     private Integer itemType_;
     public KidsQualityStatus kidsQualityStatus;
     private boolean mature_;
-    public Common.Offer[] offer;
+    public com.google.android.finsky.protos.nano.Common.Offer[] offer;
     public PlayPassRibbon playPassRibbon;
     public DocDetails.ProductDetails productDetails;
     private String promotionalDescription_;
@@ -111,7 +109,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         this.translatedDescriptionHtml_ = "";
         this.promotionalDescription_ = "";
         this.autoTranslatedPromotionalDescription_ = "";
-        this.offer = Common.Offer.emptyArray();
+        this.offer = com.google.android.finsky.protos.nano.Common.Offer.emptyArray();
         this.availability = null;
         this.image = new Common.Image[0];
         this.child = emptyArray();
@@ -174,7 +172,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                         } else if (!containerMetadata.equals(docV2.containerMetadata)) {
                             return false;
                         }
-                        DocDetails.DocumentDetails documentDetails = this.details;
+                        com.google.android.finsky.protos.nano.DocDetails.DocumentDetails documentDetails = this.details;
                         if (documentDetails == null) {
                             if (docV2.details != null) {
                                 return false;
@@ -297,7 +295,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         int hashCode3 = (((((hashCode2 * 31) + (availability == null ? 0 : availability.hashCode())) * 31) + InternalNano.hashCode(this.image)) * 31) + InternalNano.hashCode(this.child);
         Containers.ContainerMetadata containerMetadata = this.containerMetadata;
         int hashCode4 = (hashCode3 * 31) + (containerMetadata == null ? 0 : containerMetadata.hashCode());
-        DocDetails.DocumentDetails documentDetails = this.details;
+        com.google.android.finsky.protos.nano.DocDetails.DocumentDetails documentDetails = this.details;
         int hashCode5 = (hashCode4 * 31) + (documentDetails == null ? 0 : documentDetails.hashCode());
         DocDetails.ProductDetails productDetails = this.productDetails;
         int hashCode6 = (hashCode5 * 31) + (productDetails == null ? 0 : productDetails.hashCode());
@@ -346,16 +344,16 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if ((this.bitField0_ & 1024) != 0) {
             output.writeString(7, this.descriptionHtml_);
         }
-        Common.Offer[] offerArr = this.offer;
+        com.google.android.finsky.protos.nano.Common.Offer[] offerArr = this.offer;
         int i = 0;
         if (offerArr != null && offerArr.length > 0) {
             int i2 = 0;
             while (true) {
-                Common.Offer[] offerArr2 = this.offer;
+                com.google.android.finsky.protos.nano.Common.Offer[] offerArr2 = this.offer;
                 if (i2 >= offerArr2.length) {
                     break;
                 }
-                Common.Offer offer = offerArr2[i2];
+                com.google.android.finsky.protos.nano.Common.Offer offer = offerArr2[i2];
                 if (offer != null) {
                     output.writeMessage(8, offer);
                 }
@@ -400,7 +398,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if (containerMetadata != null) {
             output.writeMessageLite(12, containerMetadata);
         }
-        DocDetails.DocumentDetails documentDetails = this.details;
+        com.google.android.finsky.protos.nano.DocDetails.DocumentDetails documentDetails = this.details;
         if (documentDetails != null) {
             output.writeMessage(13, documentDetails);
         }
@@ -559,17 +557,17 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if ((this.bitField0_ & 1024) != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(7, this.descriptionHtml_);
         }
-        Common.Offer[] offerArr = this.offer;
+        com.google.android.finsky.protos.nano.Common.Offer[] offerArr = this.offer;
         int i = 0;
         if (offerArr != null && offerArr.length > 0) {
             int i2 = computeSerializedSize;
             int i3 = 0;
             while (true) {
-                Common.Offer[] offerArr2 = this.offer;
+                com.google.android.finsky.protos.nano.Common.Offer[] offerArr2 = this.offer;
                 if (i3 >= offerArr2.length) {
                     break;
                 }
-                Common.Offer offer = offerArr2[i3];
+                com.google.android.finsky.protos.nano.Common.Offer offer = offerArr2[i3];
                 if (offer != null) {
                     i2 += CodedOutputByteBufferNano.computeMessageSize(8, offer);
                 }
@@ -619,7 +617,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if (containerMetadata != null) {
             computeSerializedSize += CodedOutputStream.computeMessageSize(12, containerMetadata);
         }
-        DocDetails.DocumentDetails documentDetails = this.details;
+        com.google.android.finsky.protos.nano.DocDetails.DocumentDetails documentDetails = this.details;
         if (documentDetails != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(13, documentDetails);
         }
@@ -943,20 +941,20 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     break;
                 case 66:
                     int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(input, 66);
-                    Common.Offer[] offerArr = this.offer;
+                    com.google.android.finsky.protos.nano.Common.Offer[] offerArr = this.offer;
                     int length = offerArr == null ? 0 : offerArr.length;
                     int i = repeatedFieldArrayLength + length;
-                    Common.Offer[] offerArr2 = new Common.Offer[i];
+                    com.google.android.finsky.protos.nano.Common.Offer[] offerArr2 = new com.google.android.finsky.protos.nano.Common.Offer[i];
                     if (length != 0) {
                         System.arraycopy(this.offer, 0, offerArr2, 0, length);
                     }
                     while (length < i - 1) {
-                        offerArr2[length] = new Common.Offer();
+                        offerArr2[length] = new com.google.android.finsky.protos.nano.Common.Offer();
                         input.readMessage(offerArr2[length]);
                         input.readTag();
                         length++;
                     }
-                    offerArr2[length] = new Common.Offer();
+                    offerArr2[length] = new com.google.android.finsky.protos.nano.Common.Offer();
                     input.readMessage(offerArr2[length]);
                     this.offer = offerArr2;
                     break;
@@ -1013,7 +1011,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     break;
                 case 106:
                     if (this.details == null) {
-                        this.details = new DocDetails.DocumentDetails();
+                        this.details = new com.google.android.finsky.protos.nano.DocDetails.DocumentDetails();
                     }
                     input.readMessage(this.details);
                     break;

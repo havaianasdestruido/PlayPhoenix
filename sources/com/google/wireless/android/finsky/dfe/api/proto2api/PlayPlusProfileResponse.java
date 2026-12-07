@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PlayPlusProfileResponse extends GeneratedMessageLite<PlayPlusProfileResponse, Builder> implements PlayPlusProfileResponseOrBuilder {
+public final class PlayPlusProfileResponse extends GeneratedMessageLite<PlayPlusProfileResponse, PlayPlusProfileResponse.Builder> implements PlayPlusProfileResponseOrBuilder {
     private static final PlayPlusProfileResponse DEFAULT_INSTANCE;
     private static volatile Parser<PlayPlusProfileResponse> PARSER;
     private int bitField0_;

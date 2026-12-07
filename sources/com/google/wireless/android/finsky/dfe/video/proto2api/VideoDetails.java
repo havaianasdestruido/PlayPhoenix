@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class VideoDetails extends GeneratedMessageLite<VideoDetails, Builder> implements VideoDetailsOrBuilder {
+public final class VideoDetails extends GeneratedMessageLite<VideoDetails, VideoDetails.Builder> implements VideoDetailsOrBuilder {
     private static final VideoDetails DEFAULT_INSTANCE;
     private static volatile Parser<VideoDetails> PARSER;
     private byte memoizedIsInitialized = 2;

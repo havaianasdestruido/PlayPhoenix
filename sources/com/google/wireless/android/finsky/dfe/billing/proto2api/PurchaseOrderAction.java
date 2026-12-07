@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class PurchaseOrderAction extends GeneratedMessageLite<PurchaseOrderAction, Builder> implements PurchaseOrderActionOrBuilder {
+public final class PurchaseOrderAction extends GeneratedMessageLite<PurchaseOrderAction, PurchaseOrderAction.Builder> implements PurchaseOrderActionOrBuilder {
     private static final PurchaseOrderAction DEFAULT_INSTANCE;
     private static volatile Parser<PurchaseOrderAction> PARSER;
 

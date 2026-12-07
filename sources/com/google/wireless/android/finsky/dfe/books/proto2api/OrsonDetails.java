@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class OrsonDetails extends GeneratedMessageLite<OrsonDetails, Builder> implements OrsonDetailsOrBuilder {
+public final class OrsonDetails extends GeneratedMessageLite<OrsonDetails, OrsonDetails.Builder> implements OrsonDetailsOrBuilder {
     private static final OrsonDetails DEFAULT_INSTANCE;
     private static volatile Parser<OrsonDetails> PARSER;
 

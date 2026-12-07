@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class MyAppsAssistAutoUpdateContainer extends GeneratedMessageLite<MyAppsAssistAutoUpdateContainer, Builder> implements MyAppsAssistAutoUpdateContainerOrBuilder {
+public final class MyAppsAssistAutoUpdateContainer extends GeneratedMessageLite<MyAppsAssistAutoUpdateContainer, MyAppsAssistAutoUpdateContainer.Builder> implements MyAppsAssistAutoUpdateContainerOrBuilder {
     private static final MyAppsAssistAutoUpdateContainer DEFAULT_INSTANCE;
     private static volatile Parser<MyAppsAssistAutoUpdateContainer> PARSER;
 

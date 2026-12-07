@@ -21,7 +21,7 @@ public final class StackableEntitiesV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class StackableEntities extends GeneratedMessageLite<StackableEntities, Builder> implements StackableEntitiesOrBuilder {
+    public static final class StackableEntities extends GeneratedMessageLite<StackableEntities, StackableEntities.Builder> implements StackableEntitiesOrBuilder {
         private static final StackableEntities DEFAULT_INSTANCE;
         private static volatile Parser<StackableEntities> PARSER;
         private int direction_;
@@ -191,7 +191,7 @@ public final class StackableEntitiesV1Proto {
     }
 
     /* loaded from: classes2.dex */
-    public static final class StackableEntitiesSupportedRenderers extends GeneratedMessageLite<StackableEntitiesSupportedRenderers, Builder> implements StackableEntitiesSupportedRenderersOrBuilder {
+    public static final class StackableEntitiesSupportedRenderers extends GeneratedMessageLite<StackableEntitiesSupportedRenderers, StackableEntitiesSupportedRenderers.Builder> implements StackableEntitiesSupportedRenderersOrBuilder {
         private static final StackableEntitiesSupportedRenderers DEFAULT_INSTANCE;
         private static volatile Parser<StackableEntitiesSupportedRenderers> PARSER;
         private int contentCase_;

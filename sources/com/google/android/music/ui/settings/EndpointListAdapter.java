@@ -11,7 +11,7 @@ import com.google.android.music.R;
 import java.util.List;
 
 /* loaded from: classes2.dex */
-public class EndpointListAdapter extends ArrayAdapter<EndpointListItem> {
+public class EndpointListAdapter extends ArrayAdapter<EndpointListAdapter.EndpointListItem> {
     private final int mCheckedItem;
     private final LayoutInflater mInflater;
     private final List<EndpointListItem> mItemsList;

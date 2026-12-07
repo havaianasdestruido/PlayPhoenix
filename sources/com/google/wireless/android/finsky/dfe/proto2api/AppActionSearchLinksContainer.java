@@ -4,7 +4,7 @@ import com.google.protobuf.GeneratedMessageLite;
 import com.google.protobuf.Parser;
 
 /* loaded from: classes2.dex */
-public final class AppActionSearchLinksContainer extends GeneratedMessageLite<AppActionSearchLinksContainer, Builder> implements AppActionSearchLinksContainerOrBuilder {
+public final class AppActionSearchLinksContainer extends GeneratedMessageLite<AppActionSearchLinksContainer, AppActionSearchLinksContainer.Builder> implements AppActionSearchLinksContainerOrBuilder {
     private static final AppActionSearchLinksContainer DEFAULT_INSTANCE;
     private static volatile Parser<AppActionSearchLinksContainer> PARSER;
 
