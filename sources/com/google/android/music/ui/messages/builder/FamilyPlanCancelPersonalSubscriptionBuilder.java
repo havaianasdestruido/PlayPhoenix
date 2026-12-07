@@ -20,7 +20,7 @@ public class FamilyPlanCancelPersonalSubscriptionBuilder implements LocalMessage
         }
         ConfigUtils.TutorialCardStrings stringsForPartridgeCancelIndividualCard = ConfigUtils.getStringsForPartridgeCancelIndividualCard();
         final Context context = localMessageContext.getContext();
-        return Optional.of(LocalMessage.newBuilder().id("PartridgeCancelIndividual").loggingId("info_card_partridge_cancel_individual").titleString(stringsForPartridgeCancelIndividualCard.title()).contentString(stringsForPartridgeCancelIndividualCard.body()).dismissString(stringsForPartridgeCancelIndividualCard.dismissal()).actionString(stringsForPartridgeCancelIndividualCard.callToAction()).action(new LocalMessage.Action(this) { // from class: com.google.android.music.ui.messages.builder.FamilyPlanCancelPersonalSubscriptionBuilder.1
+        return Optional.of(LocalMessage.newBuilder().id("PartridgeCancelIndividual").loggingId("info_card_partridge_cancel_individual").titleString(stringsForPartridgeCancelIndividualCard.title()).contentString(stringsForPartridgeCancelIndividualCard.body()).dismissString(stringsForPartridgeCancelIndividualCard.dismissal()).actionString(stringsForPartridgeCancelIndividualCard.callToAction()).action(new LocalMessage.Action() { // from class: com.google.android.music.ui.messages.builder.FamilyPlanCancelPersonalSubscriptionBuilder.1
             @Override // com.google.android.music.messages.models.LocalMessage.Action
             public void performAction() {
                 Finsky.startCancelNautilusActivity(context);

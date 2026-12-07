@@ -43,7 +43,7 @@ public class TrackDownloadTask extends BaseDownloadTask<TrackDownloadRequest, Tr
         this.LOGV = DebugUtils.isLoggable(DebugUtils.MusicTag.DOWNLOAD);
         this.mReceivedFirstByte = false;
         this.mPacketLatencyCounts = new int[16];
-        this.mMplayHandler = new MplayHandler(context, musicPreferences, httpClient, networkConnectivityMonitor, downloadRequest, getDownloadState(), woodstockManager, new MusicAuthInfo(context), new MplayHandler.UnGzipper(this) { // from class: com.google.android.music.download.TrackDownloadTask.1
+        this.mMplayHandler = new MplayHandler(context, musicPreferences, httpClient, networkConnectivityMonitor, downloadRequest, getDownloadState(), woodstockManager, new MusicAuthInfo(context), new MplayHandler.UnGzipper() { // from class: com.google.android.music.download.TrackDownloadTask.1
             @Override // com.google.android.music.download.MplayHandler.UnGzipper
             public InputStream getUngzippedContent(HttpEntity entity) throws IOException {
                 return AndroidHttpClient.getUngzippedContent(entity);

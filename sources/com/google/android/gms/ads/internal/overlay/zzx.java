@@ -84,7 +84,7 @@ class zzx implements SensorEventListener {
             return;
         }
         this.zzOb.unregisterListener(this);
-        this.zzOh.post(new Runnable(this) { // from class: com.google.android.gms.ads.internal.overlay.zzx.1
+        this.zzOh.post(new Runnable() { // from class: com.google.android.gms.ads.internal.overlay.zzx.1
             @Override // java.lang.Runnable
             public void run() {
                 Looper.myLooper().quit();

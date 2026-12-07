@@ -9,7 +9,7 @@ import com.google.android.play.utils.config.PlayG;
 public class TentativeGcRunner {
     private int mAllocatedSinceLastRun;
     private boolean mEnabled;
-    private Runnable mGcRunnable = new Runnable(this) { // from class: com.google.android.play.image.TentativeGcRunner.1
+    private Runnable mGcRunnable = new Runnable() { // from class: com.google.android.play.image.TentativeGcRunner.1
         @Override // java.lang.Runnable
         public void run() {
             System.gc();

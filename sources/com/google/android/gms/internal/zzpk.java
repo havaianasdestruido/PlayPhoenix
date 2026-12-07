@@ -64,7 +64,7 @@ public class zzpk {
         @Override // com.google.android.gms.internal.zzpk
         public boolean zza(final Context context, final WebSettings webSettings) {
             super.zza(context, webSettings);
-            return ((Boolean) zzpw.zzb(new Callable<Boolean>(this) { // from class: com.google.android.gms.internal.zzpk.zzb.1
+            return ((Boolean) zzpw.zzb(new Callable<Boolean>() { // from class: com.google.android.gms.internal.zzpk.zzb.1
                 @Override // java.util.concurrent.Callable
                 /* renamed from: zzci */
                 public Boolean call() {

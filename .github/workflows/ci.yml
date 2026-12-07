@@ -67,48 +67,75 @@ jobs:
         run: |
           set -o pipefail
           LOG="/tmp/gradle-build.log"
-          if ! ./gradlew --no-daemon --console=plain :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "$LOG"; then
+          cat > /tmp/diag.init.gradle <<'GRADLE'
+          gradle.projectsEvaluated {
+              allprojects { p ->
+                  p.tasks.matching { it.name == "compileDebugJavaWithJavac" }.configureEach { t ->
+                      doFirst {
+                          new File("/tmp/jc_env.txt").text = [
+                              "source=${t.sourceCompatibility}",
+                              "target=${t.targetCompatibility}",
+                              "release=${t.options.release.orNull}",
+                              "incremental=${t.options.incremental}",
+                              "fork=${t.options.fork}",
+                              "args=${t.options.allCompilerArgs}",
+                              "boot=${t.options.bootstrapClasspath?.files*.path}",
+                              "cp=${t.classpath.files*.path}",
+                          ].join("\n")
+                      }
+                  }
+              }
+          }
+          GRADLE
+          if ! ./gradlew --no-daemon --console=plain --init-script /tmp/diag.init.gradle :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "$LOG"; then
             mkdir -p /tmp/jc_test
             SINGLE_OUT="$(python3 - <<'DIAG'
           import subprocess, os
           from pathlib import Path
+          env_txt = Path("/tmp/jc_env.txt").read_text() if Path("/tmp/jc_env.txt").exists() else "MISSING"
+          print(env_txt[:2000])
+          # Parse boot & cp and test MediaRouterJellybean with AGP's exact boot/cp
           boot = os.environ["ANDROID_HOME"] + "/platforms/android-29/android.jar"
-          stubs = "app/build/generated/compileStubs/libs/platform-stubs.jar"
-          log_txt = Path("/tmp/gradle-build.log").read_text(errors="replace")
-          if "symbol:   class Object" in log_txt:
-              # Test top-level package buckets alongside MediaRouterJellybean to find what poisons java.lang.Object
-              EXCL = ("junit/","org/junit/","org/hamcrest/","android/support/multidex/","javax/inject/","com/jakewharton/disklrucache/","com/squareup/okhttp/","okio/","org/codehaus/jackson/","com/fasterxml/jackson/","com/android/volley/")
-              all_java = sorted(str(p) for p in Path("sources").rglob("*.java")
-                                if not p.relative_to("sources").as_posix().endswith("/R.java")
-                                and not p.relative_to("sources").as_posix().startswith(EXCL))
-              def triggers(batch):
-                  argf = Path("/tmp/jc_args.txt")
-                  uniq = list(dict.fromkeys(["sources/androidx/mediarouter/media/MediaRouterJellybean.java"] + batch))
-                  argf.write_text("\n".join(uniq))
-                  r = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot, "-cp", stubs,
-                                      "-Xmaxerrs", "5000", "-nowarn", "-d", "/tmp/jc_test", f"@{argf}"],
-                                     capture_output=True, text=True)
-                  return "MediaRouterJellybean.java:" in r.stderr and "class Object" in r.stderr
-              is_all = triggers(all_java)
-              print("all_java_triggers=", is_all, "count=", len(all_java))
-              if is_all:
-                  lo, hi = 0, len(all_java)
-                  while hi - lo > 1:
-                      mid = (lo + hi) // 2
-                      if triggers(all_java[lo:mid]):
-                          hi = mid
-                      elif triggers(all_java[mid:hi]):
-                          lo = mid
-                      else:
-                          print(f"needs_both_halves [{lo}:{mid}] & [{mid}:{hi}]")
-                          break
-                  print("CULPRIT:", all_java[lo:min(hi, lo+10)])
-              else:
-                  # Check AGP javac flags via --info? Print generated java files & classpath jars
-                  gen_java = sorted(str(p) for p in Path("app/build/generated").rglob("*.java"))
-                  print("gen_java_count=", len(gen_java), "with_gen=", triggers(all_java + gen_java))
-          else:
-              print("NO symbol: class Object errors!")
+          cp_jars = []
+          for line in env_txt.splitlines():
+              if line.startswith("cp=["):
+                  cp_jars = [x.strip() for x in line[4:-1].split(",") if x.strip()]
+              elif line.startswith("boot=["):
+                  boot = ":".join(x.strip() for x in line[6:-1].split(",") if x.strip())
+          # Check if ANY jar on cp or boot has java/lang/Object.class
+          import zipfile
+          for j in boot.split(":") + cp_jars:
+              p = Path(j)
+              if p.is_file() and p.suffix == ".jar":
+                  with zipfile.ZipFile(p) as zf:
+                      hits = [n for n in zf.namelist() if n.endswith("/Object.class") or n == "Object.class" or n.startswith("java/lang/")]
+                      if hits and "android.jar" not in j:
+                          print("JAR_JLN:", p.name, hits[:5])
+          # Run standalone javac on ALL sources with AGP's exact cp+boot and count total errors & Object errors
+          EXCL = ("junit/","org/junit/","org/hamcrest/","android/support/multidex/","javax/inject/","com/jakewharton/disklrucache/","com/squareup/okhttp/","okio/","org/codehaus/jackson/","com/fasterxml/jackson/","com/android/volley/")
+          all_java = sorted(str(p) for p in Path("sources").rglob("*.java")
+                            if not p.relative_to("sources").as_posix().endswith("/R.java")
+                            and not p.relative_to("sources").as_posix().startswith(EXCL))
+          gen_java = sorted(str(p) for p in Path("app/build/generated").rglob("*.java"))
+          Path("/tmp/jc_args.txt").write_text("\n".join(all_java + gen_java))
+          r = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot,
+                              "-cp", ":".join(cp_jars), "-Xmaxerrs", "50000", "-nowarn",
+                              "-encoding", "UTF-8", "-d", "/tmp/jc_test", "@/tmp/jc_args.txt"],
+                             capture_output=True, text=True)
+          el = [l for l in r.stderr.splitlines() if ": error:" in l]
+          obj_el = [l for l in r.stderr.splitlines() if "symbol:   class Object" in l or "symbol: class Object" in l]
+          print(f"CLI_JAVAC_EXACT: total_errs={len(el)} obj_errs={len(obj_el)} rc={r.returncode}")
+          # Also check without cp_jars
+          r2 = subprocess.run(["javac", "-source", "8", "-target", "8",
+                               "-bootclasspath", os.environ["ANDROID_HOME"] + "/platforms/android-29/android.jar",
+                               "-Xmaxerrs", "50000", "-nowarn", "-encoding", "UTF-8",
+                               "-d", "/tmp/jc_test", "@/tmp/jc_args.txt"],
+                              capture_output=True, text=True)
+          obj2 = [l for l in r2.stderr.splitlines() if "symbol:   class Object" in l or "symbol: class Object" in l]
+          el2 = [l for l in r2.stderr.splitlines() if ": error:" in l]
+          print(f"CLI_JAVAC_NOCP: total_errs={len(el2)} obj_errs={len(obj2)}")
+          # If CLI_JAVAC_NOCP also has obj_errs, check first 50 chars of java_version and javac -version
+          print("FIRST_OBJ_IN_LOG:", next((i for i, l in enumerate(Path("/tmp/gradle-build.log").read_text(errors="replace").splitlines()) if "class Object" in l), -1))
           DIAG
           )"
             python3 - "$LOG" "$SINGLE_OUT" <<'PY'
@@ -156,7 +183,8 @@ jobs:
                   elif "anonymous class implements interface" in msg and len(anon) < 20:
                       anon.append(f"{rel}:{ln}: {blk[1].strip() if len(blk)>1 else ''}")
               total_line = next((l for l in reversed(lines) if re.fullmatch(r'\d+ errors?', l.strip())), "")
-              emit("error", f"javac: {len(blocks)} errors ({total_line}) across {len(files)} files\nMediaRouterJellybean alone: {single_out or 'PASS'}\nTop 25 categories:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in cats.most_common(25)))
+              emit("error", f"javac: {len(blocks)} errors ({total_line}) across {len(files)} files\nTop 25 categories:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in cats.most_common(25)))
+              emit("warning", "DIAG:\n" + single_out)
               emit("notice", "Errors by package prefix (top 30):\n" + "\n".join(f"  {v:5d}  {k}" for k, v in pkgs.most_common(30)))
               emit("notice", "Top 40 missing symbols:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in syms.most_common(40)))
               emit("notice", "Top 25 incompatible types:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in incompat.most_common(25)))

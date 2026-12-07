@@ -90,7 +90,7 @@ public abstract class ConnectionService extends Service implements FileDescripto
     @Override // android.app.Service
     public void onCreate() {
         super.onCreate();
-        GoogleApiClient build = new GoogleApiClient.Builder(this).addApi(Wearable.API).addOnConnectionFailedListener(new GoogleApiClient.OnConnectionFailedListener(this) { // from class: com.google.android.wearable.datatransfer.ConnectionService.3
+        GoogleApiClient build = new GoogleApiClient.Builder(this).addApi(Wearable.API).addOnConnectionFailedListener(new GoogleApiClient.OnConnectionFailedListener() { // from class: com.google.android.wearable.datatransfer.ConnectionService.3
             @Override // com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
             public void onConnectionFailed(ConnectionResult connectionResult) {
                 String valueOf = String.valueOf(connectionResult);

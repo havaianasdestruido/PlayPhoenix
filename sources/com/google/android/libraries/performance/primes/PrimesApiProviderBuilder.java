@@ -73,7 +73,7 @@ public final class PrimesApiProviderBuilder {
             primesThreadsConfigurations = this.threadsConfigurations;
         }
         if (this.shutdownSupplier == null) {
-            supplier2 = new Supplier<Shutdown>(this) { // from class: com.google.android.libraries.performance.primes.PrimesApiProviderBuilder.2
+            supplier2 = new Supplier<Shutdown>() { // from class: com.google.android.libraries.performance.primes.PrimesApiProviderBuilder.2
                 /* JADX WARN: Can't rename method to resolve collision */
                 @Override // com.google.common.base.Supplier
                 public Shutdown get() {

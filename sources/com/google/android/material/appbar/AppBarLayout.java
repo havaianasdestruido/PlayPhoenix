@@ -458,7 +458,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         this.elevationOverlayAnimator = ofFloat;
         ofFloat.setDuration(getResources().getInteger(R.integer.app_bar_elevation_anim_duration));
         this.elevationOverlayAnimator.setInterpolator(AnimationUtils.LINEAR_INTERPOLATOR);
-        this.elevationOverlayAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: com.google.android.material.appbar.AppBarLayout.2
+        this.elevationOverlayAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.appbar.AppBarLayout.2
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 background.setElevation(((Float) valueAnimator2.getAnimatedValue()).floatValue());

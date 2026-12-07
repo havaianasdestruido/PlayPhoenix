@@ -26,7 +26,7 @@ public class zzaeg {
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzac */
         public CurrentContextResult zzb(final Status status) {
-            return new CurrentContextResult(this) { // from class: com.google.android.gms.internal.zzaeg.zza.1
+            return new CurrentContextResult() { // from class: com.google.android.gms.internal.zzaeg.zza.1
                 @Override // com.google.android.gms.contextmanager.CurrentContextResult
                 public ContextDataBuffer getContextDataBuffer() {
                     return null;
@@ -54,7 +54,7 @@ public class zzaeg {
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzad */
         public FenceQueryResult zzb(final Status status) {
-            return new FenceQueryResult(this) { // from class: com.google.android.gms.internal.zzaeg.zzb.1
+            return new FenceQueryResult() { // from class: com.google.android.gms.internal.zzaeg.zzb.1
                 @Override // com.google.android.gms.awareness.fence.FenceQueryResult
                 public FenceStateMap getFenceStateMap() {
                     return null;

@@ -128,7 +128,7 @@ public class AdaptivePageFragment extends Fragment {
         public Loader<AdaptivePageResponse> onCreateLoader(int id, Bundle args) {
             Preconditions.checkState(id == 100);
             AdaptivePageFragment.this.showLoadingScreenWithDelay();
-            return new ContentProviderFileLoader(AdaptivePageFragment.this.getContext(), AdaptivePageContract.getPage(ClientContextV1Proto.ClientType.ANDROID, this.mResourceId, false), new ContentProviderFileLoader.Parser<AdaptivePageResponse>(this) { // from class: com.google.android.music.ui.adaptivepages.AdaptivePageFragment.AdaptivePageLoaderManagerCallbacks.1
+            return new ContentProviderFileLoader(AdaptivePageFragment.this.getContext(), AdaptivePageContract.getPage(ClientContextV1Proto.ClientType.ANDROID, this.mResourceId, false), new ContentProviderFileLoader.Parser<AdaptivePageResponse>() { // from class: com.google.android.music.ui.adaptivepages.AdaptivePageFragment.AdaptivePageLoaderManagerCallbacks.1
                 /* JADX WARN: Can't rename method to resolve collision */
                 @Override // com.google.android.music.provider.framework.loader.ContentProviderFileLoader.Parser
                 public AdaptivePageResponse parse(InputStream inputStream) throws IOException {

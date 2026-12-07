@@ -313,7 +313,7 @@ public class DialMediaRouteProvider extends MediaRouteProvider implements Networ
     }
 
     private void updateDescriptorWithConnectivityChange(String routeId, final boolean isConnecting) {
-        updateDescriptor(routeId, new Function<MediaRouteDescriptor, MediaRouteDescriptor>(this) { // from class: com.google.android.music.dial.DialMediaRouteProvider.4
+        updateDescriptor(routeId, new Function<MediaRouteDescriptor, MediaRouteDescriptor>() { // from class: com.google.android.music.dial.DialMediaRouteProvider.4
             @Override // com.google.common.base.Function
             public MediaRouteDescriptor apply(MediaRouteDescriptor route) {
                 return new MediaRouteDescriptor.Builder(route).setConnecting(isConnecting).build();

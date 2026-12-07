@@ -65,7 +65,7 @@ public class PlayDrawerListViewAdapter extends BaseAdapter implements PlayDrawer
 
     public PlayDrawerListViewAdapter(ListView listView) {
         this.mListView = listView;
-        listView.setOnItemClickListener(new AdapterView.OnItemClickListener(this) { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.1
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.1
             @Override // android.widget.AdapterView.OnItemClickListener
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 if (view instanceof PlayDrawerProfileInfoView) {
@@ -99,7 +99,7 @@ public class PlayDrawerListViewAdapter extends BaseAdapter implements PlayDrawer
             }
         });
         if (accountNameSanitizer == null) {
-            accountNameSanitizer = new PlayDrawerLayout.AccountNameSanitizer(this) { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.3
+            accountNameSanitizer = new PlayDrawerLayout.AccountNameSanitizer() { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.3
                 @Override // com.google.android.play.drawer.PlayDrawerLayout.AccountNameSanitizer
                 public String sanitize(Account account) {
                     return account.name;
@@ -420,7 +420,7 @@ public class PlayDrawerListViewAdapter extends BaseAdapter implements PlayDrawer
                     public void onResponse(UserProfile.UserProfileResponse userProfileResponse) {
                         PlayDrawerListViewAdapter.this.onProfileResponse(userProfileResponse.userProfile, str, playDrawerProfileInfoView, account);
                     }
-                }, new Response.ErrorListener(this) { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.6
+                }, new Response.ErrorListener() { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.6
                     @Override // com.android.volley.Response.ErrorListener
                     public void onErrorResponse(VolleyError error) {
                     }
@@ -431,7 +431,7 @@ public class PlayDrawerListViewAdapter extends BaseAdapter implements PlayDrawer
                     public void onResponse(PlusProfileResponse plusProfileResponse) {
                         PlayDrawerListViewAdapter.this.onProfileResponse(plusProfileResponse.partialUserProfile, str, playDrawerProfileInfoView, account);
                     }
-                }, new Response.ErrorListener(this) { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.8
+                }, new Response.ErrorListener() { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.8
                     @Override // com.android.volley.Response.ErrorListener
                     public void onErrorResponse(VolleyError error) {
                     }
@@ -454,7 +454,7 @@ public class PlayDrawerListViewAdapter extends BaseAdapter implements PlayDrawer
         });
         if (this.mNonCurrentAccounts.length > 0) {
             playDrawerProfileInfoView.setAccountListEnabled(true);
-            playDrawerProfileInfoView.setOnClickListener(new View.OnClickListener(this) { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.10
+            playDrawerProfileInfoView.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.10
                 @Override // android.view.View.OnClickListener
                 public void onClick(View v) {
                 }
@@ -498,7 +498,7 @@ public class PlayDrawerListViewAdapter extends BaseAdapter implements PlayDrawer
                             public void onResponse(UserProfile.UserProfileResponse userProfileResponse) {
                                 PlayDrawerListViewAdapter.this.onSecondaryProfilesResponse(userProfileResponse.userProfile, str);
                             }
-                        }, new Response.ErrorListener(this) { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.13
+                        }, new Response.ErrorListener() { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.13
                             @Override // com.android.volley.Response.ErrorListener
                             public void onErrorResponse(VolleyError error) {
                             }
@@ -509,7 +509,7 @@ public class PlayDrawerListViewAdapter extends BaseAdapter implements PlayDrawer
                             public void onResponse(PlusProfileResponse plusProfileResponse) {
                                 PlayDrawerListViewAdapter.this.onSecondaryProfilesResponse(plusProfileResponse.partialUserProfile, str);
                             }
-                        }, new Response.ErrorListener(this) { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.15
+                        }, new Response.ErrorListener() { // from class: com.google.android.play.drawer.PlayDrawerListViewAdapter.15
                             @Override // com.android.volley.Response.ErrorListener
                             public void onErrorResponse(VolleyError error) {
                             }

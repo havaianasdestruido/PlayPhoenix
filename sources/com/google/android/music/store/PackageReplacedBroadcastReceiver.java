@@ -11,7 +11,7 @@ public class PackageReplacedBroadcastReceiver extends LifecycleLoggedBroadcastRe
     @Override // com.google.android.music.lifecycle.LifecycleLoggedBroadcastReceiver, android.content.BroadcastReceiver
     public void onReceive(final Context context, Intent intent) {
         super.onReceive(context, intent);
-        AsyncWorkers.getBackendServiceWorker().post(new Runnable(this) { // from class: com.google.android.music.store.PackageReplacedBroadcastReceiver.1
+        AsyncWorkers.getBackendServiceWorker().post(new Runnable() { // from class: com.google.android.music.store.PackageReplacedBroadcastReceiver.1
             @Override // java.lang.Runnable
             public void run() {
                 Factory.getAdaptiveHomeCache(context).removeAll();

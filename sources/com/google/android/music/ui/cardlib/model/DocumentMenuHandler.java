@@ -188,7 +188,7 @@ public class DocumentMenuHandler implements DialogInterface.OnDismissListener, P
                         return;
                     }
                     for (final PlayCardMenuHandler.MenuEntry menuEntry : newArrayList) {
-                        DocumentMenuHandler.this.mPopupMenu.addMenuItem(menuEntry.menuTitle, menuEntry.isEnabled, new PlayPopupMenu.OnActionSelectedListener(this) { // from class: com.google.android.music.ui.cardlib.model.DocumentMenuHandler.1.1.1
+                        DocumentMenuHandler.this.mPopupMenu.addMenuItem(menuEntry.menuTitle, menuEntry.isEnabled, new PlayPopupMenu.OnActionSelectedListener() { // from class: com.google.android.music.ui.cardlib.model.DocumentMenuHandler.1.1.1
                             @Override // com.google.android.music.ui.cardlib.layout.PlayPopupMenu.OnActionSelectedListener
                             public void onActionSelected() {
                                 if (menuEntry.shouldRunAsync()) {

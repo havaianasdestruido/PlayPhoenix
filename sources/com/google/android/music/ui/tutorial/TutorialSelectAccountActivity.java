@@ -310,7 +310,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public final /* synthetic */ void lambda$authenticationFailed$2$TutorialSelectAccountActivity(int i, int i2) {
-        AlertDialog.Builder positiveButton = new AlertDialog.Builder(this).setTitle(i).setMessage(getString(i2)).setPositiveButton(R.string.positive_button_text, new DialogInterface.OnClickListener(this) { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$1
+        AlertDialog.Builder positiveButton = new AlertDialog.Builder(this).setTitle(i).setMessage(getString(i2)).setPositiveButton(R.string.positive_button_text, new DialogInterface.OnClickListener() { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$1
             private final TutorialSelectAccountActivity arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -324,7 +324,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
             }
         });
         if (this.mAccountSwitchFromDrawer) {
-            positiveButton = positiveButton.setOnDismissListener(new DialogInterface.OnDismissListener(this) { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$2
+            positiveButton = positiveButton.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.google.android.music.ui.tutorial.TutorialSelectAccountActivity$$Lambda$2
                 private final TutorialSelectAccountActivity arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */

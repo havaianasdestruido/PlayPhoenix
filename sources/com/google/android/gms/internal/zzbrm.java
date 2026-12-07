@@ -93,7 +93,7 @@ public class zzbrm implements UdcApi {
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzfc */
         public UdcApi.UdcConsentStatusResult zzb(final Status status) {
-            return new UdcApi.UdcConsentStatusResult(this) { // from class: com.google.android.gms.internal.zzbrm.zzb.1
+            return new UdcApi.UdcConsentStatusResult() { // from class: com.google.android.gms.internal.zzbrm.zzb.1
                 @Override // com.google.android.gms.common.api.Result
                 public Status getStatus() {
                     return status;

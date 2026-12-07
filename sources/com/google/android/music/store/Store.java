@@ -1816,7 +1816,7 @@ public class Store extends BaseStore {
                 }
             }
             endWriteTxn(beginWriteTxn, true);
-            AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable(this) { // from class: com.google.android.music.store.Store.2
+            AsyncWorkers.runAsync(AsyncWorkers.getBackendServiceWorker(), new Runnable() { // from class: com.google.android.music.store.Store.2
                 @Override // java.lang.Runnable
                 public void run() {
                     for (String str2 : newHashSet) {

@@ -36,7 +36,7 @@ public class zzjc implements zzja {
 
     @Override // com.google.android.gms.internal.zzja
     public void zza(final zzja.zza zzaVar) {
-        this.zzIh.zzlA().zza(new zzqs.zza(this) { // from class: com.google.android.gms.internal.zzjc.6
+        this.zzIh.zzlA().zza(new zzqs.zza() { // from class: com.google.android.gms.internal.zzjc.6
             @Override // com.google.android.gms.internal.zzqs.zza
             public void zza(zzqr zzqrVar, boolean z) {
                 zzaVar.zzgW();

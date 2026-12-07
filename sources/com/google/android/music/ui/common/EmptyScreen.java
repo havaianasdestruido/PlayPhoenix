@@ -106,7 +106,7 @@ public abstract class EmptyScreen {
         configureImageView(R.drawable.ic_grey_download_48px);
         configureTextView(R.string.empty_screen_offline_text);
         configureSubTextView(R.string.empty_screen_offline_subtext);
-        configureButtonView(R.string.empty_screen_offline_button, new View.OnClickListener(this) { // from class: com.google.android.music.ui.common.EmptyScreen.1
+        configureButtonView(R.string.empty_screen_offline_button, new View.OnClickListener() { // from class: com.google.android.music.ui.common.EmptyScreen.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 UIStateManager.getInstance().getPrefs().setDownloadOnlyMode(false);
@@ -126,7 +126,7 @@ public abstract class EmptyScreen {
         });
         button().setBackground(ContextCompat.getDrawable(root().getContext(), R.drawable.music_rounded_blue_button_bg));
         button().setTextColor(-1);
-        configureLearnMoreButton(R.string.empty_screen_learn_more_button, new View.OnClickListener(this) { // from class: com.google.android.music.ui.common.EmptyScreen.3
+        configureLearnMoreButton(R.string.empty_screen_learn_more_button, new View.OnClickListener() { // from class: com.google.android.music.ui.common.EmptyScreen.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 Context context = view.getContext();

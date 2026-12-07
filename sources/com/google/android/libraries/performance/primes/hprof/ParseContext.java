@@ -33,7 +33,7 @@ public final class ParseContext {
         buffer.getLong();
         this.typeSizes = Hprofs.getTypesSizes(this.idSize);
         this.rootTagSizes = IntIntMap.getDefaultInstance();
-        Hprofs.addRootTagSizes(this.idSize, new Hprofs.RootTagSizeMapper(this) { // from class: com.google.android.libraries.performance.primes.hprof.ParseContext$$Lambda$0
+        Hprofs.addRootTagSizes(this.idSize, new Hprofs.RootTagSizeMapper() { // from class: com.google.android.libraries.performance.primes.hprof.ParseContext$$Lambda$0
             private final ParseContext arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

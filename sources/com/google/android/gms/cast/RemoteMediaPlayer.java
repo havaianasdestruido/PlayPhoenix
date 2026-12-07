@@ -127,7 +127,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzy */
         public MediaChannelResult zzb(final Status status) {
-            return new MediaChannelResult(this) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.zzb.2
+            return new MediaChannelResult() { // from class: com.google.android.gms.cast.RemoteMediaPlayer.zzb.2
                 @Override // com.google.android.gms.common.api.Result
                 public Status getStatus() {
                     return status;

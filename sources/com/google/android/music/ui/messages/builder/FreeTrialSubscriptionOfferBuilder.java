@@ -21,7 +21,7 @@ public class FreeTrialSubscriptionOfferBuilder implements LocalMessageBuilder {
             return Optional.absent();
         }
         final Context context = localMessageContext.getContext();
-        return Optional.of(LocalMessage.newBuilder().id("BasicTryNautilusAgain9").loggingId("info_card_try_subscription").titleString(context.getString(R.string.local_message_try_subscription_title)).contentString(context.getString(R.string.local_message_try_subscription_body)).dismissString(context.getString(R.string.local_message_try_subscription_dismissive_action)).actionString(context.getString(R.string.local_message_try_subscription_affirmative_action)).actionButtonLoggingId(3).action(new LocalMessage.Action(this) { // from class: com.google.android.music.ui.messages.builder.FreeTrialSubscriptionOfferBuilder.1
+        return Optional.of(LocalMessage.newBuilder().id("BasicTryNautilusAgain9").loggingId("info_card_try_subscription").titleString(context.getString(R.string.local_message_try_subscription_title)).contentString(context.getString(R.string.local_message_try_subscription_body)).dismissString(context.getString(R.string.local_message_try_subscription_dismissive_action)).actionString(context.getString(R.string.local_message_try_subscription_affirmative_action)).actionButtonLoggingId(3).action(new LocalMessage.Action() { // from class: com.google.android.music.ui.messages.builder.FreeTrialSubscriptionOfferBuilder.1
             @Override // com.google.android.music.messages.models.LocalMessage.Action
             public void performAction() {
                 TutorialUtils.launchUpsell(context, SignupNavigationContext.FROM_LISTEN_NOW);

@@ -56,7 +56,7 @@ public class PlaySearchSuggestionsList extends LinearLayout implements PlaySearc
         });
         setAdapter(new PlaySearchSuggestionAdapter());
         final InputMethodManager inputMethodManager = (InputMethodManager) getContext().getSystemService("input_method");
-        this.mRecyclerView.setOnTouchListener(new View.OnTouchListener(this) { // from class: com.google.android.play.search.PlaySearchSuggestionsList.2
+        this.mRecyclerView.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.play.search.PlaySearchSuggestionsList.2
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 inputMethodManager.hideSoftInputFromWindow(view.getWindowToken(), 0);

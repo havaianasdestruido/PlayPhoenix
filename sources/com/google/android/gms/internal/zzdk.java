@@ -62,7 +62,7 @@ public class zzdk {
             return "";
         }
         zza zzeE = zzeE();
-        PriorityQueue priorityQueue = new PriorityQueue(this.zzyH, new Comparator<zzdn.zza>(this) { // from class: com.google.android.gms.internal.zzdk.1
+        PriorityQueue priorityQueue = new PriorityQueue(this.zzyH, new Comparator<zzdn.zza>() { // from class: com.google.android.gms.internal.zzdk.1
             @Override // java.util.Comparator
             /* renamed from: zza */
             public int compare(zzdn.zza zzaVar, zzdn.zza zzaVar2) {

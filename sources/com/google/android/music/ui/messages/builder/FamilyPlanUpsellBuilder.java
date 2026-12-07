@@ -21,7 +21,7 @@ public class FamilyPlanUpsellBuilder implements LocalMessageBuilder {
         }
         ConfigUtils.TutorialCardStrings stringsForPartridgeUpsellCard = ConfigUtils.getStringsForPartridgeUpsellCard();
         final Context context = localMessageContext.getContext();
-        return Optional.of(LocalMessage.newBuilder().id("PartridgeUpsellCard").loggingId("info_card_partridge_upsell").titleString(stringsForPartridgeUpsellCard.title()).contentString(stringsForPartridgeUpsellCard.body()).dismissString(stringsForPartridgeUpsellCard.dismissal()).actionString(stringsForPartridgeUpsellCard.callToAction()).action(new LocalMessage.Action(this) { // from class: com.google.android.music.ui.messages.builder.FamilyPlanUpsellBuilder.1
+        return Optional.of(LocalMessage.newBuilder().id("PartridgeUpsellCard").loggingId("info_card_partridge_upsell").titleString(stringsForPartridgeUpsellCard.title()).contentString(stringsForPartridgeUpsellCard.body()).dismissString(stringsForPartridgeUpsellCard.dismissal()).actionString(stringsForPartridgeUpsellCard.callToAction()).action(new LocalMessage.Action() { // from class: com.google.android.music.ui.messages.builder.FamilyPlanUpsellBuilder.1
             @Override // com.google.android.music.messages.models.LocalMessage.Action
             public void performAction() {
                 TutorialUtils.launchUpsell(context, SignupNavigationContext.FROM_LISTEN_NOW);

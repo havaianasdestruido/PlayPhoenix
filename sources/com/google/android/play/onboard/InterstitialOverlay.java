@@ -54,7 +54,7 @@ public class InterstitialOverlay extends FrameLayout {
             return;
         }
         final String string = getResources().getString(R.string.play_onboard_interstitial_grid_cell);
-        Collection<View> allDescendants = OnboardUtils.getAllDescendants(this, new OnboardUtils.Predicate<View>(this) { // from class: com.google.android.play.onboard.InterstitialOverlay.1
+        Collection<View> allDescendants = OnboardUtils.getAllDescendants(this, new OnboardUtils.Predicate<View>() { // from class: com.google.android.play.onboard.InterstitialOverlay.1
             @Override // com.google.android.play.onboard.OnboardUtils.Predicate
             public boolean apply(View view) {
                 return string.equals(view.getTag());

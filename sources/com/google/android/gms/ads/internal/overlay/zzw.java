@@ -21,7 +21,7 @@ public class zzw {
         if (this.zzNZ || Math.abs(timestamp - this.zzNY) >= this.zzNX) {
             this.zzNZ = false;
             this.zzNY = timestamp;
-            zzpj.zzXk.post(new Runnable(this) { // from class: com.google.android.gms.ads.internal.overlay.zzw.1
+            zzpj.zzXk.post(new Runnable() { // from class: com.google.android.gms.ads.internal.overlay.zzw.1
                 @Override // java.lang.Runnable
                 public void run() {
                     zziVar.zzig();
