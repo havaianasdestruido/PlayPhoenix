@@ -842,7 +842,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
 
         public boolean onLayoutChild(CoordinatorLayout parent, T abl, int layoutDirection) {
             int round;
-            boolean onLayoutChild = super.onLayoutChild(parent, (CoordinatorLayout) abl, layoutDirection);
+            boolean onLayoutChild = super.onLayoutChild(parent, abl, layoutDirection);
             int pendingAction = abl.getPendingAction();
             int i = this.offsetToChildIndexOnLayout;
             if (i >= 0 && (pendingAction & 8) == 0) {
@@ -1034,7 +1034,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
 
         public Parcelable onSaveInstanceState(CoordinatorLayout parent, T abl) {
-            Parcelable onSaveInstanceState = super.onSaveInstanceState(parent, (CoordinatorLayout) abl);
+            Parcelable onSaveInstanceState = super.onSaveInstanceState(parent, abl);
             int topAndBottomOffset = getTopAndBottomOffset();
             int childCount = abl.getChildCount();
             for (int i = 0; i < childCount; i++) {

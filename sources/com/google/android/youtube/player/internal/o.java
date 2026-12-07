@@ -8,6 +8,10 @@ import com.google.android.youtube.player.internal.t;
 
 /* loaded from: classes2.dex */
 public final class o extends r<l> implements b {
+    @Override
+    protected final l a(IBinder iBinder) {
+        return l.a.a(iBinder);
+    }
     private final String b;
     private final String c;
     private final String d;
@@ -28,7 +32,7 @@ public final class o extends r<l> implements b {
     }
 
     @Override // com.google.android.youtube.player.internal.b
-    public final IBinder a() {
+    public final IBinder aBinder() {
         k();
         try {
             return j().a();

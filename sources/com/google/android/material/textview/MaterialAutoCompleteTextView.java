@@ -81,6 +81,6 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         ListAdapter adapter = getAdapter();
         setAdapter(null);
         setText(convertSelectionToString(selectedItem));
-        super.setAdapter(adapter);
+        super.setAdapter((T) adapter);
     }
 }

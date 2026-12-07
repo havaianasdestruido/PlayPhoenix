@@ -13,6 +13,6 @@ public class InnerjamActionsPlugin extends BaseApplicationLifecyclePlugin {
     @Override // com.google.android.music.plugins.framework.BaseApplicationLifecyclePlugin, com.google.android.music.plugins.framework.ApplicationLifecyclePlugin
     public void onApplicationCreated(Application application, ApplicationLifecyclePlugin.AppProcess appProcess) {
         super.onApplicationCreated(application, appProcess);
-        Factory.getActionRegistry(application).addActionHandlers(ImmutableSet.<ActionHandler>of(new SubscriptionPurchaseOptionActionHandler(Factory.getMusicPreferences(application), Factory.getMusicEventLogger()), new NavigationActionHandler()));
+        Factory.getActionRegistry(application).addActionHandlers(ImmutableSet.<com.google.android.music.innerjam.actions.ActionHandler>of(new SubscriptionPurchaseOptionActionHandler(Factory.getMusicPreferences(application), Factory.getMusicEventLogger()), new NavigationActionHandler()));
     }
 }

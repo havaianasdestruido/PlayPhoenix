@@ -752,7 +752,7 @@ public class ConfigUtils {
         ConfigManager.Listener listener = new ConfigManager.Listener() { // from class: com.google.android.music.utils.ConfigUtils.1
             private void maybeReset(int type) {
                 if (type == 0) {
-                    ChangeListener.this.onReset();
+                    changeListener.onReset();
                 }
             }
 

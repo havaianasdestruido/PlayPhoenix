@@ -41,7 +41,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
             /* JADX INFO: Access modifiers changed from: package-private */
             {
                 this.arg$1 = BatchingFirebaseAppIndex.this;
-                this.arg$2 = r2;
+                this.arg$2 = 0L;
             }
 
             @Override // com.google.android.music.firebase.appindex.IndexingQueryHelper.CursorConsumer

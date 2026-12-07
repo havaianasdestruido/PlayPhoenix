@@ -43,7 +43,7 @@ public abstract class WearableListenerService extends Service implements AmsApi.
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public class zza implements ServiceConnection {
-        private zza(WearableListenerService wearableListenerService) {
+        private zza() {
         }
 
         @Override // android.content.ServiceConnection

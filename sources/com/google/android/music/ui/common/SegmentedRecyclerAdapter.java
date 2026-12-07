@@ -257,7 +257,7 @@ public class SegmentedRecyclerAdapter extends RecyclerView.Adapter<RecyclerView.
 
     private void addObserver(AdapterSegment segment) {
         Preconditions.checkState(!this.mObserverMap.containsKey(segment), "segment should not already be in the observer map");
-        AdapterSegmentObserver adapterSegmentObserver = new AdapterSegmentObserver(segment);
+        AdapterSegmentObserver adapterSegmentObserver = new AdapterSegmentObserver(this, segment);
         this.mObserverMap.put(segment, adapterSegmentObserver);
         segment.registerAdapterSegmentObserver(adapterSegmentObserver);
     }
@@ -265,7 +265,7 @@ public class SegmentedRecyclerAdapter extends RecyclerView.Adapter<RecyclerView.
     private void addAllObservers() {
         for (AdapterSegment adapterSegment : this.mSegments) {
             if (!this.mObserverMap.containsKey(adapterSegment)) {
-                AdapterSegmentObserver adapterSegmentObserver = new AdapterSegmentObserver(adapterSegment);
+                AdapterSegmentObserver adapterSegmentObserver = new AdapterSegmentObserver(this, adapterSegment);
                 this.mObserverMap.put(adapterSegment, adapterSegmentObserver);
                 adapterSegment.registerAdapterSegmentObserver(adapterSegmentObserver);
             } else {

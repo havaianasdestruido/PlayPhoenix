@@ -188,7 +188,7 @@ public class CastTokenClientImpl extends LoggableHandler implements CastTokenCli
         String str = null;
         try {
             try {
-                httpPost.setEntity(new UrlEncodedFormEntity(newArrayList));
+                ((HttpPost) httpPost).setEntity(new UrlEncodedFormEntity(newArrayList));
                 try {
                     httpResponse = new MusicRequest(this.mContext, MusicPreferences.getMusicPreferences(this.mContext, this.mPreferencesHolder)).sendRequest(httpPost, sharedMusicHttpClient, useOAuth2);
                 } catch (IOException e) {

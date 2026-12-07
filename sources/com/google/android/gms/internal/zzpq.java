@@ -81,7 +81,7 @@ public class zzpq {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public class zzc<T> extends zzqe<T> implements zzn.zzb<T> {
-        private zzc(zzpq zzpqVar) {
+        private zzc() {
         }
 
         @Override // com.google.android.gms.internal.zzn.zzb

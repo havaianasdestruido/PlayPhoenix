@@ -80,7 +80,7 @@ public class zzbrm implements UdcApi {
 
             @Override // com.google.android.gms.internal.zzbrm.zza, com.google.android.gms.internal.zzbrk
             public void zze(Status status, List<SettingState> list) {
-                zzb.this.zzb((zzb) new zzbrp(status, list));
+                zzbrm.zzb.this.zzb(new zzbrp(status, list));
             }
         }
 

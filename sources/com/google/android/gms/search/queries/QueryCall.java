@@ -44,9 +44,9 @@ public class QueryCall {
 
     /* loaded from: classes.dex */
     public static class zza extends zzbex<Response, zzbfy> {
-        private final zzb zzcqn;
+        private final QueryCall.zzb zzcqn;
 
-        public zza(zzb zzbVar, GoogleApiClient googleApiClient) {
+        public zza(QueryCall.zzb zzbVar, GoogleApiClient googleApiClient) {
             super(SearchIndex.QUERIES_API, googleApiClient);
             this.zzcqn = zzbVar;
         }

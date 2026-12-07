@@ -84,7 +84,7 @@ public class BaseTrackListScrollTransition extends Transition {
             return null;
         }
         baseTrackListView.setAbsoluteY(intValue);
-        ObjectAnimator ofObject = ObjectAnimator.ofObject(baseTrackListView, (Property<BaseTrackListView, V>) SCROLL_Y_PROPERTY, (TypeEvaluator) new IntEvaluator(), (Object[]) new Integer[]{Integer.valueOf(intValue), Integer.valueOf(intValue2)});
+        ObjectAnimator ofObject = ObjectAnimator.ofObject(baseTrackListView, (Property) SCROLL_Y_PROPERTY, (TypeEvaluator) new IntEvaluator(), (Object[]) new Integer[]{Integer.valueOf(intValue), Integer.valueOf(intValue2)});
         ofObject.setInterpolator(this.mInterpolator);
         return ofObject;
     }

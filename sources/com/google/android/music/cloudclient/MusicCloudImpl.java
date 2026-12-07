@@ -66,7 +66,7 @@ public class MusicCloudImpl implements MusicCloud {
     private final MusicPreferences mPreferences;
     private final int mSocketTimeoutMillis;
     private final SubmitDismissalRequestFactory mSubmitDismissalRequestFactory;
-    private final HashMap<String, Integer> mVoiceActionFocusToSearchContentType = new HashMap<>(ImmutableMap.builder().put("vnd.android.cursor.item/artist", 2).put("vnd.android.cursor.item/album", 3).put("vnd.android.cursor.item/genre", 5).put("vnd.android.cursor.item/playlist", 4).put("vnd.android.cursor.item/audio", 1).put("vnd.android.cursor.item/radio", 6).build());
+    private final HashMap<String, Integer> mVoiceActionFocusToSearchContentType = new HashMap<>(ImmutableMap.<String, Integer>builder().put("vnd.android.cursor.item/artist", 2).put("vnd.android.cursor.item/album", 3).put("vnd.android.cursor.item/genre", 5).put("vnd.android.cursor.item/playlist", 4).put("vnd.android.cursor.item/audio", 1).put("vnd.android.cursor.item/radio", 6).build());
 
     /* loaded from: classes.dex */
     public static class Factory implements MusicCloudFactory {

@@ -401,6 +401,7 @@ public class ArtDownloader {
         int max = Math.max(requestFromProgress.getBucketedSize(), progress.getRequestSizeFulfilled());
         try {
             int i = AnonymousClass5.$SwitchMap$com$google$android$music$download$DownloadState$State[state.ordinal()];
+            boolean r6 = false;
             if (i != 1) {
                 if (i == 2) {
                     this.mArtCacheManager.requestDelete(requestFromProgress);
@@ -412,7 +413,6 @@ public class ArtDownloader {
                     throw new IllegalArgumentException(sb2.toString());
                 }
             } else if (this.mActiveLowMemRequests.contains(remoteUrl)) {
-                boolean r6 = false;
                 if (isInLowMemoryCache(remoteUrl, requestFromProgress.getBucketedSize()) || insertIntoLowMemCache(requestFromProgress)) {
                     r6 = true;
                 }

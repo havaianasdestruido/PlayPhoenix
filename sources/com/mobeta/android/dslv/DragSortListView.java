@@ -722,6 +722,7 @@ public class DragSortListView extends ListView {
     public class LiftAnimator extends SmoothAnimator {
         public LiftAnimator(float s, int d) {
             super(s, d);
+            this.this$0 = DragSortListView.this;
         }
         private float mFinalDragDeltaY;
         private float mInitDragDeltaY;
@@ -1199,9 +1200,9 @@ public class DragSortListView extends ListView {
     }
 
     private void updateScrollStarts() {
-        int height;
         int paddingTop = getPaddingTop();
-        float height2 = (getHeight() - paddingTop) - getPaddingBottom();
+        int height = (getHeight() - paddingTop) - getPaddingBottom();
+        float height2 = height;
         float f = paddingTop;
         float f2 = (this.mDragUpScrollStartFrac * height2) + f;
         this.mUpScrollStartYF = f2;

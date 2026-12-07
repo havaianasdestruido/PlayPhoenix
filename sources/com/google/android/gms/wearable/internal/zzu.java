@@ -100,14 +100,10 @@ public class zzu extends com.google.android.gms.common.internal.safeparcel.zza i
     private static com.google.android.gms.wearable.internal.zzb.zza<ChannelApi.ChannelListener> zza(final String str, final IntentFilter[] intentFilterArr) {
         return new com.google.android.gms.wearable.internal.zzb.zza<ChannelApi.ChannelListener>() { // from class: com.google.android.gms.wearable.internal.zzu.7
             /* renamed from: zza  reason: avoid collision after fix types in other method */
-            public void zza2(zzcv zzcvVar, zzyr.zzb<Status> zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
+            public void zza(zzcv zzcvVar, zzyr.zzb<Status> zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
                 zzcvVar.zza(zzbVar, channelListener, zzzwVar, str, intentFilterArr);
             }
 
-            // @Override // com.google.android.gms.wearable.internal.zzb.zza
-            public /* bridge */ /* synthetic */ void zza(zzcv zzcvVar, zzyr.zzb zzbVar, ChannelApi.ChannelListener channelListener, zzzw<ChannelApi.ChannelListener> zzzwVar) throws RemoteException {
-                zza2(zzcvVar, (zzyr.zzb<Status>) zzbVar, channelListener, zzzwVar);
-            }
         };
     }
 

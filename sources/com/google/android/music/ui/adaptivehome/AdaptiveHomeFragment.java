@@ -508,7 +508,7 @@ public class AdaptiveHomeFragment extends BaseFragment {
 
     /* loaded from: classes2.dex */
     private class AdaptiveHomeConfigurator extends FullWidthSearchPhllConfigurator {
-        private AdaptiveHomeConfigurator(final AdaptiveHomeFragment this$0, BaseActivity activity) {
+        private AdaptiveHomeConfigurator(BaseActivity activity) {
             super(activity);
         }
 

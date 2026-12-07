@@ -58,6 +58,7 @@ public class BoundImageView extends AppCompatImageView implements Bound {
             setColorFilter(data == null ? null : (ColorFilter) data.get(key2, getContext()));
         }
         Data.Key<Object> key3 = this.bindDrawableKey;
+        boolean r3 = false;
         if (key3 != null) {
             Object obj2 = data == null ? null : data.get(key3, getContext());
             if (obj2 instanceof Drawable) {
@@ -65,7 +66,6 @@ public class BoundImageView extends AppCompatImageView implements Bound {
                 drawable = (Drawable) obj2;
             } else if (obj2 instanceof Number) {
                 int intValue = ((Number) obj2).intValue();
-        boolean r3 = false;
                 if (Util.objectsEqual(this.currentDrawableRef, Integer.valueOf(intValue))) {
                     r3 = false;
                 } else {

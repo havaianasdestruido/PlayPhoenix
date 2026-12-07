@@ -118,7 +118,7 @@ public abstract class zzc extends zzb implements zzi, zzks {
                         }
                     }
                     final zzf zzfVar = new zzf(zzc.this.zzsL.zzqm, zzaVar);
-                    zzqr zza = zzc.this.zza(zzaVar, zzfVar, r3);
+                    zzqr zza = zzc.this.zza(zzaVar, zzfVar, null);
                     zza.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.gms.ads.internal.zzc.3.1
                         @Override // android.view.View.OnTouchListener
                         public boolean onTouch(View view, MotionEvent motionEvent) {

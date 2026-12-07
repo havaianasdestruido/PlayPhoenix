@@ -3082,7 +3082,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         registers2 = registers;
                         if (registers2.extensionRegistry != ExtensionRegistryLite.getEmptyRegistry()) {
-                            i18 = ArrayDecoders.decodeExtensionOrUnknownField(i36, data, i2, limit, message, this.defaultInstance, this.unknownFieldSchema, registers);
+                            i18 = ArrayDecoders.decodeExtensionOrUnknownField(i36, data, i2, limit, message, this.defaultInstance, (UnknownFieldSchema) this.unknownFieldSchema, registers);
                             t2 = message;
                             bArr = data;
                             i16 = limit;
