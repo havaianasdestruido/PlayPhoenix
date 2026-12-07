@@ -441,7 +441,7 @@ public class ListPopupWindow implements ShowableListMenu {
             if (onItemSelectedListener != null) {
                 this.mDropDownList.setOnItemSelectedListener(onItemSelectedListener);
             }
-            DropDownListView dropDownListView = this.mDropDownList;
+            ViewGroup dropDownListView = this.mDropDownList;
             View view = this.mPromptView;
             if (view == null) {
                 i = 0;
@@ -469,10 +469,9 @@ public class ListPopupWindow implements ShowableListMenu {
                 view.measure(View.MeasureSpec.makeMeasureSpec(i5, i3), 0);
                 LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) view.getLayoutParams();
                 i = view.getMeasuredHeight() + layoutParams2.topMargin + layoutParams2.bottomMargin;
-                this.mPopup.setContentView(linearLayout);
-            } else {
-                this.mPopup.setContentView(dropDownListView);
+                dropDownListView = linearLayout;
             }
+            this.mPopup.setContentView(dropDownListView);
         } else {
             ViewGroup viewGroup = (ViewGroup) this.mPopup.getContentView();
             View view2 = this.mPromptView;
