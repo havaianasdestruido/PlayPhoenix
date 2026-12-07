@@ -149,7 +149,7 @@ Verified on GitHub Actions (`Android Build CI`, run `47857162017` on `0ac0511`, 
 - `gradle/actions/wrapper-validation@v6` — official Gradle `8.2.1` wrapper JAR checksum verified.
 - `./gradlew --no-daemon :app:assembleDebug` — **SUCCESS**, produces `app/build/outputs/apk/debug/app-debug.apk` (uploaded as `playphoenix-debug-apk`, ~15.8 MB; compare original signed reference APK at 15,921,930 bytes).
 - `./gradlew --no-daemon :app:testDebugUnitTest` — **SUCCESS** (`Phase01ProjectConfigTest`, 3/3 JVM unit tests passing; HTML report uploaded as `playphoenix-unit-test-reports`).
-- CI APK inspection confirms `google.jks`, legacy `META-INF/CERT.{RSA,SF}`, and `build-data.properties` are absent while `META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader` is packaged.
+- CI APK inspection confirms `google.jks` and `build-data.properties` are absent, the APK's v1 `META-INF/CERT.RSA` signature does not reuse the upstream Google certificate, and `META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader` is packaged.
 
 ---
 

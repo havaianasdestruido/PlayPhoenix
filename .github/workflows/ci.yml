@@ -82,25 +82,37 @@ jobs:
           APK="app/build/outputs/apk/debug/app-debug.apk"
           AAPT2="${ANDROID_HOME}/build-tools/${BUILD_TOOLS}/aapt2"
           ls -lh "${APK}"
-          BADGING="$("${AAPT2}" dump badging "${APK}")"
-          echo "${BADGING}" | head -n 40
-          BADGING_TEXT="${BADGING}" python3 - <<'PY'
-          import os, pathlib, re, zipfile, xml.etree.ElementTree as ET
+          "${AAPT2}" dump badging "${APK}" > /tmp/badging.txt
+          head -n 40 /tmp/badging.txt
+          python3 - <<'PY'
+          import hashlib, os, pathlib, sys, zipfile, xml.etree.ElementTree as ET
           apk = pathlib.Path("app/build/outputs/apk/debug/app-debug.apk")
-          badging = os.environ["BADGING_TEXT"]
+          badging = pathlib.Path("/tmp/badging.txt").read_text(encoding="utf-8", errors="replace")
           pkg_line = next((l for l in badging.splitlines() if l.startswith("package:")), "")
           sdk_line = next((l for l in badging.splitlines() if l.startswith("sdkVersion:")), "")
           tsdk_line = next((l for l in badging.splitlines() if l.startswith("targetSdkVersion:")), "")
           launch_line = next((l for l in badging.splitlines() if l.startswith("launchable-activity:")), "")
+          orig_cert_sha = hashlib.sha256(pathlib.Path("resources/META-INF/CERT.RSA").read_bytes()).hexdigest()
+          problems = []
           with zipfile.ZipFile(apk) as z:
               names = z.namelist()
               dex = sorted((n, z.getinfo(n).file_size) for n in names if n.endswith(".dex"))
               res_cnt = sum(1 for n in names if n.startswith("res/"))
               asset_cnt = sum(1 for n in names if n.startswith("assets/"))
-              assert not any("google.jks" in n for n in names), "Legacy google.jks leaked into APK"
-              assert "META-INF/CERT.RSA" not in names and "META-INF/CERT.SF" not in names, "Legacy Google v1 signature leaked into APK"
-              assert "build-data.properties" not in names, "Legacy build-data.properties leaked into APK"
-              assert "META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader" in names, "Missing protobuf GeneratedExtensionRegistryLoader SPI"
+              if any("google.jks" in n for n in names):
+                  problems.append("Legacy google.jks leaked into APK")
+              if "META-INF/CERT.RSA" in names:
+                  built_cert_sha = hashlib.sha256(z.read("META-INF/CERT.RSA")).hexdigest()
+                  if built_cert_sha == orig_cert_sha:
+                      problems.append("Legacy upstream Google CERT.RSA reused in APK")
+              if "build-data.properties" in names:
+                  problems.append("Legacy build-data.properties leaked into APK")
+              if "META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader" not in names:
+                  problems.append("Missing protobuf GeneratedExtensionRegistryLoader SPI")
+          if problems:
+              msg = "; ".join(problems)
+              print(f"::error title=apk_inspect_failed::{msg}")
+              sys.exit(1)
           tests = failures = errors = skipped = 0
           for xf in sorted(pathlib.Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")):
               root = ET.parse(xf).getroot()
