@@ -3,6 +3,8 @@ package com.google.android.music.ui.ads;
 import android.media.MediaPlayer;
 import android.widget.MediaController;
 import android.widget.VideoView;
+import com.google.ads.interactivemedia.v3.api.AdPodInfo;
+import com.google.ads.interactivemedia.v3.api.player.AdMediaInfo;
 import com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer;
 import com.google.ads.interactivemedia.v3.api.player.VideoProgressUpdate;
 import com.google.android.music.log.Log;
@@ -109,7 +111,16 @@ public class AdsVideoPlayerImpl implements RestorableVideoAdPlayer {
         this.mListener = listener;
     }
 
+    private AdMediaInfo mCurrentAdMediaInfo;
+
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void playAd(AdMediaInfo adMediaInfo) {
+        if (adMediaInfo != null) {
+            this.mCurrentAdMediaInfo = adMediaInfo;
+        }
+        playAd();
+    }
+
     public void playAd() {
         Log.i("AdsVideoPlayerImpl", "playAd");
         this.mView.setMediaController(null);
@@ -125,6 +136,11 @@ public class AdsVideoPlayerImpl implements RestorableVideoAdPlayer {
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void loadAd(AdMediaInfo adMediaInfo, AdPodInfo adPodInfo) {
+        this.mCurrentAdMediaInfo = adMediaInfo;
+        loadAd(adMediaInfo != null ? adMediaInfo.getUrl() : null);
+    }
+
     public void loadAd(String url) {
         if (LOGV) {
             String valueOf = String.valueOf(url);
@@ -134,21 +150,36 @@ public class AdsVideoPlayerImpl implements RestorableVideoAdPlayer {
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void stopAd(AdMediaInfo adMediaInfo) {
+        stopAd();
+    }
+
     public void stopAd() {
         this.mView.stopPlayback();
         this.mPlaybackState = PlaybackState.STOPPED;
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
+    public void pauseAd(AdMediaInfo adMediaInfo) {
+        pauseAd();
+    }
+
     public void pauseAd() {
         this.mView.pause();
         this.mPlaybackState = PlaybackState.PAUSED;
         notifyEvent(NotifyEvent.PAUSE);
     }
 
-    @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
     public void resumeAd() {
         playAd();
+    }
+
+    public void release() {
+        stopAd();
+    }
+
+    public int getVolume() {
+        return 100;
     }
 
     @Override // com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer
@@ -217,15 +248,15 @@ public class AdsVideoPlayerImpl implements RestorableVideoAdPlayer {
         for (VideoAdPlayer.VideoAdPlayerCallback videoAdPlayerCallback : this.mAdCallbacks) {
             int i = AnonymousClass4.$SwitchMap$com$google$android$music$ui$ads$AdsVideoPlayerImpl$NotifyEvent[event.ordinal()];
             if (i == 1) {
-                videoAdPlayerCallback.onPlay();
+                videoAdPlayerCallback.onPlay(this.mCurrentAdMediaInfo);
             } else if (i == 2) {
-                videoAdPlayerCallback.onPause();
+                videoAdPlayerCallback.onPause(this.mCurrentAdMediaInfo);
             } else if (i == 3) {
-                videoAdPlayerCallback.onResume();
+                videoAdPlayerCallback.onResume(this.mCurrentAdMediaInfo);
             } else if (i == 4) {
-                videoAdPlayerCallback.onError();
+                videoAdPlayerCallback.onError(this.mCurrentAdMediaInfo);
             } else if (i == 5) {
-                videoAdPlayerCallback.onEnded();
+                videoAdPlayerCallback.onEnded(this.mCurrentAdMediaInfo);
             } else {
                 throw new UnsupportedOperationException();
             }

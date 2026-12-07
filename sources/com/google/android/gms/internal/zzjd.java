@@ -165,12 +165,12 @@ public class zzjd {
                     /* renamed from: zzb */
                     public void zze(zzje zzjeVar) {
                         zzpf.v("Releasing engine reference.");
-                        zzc.this.zzJQ.zzgZ();
+                        zzjd.zzc.this.zzJQ.zzgZ();
                     }
                 }, new zzqk.zza() { // from class: com.google.android.gms.internal.zzjd.zzc.3
                     @Override // com.google.android.gms.internal.zzqk.zza
                     public void run() {
-                        zzc.this.zzJQ.zzgZ();
+                        zzjd.zzc.this.zzJQ.zzgZ();
                     }
                 });
             }

@@ -65,17 +65,17 @@ public final class zzpi {
                 public void run() {
                     try {
                         Process.setThreadPriority(10);
-                        zzqe.this.zzi(callable.call());
+                        zzqeVar.zzi(callable.call());
                     } catch (Exception e) {
                         com.google.android.gms.ads.internal.zzw.zzdb().zza(e, "AdThreadPool.submit");
-                        zzqe.this.zze(e);
+                        zzqeVar.zze(e);
                     }
                 }
             });
             zzqeVar.zzd(new Runnable() { // from class: com.google.android.gms.internal.zzpi.4
                 @Override // java.lang.Runnable
                 public void run() {
-                    if (zzqe.this.isCancelled()) {
+                    if (zzqeVar.isCancelled()) {
                         submit.cancel(true);
                     }
                 }

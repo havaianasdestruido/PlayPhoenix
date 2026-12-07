@@ -99,7 +99,7 @@ public interface zzag {
             }
 
             @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-            protected int computeSerializedSize() {
+            public int computeSerializedSize() {
                 int computeSerializedSize = super.computeSerializedSize();
                 Long l = this.zzbm;
                 if (l != null) {
@@ -278,7 +278,7 @@ public interface zzag {
             }
 
             @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-            protected int computeSerializedSize() {
+            public int computeSerializedSize() {
                 int computeSerializedSize = super.computeSerializedSize();
                 Long l = this.zzbO;
                 if (l != null) {
@@ -339,7 +339,7 @@ public interface zzag {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             String str = this.zzba;
             if (str != null) {
@@ -1095,7 +1095,7 @@ public interface zzag {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int[] iArr;
             int computeSerializedSize = super.computeSerializedSize();
             Long l = this.zzcn;
@@ -1232,7 +1232,7 @@ public interface zzag {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             byte[] bArr = this.zzcs;
             if (bArr != null) {
@@ -1290,7 +1290,7 @@ public interface zzag {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             byte[] bArr = this.data;
             if (bArr != null) {
@@ -1363,7 +1363,7 @@ public interface zzag {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             Long l = this.zzcn;
             if (l != null) {
@@ -1427,7 +1427,7 @@ public interface zzag {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize();
             byte[][] bArr = this.zzcz;
             if (bArr != null && bArr.length > 0) {

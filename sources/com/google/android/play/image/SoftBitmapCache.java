@@ -34,7 +34,7 @@ public class SoftBitmapCache implements BitmapCache {
     }
 
     public SoftBitmapCache(int maxSizeInBytes, int maxImageSizeToCacheInBytes) {
-        this.mLruCache = new LruCache<Bitmap, Bitmap>(this, maxSizeInBytes) { // from class: com.google.android.play.image.SoftBitmapCache.1
+        this.mLruCache = new LruCache<Bitmap, Bitmap>(maxSizeInBytes) { // from class: com.google.android.play.image.SoftBitmapCache.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // android.util.LruCache
             public int sizeOf(Bitmap key, Bitmap value) {

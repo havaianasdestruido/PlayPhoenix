@@ -28,7 +28,7 @@ final class zzb<T> extends zzm<Status> {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <T> PendingResult<Status> zza(GoogleApiClient googleApiClient, zza<T> zzaVar, T t) {
-        return googleApiClient.zza((GoogleApiClient) new zzb(googleApiClient, t, googleApiClient.zzu(t), zzaVar));
+        return googleApiClient.zza(new zzb(googleApiClient, t, googleApiClient.zzu(t), zzaVar));
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

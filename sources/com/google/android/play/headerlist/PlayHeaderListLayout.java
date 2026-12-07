@@ -861,7 +861,7 @@ public class PlayHeaderListLayout extends FrameLayout implements SwipeRefreshLay
 
     private void setPullToRefreshEnabled(boolean enabled) {
         if (enabled != isPullToRefreshEnabled()) {
-            this.mScrollProxyView.scrollTo(0, !enabled);
+            this.mScrollProxyView.scrollTo(0, !enabled ? 1 : 0);
         }
     }
 

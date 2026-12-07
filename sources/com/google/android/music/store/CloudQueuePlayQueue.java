@@ -158,7 +158,7 @@ public class CloudQueuePlayQueue extends BasePlayQueue {
     }
 
     @Override // com.google.android.music.store.BasePlayQueue
-    protected Bundle createExtrasBundle() {
+    public Bundle createExtrasBundle() {
         Bundle createExtrasBundle = super.createExtrasBundle();
         createExtrasBundle.putLong("cloud_queue_version", getCurrentQueueVersion() + 1);
         return createExtrasBundle;
@@ -263,7 +263,7 @@ public class CloudQueuePlayQueue extends BasePlayQueue {
     }
 
     @Override // com.google.android.music.store.BasePlayQueue
-    protected void onRefreshQueue() {
+    public void onRefreshQueue() {
         super.onRefreshQueue();
         CloudQueueManager.syncQueueSynchronously(getContext());
     }

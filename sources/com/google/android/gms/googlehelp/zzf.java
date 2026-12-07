@@ -38,7 +38,7 @@ public class zzf {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // android.os.AsyncTask
             public Void doInBackground(Void... voidArr) {
-                if (GoogleApiClient.this.blockingConnect().isSuccess()) {
+                if (googleApiClient.blockingConnect().isSuccess()) {
                     zzaVar.zzn(GoogleApiClient.this).setResultCallback(new ResultCallback<Status>() { // from class: com.google.android.gms.googlehelp.zzf.2.1
                         @Override // com.google.android.gms.common.api.ResultCallback
                         /* renamed from: zzx */
@@ -46,13 +46,13 @@ public class zzf {
                             if (!status.isSuccess()) {
                                 zzaVar.zzJs();
                             }
-                            GoogleApiClient.this.disconnect();
+                            googleApiClient.disconnect();
                         }
                     });
                     return null;
                 }
                 zzaVar.zzJs();
-                GoogleApiClient.this.disconnect();
+                googleApiClient.disconnect();
                 return null;
             }
         };

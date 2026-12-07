@@ -65,7 +65,7 @@ public class zzn implements CapabilityApi {
             z = false;
         }
         com.google.android.gms.common.internal.zzac.zzaw(z);
-        return googleApiClient.zza((GoogleApiClient) new zzm<CapabilityApi.GetCapabilityResult>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzn.1
+        return googleApiClient.zza(new zzm<CapabilityApi.GetCapabilityResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzn.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {

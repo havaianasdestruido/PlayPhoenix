@@ -202,7 +202,7 @@ public class MediaRouteDynamicControllerDialog extends AppCompatDialog {
     }
 
     @Override // android.support.v7.app.AppCompatDialog, android.app.Dialog
-    protected void onCreate(Bundle bundle) {
+    public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.mr_cast_dialog);
         MediaRouterThemeHelper.setDialogBackgroundColor(this.mContext, this);

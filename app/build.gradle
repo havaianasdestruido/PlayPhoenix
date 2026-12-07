@@ -359,6 +359,9 @@ android {
                 exclude 'a/a/**'
                 exclude 'com/google/a/**'
                 exclude 'com/google/b/**'
+                exclude 'com/google/c/**'
+                exclude 'com/google/d/**'
+                exclude 'com/google/e/**'
                 exclude 'com/google/ads/interactivemedia/**'
                 // com.google.protobuf:protobuf-javalite:3.11.4 (keep com/google/protobuf/nano/** which
                 // carries Blaze lite-interop extensions, plus app-generated extension registry & DescriptorProtos)

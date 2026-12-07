@@ -114,11 +114,11 @@ public class FontsContractCompat {
                 @Override // android.support.v4.provider.SelfDestructiveThread.ReplyCallback
                 public void onReply(TypefaceResult typefaceResult) {
                     if (typefaceResult == null) {
-                        ResourcesCompat.FontCallback.this.callbackFailAsync(1, handler);
+                        fontCallback.callbackFailAsync(1, handler);
                     } else if (typefaceResult.mResult == 0) {
-                        ResourcesCompat.FontCallback.this.callbackSuccessAsync(typefaceResult.mTypeface, handler);
+                        fontCallback.callbackSuccessAsync(typefaceResult.mTypeface, handler);
                     } else {
-                        ResourcesCompat.FontCallback.this.callbackFailAsync(typefaceResult.mResult, handler);
+                        fontCallback.callbackFailAsync(typefaceResult.mResult, handler);
                     }
                 }
             };

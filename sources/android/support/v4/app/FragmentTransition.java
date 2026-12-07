@@ -371,7 +371,7 @@ public class FragmentTransition {
         OneShotPreDrawListener.add(viewGroup, new Runnable() { // from class: android.support.v4.app.FragmentTransition.3
             @Override // java.lang.Runnable
             public void run() {
-                FragmentTransition.callSharedElementStartEnd(Fragment.this, fragment2, z, captureInSharedElements, false);
+                FragmentTransition.callSharedElementStartEnd(fragment, fragment2, z, captureInSharedElements, false);
                 View view3 = view2;
                 if (view3 != null) {
                     fragmentTransitionImpl.getBoundsOnScreen(view3, rect);
@@ -431,7 +431,7 @@ public class FragmentTransition {
         OneShotPreDrawListener.add(viewGroup, new Runnable() { // from class: android.support.v4.app.FragmentTransition.4
             @Override // java.lang.Runnable
             public void run() {
-                ArrayMap<String, View> captureInSharedElements = FragmentTransition.captureInSharedElements(FragmentTransitionImpl.this, arrayMap, obj4, fragmentContainerTransition);
+                ArrayMap<String, View> captureInSharedElements = FragmentTransition.captureInSharedElements(fragmentTransitionImpl, arrayMap, obj4, fragmentContainerTransition);
                 if (captureInSharedElements != null) {
                     arrayList2.addAll(captureInSharedElements.values());
                     arrayList2.add(view);
@@ -439,10 +439,10 @@ public class FragmentTransition {
                 FragmentTransition.callSharedElementStartEnd(fragment, fragment2, z, captureInSharedElements, false);
                 Object obj5 = obj4;
                 if (obj5 != null) {
-                    FragmentTransitionImpl.this.swapSharedElementTargets(obj5, arrayList, arrayList2);
+                    fragmentTransitionImpl.swapSharedElementTargets(obj5, arrayList, arrayList2);
                     View inEpicenterView = FragmentTransition.getInEpicenterView(captureInSharedElements, fragmentContainerTransition, obj, z);
                     if (inEpicenterView != null) {
-                        FragmentTransitionImpl.this.getBoundsOnScreen(inEpicenterView, rect2);
+                        fragmentTransitionImpl.getBoundsOnScreen(inEpicenterView, rect2);
                     }
                 }
             }

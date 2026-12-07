@@ -58,7 +58,7 @@ public final class zzrn implements UsageReportingApi {
 
     @Override // com.google.android.gms.appdatasearch.UsageReportingApi
     public PendingResult<Status> reportUsage(GoogleApiClient googleApiClient, final UsageInfo... usageInfoArr) {
-        return googleApiClient.zza((GoogleApiClient) new zzc<Status>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzrn.1
+        return googleApiClient.zza(new zzc<Status>(googleApiClient) { // from class: com.google.android.gms.internal.zzrn.1
             @Override // com.google.android.gms.internal.zzrn.zzb
             protected void zza(zzri zzriVar) throws RemoteException {
                 zzriVar.zza(new zzd(this), (String) null, usageInfoArr);

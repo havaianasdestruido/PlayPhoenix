@@ -111,7 +111,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
     }
 
     @Override // com.google.android.music.ui.tutorial.TutorialListActivity, com.google.android.music.lifecycle.LifecycleLoggedFragmentActivity, android.support.v4.app.FragmentActivity, android.app.Activity
-    protected void onDestroy() {
+    public void onDestroy() {
         cancelAuthTask();
         super.onDestroy();
     }

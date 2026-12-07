@@ -41,7 +41,7 @@ public class zzpq {
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // com.google.android.gms.internal.zzn.zza
                 public void zze(zzs zzsVar) {
-                    zzn.zzb.this.zzb(zzaVar.zzjo());
+                    zzbVar.zzb(zzaVar.zzjo());
                 }
             });
             this.zzYa = zzaVar;

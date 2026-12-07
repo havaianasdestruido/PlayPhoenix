@@ -59,24 +59,14 @@ public interface zzv extends IInterface {
             return (queryLocalInterface == null || !(queryLocalInterface instanceof zzv)) ? new C0023zza(iBinder) : (zzv) queryLocalInterface;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r0v11, types: [android.os.Bundle] */
-        /* JADX WARN: Type inference failed for: r0v14, types: [android.os.Bundle] */
-        /* JADX WARN: Type inference failed for: r0v2, types: [android.os.Bundle] */
-        /* JADX WARN: Type inference failed for: r0v6, types: [android.os.Bundle] */
-        /* JADX WARN: Type inference failed for: r0v8, types: [android.os.Bundle] */
         @Override // android.os.Binder
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
-            String[] createStringArray;
-            IBinder iBinder;
-            String str;
-            String str2;
-            String str3;
-            IBinder iBinder2;
-            String str4;
-            String[] strArr;
-            String str5;
+            String[] createStringArray = null;
+            Bundle bundle = null;
+            IBinder iBinder = null;
+            String str = null;
+            String str2 = null;
+            String str3 = null;
             if (i > 16777215) {
                 return super.onTransact(i, parcel, parcel2, i2);
             }
@@ -89,148 +79,48 @@ public interface zzv extends IInterface {
             } else {
                 int readInt = parcel.readInt();
                 String readString = i != 4 ? parcel.readString() : null;
-                if (i != 1) {
-                    if (i != 2 && i != 23 && i != 25 && i != 27) {
-                        if (i != 30) {
-                            if (i == 34) {
-                                str3 = parcel.readString();
-                                createStringArray = null;
-                                iBinder2 = createStringArray;
-                                iBinder = iBinder2;
-                                IBinder iBinder3 = iBinder;
-                                str = iBinder3;
-                                str2 = iBinder3;
-                                zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
-                            } else if (i != 41 && i != 43 && i != 37 && i != 38) {
-                                switch (i) {
-                                    case 5:
-                                    case 6:
-                                    case 7:
-                                    case 8:
-                                    case 11:
-                                    case 12:
-                                    case 13:
-                                    case 14:
-                                    case 15:
-                                    case 16:
-                                    case 17:
-                                    case 18:
-                                        break;
-                                    case 9:
-                                        str3 = parcel.readString();
-                                        createStringArray = parcel.createStringArray();
-                                        String readString2 = parcel.readString();
-                                        iBinder = parcel.readStrongBinder();
-                                        String readString3 = parcel.readString();
-                                        if (parcel.readInt() == 0) {
-                                            str = readString3;
-                                            str2 = readString2;
-                                            iBinder2 = null;
-                                            break;
-                                        } else {
-                                            str = readString3;
-                                            str4 = readString2;
-                                            strArr = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                                            iBinder2 = strArr;
-                                            str2 = str4;
-                                            break;
-                                        }
-                                    case 10:
-                                        str3 = parcel.readString();
-                                        createStringArray = parcel.createStringArray();
-                                        iBinder2 = null;
-                                        iBinder = iBinder2;
-                                        IBinder iBinder32 = iBinder;
-                                        str = iBinder32;
-                                        str2 = iBinder32;
-                                        break;
-                                    case 19:
-                                        IBinder readStrongBinder = parcel.readStrongBinder();
-                                        if (parcel.readInt() != 0) {
-                                            iBinder2 = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                                            createStringArray = null;
-                                            str5 = null;
-                                        } else {
-                                            createStringArray = null;
-                                            iBinder2 = null;
-                                            str5 = null;
-                                        }
-                                        str = str5;
-                                        iBinder = readStrongBinder;
-                                        str3 = str;
-                                        str2 = str5;
-                                        break;
-                                    case 20:
-                                        break;
-                                    default:
-                                        str3 = null;
-                                        createStringArray = null;
-                                        iBinder2 = createStringArray;
-                                        iBinder = iBinder2;
-                                        IBinder iBinder322 = iBinder;
-                                        str = iBinder322;
-                                        str2 = iBinder322;
-                                        break;
-                                }
-                                zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
-                            }
-                        }
-                        String[] createStringArray2 = parcel.createStringArray();
-                        String readString4 = parcel.readString();
-                        if (parcel.readInt() != 0) {
-                            iBinder2 = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                            iBinder = null;
-                        } else {
-                            iBinder2 = null;
-                            iBinder = null;
-                        }
-                        String str6 = iBinder;
-                        str = str6;
-                        createStringArray = createStringArray2;
-                        str3 = readString4;
-                        str2 = str6;
-                        zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
-                    }
-                    if (parcel.readInt() != 0) {
-                        iBinder2 = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        str3 = null;
-                        createStringArray = null;
-                        iBinder = null;
-                        IBinder iBinder3222 = iBinder;
-                        str = iBinder3222;
-                        str2 = iBinder3222;
-                        zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
-                    }
-                    str3 = null;
-                    createStringArray = null;
-                    iBinder2 = createStringArray;
-                    iBinder = iBinder2;
-                    IBinder iBinder32222 = iBinder;
-                    str = iBinder32222;
-                    str2 = iBinder32222;
-                    zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
-                } else {
-                    String readString5 = parcel.readString();
+                if (i == 1) {
+                    str2 = parcel.readString();
                     createStringArray = parcel.createStringArray();
-                    String readString6 = parcel.readString();
+                    str3 = parcel.readString();
                     if (parcel.readInt() != 0) {
-                        iBinder = null;
-                        str = null;
-                        str4 = readString5;
-                        str3 = readString6;
-                        strArr = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        iBinder2 = strArr;
-                        str2 = str4;
-                        zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
-                    } else {
-                        iBinder = null;
-                        str = null;
-                        str2 = readString5;
-                        str3 = readString6;
-                        iBinder2 = null;
-                        zza(i, zzdg, readInt, readString, str3, createStringArray, iBinder2, iBinder, str2, str);
+                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                    }
+                } else if (i == 2 || i == 23 || i == 25 || i == 27 || i == 37 || i == 38 || i == 41 || i == 43) {
+                    if (parcel.readInt() != 0) {
+                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                    }
+                } else if (i == 30 || i == 20) {
+                    createStringArray = parcel.createStringArray();
+                    str3 = parcel.readString();
+                    if (parcel.readInt() != 0) {
+                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                    }
+                } else if (i == 34) {
+                    str3 = parcel.readString();
+                } else if (i == 9) {
+                    str3 = parcel.readString();
+                    createStringArray = parcel.createStringArray();
+                    str2 = parcel.readString();
+                    iBinder = parcel.readStrongBinder();
+                    str = parcel.readString();
+                    if (parcel.readInt() != 0) {
+                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                    }
+                } else if (i == 10) {
+                    str3 = parcel.readString();
+                    createStringArray = parcel.createStringArray();
+                } else if (i == 19) {
+                    iBinder = parcel.readStrongBinder();
+                    if (parcel.readInt() != 0) {
+                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
+                    }
+                } else if (i >= 5 && i <= 18 && i != 9 && i != 10) {
+                    if (parcel.readInt() != 0) {
+                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
                     }
                 }
+                zza(i, zzdg, readInt, readString, str3, createStringArray, bundle, iBinder, str2, str);
             }
             parcel2.writeNoException();
             return true;

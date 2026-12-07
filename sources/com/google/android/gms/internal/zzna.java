@@ -201,7 +201,7 @@ public final class zzna {
         }
         String str2 = list.get(0);
         try {
-            return Float.parseFloat(str2) * 1000.0f;
+            return (long) (Float.parseFloat(str2) * 1000.0f);
         } catch (NumberFormatException e) {
             StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 36 + String.valueOf(str2).length());
             sb.append("Could not parse float from ");

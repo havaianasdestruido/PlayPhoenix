@@ -30,7 +30,7 @@ public class ContainerRefreshPolicy {
     private long zzm(long j, long j2) {
         SharedPreferences zzXr = zzXr();
         long max = Math.max(0L, zzXr.getLong("FORBIDDEN_COUNT", 0L));
-        return this.zzAp.nextFloat() * ((float) (j + ((((float) max) / ((float) ((max + Math.max(0L, zzXr.getLong("SUCCESSFUL_COUNT", 0L))) + 1))) * ((float) (j2 - j)))));
+        return (long) (this.zzAp.nextFloat() * ((float) (j + (long) ((((float) max) / ((float) ((max + Math.max(0L, zzXr.getLong("SUCCESSFUL_COUNT", 0L))) + 1))) * ((float) (j2 - j))))));
     }
 
     public long getRefreshPeriodMilliseconds() {

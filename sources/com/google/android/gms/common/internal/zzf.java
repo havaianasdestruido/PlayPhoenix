@@ -75,22 +75,22 @@ public abstract class zzf<T extends IInterface> {
         public void zzA(Boolean bool) {
             ConnectionResult connectionResult;
             if (bool == null) {
-                zzf.this.zza(1, (int) null);
+                zzf.this.zza(1, null);
                 return;
             }
             int i = this.statusCode;
             if (i != 0) {
                 if (i == 10) {
-                    zzf.this.zza(1, (int) null);
+                    zzf.this.zza(1, null);
                     throw new IllegalStateException("A fatal developer error has occurred. Check the logs for further information.");
                 }
-                zzf.this.zza(1, (int) null);
+                zzf.this.zza(1, null);
                 Bundle bundle = this.zzaRx;
                 connectionResult = new ConnectionResult(this.statusCode, bundle != null ? (PendingIntent) bundle.getParcelable("pendingIntent") : null);
             } else if (zzzz()) {
                 return;
             } else {
-                zzf.this.zza(1, (int) null);
+                zzf.this.zza(1, null);
                 connectionResult = new ConnectionResult(8, null);
             }
             zzm(connectionResult);
@@ -147,12 +147,12 @@ public abstract class zzf<T extends IInterface> {
                     zzf.this.zzaRn.zzg(connectionResult);
                     zzf.this.onConnectionFailed(connectionResult);
                 } else if (message.what == 4) {
-                    zzf.this.zza(4, (int) null);
+                    zzf.this.zza(4, null);
                     if (zzf.this.zzaRs != null) {
                         zzf.this.zzaRs.onConnectionSuspended(message.arg2);
                     }
                     zzf.this.onConnectionSuspended(message.arg2);
-                    zzf.this.zza(4, 1, (int) null);
+                    zzf.this.zza(4, 1, null);
                 } else if (message.what == 2 && !zzf.this.isConnected()) {
                     zza(message);
                 } else if (zzb(message)) {
@@ -474,7 +474,7 @@ public abstract class zzf<T extends IInterface> {
         synchronized (this.zzaRl) {
             this.zzaRm = null;
         }
-        zza(1, (int) null);
+        zza(1, null);
     }
 
     public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
@@ -606,7 +606,7 @@ public abstract class zzf<T extends IInterface> {
 
     public void zza(InterfaceC0020zzf interfaceC0020zzf) {
         this.zzaRn = (InterfaceC0020zzf) zzac.zzb(interfaceC0020zzf, "Connection progress callbacks cannot be null.");
-        zza(2, (int) null);
+        zza(2, null);
     }
 
     public void zza(InterfaceC0020zzf interfaceC0020zzf, int i, PendingIntent pendingIntent) {
@@ -707,7 +707,7 @@ public abstract class zzf<T extends IInterface> {
             zza(new zzi());
             return;
         }
-        zza(1, (int) null);
+        zza(1, null);
         zza(new zzi(), isGooglePlayServicesAvailable, (PendingIntent) null);
     }
 

@@ -16,7 +16,7 @@ final class AutoValue_VoiceActionHelper_VoiceAction extends VoiceActionHelper.Vo
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceAction
-    Intent intent() {
+    public Intent intent() {
         return this.intent;
     }
 
@@ -26,7 +26,7 @@ final class AutoValue_VoiceActionHelper_VoiceAction extends VoiceActionHelper.Vo
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceAction
-    VoiceQueryNavigation navigation() {
+    public VoiceQueryNavigation navigation() {
         return this.navigation;
     }
 

@@ -221,7 +221,7 @@ public class Store extends BaseStore {
     }
 
     @Override // com.google.android.music.store.BaseStore
-    protected DatabaseWrapper downgrade(String path) {
+    public DatabaseWrapper downgrade(String path) {
         this.mMediaStoreImporter.invalidateMediaStoreImport(getContext());
         return super.downgrade(path);
     }

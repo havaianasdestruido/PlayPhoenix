@@ -200,7 +200,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
     }
 
     @Override // android.support.v7.widget.AppCompatButton, android.widget.TextView, android.view.View
-    protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+    public void onLayout(boolean changed, int left, int top, int right, int bottom) {
         MaterialButtonHelper materialButtonHelper;
         super.onLayout(changed, left, top, right, bottom);
         if (Build.VERSION.SDK_INT == 21 && (materialButtonHelper = this.materialButtonHelper) != null) {

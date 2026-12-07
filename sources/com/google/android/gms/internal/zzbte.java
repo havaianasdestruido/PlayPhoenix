@@ -43,7 +43,7 @@ public final class zzbte extends zzcfz<zzbte> {
                 }
 
                 @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-                protected int computeSerializedSize() {
+                public int computeSerializedSize() {
                     long[] jArr;
                     int computeSerializedSize = super.computeSerializedSize();
                     if (!Arrays.equals(this.fb, zzcgj.GC)) {
@@ -511,7 +511,7 @@ public final class zzbte extends zzcfz<zzbte> {
             }
 
             @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-            protected int computeSerializedSize() {
+            public int computeSerializedSize() {
                 int computeSerializedSize = super.computeSerializedSize() + zzcfy.zzac(1, this.type);
                 C0067zza c0067zza = this.fa;
                 return c0067zza != null ? computeSerializedSize + zzcfy.zzc(2, c0067zza) : computeSerializedSize;
@@ -625,7 +625,7 @@ public final class zzbte extends zzcfz<zzbte> {
         }
 
         @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-        protected int computeSerializedSize() {
+        public int computeSerializedSize() {
             int computeSerializedSize = super.computeSerializedSize() + zzcfy.zzv(1, this.name);
             C0066zza c0066zza = this.eY;
             return c0066zza != null ? computeSerializedSize + zzcfy.zzc(2, c0066zza) : computeSerializedSize;
@@ -720,7 +720,7 @@ public final class zzbte extends zzcfz<zzbte> {
     }
 
     @Override // com.google.android.gms.internal.zzcfz, com.google.android.gms.internal.zzcgg
-    protected int computeSerializedSize() {
+    public int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
         zza[] zzaVarArr = this.eW;
         if (zzaVarArr != null && zzaVarArr.length > 0) {

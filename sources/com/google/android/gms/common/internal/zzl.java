@@ -31,13 +31,13 @@ public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zz
     }
 
     protected zzl(Context context, Looper looper, zzn zznVar, GoogleApiAvailability googleApiAvailability, int i, zzg zzgVar, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
-        super(context, looper, zznVar, googleApiAvailability, i, zza(connectionCallbacks), zza(onConnectionFailedListener), zzgVar.zzzJ());
+        super(context, looper, zznVar, googleApiAvailability, i, wrapConnectionCallbacks(connectionCallbacks), wrapConnectionFailedListener(onConnectionFailedListener), zzgVar.zzzJ());
         this.zzaMp = zzgVar;
         this.zzagc = zzgVar.getAccount();
         this.zzamH = zzb(zzgVar.zzzG());
     }
 
-    private static zzf.zzb zza(final GoogleApiClient.ConnectionCallbacks connectionCallbacks) {
+    private static zzf.zzb wrapConnectionCallbacks(final GoogleApiClient.ConnectionCallbacks connectionCallbacks) {
         if (connectionCallbacks == null) {
             return null;
         }
@@ -54,7 +54,7 @@ public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zz
         };
     }
 
-    private static zzf.zzc zza(final GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
+    private static zzf.zzc wrapConnectionFailedListener(final GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
         if (onConnectionFailedListener == null) {
             return null;
         }

@@ -15,7 +15,7 @@ import java.util.List;
 /* loaded from: classes2.dex */
 public class MediaStoreContentUriAction implements MusicUrlAction {
     private static final String[] MEDIA_STORE_PROJECTION = {"_id"};
-    private final UriMatcher uriMatcher = new UriMatcher(this, -1) { // from class: com.google.android.music.ui.url.MediaStoreContentUriAction.1
+    private final UriMatcher uriMatcher = new UriMatcher(-1) { // from class: com.google.android.music.ui.url.MediaStoreContentUriAction.1
         {
             addURI("music.google.com", "media/*/audio/albums/*", 1);
             addURI("music.google.com", "media/*/audio/artists/*", 2);

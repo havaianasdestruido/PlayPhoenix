@@ -177,7 +177,7 @@ public class zzls implements Callable<zzow> {
                 }
             };
             zzbVar.zzQH = zzhyVar;
-            this.zzGC.zza(new zzlr.zza(this) { // from class: com.google.android.gms.internal.zzls.4
+            this.zzGC.zza(new zzlr.zza() { // from class: com.google.android.gms.internal.zzls.4
                 @Override // com.google.android.gms.internal.zzlr.zza
                 public void zze(zzje zzjeVar) {
                     zzjeVar.zza("/nativeAdCustomClick", zzhyVar);

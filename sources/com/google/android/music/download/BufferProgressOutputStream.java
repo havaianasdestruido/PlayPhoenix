@@ -23,7 +23,7 @@ public class BufferProgressOutputStream extends OutputStream {
         this.mOut = out;
         this.mDownloadRequest = downloadRequest;
         this.mDownloadState = downloadState;
-        long downloadByteLength = ((float) this.mDownloadState.getDownloadByteLength()) * 0.1f;
+        long downloadByteLength = (long) (((float) this.mDownloadState.getDownloadByteLength()) * 0.1f);
         this.mNotificationByteGap = downloadByteLength;
         this.mNextNotificationBytes = downloadByteLength;
     }

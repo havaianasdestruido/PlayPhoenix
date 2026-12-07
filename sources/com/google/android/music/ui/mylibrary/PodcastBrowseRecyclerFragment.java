@@ -44,7 +44,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected int[] getSegmentIds() {
+    public int[] getSegmentIds() {
         return new int[]{100, 101};
     }
 
@@ -69,7 +69,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected boolean isInsidePhllPager() {
+    public boolean isInsidePhllPager() {
         return true;
     }
 
@@ -163,7 +163,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected void notifyFilterCleared() {
+    public void notifyFilterCleared() {
         notifyFilterChanged((CategoryFilter) null);
     }
 

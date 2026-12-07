@@ -20,17 +20,17 @@ final class AutoValue_VoiceActionHelper_VoiceQuery extends VoiceActionHelper.Voi
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceQuery
-    String query() {
+    public String query() {
         return this.query;
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceQuery
-    Bundle extras() {
+    public Bundle extras() {
         return this.extras;
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceQuery
-    Integer mode() {
+    public Integer mode() {
         return this.mode;
     }
 
@@ -40,7 +40,7 @@ final class AutoValue_VoiceActionHelper_VoiceQuery extends VoiceActionHelper.Voi
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceQuery
-    VoiceQueryNavigation navigation() {
+    public VoiceQueryNavigation navigation() {
         return this.navigation;
     }
 

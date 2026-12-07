@@ -342,7 +342,7 @@ public class StreamingContent {
             this.mFilepath = resolveMusicPath.getAbsolutePath();
             long seekMs = this.mDownloadProgress.getSeekMs();
             if (seekMs != 0) {
-                this.mStartReadPoint = (((float) this.mCompleted) * ((float) seekMs)) / ((float) summaryMusicFile.getDurationInMilliSec());
+                this.mStartReadPoint = (long) ((((float) this.mCompleted) * ((float) seekMs)) / ((float) summaryMusicFile.getDurationInMilliSec()));
             }
             if (LOGV) {
                 Log.d("StreamingContent", String.format("contentType=%s completed=%d fileName=%s", this.mContentType, Long.valueOf(this.mCompleted), this.mFilepath));

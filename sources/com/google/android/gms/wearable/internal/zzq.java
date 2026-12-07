@@ -38,7 +38,7 @@ public final class zzq implements ChannelApi {
         com.google.android.gms.common.internal.zzac.zzb(googleApiClient, "client is null");
         com.google.android.gms.common.internal.zzac.zzb(str, "nodeId is null");
         com.google.android.gms.common.internal.zzac.zzb(str2, "path is null");
-        return googleApiClient.zza((GoogleApiClient) new zzm<ChannelApi.OpenChannelResult>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzq.1
+        return googleApiClient.zza(new zzm<ChannelApi.OpenChannelResult>(googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzq.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {

@@ -27,7 +27,7 @@ final class GservicesLoader implements FlagLoader {
 
     private GservicesLoader(Context context) {
         this.context = context;
-        this.observer = new ContentObserver(this, null) { // from class: com.google.android.libraries.phenotype.client.GservicesLoader.1
+        this.observer = new ContentObserver(null) { // from class: com.google.android.libraries.phenotype.client.GservicesLoader.1
             @Override // android.database.ContentObserver
             public void onChange(boolean selfChange) {
                 PhenotypeFlag.invalidateProcessCache();

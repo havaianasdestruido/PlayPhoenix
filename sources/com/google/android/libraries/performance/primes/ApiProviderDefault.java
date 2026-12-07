@@ -53,7 +53,7 @@ final class ApiProviderDefault implements ApiProviderFactory {
                 @Override // java.lang.Runnable
                 public void run() {
                     Tracer.checkTrace();
-                    ApiProviderDefault.initialize(AppLifecycleMonitor.this, initTask, initAfterResumedFlag, activityResumedCallback, foregroundOracle);
+                    ApiProviderDefault.initialize(lifecycleMonitor, initTask, initAfterResumedFlag, activityResumedCallback, foregroundOracle);
                 }
             })));
             ThreadUtil.postDelayedOnUiThread(initTask, 7000L);
