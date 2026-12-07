@@ -44,8 +44,8 @@ public final class ImageManager {
 
         }
         private Uri mUri;
-        private final ArrayList<com.google.android.gms.common.images.zza> zzaQv;
-        final /* synthetic */ ImageManager zzaQw;
+        private ArrayList<com.google.android.gms.common.images.zza> zzaQv;
+        /* synthetic */ ImageManager zzaQw;
 
         @Override // android.os.ResultReceiver
         public void onReceiveResult(int i, Bundle bundle) {

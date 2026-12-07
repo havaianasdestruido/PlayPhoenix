@@ -117,12 +117,12 @@ public class TypefaceCompatUtil {
                     closeQuietly(fileOutputStream);
                     StrictMode.setThreadPolicy(allowThreadDiskWrites);
                     throw th;
-                    throw new AssertionError("Unreachable");
                 }
             } catch (IOException e) {
             }
         } catch (Throwable th) {
         }
+        return false;
     }
 
     public static boolean copyToFile(File file, Resources resources, int i) {

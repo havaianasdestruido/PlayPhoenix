@@ -968,7 +968,7 @@ public final class MediaBrowserCompat {
 
         }
         private ItemCallback mCallback;
-        private final String mMediaId;
+        private String mMediaId;
 
         @Override // android.support.v4.os.ResultReceiver
         protected void onReceiveResult(int i, Bundle bundle) {
@@ -995,9 +995,9 @@ public final class MediaBrowserCompat {
             super((android.os.Parcel) null);
 
         }
-        private final SearchCallback mCallback;
-        private final Bundle mExtras;
-        private final String mQuery;
+        private SearchCallback mCallback;
+        private Bundle mExtras;
+        private String mQuery;
 
         @Override // android.support.v4.os.ResultReceiver
         protected void onReceiveResult(int i, Bundle bundle) {
@@ -1029,8 +1029,8 @@ public final class MediaBrowserCompat {
 
         }
         private String mAction;
-        private final CustomActionCallback mCallback;
-        private final Bundle mExtras;
+        private CustomActionCallback mCallback;
+        private Bundle mExtras;
 
         @Override // android.support.v4.os.ResultReceiver
         protected void onReceiveResult(int i, Bundle bundle) {

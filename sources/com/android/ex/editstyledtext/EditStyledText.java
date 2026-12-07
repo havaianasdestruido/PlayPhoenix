@@ -1112,9 +1112,9 @@ public class EditStyledText extends EditText {
                             InputStream openInputStream2 = StyledTextConverter.this.mEST.getContext().getContentResolver().openInputStream(parse);
                             int i = options.outWidth;
                             int i2 = options.outHeight;
-                            if (options.outWidth > StyledTextConverter.EditStyledText.this.getMaxImageWidthPx()) {
-                                i = StyledTextConverter.EditStyledText.this.getMaxImageWidthPx();
-                                i2 = (i2 * StyledTextConverter.EditStyledText.this.getMaxImageWidthPx()) / options.outWidth;
+                            if (options.outWidth > EditStyledText.this.getMaxImageWidthPx()) {
+                                i = EditStyledText.this.getMaxImageWidthPx();
+                                i2 = (i2 * EditStyledText.this.getMaxImageWidthPx()) / options.outWidth;
                                 decodeStream = BitmapFactory.decodeStream(openInputStream2, new Rect(0, 0, i, i2), null);
                             } else {
                                 decodeStream = BitmapFactory.decodeStream(openInputStream2);

@@ -124,6 +124,9 @@ class SuggestedMixUpdater {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 return false;
+            } catch (java.io.IOException e) {
+                Log.e(TAG, "Failed to fetch suggested mixes", e);
+                return false;
             }
             if (mixesFeed != null && mixesFeed.mRadioData != null && mixesFeed.mRadioData.mRadioStations != null && mixesFeed.mRadioData.mRadioStations.size() >= 1) {
                 z = storeMixes(computeAccountHash, mixesFeed);

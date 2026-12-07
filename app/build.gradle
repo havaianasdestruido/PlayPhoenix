@@ -343,7 +343,7 @@ afterEvaluate {
     }.configureEach {
         dependsOn(packagePlatformStubsJar)
         options.encoding = "UTF-8"
-        options.compilerArgs += ["-Xmaxerrs", "50000", "-XDcompilePolicy=simple", "-XDshould-stop.ifError=FLOW"]
+        options.compilerArgs += ["-Xmaxerrs", "50000"]
     }
 }
 
