@@ -50,6 +50,8 @@ import java.util.Iterator;
 
 /* loaded from: classes.dex */
 public class EditStyledText extends EditText {
+    public EditStyledText(android.content.Context context) { super(context); }
+    public EditStyledText(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private static final NoCopySpan.Concrete SELECTING = new NoCopySpan.Concrete();
     private static CharSequence STR_CLEARSTYLES;
     private static CharSequence STR_HORIZONTALLINE;

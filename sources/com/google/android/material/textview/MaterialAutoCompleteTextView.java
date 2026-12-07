@@ -67,7 +67,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
 
     @Override // android.widget.AutoCompleteTextView
     public <T extends ListAdapter & Filterable> void setAdapter(T adapter) {
-        super.setAdapter(adapter);
+        super.setAdapter((T) adapter);
         this.modalListPopup.setAdapter(getAdapter());
     }
 

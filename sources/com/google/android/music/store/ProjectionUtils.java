@@ -592,7 +592,7 @@ public class ProjectionUtils {
             if (columnMappings.hasColumn(cols[i])) {
                 objArr[i] = columnMappings.evaluate(categoryJson, cols[i]);
             } else if ("category_has_sub_categories".equals(cols[i])) {
-                objArr[i] = Integer.valueOf(!categoryJson.isEmpty());
+                objArr[i] = Integer.valueOf(!categoryJson.isEmpty() ? 1 : 0);
             } else if ("_id".equals(cols[i])) {
                 objArr[i] = categoryJson.mId;
             }

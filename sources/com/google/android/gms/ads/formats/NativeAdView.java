@@ -11,6 +11,8 @@ import com.google.android.gms.internal.zzqa;
 
 /* loaded from: classes.dex */
 public abstract class NativeAdView extends FrameLayout {
+    public NativeAdView(android.content.Context context) { super(context); }
+    public NativeAdView(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private final FrameLayout zzsj;
     private final zzhc zzsk;
 

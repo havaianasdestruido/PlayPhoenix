@@ -35,7 +35,7 @@ final class AutoValue_VoiceActionHelper_VoiceQuery extends VoiceActionHelper.Voi
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceQuery
-    VoiceActionHelper.SearchCallback searchCallback() {
+    public VoiceActionHelper.SearchCallback searchCallback() {
         return this.searchCallback;
     }
 

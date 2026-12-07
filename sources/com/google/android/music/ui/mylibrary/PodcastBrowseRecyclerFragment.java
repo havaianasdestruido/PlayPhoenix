@@ -28,7 +28,7 @@ import com.google.android.music.utils.async.AsyncRunner;
 import java.util.ArrayList;
 
 /* loaded from: classes2.dex */
-public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment<CategoryFilter> {
+public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment<PodcastBrowseRecyclerFragment.CategoryFilter> {
     private String mBrowseId;
     private MediaListRecyclerAdapter mPodcastSeriesAdapter;
     private PodcastSeriesListProjection mProjection = new PodcastSeriesListProjection();
@@ -54,7 +54,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.MediaListRecyclerFragment
-    protected EmptyScreen createEmptyScreen(ViewGroup parent) {
+    public EmptyScreen createEmptyScreen(ViewGroup parent) {
         EmptyScreen createEmptyScreen = super.createEmptyScreen(parent);
         createEmptyScreen.setTopPadding(ViewUtils.getTabbedPhllSpacerHeight(getContext()));
         createEmptyScreen.configureTextView(R.string.empty_screen_connection_error_text);
@@ -168,7 +168,7 @@ public class PodcastBrowseRecyclerFragment extends SegmentFilterRecyclerFragment
     }
 
     @Override // com.google.android.music.ui.common.FilterRecyclerFragment
-    protected String getSelectedFilterTitle() {
+    public String getSelectedFilterTitle() {
         if (getCurrentFilter() == 0) {
             return null;
         }

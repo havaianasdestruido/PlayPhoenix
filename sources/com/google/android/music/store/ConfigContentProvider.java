@@ -40,7 +40,7 @@ public class ConfigContentProvider extends LazyInitializedContentProvider {
     private void injectDependencies() {
         if (this.mNamespaceToConfigBackendMap == null) {
             ConfigDatabaseRepository configDatabaseRepository = new ConfigDatabaseRepository(Factory.getConfigStore(getContext()));
-            this.mNamespaceToConfigBackendMap = ImmutableMap.builder().put(0, new ConfigDatabaseConfigBackend(configDatabaseRepository, ConfigContent.getSchemaType(0))).put(1, new SharedPreferencesConfigBackend(getContext().getSharedPreferences("MusicPreferences", 4))).put(3, new ConfigDatabaseConfigBackend(configDatabaseRepository, ConfigContent.getSchemaType(3))).build();
+            this.mNamespaceToConfigBackendMap = ImmutableMap.<Integer, ConfigBackend>builder().put(0, new ConfigDatabaseConfigBackend(configDatabaseRepository, ConfigContent.getSchemaType(0))).put(1, new SharedPreferencesConfigBackend(getContext().getSharedPreferences("MusicPreferences", 4))).put(3, new ConfigDatabaseConfigBackend(configDatabaseRepository, ConfigContent.getSchemaType(3))).build();
         }
     }
 

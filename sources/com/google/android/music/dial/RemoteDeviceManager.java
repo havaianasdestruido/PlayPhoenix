@@ -662,7 +662,6 @@ public class RemoteDeviceManager implements Handler.Callback, SsdpListener {
             } catch (Exception e) {
                 e = e;
                 httpResponse2 = null;
-                httpResponse3 = httpResponse;
                 try {
                     String valueOf5 = String.valueOf(firstHeaderValue);
                     Log.e("DIAL:RemoteDeviceMgr", valueOf5.length() != 0 ? "Fatal error while getting device description from ".concat(valueOf5) : new String("Fatal error while getting device description from "), e);

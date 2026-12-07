@@ -16,7 +16,7 @@ abstract class zzabi<R extends Result> extends zzyr.zza<R, zzabj> {
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */
-        public Status zzb(Status status) {
+        public Status createFailedResult(Status status) {
             return status;
         }
     }

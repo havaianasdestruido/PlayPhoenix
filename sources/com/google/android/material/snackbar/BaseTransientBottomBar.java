@@ -215,7 +215,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
 
     public B setDuration(int duration) {
         this.duration = duration;
-        return this;
+        return (B) this;
     }
 
     public int getDuration() {

@@ -36,7 +36,7 @@ public final class zzby implements MessageApi {
 
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzd */
-        public Status zzb(Status status) {
+        public Status createFailedResult(Status status) {
             this.el = null;
             this.zzaOL = null;
             this.em = null;
@@ -81,7 +81,7 @@ public final class zzby implements MessageApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfF */
-            public MessageApi.SendMessageResult zzb(Status status) {
+            public MessageApi.SendMessageResult createFailedResult(Status status) {
                 return new zzb(status, -1);
             }
         });

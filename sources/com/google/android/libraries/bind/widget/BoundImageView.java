@@ -66,7 +66,7 @@ public class BoundImageView extends AppCompatImageView implements Bound {
             } else if (obj2 instanceof Number) {
                 int intValue = ((Number) obj2).intValue();
                 if (Util.objectsEqual(this.currentDrawableRef, Integer.valueOf(intValue))) {
-                    r3 = false;
+                    boolean r3 = false;
                 } else {
                     this.currentDrawableRef = Integer.valueOf(intValue);
                     drawable = AppCompatResources.getDrawable(getContext(), intValue);

@@ -60,7 +60,7 @@ public class QueryCall {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzen */
-        public Response zzb(Status status) {
+        public Response createFailedResult(Status status) {
             Response response = new Response();
             response.status = status;
             return response;

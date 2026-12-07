@@ -20,7 +20,7 @@ public abstract class PhenotypeFlag<T> {
     final Factory factory;
     final String name;
     private static final Object setContextLock = new Object();
-    private static Context context = null;
+    static Context context = null;
     private static boolean testMode = false;
     private static final AtomicInteger globalVersion = new AtomicInteger();
 

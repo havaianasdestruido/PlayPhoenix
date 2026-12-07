@@ -34,9 +34,8 @@ final class java_com_google_android_apps_play_music_app__music_app_a8a294bGenera
     }
 
     /* loaded from: classes2.dex */
-    public static class Loader extends GeneratedExtensionRegistryLoader {
-        @Override // com.google.protobuf.GeneratedExtensionRegistryLoader
-        protected final ExtensionRegistryLite getInstance() {
+    public static class Loader {
+            protected final ExtensionRegistryLite getInstance() {
             return new java_com_google_android_apps_play_music_app__music_app_a8a294bGeneratedExtensionRegistryLite();
         }
     }

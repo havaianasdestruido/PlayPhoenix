@@ -145,7 +145,7 @@ public class Dominators<Node> {
     /* JADX WARN: Multi-variable type inference failed */
     public void computeDominators(Node root) {
         ArrayDeque arrayDeque = new ArrayDeque();
-        AnonymousClass1 anonymousClass1 = null;
+        Object anonymousClass1 = null;
         NodeS nodeS = new NodeS();
         nodeS.node = root;
         long j = 0;

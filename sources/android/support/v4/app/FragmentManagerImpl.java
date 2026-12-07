@@ -1863,7 +1863,7 @@ public final class FragmentManagerImpl extends FragmentManager implements Layout
         if (fragmentHostCallback instanceof OnBackPressedDispatcherOwner) {
             OnBackPressedDispatcherOwner onBackPressedDispatcherOwner = (OnBackPressedDispatcherOwner) fragmentHostCallback;
             this.mOnBackPressedDispatcher = onBackPressedDispatcherOwner.getOnBackPressedDispatcher();
-            Fragment fragment2 = onBackPressedDispatcherOwner;
+            Fragment fragment2 = (Fragment) onBackPressedDispatcherOwner;
             if (fragment != null) {
                 fragment2 = fragment;
             }

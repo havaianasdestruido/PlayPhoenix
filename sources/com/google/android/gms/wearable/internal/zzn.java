@@ -75,7 +75,7 @@ public class zzn implements CapabilityApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfo */
-            public CapabilityApi.GetCapabilityResult zzb(Status status) {
+            public CapabilityApi.GetCapabilityResult createFailedResult(Status status) {
                 return new zze(status, null);
             }
         });

@@ -11,9 +11,6 @@ public class ProtoLiteTypeAdapter<T extends MessageLite> implements TypeAdapter<
     private final T mDefaultInstance;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* bridge */ /* synthetic */ void setInUriQueryParameters(Uri.Builder uriBuilder, String key, Object value) {
-        setInUriQueryParameters(uriBuilder, key, (String) ((MessageLite) value));
-    }
 
     public ProtoLiteTypeAdapter(T defaultInstance) {
         this.mDefaultInstance = defaultInstance;

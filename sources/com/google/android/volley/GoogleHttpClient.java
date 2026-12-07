@@ -189,7 +189,7 @@ public class GoogleHttpClient implements HttpClient {
     }
 
     private static RequestWrapper wrapRequest(HttpUriRequest httpUriRequest) throws IOException {
-        EntityEnclosingRequestWrapper requestWrapper;
+        RequestWrapper requestWrapper;
         try {
             if (httpUriRequest instanceof HttpEntityEnclosingRequest) {
                 requestWrapper = new EntityEnclosingRequestWrapper((HttpEntityEnclosingRequest) httpUriRequest);
@@ -294,7 +294,7 @@ public class GoogleHttpClient implements HttpClient {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static RequestWrapper wrapRequest(HttpRequest httpRequest) throws IOException {
-        EntityEnclosingRequestWrapper requestWrapper;
+        RequestWrapper requestWrapper;
         try {
             if (httpRequest instanceof HttpEntityEnclosingRequest) {
                 requestWrapper = new EntityEnclosingRequestWrapper((HttpEntityEnclosingRequest) httpRequest);

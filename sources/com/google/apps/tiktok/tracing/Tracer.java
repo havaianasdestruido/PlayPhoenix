@@ -12,11 +12,11 @@ import java.util.List;
 
 /* loaded from: classes2.dex */
 public final class Tracer {
-    private static Trace asyncCurrent;
+    static Trace asyncCurrent;
     private static int asyncTraceSetCount;
     private static Trace nonConfigurationTrace;
     static final DefaultFalseFlag ENABLE_SYSTRACE = new DefaultFalseFlag("tiktok_systrace");
-    private static final ThreadLocal<ThreadState> CURRENT = new ThreadLocal<ThreadState>() { // from class: com.google.apps.tiktok.tracing.Tracer.1
+    static final ThreadLocal<ThreadState> CURRENT = new ThreadLocal<ThreadState>() { // from class: com.google.apps.tiktok.tracing.Tracer.1
         /* JADX INFO: Access modifiers changed from: protected */
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // java.lang.ThreadLocal
@@ -24,7 +24,7 @@ public final class Tracer {
             return new ThreadState(ThreadUtil.isMainThread());
         }
     };
-    private static final List<Trace> TRACE_QUEUE = new ArrayList();
+    static final List<Trace> TRACE_QUEUE = new ArrayList();
     private static final Runnable TRACER_SET_ASYNC_RUNNABLE = Tracer$$Lambda$1.$instance;
     private static int asyncTraceSetAt = 0;
     private static final Runnable CLEAR_RUNNABLE = Tracer$$Lambda$2.$instance;

@@ -14,7 +14,7 @@ import com.google.android.material.datepicker.MaterialCalendar;
 
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
-public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class MonthsPagerAdapter extends RecyclerView.Adapter<MonthsPagerAdapter.ViewHolder> {
     private final CalendarConstraints calendarConstraints;
     private final DateSelector<?> dateSelector;
     private final int itemHeight;

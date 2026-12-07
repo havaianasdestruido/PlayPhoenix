@@ -1945,7 +1945,7 @@ public class PlayHeaderListLayout extends FrameLayout implements SwipeRefreshLay
             if (background == toDrawable) {
                 return;
             }
-            TransitionDrawable transitionDrawable = new TransitionDrawable(this, new Drawable[]{background, toDrawable}) { // from class: com.google.android.play.headerlist.PlayHeaderListLayout.6
+            TransitionDrawable transitionDrawable = new TransitionDrawable(new Drawable[]{background, toDrawable}) { // from class: com.google.android.play.headerlist.PlayHeaderListLayout.6
                 @Override // android.graphics.drawable.LayerDrawable, android.graphics.drawable.Drawable
                 public void getOutline(Outline outline) {
                     outline.setRect(getBounds());

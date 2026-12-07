@@ -65,7 +65,7 @@ public final class zzah implements DataApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfD */
-            public DataApi.DeleteDataItemsResult zzb(Status status) {
+            public DataApi.DeleteDataItemsResult createFailedResult(Status status) {
                 return new zzb(status, 0);
             }
         });
@@ -83,7 +83,7 @@ public final class zzah implements DataApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfC */
-            public DataItemBuffer zzb(Status status) {
+            public DataItemBuffer createFailedResult(Status status) {
                 return new DataItemBuffer(DataHolder.empty(status.getStatusCode()));
             }
         });
@@ -108,7 +108,7 @@ public final class zzah implements DataApi {
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfC */
-            public DataItemBuffer zzb(Status status) {
+            public DataItemBuffer createFailedResult(Status status) {
                 return new DataItemBuffer(DataHolder.empty(status.getStatusCode()));
             }
         });
@@ -125,7 +125,7 @@ public final class zzah implements DataApi {
 
             @Override // com.google.android.gms.internal.zzyt
             /* renamed from: zzfA */
-            public DataApi.DataItemResult zzb(Status status) {
+            public DataApi.DataItemResult createFailedResult(Status status) {
                 return new zza(status, null);
             }
         });

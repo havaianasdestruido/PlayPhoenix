@@ -152,7 +152,7 @@ public class MenuBuilder implements SupportMenu {
             } else {
                 int id = menuPresenter.getId();
                 if (id > 0 && (onSaveInstanceState = menuPresenter.onSaveInstanceState()) != null) {
-                    sparseArray.put(id, onSaveInstanceState);
+                    ((SparseArray) sparseArray).put(id, onSaveInstanceState);
                 }
             }
         }
@@ -198,7 +198,7 @@ public class MenuBuilder implements SupportMenu {
                 if (sparseArray == null) {
                     sparseArray = new SparseArray<>();
                 }
-                actionView.saveHierarchyState(sparseArray);
+                actionView.saveHierarchyState((SparseArray) sparseArray);
                 if (item.isActionViewExpanded()) {
                     bundle.putInt("android:menu:expandedactionview", item.getItemId());
                 }

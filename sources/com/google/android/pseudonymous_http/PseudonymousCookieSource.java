@@ -86,7 +86,7 @@ public interface PseudonymousCookieSource {
         }
 
         private static RequestWrapper wrapRequest(HttpUriRequest httpUriRequest) throws IOException {
-            EntityEnclosingRequestWrapper requestWrapper;
+            RequestWrapper requestWrapper;
             try {
                 if (httpUriRequest instanceof HttpEntityEnclosingRequest) {
                     requestWrapper = new EntityEnclosingRequestWrapper((HttpEntityEnclosingRequest) httpUriRequest);

@@ -289,7 +289,7 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         if (obj == NULL) {
             return null;
         }
-        return (V) obj;
+        return obj;
     }
 
     @Override // java.util.concurrent.Future

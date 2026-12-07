@@ -21,7 +21,7 @@ final class AutoValue_VoiceActionHelper_VoiceAction extends VoiceActionHelper.Vo
     }
 
     @Override // com.google.android.music.search.VoiceActionHelper.VoiceAction
-    Boolean closeActivity() {
+    public Boolean closeActivity() {
         return this.closeActivity;
     }
 

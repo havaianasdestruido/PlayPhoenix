@@ -180,7 +180,7 @@ public class StreamingHttpServer {
             Throwable th;
             DefaultHttpServerConnection defaultHttpServerConnection;
             Exception e;
-            DefaultHttpServerConnection defaultHttpServerConnection2 = StreamingHttpServer.this.mAllowedStreams;
+            AllowedStreams allowedStreams2 = StreamingHttpServer.this.mAllowedStreams;
             this.mHandler = new StreamRequestHandler(defaultHttpServerConnection2);
             try {
                 try {

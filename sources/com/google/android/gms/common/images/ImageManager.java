@@ -56,6 +56,7 @@ public final class ImageManager {
 
     /* loaded from: classes.dex */
     private static final class zza extends LruCache<com.google.android.gms.common.images.zza.C0019zza, Bitmap> {
+        public zza(int maxSize) { super(maxSize); }
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // android.support.v4.util.LruCache
         /* renamed from: zza */

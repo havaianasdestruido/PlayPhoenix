@@ -106,7 +106,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         Bundle bundle = new Bundle();
         if (this.menuView != null) {
             SparseArray<? extends Parcelable> sparseArray = new SparseArray<>();
-            this.menuView.saveHierarchyState(sparseArray);
+            this.menuView.saveHierarchyState((SparseArray) sparseArray);
             bundle.putSparseParcelableArray("android:menu:list", sparseArray);
         }
         NavigationMenuAdapter navigationMenuAdapter = this.adapter;

@@ -252,7 +252,7 @@ public class SegmentedRecyclerAdapter extends RecyclerView.Adapter<RecyclerView.
     }
 
     public boolean shouldShowEmptyScreen() {
-        return this.mHasPhllSpacer == this.mTotalItemCount;
+        return (this.mHasPhllSpacer ? 1 : 0) == this.mTotalItemCount;
     }
 
     private void addObserver(AdapterSegment segment) {

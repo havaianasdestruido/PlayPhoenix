@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.concurrent.Callable;
 
 /* loaded from: classes2.dex */
-public abstract class UpstreamSender implements Callable<UpstreamSenderResult> {
+public abstract class UpstreamSender implements Callable<UpstreamSender.UpstreamSenderResult> {
     protected final AbstractSyncAdapter.UpstreamQueue mQueue;
     protected final String mTag;
     private final int mUpstreamPageSize;

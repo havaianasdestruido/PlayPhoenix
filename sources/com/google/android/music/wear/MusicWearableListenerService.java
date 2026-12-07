@@ -44,7 +44,7 @@ public class MusicWearableListenerService extends LifecycleLoggedWearableDataLis
         BasicSupportedFileTypesProvider basicSupportedFileTypesProvider = new BasicSupportedFileTypesProvider();
         this.mPlaybackLogsConsumer = new PlaybackLogsConsumer(defaultDataApiWrapper, defaultWearMusicDataProvider, newSingleThreadExecutorService, new DefaultClock());
         this.mRatingsConsumer = new RatingEventsConsumer(defaultDataApiWrapper, defaultWearMusicDataProvider, newSingleThreadExecutorService);
-        this.mRpcHandlerController = new RpcHandlerController(ImmutableMap.builder().put(WearSyncSchema.RpcIdentifier.EnableSync.path, new EnableSyncResponder(new DefaultSyncEnabler(this), defaultWearMusicDataProvider, basicSupportedFileTypesProvider.getSupportedFileTypes())).put(WearSyncSchema.RpcIdentifier.SetListSync.path, new ModifyListSyncStatusResponder(defaultWearMusicDataProvider)).build(), new DefaultRpcResponseSender(this));
+        this.mRpcHandlerController = new RpcHandlerController(ImmutableMap.<String, com.google.android.music.wear.rpc.RpcResponder>builder().put(WearSyncSchema.RpcIdentifier.EnableSync.path, new EnableSyncResponder(new DefaultSyncEnabler(this), defaultWearMusicDataProvider, basicSupportedFileTypesProvider.getSupportedFileTypes())).put(WearSyncSchema.RpcIdentifier.SetListSync.path, new ModifyListSyncStatusResponder(defaultWearMusicDataProvider)).build(), new DefaultRpcResponseSender(this));
     }
 
     @Override // com.google.android.music.lifecycle.LifecycleLoggedWearableDataListenerService, com.google.android.wearable.datatransfer.WearableDataListenerService, com.google.android.gms.wearable.WearableListenerService, android.app.Service

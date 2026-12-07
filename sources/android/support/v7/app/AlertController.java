@@ -345,7 +345,7 @@ public class AlertController {
         setupButtons(resolvePanel3);
         setupTitle(resolvePanel);
         boolean z = (viewGroup == null || viewGroup.getVisibility() == 8) ? false : true;
-        boolean z2 = (resolvePanel == null || resolvePanel.getVisibility() == 8) ? 0 : 1;
+        boolean z2 = !(resolvePanel == null || resolvePanel.getVisibility() == 8);
         boolean z3 = (resolvePanel3 == null || resolvePanel3.getVisibility() == 8) ? false : true;
         if (!z3 && resolvePanel2 != null && (findViewById2 = resolvePanel2.findViewById(R.id.textSpacerNoButtons)) != null) {
             findViewById2.setVisibility(0);
@@ -375,7 +375,7 @@ public class AlertController {
                 view2 = this.mScrollView;
             }
             if (view2 != null) {
-                setScrollIndicators(resolvePanel2, view2, z2 | (z3 ? 2 : 0), 3);
+                setScrollIndicators(resolvePanel2, view2, (z2 ? 1 : 0) | (z3 ? 2 : 0), 3);
             }
         }
         ListView listView2 = this.mListView;

@@ -29,7 +29,7 @@ public class FragmentFactory {
 
     public static Class<? extends Fragment> loadFragmentClass(ClassLoader classLoader, String str) {
         try {
-            return loadClass(classLoader, str);
+            return (Class<? extends Fragment>) loadClass(classLoader, str);
         } catch (ClassCastException e) {
             throw new Fragment.InstantiationException("Unable to instantiate fragment " + str + ": make sure class is a valid subclass of Fragment", e);
         } catch (ClassNotFoundException e2) {

@@ -72,7 +72,7 @@ public class PodcastNotificationManager {
     }
 
     public void update() {
-        for (NotificationBuilder notificationBuilder : ImmutableList.of((SinglePodcastSeriesWithNewEpisodesNotificationBuilder) new MultiplePodcastSeriesWithNewEpisodesNotificationBuilder(this.mClock, this.mContext, this.mNotificationArtworkProvider, this.mStore), new SinglePodcastSeriesWithNewEpisodesNotificationBuilder(this.mClock, this.mContext, this.mNotificationArtworkProvider, this.mStore))) {
+        for (NotificationBuilder notificationBuilder : ImmutableList.<NotificationBuilder>of(new MultiplePodcastSeriesWithNewEpisodesNotificationBuilder(this.mClock, this.mContext, this.mNotificationArtworkProvider, this.mStore), new SinglePodcastSeriesWithNewEpisodesNotificationBuilder(this.mClock, this.mContext, this.mNotificationArtworkProvider, this.mStore))) {
             Optional<Notification> build = notificationBuilder.build();
             if (build.isPresent()) {
                 this.mNotificationManager.notify(26, build.get());

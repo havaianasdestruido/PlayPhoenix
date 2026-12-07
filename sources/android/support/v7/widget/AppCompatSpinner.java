@@ -31,6 +31,8 @@ import android.widget.SpinnerAdapter;
 
 /* loaded from: classes.dex */
 public class AppCompatSpinner extends Spinner implements TintableBackgroundView {
+    public AppCompatSpinner(android.content.Context context) { super(context); }
+    public AppCompatSpinner(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private static final int[] ATTRS_ANDROID_SPINNERMODE = {16843505};
     private final AppCompatBackgroundHelper mBackgroundTintHelper;
     int mDropDownWidth;

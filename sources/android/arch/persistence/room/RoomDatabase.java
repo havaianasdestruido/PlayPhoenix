@@ -60,7 +60,7 @@ public abstract class RoomDatabase {
             ((SQLiteCopyOpenHelper) createOpenHelper).setDatabaseConfiguration(databaseConfiguration);
         }
         if (Build.VERSION.SDK_INT >= 16) {
-            r2 = databaseConfiguration.journalMode == JournalMode.WRITE_AHEAD_LOGGING;
+            boolean r2 = databaseConfiguration.journalMode == JournalMode.WRITE_AHEAD_LOGGING;
             this.mOpenHelper.setWriteAheadLoggingEnabled(r2);
         }
         this.mCallbacks = databaseConfiguration.callbacks;

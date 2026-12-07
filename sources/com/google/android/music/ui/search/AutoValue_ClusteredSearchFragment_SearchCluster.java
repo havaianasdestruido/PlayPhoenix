@@ -21,22 +21,22 @@ final class AutoValue_ClusteredSearchFragment_SearchCluster extends ClusteredSea
     }
 
     @Override // com.google.android.music.ui.search.ClusteredSearchFragment.SearchCluster
-    SearchClusterInfo getClusterInfo() {
+    public SearchClusterInfo getClusterInfo() {
         return this.clusterInfo;
     }
 
     @Override // com.google.android.music.ui.search.ClusteredSearchFragment.SearchCluster
-    List<Document> getDocuments() {
+    public List<Document> getDocuments() {
         return this.documents;
     }
 
     @Override // com.google.android.music.ui.search.ClusteredSearchFragment.SearchCluster
-    Context getContext() {
+    public Context getContext() {
         return this.context;
     }
 
     @Override // com.google.android.music.ui.search.ClusteredSearchFragment.SearchCluster
-    int getViewType() {
+    public int getViewType() {
         return this.viewType;
     }
 

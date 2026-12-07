@@ -112,7 +112,7 @@ public class Queue implements Executor {
             }
         };
         int i = this.poolSize;
-        return new ThreadPoolExecutor(this, i, i, 10L, TimeUnit.SECONDS, new LinkedBlockingQueue(), threadFactory) { // from class: com.google.android.libraries.bind.async.Queue.2
+        return new ThreadPoolExecutor(i, i, 10L, TimeUnit.SECONDS, new LinkedBlockingQueue(), threadFactory) { // from class: com.google.android.libraries.bind.async.Queue.2
             @Override // java.util.concurrent.ThreadPoolExecutor
             protected void beforeExecute(Thread t, Runnable r) {
                 super.beforeExecute(t, r);

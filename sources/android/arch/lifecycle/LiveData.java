@@ -123,7 +123,7 @@ public abstract class LiveData<T> {
         assertMainThread("observeForever");
         AlwaysActiveObserver alwaysActiveObserver = new AlwaysActiveObserver(observer);
         LiveData<T>.ObserverWrapper putIfAbsent = this.mObservers.putIfAbsent(observer, alwaysActiveObserver);
-        if (putIfAbsent instanceof LifecycleBoundObserver) {
+        if (putIfAbsent instanceof LiveData.LifecycleBoundObserver) {
             throw new IllegalArgumentException("Cannot add the same observer with different lifecycles");
         }
         if (putIfAbsent != null) {

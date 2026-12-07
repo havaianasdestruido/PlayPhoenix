@@ -880,7 +880,7 @@ public class MusicUtils {
             PlaybackClient.getInstance(context).deleteByQueueItemId(trackId.longValue());
             return;
         }
-        final Uri playlistItemUri = MusicContent.Playlists.Members.getPlaylistItemUri(((PlaylistSongList) songList).getId(), trackId.longValue());
+        Uri playlistItemUri = MusicContent.Playlists.Members.getPlaylistItemUri(((PlaylistSongList) songList).getId(), trackId.longValue());
         if (!notifyOnDelete) {
             playlistItemUri = MusicContent.addNotifyParam(playlistItemUri);
         }

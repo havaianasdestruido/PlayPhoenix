@@ -23,7 +23,7 @@ public class LegacyJsonUtils {
         try {
             JsonParser createJsonParser = Json.JSON_FACTORY.createJsonParser(str);
             createJsonParser.nextToken();
-            return (T) Json.parse(createJsonParser, (Class<Object>) clazz, (CustomizeJsonParser) null);
+            return (T) Json.parse(createJsonParser, (Class) clazz, (CustomizeJsonParser) null);
         } catch (JsonParseException e) {
             String simpleName = clazz.getSimpleName();
             String message = e.getMessage();
@@ -59,7 +59,7 @@ public class LegacyJsonUtils {
         try {
             JsonParser createJsonParser = Json.JSON_FACTORY.createJsonParser(in);
             createJsonParser.nextToken();
-            return (T) Json.parse(createJsonParser, (Class<Object>) clazz, (CustomizeJsonParser) null);
+            return (T) Json.parse(createJsonParser, (Class) clazz, (CustomizeJsonParser) null);
         } catch (JsonParseException e) {
             String simpleName = clazz.getSimpleName();
             String message = e.getMessage();
@@ -77,7 +77,7 @@ public class LegacyJsonUtils {
         try {
             JsonParser createJsonParser = Json.JSON_FACTORY.createJsonParser(data);
             createJsonParser.nextToken();
-            return (T) Json.parse(createJsonParser, (Class<Object>) clazz, (CustomizeJsonParser) null);
+            return (T) Json.parse(createJsonParser, (Class) clazz, (CustomizeJsonParser) null);
         } catch (JsonParseException e) {
             String simpleName = clazz.getSimpleName();
             String message = e.getMessage();

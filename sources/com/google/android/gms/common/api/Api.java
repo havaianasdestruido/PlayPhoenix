@@ -80,7 +80,7 @@ public final class Api<O extends ApiOptions> {
 
         boolean isConnecting();
 
-        void zza(zzf.InterfaceC0020zzf interfaceC0020zzf);
+        void zza(com.google.android.gms.common.internal.zzf.InterfaceC0020zzf interfaceC0020zzf);
 
         void zza(zzr zzrVar, Set<Scope> set);
 

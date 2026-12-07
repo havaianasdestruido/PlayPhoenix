@@ -3154,7 +3154,7 @@ public class Store extends BaseStore {
                     upgradeFrom135(databaseWrapper);
                     i = 136;
                 }
-                DatabaseUpgradeHelper.runUpgrade(databaseWrapper, i, newVersion, ImmutableList.of((MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV137(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV138(oldVersion), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV139(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV140(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV141(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV142(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV143(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV144(), (MusicDatabaseUpgradeV146) new MusicDatabaseUpgradeV145(Store.this.getContext(), CacheLocationManager.getInstance(Store.this.getContext())), new MusicDatabaseUpgradeV146()));
+                DatabaseUpgradeHelper.runUpgrade(databaseWrapper, i, newVersion, ImmutableList.<com.google.android.music.store.upgrades.DatabaseUpgrade>of(new MusicDatabaseUpgradeV137(), new MusicDatabaseUpgradeV138(oldVersion), new MusicDatabaseUpgradeV139(), new MusicDatabaseUpgradeV140(), new MusicDatabaseUpgradeV141(), new MusicDatabaseUpgradeV142(), new MusicDatabaseUpgradeV143(), new MusicDatabaseUpgradeV144(), new MusicDatabaseUpgradeV145(Store.this.getContext(), CacheLocationManager.getInstance(Store.this.getContext())), new MusicDatabaseUpgradeV146()));
                 postImportProcessing(databaseWrapper);
             } finally {
                 long uptimeMillis2 = SystemClock.uptimeMillis() - uptimeMillis;
