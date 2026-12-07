@@ -64,107 +64,91 @@ jobs:
         run: ./gradlew --no-daemon --version
 
       - name: Assemble debug APK and run JVM unit tests
-        run: |
-          set -o pipefail
-          LOG="/tmp/gradle-build.log"
-          if ! ./gradlew --no-daemon --console=plain :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "$LOG"; then
-            python3 - "$LOG" <<'PY'
-          import collections, re, sys
-          from pathlib import Path
-          lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
-          def emit(level, msg):
-              esc = msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::{level}::{esc[:3800]}")
-          err_pat = re.compile(r'^(/.+?\.java):(\d+): error: (.+)$')
-          blocks = []
-          i = 0
-          while i < len(lines):
-              m = err_pat.match(lines[i])
-              if m:
-                  blk = [lines[i]]
-                  j = i + 1
-                  while j < len(lines) and not err_pat.match(lines[j]) and not lines[j].startswith("> Task ") and not re.match(r'^/.+?\.java:\d+: warning:', lines[j]) and not re.fullmatch(r'\d+ (errors?|warnings?)', lines[j].strip()) and len(blk) < 8:
-                      blk.append(lines[j])
-                      j += 1
-                  blocks.append((m.group(1), int(m.group(2)), m.group(3), blk))
-                  i = j
-              else:
-                  i += 1
-          if blocks:
-              cats = collections.Counter()
-              syms = collections.Counter()
-              incompat = collections.Counter()
-              pkgs = collections.Counter()
-              files = collections.Counter()
-              for path, ln, msg, blk in blocks:
-                  rel = path.split("/sources/")[-1] if "/sources/" in path else path.split("/PlayPhoenix/")[-1]
-                  files[rel] += 1
-                  parts = rel.split("/")
-                  pkgs["/".join(parts[:4]) if len(parts) >= 4 else "/".join(parts[:-1])] += 1
-                  cats[msg.split(":")[0]] += 1
-                  if msg == "cannot find symbol":
-                      sym = next((b.strip() for b in blk if b.strip().startswith("symbol:")), "symbol: ?")
-                      syms[sym] += 1
-                  elif msg.startswith("incompatible types"):
-                      incompat[msg] += 1
-              total_line = next((l for l in reversed(lines) if re.fullmatch(r'\d+ errors?', l.strip())), "")
-              emit("error", f"javac: {len(blocks)} errors ({total_line}) across {len(files)} files\nTop 30 categories:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in cats.most_common(30)))
-              emit("warning", "Top 35 error files:\n" + "\n".join(f"  {v:4d}  {k}" for k, v in files.most_common(35)))
-              emit("notice", "Errors by package prefix (top 30):\n" + "\n".join(f"  {v:5d}  {k}" for k, v in pkgs.most_common(30)))
-              emit("notice", "Top 40 missing symbols:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in syms.most_common(40)))
-              emit("notice", "Top 30 incompatible types:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in incompat.most_common(30)))
-              # Distinct category examples (2 per top 12 categories)
-              cat_samples = []
-              seen_cat = collections.Counter()
-              for p, ln, msg, blk in blocks:
-                  c = msg.split(":")[0]
-                  if seen_cat[c] < 2 and cats[c] >= 5:
-                      seen_cat[c] += 1
-                      rel = p.split("/sources/")[-1]
-                      detail = " | ".join(b.strip() for b in blk[1:4] if b.strip() and set(b.strip()) != {"^"})
-                      cat_samples.append(f"[{cats[c]}] {rel}:{ln}: {msg} // {detail[:120]}")
-                      if len(cat_samples) >= 30:
-                          break
-              emit("notice", "Category samples:\n" + "\n".join(cat_samples))
-              # Emit compact error lines grouped by top files (up to 9 warning + 6 notice + 8 error = ~85 KB!)
-              top_lines = []
-              for frel, _cnt in files.most_common():
-                  short = frel.replace("com/google/android/", "cga/").replace("com/google/", "cg/").replace("android/support/", "as/")
-                  for p, ln, msg, blk in blocks:
-                      if (p.split("/sources/")[-1] if "/sources/" in p else p) == frel:
-                          extra = ""
-                          if msg == "cannot find symbol":
-                              extra = " [" + next((b.strip().replace("symbol:   ", "").replace("symbol: ", "") for b in blk if b.strip().startswith("symbol:")), "") + "]"
-                          top_lines.append(f"{short}:{ln}: {msg[:75]}{extra}")
-              slots = ["warning"] * 9 + ["notice"] * 5 + ["error"] * 8
-              chunk, clen, si = [], 0, 0
-              for tl in top_lines:
-                  if clen + len(tl) + 1 > 3750:
-                      emit(slots[si], "\n".join(chunk))
-                      si += 1
-                      if si >= len(slots):
-                          break
-                      chunk, clen = [], 0
-                  chunk.append(tl)
-                  clen += len(tl) + 1
-              if chunk and si < len(slots):
-                  emit(slots[si], "\n".join(chunk))
-          else:
-              emit("error", "Log tail:\n" + "\n".join(lines[-80:]))
-          PY
-            exit 1
-          fi
+        run: ./gradlew --no-daemon --console=plain :app:assembleDebug :app:testDebugUnitTest
 
       - name: Inspect produced debug APK
         if: success()
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
           test -f "$APK"
-          ls -lh "$APK"
-          sha256sum "$APK"
-          "$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$APK" | head -n 25
-          # Verify legacy keystore and upstream signing metadata are excluded
-          ! unzip -l "$APK" | grep -E 'google\.jks|META-INF/CERT\.RSA'
+          SIZE_BYTES="$(stat -c%s "$APK")"
+          APK_SHA256="$(sha256sum "$APK" | awk '{print $1}')"
+          echo "APK: $APK (${SIZE_BYTES} bytes, sha256=${APK_SHA256})"
+
+          BADGING="$("$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$APK")"
+          printf '%s\n' "$BADGING" | grep -E '^(package:|sdkVersion:|targetSdkVersion:|application-label:|launchable-activity:)' | head -n 15
+
+          # Verify signature is valid and uses local Android Debug key, not Google's upstream key.
+          CERTS="$("$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK")"
+          printf '%s\n' "$CERTS"
+          printf '%s\n' "$CERTS" | grep -q 'CN=Android Debug'
+
+          # Verify legacy keystore, upstream CERT.RSA, and compile-only platform stubs are absent.
+          python3 - "$APK" <<'PY'
+          import hashlib, struct, sys, zipfile
+
+          UPSTREAM_CERT_RSA_SHA256 = "d005b03afc212bac4280efd8a4786515a7c4acf0be6619fc08f4da3eaa1a6c34"
+          FORBIDDEN_STUBS = {
+              "Landroid/content/pm/IPackageStatsObserver;",
+              "Ldalvik/system/VMStack;",
+              "Llibcore/io/Memory;",
+              "Lsun/misc/Unsafe;",
+          }
+
+          def read_uleb128(data, pos):
+              result = shift = 0
+              while True:
+                  b = data[pos]; pos += 1
+                  result |= (b & 0x7F) << shift
+                  if (b & 0x80) == 0:
+                      return result, pos
+                  shift += 7
+
+          def dex_defined_classes(dex):
+              string_ids_size, string_ids_off = struct.unpack_from("<II", dex, 56)
+              type_ids_size, type_ids_off = struct.unpack_from("<II", dex, 64)
+              class_defs_size, class_defs_off = struct.unpack_from("<II", dex, 96)
+              def get_str(idx):
+                  off = struct.unpack_from("<I", dex, string_ids_off + idx * 4)[0]
+                  _utf16_len, p = read_uleb128(dex, off)
+                  end = dex.index(0, p)
+                  return dex[p:end].decode("utf-8", errors="replace")
+              out = set()
+              for i in range(class_defs_size):
+                  class_idx = struct.unpack_from("<I", dex, class_defs_off + i * 32)[0]
+                  desc_idx = struct.unpack_from("<I", dex, type_ids_off + class_idx * 4)[0]
+                  out.add(get_str(desc_idx))
+              return out
+
+          apk_path = sys.argv[1]
+          with zipfile.ZipFile(apk_path) as zf:
+              names = zf.namelist()
+              bad_files = [n for n in names if n.endswith((".jks", ".keystore"))]
+              assert not bad_files, f"Keystore files packaged in APK: {bad_files}"
+              if "META-INF/CERT.RSA" in names:
+                  h = hashlib.sha256(zf.read("META-INF/CERT.RSA")).hexdigest()
+                  assert h != UPSTREAM_CERT_RSA_SHA256, "Upstream Google CERT.RSA found in APK!"
+              dex_files = sorted(n for n in names if n.startswith("classes") and n.endswith(".dex"))
+              assert dex_files, "No classes*.dex found in APK!"
+              total_classes = 0
+              for df in dex_files:
+                  defined = dex_defined_classes(zf.read(df))
+                  total_classes += len(defined)
+                  leaked = FORBIDDEN_STUBS & defined
+                  assert not leaked, f"Compile-only stub classes leaked into {df}: {leaked}"
+              print(f"Verified APK: {len(names)} ZIP entries, {len(dex_files)} DEX files ({total_classes} class_defs), 0 leaked stubs/keystores.")
+          PY
+
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo "### Debug APK Inspection"
+              echo "- **Path:** \`$APK\`"
+              echo "- **Size:** \`${SIZE_BYTES}\` bytes"
+              echo "- **SHA-256:** \`${APK_SHA256}\`"
+              echo "- **Package:** \`$(printf '%s\n' "$BADGING" | grep '^package:' | head -n 1)\`"
+              echo "- **Launcher:** \`$(printf '%s\n' "$BADGING" | grep '^launchable-activity:' | head -n 1)\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload debug APK artifact
         if: success()

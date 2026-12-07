@@ -343,7 +343,6 @@ afterEvaluate {
     }.configureEach {
         dependsOn(packagePlatformStubsJar)
         options.encoding = "UTF-8"
-        options.compilerArgs += ["-Xmaxerrs", "50000"]
     }
 }
 
