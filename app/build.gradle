@@ -5,6 +5,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
+import org.gradle.api.file.FileTreeElement
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.IgnoreEmptyDirectories
@@ -292,6 +293,7 @@ android {
 
     buildFeatures {
         buildConfig = true
+        aidl = true
     }
 
     compileOptions {
@@ -341,6 +343,36 @@ android {
                 exclude 'javax/inject/**'               // javax.inject:javax.inject:1
                 exclude 'okio/**'                       // com.squareup.okio:okio:1.6.0
                 exclude 'org/codehaus/jackson/**'       // org.codehaus.jackson:jackson-core-asl:1.9.4
+                // com.google.guava:guava:28.2-android (keep com/google/common/android/base/AndroidTicker.java)
+                exclude 'com/google/common/base/**'
+                exclude 'com/google/common/collect/**'
+                exclude 'com/google/common/graph/**'
+                exclude 'com/google/common/hash/**'
+                exclude 'com/google/common/io/**'
+                exclude 'com/google/common/math/**'
+                exclude 'com/google/common/primitives/**'
+                exclude 'com/google/common/util/**'
+                // com.google.flogger:{flogger,google-extensions,flogger-system-backend}:0.4
+                exclude 'com/google/common/flogger/**'
+                // com.google.ads.interactivemedia.v3:interactivemedia:3.14.0 (precompiled; eliminates
+                // ProGuard package-vs-class name clashes in a.a.a.a.* and interactivemedia.v3.a.*)
+                exclude 'a/a/**'
+                exclude 'com/google/a/**'
+                exclude 'com/google/ads/interactivemedia/**'
+                // com.google.protobuf:protobuf-javalite:3.11.4 (keep com/google/protobuf/nano/** which
+                // carries Blaze lite-interop extensions, plus app-generated extension registry & DescriptorProtos)
+                def retainedProtobufFiles = [
+                        'com/google/protobuf/BlazeGeneratedExtensionRegistryLiteLoader.java',
+                        'com/google/protobuf/DescriptorProtos.java',
+                        'com/google/protobuf/java_com_google_android_apps_play_music_app__music_app_a8a294bGeneratedExtensionRegistryLite.java',
+                ] as Set
+                exclude { FileTreeElement elem ->
+                    String rel = elem.relativePath.pathString
+                    return rel.startsWith('com/google/protobuf/') &&
+                            !rel.startsWith('com/google/protobuf/nano/') &&
+                            !elem.directory &&
+                            !retainedProtobufFiles.contains(rel)
+                }
 
                 // 3. Unused JUnit/Hamcrest test framework classes embedded in the
                 //    release APK (0 non-test callers in sources/); provided via
@@ -420,6 +452,16 @@ dependencies {
     implementation libs.okhttp2
     implementation libs.okio
     implementation libs.javax.inject
+    implementation libs.protobuf.javalite
+    implementation libs.guava
+    implementation libs.flogger
+    implementation libs.flogger.google.extensions
+    implementation libs.flogger.system.backend
+    implementation(libs.interactivemedia) {
+        // Avoid pulling play-services-ads-identifier:17.0.0 which duplicates
+        // in-tree GMS 11.x AdvertisingIdClient.
+        transitive = false
+    }
 
     testImplementation libs.junit
 }
