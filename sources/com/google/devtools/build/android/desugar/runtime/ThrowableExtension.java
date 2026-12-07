@@ -14,67 +14,29 @@ public final class ThrowableExtension {
     static final int API_LEVEL;
     static final AbstractDesugaringStrategy STRATEGY;
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0066  */
     static {
-        /*
-            java.lang.Integer r0 = readApiLevelFromBuildVersion()     // Catch: java.lang.Throwable -> L29
-            if (r0 == 0) goto L15
-            int r1 = r0.intValue()     // Catch: java.lang.Throwable -> L27
-            r2 = 19
-            if (r1 < r2) goto L15
-            com.google.devtools.build.android.desugar.runtime.ThrowableExtension$ReuseDesugaringStrategy r1 = new com.google.devtools.build.android.desugar.runtime.ThrowableExtension$ReuseDesugaringStrategy     // Catch: java.lang.Throwable -> L27
-            r1.<init>()     // Catch: java.lang.Throwable -> L27
-            goto L26
-        L15:
-            boolean r1 = useMimicStrategy()     // Catch: java.lang.Throwable -> L27
-            if (r1 == 0) goto L21
-            com.google.devtools.build.android.desugar.runtime.ThrowableExtension$MimicDesugaringStrategy r1 = new com.google.devtools.build.android.desugar.runtime.ThrowableExtension$MimicDesugaringStrategy     // Catch: java.lang.Throwable -> L27
-            r1.<init>()     // Catch: java.lang.Throwable -> L27
-            goto L26
-        L21:
-            com.google.devtools.build.android.desugar.runtime.ThrowableExtension$NullDesugaringStrategy r1 = new com.google.devtools.build.android.desugar.runtime.ThrowableExtension$NullDesugaringStrategy     // Catch: java.lang.Throwable -> L27
-            r1.<init>()     // Catch: java.lang.Throwable -> L27
-        L26:
-            goto L60
-        L27:
-            r1 = move-exception
-            goto L2b
-        L29:
-            r1 = move-exception
-            r0 = 0
-        L2b:
-            java.io.PrintStream r2 = java.lang.System.err
-            java.lang.Class<com.google.devtools.build.android.desugar.runtime.ThrowableExtension$NullDesugaringStrategy> r3 = com.google.devtools.build.android.desugar.runtime.ThrowableExtension.NullDesugaringStrategy.class
-            java.lang.String r3 = r3.getName()
-            java.lang.String r4 = java.lang.String.valueOf(r3)
-            int r4 = r4.length()
-            int r4 = r4 + 133
-            java.lang.StringBuilder r5 = new java.lang.StringBuilder
-            r5.<init>(r4)
-            java.lang.String r4 = "An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy "
-            r5.append(r4)
-            r5.append(r3)
-            java.lang.String r3 = "will be used. The error is: "
-            r5.append(r3)
-            java.lang.String r3 = r5.toString()
-            r2.println(r3)
-            java.io.PrintStream r2 = java.lang.System.err
-            r1.printStackTrace(r2)
-            com.google.devtools.build.android.desugar.runtime.ThrowableExtension$NullDesugaringStrategy r1 = new com.google.devtools.build.android.desugar.runtime.ThrowableExtension$NullDesugaringStrategy
-            r1.<init>()
-        L60:
-            com.google.devtools.build.android.desugar.runtime.ThrowableExtension.STRATEGY = r1
-            if (r0 != 0) goto L66
-            r0 = 1
-            goto L6a
-        L66:
-            int r0 = r0.intValue()
-        L6a:
-            com.google.devtools.build.android.desugar.runtime.ThrowableExtension.API_LEVEL = r0
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.devtools.build.android.desugar.runtime.ThrowableExtension.<clinit>():void");
+        Integer apiLevel = null;
+        AbstractDesugaringStrategy strategy;
+        try {
+            apiLevel = readApiLevelFromBuildVersion();
+            if (apiLevel != null && apiLevel.intValue() >= 19) {
+                strategy = new ReuseDesugaringStrategy();
+            } else if (useMimicStrategy()) {
+                strategy = new MimicDesugaringStrategy();
+            } else {
+                strategy = new NullDesugaringStrategy();
+            }
+        } catch (Throwable th) {
+            System.err.println(
+                    "An error has occurred when initializing the try-with-resources desugaring strategy. "
+                            + "The default strategy "
+                            + NullDesugaringStrategy.class.getName()
+                            + " will be used. The error is: ");
+            th.printStackTrace(System.err);
+            strategy = new NullDesugaringStrategy();
+        }
+        STRATEGY = strategy;
+        API_LEVEL = apiLevel == null ? 1 : apiLevel.intValue();
     }
 
     public static void addSuppressed(Throwable receiver, Throwable suppressed) {

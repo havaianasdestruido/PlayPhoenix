@@ -91,7 +91,7 @@ jobs:
       - name: Assemble debug APK
         run: |
           set +e
-          ./gradlew --no-daemon :app:compileDebugJavaWithJavac -PmaxJavacErrs=50000 > /tmp/build.log 2>&1
+          ./gradlew --no-daemon :app:assembleDebug -PmaxJavacErrs=50000 --stacktrace > /tmp/build.log 2>&1
           rc=$?
           tail -n 60 /tmp/build.log
           if [ "$rc" -ne 0 ]; then
@@ -125,8 +125,12 @@ jobs:
                           extra += " |" + lines[j].strip()[:40]
               short_f = fpath.replace("com/google/android/", "cga/").replace("com/google/", "cg/").replace("android/support/", "as/")
               compact.append(f"{short_f}:{lno} {msg[:72]}{extra[:48]}")
-          hdr = [f"TOTAL={len(compact)} FILES={len(files)} | " + " ".join(f"{b}={c}" for b, c in buckets.most_common(12))]
-          all_txt = "\n".join(hdr + compact)
+          if compact:
+              hdr = [f"TOTAL={len(compact)} FILES={len(files)} | " + " ".join(f"{b}={c}" for b, c in buckets.most_common(12))]
+              all_txt = "\n".join(hdr + compact)
+          else:
+              err_lines = [l for l in lines if any(k in l for k in ("FAILURE:", "> ", "Caused by:", "ERROR:", "Exception", "Duplicate class"))]
+              all_txt = "TOTAL=0 (non-javac failure)\n" + "\n".join((err_lines[:120] or lines[-120:]))
           pathlib.Path("/tmp/errs_compact.txt").write_text(all_txt)
           print(f"Wrote /tmp/errs_compact.txt ({len(all_txt)} bytes, {len(compact)} errors)")
           chunk = all_txt[0:32000]
