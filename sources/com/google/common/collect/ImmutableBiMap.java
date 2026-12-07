@@ -15,11 +15,6 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
 
     /* loaded from: classes2.dex */
     public static final class Builder<K, V> extends ImmutableMap.Builder<K, V> {
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMap.Builder
-        public /* bridge */ /* synthetic */ ImmutableMap.Builder put(Object key, Object value) {
-            return put((Builder<K, V>) key, value);
-        }
 
         public Builder() {
         }

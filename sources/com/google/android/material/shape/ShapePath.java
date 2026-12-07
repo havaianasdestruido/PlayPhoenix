@@ -90,7 +90,7 @@ public class ShapePath {
     public ShadowCompatOperation createShadowCompatOperation(final Matrix transform) {
         addConnectingShadowIfNecessary(getEndShadowAngle());
         final ArrayList arrayList = new ArrayList(this.shadowCompatOperations);
-        return new ShadowCompatOperation(this) { // from class: com.google.android.material.shape.ShapePath.1
+        return new ShadowCompatOperation() { // from class: com.google.android.material.shape.ShapePath.1
             @Override // com.google.android.material.shape.ShapePath.ShadowCompatOperation
             public void draw(Matrix matrix, ShadowRenderer shadowRenderer, int shadowElevation, Canvas canvas) {
                 for (ShadowCompatOperation shadowCompatOperation : arrayList) {

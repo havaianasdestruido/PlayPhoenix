@@ -37,10 +37,6 @@ public final class o extends r<l> implements b {
         }
     }
 
-    @Override // com.google.android.youtube.player.internal.r
-    protected final /* bridge */ /* synthetic */ l a(IBinder iBinder) {
-        return l.a.a(iBinder);
-    }
 
     @Override // com.google.android.youtube.player.internal.r
     protected final void a(i iVar, r<l>.d dVar) throws RemoteException {

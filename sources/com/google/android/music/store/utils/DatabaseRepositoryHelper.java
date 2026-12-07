@@ -126,8 +126,7 @@ public class DatabaseRepositoryHelper<T> {
             ImmutableList build = builder.build();
             databaseWrapper.endTransaction(true);
             return build;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             z = true;
             databaseWrapper.endTransaction(z);
             throw th;

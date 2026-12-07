@@ -84,8 +84,7 @@ public class zzv extends zzew.zza {
             } catch (InterruptedException e) {
                 e = e;
                 zzpf.w("Failed to load ad data", e);
-            } catch (ExecutionException e2) {
-                e = e2;
+            } catch (ExecutionException e) {
                 zzpf.w("Failed to load ad data", e);
             } catch (TimeoutException e3) {
                 zzpf.w("Timed out waiting for ad data");
@@ -163,8 +162,7 @@ public class zzv extends zzew.zza {
             str2 = "Unable to process ad data";
             zzpf.w(str2, e);
             return parse.toString();
-        } catch (UrlParseException e2) {
-            e = e2;
+        } catch (UrlParseException e) {
             str2 = "Unable to parse ad click url";
             zzpf.w(str2, e);
             return parse.toString();

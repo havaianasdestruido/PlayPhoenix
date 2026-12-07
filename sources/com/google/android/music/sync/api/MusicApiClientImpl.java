@@ -532,8 +532,7 @@ public class MusicApiClientImpl implements MusicApiClient {
                     e = e;
                     String valueOf2 = String.valueOf(e.getMessage());
                     throw new IOException(valueOf2.length() != 0 ? "Invalid data on fetch from server: ".concat(valueOf2) : new String("Invalid data on fetch from server: "));
-                } catch (ConflictException e2) {
-                    e = e2;
+                } catch (ConflictException e) {
                     throw new SyncHttpException("Conflict detected, but this should not happen for a get.", e, 409);
                 } catch (Throwable th) {
                     th = th;
@@ -541,8 +540,7 @@ public class MusicApiClientImpl implements MusicApiClient {
                     throw th;
                 }
             } catch (InvalidDataException e) {
-            } catch (ConflictException e4) {
-                e = e4;
+            } catch (ConflictException e) {
             }
         } catch (Throwable th) {
             inputStream = null;

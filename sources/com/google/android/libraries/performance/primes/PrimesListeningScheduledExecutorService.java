@@ -23,10 +23,6 @@ final class PrimesListeningScheduledExecutorService implements ListeningSchedule
         void onFailure(Throwable t);
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public /* bridge */ /* synthetic */ Future submit(Runnable task, Object result) {
-        return submit(task, (Runnable) result);
-    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public PrimesListeningScheduledExecutorService(ListeningScheduledExecutorService listeningScheduledExecutorService, FailureCallback failureCallback) {

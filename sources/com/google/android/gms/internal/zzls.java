@@ -177,7 +177,7 @@ public class zzls implements Callable<zzow> {
                 }
             };
             zzbVar.zzQH = zzhyVar;
-            this.zzGC.zza(new zzlr.zza(this) { // from class: com.google.android.gms.internal.zzls.4
+            this.zzGC.zza(new zzlr.zza() { // from class: com.google.android.gms.internal.zzls.4
                 @Override // com.google.android.gms.internal.zzlr.zza
                 public void zze(zzje zzjeVar) {
                     zzjeVar.zza("/nativeAdCustomClick", zzhyVar);
@@ -267,16 +267,13 @@ public class zzls implements Callable<zzow> {
             zzpf.w("InterruptedException occurred while waiting for video to load", e);
             Thread.currentThread().interrupt();
             return null;
-        } catch (CancellationException e2) {
-            e = e2;
+        } catch (CancellationException e) {
             zzpf.w("Exception occurred while waiting for video to load", e);
             return null;
-        } catch (ExecutionException e3) {
-            e = e3;
+        } catch (ExecutionException e) {
             zzpf.w("Exception occurred while waiting for video to load", e);
             return null;
-        } catch (TimeoutException e4) {
-            e = e4;
+        } catch (TimeoutException e) {
             zzpf.w("Exception occurred while waiting for video to load", e);
             return null;
         }

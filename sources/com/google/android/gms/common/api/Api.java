@@ -8,7 +8,6 @@ import android.os.Looper;
 import com.google.android.gms.common.api.Api.ApiOptions;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.internal.zzac;
-import com.google.android.gms.common.internal.zzf;
 import com.google.android.gms.common.internal.zzr;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
@@ -80,7 +79,7 @@ public final class Api<O extends ApiOptions> {
 
         boolean isConnecting();
 
-        void zza(zzf.InterfaceC0020zzf interfaceC0020zzf);
+        void zza(com.google.android.gms.common.internal.zzf.InterfaceC0020zzf interfaceC0020zzf);
 
         void zza(zzr zzrVar, Set<Scope> set);
 

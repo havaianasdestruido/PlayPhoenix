@@ -664,8 +664,7 @@ public final class ExtractorSampleSource implements SampleSource, SampleSource.S
                         this.positionHolder.position = defaultExtractorInput.getPosition();
                     }
                     Util.closeQuietly(this.dataSource);
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Throwable th) {
                     if (i != 1 && defaultExtractorInput != null) {
                         this.positionHolder.position = defaultExtractorInput.getPosition();
                     }

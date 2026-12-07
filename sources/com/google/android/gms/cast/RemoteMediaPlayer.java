@@ -238,7 +238,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
     }
 
     public PendingResult<MediaChannelResult> load(final GoogleApiClient googleApiClient, final MediaInfo mediaInfo, final boolean z, final long j, final long[] jArr, final JSONObject jSONObject) {
-        return googleApiClient.zzb((GoogleApiClient) new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.12
+        return googleApiClient.zzb(new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.12
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
@@ -268,7 +268,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
     }
 
     public PendingResult<MediaChannelResult> pause(final GoogleApiClient googleApiClient, final JSONObject jSONObject) {
-        return googleApiClient.zzb((GoogleApiClient) new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.17
+        return googleApiClient.zzb(new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.17
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
@@ -293,7 +293,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
     }
 
     public PendingResult<MediaChannelResult> play(final GoogleApiClient googleApiClient, final JSONObject jSONObject) {
-        return googleApiClient.zzb((GoogleApiClient) new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.19
+        return googleApiClient.zzb(new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.19
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
@@ -314,7 +314,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
     }
 
     public PendingResult<MediaChannelResult> requestStatus(final GoogleApiClient googleApiClient) {
-        return googleApiClient.zzb((GoogleApiClient) new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.23
+        return googleApiClient.zzb(new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.23
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
@@ -339,7 +339,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
     }
 
     public PendingResult<MediaChannelResult> seek(final GoogleApiClient googleApiClient, final long j, final int i, final JSONObject jSONObject) {
-        return googleApiClient.zzb((GoogleApiClient) new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.20
+        return googleApiClient.zzb(new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.20
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {
@@ -374,7 +374,7 @@ public class RemoteMediaPlayer implements Cast.MessageReceivedCallback {
             sb.append(d);
             throw new IllegalArgumentException(sb.toString());
         }
-        return googleApiClient.zzb((GoogleApiClient) new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.21
+        return googleApiClient.zzb(new zzb(googleApiClient) { // from class: com.google.android.gms.cast.RemoteMediaPlayer.21
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.cast.RemoteMediaPlayer.zzb, com.google.android.gms.internal.zzyr.zza
             public void zza(zzwx zzwxVar) {

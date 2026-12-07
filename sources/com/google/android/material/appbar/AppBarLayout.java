@@ -648,29 +648,9 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             public abstract boolean canDrag(T appBarLayout);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ boolean canDragView(View view) {
-            return canDragView((BaseBehavior<T>) ((AppBarLayout) view));
-        }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int getMaxDragOffset(View view) {
-            return getMaxDragOffset((BaseBehavior<T>) ((AppBarLayout) view));
-        }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int getScrollRangeForDragFling(View view) {
-            return getScrollRangeForDragFling((BaseBehavior<T>) ((AppBarLayout) view));
-        }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ void onFlingFinished(CoordinatorLayout parent, View layout) {
-            onFlingFinished(parent, (CoordinatorLayout) ((AppBarLayout) layout));
-        }
 
         /* JADX WARN: Multi-variable type inference failed */
 
@@ -688,11 +668,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
 
         /* JADX WARN: Multi-variable type inference failed */
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int setHeaderTopBottomOffset(CoordinatorLayout coordinatorLayout, View appBarLayout, int newOffset, int minOffset, int maxOffset) {
-            return setHeaderTopBottomOffset(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) appBarLayout), newOffset, minOffset, maxOffset);
-        }
 
         public BaseBehavior() {
             this.offsetToChildIndexOnLayout = -1;
@@ -1133,10 +1108,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
 
     /* loaded from: classes.dex */
     public static class ScrollingViewBehavior extends HeaderScrollingViewBehavior {
-        @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior
-        /* bridge */ /* synthetic */ View findFirstDependency(List views) {
-            return findFirstDependency((List<View>) views);
-        }
 
 
 

@@ -38,7 +38,7 @@ public final class Splitter {
                 return new SplittingIterator(splitter, toSplit) { // from class: com.google.common.base.Splitter.1.1
                     @Override // com.google.common.base.Splitter.SplittingIterator
                     int separatorStart(int start) {
-                        return CharMatcher.this.indexIn(this.toSplit, start);
+                        return trimmer.indexIn(this.toSplit, start);
                     }
 
                     @Override // com.google.common.base.Splitter.SplittingIterator

@@ -344,8 +344,7 @@ public class MusicUpstreamReader extends UpstreamReader {
                 this.mStore.endRead(databaseWrapper);
             }
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(cursor);
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
@@ -379,8 +378,7 @@ public class MusicUpstreamReader extends UpstreamReader {
                 this.mStore.endRead(databaseWrapper);
             }
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(cursor);
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
@@ -512,8 +510,7 @@ public class MusicUpstreamReader extends UpstreamReader {
                 this.mStore.endRead(databaseWrapper);
             }
             return i;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             if (cursor != null) {
                 cursor.close();
             }

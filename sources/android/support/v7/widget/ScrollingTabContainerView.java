@@ -186,8 +186,8 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         Runnable runnable2 = new Runnable() { // from class: android.support.v7.widget.ScrollingTabContainerView.1
             @Override // java.lang.Runnable
             public void run() {
-                ScrollingTabContainerView.this.smoothScrollTo(childAt.getLeft() - ((ScrollingTabContainerView.this.getWidth() - childAt.getWidth()) / 2), 0);
-                ScrollingTabContainerView.this.mTabSelector = null;
+                ScrollingTabContainerchildAt.smoothScrollTo(childAt.getLeft() - ((ScrollingTabContainerchildAt.getWidth() - childAt.getWidth()) / 2), 0);
+                ScrollingTabContainerchildAt.mTabSelector = null;
             }
         };
         this.mTabSelector = runnable2;

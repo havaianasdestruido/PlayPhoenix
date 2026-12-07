@@ -20,11 +20,6 @@ public abstract class zzbex<R extends Result, C extends zzbew<?>> extends zzyr.z
         super.zzb((zzbex<R, C>) ((Result) obj));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.android.gms.internal.zzyr.zza
-    protected /* bridge */ /* synthetic */ void zza(Api.zzb zzbVar) throws RemoteException {
-        zza((zzbex<R, C>) ((zzbew) zzbVar));
-    }
 
     protected abstract void zza(C c) throws RemoteException;
 }

@@ -25,11 +25,6 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
     private Map<K, V> overflowEntries;
     private Map<K, V> overflowEntriesDescending;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractMap, java.util.Map
-    public /* bridge */ /* synthetic */ Object put(Object key, Object value) {
-        return put((SmallSortedMap<K, V>) ((Comparable) key), (Comparable) value);
-    }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static <FieldDescriptorType extends FieldSet.FieldDescriptorLite<FieldDescriptorType>> SmallSortedMap<FieldDescriptorType, Object> newFieldMap(int arraySize) {
@@ -258,10 +253,6 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         private final K key;
         private V value;
 
-        @Override // java.lang.Comparable
-        public /* bridge */ /* synthetic */ int compareTo(Object other) {
-            return compareTo((Entry) ((Entry) other));
-        }
 
         Entry(final SmallSortedMap this$0, Map.Entry<K, V> copy) {
             this(copy.getKey(), copy.getValue());
@@ -335,10 +326,6 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         private EntrySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-        public /* bridge */ /* synthetic */ boolean add(Object entry) {
-            return add((Map.Entry) ((Map.Entry) entry));
-        }
 
         @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
         public Iterator<Map.Entry<K, V>> iterator() {

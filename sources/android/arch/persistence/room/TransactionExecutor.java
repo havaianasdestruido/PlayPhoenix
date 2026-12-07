@@ -22,7 +22,7 @@ class TransactionExecutor implements Executor {
                 try {
                     runnable.run();
                 } finally {
-                    TransactionExecutor.this.scheduleNext();
+                    TransactionmExecutor.scheduleNext();
                 }
             }
         });

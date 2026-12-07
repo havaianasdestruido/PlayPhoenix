@@ -130,7 +130,7 @@ public class zzbrm implements UdcApi {
 
     @Override // com.google.android.gms.udc.UdcApi
     public PendingResult<UdcApi.UdcConsentStatusResult> checkConsent(GoogleApiClient googleApiClient, final CheckConsentRequest checkConsentRequest) {
-        return googleApiClient.zza((GoogleApiClient) new zzb(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.1
+        return googleApiClient.zza(new zzb(googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.1
             @Override // com.google.android.gms.internal.zzbrm.zze
             protected void zza(Context context, zzbrl zzbrlVar) throws RemoteException {
                 zzcfu zzcfuVar = new zzcfu();
@@ -146,7 +146,7 @@ public class zzbrm implements UdcApi {
 
     @Override // com.google.android.gms.udc.UdcApi
     public PendingResult<UdcApi.UdcCacheResult> getCachedSettings(GoogleApiClient googleApiClient, final UdcCacheRequest udcCacheRequest) {
-        return googleApiClient.zza((GoogleApiClient) new zze<UdcApi.UdcCacheResult>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
+        return googleApiClient.zza(new zze<UdcApi.UdcCacheResult>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
             @Override // com.google.android.gms.internal.zzbrm.zze
             protected void zza(Context context, zzbrl zzbrlVar) throws RemoteException {
                 zzbrlVar.zza(new zza() { // from class: com.google.android.gms.internal.zzbrm.5.1

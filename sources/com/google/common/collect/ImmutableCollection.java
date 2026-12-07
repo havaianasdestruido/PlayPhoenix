@@ -149,11 +149,6 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
         boolean forceCopy;
         int size;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ Builder add(Object element) {
-            return add((ArrayBasedBuilder<E>) element);
-        }
 
         /* JADX INFO: Access modifiers changed from: package-private */
         public ArrayBasedBuilder(int initialCapacity) {

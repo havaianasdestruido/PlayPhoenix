@@ -1230,8 +1230,7 @@ public class MusicFile extends Syncable {
             IOUtils.safeClose(compileDeleteByLocalIdStatement);
             store.endWriteTxn(beginWriteTxn, true);
             context.getContentResolver().notifyChange(MusicContent.CONTENT_URI, (ContentObserver) null, false);
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             sQLiteStatement = compileDeleteByLocalIdStatement;
             IOUtils.safeClose(sQLiteStatement);
             store.endWriteTxn(beginWriteTxn, false);

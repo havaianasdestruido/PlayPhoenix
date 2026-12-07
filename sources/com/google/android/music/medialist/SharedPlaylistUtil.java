@@ -38,8 +38,7 @@ public class SharedPlaylistUtil {
                 SharedWithMeSongList sharedWithMeSongList = new SharedWithMeSongList(-1L, shareToken, columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.NAME, (String) null), columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.DESCRIPTION, (String) null), columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.OWNER_NAME, (String) null), columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.ART_URL, (String) null), columnIndexableCursor.getString(MusicContent.SharedWithMePlaylist.OWNER_PROFILE_PHOTO_URL, (String) null));
                 IOUtils.safeClose(columnIndexableCursor);
                 return sharedWithMeSongList;
-            } catch (MusicUtils.QueryException e2) {
-                e = e2;
+            } catch (MusicUtils.QueryException e) {
                 Log.e("SharedPlaylistUtil", "Failed to get shared playlist", e);
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;

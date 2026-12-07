@@ -51,7 +51,7 @@ class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper {
             super(context, str, null, callback.version, new DatabaseErrorHandler() { // from class: android.arch.persistence.db.framework.FrameworkSQLiteOpenHelper.OpenHelper.1
                 @Override // android.database.DatabaseErrorHandler
                 public void onCorruption(SQLiteDatabase sQLiteDatabase) {
-                    SupportSQLiteOpenHelper.Callback.this.onCorruption(OpenHelper.getWrappedDb(frameworkSQLiteDatabaseArr, sQLiteDatabase));
+                    mCallback.onCorruption(OpenHelper.getWrappedDb(frameworkSQLiteDatabaseArr, sQLiteDatabase));
                 }
             });
             this.mCallback = callback;

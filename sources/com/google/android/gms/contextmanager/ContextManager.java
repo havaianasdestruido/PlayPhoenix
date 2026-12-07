@@ -30,7 +30,7 @@ public final class ContextManager {
     public static final Api<AwarenessOptions> API = new Api<>("ContextManager.API", zzaiG, zzaiF);
 
     public static PendingResult<CurrentContextResult> getCurrentContext(GoogleApiClient googleApiClient, final ContextDataFilter contextDataFilter) {
-        return googleApiClient.zza((GoogleApiClient) new zzaeg.zza(googleApiClient) { // from class: com.google.android.gms.contextmanager.ContextManager.3
+        return googleApiClient.zza(new zzaeg.zza(googleApiClient) { // from class: com.google.android.gms.contextmanager.ContextManager.3
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzaeh zzaehVar) throws RemoteException {

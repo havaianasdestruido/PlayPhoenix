@@ -1081,7 +1081,7 @@ public abstract class BaseActivity extends LifecycleLoggedAppCompatActivity impl
     public void onActivityReenter(int resultCode, Intent data) {
         if ((Build.VERSION.SDK_INT == 21 || Build.VERSION.SDK_INT == 22) && resultCode == -2) {
             postponeEnterTransition();
-            setExitSharedElementCallback(new SharedElementCallback(this) { // from class: com.google.android.music.ui.BaseActivity.13
+            setExitSharedElementCallback(new SharedElementCallback() { // from class: com.google.android.music.ui.BaseActivity.13
                 @Override // android.support.v4.app.SharedElementCallback
                 public void onMapSharedElements(List<String> names, Map<String, View> sharedElements) {
                     sharedElements.clear();

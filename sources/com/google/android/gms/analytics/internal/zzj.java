@@ -277,8 +277,7 @@ public class zzj extends zzd implements Closeable {
             e = e;
             str = "Sql error closing database";
             zze(str, e);
-        } catch (IllegalStateException e2) {
-            e = e2;
+        } catch (IllegalStateException e) {
             str = "Error closing database";
             zze(str, e);
         }

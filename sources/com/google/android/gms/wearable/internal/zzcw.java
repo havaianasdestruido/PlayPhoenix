@@ -46,7 +46,7 @@ public class zzcw<T> extends zzbv.zza {
                 try {
                     dataListener.onDataChanged(new DataEventBuffer(DataHolder.this));
                 } finally {
-                    DataHolder.this.close();
+                    dataHolder.close();
                 }
             }
 

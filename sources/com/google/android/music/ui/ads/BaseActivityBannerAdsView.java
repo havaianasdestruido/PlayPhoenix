@@ -31,7 +31,7 @@ public class BaseActivityBannerAdsView extends BaseStandaloneAdsView {
         adView.getLayoutParams().height = applyDimension;
         final ViewGroup viewGroup = (ViewGroup) getParent();
         viewGroup.getLayoutParams().height = 1;
-        Animation animation = new Animation(this) { // from class: com.google.android.music.ui.ads.BaseActivityBannerAdsView.1
+        Animation animation = new Animation() { // from class: com.google.android.music.ui.ads.BaseActivityBannerAdsView.1
             @Override // android.view.animation.Animation
             protected void applyTransformation(float interpolatedTime, Transformation t) {
                 int i;

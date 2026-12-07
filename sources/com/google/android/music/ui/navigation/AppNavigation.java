@@ -271,7 +271,7 @@ public class AppNavigation {
             @Override // com.google.common.util.concurrent.FutureCallback
             public void onSuccess(String result) {
                 if (!TextUtils.isEmpty(result)) {
-                    Document.this.setArtistName(result);
+                    albumDoc.setArtistName(result);
                 }
                 AppNavigation.shareAlbum(context, Document.this);
             }

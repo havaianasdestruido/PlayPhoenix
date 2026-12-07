@@ -79,7 +79,7 @@ public class NowPlayingArt {
         this(context, new ArtStatusListener() { // from class: com.google.android.music.art.NowPlayingArt.2
             @Override // com.google.android.music.art.NowPlayingArt.ArtStatusListener
             public void onArtLoaded(Context context2) {
-                ChangeNotifier.this.notifyArtLoaded();
+                changeNotifier.notifyArtLoaded();
             }
 
             @Override // com.google.android.music.art.NowPlayingArt.ArtStatusListener

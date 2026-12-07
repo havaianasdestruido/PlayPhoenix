@@ -242,7 +242,7 @@ public class AudioAdPlayerController implements AdErrorEvent.AdErrorListener, Ad
     }
 
     private void initAdsLoader() {
-        ImaSdkSettings imaSdkSettings = new ImaSdkSettings();
+        ImaSdkSettings imaSdkSettings = this.mSdkFactory.createImaSdkSettings();
         imaSdkSettings.setPlayerType("google/gpm-android/audio");
         AdsLoader adsLoader = SingletonManager.from(this.mContext).getAdsLoader(this.mSdkFactory, imaSdkSettings);
         this.mAdsLoader = adsLoader;
@@ -466,7 +466,7 @@ public class AudioAdPlayerController implements AdErrorEvent.AdErrorListener, Ad
         if (adProgress == null) {
             j = 0;
         } else {
-            j = adProgress.getDuration() * 1000.0f;
+            j = (long) (adProgress.getDuration() * 1000.0f);
         }
         CompanionData companionData = this.mCurrentCompanionAd;
         String src = companionData == null ? "" : companionData.src();
@@ -486,7 +486,7 @@ public class AudioAdPlayerController implements AdErrorEvent.AdErrorListener, Ad
     }
 
     public long getAdProgress() {
-        return this.mAudioPlayer.getAdProgress().getCurrentTime() * 1000.0f;
+        return (long) (this.mAudioPlayer.getAdProgress().getCurrentTime() * 1000.0f);
     }
 
     public void resumePlay() {

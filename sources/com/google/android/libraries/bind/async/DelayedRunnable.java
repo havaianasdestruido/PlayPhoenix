@@ -17,10 +17,10 @@ public class DelayedRunnable {
         Runnable runnable2 = new Runnable() { // from class: com.google.android.libraries.bind.async.DelayedRunnable.1
             @Override // java.lang.Runnable
             public void run() {
-                synchronized (DelayedRunnable.this.lock) {
-                    DelayedRunnable.this.unschedule();
+                synchronized (DelayedbaseRunnable.lock) {
+                    DelayedbaseRunnable.unschedule();
                 }
-                DelayedRunnable.this.baseRunnable.run();
+                DelayedbaseRunnable.baseRunnable.run();
             }
         };
         this.wrapperRunnable = runnable2;

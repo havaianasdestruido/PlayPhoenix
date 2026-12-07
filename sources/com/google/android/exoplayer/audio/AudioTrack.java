@@ -354,7 +354,7 @@ public final class AudioTrack {
             return;
         }
         this.keepSessionIdAudioTrack = null;
-        new Thread(this) { // from class: com.google.android.exoplayer.audio.AudioTrack.2
+        new Thread() { // from class: com.google.android.exoplayer.audio.AudioTrack.2
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
                 audioTrack.release();

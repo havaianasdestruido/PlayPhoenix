@@ -8,11 +8,6 @@ import java.util.Map;
 
 /* loaded from: classes2.dex */
 public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> implements ListMultimap<K, V> {
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableMultimap
-    public /* bridge */ /* synthetic */ ImmutableCollection get(Object key) {
-        return get((ImmutableListMultimap<K, V>) key);
-    }
 
     public static <K, V> ImmutableListMultimap<K, V> of() {
         return EmptyImmutableListMultimap.INSTANCE;
@@ -24,11 +19,6 @@ public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> impleme
 
     /* loaded from: classes2.dex */
     public static final class Builder<K, V> extends ImmutableMultimap.Builder<K, V> {
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
-        public /* bridge */ /* synthetic */ ImmutableMultimap.Builder put(Object key, Object value) {
-            return put((Builder<K, V>) key, value);
-        }
 
         @Override // com.google.common.collect.ImmutableMultimap.Builder
         public Builder<K, V> put(K key, V value) {

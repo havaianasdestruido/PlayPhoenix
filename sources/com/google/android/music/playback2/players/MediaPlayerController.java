@@ -377,8 +377,7 @@ public class MediaPlayerController implements PlayerController {
                         handleException(e);
                         IOUtils.safeClose(mediaPlayerDataSource);
                         return;
-                    } catch (IllegalArgumentException e10) {
-                        e = e10;
+                    } catch (IllegalArgumentException e) {
                         mediaPlayerDataSource = fileInputStream;
                         String valueOf12 = String.valueOf(e);
                         StringBuilder sb12 = new StringBuilder(String.valueOf(valueOf12).length() + 25);
@@ -388,8 +387,7 @@ public class MediaPlayerController implements PlayerController {
                         handleException(e);
                         IOUtils.safeClose(mediaPlayerDataSource);
                         return;
-                    } catch (IllegalStateException e11) {
-                        e = e11;
+                    } catch (IllegalStateException e) {
                         mediaPlayerDataSource = fileInputStream;
                         String valueOf13 = String.valueOf(e);
                         StringBuilder sb13 = new StringBuilder(String.valueOf(valueOf13).length() + 22);
@@ -406,10 +404,8 @@ public class MediaPlayerController implements PlayerController {
                         throw th;
                     }
                 } catch (IOException e) {
-                } catch (IllegalArgumentException e13) {
-                    e = e13;
-                } catch (IllegalStateException e14) {
-                    e = e14;
+                } catch (IllegalArgumentException e) {
+                } catch (IllegalStateException e) {
                 }
             } catch (Throwable th) {
             }

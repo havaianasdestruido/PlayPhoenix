@@ -314,8 +314,7 @@ public class DiskCache implements Cache {
                     IOUtils.safeClose(inputStream);
                     IOUtils.safeClose(snapshot);
                     return newEntry;
-                } catch (IOException e2) {
-                    e = e2;
+                } catch (IOException e) {
                     Log.e("DiskCache", "Unable to read from cache", e);
                     IOUtils.safeClose(inputStream);
                     IOUtils.safeClose(snapshot);

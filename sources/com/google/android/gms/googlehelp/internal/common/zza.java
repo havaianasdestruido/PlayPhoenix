@@ -84,7 +84,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
     public PendingResult<Status> zza(GoogleApiClient googleApiClient, final Activity activity, final Intent intent, final List<Pair<String, String>> list, final BaseHelpProductSpecificData baseHelpProductSpecificData, final BaseFeedbackProductSpecificData baseFeedbackProductSpecificData, final File file) {
         final Bitmap zzw = GoogleHelpTogglingRegister.isTogglingEnabled() ? zzc.zzw(activity) : null;
         final WeakReference weakReference = new WeakReference(googleApiClient);
-        return googleApiClient.zza((GoogleApiClient) new zzb(googleApiClient) { // from class: com.google.android.gms.googlehelp.internal.common.zza.1
+        return googleApiClient.zza(new zzb(googleApiClient) { // from class: com.google.android.gms.googlehelp.internal.common.zza.1
             private SimpleGoogleHelpCallbacks zzJy() {
                 return new SimpleGoogleHelpCallbacks() { // from class: com.google.android.gms.googlehelp.internal.common.zza.1.1
                     @Override // com.google.android.gms.googlehelp.internal.common.SimpleGoogleHelpCallbacks, com.google.android.gms.googlehelp.internal.common.IGoogleHelpCallbacks
@@ -143,7 +143,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
 
     @Override // com.google.android.gms.googlehelp.zzd
     public PendingResult<Status> zza(GoogleApiClient googleApiClient, final GoogleHelp googleHelp, final Bundle bundle, final long j) {
-        return googleApiClient.zza((GoogleApiClient) new zzb(this, googleApiClient) { // from class: com.google.android.gms.googlehelp.internal.common.zza.6
+        return googleApiClient.zza(new zzb(googleApiClient) { // from class: com.google.android.gms.googlehelp.internal.common.zza.6
             @Override // com.google.android.gms.googlehelp.internal.common.zza.AbstractC0033zza
             protected void zza(Context context, zzd zzdVar) throws RemoteException {
                 try {
@@ -163,7 +163,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
 
     @Override // com.google.android.gms.googlehelp.zzd
     public PendingResult<Status> zza(GoogleApiClient googleApiClient, final GoogleHelp googleHelp, final FeedbackOptions feedbackOptions, final Bundle bundle, final long j) {
-        return googleApiClient.zza((GoogleApiClient) new zzb(this, googleApiClient) { // from class: com.google.android.gms.googlehelp.internal.common.zza.8
+        return googleApiClient.zza(new zzb(googleApiClient) { // from class: com.google.android.gms.googlehelp.internal.common.zza.8
             @Override // com.google.android.gms.googlehelp.internal.common.zza.AbstractC0033zza
             protected void zza(Context context, zzd zzdVar) throws RemoteException {
                 try {
@@ -183,7 +183,7 @@ public class zza implements com.google.android.gms.googlehelp.zzd {
 
     @Override // com.google.android.gms.googlehelp.zzd
     public PendingResult<Status> zzb(GoogleApiClient googleApiClient, final GoogleHelp googleHelp, final Bundle bundle, final long j) {
-        return googleApiClient.zza((GoogleApiClient) new zzb(this, googleApiClient) { // from class: com.google.android.gms.googlehelp.internal.common.zza.7
+        return googleApiClient.zza(new zzb(googleApiClient) { // from class: com.google.android.gms.googlehelp.internal.common.zza.7
             @Override // com.google.android.gms.googlehelp.internal.common.zza.AbstractC0033zza
             protected void zza(Context context, zzd zzdVar) throws RemoteException {
                 try {

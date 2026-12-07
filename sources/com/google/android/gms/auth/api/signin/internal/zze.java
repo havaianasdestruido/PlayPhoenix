@@ -50,7 +50,7 @@ public final class zze {
     public static PendingResult<Status> zzb(GoogleApiClient googleApiClient, Context context) {
         zzamO.zzb("GoogleSignInCommon", "Revoking access");
         zzav(context);
-        return googleApiClient.zzb((GoogleApiClient) new zza<Status>(googleApiClient) { // from class: com.google.android.gms.auth.api.signin.internal.zze.3
+        return googleApiClient.zzb(new zza<Status>(googleApiClient) { // from class: com.google.android.gms.auth.api.signin.internal.zze.3
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzd zzdVar) throws RemoteException {

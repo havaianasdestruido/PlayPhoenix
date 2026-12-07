@@ -61,7 +61,7 @@ public final class zzby implements MessageApi {
     }
 
     private PendingResult<Status> zza(GoogleApiClient googleApiClient, MessageApi.MessageListener messageListener, IntentFilter[] intentFilterArr) {
-        return googleApiClient.zza((GoogleApiClient) new zza(googleApiClient, messageListener, googleApiClient.zzu(messageListener), intentFilterArr));
+        return googleApiClient.zza(new zza(googleApiClient, messageListener, googleApiClient.zzu(messageListener), intentFilterArr));
     }
 
     @Override // com.google.android.gms.wearable.MessageApi
@@ -71,7 +71,7 @@ public final class zzby implements MessageApi {
 
     @Override // com.google.android.gms.wearable.MessageApi
     public PendingResult<MessageApi.SendMessageResult> sendMessage(GoogleApiClient googleApiClient, final String str, final String str2, final byte[] bArr) {
-        return googleApiClient.zza((GoogleApiClient) new zzm<MessageApi.SendMessageResult>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzby.1
+        return googleApiClient.zza(new zzm<MessageApi.SendMessageResult>(this, googleApiClient) { // from class: com.google.android.gms.wearable.internal.zzby.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzcv zzcvVar) throws RemoteException {

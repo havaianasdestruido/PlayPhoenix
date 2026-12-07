@@ -391,8 +391,7 @@ public class InnerjamProtoParser {
         } catch (MusicUtils.QueryException e2) {
             IOUtils.safeClose(columnIndexableCursor);
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             IOUtils.safeClose(columnIndexableCursor);
             throw th;
         }

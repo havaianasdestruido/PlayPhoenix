@@ -37,8 +37,7 @@ public final class MemoryUsageCapture {
                         PrimesLog.e("PrimesMemoryCapture", "MemoryInfo.getOtherPss(which) failure", e, new Object[0]);
                     } catch (NoSuchMethodException e2) {
                         PrimesLog.d("PrimesMemoryCapture", "MemoryInfo.getOtherPss(which) not found", e2, new Object[0]);
-                    } catch (Exception e3) {
-                        e = e3;
+                    } catch (Exception e) {
                         PrimesLog.e("PrimesMemoryCapture", "MemoryInfo.getOtherPss(which) failure", e, new Object[0]);
                     }
                     otherPssGetterInitialized = true;

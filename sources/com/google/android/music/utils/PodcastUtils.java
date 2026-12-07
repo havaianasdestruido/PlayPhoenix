@@ -89,8 +89,7 @@ public class PodcastUtils {
                     IOUtils.safeClose(columnIndexableCursor);
                     return string;
                 }
-            } catch (MusicUtils.QueryException e2) {
-                e = e2;
+            } catch (MusicUtils.QueryException e) {
                 String valueOf = String.valueOf(episodeId);
                 Log.e("PodcastUtils", valueOf.length() != 0 ? "Unable to retrieve podcast series id for episode: ".concat(valueOf) : new String("Unable to retrieve podcast series id for episode: "), e);
                 IOUtils.safeClose(columnIndexableCursor);

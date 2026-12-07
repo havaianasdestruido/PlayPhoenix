@@ -16,21 +16,21 @@ import java.util.Set;
 
 /* loaded from: classes.dex */
 public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zze, zzm.zza {
-    private final zzg zzaMp;
+    private final com.google.android.gms.common.internal.zzg zzaMp;
     private final Account zzagc;
     private final Set<Scope> zzamH;
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public zzl(Context context, Looper looper, int i, zzg zzgVar) {
+    public zzl(Context context, Looper looper, int i, com.google.android.gms.common.internal.zzg zzgVar) {
         this(context, looper, zzn.zzbb(context), GoogleApiAvailability.getInstance(), i, zzgVar, null, null);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public zzl(Context context, Looper looper, int i, zzg zzgVar, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
+    public zzl(Context context, Looper looper, int i, com.google.android.gms.common.internal.zzg zzgVar, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
         this(context, looper, zzn.zzbb(context), GoogleApiAvailability.getInstance(), i, zzgVar, (GoogleApiClient.ConnectionCallbacks) zzac.zzC(connectionCallbacks), (GoogleApiClient.OnConnectionFailedListener) zzac.zzC(onConnectionFailedListener));
     }
 
-    protected zzl(Context context, Looper looper, zzn zznVar, GoogleApiAvailability googleApiAvailability, int i, zzg zzgVar, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
+    protected zzl(Context context, Looper looper, zzn zznVar, GoogleApiAvailability googleApiAvailability, int i, com.google.android.gms.common.internal.zzg zzgVar, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
         super(context, looper, zznVar, googleApiAvailability, i, zza(connectionCallbacks), zza(onConnectionFailedListener), zzgVar.zzzJ());
         this.zzaMp = zzgVar;
         this.zzagc = zzgVar.getAccount();
@@ -44,12 +44,12 @@ public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zz
         return new zzf.zzb() { // from class: com.google.android.gms.common.internal.zzl.1
             @Override // com.google.android.gms.common.internal.zzf.zzb
             public void onConnected(Bundle bundle) {
-                GoogleApiClient.ConnectionCallbacks.this.onConnected(bundle);
+                connectionCallbacks.onConnected(bundle);
             }
 
             @Override // com.google.android.gms.common.internal.zzf.zzb
             public void onConnectionSuspended(int i) {
-                GoogleApiClient.ConnectionCallbacks.this.onConnectionSuspended(i);
+                connectionCallbacks.onConnectionSuspended(i);
             }
         };
     }
@@ -61,7 +61,7 @@ public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zz
         return new zzf.zzc() { // from class: com.google.android.gms.common.internal.zzl.2
             @Override // com.google.android.gms.common.internal.zzf.zzc
             public void onConnectionFailed(ConnectionResult connectionResult) {
-                GoogleApiClient.OnConnectionFailedListener.this.onConnectionFailed(connectionResult);
+                onConnectionFailedListener.onConnectionFailed(connectionResult);
             }
         };
     }
@@ -86,7 +86,7 @@ public abstract class zzl<T extends IInterface> extends zzf<T> implements Api.zz
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    public final zzg zzzQ() {
+    public final com.google.android.gms.common.internal.zzg zzzQ() {
         return this.zzaMp;
     }
 

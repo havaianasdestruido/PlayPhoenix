@@ -187,17 +187,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         private int hashCode;
         Object[] hashTable;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.ArrayBasedBuilder add(Object element) {
-            return add((Builder<E>) element);
-        }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.Builder add(Object element) {
-            return add((Builder<E>) element);
-        }
 
         public Builder() {
             super(4);
@@ -211,7 +201,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
                 return this;
             }
             this.hashTable = null;
-            super.add((Builder<E>) element);
+            super.add(element);
             return this;
         }
 
@@ -226,7 +216,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
                 if (obj == null) {
                     objArr[i] = element;
                     this.hashCode += hashCode;
-                    super.add((Builder<E>) element);
+                    super.add(element);
                     return;
                 } else if (!obj.equals(element)) {
                     smear = i + 1;

@@ -372,8 +372,7 @@ public class zzw implements com.google.android.gms.internal.zzb {
                 } catch (IOException e3) {
                     return null;
                 }
-            } catch (IOException e4) {
-                e = e4;
+            } catch (IOException e) {
                 zzt.zzb("%s: %s", zzf.getAbsolutePath(), e.toString());
                 remove(str);
                 if (zzbVar != null) {

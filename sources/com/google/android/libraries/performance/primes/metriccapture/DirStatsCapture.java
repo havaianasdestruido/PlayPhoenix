@@ -39,8 +39,7 @@ public final class DirStatsCapture {
                     e = e;
                     PrimesLog.w("DirStatsCapture", "failure computing subtree size", e, new Object[0]);
                     return j;
-                } catch (SecurityException e2) {
-                    e = e2;
+                } catch (SecurityException e) {
                     PrimesLog.w("DirStatsCapture", "failure computing subtree size", e, new Object[0]);
                     return j;
                 }

@@ -126,20 +126,38 @@ jobs:
                       if len(cat_samples) >= 30:
                           break
               emit("notice", "Category samples:\n" + "\n".join(cat_samples))
-              # Any errors in IMA callers + VideoAdPlayer signatures
-              ima_errs = [f"{p.split('/sources/')[-1]}:{ln}: {msg}" for p, ln, msg, _ in blocks if "/ads/" in p or "VideoFragment" in p or "VideoPlayerController" in p][:20]
-              if ima_errs:
-                  import glob, subprocess
-                  jars = glob.glob("/home/runner/.gradle/caches/modules-2/files-2.1/com.google.ads.interactivemedia.v3/interactivemedia/3.14.0/*/*.jar")
-                  jp = ""
-                  if jars:
-                      r = subprocess.run(["javap", "-cp", jars[0],
-                                          "com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer",
-                                          "com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer$VideoAdPlayerCallback",
-                                          "com.google.ads.interactivemedia.v3.api.player.AdMediaInfo"],
-                                         capture_output=True, text=True)
-                      jp = "\n" + r.stdout
-                  emit("notice", "IMA/ads caller errors:\n" + "\n".join(ima_errs) + jp)
+              # Top remaining IMA signature check + top 12 files exact errors
+              import glob, subprocess
+              jars = glob.glob("/home/runner/.gradle/caches/modules-2/files-2.1/com.google.ads.interactivemedia.v3/interactivemedia/3.14.0/*/*.jar")
+              if jars:
+                  r = subprocess.run(["javap", "-cp", jars[0],
+                                      "com.google.ads.interactivemedia.v3.api.player.VideoAdPlayer$VideoAdPlayerCallback",
+                                      "com.google.ads.interactivemedia.v3.api.player.AdMediaInfo",
+                                      "com.google.ads.interactivemedia.v3.api.player.VolumeProvider"],
+                                     capture_output=True, text=True)
+                  emit("notice", "IMA 3.14.0 javap:\n" + r.stdout)
+              # Emit compact error lines grouped by top files (fills up to 6 warning annotations = ~22 KB)
+              top_lines = []
+              for frel, _cnt in files.most_common(40):
+                  for p, ln, msg, blk in blocks:
+                      if (p.split("/sources/")[-1] if "/sources/" in p else p) == frel:
+                          src = blk[1].strip()[:90] if len(blk) > 1 else ""
+                          top_lines.append(f"{frel}:{ln}: {msg} || {src}")
+              chunk = []
+              clen = 0
+              emitted = 0
+              for tl in top_lines:
+                  if clen + len(tl) + 1 > 3600:
+                      emit("warning", "\n".join(chunk))
+                      emitted += 1
+                      if emitted >= 6:
+                          break
+                      chunk = []
+                      clen = 0
+                  chunk.append(tl)
+                  clen += len(tl) + 1
+              if chunk and emitted < 6:
+                  emit("warning", "\n".join(chunk))
           else:
               emit("error", "Log tail:\n" + "\n".join(lines[-80:]))
           PY

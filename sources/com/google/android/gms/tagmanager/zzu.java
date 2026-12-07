@@ -245,8 +245,7 @@ public class zzu implements DataLayer.zzc {
             }
             byteArrayInputStream.close();
             return null;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Throwable th) {
             objectInputStream2 = objectInputStream;
             if (objectInputStream2 != null) {
                 try {

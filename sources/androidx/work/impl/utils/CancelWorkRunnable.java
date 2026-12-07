@@ -62,7 +62,7 @@ public abstract class CancelWorkRunnable implements Runnable {
         return new CancelWorkRunnable() { // from class: androidx.work.impl.utils.CancelWorkRunnable.2
             @Override // androidx.work.impl.utils.CancelWorkRunnable
             void runInternal() {
-                WorkDatabase workDatabase = WorkManagerImpl.this.getWorkDatabase();
+                WorkDatabase workDatabase = workManagerImpl.getWorkDatabase();
                 workDatabase.beginTransaction();
                 try {
                     for (String str2 : workDatabase.workSpecDao().getUnfinishedWorkWithTag(str)) {
@@ -83,7 +83,7 @@ public abstract class CancelWorkRunnable implements Runnable {
         return new CancelWorkRunnable() { // from class: androidx.work.impl.utils.CancelWorkRunnable.3
             @Override // androidx.work.impl.utils.CancelWorkRunnable
             void runInternal() {
-                WorkDatabase workDatabase = WorkManagerImpl.this.getWorkDatabase();
+                WorkDatabase workDatabase = workManagerImpl.getWorkDatabase();
                 workDatabase.beginTransaction();
                 try {
                     for (String str2 : workDatabase.workSpecDao().getUnfinishedWorkWithName(str)) {

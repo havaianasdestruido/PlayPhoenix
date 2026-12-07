@@ -192,7 +192,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         }
         measure(0, 0);
         AnimatorSet createAnimator = strategy.createAnimator();
-        createAnimator.addListener(new AnimatorListenerAdapter(this) { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.3
+        createAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.3
             private boolean cancelled;
 
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener

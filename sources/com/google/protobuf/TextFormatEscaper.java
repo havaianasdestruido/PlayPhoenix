@@ -68,7 +68,7 @@ public final class TextFormatEscaper {
         return escapeBytes(new ByteSequence() { // from class: com.google.protobuf.TextFormatEscaper.1
             @Override // com.google.protobuf.TextFormatEscaper.ByteSequence
             public int size() {
-                return ByteString.this.size();
+                return input.size();
             }
 
             @Override // com.google.protobuf.TextFormatEscaper.ByteSequence
