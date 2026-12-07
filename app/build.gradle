@@ -47,7 +47,13 @@ abstract class SyncLegacyResourcesTask extends DefaultTask {
     void syncResources() {
         fsOps.sync { spec ->
             spec.from(sourceDir)
-            spec.exclude('values/public.xml')
+            spec.exclude(
+                    'values/public.xml',
+                    // Merged into app/src/main/res/values-ldrtl-v17/styles.xml because AGP
+                    // normalizes `values-ldrtl` to implicit `-v17` (all 29 styles preserved).
+                    'values-ldrtl/styles.xml',
+                    'values-ldrtl-v17/styles.xml',
+            )
             spec.into(outputDir)
         }
     }
