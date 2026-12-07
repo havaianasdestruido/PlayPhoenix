@@ -33,15 +33,15 @@ public class zzpq {
 
     /* loaded from: classes.dex */
     private static class zzb<T> extends zzl<InputStream> {
-        private final zza<T> zzYa;
+        private final zzpq.zza<T> zzYa;
         private final zzn.zzb<T> zzaF;
 
-        public zzb(String str, final zza<T> zzaVar, final zzn.zzb<T> zzbVar) {
+        public zzb(String str, final zzpq.zza<T> zzaVar, final zzn.zzb<T> zzbVar) {
             super(0, str, new zzn.zza() { // from class: com.google.android.gms.internal.zzpq.zzb.1
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // com.google.android.gms.internal.zzn.zza
                 public void zze(zzs zzsVar) {
-                    zzn.zzb.this.zzb(zzaVar.zzjo());
+                    zzbVar.zzb(zzaVar.zzjo());
                 }
             });
             this.zzYa = zzaVar;

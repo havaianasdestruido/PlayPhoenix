@@ -50,7 +50,7 @@ public class zzzf implements zzzi {
     private ArrayList<Future<?>> zzaNc = new ArrayList<>();
 
     /* loaded from: classes.dex */
-    private static class zza implements zzf.InterfaceC0020zzf {
+    private static class zza implements com.google.android.gms.common.internal.zzf.InterfaceC0020zzf {
         private final Api<?> zzaHI;
         private final boolean zzaLY;
         private final WeakReference<zzzf> zzaNe;

@@ -1213,11 +1213,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
 
     /* loaded from: classes.dex */
     public static class ScrollingViewBehavior extends HeaderScrollingViewBehavior {
-        @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior
-        /* bridge */ /* synthetic */ View findFirstDependency(List views) {
-            return findFirstDependency((List<View>) views);
-        }
-
         @Override // com.google.android.material.appbar.ViewOffsetBehavior
         public /* bridge */ /* synthetic */ int getTopAndBottomOffset() {
             return super.getTopAndBottomOffset();

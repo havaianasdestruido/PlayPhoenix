@@ -74,7 +74,7 @@ public class zzbrm implements UdcApi {
         protected zza zzcFA;
 
         /* loaded from: classes.dex */
-        protected final class zza extends zza {
+        protected final class zza extends zzbrm.zza {
             protected zza() {
             }
 
