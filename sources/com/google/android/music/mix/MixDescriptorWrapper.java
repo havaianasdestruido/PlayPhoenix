@@ -19,7 +19,7 @@ public class MixDescriptorWrapper implements Parcelable {
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // android.os.Parcelable.Creator
         public MixDescriptorWrapper[] newArray(int i) {
-            List transform = Lists.transform(Arrays.asList(AutoValue_MixDescriptor.CREATOR.newArray(i)), new Function<MixDescriptor, MixDescriptorWrapper>(this) { // from class: com.google.android.music.mix.MixDescriptorWrapper.1.1
+            List transform = Lists.transform(Arrays.asList(AutoValue_MixDescriptor.CREATOR.newArray(i)), new Function<MixDescriptor, MixDescriptorWrapper>() { // from class: com.google.android.music.mix.MixDescriptorWrapper.1.1
                 @Override // com.google.common.base.Function
                 public MixDescriptorWrapper apply(MixDescriptor descriptor) {
                     return new MixDescriptorWrapper(descriptor);

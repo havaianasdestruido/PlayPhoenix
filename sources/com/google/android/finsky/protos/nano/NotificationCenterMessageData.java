@@ -252,7 +252,7 @@ public final class NotificationCenterMessageData extends ExtendableMessageNano<N
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.largeIcon;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2.toBuilder().mergeFrom(image).build();
                     }
                     this.largeIcon = image;
                     break;
@@ -294,7 +294,7 @@ public final class NotificationCenterMessageData extends ExtendableMessageNano<N
                     NotificationCenterMessageNotInterestedAction notificationCenterMessageNotInterestedAction = (NotificationCenterMessageNotInterestedAction) input.readMessageLite(NotificationCenterMessageNotInterestedAction.parser());
                     NotificationCenterMessageNotInterestedAction notificationCenterMessageNotInterestedAction2 = this.notInterestedAction;
                     if (notificationCenterMessageNotInterestedAction2 != null) {
-                        notificationCenterMessageNotInterestedAction = notificationCenterMessageNotInterestedAction2.toBuilder().mergeFrom((NotificationCenterMessageNotInterestedAction.Builder) notificationCenterMessageNotInterestedAction).build();
+                        notificationCenterMessageNotInterestedAction = notificationCenterMessageNotInterestedAction2.toBuilder().mergeFrom(notificationCenterMessageNotInterestedAction).build();
                     }
                     this.notInterestedAction = notificationCenterMessageNotInterestedAction;
                     break;

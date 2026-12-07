@@ -140,14 +140,14 @@ public final class AssistCard extends ExtendableMessageNano<AssistCard> {
                 Visibility visibility = (Visibility) input.readMessageLite(Visibility.parser());
                 Visibility visibility2 = this.visibility;
                 if (visibility2 != null) {
-                    visibility = visibility2.toBuilder().mergeFrom((Visibility.Builder) visibility).build();
+                    visibility = visibility2.toBuilder().mergeFrom(visibility).build();
                 }
                 this.visibility = visibility;
             } else if (readTag == 18) {
                 DismissalOption dismissalOption = (DismissalOption) input.readMessageLite(DismissalOption.parser());
                 DismissalOption dismissalOption2 = this.dismissalOption;
                 if (dismissalOption2 != null) {
-                    dismissalOption = dismissalOption2.toBuilder().mergeFrom((DismissalOption.Builder) dismissalOption).build();
+                    dismissalOption = dismissalOption2.toBuilder().mergeFrom(dismissalOption).build();
                 }
                 this.dismissalOption = dismissalOption;
             } else if (readTag == 26) {

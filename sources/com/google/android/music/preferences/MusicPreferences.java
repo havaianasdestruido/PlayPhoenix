@@ -391,7 +391,7 @@ public class MusicPreferences {
         clearTempNautilusStatus();
         final String str = newAccount != null ? newAccount.name : null;
         ListenableFuture<Void> preference = setPreference("SelectedAccount", str);
-        Futures.addCallback(preference, new FutureCallback<Void>(this) { // from class: com.google.android.music.preferences.MusicPreferences.2
+        Futures.addCallback(preference, new FutureCallback<Void>() { // from class: com.google.android.music.preferences.MusicPreferences.2
             @Override // com.google.common.util.concurrent.FutureCallback
             public void onSuccess(Void result) {
                 if (MusicPreferences.LOGV) {

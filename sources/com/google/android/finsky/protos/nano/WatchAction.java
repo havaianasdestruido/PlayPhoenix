@@ -249,7 +249,7 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.icon;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2.toBuilder().mergeFrom(image).build();
                     }
                     this.icon = image;
                     break;
@@ -257,7 +257,7 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
                     Common.Image image3 = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image4 = this.logo;
                     if (image4 != null) {
-                        image3 = image4.toBuilder().mergeFrom((Common.Image.Builder) image3).build();
+                        image3 = image4.toBuilder().mergeFrom(image3).build();
                     }
                     this.logo = image3;
                     break;

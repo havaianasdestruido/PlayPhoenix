@@ -600,7 +600,7 @@ public abstract class Common {
                         Common.RentalTerms rentalTerms = (Common.RentalTerms) input.readMessageLite(Common.RentalTerms.parser());
                         Common.RentalTerms rentalTerms2 = this.rentalTerms;
                         if (rentalTerms2 != null) {
-                            rentalTerms = rentalTerms2.toBuilder().mergeFrom((Common.RentalTerms.Builder) rentalTerms).build();
+                            rentalTerms = rentalTerms2.toBuilder().mergeFrom(rentalTerms).build();
                         }
                         this.rentalTerms = rentalTerms;
                         break;
@@ -629,7 +629,7 @@ public abstract class Common {
                         Common.SubscriptionTerms subscriptionTerms = (Common.SubscriptionTerms) input.readMessageLite(Common.SubscriptionTerms.parser());
                         Common.SubscriptionTerms subscriptionTerms2 = this.subscriptionTerms;
                         if (subscriptionTerms2 != null) {
-                            subscriptionTerms = (Common.SubscriptionTerms) ((Common.SubscriptionTerms.Builder) ((Common.SubscriptionTerms.Builder) subscriptionTerms2.toBuilder()).mergeFrom((Common.SubscriptionTerms.Builder) subscriptionTerms)).build();
+                            subscriptionTerms = (Common.SubscriptionTerms) ((Common.SubscriptionTerms.Builder) ((Common.SubscriptionTerms.Builder) subscriptionTerms2.toBuilder()).mergeFrom(subscriptionTerms)).build();
                         }
                         this.subscriptionTerms = subscriptionTerms;
                         break;
@@ -683,7 +683,7 @@ public abstract class Common {
                         Common.SubscriptionContentTerms subscriptionContentTerms = (Common.SubscriptionContentTerms) input.readMessageLite(Common.SubscriptionContentTerms.parser());
                         Common.SubscriptionContentTerms subscriptionContentTerms2 = this.subscriptionContentTerms;
                         if (subscriptionContentTerms2 != null) {
-                            subscriptionContentTerms = subscriptionContentTerms2.toBuilder().mergeFrom((Common.SubscriptionContentTerms.Builder) subscriptionContentTerms).build();
+                            subscriptionContentTerms = subscriptionContentTerms2.toBuilder().mergeFrom(subscriptionContentTerms).build();
                         }
                         this.subscriptionContentTerms = subscriptionContentTerms;
                         break;
@@ -699,7 +699,7 @@ public abstract class Common {
                         Common.LicenseTerms licenseTerms = (Common.LicenseTerms) input.readMessageLite(Common.LicenseTerms.parser());
                         Common.LicenseTerms licenseTerms2 = this.licenseTerms;
                         if (licenseTerms2 != null) {
-                            licenseTerms = licenseTerms2.toBuilder().mergeFrom((Common.LicenseTerms.Builder) licenseTerms).build();
+                            licenseTerms = licenseTerms2.toBuilder().mergeFrom(licenseTerms).build();
                         }
                         this.licenseTerms = licenseTerms;
                         break;
@@ -711,7 +711,7 @@ public abstract class Common {
                         Common.VoucherOfferTerms voucherOfferTerms = (Common.VoucherOfferTerms) input.readMessageLite(Common.VoucherOfferTerms.parser());
                         Common.VoucherOfferTerms voucherOfferTerms2 = this.voucherTerms;
                         if (voucherOfferTerms2 != null) {
-                            voucherOfferTerms = voucherOfferTerms2.toBuilder().mergeFrom((Common.VoucherOfferTerms.Builder) voucherOfferTerms).build();
+                            voucherOfferTerms = voucherOfferTerms2.toBuilder().mergeFrom(voucherOfferTerms).build();
                         }
                         this.voucherTerms = voucherOfferTerms;
                         break;

@@ -1,11 +1,10 @@
 package com.google.android.music.cast;
 
 import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
-import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
 
 /* loaded from: classes.dex */
 public class CastSenderEventInfoBuilder {
-    private final PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo mEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo();
+    private final com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo mEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo();
 
     public CastSenderEventInfoBuilder setEventType(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.EventType eventType) {
         this.mEventInfo.eventType = eventType;
@@ -72,7 +71,7 @@ public class CastSenderEventInfoBuilder {
         return this;
     }
 
-    public PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo build() {
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo build() {
         return this.mEventInfo;
     }
 }

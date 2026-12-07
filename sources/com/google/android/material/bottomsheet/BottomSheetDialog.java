@@ -181,7 +181,7 @@ public class BottomSheetDialog extends AppCompatDialog {
                 return super.performAccessibilityAction(host, action, args);
             }
         });
-        frameLayout.setOnTouchListener(new View.OnTouchListener(this) { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.3
+        frameLayout.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.3
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view2, MotionEvent event) {
                 return true;

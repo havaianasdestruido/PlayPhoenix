@@ -71,7 +71,7 @@ public final class PrimesShutdown {
             if (this.shutdown.isShutdown()) {
                 context.unregisterReceiver(this);
             } else if ("com.google.gservices.intent.action.GSERVICES_CHANGED".equals(intent.getAction()) && (supplier = this.executorServiceSupplier) != null && (listeningScheduledExecutorService = supplier.get()) != null) {
-                PrimesExecutors.handleFuture(listeningScheduledExecutorService.submit(new Runnable(this) { // from class: com.google.android.libraries.performance.primes.flags.PrimesShutdown$GServicesBroadcastReceiver$$Lambda$0
+                PrimesExecutors.handleFuture(listeningScheduledExecutorService.submit(new Runnable() { // from class: com.google.android.libraries.performance.primes.flags.PrimesShutdown$GServicesBroadcastReceiver$$Lambda$0
                     private final PrimesShutdown.GServicesBroadcastReceiver arg$1;
 
                     /* JADX INFO: Access modifiers changed from: package-private */

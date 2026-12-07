@@ -97,73 +97,72 @@ jobs:
           if [ "$rc" -ne 0 ]; then
             python3 - <<'PY'
           import pathlib
-          from collections import Counter
+          from collections import Counter, defaultdict
           lines = pathlib.Path("/tmp/build.log").read_text(errors="replace").splitlines()
-          out = []
-          # Show first 5 occurrences of `symbol:   class Object` with full context
-          shown = 0
-          out.append("=== FIRST 5 `class Object` ERRORS ===")
-          for i, l in enumerate(lines):
-              if "symbol:" in l and l.strip().endswith("class Object"):
-                  out.extend(lines[max(0, i-3):i+3])
-                  out.append("---")
-                  shown += 1
-                  if shown >= 5:
-                      break
-          # Show RemoteTrackId error
-          out.append("=== RemoteTrackId ===")
-          for i, l in enumerate(lines):
-              if "RemoteTrackId.java:" in l:
-                  out.extend(lines[i:i+6])
-                  break
-          # Bucket ALL errors accurately (strip up to /sources/)
+          errs = []
           buckets = Counter()
-          non_obj_msgs = Counter()
-          non_obj_syms = Counter()
-          non_obj_total = 0
+          files = Counter()
+          msgs = Counter()
+          syms = Counter()
+          by_kind = defaultdict(list)
           for i, l in enumerate(lines):
               if ": error:" not in l:
                   continue
-              if "/sources/" in l:
-                  rel = l.split("/sources/", 1)[1].split(":", 1)[0]
-                  parts = rel.split("/")
-                  if rel.startswith("com/google/android/"):
-                      b = "/".join(parts[:4])
-                  elif rel.startswith("com/google/") or rel.startswith("android/"):
-                      b = "/".join(parts[:3])
-                  else:
-                      b = "/".join(parts[:2])
+              errs.append(l)
+              left, msg = l.split(": error:", 1)
+              msg = msg.strip()
+              rel = left.split("/sources/", 1)[1] if "/sources/" in left else left.split("/")[-1]
+              fpath, lno = (rel.split(":", 1) + [""])[:2]
+              files[fpath] += 1
+              parts = fpath.split("/")
+              if fpath.startswith("com/google/android/"):
+                  b = "/".join(parts[:4])
+              elif fpath.startswith(("com/google/", "android/")):
+                  b = "/".join(parts[:3])
               else:
-                  b = "other:" + l.split(":", 1)[0].split("/")[-1]
+                  b = "/".join(parts[:2])
               buckets[b] += 1
-              msg = l.split(": error:", 1)[1].strip()
+              msgs[msg[:88]] += 1
               sym = ""
               if "cannot find symbol" in msg:
                   for j in range(i+1, min(i+5, len(lines))):
                       if "symbol:" in lines[j]:
                           sym = lines[j].strip()
+                          syms[sym[:88]] += 1
                           break
-              if sym in ("symbol:   class Object", "symbol: class Object", "symbol:   method getClass()", "symbol:   method hashCode()", "symbol:   method toString()"):
-                  continue
-              non_obj_total += 1
-              non_obj_msgs[msg[:85]] += 1
-              if sym:
-                  non_obj_syms[sym[:85]] += 1
-          out.append(f"=== TOTAL_NON_OBJ={non_obj_total} ===")
-          out.append("BUCKETS (all errors):")
-          for b, c in buckets.most_common(25):
-              out.append(f"  {c:5d} {b}")
-          out.append("NON_OBJ_MSGS:")
-          for m, c in non_obj_msgs.most_common(25):
-              out.append(f"  {c:5d} {m}")
-          out.append("NON_OBJ_SYMS:")
-          for s, c in non_obj_syms.most_common(30):
-              out.append(f"  {c:5d} {s}")
-          # Also show gradle compileDebugJavaWithJavac options line if any
+              if "anonymous class implements interface" in msg:
+                  by_kind["anon_iface"].append(f"{fpath}:{lno}")
+              elif "call to super must be first" in msg:
+                  by_kind["super_first"].append(f"{fpath}:{lno}")
+              elif "is already defined in" in msg:
+                  by_kind["already_def"].append(f"{fpath}:{lno} {msg[:45]}")
+              elif "not an enclosing class" in msg:
+                  by_kind["not_enclosing"].append(f"{fpath}:{lno} {msg[:45]}")
+              elif "method does not override" in msg:
+                  by_kind["bad_override"].append(f"{fpath}:{lno}")
+              elif sym == "symbol:   variable unknownFieldData":
+                  by_kind["unknownFieldData"].append(f"{fpath}:{lno}")
+              elif "is ambiguous" in msg:
+                  by_kind["ambiguous"].append(f"{fpath}:{lno} {msg[:50]}")
+              elif "effectively final" in msg:
+                  by_kind["eff_final"].append(f"{fpath}:{lno}")
+          out = [f"TOTAL_ERRORS={len(errs)} UNIQUE_FILES={len(files)}"]
+          out.append("BUCKETS:")
+          out.extend(f"  {c:4d} {b}" for b, c in buckets.most_common(22))
+          out.append("TOP_MSGS:")
+          out.extend(f"  {c:4d} {m}" for m, c in msgs.most_common(35))
+          out.append("TOP_SYMS:")
+          out.extend(f"  {c:4d} {s}" for s, c in syms.most_common(30))
+          out.append("TOP_FILES:")
+          out.extend(f"  {c:4d} {f}" for f, c in files.most_common(35))
+          for k in ["ambiguous", "eff_final", "anon_iface", "super_first", "already_def", "not_enclosing", "unknownFieldData"]:
+              items = by_kind[k]
+              if items:
+                  out.append(f"KIND {k} ({len(items)}): " + ", ".join(items[:25]))
           blob = "\n".join(out)
-          for i in range(0, min(len(blob), 18000), 2000):
-              part = blob[i:i+2000].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::error title=build_diag_{i//2000}::{part}")
+          for i in range(0, min(len(blob), 24000), 3000):
+              part = blob[i:i+3000].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error title=build_diag_{i//3000}::{part}")
           PY
           fi
           exit "$rc"

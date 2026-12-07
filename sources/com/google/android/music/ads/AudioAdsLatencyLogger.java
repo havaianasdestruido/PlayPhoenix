@@ -6,14 +6,13 @@ import com.google.android.music.utils.Clock;
 import com.google.android.music.utils.DebugUtils;
 import com.google.android.music.utils.MusicUtils;
 import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
-import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
 
 /* loaded from: classes.dex */
 public class AudioAdsLatencyLogger {
     private static final boolean LOGV = DebugUtils.isLoggable(DebugUtils.MusicTag.ADS);
     private final Clock mClock;
     private final MusicEventLogger mEventLogger;
-    private PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency mLatencyEvent;
+    private com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency mLatencyEvent;
 
     public AudioAdsLatencyLogger(Clock clock, MusicEventLogger eventLogger) {
         this.mClock = clock;
@@ -61,27 +60,27 @@ public class AudioAdsLatencyLogger {
         }
     }
 
-    public PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency logLatencyEvent() {
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency logLatencyEvent() {
         String valueOf = String.valueOf(this.mLatencyEvent);
         StringBuilder sb = new StringBuilder(String.valueOf(valueOf).length() + 23);
         sb.append("Sending off log event: ");
         sb.append(valueOf);
         logd(sb.toString());
         this.mEventLogger.logAudioAdSessionLatencyAsync(this.mLatencyEvent);
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency audioAdSessionLatency = (PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency) MusicUtils.copyProto(this.mLatencyEvent);
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency audioAdSessionLatency = (com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency) MusicUtils.copyProto(this.mLatencyEvent);
         resetLatencyEvent();
         return audioAdSessionLatency;
     }
 
-    public PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency logLatencyEvent(PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult) {
+    public com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency logLatencyEvent(PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult) {
         saveRenderResult(renderResult);
         return logLatencyEvent();
     }
 
     private void resetLatencyEvent() {
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency audioAdSessionLatency = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency();
-        audioAdSessionLatency.timestamps = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Timestamps();
-        PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Context context = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Context();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency audioAdSessionLatency = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency();
+        audioAdSessionLatency.timestamps = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Timestamps();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Context context = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Context();
         context.renderResult = PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult.UNKNOWN_RENDER_RESULT;
         context.androidMusicPlaybackMode = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency.Context.AndroidMusicPlaybackMode.V1;
         audioAdSessionLatency.context = context;

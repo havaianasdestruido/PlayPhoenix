@@ -417,7 +417,7 @@ public class MediaBrowserService extends LifecycleLoggedMediaBrowserService {
         sb.append(", uri = ");
         sb.append(valueOf);
         logv(sb.toString());
-        MusicUtils.query(getApplicationContext(), clusteredSearchUri, SearchDocumentBuilder.CURSOR_COLUMNS, null, null, null, false, true, new MusicUtils.QueryCallback(this, clusteredSearchUri, result, z, i) { // from class: com.google.android.music.browse.MediaBrowserService$$Lambda$0
+        MusicUtils.query(getApplicationContext(), clusteredSearchUri, SearchDocumentBuilder.CURSOR_COLUMNS, null, null, null, false, true, new MusicUtils.QueryCallback() { // from class: com.google.android.music.browse.MediaBrowserService$$Lambda$0
             private final MediaBrowserService arg$1;
             private final Uri arg$2;
             private final MediaBrowserServiceCompat.Result arg$3;

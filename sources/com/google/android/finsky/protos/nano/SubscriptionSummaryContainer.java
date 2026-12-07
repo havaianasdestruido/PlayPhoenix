@@ -267,7 +267,7 @@ public final class SubscriptionSummaryContainer extends ExtendableMessageNano<Su
                     SubscriptionIconText subscriptionIconText = (SubscriptionIconText) input.readMessageLite(SubscriptionIconText.parser());
                     SubscriptionIconText subscriptionIconText2 = this.iconMessage;
                     if (subscriptionIconText2 != null) {
-                        subscriptionIconText = subscriptionIconText2.toBuilder().mergeFrom((SubscriptionIconText.Builder) subscriptionIconText).build();
+                        subscriptionIconText = subscriptionIconText2.toBuilder().mergeFrom(subscriptionIconText).build();
                     }
                     this.iconMessage = subscriptionIconText;
                     break;

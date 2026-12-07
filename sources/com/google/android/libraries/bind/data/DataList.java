@@ -250,7 +250,7 @@ public class DataList {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public void postRefresh(final RefreshTask refreshTask, final Snapshot snapshot, final DataChange change, final Integer optDataVersion, final Runnable optPreNotifyRunnable) {
-        Runnable runnable = new Runnable(this, refreshTask, snapshot, change, optDataVersion, optPreNotifyRunnable) { // from class: com.google.android.libraries.bind.data.DataList$$Lambda$0
+        Runnable runnable = new Runnable() { // from class: com.google.android.libraries.bind.data.DataList$$Lambda$0
             private final DataList arg$1;
             private final RefreshTask arg$2;
             private final Snapshot arg$3;
@@ -292,7 +292,7 @@ public class DataList {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public void postCancelledRefresh() {
-        Runnable runnable = new Runnable(this) { // from class: com.google.android.libraries.bind.data.DataList$$Lambda$1
+        Runnable runnable = new Runnable() { // from class: com.google.android.libraries.bind.data.DataList$$Lambda$1
             private final DataList arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

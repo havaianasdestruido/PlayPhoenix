@@ -34,7 +34,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
     @Override // com.google.android.music.firebase.appindex.AppIndex
     public synchronized void indexAllTracks() {
-        this.queryHelper.queryAllSongs(new IndexingQueryHelper.CursorConsumer(this, 0L) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$0
+        this.queryHelper.queryAllSongs(new IndexingQueryHelper.CursorConsumer() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$0
             private final BatchingFirebaseAppIndex arg$1;
             private final long arg$2;
 
@@ -78,7 +78,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
     @Override // com.google.android.music.firebase.appindex.AppIndex
     public synchronized void indexAllPlaylists() {
-        this.queryHelper.queryAllPlaylists(new IndexingQueryHelper.CursorConsumer(this) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$1
+        this.queryHelper.queryAllPlaylists(new IndexingQueryHelper.CursorConsumer() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$1
             private final BatchingFirebaseAppIndex arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -126,7 +126,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
             return;
         }
         this.queue.addTrack(localId);
-        this.timer.start(new Runnable(this) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$2
+        this.timer.start(new Runnable() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$2
             private final BatchingFirebaseAppIndex arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -151,7 +151,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
             return;
         }
         this.queue.addPlaylist(localId);
-        this.timer.start(new Runnable(this) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$3
+        this.timer.start(new Runnable() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$3
             private final BatchingFirebaseAppIndex arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -176,7 +176,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
             return;
         }
         this.queue.removeTrack(localId);
-        this.timer.start(new Runnable(this) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$4
+        this.timer.start(new Runnable() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$4
             private final BatchingFirebaseAppIndex arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -201,7 +201,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
             return;
         }
         this.queue.removePlaylist(localId);
-        this.timer.start(new Runnable(this) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$5
+        this.timer.start(new Runnable() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$5
             private final BatchingFirebaseAppIndex arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -232,7 +232,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
 
     private synchronized void onTaskStarted(Task<Void> update) {
         this.countDownLatch = new CountDownLatch(1);
-        update.addOnCompleteListener(new OnCompleteListener(this) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$6
+        update.addOnCompleteListener(new OnCompleteListener() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$6
             private final BatchingFirebaseAppIndex arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -276,7 +276,7 @@ public class BatchingFirebaseAppIndex implements AppIndex {
         sendBatchFromQueue();
         if (this.queue.count() > 0) {
             logv("There are still tasks in the queue. Start another task.");
-            this.timer.start(new Runnable(this) { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$7
+            this.timer.start(new Runnable() { // from class: com.google.android.music.firebase.appindex.BatchingFirebaseAppIndex$$Lambda$7
                 private final BatchingFirebaseAppIndex arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */

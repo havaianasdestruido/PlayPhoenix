@@ -386,7 +386,7 @@ public abstract class DocDetails {
                         AlbumDetails albumDetails = (AlbumDetails) input.readMessageLite(AlbumDetails.parser());
                         AlbumDetails albumDetails2 = this.albumDetails;
                         if (albumDetails2 != null) {
-                            albumDetails = albumDetails2.toBuilder().mergeFrom((AlbumDetails.Builder) albumDetails).build();
+                            albumDetails = albumDetails2.toBuilder().mergeFrom(albumDetails).build();
                         }
                         this.albumDetails = albumDetails;
                         break;
@@ -394,7 +394,7 @@ public abstract class DocDetails {
                         ArtistDetails artistDetails = (ArtistDetails) input.readMessageLite(ArtistDetails.parser());
                         ArtistDetails artistDetails2 = this.artistDetails;
                         if (artistDetails2 != null) {
-                            artistDetails = artistDetails2.toBuilder().mergeFrom((ArtistDetails.Builder) artistDetails).build();
+                            artistDetails = artistDetails2.toBuilder().mergeFrom(artistDetails).build();
                         }
                         this.artistDetails = artistDetails;
                         break;
@@ -402,7 +402,7 @@ public abstract class DocDetails {
                         SongDetails songDetails = (SongDetails) input.readMessageLite(SongDetails.parser());
                         SongDetails songDetails2 = this.songDetails;
                         if (songDetails2 != null) {
-                            songDetails = songDetails2.toBuilder().mergeFrom((SongDetails.Builder) songDetails).build();
+                            songDetails = songDetails2.toBuilder().mergeFrom(songDetails).build();
                         }
                         this.songDetails = songDetails;
                         break;
@@ -422,7 +422,7 @@ public abstract class DocDetails {
                         SubscriptionDetails subscriptionDetails = (SubscriptionDetails) input.readMessageLite(SubscriptionDetails.parser());
                         SubscriptionDetails subscriptionDetails2 = this.subscriptionDetails;
                         if (subscriptionDetails2 != null) {
-                            subscriptionDetails = subscriptionDetails2.toBuilder().mergeFrom((SubscriptionDetails.Builder) subscriptionDetails).build();
+                            subscriptionDetails = subscriptionDetails2.toBuilder().mergeFrom(subscriptionDetails).build();
                         }
                         this.subscriptionDetails = subscriptionDetails;
                         break;
@@ -430,7 +430,7 @@ public abstract class DocDetails {
                         MagazineDetails magazineDetails = (MagazineDetails) input.readMessageLite(MagazineDetails.parser());
                         MagazineDetails magazineDetails2 = this.magazineDetails;
                         if (magazineDetails2 != null) {
-                            magazineDetails = magazineDetails2.toBuilder().mergeFrom((MagazineDetails.Builder) magazineDetails).build();
+                            magazineDetails = magazineDetails2.toBuilder().mergeFrom(magazineDetails).build();
                         }
                         this.magazineDetails = magazineDetails;
                         break;
@@ -438,7 +438,7 @@ public abstract class DocDetails {
                         TvShowDetails tvShowDetails = (TvShowDetails) input.readMessageLite(TvShowDetails.parser());
                         TvShowDetails tvShowDetails2 = this.tvShowDetails;
                         if (tvShowDetails2 != null) {
-                            tvShowDetails = tvShowDetails2.toBuilder().mergeFrom((TvShowDetails.Builder) tvShowDetails).build();
+                            tvShowDetails = tvShowDetails2.toBuilder().mergeFrom(tvShowDetails).build();
                         }
                         this.tvShowDetails = tvShowDetails;
                         break;
@@ -458,7 +458,7 @@ public abstract class DocDetails {
                         DocDetails.PersonDetails personDetails = (DocDetails.PersonDetails) input.readMessageLite(DocDetails.PersonDetails.parser());
                         DocDetails.PersonDetails personDetails2 = this.personDetails;
                         if (personDetails2 != null) {
-                            personDetails = personDetails2.toBuilder().mergeFrom((DocDetails.PersonDetails.Builder) personDetails).build();
+                            personDetails = personDetails2.toBuilder().mergeFrom(personDetails).build();
                         }
                         this.personDetails = personDetails;
                         break;
@@ -472,7 +472,7 @@ public abstract class DocDetails {
                         DeveloperDetails developerDetails = (DeveloperDetails) input.readMessageLite(DeveloperDetails.parser());
                         DeveloperDetails developerDetails2 = this.developerDetails;
                         if (developerDetails2 != null) {
-                            developerDetails = developerDetails2.toBuilder().mergeFrom((DeveloperDetails.Builder) developerDetails).build();
+                            developerDetails = developerDetails2.toBuilder().mergeFrom(developerDetails).build();
                         }
                         this.developerDetails = developerDetails;
                         break;
@@ -480,7 +480,7 @@ public abstract class DocDetails {
                         BookSeriesDetails bookSeriesDetails = (BookSeriesDetails) input.readMessageLite(BookSeriesDetails.parser());
                         BookSeriesDetails bookSeriesDetails2 = this.bookSeriesDetails;
                         if (bookSeriesDetails2 != null) {
-                            bookSeriesDetails = bookSeriesDetails2.toBuilder().mergeFrom((BookSeriesDetails.Builder) bookSeriesDetails).build();
+                            bookSeriesDetails = bookSeriesDetails2.toBuilder().mergeFrom(bookSeriesDetails).build();
                         }
                         this.bookSeriesDetails = bookSeriesDetails;
                         break;

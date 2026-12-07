@@ -56,7 +56,7 @@ public class MyHistoryHelper {
         builder.setView(progressBar);
         builder.setMessage(this.mContext.getString(R.string.my_history_spinner_message));
         final AlertDialog create = builder.create();
-        create.setOnDismissListener(new DialogInterface.OnDismissListener(this) { // from class: com.google.android.music.ui.settings.MyHistoryHelper.1
+        create.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.google.android.music.ui.settings.MyHistoryHelper.1
             @Override // android.content.DialogInterface.OnDismissListener
             public void onDismiss(DialogInterface dialog) {
                 String valueOf = String.valueOf(scope);

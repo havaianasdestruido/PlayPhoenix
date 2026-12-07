@@ -458,7 +458,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         this.elevationOverlayAnimator = ofFloat;
         ofFloat.setDuration(getResources().getInteger(R.integer.app_bar_elevation_anim_duration));
         this.elevationOverlayAnimator.setInterpolator(AnimationUtils.LINEAR_INTERPOLATOR);
-        this.elevationOverlayAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: com.google.android.material.appbar.AppBarLayout.2
+        this.elevationOverlayAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.appbar.AppBarLayout.2
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 background.setElevation(((Float) valueAnimator2.getAnimatedValue()).floatValue());
@@ -694,84 +694,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         /* loaded from: classes.dex */
         public static abstract class BaseDragCallback<T extends AppBarLayout> {
             public abstract boolean canDrag(T appBarLayout);
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ boolean canDragView(View view) {
-            return canDragView((BaseBehavior<T>) ((AppBarLayout) view));
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int getMaxDragOffset(View view) {
-            return getMaxDragOffset((BaseBehavior<T>) ((AppBarLayout) view));
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int getScrollRangeForDragFling(View view) {
-            return getScrollRangeForDragFling((BaseBehavior<T>) ((AppBarLayout) view));
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ void onFlingFinished(CoordinatorLayout parent, View layout) {
-            onFlingFinished(parent, (CoordinatorLayout) ((AppBarLayout) layout));
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onLayoutChild(CoordinatorLayout parent, View abl, int layoutDirection) {
-            return onLayoutChild(parent, (CoordinatorLayout) ((AppBarLayout) abl), layoutDirection);
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onMeasureChild(CoordinatorLayout parent, View child, int parentWidthMeasureSpec, int widthUsed, int parentHeightMeasureSpec, int heightUsed) {
-            return onMeasureChild(parent, (CoordinatorLayout) ((AppBarLayout) child), parentWidthMeasureSpec, widthUsed, parentHeightMeasureSpec, heightUsed);
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onNestedPreScroll(CoordinatorLayout coordinatorLayout, View child, View target, int dx, int dy, int[] consumed, int type) {
-            onNestedPreScroll(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) child), target, dx, dy, consumed, type);
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onNestedScroll(CoordinatorLayout coordinatorLayout, View child, View target, int dxConsumed, int dyConsumed, int dxUnconsumed, int dyUnconsumed, int type, int[] consumed) {
-            onNestedScroll(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) child), target, dxConsumed, dyConsumed, dxUnconsumed, dyUnconsumed, type, consumed);
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onRestoreInstanceState(CoordinatorLayout parent, View appBarLayout, Parcelable state) {
-            onRestoreInstanceState(parent, (CoordinatorLayout) ((AppBarLayout) appBarLayout), state);
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ Parcelable onSaveInstanceState(CoordinatorLayout parent, View abl) {
-            return onSaveInstanceState(parent, (CoordinatorLayout) ((AppBarLayout) abl));
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onStartNestedScroll(CoordinatorLayout parent, View child, View directTargetChild, View target, int nestedScrollAxes, int type) {
-            return onStartNestedScroll(parent, (CoordinatorLayout) ((AppBarLayout) child), directTargetChild, target, nestedScrollAxes, type);
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onStopNestedScroll(CoordinatorLayout coordinatorLayout, View abl, View target, int type) {
-            onStopNestedScroll(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) abl), target, type);
-        }
-
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int setHeaderTopBottomOffset(CoordinatorLayout coordinatorLayout, View appBarLayout, int newOffset, int minOffset, int maxOffset) {
-            return setHeaderTopBottomOffset(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) appBarLayout), newOffset, minOffset, maxOffset);
         }
 
         public BaseBehavior() {

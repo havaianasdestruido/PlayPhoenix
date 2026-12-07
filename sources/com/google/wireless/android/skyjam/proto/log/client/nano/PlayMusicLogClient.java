@@ -121,7 +121,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId containerId = (PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId containerId2 = this.containerId;
                         if (containerId2 != null) {
-                            containerId = containerId2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.Builder) containerId).build();
+                            containerId = containerId2.toBuilder().mergeFrom(containerId).build();
                         }
                         this.containerId = containerId;
                     } else if (readTag == 32) {
@@ -354,7 +354,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection cardsCollection = (PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection cardsCollection2 = this.collection;
                         if (cardsCollection2 != null) {
-                            cardsCollection = cardsCollection2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection.Builder) cardsCollection).build();
+                            cardsCollection = cardsCollection2.toBuilder().mergeFrom(cardsCollection).build();
                         }
                         this.collection = cardsCollection;
                     } else if (readTag == 48) {
@@ -412,7 +412,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.DetailPageInfo detailPageInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.DetailPageInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.DetailPageInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.DetailPageInfo detailPageInfo2 = this.parentDetailPage;
                         if (detailPageInfo2 != null) {
-                            detailPageInfo = detailPageInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.DetailPageInfo.Builder) detailPageInfo).build();
+                            detailPageInfo = detailPageInfo2.toBuilder().mergeFrom(detailPageInfo).build();
                         }
                         this.parentDetailPage = detailPageInfo;
                     }
@@ -1080,7 +1080,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SeekInfo seekInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SeekInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SeekInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SeekInfo seekInfo2 = this.seekInfo;
                             if (seekInfo2 != null) {
-                                seekInfo = seekInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SeekInfo.Builder) seekInfo).build();
+                                seekInfo = seekInfo2.toBuilder().mergeFrom(seekInfo).build();
                             }
                             this.seekInfo = seekInfo;
                             break;
@@ -1088,7 +1088,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlaybackErrorInfo playbackErrorInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlaybackErrorInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlaybackErrorInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlaybackErrorInfo playbackErrorInfo2 = this.playbackErrorInfo;
                             if (playbackErrorInfo2 != null) {
-                                playbackErrorInfo = playbackErrorInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlaybackErrorInfo.Builder) playbackErrorInfo).build();
+                                playbackErrorInfo = playbackErrorInfo2.toBuilder().mergeFrom(playbackErrorInfo).build();
                             }
                             this.playbackErrorInfo = playbackErrorInfo;
                             break;
@@ -1105,7 +1105,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.LoadingInfo loadingInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.LoadingInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.LoadingInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.LoadingInfo loadingInfo2 = this.loadingInfo;
                             if (loadingInfo2 != null) {
-                                loadingInfo = loadingInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.LoadingInfo.Builder) loadingInfo).build();
+                                loadingInfo = loadingInfo2.toBuilder().mergeFrom(loadingInfo).build();
                             }
                             this.loadingInfo = loadingInfo;
                             break;
@@ -1113,7 +1113,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo sideloadedTrackInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo sideloadedTrackInfo2 = this.trackSideloadedInfo;
                             if (sideloadedTrackInfo2 != null) {
-                                sideloadedTrackInfo = sideloadedTrackInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo.Builder) sideloadedTrackInfo).build();
+                                sideloadedTrackInfo = sideloadedTrackInfo2.toBuilder().mergeFrom(sideloadedTrackInfo).build();
                             }
                             this.trackSideloadedInfo = sideloadedTrackInfo;
                             break;
@@ -1526,7 +1526,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationGetFeedMaxInfo stationGetFeedMaxInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationGetFeedMaxInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationGetFeedMaxInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationGetFeedMaxInfo stationGetFeedMaxInfo2 = this.stationGetFeedMaxInfo;
                         if (stationGetFeedMaxInfo2 != null) {
-                            stationGetFeedMaxInfo = stationGetFeedMaxInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationGetFeedMaxInfo.Builder) stationGetFeedMaxInfo).build();
+                            stationGetFeedMaxInfo = stationGetFeedMaxInfo2.toBuilder().mergeFrom(stationGetFeedMaxInfo).build();
                         }
                         this.stationGetFeedMaxInfo = stationGetFeedMaxInfo;
                     }
@@ -1619,14 +1619,14 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.Intent intent = (PlayMusicLogClient.PlaylogMusicClientExtension.Intent) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.Intent.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.Intent intent2 = this.intent;
                             if (intent2 != null) {
-                                intent = intent2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.Intent.Builder) intent).build();
+                                intent = intent2.toBuilder().mergeFrom(intent).build();
                             }
                             this.intent = intent;
                         } else if (readTag == 26) {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.DurableDeepLinkInfo durableDeepLinkInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.DurableDeepLinkInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.DurableDeepLinkInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.DurableDeepLinkInfo durableDeepLinkInfo2 = this.durableDeepLinkInfo;
                             if (durableDeepLinkInfo2 != null) {
-                                durableDeepLinkInfo = durableDeepLinkInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.DurableDeepLinkInfo.Builder) durableDeepLinkInfo).build();
+                                durableDeepLinkInfo = durableDeepLinkInfo2.toBuilder().mergeFrom(durableDeepLinkInfo).build();
                             }
                             this.durableDeepLinkInfo = durableDeepLinkInfo;
                         } else if (readTag != 32) {
@@ -1959,7 +1959,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo explicitSearchQueryInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo explicitSearchQueryInfo2 = this.explicitSearchQueryInfo;
                             if (explicitSearchQueryInfo2 != null) {
-                                explicitSearchQueryInfo = explicitSearchQueryInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo.Builder) explicitSearchQueryInfo).build();
+                                explicitSearchQueryInfo = explicitSearchQueryInfo2.toBuilder().mergeFrom(explicitSearchQueryInfo).build();
                             }
                             this.explicitSearchQueryInfo = explicitSearchQueryInfo;
                         } else if (readTag != 42) {
@@ -2488,7 +2488,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo navbarItemClickedInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo navbarItemClickedInfo2 = this.navbarItemClickedInfo;
                             if (navbarItemClickedInfo2 != null) {
-                                navbarItemClickedInfo = navbarItemClickedInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo.Builder) navbarItemClickedInfo).build();
+                                navbarItemClickedInfo = navbarItemClickedInfo2.toBuilder().mergeFrom(navbarItemClickedInfo).build();
                             }
                             this.navbarItemClickedInfo = navbarItemClickedInfo;
                             break;
@@ -2514,7 +2514,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo youTubeVideoWatchedInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo youTubeVideoWatchedInfo2 = this.youtubeVideoWatchedInfo;
                             if (youTubeVideoWatchedInfo2 != null) {
-                                youTubeVideoWatchedInfo = youTubeVideoWatchedInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo.Builder) youTubeVideoWatchedInfo).build();
+                                youTubeVideoWatchedInfo = youTubeVideoWatchedInfo2.toBuilder().mergeFrom(youTubeVideoWatchedInfo).build();
                             }
                             this.youtubeVideoWatchedInfo = youTubeVideoWatchedInfo;
                             break;
@@ -2534,7 +2534,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo soundSearchInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo soundSearchInfo2 = this.soundSearchInfo;
                             if (soundSearchInfo2 != null) {
-                                soundSearchInfo = soundSearchInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo.Builder) soundSearchInfo).build();
+                                soundSearchInfo = soundSearchInfo2.toBuilder().mergeFrom(soundSearchInfo).build();
                             }
                             this.soundSearchInfo = soundSearchInfo;
                             break;
@@ -2542,7 +2542,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo upsellClickedInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo upsellClickedInfo2 = this.upsellClickedInfo;
                             if (upsellClickedInfo2 != null) {
-                                upsellClickedInfo = upsellClickedInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo.Builder) upsellClickedInfo).build();
+                                upsellClickedInfo = upsellClickedInfo2.toBuilder().mergeFrom(upsellClickedInfo).build();
                             }
                             this.upsellClickedInfo = upsellClickedInfo;
                             break;
@@ -2556,7 +2556,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo previewPlayerEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo previewPlayerEventInfo2 = this.previewPlayerEventInfo;
                             if (previewPlayerEventInfo2 != null) {
-                                previewPlayerEventInfo = previewPlayerEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo.Builder) previewPlayerEventInfo).build();
+                                previewPlayerEventInfo = previewPlayerEventInfo2.toBuilder().mergeFrom(previewPlayerEventInfo).build();
                             }
                             this.previewPlayerEventInfo = previewPlayerEventInfo;
                             break;
@@ -2564,7 +2564,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PlaylistInteractionInfo playlistInteractionInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PlaylistInteractionInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PlaylistInteractionInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PlaylistInteractionInfo playlistInteractionInfo2 = this.playlistInteractionInfo;
                             if (playlistInteractionInfo2 != null) {
-                                playlistInteractionInfo = playlistInteractionInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PlaylistInteractionInfo.Builder) playlistInteractionInfo).build();
+                                playlistInteractionInfo = playlistInteractionInfo2.toBuilder().mergeFrom(playlistInteractionInfo).build();
                             }
                             this.playlistInteractionInfo = playlistInteractionInfo;
                             break;
@@ -2680,7 +2680,7 @@ public abstract class PlayMusicLogClient {
                                 PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo offerInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo.parser());
                                 PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo offerInfo2 = this.offerInfo;
                                 if (offerInfo2 != null) {
-                                    offerInfo = offerInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferInfo.Builder) offerInfo).build();
+                                    offerInfo = offerInfo2.toBuilder().mergeFrom(offerInfo).build();
                                 }
                                 this.offerInfo = offerInfo;
                             } else if (readTag != 26) {
@@ -3189,7 +3189,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo subscriptionCancellationInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo subscriptionCancellationInfo2 = this.subscriptionCancellationInfo;
                         if (subscriptionCancellationInfo2 != null) {
-                            subscriptionCancellationInfo = subscriptionCancellationInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo.Builder) subscriptionCancellationInfo).build();
+                            subscriptionCancellationInfo = subscriptionCancellationInfo2.toBuilder().mergeFrom(subscriptionCancellationInfo).build();
                         }
                         this.subscriptionCancellationInfo = subscriptionCancellationInfo;
                     } else if (readTag != 42) {
@@ -3200,7 +3200,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo currentOfferInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo currentOfferInfo2 = this.currentOfferInfo;
                         if (currentOfferInfo2 != null) {
-                            currentOfferInfo = currentOfferInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.CurrentOfferInfo.Builder) currentOfferInfo).build();
+                            currentOfferInfo = currentOfferInfo2.toBuilder().mergeFrom(currentOfferInfo).build();
                         }
                         this.currentOfferInfo = currentOfferInfo;
                     }
@@ -3468,7 +3468,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status = (PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status2 = this.castApiStatus;
                             if (status2 != null) {
-                                status = status2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.Builder) status).build();
+                                status = status2.toBuilder().mergeFrom(status).build();
                             }
                             this.castApiStatus = status;
                             break;
@@ -3476,7 +3476,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status3 = (PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status4 = this.smartSpeakerStatus;
                             if (status4 != null) {
-                                status3 = status4.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.Builder) status3).build();
+                                status3 = status4.toBuilder().mergeFrom(status3).build();
                             }
                             this.smartSpeakerStatus = status3;
                             break;
@@ -3487,7 +3487,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status5 = (PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status6 = this.connectionResult;
                             if (status6 != null) {
-                                status5 = status6.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.Builder) status5).build();
+                                status5 = status6.toBuilder().mergeFrom(status5).build();
                             }
                             this.connectionResult = status5;
                             break;
@@ -3495,7 +3495,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status7 = (PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status8 = this.castTokenServerResponse;
                             if (status8 != null) {
-                                status7 = status8.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.Builder) status7).build();
+                                status7 = status8.toBuilder().mergeFrom(status7).build();
                             }
                             this.castTokenServerResponse = status7;
                             break;
@@ -3538,7 +3538,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.RouteInfo routeInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.RouteInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.RouteInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.RouteInfo routeInfo2 = this.routeInfo;
                             if (routeInfo2 != null) {
-                                routeInfo = routeInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.RouteInfo.Builder) routeInfo).build();
+                                routeInfo = routeInfo2.toBuilder().mergeFrom(routeInfo).build();
                             }
                             this.routeInfo = routeInfo;
                             break;
@@ -3546,7 +3546,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.TrackInfo trackInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.TrackInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.TrackInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.TrackInfo trackInfo2 = this.trackInfo;
                             if (trackInfo2 != null) {
-                                trackInfo = trackInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.TrackInfo.Builder) trackInfo).build();
+                                trackInfo = trackInfo2.toBuilder().mergeFrom(trackInfo).build();
                             }
                             this.trackInfo = trackInfo;
                             break;
@@ -3554,7 +3554,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SmartSpeakerStatus smartSpeakerStatus = (PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SmartSpeakerStatus) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SmartSpeakerStatus.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SmartSpeakerStatus smartSpeakerStatus2 = this.smartSpeakerResponse;
                             if (smartSpeakerStatus2 != null) {
-                                smartSpeakerStatus = smartSpeakerStatus2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SmartSpeakerStatus.Builder) smartSpeakerStatus).build();
+                                smartSpeakerStatus = smartSpeakerStatus2.toBuilder().mergeFrom(smartSpeakerStatus).build();
                             }
                             this.smartSpeakerResponse = smartSpeakerStatus;
                             break;
@@ -3565,7 +3565,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status9 = (PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status status10 = this.playbackError;
                             if (status10 != null) {
-                                status9 = status10.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.Status.Builder) status9).build();
+                                status9 = status10.toBuilder().mergeFrom(status9).build();
                             }
                             this.playbackError = status9;
                             break;
@@ -3678,7 +3678,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo displayAdEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo displayAdEventInfo2 = this.displayAdEventInfo;
                         if (displayAdEventInfo2 != null) {
-                            displayAdEventInfo = displayAdEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo.Builder) displayAdEventInfo).build();
+                            displayAdEventInfo = displayAdEventInfo2.toBuilder().mergeFrom(displayAdEventInfo).build();
                         }
                         this.displayAdEventInfo = displayAdEventInfo;
                         this.oneof_ad_event_info_ = 0;
@@ -3686,7 +3686,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo videoAdEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo videoAdEventInfo2 = this.videoAdEventInfo;
                         if (videoAdEventInfo2 != null) {
-                            videoAdEventInfo = videoAdEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo.Builder) videoAdEventInfo).build();
+                            videoAdEventInfo = videoAdEventInfo2.toBuilder().mergeFrom(videoAdEventInfo).build();
                         }
                         this.videoAdEventInfo = videoAdEventInfo;
                         this.oneof_ad_event_info_ = 1;
@@ -3698,7 +3698,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo audioAdEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo audioAdEventInfo2 = this.audioAdEventInfo;
                         if (audioAdEventInfo2 != null) {
-                            audioAdEventInfo = audioAdEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo.Builder) audioAdEventInfo).build();
+                            audioAdEventInfo = audioAdEventInfo2.toBuilder().mergeFrom(audioAdEventInfo).build();
                         }
                         this.audioAdEventInfo = audioAdEventInfo;
                         this.oneof_ad_event_info_ = 2;
@@ -3768,7 +3768,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped activityEventDropped = (PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped activityEventDropped2 = this.activityEventDropped;
                         if (activityEventDropped2 != null) {
-                            activityEventDropped = activityEventDropped2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped.Builder) activityEventDropped).build();
+                            activityEventDropped = activityEventDropped2.toBuilder().mergeFrom(activityEventDropped).build();
                         }
                         this.activityEventDropped = activityEventDropped;
                     }
@@ -3842,7 +3842,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.MemorySnapshotInfo memorySnapshotInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.MemorySnapshotInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.MemorySnapshotInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.MemorySnapshotInfo memorySnapshotInfo2 = this.memorySnapshotInfo;
                         if (memorySnapshotInfo2 != null) {
-                            memorySnapshotInfo = memorySnapshotInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.MemorySnapshotInfo.Builder) memorySnapshotInfo).build();
+                            memorySnapshotInfo = memorySnapshotInfo2.toBuilder().mergeFrom(memorySnapshotInfo).build();
                         }
                         this.memorySnapshotInfo = memorySnapshotInfo;
                     } else if (readTag == 16) {
@@ -3858,7 +3858,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo androidDebugEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo androidDebugEventInfo2 = this.androidDebugEventInfo;
                         if (androidDebugEventInfo2 != null) {
-                            androidDebugEventInfo = androidDebugEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo.Builder) androidDebugEventInfo).build();
+                            androidDebugEventInfo = androidDebugEventInfo2.toBuilder().mergeFrom(androidDebugEventInfo).build();
                         }
                         this.androidDebugEventInfo = androidDebugEventInfo;
                     } else if (readTag != 34) {
@@ -3869,7 +3869,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.ErrorInfo errorInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.ErrorInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.ErrorInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.ErrorInfo errorInfo2 = this.errorInfo;
                         if (errorInfo2 != null) {
-                            errorInfo = errorInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.ErrorInfo.Builder) errorInfo).build();
+                            errorInfo = errorInfo2.toBuilder().mergeFrom(errorInfo).build();
                         }
                         this.errorInfo = errorInfo;
                     }
@@ -3938,7 +3938,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo operationInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo operationInfo2 = this.operationInfo;
                         if (operationInfo2 != null) {
-                            operationInfo = operationInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo.Builder) operationInfo).build();
+                            operationInfo = operationInfo2.toBuilder().mergeFrom(operationInfo).build();
                         }
                         this.operationInfo = operationInfo;
                     }
@@ -4004,7 +4004,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction clickAction = (PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction clickAction2 = this.clickAction;
                             if (clickAction2 != null) {
-                                clickAction = clickAction2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction.Builder) clickAction).build();
+                                clickAction = clickAction2.toBuilder().mergeFrom(clickAction).build();
                             }
                             this.clickAction = clickAction;
                         } else if (readTag != 18) {
@@ -4140,14 +4140,14 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo fetchedNotificationInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo fetchedNotificationInfo2 = this.fetchedNotificationInfo;
                         if (fetchedNotificationInfo2 != null) {
-                            fetchedNotificationInfo = fetchedNotificationInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo.Builder) fetchedNotificationInfo).build();
+                            fetchedNotificationInfo = fetchedNotificationInfo2.toBuilder().mergeFrom(fetchedNotificationInfo).build();
                         }
                         this.fetchedNotificationInfo = fetchedNotificationInfo;
                     } else if (readTag == 42) {
                         PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo unsupportedNotificationInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo unsupportedNotificationInfo2 = this.unsupportedNotificationInfo;
                         if (unsupportedNotificationInfo2 != null) {
-                            unsupportedNotificationInfo = unsupportedNotificationInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo.Builder) unsupportedNotificationInfo).build();
+                            unsupportedNotificationInfo = unsupportedNotificationInfo2.toBuilder().mergeFrom(unsupportedNotificationInfo).build();
                         }
                         this.unsupportedNotificationInfo = unsupportedNotificationInfo;
                     } else if (readTag == 50) {
@@ -4163,7 +4163,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo dismissedInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo dismissedInfo2 = this.dismissedInfo;
                         if (dismissedInfo2 != null) {
-                            dismissedInfo = dismissedInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo.Builder) dismissedInfo).build();
+                            dismissedInfo = dismissedInfo2.toBuilder().mergeFrom(dismissedInfo).build();
                         }
                         this.dismissedInfo = dismissedInfo;
                     }
@@ -4358,7 +4358,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.PinningStatusDetails pinningStatusDetails = (PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.PinningStatusDetails) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.PinningStatusDetails.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.PinningStatusDetails pinningStatusDetails2 = this.pinningStatusDetails;
                         if (pinningStatusDetails2 != null) {
-                            pinningStatusDetails = pinningStatusDetails2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.PinningEventInfo.PinningStatusDetails.Builder) pinningStatusDetails).build();
+                            pinningStatusDetails = pinningStatusDetails2.toBuilder().mergeFrom(pinningStatusDetails).build();
                         }
                         this.pinningStatusDetails = pinningStatusDetails;
                     }
@@ -4709,7 +4709,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency androidListenNowLauncherStartupLatency = (PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency androidListenNowLauncherStartupLatency2 = this.androidListenNowLauncherStartupLatency;
                         if (androidListenNowLauncherStartupLatency2 != null) {
-                            androidListenNowLauncherStartupLatency = androidListenNowLauncherStartupLatency2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.Builder) androidListenNowLauncherStartupLatency).build();
+                            androidListenNowLauncherStartupLatency = androidListenNowLauncherStartupLatency2.toBuilder().mergeFrom(androidListenNowLauncherStartupLatency).build();
                         }
                         this.androidListenNowLauncherStartupLatency = androidListenNowLauncherStartupLatency;
                     } else if (readTag == 26) {
@@ -4721,7 +4721,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency androidAdaptiveHomeLauncherStartupLatency = (PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency androidAdaptiveHomeLauncherStartupLatency2 = this.androidAdaptiveHomeLauncherStartupLatency;
                         if (androidAdaptiveHomeLauncherStartupLatency2 != null) {
-                            androidAdaptiveHomeLauncherStartupLatency = androidAdaptiveHomeLauncherStartupLatency2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.Builder) androidAdaptiveHomeLauncherStartupLatency).build();
+                            androidAdaptiveHomeLauncherStartupLatency = androidAdaptiveHomeLauncherStartupLatency2.toBuilder().mergeFrom(androidAdaptiveHomeLauncherStartupLatency).build();
                         }
                         this.androidAdaptiveHomeLauncherStartupLatency = androidAdaptiveHomeLauncherStartupLatency;
                     } else if (readTag != 42) {
@@ -4732,7 +4732,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.WebAppStartLatency webAppStartLatency = (PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.WebAppStartLatency) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.WebAppStartLatency.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.WebAppStartLatency webAppStartLatency2 = this.webAppStartLatency;
                         if (webAppStartLatency2 != null) {
-                            webAppStartLatency = webAppStartLatency2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.WebAppStartLatency.Builder) webAppStartLatency).build();
+                            webAppStartLatency = webAppStartLatency2.toBuilder().mergeFrom(webAppStartLatency).build();
                         }
                         this.webAppStartLatency = webAppStartLatency;
                     }
@@ -4828,7 +4828,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InternalFeedback internalFeedback = (PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InternalFeedback) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InternalFeedback.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InternalFeedback internalFeedback2 = this.internalFeedback;
                         if (internalFeedback2 != null) {
-                            internalFeedback = internalFeedback2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InternalFeedback.Builder) internalFeedback).build();
+                            internalFeedback = internalFeedback2.toBuilder().mergeFrom(internalFeedback).build();
                         }
                         this.internalFeedback = internalFeedback;
                     } else if (readTag != 42) {
@@ -5023,7 +5023,7 @@ public abstract class PlayMusicLogClient {
                             PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo browseTreeInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo.parser());
                             PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo browseTreeInfo2 = this.browseTreeInfo;
                             if (browseTreeInfo2 != null) {
-                                browseTreeInfo = browseTreeInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo.Builder) browseTreeInfo).build();
+                                browseTreeInfo = browseTreeInfo2.toBuilder().mergeFrom(browseTreeInfo).build();
                             }
                             this.browseTreeInfo = browseTreeInfo;
                         }
@@ -5107,7 +5107,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo callingPackageInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo callingPackageInfo2 = this.callingPackageInfo;
                         if (callingPackageInfo2 != null) {
-                            callingPackageInfo = callingPackageInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.CallingPackageInfo.Builder) callingPackageInfo).build();
+                            callingPackageInfo = callingPackageInfo2.toBuilder().mergeFrom(callingPackageInfo).build();
                         }
                         this.callingPackageInfo = callingPackageInfo;
                     } else if (readTag == 26) {
@@ -5119,7 +5119,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo mediaSessionEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo mediaSessionEventInfo2 = this.mediaSessionEventInfo;
                         if (mediaSessionEventInfo2 != null) {
-                            mediaSessionEventInfo = mediaSessionEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.Builder) mediaSessionEventInfo).build();
+                            mediaSessionEventInfo = mediaSessionEventInfo2.toBuilder().mergeFrom(mediaSessionEventInfo).build();
                         }
                         this.mediaSessionEventInfo = mediaSessionEventInfo;
                     } else if (readTag != 42) {
@@ -5130,7 +5130,7 @@ public abstract class PlayMusicLogClient {
                         PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo contentProviderEventInfo = (PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo) input.readMessageLite(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.parser());
                         PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo contentProviderEventInfo2 = this.contentProviderEventInfo;
                         if (contentProviderEventInfo2 != null) {
-                            contentProviderEventInfo = contentProviderEventInfo2.toBuilder().mergeFrom((PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.Builder) contentProviderEventInfo).build();
+                            contentProviderEventInfo = contentProviderEventInfo2.toBuilder().mergeFrom(contentProviderEventInfo).build();
                         }
                         this.contentProviderEventInfo = contentProviderEventInfo;
                     }

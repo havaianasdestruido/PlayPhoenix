@@ -204,7 +204,7 @@ public abstract class PlayResponse {
                     ServerMetadata serverMetadata = (ServerMetadata) input.readMessageLite(ServerMetadata.parser());
                     ServerMetadata serverMetadata2 = this.serverMetadata;
                     if (serverMetadata2 != null) {
-                        serverMetadata = serverMetadata2.toBuilder().mergeFrom((ServerMetadata.Builder) serverMetadata).build();
+                        serverMetadata = serverMetadata2.toBuilder().mergeFrom(serverMetadata).build();
                     }
                     this.serverMetadata = serverMetadata;
                 }
@@ -395,7 +395,7 @@ public abstract class PlayResponse {
                     PlayPlusProfileResponse playPlusProfileResponse = (PlayPlusProfileResponse) input.readMessageLite(PlayPlusProfileResponse.parser());
                     PlayPlusProfileResponse playPlusProfileResponse2 = this.oBSOLETEPlusProfileResponse;
                     if (playPlusProfileResponse2 != null) {
-                        playPlusProfileResponse = playPlusProfileResponse2.toBuilder().mergeFrom((PlayPlusProfileResponse.Builder) playPlusProfileResponse).build();
+                        playPlusProfileResponse = playPlusProfileResponse2.toBuilder().mergeFrom(playPlusProfileResponse).build();
                     }
                     this.oBSOLETEPlusProfileResponse = playPlusProfileResponse;
                 } else if (readTag == 18) {
@@ -412,7 +412,7 @@ public abstract class PlayResponse {
                     AllKnownExperiments.AllKnownExperimentsResponse allKnownExperimentsResponse = (AllKnownExperiments.AllKnownExperimentsResponse) input.readMessageLite(AllKnownExperiments.AllKnownExperimentsResponse.parser());
                     AllKnownExperiments.AllKnownExperimentsResponse allKnownExperimentsResponse2 = this.allKnownExperimentsResponse;
                     if (allKnownExperimentsResponse2 != null) {
-                        allKnownExperimentsResponse = allKnownExperimentsResponse2.toBuilder().mergeFrom((AllKnownExperiments.AllKnownExperimentsResponse.Builder) allKnownExperimentsResponse).build();
+                        allKnownExperimentsResponse = allKnownExperimentsResponse2.toBuilder().mergeFrom(allKnownExperimentsResponse).build();
                     }
                     this.allKnownExperimentsResponse = allKnownExperimentsResponse;
                 } else if (readTag == 42) {

@@ -65,7 +65,7 @@ public class PlayLogsService extends LifecycleLoggedService {
             try {
                 if (byteArray != null) {
                     try {
-                        parseFrom = PlayLoggingClient.ActiveExperiments.parseFrom(byteArray, ExtensionRegistryLite.getGeneratedRegistry());
+                        parseFrom = PlayLoggingClient.ActiveExperiments.parseFrom(byteArray, com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader.getGeneratedRegistry());
                     } catch (InvalidProtocolBufferException e) {
                         Log.e("PlayLogsService", "error parsing active experiments");
                     }

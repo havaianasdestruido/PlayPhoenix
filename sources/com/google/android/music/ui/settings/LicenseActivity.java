@@ -29,7 +29,7 @@ public class LicenseActivity extends LifecycleLoggedActivity {
         ProgressDialog show = ProgressDialog.show(this, getText(R.string.license_title), getText(R.string.loading), true, false);
         show.setProgressStyle(0);
         this.mSpinnerDlg = show;
-        MusicUtils.runAsyncWithCallback(new AsyncTextFileContentLoader(getResources(), R.raw.licenses, new Function(this) { // from class: com.google.android.music.ui.settings.LicenseActivity$$Lambda$0
+        MusicUtils.runAsyncWithCallback(new AsyncTextFileContentLoader(getResources(), R.raw.licenses, new Function() { // from class: com.google.android.music.ui.settings.LicenseActivity$$Lambda$0
             private final LicenseActivity arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */
@@ -41,7 +41,7 @@ public class LicenseActivity extends LifecycleLoggedActivity {
             public Object apply(Object obj) {
                 return this.arg$1.bridge$lambda$0$LicenseActivity((String) obj);
             }
-        }, new Function(this) { // from class: com.google.android.music.ui.settings.LicenseActivity$$Lambda$1
+        }, new Function() { // from class: com.google.android.music.ui.settings.LicenseActivity$$Lambda$1
             private final LicenseActivity arg$1;
 
             /* JADX INFO: Access modifiers changed from: package-private */

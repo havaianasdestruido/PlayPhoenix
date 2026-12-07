@@ -226,7 +226,7 @@ public final class AppsEditorialContent extends ExtendableMessageNano<AppsEditor
                 Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image2 = this.editorsChoiceBadgeImage;
                 if (image2 != null) {
-                    image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                    image = image2.toBuilder().mergeFrom(image).build();
                 }
                 this.editorsChoiceBadgeImage = image;
             } else if (readTag != 58) {
@@ -237,7 +237,7 @@ public final class AppsEditorialContent extends ExtendableMessageNano<AppsEditor
                 Common.Image image3 = (Common.Image) input.readMessageLite(Common.Image.parser());
                 Common.Image image4 = this.editorsChoiceBackgroundImage;
                 if (image4 != null) {
-                    image3 = image4.toBuilder().mergeFrom((Common.Image.Builder) image3).build();
+                    image3 = image4.toBuilder().mergeFrom(image3).build();
                 }
                 this.editorsChoiceBackgroundImage = image3;
             }

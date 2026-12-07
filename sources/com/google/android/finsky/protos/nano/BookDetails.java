@@ -322,7 +322,7 @@ public final class BookDetails extends ExtendableMessageNano<BookDetails> {
                     OrsonDetails orsonDetails = (OrsonDetails) input.readMessageLite(OrsonDetails.parser());
                     OrsonDetails orsonDetails2 = this.orsonDetails;
                     if (orsonDetails2 != null) {
-                        orsonDetails = orsonDetails2.toBuilder().mergeFrom((OrsonDetails.Builder) orsonDetails).build();
+                        orsonDetails = orsonDetails2.toBuilder().mergeFrom(orsonDetails).build();
                     }
                     this.orsonDetails = orsonDetails;
                     break;
@@ -338,7 +338,7 @@ public final class BookDetails extends ExtendableMessageNano<BookDetails> {
                     BookSeriesSubscriptionDetails bookSeriesSubscriptionDetails = (BookSeriesSubscriptionDetails) input.readMessageLite(BookSeriesSubscriptionDetails.parser());
                     BookSeriesSubscriptionDetails bookSeriesSubscriptionDetails2 = this.bookSeriesSubscriptionDetails;
                     if (bookSeriesSubscriptionDetails2 != null) {
-                        bookSeriesSubscriptionDetails = bookSeriesSubscriptionDetails2.toBuilder().mergeFrom((BookSeriesSubscriptionDetails.Builder) bookSeriesSubscriptionDetails).build();
+                        bookSeriesSubscriptionDetails = bookSeriesSubscriptionDetails2.toBuilder().mergeFrom(bookSeriesSubscriptionDetails).build();
                     }
                     this.bookSeriesSubscriptionDetails = bookSeriesSubscriptionDetails;
                     break;

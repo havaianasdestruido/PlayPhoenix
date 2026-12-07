@@ -75,7 +75,6 @@ import com.google.wireless.android.play.logging.proto.PlayLoggingClient;
 import com.google.wireless.android.skyjam.proto.log.client.PlayMusicLogClient;
 import com.google.wireless.android.skyjam.proto.log.client.PlayerError;
 import com.google.wireless.android.skyjam.proto.log.client.nano.MusicClientEvent;
-import com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -334,15 +333,15 @@ public class MusicEventLogger {
     }
 
     void logCardClicked(Document doc) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card convertDocumentToCard;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card convertDocumentToCard;
         if ((this.mEventLogger != null || this.mGTMClient != null) && doc != null && doc.getNavBarSection() != PlayMusicLogClient.PlaylogMusicClientExtension.Section.UNKNOWN_SECTION) {
             if ((doc.getNavBarSection() != PlayMusicLogClient.PlaylogMusicClientExtension.Section.THRILLER && TextUtils.isEmpty(doc.getCollectionId())) || (convertDocumentToCard = convertDocumentToCard(doc)) == null) {
                 return;
             }
             MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+            musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
             musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.CARD_CLICKED;
-            musicClientEvent.navigationEvent.cardClickedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
+            musicClientEvent.navigationEvent.cardClickedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
             musicClientEvent.navigationEvent.cardClickedInfo.card = convertDocumentToCard;
             musicClientEvent.navigationEvent.cardClickedInfo.directClick = true;
             logEvent(musicClientEvent);
@@ -394,9 +393,9 @@ public class MusicEventLogger {
         int i = (int) (positionMillis / 1000);
         int i2 = (int) (durationMillis / 1000);
         PlayMusicLogClient.PlaylogMusicClientExtension.Storage translateLocalCopyType = translateLocalCopyType(musicFile.getLocalCopyType());
-        PlayMusicLogClient.PlaylogMusicClientExtension.Container translateContainerDescriptor = translateContainerDescriptor(containerDescriptor, musicFile);
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container translateContainerDescriptor = translateContainerDescriptor(containerDescriptor, musicFile);
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
+        musicClientEvent.playerEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
         String trackMetajamId = musicFile.getTrackMetajamId();
         String sourceId = musicFile.getSourceId();
         if (!TextUtils.isEmpty(trackMetajamId)) {
@@ -409,7 +408,7 @@ public class MusicEventLogger {
         musicClientEvent.playerEvent.controller = getController();
         musicClientEvent.playerEvent.isRemote = Boolean.valueOf(isRemote);
         musicClientEvent.playerEvent.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.PLAY;
-        musicClientEvent.playerEvent.playInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayInfo();
+        musicClientEvent.playerEvent.playInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayInfo();
         musicClientEvent.playerEvent.playInfo.explicitPlay = Boolean.valueOf(justification.isUserExplicit());
         musicClientEvent.playerEvent.playInfo.storage = translateLocalCopyType;
         musicClientEvent.playerEvent.playInfo.container = translateContainerDescriptor;
@@ -449,7 +448,7 @@ public class MusicEventLogger {
         }
     }
 
-    static void setSideloadedMetadataFields(MusicFile musicFile, PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo) {
+    static void setSideloadedMetadataFields(MusicFile musicFile, com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo) {
         PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo.Builder matchStatus = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo.newBuilder().setMatchStatus(PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo.MetajamMatchStatus.UNSYNCED);
         PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo.SideloadedMetadata.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SideloadedTrackInfo.SideloadedMetadata.newBuilder();
         String title = musicFile.getTitle();
@@ -473,9 +472,9 @@ public class MusicEventLogger {
         }
         String trackMetajamId = musicFile.getTrackMetajamId();
         String sourceId = musicFile.getSourceId();
-        PlayMusicLogClient.PlaylogMusicClientExtension.Container translateContainerDescriptor = translateContainerDescriptor(containerDescriptor, musicFile);
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container translateContainerDescriptor = translateContainerDescriptor(containerDescriptor, musicFile);
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
+        musicClientEvent.playerEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
         if (!TextUtils.isEmpty(trackMetajamId)) {
             musicClientEvent.playerEvent.trackMetajamId = trackMetajamId;
         }
@@ -485,7 +484,7 @@ public class MusicEventLogger {
         musicClientEvent.playerEvent.audioPlayer = PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer.ANDROID_WEAR;
         musicClientEvent.playerEvent.isRemote = false;
         musicClientEvent.playerEvent.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.PLAY;
-        musicClientEvent.playerEvent.playInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayInfo();
+        musicClientEvent.playerEvent.playInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayInfo();
         musicClientEvent.playerEvent.playInfo.explicitPlay = Boolean.valueOf(isExplicit);
         musicClientEvent.playerEvent.playInfo.storage = storageType;
         musicClientEvent.playerEvent.playInfo.container = translateContainerDescriptor;
@@ -514,7 +513,7 @@ public class MusicEventLogger {
         try {
             MusicFile summaryMusicFile = this.mMusicFileDatabaseRepository.get().getSummaryMusicFile(musicId);
             MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
+            musicClientEvent.playerEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
             String trackMetajamId = summaryMusicFile.getTrackMetajamId();
             String sourceId = summaryMusicFile.getSourceId();
             if (!TextUtils.isEmpty(trackMetajamId)) {
@@ -527,7 +526,7 @@ public class MusicEventLogger {
             musicClientEvent.playerEvent.controller = getController();
             musicClientEvent.playerEvent.isRemote = Boolean.valueOf(isRemote);
             musicClientEvent.playerEvent.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.STOP;
-            musicClientEvent.playerEvent.stopInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.StopInfo();
+            musicClientEvent.playerEvent.stopInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.StopInfo();
             musicClientEvent.playerEvent.stopInfo.explicitStop = Boolean.valueOf(explicit);
             musicClientEvent.playerEvent.stopInfo.timePlayedSinceStartMillis = Integer.valueOf((int) (this.mClock.nowAsDate().getTime() - lastUserExplicitPlayTimeMillis));
             musicClientEvent.playerEvent.stopInfo.container = translateContainerDescriptor(containerDescriptor, summaryMusicFile);
@@ -553,7 +552,7 @@ public class MusicEventLogger {
         try {
             MusicFile summaryMusicFile = this.mMusicFileDatabaseRepository.get().getSummaryMusicFile(musicId);
             MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
+            musicClientEvent.playerEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
             String trackMetajamId = summaryMusicFile.getTrackMetajamId();
             String sourceId = summaryMusicFile.getSourceId();
             if (!TextUtils.isEmpty(trackMetajamId)) {
@@ -566,7 +565,7 @@ public class MusicEventLogger {
             musicClientEvent.playerEvent.controller = getController();
             musicClientEvent.playerEvent.isRemote = Boolean.valueOf(isRemote);
             musicClientEvent.playerEvent.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.SKIP_FORWARD;
-            musicClientEvent.playerEvent.skipForwardInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SkipForwardInfo();
+            musicClientEvent.playerEvent.skipForwardInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.SkipForwardInfo();
             musicClientEvent.playerEvent.skipForwardInfo.playbackPositionMillis = Integer.valueOf((int) curPositionMillis);
             musicClientEvent.playerEvent.skipForwardInfo.timePlayedSinceStartMillis = Integer.valueOf((int) (this.mClock.nowAsDate().getTime() - lastUserExplicitPlayTimeMillis));
             musicClientEvent.playerEvent.skipForwardInfo.container = translateContainerDescriptor(containerDescriptor, summaryMusicFile);
@@ -592,7 +591,7 @@ public class MusicEventLogger {
         try {
             MusicFile summaryMusicFile = this.mMusicFileDatabaseRepository.get().getSummaryMusicFile(musicId);
             MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
+            musicClientEvent.playerEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
             String trackMetajamId = summaryMusicFile.getTrackMetajamId();
             String sourceId = summaryMusicFile.getSourceId();
             if (!TextUtils.isEmpty(trackMetajamId)) {
@@ -637,7 +636,7 @@ public class MusicEventLogger {
 
     protected void logPlaybackError(final ContentIdentifier id, final MusicFile musicFile, final boolean isRemote, final long positionMillis, final PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer, final PlayerError.Type errorCode) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo fillCommonPlaybackErrorFields = fillCommonPlaybackErrorFields(isRemote, positionMillis, audioPlayer, errorCode);
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo fillCommonPlaybackErrorFields = fillCommonPlaybackErrorFields(isRemote, positionMillis, audioPlayer, errorCode);
         if (musicFile != null) {
             String trackMetajamId = musicFile.getTrackMetajamId();
             if (!TextUtils.isEmpty(trackMetajamId)) {
@@ -657,7 +656,7 @@ public class MusicEventLogger {
 
     public void logPlaybackError(final PlayQueueItem playQueueItem, final boolean isRemote, final long positionMillis, final PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer, final PlayerError.Type errorCode) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo fillCommonPlaybackErrorFields = fillCommonPlaybackErrorFields(isRemote, positionMillis, audioPlayer, errorCode);
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo fillCommonPlaybackErrorFields = fillCommonPlaybackErrorFields(isRemote, positionMillis, audioPlayer, errorCode);
         String trackMetajamId = playQueueItem.getTrackMetajamId();
         if (!TextUtils.isEmpty(trackMetajamId)) {
             fillCommonPlaybackErrorFields.trackMetajamId = trackMetajamId;
@@ -676,7 +675,7 @@ public class MusicEventLogger {
             return;
         }
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.syncEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo();
+        musicClientEvent.syncEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SyncEventInfo();
         musicClientEvent.syncEventInfo.syncType = syncType;
         musicClientEvent.syncEventInfo.onePushEnabled = true;
         musicClientEvent.syncEventInfo.feedSyncInfo = feedSyncInfoArray;
@@ -752,7 +751,7 @@ public class MusicEventLogger {
                 return;
             }
             MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.innerjamEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo();
+            musicClientEvent.innerjamEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo();
             musicClientEvent.innerjamEventInfo.innerjamEventType = PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InnerjamEventType.INNERJAM_IMPRESSION;
             musicClientEvent.innerjamEventInfo.logToken = logToken;
             musicClientEvent.innerjamEventInfo.innerjamPageSessionId = this.mInnerjamImpressionsPageSessionId;
@@ -795,7 +794,7 @@ public class MusicEventLogger {
             Log.wtf("MusicLogger", "Attempt to log an innerjam event outside of an impression session");
         } else {
             MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.innerjamEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo();
+            musicClientEvent.innerjamEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo();
             musicClientEvent.innerjamEventInfo.innerjamEventType = PlayMusicLogClient.PlaylogMusicClientExtension.InnerjamEventInfo.InnerjamEventType.INNERJAM_CLICK;
             musicClientEvent.innerjamEventInfo.logToken = logToken;
             musicClientEvent.innerjamEventInfo.innerjamPageSessionId = this.mInnerjamImpressionsPageSessionId;
@@ -816,7 +815,7 @@ public class MusicEventLogger {
     void logCardsImpressions(Collection<Document> docs, boolean continuous) {
         ArrayList arrayList = new ArrayList(docs.size());
         for (Document document : docs) {
-            PlayMusicLogClient.PlaylogMusicClientExtension.Card convertDocumentToCard = convertDocumentToCard(document);
+            com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card convertDocumentToCard = convertDocumentToCard(document);
             if (convertDocumentToCard != null) {
                 arrayList.add(convertDocumentToCard);
             } else if (DEBUG) {
@@ -827,12 +826,12 @@ public class MusicEventLogger {
                 Log.w("MusicLogger", sb.toString());
             }
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card[] cardArr = new PlayMusicLogClient.PlaylogMusicClientExtension.Card[arrayList.size()];
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card[] cardArr = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card[arrayList.size()];
         arrayList.toArray(cardArr);
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.CARDS_IMPRESSION;
-        musicClientEvent.navigationEvent.cardsImpressionInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardsImpressionInfo();
+        musicClientEvent.navigationEvent.cardsImpressionInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardsImpressionInfo();
         musicClientEvent.navigationEvent.cardsImpressionInfo.card = cardArr;
         musicClientEvent.navigationEvent.cardsImpressionInfo.continuous = Boolean.valueOf(continuous);
         logEvent(musicClientEvent);
@@ -850,32 +849,32 @@ public class MusicEventLogger {
 
     public void logTutorialCardImpression(String collectionId, PlayMusicLogClient.PlaylogMusicClientExtension.Section section) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new PlayMusicLogClient.PlaylogMusicClientExtension.Card();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card();
         card.section = section;
         card.collection = PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection.newBuilder().setCollectionType(collectionId).build();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.CARDS_IMPRESSION;
-        musicClientEvent.navigationEvent.cardsImpressionInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardsImpressionInfo();
-        musicClientEvent.navigationEvent.cardsImpressionInfo.card = new PlayMusicLogClient.PlaylogMusicClientExtension.Card[]{card};
+        musicClientEvent.navigationEvent.cardsImpressionInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardsImpressionInfo();
+        musicClientEvent.navigationEvent.cardsImpressionInfo.card = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card[]{card};
         logEvent(musicClientEvent);
     }
 
     public void logTutorialCardClick(String collectionId, int tutorialCardOptionClicked, PlayMusicLogClient.PlaylogMusicClientExtension.Section section) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new PlayMusicLogClient.PlaylogMusicClientExtension.Card();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card();
         card.section = section;
         card.collection = PlayMusicLogClient.PlaylogMusicClientExtension.Card.CardsCollection.newBuilder().setCollectionType(collectionId).build();
         card.position = Integer.valueOf(tutorialCardOptionClicked);
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.CARD_CLICKED;
-        musicClientEvent.navigationEvent.cardClickedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
+        musicClientEvent.navigationEvent.cardClickedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
         musicClientEvent.navigationEvent.cardClickedInfo.card = card;
         logEvent(musicClientEvent);
     }
 
     public void logUpsellClick(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo.UpsellAction upsellAction, PlayMusicLogClient.PlaylogMusicClientExtension.SignupFlowEntryPoint signupFlowEntryPoint) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.UPSELL_CLICKED;
         musicClientEvent.navigationEvent.upsellClickedInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.UpsellClickedInfo.newBuilder().setUpsellAction(upsellAction).setSignupFlowEntryPoint(signupFlowEntryPoint).build();
         logEvent(musicClientEvent);
@@ -883,7 +882,7 @@ public class MusicEventLogger {
 
     public void logSoundSearchStart() {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.SOUND_SEARCH;
         logEvent(musicClientEvent);
     }
@@ -893,7 +892,7 @@ public class MusicEventLogger {
             return;
         }
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.SOUND_SEARCH;
         PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo.newBuilder();
         SoundSearchContract.SoundSearchResultStatus valueOf = SoundSearchContract.SoundSearchResultStatus.valueOf(result.getQueryParameter("resultStatus"));
@@ -906,18 +905,18 @@ public class MusicEventLogger {
 
     private static MusicClientEvent newNavigationSearchEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType type) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.SEARCH;
-        musicClientEvent.navigationEvent.searchInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo();
+        musicClientEvent.navigationEvent.searchInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo();
         musicClientEvent.navigationEvent.searchInfo.searchEventType = type;
         return musicClientEvent;
     }
 
     public void logSearchSuggestionClicked(String query, String suggestion, PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionSource suggestionSource, int suggestionPosition, int resultCount) {
         MusicClientEvent newNavigationSearchEvent = newNavigationSearchEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType.SEARCH_SUGGESTION_CLICKED);
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo searchInfo = newNavigationSearchEvent.navigationEvent.searchInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo searchInfo = newNavigationSearchEvent.navigationEvent.searchInfo;
         searchInfo.searchResultCount = Integer.valueOf(resultCount);
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo suggestionInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo suggestionInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo();
         searchInfo.suggestionClickedInfo = suggestionInfo;
         suggestionInfo.originalQuery = query;
         suggestionInfo.suggestionCategory = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionCategory.QUERY_SUGGESTION;
@@ -937,8 +936,8 @@ public class MusicEventLogger {
 
     private void logEntitySuggestAction(String query, String suggestion, int suggestionPosition, int searchType, String metajamId, String stationSeedId, int stationSeedType, PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.EntitySuggestionAction action) {
         MusicClientEvent newNavigationSearchEvent = newNavigationSearchEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType.SEARCH_SUGGESTION_CLICKED);
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo searchInfo = newNavigationSearchEvent.navigationEvent.searchInfo;
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo suggestionInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo searchInfo = newNavigationSearchEvent.navigationEvent.searchInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo suggestionInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo();
         searchInfo.suggestionClickedInfo = suggestionInfo;
         suggestionInfo.originalQuery = query;
         suggestionInfo.suggestedQuery = suggestion;
@@ -946,9 +945,9 @@ public class MusicEventLogger {
         suggestionInfo.suggestionCategory = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionCategory.ENTITY_SUGGESTION;
         suggestionInfo.entitySuggestionAction = action;
         suggestionInfo.suggestionSource = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SuggestionInfo.SuggestionSource.POPULAR_FROM_SERVER;
-        suggestionInfo.clickedCard = new PlayMusicLogClient.PlaylogMusicClientExtension.Card();
+        suggestionInfo.clickedCard = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card();
         suggestionInfo.clickedCard.section = PlayMusicLogClient.PlaylogMusicClientExtension.Section.SEARCH;
-        PlayMusicLogClient.PlaylogMusicClientExtension.Container container = new PlayMusicLogClient.PlaylogMusicClientExtension.Container();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container container = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container();
         suggestionInfo.clickedCard.container = container;
         PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.newBuilder();
         if (searchType == 1) {
@@ -992,7 +991,7 @@ public class MusicEventLogger {
 
     public void logSearchExplicitQuery(String query, int resultCount) {
         MusicClientEvent newNavigationSearchEvent = newNavigationSearchEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.SearchEventType.EXPLICIT_SEARCH_QUERY);
-        PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo searchInfo = newNavigationSearchEvent.navigationEvent.searchInfo;
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo searchInfo = newNavigationSearchEvent.navigationEvent.searchInfo;
         searchInfo.searchResultCount = Integer.valueOf(resultCount);
         searchInfo.explicitSearchQueryInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SearchInfo.ExplicitSearchQueryInfo.newBuilder().setExplicitSearchQuery(query).build();
         logEvent(newNavigationSearchEvent);
@@ -1196,9 +1195,9 @@ public class MusicEventLogger {
 
     public void logMusicAppLink(String url, Intent intent) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.APP_STARTED;
-        musicClientEvent.navigationEvent.appStartedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AppStartedInfo();
+        musicClientEvent.navigationEvent.appStartedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AppStartedInfo();
         musicClientEvent.navigationEvent.appStartedInfo.url = url;
         if (intent != null && !StringUtils.isBlank(intent.getAction())) {
             PlayMusicLogClient.PlaylogMusicClientExtension.Intent.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.Intent.newBuilder();
@@ -1220,10 +1219,10 @@ public class MusicEventLogger {
 
     public void logUIStarted() {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.APP_STARTED;
         boolean z = this.mMusicPreferences.getDayOneEndTimeMillis() == 0;
-        musicClientEvent.navigationEvent.appStartedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AppStartedInfo();
+        musicClientEvent.navigationEvent.appStartedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AppStartedInfo();
         musicClientEvent.navigationEvent.appStartedInfo.firstAppStart = Boolean.valueOf(z);
         logEvent(musicClientEvent);
     }
@@ -1238,7 +1237,7 @@ public class MusicEventLogger {
             return;
         }
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.signupEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
+        musicClientEvent.signupEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
         musicClientEvent.signupEvent.signupEventType = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SignupEventType.SUBSCRIPTION_CANCELLATION;
         PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SubscriptionCancellationInfo.newBuilder();
         if (reason != null) {
@@ -1254,9 +1253,9 @@ public class MusicEventLogger {
     public void logSignupStep(PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo.DeviceSignupStep signupStep, PlayMusicLogClient.PlaylogMusicClientExtension.SignupFlowEntryPoint entryPoint) {
         String str;
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.signupEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
+        musicClientEvent.signupEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
         musicClientEvent.signupEvent.signupEventType = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SignupEventType.DEVICE_SIGNUP_PAGE_VIEW;
-        musicClientEvent.signupEvent.deviceSignupPageViewInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo();
+        musicClientEvent.signupEvent.deviceSignupPageViewInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo();
         musicClientEvent.signupEvent.deviceSignupPageViewInfo.deviceSignupStep = signupStep;
         musicClientEvent.signupEvent.deviceSignupPageViewInfo.signupFlowEntryPoint = entryPoint;
         if (this.mMusicPreferences.isNautilusEnabled()) {
@@ -1297,9 +1296,9 @@ public class MusicEventLogger {
             return;
         }
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.signupEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
+        musicClientEvent.signupEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
         musicClientEvent.signupEvent.signupEventType = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SignupEventType.DEVICE_SIGNUP_PAGE_VIEW;
-        musicClientEvent.signupEvent.deviceSignupPageViewInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo();
+        musicClientEvent.signupEvent.deviceSignupPageViewInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo();
         musicClientEvent.signupEvent.deviceSignupPageViewInfo.deviceSignupStep = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo.DeviceSignupStep.SIGNUP_OFFER_TEMPLATE_SHOWN;
         musicClientEvent.signupEvent.deviceSignupPageViewInfo.signupFlowEntryPoint = entryPoint;
         musicClientEvent.signupEvent.deviceSignupPageViewInfo.signupOfferTemplateInfo = translateOfferTemplate(offerTemplate);
@@ -1315,9 +1314,9 @@ public class MusicEventLogger {
             return;
         }
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.signupEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
+        musicClientEvent.signupEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo();
         musicClientEvent.signupEvent.signupEventType = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.SignupEventType.DEVICE_SIGNUP_PAGE_VIEW;
-        musicClientEvent.signupEvent.deviceSignupPageViewInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo();
+        musicClientEvent.signupEvent.deviceSignupPageViewInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo();
         musicClientEvent.signupEvent.deviceSignupPageViewInfo.deviceSignupStep = PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.DeviceSignupPageViewInfo.DeviceSignupStep.SIGNUP_OFFER_LINK_CLICKED;
         musicClientEvent.signupEvent.deviceSignupPageViewInfo.signupOfferLinkInfo = translateLinkDetails(linkDetailsTemplate);
         logEvent(musicClientEvent);
@@ -1357,9 +1356,9 @@ public class MusicEventLogger {
         try {
             MusicFile summaryMusicFile = this.mMusicFileDatabaseRepository.get().getSummaryMusicFile(musicId);
             MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.playerEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
+            musicClientEvent.playerEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
             musicClientEvent.playerEvent.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.RATING;
-            musicClientEvent.playerEvent.ratingInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.RatingInfo();
+            musicClientEvent.playerEvent.ratingInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.RatingInfo();
             musicClientEvent.playerEvent.ratingInfo.rating = translateRating(rating);
             musicClientEvent.playerEvent.ratingInfo.container = translateContainerDescriptor(containerDescriptor, summaryMusicFile);
             String trackMetajamId = summaryMusicFile.getTrackMetajamId();
@@ -1397,9 +1396,9 @@ public class MusicEventLogger {
 
     protected void logRefreshRadio(ContainerDescriptor containerDescriptor) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.queueEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo();
+        musicClientEvent.queueEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo();
         musicClientEvent.queueEventInfo.queueEventType = PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.QueueEventType.STATION_REFRESHED;
-        musicClientEvent.queueEventInfo.stationRefreshedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationRefreshedInfo();
+        musicClientEvent.queueEventInfo.stationRefreshedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.StationRefreshedInfo();
         musicClientEvent.queueEventInfo.stationRefreshedInfo.container = translateContainerDescriptor(containerDescriptor, null);
         logEvent(musicClientEvent);
     }
@@ -1408,9 +1407,9 @@ public class MusicEventLogger {
         try {
             MusicFile summaryMusicFile = this.mMusicFileDatabaseRepository.get().getSummaryMusicFile(musicId);
             MusicClientEvent musicClientEvent = new MusicClientEvent();
-            musicClientEvent.queueEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo();
+            musicClientEvent.queueEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo();
             musicClientEvent.queueEventInfo.queueEventType = PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.QueueEventType.SINGLE_TRACK_REMOVED;
-            musicClientEvent.queueEventInfo.singleTrackRemovedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.SingleTrackRemovedInfo();
+            musicClientEvent.queueEventInfo.singleTrackRemovedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.QueueEventInfo.SingleTrackRemovedInfo();
             musicClientEvent.queueEventInfo.singleTrackRemovedInfo.container = translateContainerDescriptor(containerDescriptor, summaryMusicFile);
             if (summaryMusicFile != null) {
                 musicClientEvent.queueEventInfo.singleTrackRemovedInfo.removedTrackId = summaryMusicFile.getTrackMetajamId();
@@ -1426,7 +1425,7 @@ public class MusicEventLogger {
 
     public void logYouTubeVideoViewed(final String videoId) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.YOUTUBE_VIDEO_WATCHED;
         musicClientEvent.navigationEvent.youtubeVideoWatchedInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.YouTubeVideoWatchedInfo.newBuilder().setVideoId(videoId).build();
         logEvent(musicClientEvent);
@@ -1434,21 +1433,21 @@ public class MusicEventLogger {
 
     public void logNavBarOpened() {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.OPENED_LEFT_NAVBAR;
         logEvent(musicClientEvent);
     }
 
     public void logNavBarItemClicked(PlayMusicLogClient.PlaylogMusicClientExtension.Section section) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.NAVBAR_ITEM_CLICKED;
         musicClientEvent.navigationEvent.navbarItemClickedInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavbarItemClickedInfo.newBuilder().setSection(section).build();
         logEvent(musicClientEvent);
     }
 
     protected void logAudioAdEvent(long responseLatencyMillis, PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult, Optional<AdError.AdErrorCode> errorCode, boolean isCompanionAdsShown, long totalAdLengthMillis) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
         PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo.Builder totalAdLengthMillis2 = PlayMusicLogClient.PlaylogMusicClientExtension.AudioAdEventInfo.newBuilder().setUnitPlatform(getUnitPlatform()).setResponseLatencyMillis(responseLatencyMillis).setRenderResult(renderResult).setNetworkType(translateNetworkType(getNetworkType())).setCompanionAdShown(isCompanionAdsShown).setTotalAdLengthMillis(totalAdLengthMillis);
         if (errorCode.isPresent()) {
             totalAdLengthMillis2.setErrorCode(translateAdErrorCode(errorCode.get()));
@@ -1484,12 +1483,12 @@ public class MusicEventLogger {
         });
     }
 
-    public void logAudioAdSessionLatencyAsync(final PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency latencyInfo) {
+    public void logAudioAdSessionLatencyAsync(final com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AudioAdSessionLatency latencyInfo) {
         MusicUtils.runAsync(new Runnable() { // from class: com.google.android.music.eventlog.MusicEventLogger.23
             @Override // java.lang.Runnable
             public void run() {
                 MusicClientEvent musicClientEvent = new MusicClientEvent();
-                musicClientEvent.latencyEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
+                musicClientEvent.latencyEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
                 musicClientEvent.latencyEventInfo.latencyEventType = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.LatencyEventType.AUDIO_AD_SESSION;
                 musicClientEvent.latencyEventInfo.audioAdSessionLatency = latencyInfo;
                 MusicEventLogger.this.logEvent(musicClientEvent);
@@ -1498,7 +1497,7 @@ public class MusicEventLogger {
     }
 
     protected void logVideoAdEvent(String size, long responseLatencyMillis, PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult, Optional<AdError.AdErrorCode> errorCode) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
         PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo.Builder networkType = PlayMusicLogClient.PlaylogMusicClientExtension.VideoAdEventInfo.newBuilder().setSize(translateVideoAdSize(size)).setUnitPlatform(getUnitPlatform()).setResponseLatencyMillis(responseLatencyMillis).setRenderResult(renderResult).setNetworkType(translateNetworkType(getNetworkType()));
         if (errorCode.isPresent()) {
             networkType.setErrorCode(translateAdErrorCode(errorCode.get()));
@@ -1531,7 +1530,7 @@ public class MusicEventLogger {
     }
 
     protected void logDisplayAdEvent(AdSize size, long responseLatencyMillis, PlayMusicLogClient.PlaylogMusicClientExtension.RenderResult renderResult, Optional<Integer> errorCode) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo adEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AdEventInfo();
         PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo.Builder networkType = PlayMusicLogClient.PlaylogMusicClientExtension.DisplayAdEventInfo.newBuilder().setSize(translateDisplayAdSize(size)).setUnitPlatform(getUnitPlatform()).setResponseLatencyMillis(responseLatencyMillis).setRenderResult(renderResult).setNetworkType(translateNetworkType(getNetworkType()));
         if (errorCode.isPresent()) {
             networkType.setErrorCode(translateDisplayAdErrorCode(errorCode.get()));
@@ -1557,9 +1556,9 @@ public class MusicEventLogger {
 
     public void logVoiceActionQuery(String query, String deeplink, String mediaFocus) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.APP_STARTED;
-        musicClientEvent.navigationEvent.appStartedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AppStartedInfo();
+        musicClientEvent.navigationEvent.appStartedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.AppStartedInfo();
         PlayMusicLogClient.PlaylogMusicClientExtension.Intent.Builder extraMediaFocus = PlayMusicLogClient.PlaylogMusicClientExtension.Intent.newBuilder().setAction("android.media.action.MEDIA_PLAY_FROM_SEARCH").setExtraMediaFocus(translateMediaFocusExtra(mediaFocus));
         if (deeplink != null) {
             extraMediaFocus.setVoiceQueryDeepLink(deeplink);
@@ -1573,7 +1572,7 @@ public class MusicEventLogger {
 
     public void logDroppedUserActivityEvent(int eventType, int numDropped) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.activityEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo();
+        musicClientEvent.activityEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo();
         musicClientEvent.activityEvent.activityEventType = PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventType.ACTIVITY_EVENT_DROPPED;
         musicClientEvent.activityEvent.activityEventDropped = PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.ActivityEventDropped.newBuilder().setEventType(translateActivityEventType(eventType)).setNumDropped(numDropped).build();
         logEvent(musicClientEvent);
@@ -1581,14 +1580,14 @@ public class MusicEventLogger {
 
     public void logGcmEvent(PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.EventType eventType, PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo.InitiatingEvent initiatingEvent, PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo.GcmResult gcmResult) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.gcmEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo();
+        musicClientEvent.gcmEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo();
         musicClientEvent.gcmEventInfo.eventType = eventType;
         musicClientEvent.gcmEventInfo.operationInfo = PlayMusicLogClient.PlaylogMusicClientExtension.GcmEventInfo.OperationInfo.newBuilder().setInitiatingEvent(initiatingEvent).setGcmResult(gcmResult).build();
         logEvent(musicClientEvent);
     }
 
     public void logNotificationReceivedLightTickleEvent(String notificationId) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
         notificationEventInfo.notificationId = notificationId;
         notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.RECEIVED_LIGHT_TICKLE;
         MusicClientEvent musicClientEvent = new MusicClientEvent();
@@ -1597,7 +1596,7 @@ public class MusicEventLogger {
     }
 
     public void logNotificationFetchedEvent(String notificationId, boolean notificationAvailable, PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo.UnavailableReason unavailableReason, String pcampaignId) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
         notificationEventInfo.notificationId = notificationId;
         notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.RECEIVED_LIGHT_TICKLE;
         PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo.Builder unavailableReason2 = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.FetchedNotificationInfo.newBuilder().setNotificationAvailable(notificationAvailable).setUnavailableReason(unavailableReason);
@@ -1611,7 +1610,7 @@ public class MusicEventLogger {
     }
 
     public void logNotificationScheduledToBeShownEvent(String notificationId) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
         notificationEventInfo.notificationId = notificationId;
         notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.SCHEDULED_TO_BE_SHOWN;
         MusicClientEvent musicClientEvent = new MusicClientEvent();
@@ -1620,7 +1619,7 @@ public class MusicEventLogger {
     }
 
     public void logNotificationShownEvent(String notificationId) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
         notificationEventInfo.notificationId = notificationId;
         notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.SHOWN;
         MusicClientEvent musicClientEvent = new MusicClientEvent();
@@ -1629,7 +1628,7 @@ public class MusicEventLogger {
     }
 
     public void logNotificationUnsupportedEvent(String notificationId, PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo.Reason reason) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
         notificationEventInfo.notificationId = notificationId;
         notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.UNSUPPORTED_NOTIFICATION;
         notificationEventInfo.unsupportedNotificationInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.UnsupportedNotificationInfo.newBuilder().setReason(reason).build();
@@ -1639,10 +1638,10 @@ public class MusicEventLogger {
     }
 
     public void logNotificationClickedEvent(String notificationId, String pcampaignId, String clickUrl, boolean isInternalLink) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
         notificationEventInfo.notificationId = notificationId;
         notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.CLICKED;
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo clickedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo clickedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo();
         clickedInfo.pcampaignId = pcampaignId;
         PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.ClickedInfo.ClickAction.newBuilder();
         if (isInternalLink) {
@@ -1658,7 +1657,7 @@ public class MusicEventLogger {
     }
 
     public void logNotificationDismissedEvent(String notificationId, PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo.DismissedReason dismissedReason) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo notificationEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo();
         notificationEventInfo.notificationId = notificationId;
         notificationEventInfo.state = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.State.DISMISSED;
         notificationEventInfo.dismissedInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NotificationEventInfo.DismissedInfo.newBuilder().setDismissedReason(dismissedReason).build();
@@ -1678,9 +1677,9 @@ public class MusicEventLogger {
 
     void logMenuItemClicked(Document doc, PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.ClickedOption clickedOption) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.CARD_CLICKED;
-        musicClientEvent.navigationEvent.cardClickedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
+        musicClientEvent.navigationEvent.cardClickedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
         musicClientEvent.navigationEvent.cardClickedInfo.directClick = false;
         musicClientEvent.navigationEvent.cardClickedInfo.card = convertDocumentToCard(doc);
         musicClientEvent.navigationEvent.cardClickedInfo.clickedOption = clickedOption;
@@ -1701,9 +1700,9 @@ public class MusicEventLogger {
 
     void logCardPlayIconClicked(Document doc) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.CARD_CLICKED;
-        musicClientEvent.navigationEvent.cardClickedInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
+        musicClientEvent.navigationEvent.cardClickedInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.CardClickedInfo();
         musicClientEvent.navigationEvent.cardClickedInfo.directClick = false;
         musicClientEvent.navigationEvent.cardClickedInfo.card = convertDocumentToCard(doc);
         musicClientEvent.navigationEvent.cardClickedInfo.clickedOption = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.ClickedOption.PLAY_ICON;
@@ -1748,7 +1747,7 @@ public class MusicEventLogger {
             Log.w("MusicLogger", sb.toString());
         }
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.latencyEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
+        musicClientEvent.latencyEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
         musicClientEvent.latencyEventInfo.latencyEventType = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.LatencyEventType.ANDROID_LISTEN_NOW_LAUNCHER_STARTUP;
         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.newBuilder();
         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.Timestamps.Builder newBuilder2 = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidListenNowLauncherStartupLatency.Timestamps.newBuilder();
@@ -1767,7 +1766,7 @@ public class MusicEventLogger {
             Log.w("MusicLogger", sb.toString());
         }
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.latencyEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
+        musicClientEvent.latencyEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo();
         musicClientEvent.latencyEventInfo.latencyEventType = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.LatencyEventType.ANDROID_ADAPTIVE_HOME_LAUNCHER_STARTUP;
         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.newBuilder();
         PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.Timestamps.Builder newBuilder2 = PlayMusicLogClient.PlaylogMusicClientExtension.LatencyEventInfo.AndroidAdaptiveHomeLauncherStartupLatency.Timestamps.newBuilder();
@@ -1788,13 +1787,13 @@ public class MusicEventLogger {
 
     public void logAndroidDebugEvent(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo.AndroidDebugEventType eventType) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.debugEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo();
+        musicClientEvent.debugEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo();
         musicClientEvent.debugEventInfo.debugEventType = PlayMusicLogClient.PlaylogMusicClientExtension.DebugEventInfo.DebugEventType.ANDROID_DEBUG_EVENT;
         musicClientEvent.debugEventInfo.androidDebugEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidDebugEventInfo.newBuilder().setAndroidDebugEventType(eventType).build();
         logEvent(musicClientEvent);
     }
 
-    public void logCastSenderEventInfo(PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo) {
+    public void logCastSenderEventInfo(com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo castSenderEventInfo) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
         castSenderEventInfo.senderType = PlayMusicLogClient.PlaylogMusicClientExtension.CastSenderEventInfo.SenderType.ANDROID;
         musicClientEvent.castSenderEventInfo = castSenderEventInfo;
@@ -1802,9 +1801,9 @@ public class MusicEventLogger {
     }
 
     public void logMediaBrowserOnGetRootEvent(String packageName, Bundle rootHints) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
         MusicClientEvent publicApiEvent = getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.MEDIA_BROWSER, androidGpmApiUseInfo);
-        androidGpmApiUseInfo.mediaBrowserEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo();
+        androidGpmApiUseInfo.mediaBrowserEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo();
         androidGpmApiUseInfo.mediaBrowserEventInfo.mediaBrowserEventType = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.MediaBrowserEventType.GET_ROOT;
         if (rootHints != null) {
             PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.BrowseTreeInfo.newBuilder();
@@ -1823,8 +1822,8 @@ public class MusicEventLogger {
     }
 
     public void logMediaBrowserAccessDeniedEvent(String packageName) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
-        androidGpmApiUseInfo.mediaBrowserEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
+        androidGpmApiUseInfo.mediaBrowserEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo();
         androidGpmApiUseInfo.mediaBrowserEventInfo.mediaBrowserEventType = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaBrowserEventInfo.MediaBrowserEventType.MEDIA_BROWSER_ACCESS_DENIED;
         logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.MEDIA_BROWSER, androidGpmApiUseInfo));
     }
@@ -1833,14 +1832,14 @@ public class MusicEventLogger {
         if (eventType == PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.MediaSessionEventType.MEDIA_SESSION_ACCESS_DENIED) {
             throw new IllegalArgumentException("Use the access denied version of this log function");
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
         androidGpmApiUseInfo.mediaSessionEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.newBuilder().setMediaSessionEventType(eventType).build();
         logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.MEDIA_SESSION, androidGpmApiUseInfo));
     }
 
     public void logMediaSessionAccessDeniedEvent(String packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.MediaSessionEventType deniedEventType) {
         Preconditions.checkNotNull(deniedEventType);
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
         androidGpmApiUseInfo.mediaSessionEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.newBuilder().setMediaSessionEventType(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.MediaSessionEventInfo.MediaSessionEventType.MEDIA_SESSION_ACCESS_DENIED).setMediaSessionAccessDeniedEvent(deniedEventType).build();
         logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.MEDIA_SESSION, androidGpmApiUseInfo));
     }
@@ -1850,13 +1849,13 @@ public class MusicEventLogger {
             logPublicContentProviderAccessDeniedEvent(packageName);
             return;
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
         androidGpmApiUseInfo.contentProviderEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.newBuilder().setContentProviderEventType(eventType).build();
         logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.CONTENT_PROVIDER, androidGpmApiUseInfo));
     }
 
     public void logPublicContentProviderAccessDeniedEvent(String packageName) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo androidGpmApiUseInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo();
         androidGpmApiUseInfo.contentProviderEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.newBuilder().setContentProviderEventType(PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.ContentProviderEventInfo.ContentProviderEventType.WHITELIST_ACCESS_DENIED).build();
         logEvent(getPublicApiEvent(packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType.CONTENT_PROVIDER, androidGpmApiUseInfo));
     }
@@ -1879,7 +1878,7 @@ public class MusicEventLogger {
 
     private MusicClientEvent createPreviewPlayerEvent(PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo.PreviewPlayerEventType eventType) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
-        musicClientEvent.navigationEvent = new PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
+        musicClientEvent.navigationEvent = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo();
         musicClientEvent.navigationEvent.navigationEventType = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.NavigationEventType.PREVIEW_PLAYER_EVENT;
         musicClientEvent.navigationEvent.previewPlayerEventInfo = PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.PreviewPlayerEventInfo.newBuilder().setPreviewPlayerEventType(eventType).build();
         return musicClientEvent;
@@ -2057,7 +2056,7 @@ public class MusicEventLogger {
         return newBuilder.build();
     }
 
-    private static MusicClientEvent getPublicApiEvent(String packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType eventType, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo useInfo) {
+    private static MusicClientEvent getPublicApiEvent(String packageName, PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo.AndroidGpmApiUseType eventType, com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.AndroidGpmApiUseInfo useInfo) {
         MusicClientEvent musicClientEvent = new MusicClientEvent();
         useInfo.androidGpmApiUseType = eventType;
         useInfo.callingPackageInfo = getPublicApiCallingPackage(packageName);
@@ -2163,9 +2162,9 @@ public class MusicEventLogger {
         }
     }
 
-    private PlayMusicLogClient.PlaylogMusicClientExtension.Card convertDocumentToCard(Document doc) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new PlayMusicLogClient.PlaylogMusicClientExtension.Card();
-        card.container = new PlayMusicLogClient.PlaylogMusicClientExtension.Container();
+    private com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card convertDocumentToCard(Document doc) {
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card card = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Card();
+        card.container = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container();
         PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.newBuilder();
         switch (AnonymousClass28.$SwitchMap$com$google$android$music$document$Document$Type[doc.getType().ordinal()]) {
             case 1:
@@ -2469,12 +2468,12 @@ public class MusicEventLogger {
         }
     }
 
-    private PlayMusicLogClient.PlaylogMusicClientExtension.Container translateContainerDescriptor(ContainerDescriptor containerDescriptor, MusicFile musicFile) {
+    private com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container translateContainerDescriptor(ContainerDescriptor containerDescriptor, MusicFile musicFile) {
         int i;
         if (containerDescriptor == null) {
             return null;
         }
-        PlayMusicLogClient.PlaylogMusicClientExtension.Container container = new PlayMusicLogClient.PlaylogMusicClientExtension.Container();
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container container = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.Container();
         PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.Builder newBuilder = PlayMusicLogClient.PlaylogMusicClientExtension.ContainerId.newBuilder();
         switch (AnonymousClass28.$SwitchMap$com$google$android$music$store$ContainerDescriptor$Type[containerDescriptor.getType().ordinal()]) {
             case 1:
@@ -2823,8 +2822,8 @@ public class MusicEventLogger {
         return PlayMusicLogClient.PlaylogMusicClientExtension.ActivityEventInfo.EventType.CANCELLATION;
     }
 
-    private PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo translateLinkDetails(SignupLinkDetailsTemplateJson linkDetailsTemplate) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo offerTemplateLinkInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo();
+    private com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo translateLinkDetails(SignupLinkDetailsTemplateJson linkDetailsTemplate) {
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo offerTemplateLinkInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo();
         if (linkDetailsTemplate == null || !linkDetailsTemplate.isValid()) {
             return offerTemplateLinkInfo;
         }
@@ -2860,8 +2859,8 @@ public class MusicEventLogger {
         return PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.AcquireType.PURCHASE;
     }
 
-    private PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo translateOfferTemplate(SignupOfferTemplateJson offerTemplate) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo offerTemplateInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo();
+    private com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo translateOfferTemplate(SignupOfferTemplateJson offerTemplate) {
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo offerTemplateInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo();
         if (offerTemplate != null && offerTemplate.isValid()) {
             offerTemplateInfo.id = offerTemplate.mOfferTemplateId;
             offerTemplateInfo.type = translateTemplateType(offerTemplate.mType);
@@ -2908,7 +2907,7 @@ public class MusicEventLogger {
         }
     }
 
-    private PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo[] generateLinkInfo(SignupOfferTemplateJson offerTemplate) {
+    private com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo[] generateLinkInfo(SignupOfferTemplateJson offerTemplate) {
         ArrayList arrayList = new ArrayList();
         if (offerTemplate != null && offerTemplate.isValid()) {
             int i = offerTemplate.mType;
@@ -2936,7 +2935,7 @@ public class MusicEventLogger {
                 arrayList.add(translateLinkDetails(signupOfferErrorTemplateJson.linkDetails_cancel));
             }
         }
-        return (PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo[]) arrayList.toArray(new PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo[arrayList.size()]);
+        return (com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo[]) arrayList.toArray(new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.SignupEventInfo.OfferTemplateInfo.OfferTemplateLinkInfo[arrayList.size()]);
     }
 
     private static PlayMusicLogClient.PlaylogMusicClientExtension.NavigationEventInfo.SoundSearchInfo.SoundSearchOutcome translateNonEmptySoundSearchResult(SoundSearchContract.SoundSearchResultStatus status) {
@@ -3296,8 +3295,8 @@ public class MusicEventLogger {
         return PlayMusicLogClient.PlaylogMusicClientExtension.Controller.DEFAULT;
     }
 
-    private PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo fillCommonPlaybackErrorFields(final boolean isRemote, final long positionMillis, final PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer, final PlayerError.Type errorCode) {
-        PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo = new PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
+    private com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo fillCommonPlaybackErrorFields(final boolean isRemote, final long positionMillis, final PlayMusicLogClient.PlaylogMusicClientExtension.AudioPlayer audioPlayer, final PlayerError.Type errorCode) {
+        com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo playerEventInfo = new com.google.wireless.android.skyjam.proto.log.client.nano.PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo();
         playerEventInfo.playerEventType = PlayMusicLogClient.PlaylogMusicClientExtension.PlayerEventInfo.PlayerEventType.ERROR;
         playerEventInfo.isRemote = Boolean.valueOf(isRemote);
         playerEventInfo.audioPlayer = audioPlayer;

@@ -58,7 +58,7 @@ public final class MemoryMetricService extends AbstractMetricService {
     /* JADX INFO: Access modifiers changed from: package-private */
     public synchronized void startMonitoring() {
         if (!isShutdown() && this.metricMonitor == null) {
-            MemoryMetricMonitor memoryMetricMonitor = new MemoryMetricMonitor(new MemoryMetricMonitor.Callback(this) { // from class: com.google.android.libraries.performance.primes.MemoryMetricService$$Lambda$1
+            MemoryMetricMonitor memoryMetricMonitor = new MemoryMetricMonitor(new MemoryMetricMonitor.Callback() { // from class: com.google.android.libraries.performance.primes.MemoryMetricService$$Lambda$1
                 private final MemoryMetricService arg$1;
 
                 /* JADX INFO: Access modifiers changed from: package-private */
@@ -93,7 +93,7 @@ public final class MemoryMetricService extends AbstractMetricService {
         if (!shouldRecord()) {
             return Futures.immediateFuture(null);
         }
-        return Futures.submitAsync(new AsyncCallable(this, metricExtension, customEventName, eventCode, isEventNameConstant, activityName) { // from class: com.google.android.libraries.performance.primes.MemoryMetricService$$Lambda$7
+        return Futures.submitAsync(new AsyncCallable() { // from class: com.google.android.libraries.performance.primes.MemoryMetricService$$Lambda$7
             private final MemoryMetricService arg$1;
             private final ExtensionMetric.MetricExtension arg$2;
             private final String arg$3;

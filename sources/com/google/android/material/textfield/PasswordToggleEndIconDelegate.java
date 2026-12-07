@@ -42,7 +42,7 @@ public class PasswordToggleEndIconDelegate extends EndIconDelegate {
                 editText.addTextChangedListener(PasswordToggleEndIconDelegate.this.textWatcher);
             }
         };
-        this.onEndIconChangedListener = new TextInputLayout.OnEndIconChangedListener(this) { // from class: com.google.android.material.textfield.PasswordToggleEndIconDelegate.3
+        this.onEndIconChangedListener = new TextInputLayout.OnEndIconChangedListener() { // from class: com.google.android.material.textfield.PasswordToggleEndIconDelegate.3
             @Override // com.google.android.material.textfield.TextInputLayout.OnEndIconChangedListener
             public void onEndIconChanged(TextInputLayout textInputLayout2, int previousIcon) {
                 EditText editText = textInputLayout2.getEditText();

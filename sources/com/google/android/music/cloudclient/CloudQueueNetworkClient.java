@@ -187,7 +187,7 @@ public class CloudQueueNetworkClient {
         if (LOGV) {
             Log.d("CloudQueueNetworkClient", "Copying local queue to cloud queue tables, not interfacing with the network");
         }
-        return this.mExecutorService.submit(new Callable<Void>(this) { // from class: com.google.android.music.cloudclient.CloudQueueNetworkClient.6
+        return this.mExecutorService.submit(new Callable<Void>() { // from class: com.google.android.music.cloudclient.CloudQueueNetworkClient.6
             @Override // java.util.concurrent.Callable
             public Void call() throws Exception {
                 requestHandler.get();

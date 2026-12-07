@@ -302,7 +302,7 @@ public abstract class PlayLoggingClient {
                         PlayLoggingClient.ClientInfo clientInfo = (PlayLoggingClient.ClientInfo) input.readMessageLite(PlayLoggingClient.ClientInfo.parser());
                         PlayLoggingClient.ClientInfo clientInfo2 = this.clientInfo;
                         if (clientInfo2 != null) {
-                            clientInfo = clientInfo2.toBuilder().mergeFrom((PlayLoggingClient.ClientInfo.Builder) clientInfo).build();
+                            clientInfo = clientInfo2.toBuilder().mergeFrom(clientInfo).build();
                         }
                         this.clientInfo = clientInfo;
                         break;
@@ -1566,7 +1566,7 @@ public abstract class PlayLoggingClient {
                         PlayLoggingClient.DeviceStatus deviceStatus = (PlayLoggingClient.DeviceStatus) input.readMessageLite(PlayLoggingClient.DeviceStatus.parser());
                         PlayLoggingClient.DeviceStatus deviceStatus2 = this.deviceStatus;
                         if (deviceStatus2 != null) {
-                            deviceStatus = deviceStatus2.toBuilder().mergeFrom((PlayLoggingClient.DeviceStatus.Builder) deviceStatus).build();
+                            deviceStatus = deviceStatus2.toBuilder().mergeFrom(deviceStatus).build();
                         }
                         this.deviceStatus = deviceStatus;
                         break;
@@ -2005,7 +2005,7 @@ public abstract class PlayLoggingClient {
                         PlayLoggingClient.ActiveExperiments activeExperiments = (PlayLoggingClient.ActiveExperiments) input.readMessageLite(PlayLoggingClient.ActiveExperiments.parser());
                         PlayLoggingClient.ActiveExperiments activeExperiments2 = this.exp;
                         if (activeExperiments2 != null) {
-                            activeExperiments = activeExperiments2.toBuilder().mergeFrom((PlayLoggingClient.ActiveExperiments.Builder) activeExperiments).build();
+                            activeExperiments = activeExperiments2.toBuilder().mergeFrom(activeExperiments).build();
                         }
                         this.exp = activeExperiments;
                         break;
@@ -2047,7 +2047,7 @@ public abstract class PlayLoggingClient {
                         PlayLoggingClient.ClientInfo clientInfo = (PlayLoggingClient.ClientInfo) input.readMessageLite(PlayLoggingClient.ClientInfo.parser());
                         PlayLoggingClient.ClientInfo clientInfo2 = this.clientInfo;
                         if (clientInfo2 != null) {
-                            clientInfo = clientInfo2.toBuilder().mergeFrom((PlayLoggingClient.ClientInfo.Builder) clientInfo).build();
+                            clientInfo = clientInfo2.toBuilder().mergeFrom(clientInfo).build();
                         }
                         this.clientInfo = clientInfo;
                         break;
@@ -2511,7 +2511,7 @@ public abstract class PlayLoggingClient {
                         PlayLoggingClient.NetworkInfo networkInfo = (PlayLoggingClient.NetworkInfo) input.readMessageLite(PlayLoggingClient.NetworkInfo.parser());
                         PlayLoggingClient.NetworkInfo networkInfo2 = this.networkInfo;
                         if (networkInfo2 != null) {
-                            networkInfo = networkInfo2.toBuilder().mergeFrom((PlayLoggingClient.NetworkInfo.Builder) networkInfo).build();
+                            networkInfo = networkInfo2.toBuilder().mergeFrom(networkInfo).build();
                         }
                         this.networkInfo = networkInfo;
                         break;
@@ -2519,7 +2519,7 @@ public abstract class PlayLoggingClient {
                         PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo = (PlayLoggingClient.PlayPassSubscriptionInfo) input.readMessageLite(PlayLoggingClient.PlayPassSubscriptionInfo.parser());
                         PlayLoggingClient.PlayPassSubscriptionInfo playPassSubscriptionInfo2 = this.playPassSubscriptionInfo;
                         if (playPassSubscriptionInfo2 != null) {
-                            playPassSubscriptionInfo = playPassSubscriptionInfo2.toBuilder().mergeFrom((PlayLoggingClient.PlayPassSubscriptionInfo.Builder) playPassSubscriptionInfo).build();
+                            playPassSubscriptionInfo = playPassSubscriptionInfo2.toBuilder().mergeFrom(playPassSubscriptionInfo).build();
                         }
                         this.playPassSubscriptionInfo = playPassSubscriptionInfo;
                         break;

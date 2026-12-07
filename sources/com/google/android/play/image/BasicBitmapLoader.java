@@ -244,7 +244,7 @@ public class BasicBitmapLoader implements BitmapLoader {
             return basicBitmapContainer;
         }
         this.mTentativeGcRunner.onAllocatingSoon(requestWidth * requestHeight * 2);
-        ImageRequest createImageRequest = createImageRequest(imageRequestData, new Response.Listener(this, imageRequestData) { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$0
+        ImageRequest createImageRequest = createImageRequest(imageRequestData, new Response.Listener() { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$0
             private final BasicBitmapLoader arg$1;
             private final BasicBitmapLoader.ImageRequestData arg$2;
 
@@ -258,7 +258,7 @@ public class BasicBitmapLoader implements BitmapLoader {
             public void onResponse(Object obj) {
                 this.arg$1.lambda$get$0$BasicBitmapLoader(this.arg$2, (Bitmap) obj);
             }
-        }, new Response.ErrorListener(this, sizeAdjustedUrl) { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$1
+        }, new Response.ErrorListener() { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$1
             private final BasicBitmapLoader arg$1;
             private final String arg$2;
 
@@ -348,7 +348,7 @@ public class BasicBitmapLoader implements BitmapLoader {
     }
 
     private void directlyDeliverResponse(final RequestListenerWrapper wrapper) {
-        this.mHandler.post(new Runnable(this, wrapper) { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$2
+        this.mHandler.post(new Runnable() { // from class: com.google.android.play.image.BasicBitmapLoader$$Lambda$2
             private final BasicBitmapLoader arg$1;
             private final RequestListenerWrapper arg$2;
 

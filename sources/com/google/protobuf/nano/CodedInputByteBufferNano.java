@@ -250,7 +250,7 @@ public final class CodedInputByteBufferNano {
 
     public <T extends GeneratedMessageLite<T, ?>> T readMessageLite(Parser<T> parser) throws IOException {
         try {
-            T t = (T) getCodedInputStream().readMessage(parser, ExtensionRegistryLite.getGeneratedRegistry());
+            T t = (T) getCodedInputStream().readMessage(parser, BlazeGeneratedExtensionRegistryLiteLoader.getGeneratedRegistry());
             skipField(this.lastTag);
             return t;
         } catch (InvalidProtocolBufferException e) {
@@ -260,7 +260,7 @@ public final class CodedInputByteBufferNano {
 
     public <T extends GeneratedMessageLite<T, ?>> T readGroupLite(final Parser<T> parser, final int fieldNumber) throws IOException {
         try {
-            T t = (T) getCodedInputStream().readGroup(fieldNumber, parser, ExtensionRegistryLite.getGeneratedRegistry());
+            T t = (T) getCodedInputStream().readGroup(fieldNumber, parser, BlazeGeneratedExtensionRegistryLiteLoader.getGeneratedRegistry());
             skipField(this.lastTag);
             return t;
         } catch (InvalidProtocolBufferException e) {

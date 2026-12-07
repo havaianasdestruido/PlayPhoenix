@@ -5,7 +5,6 @@ import com.google.android.play.analytics.nano.Metalog;
 import com.google.android.play.utils.PlayCommonLog;
 import com.google.protobuf.nano.MessageNano;
 import com.google.wireless.android.play.logging.proto.ConnectionTypeProto;
-import com.google.wireless.android.play.logging.proto.Metalog;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -61,12 +60,12 @@ public class MetalogHelper {
         return this.mMetalog;
     }
 
-    public void addException(Metalog.PlayMetalog.Exception exception) {
+    public void addException(com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception exception) {
         if (this.mMetalog.exceptions.length >= 1000) {
             return;
         }
         Metalog.PlayMetalog playMetalog = this.mMetalog;
-        playMetalog.exceptions = (Metalog.PlayMetalog.Exception[]) safeAddElementToArray(playMetalog.exceptions, exception);
+        playMetalog.exceptions = (com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[]) safeAddElementToArray(playMetalog.exceptions, exception);
         saveDelayed();
     }
 
@@ -145,15 +144,15 @@ public class MetalogHelper {
         saveDelayed();
     }
 
-    public void addFlushReason(Metalog.LogsUploadAttempt.FlushReason flushReason) {
+    public void addFlushReason(com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason flushReason) {
         Metalog.LogsUploadAttempt logsUploadAttempt = this.mNextUploadAttempt;
-        logsUploadAttempt.flushReasons = (Metalog.LogsUploadAttempt.FlushReason[]) safeAddElementToArray(logsUploadAttempt.flushReasons, flushReason);
+        logsUploadAttempt.flushReasons = (com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[]) safeAddElementToArray(logsUploadAttempt.flushReasons, flushReason);
         saveDelayed();
     }
 
-    public void addFlushException(Metalog.LogsUploadAttempt.Exception exception) {
+    public void addFlushException(com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception exception) {
         Metalog.LogsUploadAttempt logsUploadAttempt = this.mNextUploadAttempt;
-        logsUploadAttempt.exceptions = (Metalog.LogsUploadAttempt.Exception[]) safeAddElementToArray(logsUploadAttempt.exceptions, exception);
+        logsUploadAttempt.exceptions = (com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[]) safeAddElementToArray(logsUploadAttempt.exceptions, exception);
         saveDelayed();
     }
 
@@ -162,9 +161,9 @@ public class MetalogHelper {
         saveDelayed();
     }
 
-    public void addUploadException(Metalog.LogsUploadAttempt.Exception exception) {
+    public void addUploadException(com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception exception) {
         Metalog.LogsUploadAttempt logsUploadAttempt = this.mUploadAttempt;
-        logsUploadAttempt.exceptions = (Metalog.LogsUploadAttempt.Exception[]) safeAddElementToArray(logsUploadAttempt.exceptions, exception);
+        logsUploadAttempt.exceptions = (com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[]) safeAddElementToArray(logsUploadAttempt.exceptions, exception);
         saveDelayed();
     }
 

@@ -458,7 +458,7 @@ public abstract class FilterRules {
                         FilterRules.Rule rule = (FilterRules.Rule) input.readMessageLite(FilterRules.Rule.parser());
                         FilterRules.Rule rule2 = this.rule;
                         if (rule2 != null) {
-                            rule = rule2.toBuilder().mergeFrom((FilterRules.Rule.Builder) rule).build();
+                            rule = rule2.toBuilder().mergeFrom(rule).build();
                         }
                         this.rule = rule;
                         break;
@@ -506,7 +506,7 @@ public abstract class FilterRules {
                         FilterRules.FilterEvaluationInfo filterEvaluationInfo = (FilterRules.FilterEvaluationInfo) input.readMessageLite(FilterRules.FilterEvaluationInfo.parser());
                         FilterRules.FilterEvaluationInfo filterEvaluationInfo2 = this.filterInfo;
                         if (filterEvaluationInfo2 != null) {
-                            filterEvaluationInfo = filterEvaluationInfo2.toBuilder().mergeFrom((FilterRules.FilterEvaluationInfo.Builder) filterEvaluationInfo).build();
+                            filterEvaluationInfo = filterEvaluationInfo2.toBuilder().mergeFrom(filterEvaluationInfo).build();
                         }
                         this.filterInfo = filterEvaluationInfo;
                         break;
@@ -514,7 +514,7 @@ public abstract class FilterRules {
                         Ownership.OwnershipInfo ownershipInfo = (Ownership.OwnershipInfo) input.readMessageLite(Ownership.OwnershipInfo.parser());
                         Ownership.OwnershipInfo ownershipInfo2 = this.ownershipInfo;
                         if (ownershipInfo2 != null) {
-                            ownershipInfo = ownershipInfo2.toBuilder().mergeFrom((Ownership.OwnershipInfo.Builder) ownershipInfo).build();
+                            ownershipInfo = ownershipInfo2.toBuilder().mergeFrom(ownershipInfo).build();
                         }
                         this.ownershipInfo = ownershipInfo;
                         break;
@@ -540,7 +540,7 @@ public abstract class FilterRules {
                         MessageSet messageSet = (MessageSet) input.readMessageLite(MessageSet.parser());
                         MessageSet messageSet2 = this.backendAvailability;
                         if (messageSet2 != null) {
-                            messageSet = (MessageSet) ((MessageSet.Builder) ((MessageSet.Builder) messageSet2.toBuilder()).mergeFrom((MessageSet.Builder) messageSet)).build();
+                            messageSet = (MessageSet) ((MessageSet.Builder) ((MessageSet.Builder) messageSet2.toBuilder()).mergeFrom(messageSet)).build();
                         }
                         this.backendAvailability = messageSet;
                         break;
@@ -552,7 +552,7 @@ public abstract class FilterRules {
                         FamilySharingState familySharingState = (FamilySharingState) input.readMessageLite(FamilySharingState.parser());
                         FamilySharingState familySharingState2 = this.familySharingState;
                         if (familySharingState2 != null) {
-                            familySharingState = familySharingState2.toBuilder().mergeFrom((FamilySharingState.Builder) familySharingState).build();
+                            familySharingState = familySharingState2.toBuilder().mergeFrom(familySharingState).build();
                         }
                         this.familySharingState = familySharingState;
                         break;
@@ -560,7 +560,7 @@ public abstract class FilterRules {
                         Common.FamilyShareability familyShareability = (Common.FamilyShareability) input.readMessageLite(Common.FamilyShareability.parser());
                         Common.FamilyShareability familyShareability2 = this.familyShareability;
                         if (familyShareability2 != null) {
-                            familyShareability = familyShareability2.toBuilder().mergeFrom((Common.FamilyShareability.Builder) familyShareability).build();
+                            familyShareability = familyShareability2.toBuilder().mergeFrom(familyShareability).build();
                         }
                         this.familyShareability = familyShareability;
                         break;
@@ -572,7 +572,7 @@ public abstract class FilterRules {
                         FilterRules.AvailabilityIssue availabilityIssue = (FilterRules.AvailabilityIssue) input.readMessageLite(FilterRules.AvailabilityIssue.parser());
                         FilterRules.AvailabilityIssue availabilityIssue2 = this.issue;
                         if (availabilityIssue2 != null) {
-                            availabilityIssue = availabilityIssue2.toBuilder().mergeFrom((FilterRules.AvailabilityIssue.Builder) availabilityIssue).build();
+                            availabilityIssue = availabilityIssue2.toBuilder().mergeFrom(availabilityIssue).build();
                         }
                         this.issue = availabilityIssue;
                         break;

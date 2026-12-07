@@ -46,7 +46,7 @@ public final class LazyMetricServices {
         this.primesFlags = primesFlags;
         this.sharedPreferences = sharedPreferences;
         this.shutdown = shutdown;
-        this.metricStamperSupplier = Suppliers.memoize(new Supplier<MetricStamper>(this) { // from class: com.google.android.libraries.performance.primes.LazyMetricServices.1
+        this.metricStamperSupplier = Suppliers.memoize(new Supplier<MetricStamper>() { // from class: com.google.android.libraries.performance.primes.LazyMetricServices.1
             /* JADX WARN: Can't rename method to resolve collision */
             @Override // com.google.common.base.Supplier
             public MetricStamper get() {

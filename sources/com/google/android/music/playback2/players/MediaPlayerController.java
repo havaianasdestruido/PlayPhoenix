@@ -785,7 +785,7 @@ public class MediaPlayerController implements PlayerController {
                 if (mediaPlayerDataSource == null || Build.VERSION.SDK_INT < 23) {
                     this.mNextPlayer.prepareAsync();
                 } else {
-                    mediaPlayerDataSource.prepareAsync(this.mNextPlayer, new OnDataSourceError(this) { // from class: com.google.android.music.playback2.players.MediaPlayerController.7
+                    mediaPlayerDataSource.prepareAsync(this.mNextPlayer, new OnDataSourceError() { // from class: com.google.android.music.playback2.players.MediaPlayerController.7
                         @Override // com.google.android.music.playback2.players.MediaPlayerController.OnDataSourceError
                         public void onError(Exception e6) {
                             Log.w("MediaPlayerController", "next player failed to prepare because of exception ", e6);
@@ -847,7 +847,7 @@ public class MediaPlayerController implements PlayerController {
             final int i = this.mState;
             setStateAndNotify(5);
             mediaPlayerWrapper.seekTo((int) positionInMillis);
-            mediaPlayerWrapper.setOnSeekCompleteListener(new MediaPlayer.OnSeekCompleteListener(this, mediaPlayerWrapper, i) { // from class: com.google.android.music.playback2.players.MediaPlayerController$$Lambda$0
+            mediaPlayerWrapper.setOnSeekCompleteListener(new MediaPlayer.OnSeekCompleteListener() { // from class: com.google.android.music.playback2.players.MediaPlayerController$$Lambda$0
                 private final MediaPlayerController arg$1;
                 private final MediaPlayerWrapper arg$2;
                 private final int arg$3;

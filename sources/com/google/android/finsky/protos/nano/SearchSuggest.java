@@ -290,7 +290,7 @@ public abstract class SearchSuggest {
                         SearchSuggest.NavSuggestion navSuggestion = (SearchSuggest.NavSuggestion) input.readMessageLite(SearchSuggest.NavSuggestion.parser());
                         SearchSuggest.NavSuggestion navSuggestion2 = this.navSuggestion;
                         if (navSuggestion2 != null) {
-                            navSuggestion = navSuggestion2.toBuilder().mergeFrom((SearchSuggest.NavSuggestion.Builder) navSuggestion).build();
+                            navSuggestion = navSuggestion2.toBuilder().mergeFrom(navSuggestion).build();
                         }
                         this.navSuggestion = navSuggestion;
                         break;
@@ -302,7 +302,7 @@ public abstract class SearchSuggest {
                         Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                         Common.Image image2 = this.image;
                         if (image2 != null) {
-                            image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                            image = image2.toBuilder().mergeFrom(image).build();
                         }
                         this.image = image;
                         break;

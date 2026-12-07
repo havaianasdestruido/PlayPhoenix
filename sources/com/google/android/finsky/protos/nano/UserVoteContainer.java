@@ -163,7 +163,7 @@ public final class UserVoteContainer extends ExtendableMessageNano<UserVoteConta
                 Timestamp timestamp = (Timestamp) input.readMessageLite(Timestamp.parser());
                 Timestamp timestamp2 = this.endTime;
                 if (timestamp2 != null) {
-                    timestamp = timestamp2.toBuilder().mergeFrom((Timestamp.Builder) timestamp).build();
+                    timestamp = timestamp2.toBuilder().mergeFrom(timestamp).build();
                 }
                 this.endTime = timestamp;
             } else if (readTag == 34) {

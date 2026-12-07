@@ -961,7 +961,7 @@ public abstract class ResolveLink {
                         ResolveLink.DirectPurchase directPurchase = (ResolveLink.DirectPurchase) input.readMessageLite(ResolveLink.DirectPurchase.parser());
                         ResolveLink.DirectPurchase directPurchase2 = this.directPurchase;
                         if (directPurchase2 != null) {
-                            directPurchase = directPurchase2.toBuilder().mergeFrom((ResolveLink.DirectPurchase.Builder) directPurchase).build();
+                            directPurchase = directPurchase2.toBuilder().mergeFrom(directPurchase).build();
                         }
                         this.directPurchase = directPurchase;
                         break;
@@ -973,7 +973,7 @@ public abstract class ResolveLink {
                         ResolveLink.RedeemGiftCard redeemGiftCard = (ResolveLink.RedeemGiftCard) input.readMessageLite(ResolveLink.RedeemGiftCard.parser());
                         ResolveLink.RedeemGiftCard redeemGiftCard2 = this.redeemGiftCard;
                         if (redeemGiftCard2 != null) {
-                            redeemGiftCard = redeemGiftCard2.toBuilder().mergeFrom((ResolveLink.RedeemGiftCard.Builder) redeemGiftCard).build();
+                            redeemGiftCard = redeemGiftCard2.toBuilder().mergeFrom(redeemGiftCard).build();
                         }
                         this.redeemGiftCard = redeemGiftCard;
                         break;
@@ -985,7 +985,7 @@ public abstract class ResolveLink {
                         Common.Docid docid = (Common.Docid) input.readMessageLite(Common.Docid.parser());
                         Common.Docid docid2 = this.docid;
                         if (docid2 != null) {
-                            docid = docid2.toBuilder().mergeFrom((Common.Docid.Builder) docid).build();
+                            docid = docid2.toBuilder().mergeFrom(docid).build();
                         }
                         this.docid = docid;
                         break;
@@ -1065,7 +1065,7 @@ public abstract class ResolveLink {
                         ResolveLink.FamilyCreation familyCreation = (ResolveLink.FamilyCreation) input.readMessageLite(ResolveLink.FamilyCreation.parser());
                         ResolveLink.FamilyCreation familyCreation2 = this.familyCreation;
                         if (familyCreation2 != null) {
-                            familyCreation = familyCreation2.toBuilder().mergeFrom((ResolveLink.FamilyCreation.Builder) familyCreation).build();
+                            familyCreation = familyCreation2.toBuilder().mergeFrom(familyCreation).build();
                         }
                         this.familyCreation = familyCreation;
                         break;
@@ -1073,7 +1073,7 @@ public abstract class ResolveLink {
                         ResolveLink.FamilyManagement familyManagement = (ResolveLink.FamilyManagement) input.readMessageLite(ResolveLink.FamilyManagement.parser());
                         ResolveLink.FamilyManagement familyManagement2 = this.familyManagement;
                         if (familyManagement2 != null) {
-                            familyManagement = familyManagement2.toBuilder().mergeFrom((ResolveLink.FamilyManagement.Builder) familyManagement).build();
+                            familyManagement = familyManagement2.toBuilder().mergeFrom(familyManagement).build();
                         }
                         this.familyManagement = familyManagement;
                         break;
@@ -1081,7 +1081,7 @@ public abstract class ResolveLink {
                         ResolveLink.FamilyRemoteEscalation familyRemoteEscalation = (ResolveLink.FamilyRemoteEscalation) input.readMessageLite(ResolveLink.FamilyRemoteEscalation.parser());
                         ResolveLink.FamilyRemoteEscalation familyRemoteEscalation2 = this.familyRemoteEscalation;
                         if (familyRemoteEscalation2 != null) {
-                            familyRemoteEscalation = familyRemoteEscalation2.toBuilder().mergeFrom((ResolveLink.FamilyRemoteEscalation.Builder) familyRemoteEscalation).build();
+                            familyRemoteEscalation = familyRemoteEscalation2.toBuilder().mergeFrom(familyRemoteEscalation).build();
                         }
                         this.familyRemoteEscalation = familyRemoteEscalation;
                         break;
@@ -1089,7 +1089,7 @@ public abstract class ResolveLink {
                         ResolveLink.PlayPassBenefits playPassBenefits = (ResolveLink.PlayPassBenefits) input.readMessageLite(ResolveLink.PlayPassBenefits.parser());
                         ResolveLink.PlayPassBenefits playPassBenefits2 = this.playpassBenefits;
                         if (playPassBenefits2 != null) {
-                            playPassBenefits = playPassBenefits2.toBuilder().mergeFrom((ResolveLink.PlayPassBenefits.Builder) playPassBenefits).build();
+                            playPassBenefits = playPassBenefits2.toBuilder().mergeFrom(playPassBenefits).build();
                         }
                         this.playpassBenefits = playPassBenefits;
                         break;
@@ -1097,7 +1097,7 @@ public abstract class ResolveLink {
                         ResolveLink.UpdateContactEmail updateContactEmail = (ResolveLink.UpdateContactEmail) input.readMessageLite(ResolveLink.UpdateContactEmail.parser());
                         ResolveLink.UpdateContactEmail updateContactEmail2 = this.updateContactEmail;
                         if (updateContactEmail2 != null) {
-                            updateContactEmail = updateContactEmail2.toBuilder().mergeFrom((ResolveLink.UpdateContactEmail.Builder) updateContactEmail).build();
+                            updateContactEmail = updateContactEmail2.toBuilder().mergeFrom(updateContactEmail).build();
                         }
                         this.updateContactEmail = updateContactEmail;
                         break;
@@ -1131,7 +1131,7 @@ public abstract class ResolveLink {
                         ResolveLink.UninstallManagerDestination uninstallManagerDestination = (ResolveLink.UninstallManagerDestination) input.readMessageLite(ResolveLink.UninstallManagerDestination.parser());
                         ResolveLink.UninstallManagerDestination uninstallManagerDestination2 = this.uninstallManagerDestination;
                         if (uninstallManagerDestination2 != null) {
-                            uninstallManagerDestination = uninstallManagerDestination2.toBuilder().mergeFrom((ResolveLink.UninstallManagerDestination.Builder) uninstallManagerDestination).build();
+                            uninstallManagerDestination = uninstallManagerDestination2.toBuilder().mergeFrom(uninstallManagerDestination).build();
                         }
                         this.uninstallManagerDestination = uninstallManagerDestination;
                         break;
@@ -1143,7 +1143,7 @@ public abstract class ResolveLink {
                         ResolveLink.MyAppsLink myAppsLink = (ResolveLink.MyAppsLink) input.readMessageLite(ResolveLink.MyAppsLink.parser());
                         ResolveLink.MyAppsLink myAppsLink2 = this.myAppsLink;
                         if (myAppsLink2 != null) {
-                            myAppsLink = myAppsLink2.toBuilder().mergeFrom((ResolveLink.MyAppsLink.Builder) myAppsLink).build();
+                            myAppsLink = myAppsLink2.toBuilder().mergeFrom(myAppsLink).build();
                         }
                         this.myAppsLink = myAppsLink;
                         break;
@@ -1159,7 +1159,7 @@ public abstract class ResolveLink {
                         ResolveLink.ReactivateSubscription reactivateSubscription = (ResolveLink.ReactivateSubscription) input.readMessageLite(ResolveLink.ReactivateSubscription.parser());
                         ResolveLink.ReactivateSubscription reactivateSubscription2 = this.reactivateSubscription;
                         if (reactivateSubscription2 != null) {
-                            reactivateSubscription = reactivateSubscription2.toBuilder().mergeFrom((ResolveLink.ReactivateSubscription.Builder) reactivateSubscription).build();
+                            reactivateSubscription = reactivateSubscription2.toBuilder().mergeFrom(reactivateSubscription).build();
                         }
                         this.reactivateSubscription = reactivateSubscription;
                         break;
@@ -1167,7 +1167,7 @@ public abstract class ResolveLink {
                         ResolveLink.CancelSubscription cancelSubscription = (ResolveLink.CancelSubscription) input.readMessageLite(ResolveLink.CancelSubscription.parser());
                         ResolveLink.CancelSubscription cancelSubscription2 = this.cancelSubscription;
                         if (cancelSubscription2 != null) {
-                            cancelSubscription = cancelSubscription2.toBuilder().mergeFrom((ResolveLink.CancelSubscription.Builder) cancelSubscription).build();
+                            cancelSubscription = cancelSubscription2.toBuilder().mergeFrom(cancelSubscription).build();
                         }
                         this.cancelSubscription = cancelSubscription;
                         break;
@@ -1175,7 +1175,7 @@ public abstract class ResolveLink {
                         ResolveLink.ConfirmSubscriptionPriceChange confirmSubscriptionPriceChange = (ResolveLink.ConfirmSubscriptionPriceChange) input.readMessageLite(ResolveLink.ConfirmSubscriptionPriceChange.parser());
                         ResolveLink.ConfirmSubscriptionPriceChange confirmSubscriptionPriceChange2 = this.confirmSubscriptionPriceChange;
                         if (confirmSubscriptionPriceChange2 != null) {
-                            confirmSubscriptionPriceChange = confirmSubscriptionPriceChange2.toBuilder().mergeFrom((ResolveLink.ConfirmSubscriptionPriceChange.Builder) confirmSubscriptionPriceChange).build();
+                            confirmSubscriptionPriceChange = confirmSubscriptionPriceChange2.toBuilder().mergeFrom(confirmSubscriptionPriceChange).build();
                         }
                         this.confirmSubscriptionPriceChange = confirmSubscriptionPriceChange;
                         break;
@@ -1187,7 +1187,7 @@ public abstract class ResolveLink {
                         ResolveLink.UpdateSubscriptionInstrument updateSubscriptionInstrument = (ResolveLink.UpdateSubscriptionInstrument) input.readMessageLite(ResolveLink.UpdateSubscriptionInstrument.parser());
                         ResolveLink.UpdateSubscriptionInstrument updateSubscriptionInstrument2 = this.updateSubscriptionInstrument;
                         if (updateSubscriptionInstrument2 != null) {
-                            updateSubscriptionInstrument = updateSubscriptionInstrument2.toBuilder().mergeFrom((ResolveLink.UpdateSubscriptionInstrument.Builder) updateSubscriptionInstrument).build();
+                            updateSubscriptionInstrument = updateSubscriptionInstrument2.toBuilder().mergeFrom(updateSubscriptionInstrument).build();
                         }
                         this.updateSubscriptionInstrument = updateSubscriptionInstrument;
                         break;
@@ -1199,7 +1199,7 @@ public abstract class ResolveLink {
                         ResolveLink.SettingsLink settingsLink = (ResolveLink.SettingsLink) input.readMessageLite(ResolveLink.SettingsLink.parser());
                         ResolveLink.SettingsLink settingsLink2 = this.settingsLink;
                         if (settingsLink2 != null) {
-                            settingsLink = settingsLink2.toBuilder().mergeFrom((ResolveLink.SettingsLink.Builder) settingsLink).build();
+                            settingsLink = settingsLink2.toBuilder().mergeFrom(settingsLink).build();
                         }
                         this.settingsLink = settingsLink;
                         break;
@@ -1207,7 +1207,7 @@ public abstract class ResolveLink {
                         ResolveLink.LoyaltyHome loyaltyHome = (ResolveLink.LoyaltyHome) input.readMessageLite(ResolveLink.LoyaltyHome.parser());
                         ResolveLink.LoyaltyHome loyaltyHome2 = this.loyaltyHome;
                         if (loyaltyHome2 != null) {
-                            loyaltyHome = loyaltyHome2.toBuilder().mergeFrom((ResolveLink.LoyaltyHome.Builder) loyaltyHome).build();
+                            loyaltyHome = loyaltyHome2.toBuilder().mergeFrom(loyaltyHome).build();
                         }
                         this.loyaltyHome = loyaltyHome;
                         break;
@@ -1219,7 +1219,7 @@ public abstract class ResolveLink {
                         InitiateAcquire initiateAcquire = (InitiateAcquire) input.readMessageLite(InitiateAcquire.parser());
                         InitiateAcquire initiateAcquire2 = this.initiateAcquire;
                         if (initiateAcquire2 != null) {
-                            initiateAcquire = initiateAcquire2.toBuilder().mergeFrom((InitiateAcquire.Builder) initiateAcquire).build();
+                            initiateAcquire = initiateAcquire2.toBuilder().mergeFrom(initiateAcquire).build();
                         }
                         this.initiateAcquire = initiateAcquire;
                         break;
@@ -1227,7 +1227,7 @@ public abstract class ResolveLink {
                         InitiateBillingDialogFlow initiateBillingDialogFlow = (InitiateBillingDialogFlow) input.readMessageLite(InitiateBillingDialogFlow.parser());
                         InitiateBillingDialogFlow initiateBillingDialogFlow2 = this.initiateBillingDialogFlow;
                         if (initiateBillingDialogFlow2 != null) {
-                            initiateBillingDialogFlow = initiateBillingDialogFlow2.toBuilder().mergeFrom((InitiateBillingDialogFlow.Builder) initiateBillingDialogFlow).build();
+                            initiateBillingDialogFlow = initiateBillingDialogFlow2.toBuilder().mergeFrom(initiateBillingDialogFlow).build();
                         }
                         this.initiateBillingDialogFlow = initiateBillingDialogFlow;
                         break;
@@ -1235,7 +1235,7 @@ public abstract class ResolveLink {
                         ResolveLink.AndroidChurnEligibleDevicesLink androidChurnEligibleDevicesLink = (ResolveLink.AndroidChurnEligibleDevicesLink) input.readMessageLite(ResolveLink.AndroidChurnEligibleDevicesLink.parser());
                         ResolveLink.AndroidChurnEligibleDevicesLink androidChurnEligibleDevicesLink2 = this.androidChurnEligibleDevicesLink;
                         if (androidChurnEligibleDevicesLink2 != null) {
-                            androidChurnEligibleDevicesLink = androidChurnEligibleDevicesLink2.toBuilder().mergeFrom((ResolveLink.AndroidChurnEligibleDevicesLink.Builder) androidChurnEligibleDevicesLink).build();
+                            androidChurnEligibleDevicesLink = androidChurnEligibleDevicesLink2.toBuilder().mergeFrom(androidChurnEligibleDevicesLink).build();
                         }
                         this.androidChurnEligibleDevicesLink = androidChurnEligibleDevicesLink;
                         break;
@@ -1243,7 +1243,7 @@ public abstract class ResolveLink {
                         ResolveLink.LoyaltyPointsHistory loyaltyPointsHistory = (ResolveLink.LoyaltyPointsHistory) input.readMessageLite(ResolveLink.LoyaltyPointsHistory.parser());
                         ResolveLink.LoyaltyPointsHistory loyaltyPointsHistory2 = this.loyaltyPointsHistory;
                         if (loyaltyPointsHistory2 != null) {
-                            loyaltyPointsHistory = loyaltyPointsHistory2.toBuilder().mergeFrom((ResolveLink.LoyaltyPointsHistory.Builder) loyaltyPointsHistory).build();
+                            loyaltyPointsHistory = loyaltyPointsHistory2.toBuilder().mergeFrom(loyaltyPointsHistory).build();
                         }
                         this.loyaltyPointsHistory = loyaltyPointsHistory;
                         break;
@@ -1259,7 +1259,7 @@ public abstract class ResolveLink {
                         PromotionCampaignRewardDetail promotionCampaignRewardDetail = (PromotionCampaignRewardDetail) input.readMessageLite(PromotionCampaignRewardDetail.parser());
                         PromotionCampaignRewardDetail promotionCampaignRewardDetail2 = this.campaignRewardDetail;
                         if (promotionCampaignRewardDetail2 != null) {
-                            promotionCampaignRewardDetail = promotionCampaignRewardDetail2.toBuilder().mergeFrom((PromotionCampaignRewardDetail.Builder) promotionCampaignRewardDetail).build();
+                            promotionCampaignRewardDetail = promotionCampaignRewardDetail2.toBuilder().mergeFrom(promotionCampaignRewardDetail).build();
                         }
                         this.campaignRewardDetail = promotionCampaignRewardDetail;
                         break;
@@ -1296,7 +1296,7 @@ public abstract class ResolveLink {
                         ResolveLink.LoyaltyRewardPackagePage loyaltyRewardPackagePage = (ResolveLink.LoyaltyRewardPackagePage) input.readMessageLite(ResolveLink.LoyaltyRewardPackagePage.parser());
                         ResolveLink.LoyaltyRewardPackagePage loyaltyRewardPackagePage2 = this.loyaltyRewardPackagePage;
                         if (loyaltyRewardPackagePage2 != null) {
-                            loyaltyRewardPackagePage = loyaltyRewardPackagePage2.toBuilder().mergeFrom((ResolveLink.LoyaltyRewardPackagePage.Builder) loyaltyRewardPackagePage).build();
+                            loyaltyRewardPackagePage = loyaltyRewardPackagePage2.toBuilder().mergeFrom(loyaltyRewardPackagePage).build();
                         }
                         this.loyaltyRewardPackagePage = loyaltyRewardPackagePage;
                         break;
@@ -1308,7 +1308,7 @@ public abstract class ResolveLink {
                         PhoneskyItemIdWithVariant.ItemIdWithVariant itemIdWithVariant = (PhoneskyItemIdWithVariant.ItemIdWithVariant) input.readMessageLite(PhoneskyItemIdWithVariant.ItemIdWithVariant.parser());
                         PhoneskyItemIdWithVariant.ItemIdWithVariant itemIdWithVariant2 = this.itemIdWithVariant;
                         if (itemIdWithVariant2 != null) {
-                            itemIdWithVariant = itemIdWithVariant2.toBuilder().mergeFrom((PhoneskyItemIdWithVariant.ItemIdWithVariant.Builder) itemIdWithVariant).build();
+                            itemIdWithVariant = itemIdWithVariant2.toBuilder().mergeFrom(itemIdWithVariant).build();
                         }
                         this.itemIdWithVariant = itemIdWithVariant;
                         break;
@@ -1316,7 +1316,7 @@ public abstract class ResolveLink {
                         PhoneskyLink.PlayPassPreviewHome playPassPreviewHome = (PhoneskyLink.PlayPassPreviewHome) input.readMessageLite(PhoneskyLink.PlayPassPreviewHome.parser());
                         PhoneskyLink.PlayPassPreviewHome playPassPreviewHome2 = this.playPassPreviewHome;
                         if (playPassPreviewHome2 != null) {
-                            playPassPreviewHome = playPassPreviewHome2.toBuilder().mergeFrom((PhoneskyLink.PlayPassPreviewHome.Builder) playPassPreviewHome).build();
+                            playPassPreviewHome = playPassPreviewHome2.toBuilder().mergeFrom(playPassPreviewHome).build();
                         }
                         this.playPassPreviewHome = playPassPreviewHome;
                         break;
@@ -1324,7 +1324,7 @@ public abstract class ResolveLink {
                         PhoneskyLink.AddFormOfPaymentLink addFormOfPaymentLink = (PhoneskyLink.AddFormOfPaymentLink) input.readMessageLite(PhoneskyLink.AddFormOfPaymentLink.parser());
                         PhoneskyLink.AddFormOfPaymentLink addFormOfPaymentLink2 = this.addFormOfPaymentLink;
                         if (addFormOfPaymentLink2 != null) {
-                            addFormOfPaymentLink = addFormOfPaymentLink2.toBuilder().mergeFrom((PhoneskyLink.AddFormOfPaymentLink.Builder) addFormOfPaymentLink).build();
+                            addFormOfPaymentLink = addFormOfPaymentLink2.toBuilder().mergeFrom(addFormOfPaymentLink).build();
                         }
                         this.addFormOfPaymentLink = addFormOfPaymentLink;
                         break;
@@ -1332,7 +1332,7 @@ public abstract class ResolveLink {
                         PhoneskyLink.VideoCriticReviewsLink videoCriticReviewsLink = (PhoneskyLink.VideoCriticReviewsLink) input.readMessageLite(PhoneskyLink.VideoCriticReviewsLink.parser());
                         PhoneskyLink.VideoCriticReviewsLink videoCriticReviewsLink2 = this.videoCriticReviewsLink;
                         if (videoCriticReviewsLink2 != null) {
-                            videoCriticReviewsLink = videoCriticReviewsLink2.toBuilder().mergeFrom((PhoneskyLink.VideoCriticReviewsLink.Builder) videoCriticReviewsLink).build();
+                            videoCriticReviewsLink = videoCriticReviewsLink2.toBuilder().mergeFrom(videoCriticReviewsLink).build();
                         }
                         this.videoCriticReviewsLink = videoCriticReviewsLink;
                         break;
@@ -1340,7 +1340,7 @@ public abstract class ResolveLink {
                         PhoneskyLink.AdClickPing adClickPing = (PhoneskyLink.AdClickPing) input.readMessageLite(PhoneskyLink.AdClickPing.parser());
                         PhoneskyLink.AdClickPing adClickPing2 = this.adClickPing;
                         if (adClickPing2 != null) {
-                            adClickPing = adClickPing2.toBuilder().mergeFrom((PhoneskyLink.AdClickPing.Builder) adClickPing).build();
+                            adClickPing = adClickPing2.toBuilder().mergeFrom(adClickPing).build();
                         }
                         this.adClickPing = adClickPing;
                         break;

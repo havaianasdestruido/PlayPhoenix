@@ -303,7 +303,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     Common.Image image = (Common.Image) input.readMessageLite(Common.Image.parser());
                     Common.Image image2 = this.iconImage;
                     if (image2 != null) {
-                        image = image2.toBuilder().mergeFrom((Common.Image.Builder) image).build();
+                        image = image2.toBuilder().mergeFrom(image).build();
                     }
                     this.iconImage = image;
                     break;
@@ -319,7 +319,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     ApkSizeDecideBadge apkSizeDecideBadge = (ApkSizeDecideBadge) input.readMessageLite(ApkSizeDecideBadge.parser());
                     ApkSizeDecideBadge apkSizeDecideBadge2 = this.apkSize;
                     if (apkSizeDecideBadge2 != null) {
-                        apkSizeDecideBadge = apkSizeDecideBadge2.toBuilder().mergeFrom((ApkSizeDecideBadge.Builder) apkSizeDecideBadge).build();
+                        apkSizeDecideBadge = apkSizeDecideBadge2.toBuilder().mergeFrom(apkSizeDecideBadge).build();
                     }
                     this.apkSize = apkSizeDecideBadge;
                     this.oneof_type_ = 0;
@@ -346,7 +346,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     FamilyLibraryEligibleDecideBadge familyLibraryEligibleDecideBadge = (FamilyLibraryEligibleDecideBadge) input.readMessageLite(FamilyLibraryEligibleDecideBadge.parser());
                     FamilyLibraryEligibleDecideBadge familyLibraryEligibleDecideBadge2 = this.familyLibraryEligible;
                     if (familyLibraryEligibleDecideBadge2 != null) {
-                        familyLibraryEligibleDecideBadge = familyLibraryEligibleDecideBadge2.toBuilder().mergeFrom((FamilyLibraryEligibleDecideBadge.Builder) familyLibraryEligibleDecideBadge).build();
+                        familyLibraryEligibleDecideBadge = familyLibraryEligibleDecideBadge2.toBuilder().mergeFrom(familyLibraryEligibleDecideBadge).build();
                     }
                     this.familyLibraryEligible = familyLibraryEligibleDecideBadge;
                     this.oneof_type_ = 3;
@@ -355,7 +355,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     RottenTomatoesDecideBadge rottenTomatoesDecideBadge = (RottenTomatoesDecideBadge) input.readMessageLite(RottenTomatoesDecideBadge.parser());
                     RottenTomatoesDecideBadge rottenTomatoesDecideBadge2 = this.rottenTomatoes;
                     if (rottenTomatoesDecideBadge2 != null) {
-                        rottenTomatoesDecideBadge = rottenTomatoesDecideBadge2.toBuilder().mergeFrom((RottenTomatoesDecideBadge.Builder) rottenTomatoesDecideBadge).build();
+                        rottenTomatoesDecideBadge = rottenTomatoesDecideBadge2.toBuilder().mergeFrom(rottenTomatoesDecideBadge).build();
                     }
                     this.rottenTomatoes = rottenTomatoesDecideBadge;
                     this.oneof_type_ = 4;
@@ -364,7 +364,7 @@ public final class DecideBadge extends ExtendableMessageNano<DecideBadge> {
                     PhoneskyDecideBadges.KidsQualityDecideBadge kidsQualityDecideBadge = (PhoneskyDecideBadges.KidsQualityDecideBadge) input.readMessageLite(PhoneskyDecideBadges.KidsQualityDecideBadge.parser());
                     PhoneskyDecideBadges.KidsQualityDecideBadge kidsQualityDecideBadge2 = this.kidsQuality;
                     if (kidsQualityDecideBadge2 != null) {
-                        kidsQualityDecideBadge = kidsQualityDecideBadge2.toBuilder().mergeFrom((PhoneskyDecideBadges.KidsQualityDecideBadge.Builder) kidsQualityDecideBadge).build();
+                        kidsQualityDecideBadge = kidsQualityDecideBadge2.toBuilder().mergeFrom(kidsQualityDecideBadge).build();
                     }
                     this.kidsQuality = kidsQualityDecideBadge;
                     this.oneof_type_ = 5;

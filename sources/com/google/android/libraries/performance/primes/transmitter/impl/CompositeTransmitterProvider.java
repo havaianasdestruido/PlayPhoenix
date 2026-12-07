@@ -20,7 +20,7 @@ public final class CompositeTransmitterProvider implements Provider<MetricTransm
     private final Supplier<Provider<MetricTransmitter>> metricTransmitterSetProviderLazySupplier;
 
     private CompositeTransmitterProvider(final List<Provider<MetricTransmitter>> providers, final List<MetricTransmitter> transmitters, final Provider<Set<MetricTransmitter>> metricTransmitterSetProvider) {
-        this.metricTransmitterSetProviderLazySupplier = Suppliers.memoize(new Supplier(providers, transmitters, metricTransmitterSetProvider) { // from class: com.google.android.libraries.performance.primes.transmitter.impl.CompositeTransmitterProvider$$Lambda$0
+        this.metricTransmitterSetProviderLazySupplier = Suppliers.memoize(new Supplier() { // from class: com.google.android.libraries.performance.primes.transmitter.impl.CompositeTransmitterProvider$$Lambda$0
             private final List arg$1;
             private final List arg$2;
             private final Provider arg$3;
@@ -49,7 +49,7 @@ public final class CompositeTransmitterProvider implements Provider<MetricTransm
             ofInstance.getClass();
             arrayList.add(CompositeTransmitterProvider$$Lambda$1.get$Lambda(ofInstance));
         }
-        return new Provider(arrayList, provider) { // from class: com.google.android.libraries.performance.primes.transmitter.impl.CompositeTransmitterProvider$$Lambda$2
+        return new Provider() { // from class: com.google.android.libraries.performance.primes.transmitter.impl.CompositeTransmitterProvider$$Lambda$2
             private final List arg$1;
             private final Provider arg$2;
 
