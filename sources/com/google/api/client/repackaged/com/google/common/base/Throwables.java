@@ -2,7 +2,7 @@ package com.google.api.client.repackaged.com.google.common.base;
 
 /* loaded from: classes2.dex */
 public final class Throwables {
-    public static <X extends Throwable> void propagateIfInstanceOf(Throwable th, Class<X> cls) throws Throwable {
+    public static <X extends Throwable> void propagateIfInstanceOf(Throwable th, Class<X> cls) throws X {
         if (th != null && cls.isInstance(th)) {
             throw cls.cast(th);
         }
