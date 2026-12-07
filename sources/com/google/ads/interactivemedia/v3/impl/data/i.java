@@ -6,6 +6,7 @@ import com.google.ads.interactivemedia.v3.api.ImaSdkSettings;
 import com.google.ads.interactivemedia.v3.api.StreamRequest;
 import com.google.ads.interactivemedia.v3.impl.ac;
 import com.google.ads.interactivemedia.v3.impl.data.g;
+import com.google.ads.interactivemedia.v3.impl.g;
 import com.google.ads.interactivemedia.v3.impl.l;
 import com.google.ads.interactivemedia.v3.impl.o;
 import com.google.c.b.n;
@@ -42,7 +43,7 @@ public abstract class i {
 
         a isTv(Boolean bool);
 
-        a marketAppInfo(com.google.ads.interactivemedia.v3.impl.g.b bVar);
+        a marketAppInfo(g.b bVar);
 
         a network(String str);
 
@@ -73,7 +74,7 @@ public abstract class i {
 
     public abstract Boolean isTv();
 
-    public abstract com.google.ads.interactivemedia.v3.impl.g.b marketAppInfo();
+    public abstract g.b marketAppInfo();
 
     public abstract String network();
 
@@ -81,7 +82,7 @@ public abstract class i {
 
     public abstract l.a videoPlayActivation();
 
-    public static i create(AdsRequest adsRequest, String str, String str2, ImaSdkSettings imaSdkSettings, com.google.ads.interactivemedia.v3.impl.g.b bVar, boolean z) {
+    public static i create(AdsRequest adsRequest, String str, String str2, ImaSdkSettings imaSdkSettings, g.b bVar, boolean z) {
         String adTagUrl = adsRequest.getAdTagUrl();
         String adsResponse = adsRequest.getAdsResponse();
         Map<String, String> extraParameters = adsRequest.getExtraParameters();
@@ -89,7 +90,7 @@ public abstract class i {
         return builder().adTagUrl(adTagUrl).adsResponse(adsResponse).env(str).network(str2).extraParameters(extraParameters).settings(imaSdkSettings).videoPlayActivation(a2).companionSlots(getCompanionSlots((com.google.ads.interactivemedia.v3.impl.b) adsRequest.getAdDisplayContainer())).marketAppInfo(bVar).isTv(Boolean.valueOf(z)).build();
     }
 
-    public static i createFromStreamRequest(StreamRequest streamRequest, String str, String str2, ImaSdkSettings imaSdkSettings, com.google.ads.interactivemedia.v3.impl.g.b bVar, boolean z) {
+    public static i createFromStreamRequest(StreamRequest streamRequest, String str, String str2, ImaSdkSettings imaSdkSettings, g.b bVar, boolean z) {
         return builder().assetKey(streamRequest.getAssetKey()).assetType(streamRequest.getAssetType().getName()).apiKey(streamRequest.getApiKey()).attemptPreroll(Boolean.valueOf(streamRequest.isPrerollRequested())).customParameters(streamRequest.getCustomParameters()).env(str).network(str2).settings(imaSdkSettings).companionSlots(getCompanionSlots((ac) streamRequest.getStreamDisplayContainer())).marketAppInfo(bVar).isTv(Boolean.valueOf(z)).build();
     }
 

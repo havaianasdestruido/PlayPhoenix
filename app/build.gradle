@@ -240,7 +240,7 @@ android {
                 exclude "org/hamcrest/**"
 
                 // Exclude standalone vendor trees replaced by pinned Maven artifacts below
-                // (256 files total; see docs/PHASE_01_GRADLE_PORT.md for exact provenance).
+                // (459 files total; see docs/PHASE_01_GRADLE_PORT.md for exact provenance).
                 // Note: ExoPlayer 1.5.16 (com/google/android/exoplayer/**) was JCenter-only
                 // and is absent from Maven Central and Google Maven, so it stays in-tree.
                 exclude "android/support/multidex/**"
@@ -251,6 +251,13 @@ android {
                 exclude "org/codehaus/jackson/**"
                 exclude "com/fasterxml/jackson/**"
                 exclude "com/android/volley/**"
+                // Google IMA SDK v3 (3.1.3) and its exclusively embedded ProGuarded helpers
+                // (a/**, com/google/{a,b,c}/** = 203 files, incl. all 9 package-vs-class clashes).
+                exclude "a/**"
+                exclude "com/google/a/**"
+                exclude "com/google/b/**"
+                exclude "com/google/c/**"
+                exclude "com/google/ads/interactivemedia/**"
             }
 
             // Overlay materialized resources (ids.xml, layout aliases, declare-styleables)
@@ -355,6 +362,10 @@ dependencies {
     implementation libs.jackson1.core
     implementation libs.jackson2.core
     implementation libs.volley
+    implementation(libs.interactivemedia) {
+        // play-services-ads-identifier is already present in-tree under com.google.android.gms.
+        transitive = false
+    }
 
     // JVM unit tests.
     testImplementation libs.junit

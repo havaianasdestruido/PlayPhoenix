@@ -67,99 +67,11 @@ jobs:
         run: |
           set -o pipefail
           LOG="/tmp/gradle-build.log"
-          cat > /tmp/diag.init.gradle <<'GRADLE'
-          gradle.projectsEvaluated {
-              allprojects { p ->
-                  p.tasks.matching { it.name == "compileDebugJavaWithJavac" }.configureEach { t ->
-                      doFirst {
-                          new File("/tmp/jc_env.txt").text = [
-                              "source=${t.sourceCompatibility}",
-                              "target=${t.targetCompatibility}",
-                              "release=${t.options.release.orNull}",
-                              "incremental=${t.options.incremental}",
-                              "fork=${t.options.fork}",
-                              "args=${t.options.allCompilerArgs}",
-                              "boot=${t.options.bootstrapClasspath?.files*.path}",
-                              "cp=${t.classpath.files*.path}",
-                          ].join("\n")
-                      }
-                  }
-              }
-          }
-          GRADLE
-          if ! ./gradlew --no-daemon --console=plain --init-script /tmp/diag.init.gradle :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "$LOG"; then
-            mkdir -p /tmp/jc_test
-            SINGLE_OUT="$(python3 - <<'DIAG'
-          import subprocess, os
-          from pathlib import Path
-          boot = os.environ["ANDROID_HOME"] + "/platforms/android-29/android.jar"
-          log_lines = Path("/tmp/gradle-build.log").read_text(errors="replace").splitlines()
-          fi = next((i for i, l in enumerate(log_lines) if "class Object" in l), -1)
-          print(f"FIRST_OBJ_LINE={fi}")
-          if fi >= 0:
-              print("AROUND_FIRST_OBJ:")
-              for l in log_lines[max(0, fi-15):fi+10]:
-                  print("  ", l.replace("/home/runner/work/PlayPhoenix/PlayPhoenix/", ""))
-          EXCL = ("junit/","org/junit/","org/hamcrest/","android/support/multidex/","javax/inject/","com/jakewharton/disklrucache/","com/squareup/okhttp/","okio/","org/codehaus/jackson/","com/fasterxml/jackson/","com/android/volley/")
-          all_java = sorted(str(p) for p in Path("sources").rglob("*.java")
-                            if not p.relative_to("sources").as_posix().endswith("/R.java")
-                            and not p.relative_to("sources").as_posix().startswith(EXCL))
-          def has_obj_err(batch):
-              if not batch:
-                  return False
-              uniq = list(dict.fromkeys(batch + ["sources/androidx/mediarouter/media/MediaRouterJellybean.java"]))
-              Path("/tmp/jc_args.txt").write_text("\n".join(uniq))
-              r = subprocess.run(["javac", "-source", "8", "-target", "8", "-bootclasspath", boot,
-                                  "-Xmaxerrs", "50000", "-nowarn", "-encoding", "UTF-8",
-                                  "-d", "/tmp/jc_test", "@/tmp/jc_args.txt"],
-                                 capture_output=True, text=True)
-              return "symbol:   class Object" in r.stderr or "symbol: class Object" in r.stderr
-          # Bisect using delta debugging (works for single file or tiny pair)
-          cur = all_java
-          if has_obj_err(cur):
-              lo, hi = 0, len(cur)
-              while hi - lo > 1:
-                  mid = (lo + hi) // 2
-                  if has_obj_err(cur[lo:mid]):
-                      hi = mid
-                  elif has_obj_err(cur[mid:hi]):
-                      lo = mid
-                  else:
-                      # Split into 8 chunks and drop unneeded chunks
-                      print(f"MULTI [{lo}:{hi}] len={hi-lo}")
-                      chunks = [cur[lo+i:lo+i+max(1,(hi-lo)//8)] for i in range(0, hi-lo, max(1,(hi-lo)//8))]
-                      kept = list(chunks)
-                      for c in list(kept):
-                          cand = [x for g in kept if g is not c for x in g]
-                          if has_obj_err(cand):
-                              kept.remove(c)
-                      cur = [x for g in kept for x in g]
-                      print(f"REDUCED len={len(cur)} sample={cur[:5]}")
-                      break
-              else:
-                  print("SINGLE CULPRIT:", cur[lo])
-          else:
-              print("NO OBJ ERR WITHOUT GEN!")
-              gen_java = sorted(str(p) for p in Path("app/build/generated").rglob("*.java"))
-              print("WITH GEN:", has_obj_err(all_java + gen_java))
-              # Bisect gen_java
-              lo, hi = 0, len(gen_java)
-              while hi - lo > 1:
-                  mid = (lo + hi) // 2
-                  if has_obj_err(gen_java[lo:mid]):
-                      hi = mid
-                  elif has_obj_err(gen_java[mid:hi]):
-                      lo = mid
-                  else:
-                      break
-              print("GEN CULPRIT:", gen_java[lo:min(hi, lo+5)])
-          DIAG
-          )"
-            python3 - "$LOG" "$SINGLE_OUT" <<'PY'
+          if ! ./gradlew --no-daemon --console=plain :app:assembleDebug :app:testDebugUnitTest 2>&1 | tee "$LOG"; then
+            python3 - "$LOG" <<'PY'
           import collections, re, sys
           from pathlib import Path
           lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
-          single_out = sys.argv[2]
           def emit(level, msg):
               esc = msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
               print(f"::{level}::{esc[:3800]}")
@@ -184,7 +96,6 @@ jobs:
               incompat = collections.Counter()
               pkgs = collections.Counter()
               files = collections.Counter()
-              anon = []
               for path, ln, msg, blk in blocks:
                   rel = path.split("/sources/")[-1] if "/sources/" in path else path.split("/PlayPhoenix/")[-1]
                   files[rel] += 1
@@ -193,38 +104,32 @@ jobs:
                   cats[msg.split(":")[0]] += 1
                   if msg == "cannot find symbol":
                       sym = next((b.strip() for b in blk if b.strip().startswith("symbol:")), "symbol: ?")
-                      loc = next((b.strip() for b in blk if b.strip().startswith("location:")), "")
                       syms[sym] += 1
                   elif msg.startswith("incompatible types"):
                       incompat[msg] += 1
-                  elif "anonymous class implements interface" in msg and len(anon) < 20:
-                      anon.append(f"{rel}:{ln}: {blk[1].strip() if len(blk)>1 else ''}")
               total_line = next((l for l in reversed(lines) if re.fullmatch(r'\d+ errors?', l.strip())), "")
-              emit("error", f"javac: {len(blocks)} errors ({total_line}) across {len(files)} files\nTop 25 categories:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in cats.most_common(25)))
-              emit("warning", "DIAG:\n" + single_out)
+              emit("error", f"javac: {len(blocks)} errors ({total_line}) across {len(files)} files\nTop 30 categories:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in cats.most_common(30)))
+              emit("warning", "Top 35 error files:\n" + "\n".join(f"  {v:4d}  {k}" for k, v in files.most_common(35)))
               emit("notice", "Errors by package prefix (top 30):\n" + "\n".join(f"  {v:5d}  {k}" for k, v in pkgs.most_common(30)))
               emit("notice", "Top 40 missing symbols:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in syms.most_common(40)))
-              emit("notice", "Top 25 incompatible types:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in incompat.most_common(25)))
-              samples = []
-              for target in ("NetworkMetric.java", "MediaRouterJellybean.java", "UnsafeUtil.java", "MusicUrl.java", "Store.java", "AbstractFuture.java", "Rpc.java"):
-                  hits = [b for b in blocks if b[0].endswith("/" + target)][:2]
-                  for p, ln, msg, blk in hits:
-                      samples.append("\n".join(x.replace("/home/runner/work/PlayPhoenix/PlayPhoenix/", "") for x in blk[:5]))
-              emit("notice", "Sample error blocks:\n" + "\n---\n".join(samples))
-              # Sample non-Object cannot find symbol
-              non_obj = []
-              seen = set()
+              emit("notice", "Top 30 incompatible types:\n" + "\n".join(f"  {v:5d}  {k}" for k, v in incompat.most_common(30)))
+              # Distinct category examples (2 per top 12 categories)
+              cat_samples = []
+              seen_cat = collections.Counter()
               for p, ln, msg, blk in blocks:
-                  if msg == "cannot find symbol":
-                      sym = next((b.strip() for b in blk if b.strip().startswith("symbol:")), "")
-                      if sym != "symbol:   class Object" and sym not in seen:
-                          seen.add(sym)
-                          rel = p.split("/sources/")[-1]
-                          non_obj.append(f"{rel}:{ln} -> {sym} | {next((b.strip() for b in blk if b.strip().startswith('location:')), '')}")
-                          if len(non_obj) >= 35:
-                              break
-              emit("notice", "Sample distinct non-Object missing symbols:\n" + "\n".join(non_obj))
-              emit("notice", "Sample anonymous-class-with-args:\n" + "\n".join(anon))
+                  c = msg.split(":")[0]
+                  if seen_cat[c] < 2 and cats[c] >= 5:
+                      seen_cat[c] += 1
+                      rel = p.split("/sources/")[-1]
+                      detail = " | ".join(b.strip() for b in blk[1:4] if b.strip() and set(b.strip()) != {"^"})
+                      cat_samples.append(f"[{cats[c]}] {rel}:{ln}: {msg} // {detail[:120]}")
+                      if len(cat_samples) >= 30:
+                          break
+              emit("notice", "Category samples:\n" + "\n".join(cat_samples))
+              # Any errors in IMA callers
+              ima_errs = [f"{p.split('/sources/')[-1]}:{ln}: {msg}" for p, ln, msg, _ in blocks if "/ads/" in p or "VideoFragment" in p or "VideoPlayerController" in p][:20]
+              if ima_errs:
+                  emit("notice", "IMA/ads caller errors:\n" + "\n".join(ima_errs))
           else:
               emit("error", "Log tail:\n" + "\n".join(lines[-80:]))
           PY
