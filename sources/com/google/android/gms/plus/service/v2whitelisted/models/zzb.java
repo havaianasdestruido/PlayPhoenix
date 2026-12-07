@@ -2,7 +2,6 @@ package com.google.android.gms.plus.service.v2whitelisted.models;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.common.internal.safeparcel.zzb;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -68,7 +67,7 @@ public class zzb implements Parcelable.Creator<zza> {
         StringBuilder sb = new StringBuilder(37);
         sb.append("Overread allowed size end=");
         sb.append(zzdA);
-        throw new zzb.zza(sb.toString(), parcel);
+        throw new com.google.android.gms.common.internal.safeparcel.zzb.zza(sb.toString(), parcel);
     }
 
     @Override // android.os.Parcelable.Creator

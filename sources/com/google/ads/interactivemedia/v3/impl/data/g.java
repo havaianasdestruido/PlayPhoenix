@@ -2,7 +2,6 @@ package com.google.ads.interactivemedia.v3.impl.data;
 
 import com.google.ads.interactivemedia.v3.api.ImaSdkSettings;
 import com.google.ads.interactivemedia.v3.impl.data.i;
-import com.google.ads.interactivemedia.v3.impl.g;
 import com.google.ads.interactivemedia.v3.impl.l;
 import java.util.Map;
 
@@ -20,12 +19,12 @@ final class g extends i {
     private final String env;
     private final Map<String, String> extraParameters;
     private final Boolean isTv;
-    private final g.b marketAppInfo;
+    private final com.google.ads.interactivemedia.v3.impl.g.b marketAppInfo;
     private final String network;
     private final ImaSdkSettings settings;
     private final l.a videoPlayActivation;
 
-    private g(String str, String str2, String str3, String str4, String str5, Boolean bool, Map<String, String> map, String str6, String str7, l.a aVar, Map<String, String> map2, Map<String, String> map3, ImaSdkSettings imaSdkSettings, g.b bVar, Boolean bool2) {
+    private g(String str, String str2, String str3, String str4, String str5, Boolean bool, Map<String, String> map, String str6, String str7, l.a aVar, Map<String, String> map2, Map<String, String> map3, ImaSdkSettings imaSdkSettings, com.google.ads.interactivemedia.v3.impl.g.b bVar, Boolean bool2) {
         this.adsResponse = str;
         this.adTagUrl = str2;
         this.assetKey = str3;
@@ -109,7 +108,7 @@ final class g extends i {
     }
 
     @Override // com.google.ads.interactivemedia.v3.impl.data.i
-    public g.b marketAppInfo() {
+    public com.google.ads.interactivemedia.v3.impl.g.b marketAppInfo() {
         return this.marketAppInfo;
     }
 
@@ -216,7 +215,7 @@ final class g extends i {
                                                         if (map3 != null ? map3.equals(iVar.extraParameters()) : iVar.extraParameters() == null) {
                                                             ImaSdkSettings imaSdkSettings = this.settings;
                                                             if (imaSdkSettings != null ? imaSdkSettings.equals(iVar.settings()) : iVar.settings() == null) {
-                                                                g.b bVar = this.marketAppInfo;
+                                                                com.google.ads.interactivemedia.v3.impl.g.b bVar = this.marketAppInfo;
                                                                 if (bVar != null ? bVar.equals(iVar.marketAppInfo()) : iVar.marketAppInfo() == null) {
                                                                     Boolean bool2 = this.isTv;
                                                                     if (bool2 == null) {
@@ -272,7 +271,7 @@ final class g extends i {
         int hashCode12 = (hashCode11 ^ (map3 == null ? 0 : map3.hashCode())) * 1000003;
         ImaSdkSettings imaSdkSettings = this.settings;
         int hashCode13 = (hashCode12 ^ (imaSdkSettings == null ? 0 : imaSdkSettings.hashCode())) * 1000003;
-        g.b bVar = this.marketAppInfo;
+        com.google.ads.interactivemedia.v3.impl.g.b bVar = this.marketAppInfo;
         int hashCode14 = (hashCode13 ^ (bVar == null ? 0 : bVar.hashCode())) * 1000003;
         Boolean bool2 = this.isTv;
         return hashCode14 ^ (bool2 != null ? bool2.hashCode() : 0);
@@ -293,7 +292,7 @@ final class g extends i {
         private String env;
         private Map<String, String> extraParameters;
         private Boolean isTv;
-        private g.b marketAppInfo;
+        private com.google.ads.interactivemedia.v3.impl.g.b marketAppInfo;
         private String network;
         private ImaSdkSettings settings;
         private l.a videoPlayActivation;
@@ -399,7 +398,7 @@ final class g extends i {
         }
 
         @Override // com.google.ads.interactivemedia.v3.impl.data.i.a
-        public i.a marketAppInfo(g.b bVar) {
+        public i.a marketAppInfo(com.google.ads.interactivemedia.v3.impl.g.b bVar) {
             this.marketAppInfo = bVar;
             return this;
         }

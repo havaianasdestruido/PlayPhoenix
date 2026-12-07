@@ -8,7 +8,6 @@ import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
-import com.google.ads.interactivemedia.v3.impl.data.a;
 import com.google.ads.interactivemedia.v3.impl.w;
 import com.google.ads.interactivemedia.v3.impl.x;
 
@@ -163,24 +162,24 @@ public class a implements x.a {
         return (this.c.getGlobalVisibleRect(new Rect()) && this.c.isShown()) ? false : true;
     }
 
-    public a.AbstractC0008a g() {
+    public com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a g() {
         int[] iArr = new int[2];
         this.c.getLocationOnScreen(iArr);
-        return a.AbstractC0008a.create(iArr[0], iArr[1], this.c.getHeight(), this.c.getWidth());
+        return com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a.create(iArr[0], iArr[1], this.c.getHeight(), this.c.getWidth());
     }
 
-    public a.AbstractC0008a h() {
+    public com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a h() {
         Rect rect = new Rect();
         boolean globalVisibleRect = this.c.getGlobalVisibleRect(rect);
         boolean z = this.c.getWindowToken() != null;
         if (!globalVisibleRect || !z || !this.c.isShown()) {
             rect.set(0, 0, 0, 0);
         }
-        return a.AbstractC0008a.create(rect.left, rect.top, rect.height(), rect.width());
+        return com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a.create(rect.left, rect.top, rect.height(), rect.width());
     }
 
     public com.google.ads.interactivemedia.v3.impl.data.a a(String str, String str2, String str3, String str4) {
-        a.AbstractC0008a g = g();
+        com.google.ads.interactivemedia.v3.impl.data.a.AbstractC0008a g = g();
         return com.google.ads.interactivemedia.v3.impl.data.a.builder().queryId(str).eventId(str2).vastEvent(str3).appState(str4).nativeTime(this.d.a()).nativeVolume(e()).nativeViewHidden(f()).nativeViewBounds(g).nativeViewVisibleBounds(h()).build();
     }
 

@@ -7,7 +7,6 @@ import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
-import com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest;
 import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 import java.util.Arrays;
@@ -25,7 +24,7 @@ public abstract class SearchSuggest {
         private boolean excludeFromSearchHistory_;
         public Common.Image image;
         public Link link;
-        public SearchSuggest.NavSuggestion navSuggestion;
+        public com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion navSuggestion;
         private Integer searchBackend_;
         private byte[] serverLogsCookie_;
         private String subtext_;
@@ -49,7 +48,7 @@ public abstract class SearchSuggest {
 
         public Suggestion clear() {
             this.bitField0_ = 0;
-            this.type_ = SearchSuggest.SuggestType.Id.UNKNOWN == null ? null : Integer.valueOf(SearchSuggest.SuggestType.Id.UNKNOWN.getNumber());
+            this.type_ = com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.SuggestType.Id.UNKNOWN == null ? null : Integer.valueOf(com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.SuggestType.Id.UNKNOWN.getNumber());
             this.displayText_ = "";
             this.image = null;
             this.link = null;
@@ -105,7 +104,7 @@ public abstract class SearchSuggest {
                         int i5 = i4 & 8;
                         int i6 = suggestion.bitField0_;
                         if (i5 == (i6 & 8) && this.searchBackend_ == suggestion.searchBackend_ && (i4 & 16) == (i6 & 16) && this.backend_ == suggestion.backend_ && (i4 & 32) == (i6 & 32) && this.suggestedQuery_.equals(suggestion.suggestedQuery_)) {
-                            SearchSuggest.NavSuggestion navSuggestion = this.navSuggestion;
+                            com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion navSuggestion = this.navSuggestion;
                             if (navSuggestion == null) {
                                 if (suggestion.navSuggestion != null) {
                                     return false;
@@ -156,7 +155,7 @@ public abstract class SearchSuggest {
                 hashCode5 = (hashCode5 * 31) + num3.intValue();
             }
             int hashCode6 = (hashCode5 * 31) + this.suggestedQuery_.hashCode();
-            SearchSuggest.NavSuggestion navSuggestion = this.navSuggestion;
+            com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion navSuggestion = this.navSuggestion;
             int hashCode7 = ((((((hashCode6 * 31) + (navSuggestion == null ? 0 : navSuggestion.hashCode())) * 31) + (this.excludeFromSearchHistory_ ? 1231 : 1237)) * 31) + this.subtext_.hashCode()) * 31;
             if (this.unknownFieldData != null && !this.unknownFieldData.isEmpty()) {
                 i = this.unknownFieldData.hashCode();
@@ -175,7 +174,7 @@ public abstract class SearchSuggest {
             if ((this.bitField0_ & 32) != 0) {
                 output.writeString(2, this.suggestedQuery_);
             }
-            SearchSuggest.NavSuggestion navSuggestion = this.navSuggestion;
+            com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion navSuggestion = this.navSuggestion;
             if (navSuggestion != null) {
                 output.writeMessageLite(3, navSuggestion);
             }
@@ -225,7 +224,7 @@ public abstract class SearchSuggest {
             if ((this.bitField0_ & 32) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(2, this.suggestedQuery_);
             }
-            SearchSuggest.NavSuggestion navSuggestion = this.navSuggestion;
+            com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion navSuggestion = this.navSuggestion;
             if (navSuggestion != null) {
                 computeSerializedSize += CodedOutputStream.computeMessageSize(3, navSuggestion);
             }
@@ -287,10 +286,10 @@ public abstract class SearchSuggest {
                         this.bitField0_ |= 32;
                         break;
                     case 26:
-                        SearchSuggest.NavSuggestion navSuggestion = (SearchSuggest.NavSuggestion) input.readMessageLite(SearchSuggest.NavSuggestion.parser());
-                        SearchSuggest.NavSuggestion navSuggestion2 = this.navSuggestion;
+                        com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion navSuggestion = (com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion) input.readMessageLite(com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion.parser());
+                        com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion navSuggestion2 = this.navSuggestion;
                         if (navSuggestion2 != null) {
-                            navSuggestion = navSuggestion2.toBuilder().mergeFrom((SearchSuggest.NavSuggestion.Builder) navSuggestion).build();
+                            navSuggestion = navSuggestion2.toBuilder().mergeFrom((com.google.wireless.android.finsky.dfe.proto2api.SearchSuggest.NavSuggestion.Builder) navSuggestion).build();
                         }
                         this.navSuggestion = navSuggestion;
                         break;

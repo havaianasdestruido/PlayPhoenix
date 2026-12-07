@@ -115,14 +115,22 @@ jobs:
                       if len(non_obj) >= 14:
                           break
               emit('error', 'First 14 non-Object/Builder errors', '\n---\n'.join(non_obj))
-              obj_files = [lines[i] for i in err_idxs if 'class Object' in '\n'.join(lines[i:i+4])][:20]
-              emit('error', 'First 20 Object errors', '\n'.join(obj_files))
-              import subprocess, os
-              sdk = os.environ.get('ANDROID_HOME', os.environ.get('ANDROID_SDK_ROOT', ''))
-              bcp = f'{sdk}/platforms/android-29/android.jar'
-              os.makedirs('/tmp/t_rs', exist_ok=True)
-              r = subprocess.run(['javac', '-source', '8', '-target', '8', '-bootclasspath', bcp, '-d', '/tmp/t_rs', 'sources/com/google/android/gms/common/api/ResultStore.java'], capture_output=True, text=True)
-              emit('error', 'Standalone javac ResultStore probe', f'rc={r.returncode} bcp={bcp} exists={os.path.exists(bcp)}\n{r.stderr[:1500]}')
+              first_obj = next((i for i in err_idxs if 'symbol:   class Object' in '\n'.join(lines[i:i+4]) or 'symbol: class Object' in '\n'.join(lines[i:i+4])), None)
+              if first_obj is not None:
+                  emit('error', f'Context before first Object error (line {first_obj})',
+                       '\n'.join(lines[max(0, first_obj-40):first_obj+6]))
+              else:
+                  emit('error', 'Object errors', 'ZERO Object errors!')
+              # Also check whether compiling with -J-Xmx or --release behaves differently: check javac version
+              import subprocess
+              jv = subprocess.run(['javac', '-version'], capture_output=True, text=True)
+              # Also show 1 sample each for anonymous-interface, INT#1 Throwable, and zzC
+              extra = []
+              for needle in ['anonymous class implements interface', 'INT#1', 'createBuilder', 'unknownFieldData', 'IPackageStatsObserver', 'newSingularGeneratedExtension']:
+                  hit = next((i for i in err_idxs if needle in '\n'.join(lines[i:i+4])), None)
+                  if hit is not None:
+                      extra.append(f'[{needle}]\n' + '\n'.join(lines[hit:hit+5]))
+              emit('error', f'Category samples ({jv.stdout.strip()})', '\n---\n'.join(extra))
           else:
               emit('error', 'Log tail', '\n'.join(lines[-80:]))
           PY

@@ -5,7 +5,6 @@ import com.google.protobuf.nano.CodedInputByteBufferNano;
 import com.google.protobuf.nano.CodedOutputByteBufferNano;
 import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
-import com.google.wireless.android.finsky.dfe.video.proto2api.WatchAction;
 import com.google.wireless.android.finsky.proto2api.Common;
 import java.io.IOException;
 
@@ -43,7 +42,7 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
         this.bitField0_ = 0;
         this.appId_ = "";
         this.uri_ = "";
-        this.restriction_ = WatchAction.WatchRestriction.UNKNOWN == null ? null : Integer.valueOf(WatchAction.WatchRestriction.UNKNOWN.getNumber());
+        this.restriction_ = com.google.wireless.android.finsky.dfe.video.proto2api.WatchAction.WatchRestriction.UNKNOWN == null ? null : Integer.valueOf(com.google.wireless.android.finsky.dfe.video.proto2api.WatchAction.WatchRestriction.UNKNOWN.getNumber());
         this.availabilityEndDateSecond_ = 0L;
         this.link = null;
         this.icon = null;

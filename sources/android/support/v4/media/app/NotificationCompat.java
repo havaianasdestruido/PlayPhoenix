@@ -6,7 +6,6 @@ import android.media.session.MediaSession;
 import android.os.Build;
 import android.support.mediacompat.R;
 import android.support.v4.app.NotificationBuilderWithBuilderAccessor;
-import android.support.v4.app.NotificationCompat;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.widget.RemoteViews;
 
@@ -14,7 +13,7 @@ import android.widget.RemoteViews;
 public class NotificationCompat {
 
     /* loaded from: classes.dex */
-    public static class MediaStyle extends NotificationCompat.Style {
+    public static class MediaStyle extends android.support.v4.app.NotificationCompat.Style {
         int[] mActionsToShowInCompact = null;
         PendingIntent mCancelButtonIntent;
         boolean mShowCancelButton;
@@ -85,7 +84,7 @@ public class NotificationCompat {
             return applyStandardTemplate;
         }
 
-        private RemoteViews generateMediaActionButton(NotificationCompat.Action action) {
+        private RemoteViews generateMediaActionButton(android.support.v4.app.NotificationCompat.Action action) {
             boolean z = action.getActionIntent() == null;
             RemoteViews remoteViews = new RemoteViews(this.mBuilder.mContext.getPackageName(), R.layout.notification_media_action);
             remoteViews.setImageViewResource(R.id.action0, action.getIcon());

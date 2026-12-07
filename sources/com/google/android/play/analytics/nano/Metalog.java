@@ -7,7 +7,6 @@ import com.google.protobuf.nano.ExtendableMessageNano;
 import com.google.protobuf.nano.InternalNano;
 import com.google.protobuf.nano.WireFormatNano;
 import com.google.wireless.android.play.logging.proto.ConnectionTypeProto;
-import com.google.wireless.android.play.logging.proto.Metalog;
 import java.io.IOException;
 
 /* loaded from: classes2.dex */
@@ -16,7 +15,7 @@ public abstract class Metalog {
     /* loaded from: classes2.dex */
     public static final class PlayMetalog extends ExtendableMessageNano<PlayMetalog> {
         private int bitField0_;
-        public Metalog.PlayMetalog.Exception[] exceptions;
+        public com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptions;
         private long lastSuccessfulUploadServerTimestampMs_;
         private int logDeletedFileCount_;
         private int logDeletedSize_;
@@ -136,7 +135,7 @@ public abstract class Metalog {
             this.bitField0_ = 0;
             this.lastSuccessfulUploadServerTimestampMs_ = 0L;
             this.maxBufferSize_ = 0;
-            this.exceptions = new Metalog.PlayMetalog.Exception[0];
+            this.exceptions = new com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[0];
             this.logDeletedSize_ = 0;
             this.logDeletedFileCount_ = 0;
             this.uploadAttempts = LogsUploadAttempt.emptyArray();
@@ -204,12 +203,12 @@ public abstract class Metalog {
             if ((this.bitField0_ & 2) != 0) {
                 output.writeInt32(2, this.maxBufferSize_);
             }
-            Metalog.PlayMetalog.Exception[] exceptionArr = this.exceptions;
+            com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr = this.exceptions;
             int i = 0;
             if (exceptionArr != null && exceptionArr.length > 0) {
                 int i2 = 0;
                 while (true) {
-                    Metalog.PlayMetalog.Exception[] exceptionArr2 = this.exceptions;
+                    com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr2 = this.exceptions;
                     if (i2 >= exceptionArr2.length) {
                         break;
                     }
@@ -273,17 +272,17 @@ public abstract class Metalog {
             if ((this.bitField0_ & 2) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(2, this.maxBufferSize_);
             }
-            Metalog.PlayMetalog.Exception[] exceptionArr = this.exceptions;
+            com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr = this.exceptions;
             int i = 0;
             if (exceptionArr != null && exceptionArr.length > 0) {
                 int i2 = 0;
                 int i3 = 0;
                 while (true) {
-                    Metalog.PlayMetalog.Exception[] exceptionArr2 = this.exceptions;
+                    com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr2 = this.exceptions;
                     if (i2 >= exceptionArr2.length) {
                         break;
                     }
-                    Metalog.PlayMetalog.Exception exception = exceptionArr2[i2];
+                    com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception exception = exceptionArr2[i2];
                     if (exception != null) {
                         i3 += CodedOutputByteBufferNano.computeInt32SizeNoTag(exception.getNumber());
                     }
@@ -292,7 +291,7 @@ public abstract class Metalog {
                 int i4 = computeSerializedSize + i3;
                 int i5 = 0;
                 while (true) {
-                    Metalog.PlayMetalog.Exception[] exceptionArr3 = this.exceptions;
+                    com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr3 = this.exceptions;
                     if (i5 >= exceptionArr3.length) {
                         break;
                     }
@@ -364,7 +363,7 @@ public abstract class Metalog {
                         break;
                     case 24:
                         int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(input, 24);
-                        Metalog.PlayMetalog.Exception[] exceptionArr = new Metalog.PlayMetalog.Exception[repeatedFieldArrayLength];
+                        com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr = new com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[repeatedFieldArrayLength];
                         int i = 0;
                         for (int i2 = 0; i2 < repeatedFieldArrayLength; i2++) {
                             if (i2 != 0) {
@@ -381,7 +380,7 @@ public abstract class Metalog {
                                 case 5:
                                 case 6:
                                 case 7:
-                                    exceptionArr[i] = Metalog.PlayMetalog.Exception.forNumber(readInt32);
+                                    exceptionArr[i] = com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception.forNumber(readInt32);
                                     i++;
                                     break;
                                 default:
@@ -393,13 +392,13 @@ public abstract class Metalog {
                         if (i == 0) {
                             break;
                         } else {
-                            Metalog.PlayMetalog.Exception[] exceptionArr2 = this.exceptions;
+                            com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr2 = this.exceptions;
                             int length = exceptionArr2 == null ? 0 : exceptionArr2.length;
                             if (length == 0 && i == repeatedFieldArrayLength) {
                                 this.exceptions = exceptionArr;
                                 break;
                             } else {
-                                Metalog.PlayMetalog.Exception[] exceptionArr3 = new Metalog.PlayMetalog.Exception[length + i];
+                                com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr3 = new com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[length + i];
                                 if (length != 0) {
                                     System.arraycopy(this.exceptions, 0, exceptionArr3, 0, length);
                                 }
@@ -428,9 +427,9 @@ public abstract class Metalog {
                         }
                         if (i3 != 0) {
                             input.rewindToPosition(position2);
-                            Metalog.PlayMetalog.Exception[] exceptionArr4 = this.exceptions;
+                            com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr4 = this.exceptions;
                             int length2 = exceptionArr4 == null ? 0 : exceptionArr4.length;
-                            Metalog.PlayMetalog.Exception[] exceptionArr5 = new Metalog.PlayMetalog.Exception[i3 + length2];
+                            com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[] exceptionArr5 = new com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception[i3 + length2];
                             if (length2 != 0) {
                                 System.arraycopy(this.exceptions, 0, exceptionArr5, 0, length2);
                             }
@@ -446,7 +445,7 @@ public abstract class Metalog {
                                     case 5:
                                     case 6:
                                     case 7:
-                                        exceptionArr5[length2] = Metalog.PlayMetalog.Exception.forNumber(readInt322);
+                                        exceptionArr5[length2] = com.google.wireless.android.play.logging.proto.Metalog.PlayMetalog.Exception.forNumber(readInt322);
                                         length2++;
                                         break;
                                     default:
@@ -530,8 +529,8 @@ public abstract class Metalog {
         private static volatile LogsUploadAttempt[] _emptyArray;
         private int bitField0_;
         private Integer connectionType_;
-        public Metalog.LogsUploadAttempt.Exception[] exceptions;
-        public Metalog.LogsUploadAttempt.FlushReason[] flushReasons;
+        public com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptions;
+        public com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasons;
         private int logFileCount_;
         private int logSize_;
         private int responseCode_;
@@ -592,8 +591,8 @@ public abstract class Metalog {
         public LogsUploadAttempt clear() {
             this.bitField0_ = 0;
             this.uploadAttemptClientTimestampMs_ = 0L;
-            this.flushReasons = new Metalog.LogsUploadAttempt.FlushReason[0];
-            this.exceptions = new Metalog.LogsUploadAttempt.Exception[0];
+            this.flushReasons = new com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[0];
+            this.exceptions = new com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[0];
             this.responseCode_ = 0;
             this.logSize_ = 0;
             this.logFileCount_ = 0;
@@ -650,12 +649,12 @@ public abstract class Metalog {
             if ((this.bitField0_ & 1) != 0) {
                 output.writeInt64(1, this.uploadAttemptClientTimestampMs_);
             }
-            Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr = this.flushReasons;
+            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr = this.flushReasons;
             int i = 0;
             if (flushReasonArr != null && flushReasonArr.length > 0) {
                 int i2 = 0;
                 while (true) {
-                    Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr2 = this.flushReasons;
+                    com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr2 = this.flushReasons;
                     if (i2 >= flushReasonArr2.length) {
                         break;
                     }
@@ -665,10 +664,10 @@ public abstract class Metalog {
                     i2++;
                 }
             }
-            Metalog.LogsUploadAttempt.Exception[] exceptionArr = this.exceptions;
+            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr = this.exceptions;
             if (exceptionArr != null && exceptionArr.length > 0) {
                 while (true) {
-                    Metalog.LogsUploadAttempt.Exception[] exceptionArr2 = this.exceptions;
+                    com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr2 = this.exceptions;
                     if (i >= exceptionArr2.length) {
                         break;
                     }
@@ -704,17 +703,17 @@ public abstract class Metalog {
             if ((this.bitField0_ & 1) != 0) {
                 computeSerializedSize += CodedOutputByteBufferNano.computeInt64Size(1, this.uploadAttemptClientTimestampMs_);
             }
-            Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr = this.flushReasons;
+            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr = this.flushReasons;
             int i = 0;
             if (flushReasonArr != null && flushReasonArr.length > 0) {
                 int i2 = 0;
                 int i3 = 0;
                 while (true) {
-                    Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr2 = this.flushReasons;
+                    com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr2 = this.flushReasons;
                     if (i2 >= flushReasonArr2.length) {
                         break;
                     }
-                    Metalog.LogsUploadAttempt.FlushReason flushReason = flushReasonArr2[i2];
+                    com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason flushReason = flushReasonArr2[i2];
                     if (flushReason != null) {
                         i3 += CodedOutputByteBufferNano.computeInt32SizeNoTag(flushReason.getNumber());
                     }
@@ -723,7 +722,7 @@ public abstract class Metalog {
                 int i4 = computeSerializedSize + i3;
                 int i5 = 0;
                 while (true) {
-                    Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr3 = this.flushReasons;
+                    com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr3 = this.flushReasons;
                     if (i5 >= flushReasonArr3.length) {
                         break;
                     }
@@ -734,16 +733,16 @@ public abstract class Metalog {
                 }
                 computeSerializedSize = i4;
             }
-            Metalog.LogsUploadAttempt.Exception[] exceptionArr = this.exceptions;
+            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr = this.exceptions;
             if (exceptionArr != null && exceptionArr.length > 0) {
                 int i6 = 0;
                 int i7 = 0;
                 while (true) {
-                    Metalog.LogsUploadAttempt.Exception[] exceptionArr2 = this.exceptions;
+                    com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr2 = this.exceptions;
                     if (i6 >= exceptionArr2.length) {
                         break;
                     }
-                    Metalog.LogsUploadAttempt.Exception exception = exceptionArr2[i6];
+                    com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception exception = exceptionArr2[i6];
                     if (exception != null) {
                         i7 += CodedOutputByteBufferNano.computeInt32SizeNoTag(exception.getNumber());
                     }
@@ -751,7 +750,7 @@ public abstract class Metalog {
                 }
                 computeSerializedSize += i7;
                 while (true) {
-                    Metalog.LogsUploadAttempt.Exception[] exceptionArr3 = this.exceptions;
+                    com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr3 = this.exceptions;
                     if (i >= exceptionArr3.length) {
                         break;
                     }
@@ -792,7 +791,7 @@ public abstract class Metalog {
                         break;
                     case 16:
                         int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(input, 16);
-                        Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr = new Metalog.LogsUploadAttempt.FlushReason[repeatedFieldArrayLength];
+                        com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr = new com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[repeatedFieldArrayLength];
                         int i = 0;
                         for (int i2 = 0; i2 < repeatedFieldArrayLength; i2++) {
                             if (i2 != 0) {
@@ -801,7 +800,7 @@ public abstract class Metalog {
                             int position = input.getPosition();
                             int readInt32 = input.readInt32();
                             if (readInt32 == 0 || readInt32 == 1 || readInt32 == 2 || readInt32 == 3 || readInt32 == 4 || readInt32 == 5) {
-                                flushReasonArr[i] = Metalog.LogsUploadAttempt.FlushReason.forNumber(readInt32);
+                                flushReasonArr[i] = com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason.forNumber(readInt32);
                                 i++;
                             } else {
                                 input.rewindToPosition(position);
@@ -811,13 +810,13 @@ public abstract class Metalog {
                         if (i == 0) {
                             break;
                         } else {
-                            Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr2 = this.flushReasons;
+                            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr2 = this.flushReasons;
                             int length = flushReasonArr2 == null ? 0 : flushReasonArr2.length;
                             if (length == 0 && i == repeatedFieldArrayLength) {
                                 this.flushReasons = flushReasonArr;
                                 break;
                             } else {
-                                Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr3 = new Metalog.LogsUploadAttempt.FlushReason[length + i];
+                                com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr3 = new com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[length + i];
                                 if (length != 0) {
                                     System.arraycopy(this.flushReasons, 0, flushReasonArr3, 0, length);
                                 }
@@ -838,9 +837,9 @@ public abstract class Metalog {
                         }
                         if (i3 != 0) {
                             input.rewindToPosition(position2);
-                            Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr4 = this.flushReasons;
+                            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr4 = this.flushReasons;
                             int length2 = flushReasonArr4 == null ? 0 : flushReasonArr4.length;
-                            Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr5 = new Metalog.LogsUploadAttempt.FlushReason[i3 + length2];
+                            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[] flushReasonArr5 = new com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason[i3 + length2];
                             if (length2 != 0) {
                                 System.arraycopy(this.flushReasons, 0, flushReasonArr5, 0, length2);
                             }
@@ -848,7 +847,7 @@ public abstract class Metalog {
                                 int position3 = input.getPosition();
                                 int readInt323 = input.readInt32();
                                 if (readInt323 == 0 || readInt323 == 1 || readInt323 == 2 || readInt323 == 3 || readInt323 == 4 || readInt323 == 5) {
-                                    flushReasonArr5[length2] = Metalog.LogsUploadAttempt.FlushReason.forNumber(readInt323);
+                                    flushReasonArr5[length2] = com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.FlushReason.forNumber(readInt323);
                                     length2++;
                                 } else {
                                     input.rewindToPosition(position3);
@@ -861,7 +860,7 @@ public abstract class Metalog {
                         break;
                     case 24:
                         int repeatedFieldArrayLength2 = WireFormatNano.getRepeatedFieldArrayLength(input, 24);
-                        Metalog.LogsUploadAttempt.Exception[] exceptionArr = new Metalog.LogsUploadAttempt.Exception[repeatedFieldArrayLength2];
+                        com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr = new com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[repeatedFieldArrayLength2];
                         int i4 = 0;
                         for (int i5 = 0; i5 < repeatedFieldArrayLength2; i5++) {
                             if (i5 != 0) {
@@ -884,7 +883,7 @@ public abstract class Metalog {
                                 case 11:
                                 case 12:
                                 case 13:
-                                    exceptionArr[i4] = Metalog.LogsUploadAttempt.Exception.forNumber(readInt324);
+                                    exceptionArr[i4] = com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception.forNumber(readInt324);
                                     i4++;
                                     break;
                                 default:
@@ -896,13 +895,13 @@ public abstract class Metalog {
                         if (i4 == 0) {
                             break;
                         } else {
-                            Metalog.LogsUploadAttempt.Exception[] exceptionArr2 = this.exceptions;
+                            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr2 = this.exceptions;
                             int length3 = exceptionArr2 == null ? 0 : exceptionArr2.length;
                             if (length3 == 0 && i4 == repeatedFieldArrayLength2) {
                                 this.exceptions = exceptionArr;
                                 break;
                             } else {
-                                Metalog.LogsUploadAttempt.Exception[] exceptionArr3 = new Metalog.LogsUploadAttempt.Exception[length3 + i4];
+                                com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr3 = new com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[length3 + i4];
                                 if (length3 != 0) {
                                     System.arraycopy(this.exceptions, 0, exceptionArr3, 0, length3);
                                 }
@@ -937,9 +936,9 @@ public abstract class Metalog {
                         }
                         if (i6 != 0) {
                             input.rewindToPosition(position5);
-                            Metalog.LogsUploadAttempt.Exception[] exceptionArr4 = this.exceptions;
+                            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr4 = this.exceptions;
                             int length4 = exceptionArr4 == null ? 0 : exceptionArr4.length;
-                            Metalog.LogsUploadAttempt.Exception[] exceptionArr5 = new Metalog.LogsUploadAttempt.Exception[i6 + length4];
+                            com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[] exceptionArr5 = new com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception[i6 + length4];
                             if (length4 != 0) {
                                 System.arraycopy(this.exceptions, 0, exceptionArr5, 0, length4);
                             }
@@ -961,7 +960,7 @@ public abstract class Metalog {
                                     case 11:
                                     case 12:
                                     case 13:
-                                        exceptionArr5[length4] = Metalog.LogsUploadAttempt.Exception.forNumber(readInt325);
+                                        exceptionArr5[length4] = com.google.wireless.android.play.logging.proto.Metalog.LogsUploadAttempt.Exception.forNumber(readInt325);
                                         length4++;
                                         break;
                                     default:

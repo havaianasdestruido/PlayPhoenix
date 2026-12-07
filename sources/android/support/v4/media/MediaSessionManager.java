@@ -1,6 +1,5 @@
 package android.support.v4.media;
 
-import android.media.session.MediaSessionManager;
 import android.os.Build;
 import android.support.v4.media.MediaSessionManagerImplApi28;
 import android.support.v4.media.MediaSessionManagerImplBase;
@@ -27,7 +26,7 @@ public final class MediaSessionManager {
             }
         }
 
-        public RemoteUserInfo(MediaSessionManager.RemoteUserInfo remoteUserInfo) {
+        public RemoteUserInfo(android.media.session.MediaSessionManager.RemoteUserInfo remoteUserInfo) {
             this.mImpl = new MediaSessionManagerImplApi28.RemoteUserInfoImplApi28(remoteUserInfo);
         }
 

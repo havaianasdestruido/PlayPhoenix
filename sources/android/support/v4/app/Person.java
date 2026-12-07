@@ -1,6 +1,5 @@
 package android.support.v4.app;
 
-import android.app.Person;
 import android.os.Bundle;
 import android.os.PersistableBundle;
 import android.support.v4.graphics.drawable.IconCompat;
@@ -70,7 +69,7 @@ public class Person {
     }
 
     public android.app.Person toAndroidPerson() {
-        return new Person.Builder().setName(getName()).setIcon(getIcon() != null ? getIcon().toIcon() : null).setUri(getUri()).setKey(getKey()).setBot(isBot()).setImportant(isImportant()).build();
+        return new android.app.Person.Builder().setName(getName()).setIcon(getIcon() != null ? getIcon().toIcon() : null).setUri(getUri()).setKey(getKey()).setBot(isBot()).setImportant(isImportant()).build();
     }
 
     public CharSequence getName() {
