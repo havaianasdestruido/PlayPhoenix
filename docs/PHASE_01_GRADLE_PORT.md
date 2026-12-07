@@ -141,14 +141,16 @@ Temporary diagnostic compiler flags (`-PmaxJavacErrs`, `-XDcompilePolicy=simple`
 
 ## 6. Verification & Build Artifacts
 
-Verified on GitHub Actions (`Android Build CI`, run `47857162017` on `0ac0511`, and re-verified after stripping temporary CI diagnostics):
+Verified on GitHub Actions (`Android Build CI`, run `47857162017` on `0ac0511` and clean post-cleanup run `47859493172` on `d5cfc97` with temporary javac diagnostics removed):
 
 - `python3 scripts/phase00_audit.py` — **40 passed, 0 failed, 4 info** (`bin/og/` APK and `resources/classes*.dex` SHA-256 unchanged; `resources/` unmodified; 327/330 stubs remain, 0 new stubs).
 - `python3 scripts/generate_gradle_overlays.py --check` — **7/7 overlay files verified deterministic**.
 - `python3 -m unittest discover -s tests -v` — **13/13 tests OK**.
 - `gradle/actions/wrapper-validation@v6` — official Gradle `8.2.1` wrapper JAR checksum verified.
-- `./gradlew --no-daemon :app:assembleDebug` — **SUCCESS**, produces `app/build/outputs/apk/debug/app-debug.apk` (uploaded as `playphoenix-debug-apk`, ~15.8 MB; compare original signed reference APK at 15,921,930 bytes).
-- `./gradlew --no-daemon :app:testDebugUnitTest` — **SUCCESS** (`Phase01ProjectConfigTest`, 3/3 JVM unit tests passing; HTML report uploaded as `playphoenix-unit-test-reports`).
+- `./gradlew --no-daemon :app:assembleDebug` — **SUCCESS**, produces `app/build/outputs/apk/debug/app-debug.apk` (**`20,357,082` bytes** uncompressed unminified debug APK; uploaded as **`playphoenix-debug-apk`**, `15,801,456` bytes compressed ZIP artifact; compare original ProGuard-minified signed reference APK at `15,921,930` bytes):
+  - `package`: `com.google.android.music`, `versionCode=82611`, `versionName=8.22.8261-1.P`, `compileSdkVersion=29`, `sdkVersion=16`, `targetSdkVersion=28`.
+  - ZIP layout: **`3,131`** total entries — **`3,094`** `res/*` entries (exact 1:1 match with original APK's `3,094` ARSC file targets), **`5`** `assets/*` entries, and **`5`** debug multidex files (`classes.dex` 237,964 B, `classes2.dex` 2,416,804 B, `classes3.dex` 10,997,984 B, `classes4.dex` 10,489,136 B, `classes5.dex` 2,607,140 B).
+- `./gradlew --no-daemon :app:testDebugUnitTest` — **SUCCESS** (`Phase01ProjectConfigTest`, **3/3** JVM unit tests passing, 0 failures, 0 errors, 0 skipped; HTML report uploaded as `playphoenix-unit-test-reports`).
 - CI APK inspection confirms `google.jks` and `build-data.properties` are absent, the APK's v1 `META-INF/CERT.RSA` signature does not reuse the upstream Google certificate, and `META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader` is packaged.
 
 ---
