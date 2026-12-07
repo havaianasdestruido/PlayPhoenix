@@ -91,28 +91,89 @@ jobs:
       - name: Assemble debug APK
         run: |
           set +e
-          ./gradlew --no-daemon :app:assembleDebug -PmaxJavacErrs=10000 > /tmp/build.log 2>&1
+          ./gradlew --no-daemon :app:compileDebugJavaWithJavac -PmaxJavacErrs=50000 > /tmp/build.log 2>&1
           rc=$?
-          tail -n 200 /tmp/build.log
+          tail -n 120 /tmp/build.log
           if [ "$rc" -ne 0 ]; then
             python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           from collections import Counter
           txt = pathlib.Path("/tmp/build.log").read_text(errors="replace")
           lines = txt.splitlines()
-          errs = [l for l in lines if ": error:" in l]
-          if errs:
-              files = Counter(l.split(":", 1)[0].split("PlayPhoenix/", 1)[-1] for l in errs)
-              msgs = Counter(l.split(": error:", 1)[1].strip() for l in errs)
-              summary = [
-                  f"TOTAL_JAVAC_ERRORS={len(errs)} UNIQUE_FILES={len(files)}",
-                  "TOP_MSGS:",
-                  *[f"  {c:4d} {m[:100]}" for m, c in msgs.most_common(40)],
-                  "TOP_FILES:",
-                  *[f"  {c:4d} {f}" for f, c in files.most_common(40)],
-              ]
-          else:
-              summary = [l for l in lines if l.strip()][-100:]
+          errs = []
+          syms = Counter()
+          buckets = Counter()
+          err_files = Counter()
+          msgs = Counter()
+          for i, l in enumerate(lines):
+              if ": error:" not in l:
+                  continue
+              errs.append(l)
+              f = l.split(":", 1)[0].split("PlayPhoenix/", 1)[-1]
+              err_files[f] += 1
+              m = l.split(": error:", 1)[1].strip()
+              msgs[m] += 1
+              rel = f.replace("sources/", "")
+              parts = rel.split("/")
+              if rel.startswith("com/google/android/music/"):
+                  b = "app:music"
+              elif rel.startswith("com/google/android/gms/"):
+                  b = "gms"
+              elif rel.startswith("com/google/protobuf/"):
+                  b = "protobuf"
+              elif rel.startswith("com/google/common/"):
+                  b = "guava/flogger"
+              elif rel.startswith("com/google/ads/"):
+                  b = "ads"
+              elif rel.startswith("com/google/wireless/"):
+                  b = "wireless_protos"
+              elif rel.startswith("com/google/internal/"):
+                  b = "internal_protos"
+              elif rel.startswith("android/support/"):
+                  b = "android.support"
+              elif rel.startswith("androidx/"):
+                  b = "androidx"
+              elif rel.startswith("com/google/android/material/"):
+                  b = "material"
+              elif rel.startswith("com/google/android/exoplayer/"):
+                  b = "exoplayer1"
+              elif rel.startswith("com/google/android/play/"):
+                  b = "play"
+              elif rel.startswith("com/google/android/libraries/"):
+                  b = "libraries"
+              elif rel.startswith("com/google/android/finsky/"):
+                  b = "finsky"
+              elif rel.startswith("logs/"):
+                  b = "logs_protos"
+              elif rel.startswith("app/build/"):
+                  b = "generated_R"
+              else:
+                  b = "/".join(parts[:3])
+              buckets[b] += 1
+              if "cannot find symbol" in m:
+                  for j in range(i+1, min(i+5, len(lines))):
+                      if "symbol:" in lines[j]:
+                          syms[lines[j].strip()] += 1
+                          break
+          summary = [
+              f"TOTAL_JAVAC_ERRORS={len(errs)} UNIQUE_FILES={len(err_files)}",
+              "BY_BUCKET:",
+              *[f"  {c:5d} {b}" for b, c in buckets.most_common(30)],
+              "TOP_MISSING_SYMBOLS:",
+              *[f"  {c:5d} {s[:90]}" for s, c in syms.most_common(45)],
+              "TOP_ERROR_KINDS:",
+              *[f"  {c:5d} {k[:90]}" for k, c in msgs.most_common(25)],
+              "SAMPLE_APP_MUSIC_ERRORS:",
+          ]
+          app_seen = 0
+          for i, l in enumerate(lines):
+              if "sources/com/google/android/music/" in l and ": error:" in l:
+                  summary.append("  " + l.split("sources/com/google/android/music/", 1)[1][:120])
+                  if i+2 < len(lines) and "symbol:" in lines[i+2]:
+                      summary.append("    " + lines[i+2].strip()[:100])
+                  app_seen += 1
+                  if app_seen >= 20:
+                      break
           blob = "\n".join(summary)
           for i in range(0, min(len(blob), 18000), 2000):
               part = blob[i:i+2000].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
