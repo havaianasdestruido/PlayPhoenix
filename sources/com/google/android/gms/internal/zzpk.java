@@ -31,7 +31,10 @@ public class zzpk {
 
     /* loaded from: classes.dex */
     public static class zza extends zzpk {
-        public zza()
+        public zza() {
+            super();
+        }
+
         @Override // com.google.android.gms.internal.zzpk
         public boolean zza(DownloadManager.Request request) {
             request.setShowRunningNotification(true);

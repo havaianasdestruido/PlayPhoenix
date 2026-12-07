@@ -100,7 +100,10 @@ abstract class AggregateFutureState<OutputT> extends AbstractFuture.TrustedFutur
 
     /* loaded from: classes2.dex */
     private static final class SynchronizedAtomicHelper extends AtomicHelper {
-        private SynchronizedAtomicHelper()
+        private SynchronizedAtomicHelper() {
+            super();
+        }
+
         @Override // com.google.common.util.concurrent.AggregateFutureState.AtomicHelper
         void compareAndSetSeenExceptions(AggregateFutureState state, Set<Throwable> expect, Set<Throwable> update) {
             synchronized (state) {

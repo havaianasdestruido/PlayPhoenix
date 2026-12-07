@@ -305,7 +305,10 @@ public abstract class MediaBrowserServiceCompat extends Service {
 
     /* loaded from: classes.dex */
     class MediaBrowserServiceImplApi23 extends MediaBrowserServiceImplApi21 {
-        MediaBrowserServiceImplApi23()
+        MediaBrowserServiceImplApi23() {
+            super();
+        }
+
         @Override // android.support.v4.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21, android.support.v4.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
         public void onCreate() {
             this.mServiceFwk = new MediaBrowserServiceApi23(MediaBrowserServiceCompat.this);
@@ -353,7 +356,10 @@ public abstract class MediaBrowserServiceCompat extends Service {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */
     public class MediaBrowserServiceImplApi26 extends MediaBrowserServiceImplApi23 {
-        MediaBrowserServiceImplApi26()
+        MediaBrowserServiceImplApi26() {
+            super();
+        }
+
         @Override // android.support.v4.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi23, android.support.v4.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21, android.support.v4.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
         public void onCreate() {
             this.mServiceFwk = new MediaBrowserServiceApi26(MediaBrowserServiceCompat.this);
@@ -419,7 +425,10 @@ public abstract class MediaBrowserServiceCompat extends Service {
 
     /* loaded from: classes.dex */
     class MediaBrowserServiceImplApi28 extends MediaBrowserServiceImplApi26 {
-        MediaBrowserServiceImplApi28()    }
+        MediaBrowserServiceImplApi28() {
+            super();
+        }
+    }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */

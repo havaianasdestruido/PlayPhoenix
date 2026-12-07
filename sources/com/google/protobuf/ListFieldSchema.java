@@ -37,7 +37,10 @@ public abstract class ListFieldSchema {
     private static final class ListFieldSchemaFull extends ListFieldSchema {
         private static final Class<?> UNMODIFIABLE_LIST_CLASS = Collections.unmodifiableList(Collections.emptyList()).getClass();
 
-        private ListFieldSchemaFull()
+        private ListFieldSchemaFull() {
+            super();
+        }
+
         @Override // com.google.protobuf.ListFieldSchema
         <L> List<L> mutableListAt(Object message, long offset) {
             return mutableListAt(message, offset, 10);
@@ -123,7 +126,10 @@ public abstract class ListFieldSchema {
 
     /* loaded from: classes2.dex */
     private static final class ListFieldSchemaLite extends ListFieldSchema {
-        private ListFieldSchemaLite()
+        private ListFieldSchemaLite() {
+            super();
+        }
+
         @Override // com.google.protobuf.ListFieldSchema
         <L> List<L> mutableListAt(Object message, long offset) {
             Internal.ProtobufList protobufList = getProtobufList(message, offset);

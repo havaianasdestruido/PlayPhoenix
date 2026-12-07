@@ -682,7 +682,10 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
 
         public abstract void recycle();
 
-        private LineInfo()    }
+        private LineInfo() {
+            super();
+        }
+    }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes2.dex */

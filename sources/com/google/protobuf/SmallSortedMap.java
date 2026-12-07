@@ -372,7 +372,10 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes2.dex */
     public class DescendingEntrySet extends SmallSortedMap<K, V>.EntrySet {
-        private DescendingEntrySet()
+        private DescendingEntrySet() {
+            super();
+        }
+
         @Override // com.google.protobuf.SmallSortedMap.EntrySet, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
         public Iterator<Map.Entry<K, V>> iterator() {
             return new DescendingEntryIterator();

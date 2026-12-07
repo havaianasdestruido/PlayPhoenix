@@ -675,7 +675,10 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
 
     /* loaded from: classes.dex */
     private static final class SynchronizedHelper extends AtomicHelper {
-        SynchronizedHelper()
+        SynchronizedHelper() {
+            super();
+        }
+
         @Override // androidx.work.impl.utils.futures.AbstractFuture.AtomicHelper
         void putThread(Waiter waiter, Thread thread) {
             waiter.thread = thread;
