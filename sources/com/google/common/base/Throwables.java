@@ -9,7 +9,7 @@ public final class Throwables {
     private static final Method getStackTraceElementMethod;
     private static final Object jla;
 
-    public static <X extends Throwable> void throwIfInstanceOf(Throwable throwable, Class<X> declaredType) throws Throwable {
+    public static <X extends Throwable> void throwIfInstanceOf(Throwable throwable, Class<X> declaredType) throws X {
         Preconditions.checkNotNull(throwable);
         if (declaredType.isInstance(throwable)) {
             throw declaredType.cast(throwable);
@@ -17,7 +17,7 @@ public final class Throwables {
     }
 
     @Deprecated
-    public static <X extends Throwable> void propagateIfInstanceOf(Throwable throwable, Class<X> declaredType) throws Throwable {
+    public static <X extends Throwable> void propagateIfInstanceOf(Throwable throwable, Class<X> declaredType) throws X {
         if (throwable != null) {
             throwIfInstanceOf(throwable, declaredType);
         }
@@ -40,7 +40,7 @@ public final class Throwables {
         }
     }
 
-    public static <X extends Throwable> void propagateIfPossible(Throwable throwable, Class<X> declaredType) throws Throwable {
+    public static <X extends Throwable> void propagateIfPossible(Throwable throwable, Class<X> declaredType) throws X {
         propagateIfInstanceOf(throwable, declaredType);
         propagateIfPossible(throwable);
     }
