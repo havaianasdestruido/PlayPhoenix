@@ -74,7 +74,7 @@ final class MaterialCalendarGridView extends GridView {
     }
 
     /* Phase01: kept getAdapter2 name (12 call sites); supertype override not required */
-    public ListAdapter getAdapter2() {
+    public MonthAdapter getAdapter2() {
         return (MonthAdapter) super.getAdapter();
     }
 

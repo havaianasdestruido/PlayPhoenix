@@ -67,7 +67,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         for (int i2 = 0; i2 < this.size; i2++) {
             i = (i * 31) + Internal.hashLong(Double.doubleToLongBits(this.array[i2]));
         }
-        return i = null;
+        return i;
     }
 
     @Override // com.google.protobuf.Internal.ProtobufList

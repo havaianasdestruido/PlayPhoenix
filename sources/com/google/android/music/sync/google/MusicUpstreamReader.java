@@ -548,7 +548,7 @@ public class MusicUpstreamReader extends UpstreamReader {
         } catch (Throwable th2) {
             cursor = null;
         }
-        return null;
+        return 0;
     }
 
     private int fillQueueWithPodcastSeriesChanges() throws SoftSyncException {
@@ -578,6 +578,6 @@ public class MusicUpstreamReader extends UpstreamReader {
         } catch (Throwable th2) {
             columnIndexableCursor = null;
         }
-        return null;
+        return 0;
     }
 }

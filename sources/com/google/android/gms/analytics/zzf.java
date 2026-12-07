@@ -8,6 +8,7 @@ import android.text.TextUtils;
 import com.google.android.gms.analytics.zzf;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 
 /* loaded from: classes.dex */
@@ -53,7 +54,7 @@ public abstract class zzf<T extends zzf> {
             StringBuffer stringBuffer2 = new StringBuffer();
             boolean z = false;
             int i2 = 0;
-            for (Map.Entry entry : new TreeMap((Map) obj).entrySet()) {
+            for (Map.Entry entry : (Set<Map.Entry>) new TreeMap((Map) obj).entrySet()) {
                 String zza = zza(entry.getValue(), i + 1);
                 if (!TextUtils.isEmpty(zza)) {
                     if (i > 0 && !z) {

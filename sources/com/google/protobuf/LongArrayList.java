@@ -71,7 +71,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         for (int i2 = 0; i2 < this.size; i2++) {
             i = (i * 31) + Internal.hashLong(this.array[i2]);
         }
-        return i = null;
+        return i;
     }
 
     @Override // com.google.protobuf.Internal.ProtobufList

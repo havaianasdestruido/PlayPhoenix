@@ -337,7 +337,7 @@ public class DrawerLayout extends ViewGroup {
             }
             int i5 = layoutDirection == 0 ? this.mLockModeEnd : this.mLockModeStart;
             if (i5 != 3) {
-                return i5 = null;
+                return i5;
             }
             return 0;
         } else if (i == 8388611) {

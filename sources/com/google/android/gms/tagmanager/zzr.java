@@ -3,6 +3,7 @@ package com.google.android.gms.tagmanager;
 import com.google.android.gms.internal.zzak;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /* loaded from: classes.dex */
 class zzr extends FunctionCallImplementation {
@@ -34,7 +35,7 @@ class zzr extends FunctionCallImplementation {
                 Log.w(sb);
                 return zzcw.zzYM();
             }
-            for (Map.Entry entry : ((Map) zzj).entrySet()) {
+            for (Map.Entry entry : (Set<Map.Entry>) ((Map) zzj).entrySet()) {
                 hashMap.put(entry.getKey().toString(), entry.getValue());
             }
         }

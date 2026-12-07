@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 
 /* JADX INFO: Access modifiers changed from: package-private */
@@ -128,7 +129,7 @@ public final class MessageLiteToString {
                 printField(buffer, indent, name, obj);
             }
         } else if (object instanceof Map) {
-            for (Map.Entry entry : ((Map) object).entrySet()) {
+            for (Map.Entry entry : (Set<Map.Entry>) ((Map) object).entrySet()) {
                 printField(buffer, indent, name, entry);
             }
         } else {

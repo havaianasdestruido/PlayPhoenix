@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
+import java.util.Set;
 
 /* loaded from: classes2.dex */
 public class DataUtil {
@@ -71,7 +72,7 @@ public class DataUtil {
             }
         } else {
             Map map = (Map) dest;
-            for (Map.Entry entry : ((Map) src).entrySet()) {
+            for (Map.Entry entry : (Set<Map.Entry>) ((Map) src).entrySet()) {
                 map.put((String) entry.getKey(), clone(entry.getValue()));
             }
         }

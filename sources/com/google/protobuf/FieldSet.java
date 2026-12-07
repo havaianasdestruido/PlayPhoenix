@@ -143,7 +143,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         if (value instanceof LazyField) {
             this.hasLazyField = true;
         }
-        this.fields.put((SmallSortedMap<T, Object>) descriptor, (T) value);
+        this.fields.put(descriptor, (T) value);
     }
 
     public void addRepeatedField(final T descriptor, final Object value) {
@@ -155,7 +155,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         Object field = getField(descriptor);
         if (field == null) {
             list = new ArrayList();
-            this.fields.put((SmallSortedMap<T, Object>) descriptor, (T) list);
+            this.fields.put(descriptor, (T) list);
         } else {
             list = (List) field;
         }

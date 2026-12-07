@@ -71,7 +71,7 @@ public final class IntArrayList extends AbstractProtobufList<Integer> implements
         for (int i2 = 0; i2 < this.size; i2++) {
             i = (i * 31) + this.array[i2];
         }
-        return i = null;
+        return i;
     }
 
     @Override // com.google.protobuf.Internal.ProtobufList

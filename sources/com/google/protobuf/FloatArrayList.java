@@ -67,7 +67,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         for (int i2 = 0; i2 < this.size; i2++) {
             i = (i * 31) + Float.floatToIntBits(this.array[i2]);
         }
-        return i = null;
+        return i;
     }
 
     @Override // com.google.protobuf.Internal.ProtobufList
