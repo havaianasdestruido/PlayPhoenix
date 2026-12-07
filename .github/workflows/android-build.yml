@@ -35,11 +35,29 @@ jobs:
           packages: 'platforms;android-29 build-tools;34.0.0 platform-tools'
 
       - name: Verify baseline and Phase 01 resource materialization
+        shell: bash
         run: |
-          python3 scripts/phase00_audit.py
-          python3 scripts/materialize_phase01_resources.py --check
-          python3 -m unittest discover -s tests -v
-          python3 scripts/generate_fixture.py --check
+          set -euo pipefail
+          run_check() {
+            label="$1"
+            shift
+            log_file="$RUNNER_TEMP/${label}.log"
+            echo "::group::${label}"
+            if "$@" >"$log_file" 2>&1; then
+              cat "$log_file"
+              echo "::endgroup::"
+            else
+              status=$?
+              cat "$log_file"
+              while IFS= read -r line; do echo "::error::$line"; done <"$log_file"
+              echo "::endgroup::"
+              exit "$status"
+            fi
+          }
+          run_check phase00-audit python3 scripts/phase00_audit.py
+          run_check phase01-resources python3 scripts/materialize_phase01_resources.py --check
+          run_check python-tests python3 -m unittest discover -s tests -v
+          run_check fixture-check python3 scripts/generate_fixture.py --check
 
       - name: Assemble debug APK
         shell: bash
