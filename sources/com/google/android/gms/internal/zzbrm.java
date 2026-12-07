@@ -113,12 +113,6 @@ public class zzbrm implements UdcApi {
             super(Udc.API, googleApiClient);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zze<R>) ((Result) obj));
-        }
-
         protected abstract void zza(Context context, zzbrl zzbrlVar) throws RemoteException;
 
         /* JADX INFO: Access modifiers changed from: protected */
@@ -130,7 +124,7 @@ public class zzbrm implements UdcApi {
 
     @Override // com.google.android.gms.udc.UdcApi
     public PendingResult<UdcApi.UdcConsentStatusResult> checkConsent(GoogleApiClient googleApiClient, final CheckConsentRequest checkConsentRequest) {
-        return googleApiClient.zza((GoogleApiClient) new zzb(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.1
+        return googleApiClient.zza(new zzb(googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.1
             @Override // com.google.android.gms.internal.zzbrm.zze
             protected void zza(Context context, zzbrl zzbrlVar) throws RemoteException {
                 zzcfu zzcfuVar = new zzcfu();
@@ -146,13 +140,13 @@ public class zzbrm implements UdcApi {
 
     @Override // com.google.android.gms.udc.UdcApi
     public PendingResult<UdcApi.UdcCacheResult> getCachedSettings(GoogleApiClient googleApiClient, final UdcCacheRequest udcCacheRequest) {
-        return googleApiClient.zza((GoogleApiClient) new zze<UdcApi.UdcCacheResult>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
+        return googleApiClient.zza(new zze<UdcApi.UdcCacheResult>(googleApiClient) { // from class: com.google.android.gms.internal.zzbrm.5
             @Override // com.google.android.gms.internal.zzbrm.zze
             protected void zza(Context context, zzbrl zzbrlVar) throws RemoteException {
-                zzbrlVar.zza(new zza() { // from class: com.google.android.gms.internal.zzbrm.5.1
+                zzbrlVar.zza(new zzbrm.zza() { // from class: com.google.android.gms.internal.zzbrm.5.1
                     @Override // com.google.android.gms.internal.zzbrm.zza, com.google.android.gms.internal.zzbrk
                     public void zza(Status status, UdcCacheResponse udcCacheResponse) {
-                        zzb((AnonymousClass5) new zzbrn(status, udcCacheResponse));
+                        zzb(new zzbrn(status, udcCacheResponse));
                     }
                 }, udcCacheRequest);
             }

@@ -31,20 +31,21 @@ public class zzyr {
         }
 
         /* JADX WARN: Multi-variable type inference failed */
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zza<R, A>) ((Result) obj));
+        @Override // com.google.android.gms.internal.zzyr.zzb
+        public void setResult(R r) {
+            super.zzb(r);
         }
 
         public final void zzP(Status status) {
             com.google.android.gms.common.internal.zzac.zzb(!status.isSuccess(), "Failed result must not be success");
-            zzb((zza<R, A>) zzb(status));
+            zzb(zzb(status));
         }
 
         protected abstract void zza(A a2) throws RemoteException;
 
         public final void zzb(A a2) throws DeadObjectException {
             try {
-                zza((zza<R, A>) a2);
+                zza(a2);
             } catch (DeadObjectException e) {
                 zze(e);
                 throw e;

@@ -71,9 +71,8 @@ public abstract class zzr<T extends zzq> extends zzc {
                             try {
                                 this.zzaeH.zzd(attributeValue4, Integer.parseInt(trim));
                             } catch (NumberFormatException e2) {
-                                e = e2;
                                 str = "Error parsing int configuration value";
-                                zzc(str, trim, e);
+                                zzc(str, trim, e2);
                                 eventType = xmlResourceParser.next();
                             }
                         }

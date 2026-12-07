@@ -87,9 +87,8 @@ public class zzga {
                     fileOutputStream2.write(10);
                     fileOutputStream2.close();
                 } catch (IOException e2) {
-                    e = e2;
                     fileOutputStream = fileOutputStream2;
-                    zzpf.w("CsiReporter: Cannot write to file: sdk_csi_data.txt.", e);
+                    zzpf.w("CsiReporter: Cannot write to file: sdk_csi_data.txt.", e2);
                     if (fileOutputStream != null) {
                         fileOutputStream.close();
                     }

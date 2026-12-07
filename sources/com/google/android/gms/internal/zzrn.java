@@ -20,11 +20,6 @@ public final class zzrn implements UsageReportingApi {
             super(AppDataSearch.LIGHTWEIGHT_API, googleApiClient);
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zzb<T>) ((Result) obj));
-        }
-
         protected abstract void zza(zzri zzriVar) throws RemoteException;
 
         /* JADX INFO: Access modifiers changed from: protected */
@@ -62,7 +57,7 @@ public final class zzrn implements UsageReportingApi {
 
     @Override // com.google.android.gms.appdatasearch.UsageReportingApi
     public PendingResult<Status> reportUsage(GoogleApiClient googleApiClient, final UsageInfo... usageInfoArr) {
-        return googleApiClient.zza((GoogleApiClient) new zzc<Status>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzrn.1
+        return googleApiClient.zza(new zzc<Status>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzrn.1
             @Override // com.google.android.gms.internal.zzrn.zzb
             protected void zza(zzri zzriVar) throws RemoteException {
                 zzriVar.zza(new zzd(this), (String) null, usageInfoArr);

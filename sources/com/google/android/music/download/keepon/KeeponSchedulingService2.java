@@ -88,7 +88,7 @@ public class KeeponSchedulingService2 extends ForegroundService implements Keepo
 
         /* JADX INFO: Access modifiers changed from: package-private */
         {
-            this.arg$1 = this;
+            this.arg$1 = KeeponSchedulingService2.this;
         }
 
         @Override // java.lang.Runnable
@@ -101,7 +101,7 @@ public class KeeponSchedulingService2 extends ForegroundService implements Keepo
 
         /* JADX INFO: Access modifiers changed from: package-private */
         {
-            this.arg$1 = this;
+            this.arg$1 = KeeponSchedulingService2.this;
         }
 
         @Override // java.lang.Runnable

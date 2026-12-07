@@ -62,7 +62,7 @@ public final class MetricRecorder {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MetricRecorder.this;
                 this.arg$2 = customEventName;
                 this.arg$3 = isEventNameConstant;
                 this.arg$4 = message;

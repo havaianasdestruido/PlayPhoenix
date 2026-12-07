@@ -130,7 +130,6 @@ public final class ProcessStats {
                 }
                 return str;
             } catch (Throwable th2) {
-                th = th2;
                 bufferedReader2 = bufferedReader;
                 if (bufferedReader2 != null) {
                     try {
@@ -138,7 +137,7 @@ public final class ProcessStats {
                     } catch (IOException e3) {
                     }
                 }
-                throw th;
+                throw th2;
             }
         } catch (IOException e4) {
         }

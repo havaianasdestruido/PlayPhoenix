@@ -345,12 +345,11 @@ public class MusicUpstreamReader extends UpstreamReader {
             }
             return i;
         } catch (Throwable th2) {
-            th = th2;
             IOUtils.safeClose(cursor);
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
             }
-            throw th;
+            throw th2;
         }
     }
 
@@ -380,12 +379,11 @@ public class MusicUpstreamReader extends UpstreamReader {
             }
             return i;
         } catch (Throwable th2) {
-            th = th2;
             IOUtils.safeClose(cursor);
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
             }
-            throw th;
+            throw th2;
         }
     }
 
@@ -513,14 +511,13 @@ public class MusicUpstreamReader extends UpstreamReader {
             }
             return i;
         } catch (Throwable th2) {
-            th = th2;
             if (cursor != null) {
                 cursor.close();
             }
             if (databaseWrapper != null) {
                 this.mStore.endRead(databaseWrapper);
             }
-            throw th;
+            throw th2;
         }
     }
 

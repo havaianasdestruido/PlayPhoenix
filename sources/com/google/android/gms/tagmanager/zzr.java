@@ -34,7 +34,7 @@ class zzr extends FunctionCallImplementation {
                 Log.w(sb);
                 return zzcw.zzYM();
             }
-            for (Map.Entry entry : ((Map) zzj).entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) zzj).entrySet()) {
                 hashMap.put(entry.getKey().toString(), entry.getValue());
             }
         }

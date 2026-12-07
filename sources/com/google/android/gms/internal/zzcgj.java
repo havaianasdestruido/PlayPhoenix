@@ -14,7 +14,7 @@ public final class zzcgj {
     public static final double[] Gy = new double[0];
     public static final boolean[] Gz = new boolean[0];
     public static final String[] GA = new String[0];
-    public static final byte[][] GB = new byte[0];
+    public static final byte[][] GB = new byte[0][];
     public static final byte[] GC = new byte[0];
 
     /* JADX INFO: Access modifiers changed from: package-private */

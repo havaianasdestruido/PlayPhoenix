@@ -57,7 +57,7 @@ public final class StrictModeService extends AbstractMetricService implements Pr
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = StrictModeService.this;
             }
 
             @Override // java.lang.Runnable

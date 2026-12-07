@@ -688,7 +688,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = AbstractSchedulingService.this;
             }
 
             @Override // java.lang.Runnable
@@ -717,7 +717,7 @@ public abstract class AbstractSchedulingService<RequestType extends DownloadRequ
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = AbstractSchedulingService.this;
             }
 
             @Override // java.lang.Runnable

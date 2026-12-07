@@ -92,10 +92,9 @@ public class ContentDiskCache {
                         try {
                             fileOutputStream.close();
                         } catch (IOException e2) {
-                            e = e2;
                             str = "ContentDiskCache";
                             str2 = "error closing output file";
-                            Log.wtf(str, str2, e);
+                            Log.wtf(str, str2, e2);
                         }
                     }
                 } catch (Throwable th) {
@@ -113,10 +112,9 @@ public class ContentDiskCache {
                 try {
                     fileOutputStream2.close();
                 } catch (IOException e4) {
-                    e = e4;
                     str = "ContentDiskCache";
                     str2 = "error closing output file";
-                    Log.wtf(str, str2, e);
+                    Log.wtf(str, str2, e4);
                 }
             } catch (IOException e5) {
                 e = e5;
@@ -151,8 +149,7 @@ public class ContentDiskCache {
                     Closeables.closeQuietly(fileInputStream);
                     return entry;
                 } catch (IOException e2) {
-                    e = e2;
-                    Log.e("ContentDiskCache", "error reading from file", e);
+                    Log.e("ContentDiskCache", "error reading from file", e2);
                     Closeables.closeQuietly(fileInputStream);
                     return null;
                 }

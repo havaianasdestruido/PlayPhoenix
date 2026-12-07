@@ -98,9 +98,8 @@ public final class zzhx {
                     try {
                         jSONObject2.put(optString, packageManager.resolveActivity(intent, 65536) != null);
                     } catch (JSONException e3) {
-                        e = e3;
                         str = "Error constructing openable urls response.";
-                        zzpf.e(str, e);
+                        zzpf.e(str, e3);
                     }
                 }
                 zzqrVar.zzb("openableIntents", jSONObject2);

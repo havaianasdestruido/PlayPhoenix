@@ -116,16 +116,15 @@ public final class zzmx extends zzmo.zza {
             Thread.currentThread().interrupt();
             return null;
         } catch (RuntimeException e2) {
-            e = e2;
-            zzpf.w("Exception caught while resolving future", e);
+            zzpf.w("Exception caught while resolving future", e2);
             return null;
         } catch (ExecutionException e3) {
-            e = e3;
-            zzpf.w("Exception caught while resolving future", e);
+            e2 = e3;
+            zzpf.w("Exception caught while resolving future", e2);
             return null;
         } catch (TimeoutException e4) {
-            e = e4;
-            zzpf.w("Exception caught while resolving future", e);
+            e2 = e4;
+            zzpf.w("Exception caught while resolving future", e2);
             return null;
         }
     }

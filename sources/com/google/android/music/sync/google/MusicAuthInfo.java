@@ -116,8 +116,7 @@ public class MusicAuthInfo implements AuthInfo {
             Log.e("MusicAuthInfo", sb2.toString());
             return null;
         } catch (IOException e3) {
-            e = e3;
-            String valueOf3 = String.valueOf(e);
+            String valueOf3 = String.valueOf(e3);
             StringBuilder sb3 = new StringBuilder(String.valueOf(valueOf3).length() + 36);
             sb3.append("exception while getting auth token: ");
             sb3.append(valueOf3);

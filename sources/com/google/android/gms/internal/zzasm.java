@@ -83,11 +83,11 @@ public class zzasm implements Reporting {
 
     @Override // com.google.android.gms.location.reporting.Reporting
     public PendingResult<Reporting.ReportingStateResult> getReportingStateSafe(GoogleApiClient googleApiClient, final Account account) {
-        return googleApiClient.zza((GoogleApiClient) new ReportingServices.zza<Reporting.ReportingStateResult>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzasm.1
+        return googleApiClient.zza(new ReportingServices.zza<Reporting.ReportingStateResult>(this, googleApiClient) { // from class: com.google.android.gms.internal.zzasm.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.android.gms.internal.zzyr.zza
             public void zza(zzasl zzaslVar) throws RemoteException {
-                zzb((AnonymousClass1) new zza(Status.zzaLc, zzaslVar.zzg(account)));
+                zzb(new zza(Status.zzaLc, zzaslVar.zzg(account)));
             }
 
             /* JADX INFO: Access modifiers changed from: protected */

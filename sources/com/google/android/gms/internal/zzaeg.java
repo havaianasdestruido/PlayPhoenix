@@ -18,11 +18,6 @@ public class zzaeg {
             super(ContextManager.API, googleApiClient);
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zza) ((CurrentContextResult) obj));
-        }
-
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzac */
         public CurrentContextResult zzb(final Status status) {
@@ -46,11 +41,6 @@ public class zzaeg {
             super(ContextManager.API, googleApiClient);
         }
 
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zzb) ((FenceQueryResult) obj));
-        }
-
         @Override // com.google.android.gms.internal.zzyt
         /* renamed from: zzad */
         public FenceQueryResult zzb(final Status status) {
@@ -72,11 +62,6 @@ public class zzaeg {
     public static abstract class zze extends zzyr.zza<Status, zzaeh> {
         public zze(GoogleApiClient googleApiClient) {
             super(ContextManager.API, googleApiClient);
-        }
-
-        @Override // com.google.android.gms.internal.zzyr.zza, com.google.android.gms.internal.zzyr.zzb
-        public /* synthetic */ void setResult(Object obj) {
-            super.zzb((zze) ((Status) obj));
         }
 
         @Override // com.google.android.gms.internal.zzyt

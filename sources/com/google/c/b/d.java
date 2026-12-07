@@ -34,7 +34,7 @@ final class d<F, T> extends x<F> implements Serializable {
     }
 
     public int hashCode() {
-        return com.google.c.a.d.a(this.f226a, this.b);
+        return com.google.c.a.d.a(new Object[]{this.f226a, this.b});
     }
 
     public String toString() {

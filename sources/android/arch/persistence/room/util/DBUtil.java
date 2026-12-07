@@ -81,11 +81,10 @@ public class DBUtil {
             }
             return i;
         } catch (Throwable th2) {
-            th = th2;
             if (fileChannel != null) {
                 fileChannel.close();
             }
-            throw th;
+            throw th2;
         }
     }
 }

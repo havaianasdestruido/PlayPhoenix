@@ -39,8 +39,7 @@ public class SharedPlaylistUtil {
                 IOUtils.safeClose(columnIndexableCursor);
                 return sharedWithMeSongList;
             } catch (MusicUtils.QueryException e2) {
-                e = e2;
-                Log.e("SharedPlaylistUtil", "Failed to get shared playlist", e);
+                Log.e("SharedPlaylistUtil", "Failed to get shared playlist", e2);
                 IOUtils.safeClose(columnIndexableCursor);
                 return null;
             }

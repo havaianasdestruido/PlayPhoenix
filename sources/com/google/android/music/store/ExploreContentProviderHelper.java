@@ -216,18 +216,16 @@ public class ExploreContentProviderHelper {
                         Log.w("MusicExploreCPHelper", e.getMessage(), e);
                         return musicGenresResponse;
                     } catch (InterruptedException e2) {
-                        e = e2;
                         musicGenresResponse = exploreGenres;
-                        Log.w("MusicExploreCPHelper", e.getMessage(), e);
+                        Log.w("MusicExploreCPHelper", e2.getMessage(), e2);
                         return musicGenresResponse;
                     }
                 }
                 Log.w("MusicExploreCPHelper", "Incomplete data");
                 return null;
             } catch (IOException e3) {
-                e = e3;
             } catch (InterruptedException e4) {
-                e = e4;
+                e3 = e4;
             }
         }
         return musicGenresResponse;

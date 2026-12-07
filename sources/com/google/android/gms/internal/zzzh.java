@@ -314,7 +314,7 @@ public final class zzzh extends GoogleApiClient implements zzzq.zza {
             GoogleApiClient build = new GoogleApiClient.Builder(this.mContext).addApi(zzabf.API).addConnectionCallbacks(new GoogleApiClient.ConnectionCallbacks() { // from class: com.google.android.gms.internal.zzzh.2
                 @Override // com.google.android.gms.common.api.GoogleApiClient.ConnectionCallbacks
                 public void onConnected(Bundle bundle) {
-                    zzzh.this.zza((GoogleApiClient) atomicReference.get(), zzaalVar, true);
+                    zzzh.this.zza(atomicReference.get(), zzaalVar, true);
                 }
 
                 @Override // com.google.android.gms.common.api.GoogleApiClient.ConnectionCallbacks

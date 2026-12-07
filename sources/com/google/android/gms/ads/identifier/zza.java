@@ -51,11 +51,10 @@ public class zza {
             sb.append(valueOf);
             Log.w("HttpUrlPinger", sb.toString(), exc);
         } catch (RuntimeException e3) {
-            e = e3;
-            valueOf = String.valueOf(e.getMessage());
+            valueOf = String.valueOf(e3.getMessage());
             sb = new StringBuilder(String.valueOf(str).length() + 27 + String.valueOf(valueOf).length());
             str2 = "Error while pinging URL: ";
-            exc = e;
+            exc = e3;
             sb.append(str2);
             sb.append(str);
             sb.append(". ");

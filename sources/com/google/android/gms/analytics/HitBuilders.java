@@ -27,7 +27,7 @@ public class HitBuilders {
         public T addImpression(Product product, String str) {
             if (product == null) {
                 zzae.w("product should be non-null");
-                return this;
+                return (T) this;
             }
             if (str == null) {
                 str = "";
@@ -36,25 +36,25 @@ public class HitBuilders {
                 this.zzabA.put(str, new ArrayList());
             }
             this.zzabA.get(str).add(product);
-            return this;
+            return (T) this;
         }
 
         public T addProduct(Product product) {
             if (product == null) {
                 zzae.w("product should be non-null");
-                return this;
+                return (T) this;
             }
             this.zzabC.add(product);
-            return this;
+            return (T) this;
         }
 
         public T addPromotion(Promotion promotion) {
             if (promotion == null) {
                 zzae.w("promotion should be non-null");
-                return this;
+                return (T) this;
             }
             this.zzabB.add(promotion);
-            return this;
+            return (T) this;
         }
 
         public Map<String, String> build() {
@@ -99,20 +99,20 @@ public class HitBuilders {
             } else {
                 zzae.w("HitBuilder.set() called with a null paramName.");
             }
-            return this;
+            return (T) this;
         }
 
         public final T setAll(Map<String, String> map) {
             if (map == null) {
-                return this;
+                return (T) this;
             }
             this.zzaby.putAll(new HashMap(map));
-            return this;
+            return (T) this;
         }
 
         public T setProductAction(ProductAction productAction) {
             this.zzabz = productAction;
-            return this;
+            return (T) this;
         }
     }
 

@@ -63,7 +63,7 @@ public class TutorialLaunchActivity extends TutorialActivity implements SelectAc
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = TutorialLaunchActivity.this;
             }
 
             @Override // java.lang.Runnable

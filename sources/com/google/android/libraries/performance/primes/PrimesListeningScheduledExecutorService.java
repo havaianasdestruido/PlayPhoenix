@@ -36,7 +36,7 @@ final class PrimesListeningScheduledExecutorService implements ListeningSchedule
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = PrimesListeningScheduledExecutorService.this;
                 this.arg$2 = runnable;
             }
 

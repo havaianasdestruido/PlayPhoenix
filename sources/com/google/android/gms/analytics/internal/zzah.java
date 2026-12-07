@@ -293,7 +293,6 @@ public class zzah extends zzd {
                 }
             }
         } catch (Throwable th2) {
-            th = th2;
             if (inputStream != null) {
                 try {
                     inputStream.close();
@@ -301,7 +300,7 @@ public class zzah extends zzd {
                     zze("Error closing http connection input stream", e2);
                 }
             }
-            throw th;
+            throw th2;
         }
     }
 

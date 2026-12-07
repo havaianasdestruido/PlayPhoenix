@@ -665,12 +665,11 @@ public final class ExtractorSampleSource implements SampleSource, SampleSource.S
                     }
                     Util.closeQuietly(this.dataSource);
                 } catch (Throwable th2) {
-                    th = th2;
                     if (i != 1 && defaultExtractorInput != null) {
                         this.positionHolder.position = defaultExtractorInput.getPosition();
                     }
                     Util.closeQuietly(this.dataSource);
-                    throw th;
+                    throw th2;
                 }
             }
         }

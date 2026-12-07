@@ -247,17 +247,16 @@ public class zzu implements DataLayer.zzc {
             byteArrayInputStream.close();
             return null;
         } catch (Throwable th2) {
-            th = th2;
             objectInputStream2 = objectInputStream;
             if (objectInputStream2 != null) {
                 try {
                     objectInputStream2.close();
                 } catch (IOException e8) {
-                    throw th;
+                    throw th2;
                 }
             }
             byteArrayInputStream.close();
-            throw th;
+            throw th2;
         }
     }
 

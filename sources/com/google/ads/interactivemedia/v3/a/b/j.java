@@ -32,11 +32,10 @@ public final class j {
         try {
             return com.google.ads.interactivemedia.v3.a.b.a.m.P.read(aVar);
         } catch (EOFException e5) {
-            e = e5;
             if (z) {
                 return n.f104a;
             }
-            throw new t(e);
+            throw new t(e5);
         }
     }
 

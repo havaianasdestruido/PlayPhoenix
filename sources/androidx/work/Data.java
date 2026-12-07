@@ -93,9 +93,8 @@ public final class Data {
                     }
                     throw new IllegalStateException("Data cannot occupy more than 10240 bytes when serialized");
                 } catch (IOException e3) {
-                    e = e3;
                     objectOutputStream2 = objectOutputStream;
-                    Log.e(TAG, "Error in Data#toByteArray: ", e);
+                    Log.e(TAG, "Error in Data#toByteArray: ", e3);
                     byte[] byteArray = byteArrayOutputStream.toByteArray();
                     if (objectOutputStream2 != null) {
                         try {

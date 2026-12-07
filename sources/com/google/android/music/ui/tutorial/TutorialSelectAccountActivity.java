@@ -296,7 +296,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = TutorialSelectAccountActivity.this;
                 this.arg$2 = title;
                 this.arg$3 = message;
             }
@@ -315,7 +315,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = TutorialSelectAccountActivity.this;
             }
 
             @Override // android.content.DialogInterface.OnClickListener
@@ -329,7 +329,7 @@ public class TutorialSelectAccountActivity extends TutorialListActivity implemen
 
                 /* JADX INFO: Access modifiers changed from: package-private */
                 {
-                    this.arg$1 = this;
+                    this.arg$1 = TutorialSelectAccountActivity.this;
                 }
 
                 @Override // android.content.DialogInterface.OnDismissListener

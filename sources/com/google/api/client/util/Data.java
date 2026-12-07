@@ -155,7 +155,7 @@ public class Data {
                 }
             } else {
                 Map map = (Map) obj2;
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                for (Map.Entry entry : ((Map<?, ?>) obj).entrySet()) {
                     map.put(entry.getKey(), clone(entry.getValue()));
                 }
             }

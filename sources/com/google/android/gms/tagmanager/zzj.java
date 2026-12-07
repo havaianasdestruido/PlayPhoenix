@@ -79,7 +79,7 @@ class zzj extends TrackingTag {
                         Log.e(valueOf2.length() != 0 ? "ArbitraryPixel: additional params contains non-map: not sending partial hit: ".concat(valueOf2) : new String("ArbitraryPixel: additional params contains non-map: not sending partial hit: "));
                         return;
                     }
-                    for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    for (Map.Entry entry : ((Map<?, ?>) obj).entrySet()) {
                         buildUpon.appendQueryParameter(entry.getKey().toString(), entry.getValue().toString());
                     }
                 }

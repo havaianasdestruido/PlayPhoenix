@@ -99,9 +99,8 @@ public class HelpFeedbackUtil {
                     IOUtils.safeClose(fileInputStream2);
                     return "";
                 } catch (IOException e2) {
-                    e = e2;
                     fileInputStream2 = fileInputStream;
-                    Log.e("HelpFeedbackUtil", "LogUtil: IOException", e);
+                    Log.e("HelpFeedbackUtil", "LogUtil: IOException", e2);
                     IOUtils.safeClose(fileInputStream2);
                     return "";
                 } catch (Throwable th) {
@@ -110,9 +109,8 @@ public class HelpFeedbackUtil {
                     throw th;
                 }
             } catch (FileNotFoundException e3) {
-                e = e3;
             } catch (IOException e4) {
-                e = e4;
+                e3 = e4;
             }
         } catch (Throwable th2) {
             th = th2;

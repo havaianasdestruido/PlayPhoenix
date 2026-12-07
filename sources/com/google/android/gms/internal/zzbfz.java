@@ -17,6 +17,6 @@ public class zzbfz implements SearchQueries {
         zzbVar.start = i;
         zzbVar.limit = i2;
         zzbVar.zzcqh = querySpecification;
-        return googleApiClient.zza((GoogleApiClient) new QueryCall.zza(zzbVar, googleApiClient));
+        return googleApiClient.zza(new QueryCall.zza(zzbVar, googleApiClient));
     }
 }

@@ -133,15 +133,14 @@ public final class WearDataTransferConnectionController {
                     try {
                         this.mOutputStream.close();
                     } catch (IOException e3) {
-                        e = e3;
                         valueOf = String.valueOf(this.mDescription);
                         if (valueOf.length() == 0) {
                             str = new String("IOException while closing output stream for ");
                             str2 = str;
-                            Log.e("WearTransferController", str2, e);
+                            Log.e("WearTransferController", str2, e3);
                         }
                         str2 = "IOException while closing output stream for ".concat(valueOf);
-                        Log.e("WearTransferController", str2, e);
+                        Log.e("WearTransferController", str2, e3);
                     }
                 }
             } catch (Throwable th) {

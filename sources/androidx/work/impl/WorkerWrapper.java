@@ -179,8 +179,7 @@ public class WorkerWrapper implements Runnable {
                                     } catch (CancellationException e2) {
                                         Logger.get().info(WorkerWrapper.TAG, String.format("%s was cancelled", str), e2);
                                     } catch (ExecutionException e3) {
-                                        e = e3;
-                                        Logger.get().error(WorkerWrapper.TAG, String.format("%s failed because it threw an exception/error", str), e);
+                                        Logger.get().error(WorkerWrapper.TAG, String.format("%s failed because it threw an exception/error", str), e3);
                                     }
                                 } finally {
                                     WorkerWrapper.this.onWorkFinished();

@@ -268,16 +268,15 @@ public class zzls implements Callable<zzow> {
             Thread.currentThread().interrupt();
             return null;
         } catch (CancellationException e2) {
-            e = e2;
-            zzpf.w("Exception occurred while waiting for video to load", e);
+            zzpf.w("Exception occurred while waiting for video to load", e2);
             return null;
         } catch (ExecutionException e3) {
-            e = e3;
-            zzpf.w("Exception occurred while waiting for video to load", e);
+            e2 = e3;
+            zzpf.w("Exception occurred while waiting for video to load", e2);
             return null;
         } catch (TimeoutException e4) {
-            e = e4;
-            zzpf.w("Exception occurred while waiting for video to load", e);
+            e2 = e4;
+            zzpf.w("Exception occurred while waiting for video to load", e2);
             return null;
         }
     }

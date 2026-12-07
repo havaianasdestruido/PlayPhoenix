@@ -191,11 +191,10 @@ public final class DataSyncer implements Callable<DataSyncer.Result> {
                             }
                         }
                     } catch (RuntimeException e5) {
-                        e = e5;
                         closeable = null;
                         inputStream = inputStream2;
                         try {
-                            Log.e("DataSyncer", "Unexpected exception while downloading", e);
+                            Log.e("DataSyncer", "Unexpected exception while downloading", e5);
                             Result forPermanentFailure5 = Result.forPermanentFailure(8, 0);
                             Utils.closeQuietly(inputStream);
                             Utils.closeQuietly(connection);

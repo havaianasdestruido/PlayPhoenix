@@ -277,12 +277,11 @@ public class TrackCacheManager extends BaseCacheManager<TrackDownloadProgress, T
             cleanUpDirectoryIfExists(CacheUtils.getExternalMusicCacheDirectory_Old(getContext()));
             cleanUpDirectoryIfExists(CacheUtils.getInternalMusicCacheDirectory_Old(getContext()));
         } catch (Throwable th2) {
-            th = th2;
             beginRead = null;
             if (beginRead != null) {
                 this.mStore.endRead(beginRead);
             }
-            throw th;
+            throw th2;
         }
     }
 

@@ -320,16 +320,16 @@ public final class b {
                 }
                 com.google.ads.interactivemedia.v3.a.b.a.a(z);
             }
-            this.f58a = type == null ? null : b.d(type);
-            this.b = b.d(type2);
+            this.f58a = type == null ? null : com.google.ads.interactivemedia.v3.a.b.b.d(type);
+            this.b = com.google.ads.interactivemedia.v3.a.b.b.d(type2);
             this.c = (Type[]) typeArr.clone();
             while (true) {
                 Type[] typeArr2 = this.c;
                 if (i < typeArr2.length) {
                     com.google.ads.interactivemedia.v3.a.b.a.a(typeArr2[i]);
-                    b.i(this.c[i]);
+                    com.google.ads.interactivemedia.v3.a.b.b.i(this.c[i]);
                     Type[] typeArr3 = this.c;
-                    typeArr3[i] = b.d(typeArr3[i]);
+                    typeArr3[i] = com.google.ads.interactivemedia.v3.a.b.b.d(typeArr3[i]);
                     i++;
                 } else {
                     return;
@@ -353,24 +353,24 @@ public final class b {
         }
 
         public boolean equals(Object obj) {
-            return (obj instanceof ParameterizedType) && b.a((Type) this, (Type) ((ParameterizedType) obj));
+            return (obj instanceof ParameterizedType) && com.google.ads.interactivemedia.v3.a.b.b.a((Type) this, (Type) ((ParameterizedType) obj));
         }
 
         public int hashCode() {
-            return (Arrays.hashCode(this.c) ^ this.b.hashCode()) ^ b.b((Object) this.f58a);
+            return (Arrays.hashCode(this.c) ^ this.b.hashCode()) ^ com.google.ads.interactivemedia.v3.a.b.b.b((Object) this.f58a);
         }
 
         public String toString() {
             StringBuilder sb = new StringBuilder((this.c.length + 1) * 30);
-            sb.append(b.f(this.b));
+            sb.append(com.google.ads.interactivemedia.v3.a.b.b.f(this.b));
             if (this.c.length == 0) {
                 return sb.toString();
             }
             sb.append("<");
-            sb.append(b.f(this.c[0]));
+            sb.append(com.google.ads.interactivemedia.v3.a.b.b.f(this.c[0]));
             for (int i = 1; i < this.c.length; i++) {
                 sb.append(", ");
-                sb.append(b.f(this.c[i]));
+                sb.append(com.google.ads.interactivemedia.v3.a.b.b.f(this.c[i]));
             }
             sb.append(">");
             return sb.toString();
@@ -386,7 +386,7 @@ public final class b {
         private final Type f57a;
 
         public a(Type type) {
-            this.f57a = b.d(type);
+            this.f57a = com.google.ads.interactivemedia.v3.a.b.b.d(type);
         }
 
         @Override // java.lang.reflect.GenericArrayType
@@ -395,7 +395,7 @@ public final class b {
         }
 
         public boolean equals(Object obj) {
-            return (obj instanceof GenericArrayType) && b.a((Type) this, (Type) ((GenericArrayType) obj));
+            return (obj instanceof GenericArrayType) && com.google.ads.interactivemedia.v3.a.b.b.a((Type) this, (Type) ((GenericArrayType) obj));
         }
 
         public int hashCode() {
@@ -403,7 +403,7 @@ public final class b {
         }
 
         public String toString() {
-            return String.valueOf(b.f(this.f57a)).concat("[]");
+            return String.valueOf(com.google.ads.interactivemedia.v3.a.b.b.f(this.f57a)).concat("[]");
         }
     }
 
@@ -421,16 +421,16 @@ public final class b {
             com.google.ads.interactivemedia.v3.a.b.a.a(typeArr.length == 1);
             if (typeArr2.length == 1) {
                 com.google.ads.interactivemedia.v3.a.b.a.a(typeArr2[0]);
-                b.i(typeArr2[0]);
+                com.google.ads.interactivemedia.v3.a.b.b.i(typeArr2[0]);
                 com.google.ads.interactivemedia.v3.a.b.a.a(typeArr[0] == Object.class);
-                this.b = b.d(typeArr2[0]);
+                this.b = com.google.ads.interactivemedia.v3.a.b.b.d(typeArr2[0]);
                 this.f59a = Object.class;
                 return;
             }
             com.google.ads.interactivemedia.v3.a.b.a.a(typeArr[0]);
-            b.i(typeArr[0]);
+            com.google.ads.interactivemedia.v3.a.b.b.i(typeArr[0]);
             this.b = null;
-            this.f59a = b.d(typeArr[0]);
+            this.f59a = com.google.ads.interactivemedia.v3.a.b.b.d(typeArr[0]);
         }
 
         @Override // java.lang.reflect.WildcardType
@@ -445,7 +445,7 @@ public final class b {
         }
 
         public boolean equals(Object obj) {
-            return (obj instanceof WildcardType) && b.a((Type) this, (Type) ((WildcardType) obj));
+            return (obj instanceof WildcardType) && com.google.ads.interactivemedia.v3.a.b.b.a((Type) this, (Type) ((WildcardType) obj));
         }
 
         public int hashCode() {
@@ -456,14 +456,14 @@ public final class b {
         public String toString() {
             Type type = this.b;
             if (type != null) {
-                String valueOf = String.valueOf(b.f(type));
+                String valueOf = String.valueOf(com.google.ads.interactivemedia.v3.a.b.b.f(type));
                 return valueOf.length() != 0 ? "? super ".concat(valueOf) : new String("? super ");
             }
             Type type2 = this.f59a;
             if (type2 == Object.class) {
                 return "?";
             }
-            String valueOf2 = String.valueOf(b.f(type2));
+            String valueOf2 = String.valueOf(com.google.ads.interactivemedia.v3.a.b.b.f(type2));
             return valueOf2.length() != 0 ? "? extends ".concat(valueOf2) : new String("? extends ");
         }
     }

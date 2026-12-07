@@ -51,24 +51,23 @@ public class zza {
                     Log.w(str, e);
                     return null;
                 } catch (GooglePlayServicesRepairableException e2) {
-                    e = e2;
                     str = "GooglePlayServicesRepairableException getting Advertising Id Info";
-                    Log.w(str, e);
+                    Log.w(str, e2);
                     return null;
                 } catch (IOException e3) {
-                    e = e3;
+                    e2 = e3;
                     str = "IOException getting Ad Id Info";
-                    Log.w(str, e);
+                    Log.w(str, e2);
                     return null;
                 } catch (IllegalStateException e4) {
-                    e = e4;
+                    e2 = e4;
                     str = "IllegalStateException getting Advertising Id Info";
-                    Log.w(str, e);
+                    Log.w(str, e2);
                     return null;
                 } catch (Exception e5) {
-                    e = e5;
+                    e2 = e5;
                     str = "Unknown exception. Could not get the Advertising Id Info.";
-                    Log.w(str, e);
+                    Log.w(str, e2);
                     return null;
                 }
             }

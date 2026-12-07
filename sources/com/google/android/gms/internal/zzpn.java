@@ -179,17 +179,16 @@ public class zzpn {
             zzc.cancel(true);
             return null;
         } catch (TimeoutException e2) {
-            e = e2;
             str3 = "Timeout while retriving a response from: ";
             valueOf = String.valueOf(str);
             if (valueOf.length() == 0) {
                 str4 = new String("Timeout while retriving a response from: ");
-                zzpf.e(str4, e);
+                zzpf.e(str4, e2);
                 zzc.cancel(true);
                 return null;
             }
             str4 = str3.concat(valueOf);
-            zzpf.e(str4, e);
+            zzpf.e(str4, e2);
             zzc.cancel(true);
             return null;
         } catch (Exception e3) {

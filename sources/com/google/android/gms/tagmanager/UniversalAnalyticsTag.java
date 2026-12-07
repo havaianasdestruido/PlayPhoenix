@@ -293,7 +293,7 @@ public class UniversalAnalyticsTag extends TrackingTag {
         Object zzj = zzcw.zzj(zzaVar);
         if (zzj instanceof Map) {
             LinkedHashMap linkedHashMap = new LinkedHashMap();
-            for (Map.Entry entry : ((Map) zzj).entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) zzj).entrySet()) {
                 linkedHashMap.put(entry.getKey().toString(), entry.getValue().toString());
             }
             return linkedHashMap;

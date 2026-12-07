@@ -53,7 +53,6 @@ public abstract class zzcgg {
     public void writeTo(zzcfy zzcfyVar) throws IOException {
     }
 
-    @Override // 
     /* renamed from: zzand */
     public zzcgg clone() throws CloneNotSupportedException {
         return (zzcgg) super.clone();

@@ -76,7 +76,7 @@ public class zzcz implements zzda {
 
     @Override // com.google.android.gms.internal.zzda
     public void zzc(final JSONObject jSONObject, boolean z) {
-        this.zzxf.zza(new zzqk.zzc<zzje>(this) { // from class: com.google.android.gms.internal.zzcz.3
+        this.zzxf.zza(new zzqk.zzc<zzje>() { // from class: com.google.android.gms.internal.zzcz.3
             @Override // com.google.android.gms.internal.zzqk.zzc
             /* renamed from: zzb */
             public void zze(zzje zzjeVar) {

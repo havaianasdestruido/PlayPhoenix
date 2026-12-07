@@ -38,7 +38,7 @@ public class PlaySearchEditText extends EditText {
     }
 
     private void disableContextualActionBar() {
-        setCustomSelectionActionModeCallback(new ActionMode.Callback(this) { // from class: com.google.android.play.search.PlaySearchEditText.1
+        setCustomSelectionActionModeCallback(new ActionMode.Callback() { // from class: com.google.android.play.search.PlaySearchEditText.1
             @Override // android.view.ActionMode.Callback
             public boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
                 return false;

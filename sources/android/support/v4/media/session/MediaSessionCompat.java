@@ -519,11 +519,11 @@ public class MediaSessionCompat {
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 MediaSessionImpl mediaSessionImpl;
-                if (message.what != 1 || (mediaSessionImpl = Callback.this.mSessionImpl.get()) == null) {
+                if (message.what != 1 || (mediaSessionImpl = MediaSessionCompat.Callback.this.mSessionImpl.get()) == null) {
                     return;
                 }
                 mediaSessionImpl.setCurrentControllerInfo((MediaSessionManager.RemoteUserInfo) message.obj);
-                Callback.this.handleMediaPlayPauseKeySingleTapIfPending();
+                MediaSessionCompat.Callback.this.handleMediaPlayPauseKeySingleTapIfPending();
                 mediaSessionImpl.setCurrentControllerInfo(null);
             }
         }
@@ -542,7 +542,7 @@ public class MediaSessionCompat {
                     IBinder asBinder = null;
                     queueItem = null;
                     if (str.equals("android.support.v4.media.session.command.GET_EXTRA_BINDER")) {
-                        MediaSessionImplApi21 mediaSessionImplApi21 = (MediaSessionImplApi21) Callback.this.mSessionImpl.get();
+                        MediaSessionImplApi21 mediaSessionImplApi21 = (MediaSessionImplApi21) MediaSessionCompat.Callback.this.mSessionImpl.get();
                         if (mediaSessionImplApi21 != null) {
                             Bundle bundle2 = new Bundle();
                             Token sessionToken = mediaSessionImplApi21.getSessionToken();
@@ -555,24 +555,24 @@ public class MediaSessionCompat {
                             resultReceiver.send(0, bundle2);
                         }
                     } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM")) {
-                        Callback.this.onAddQueueItem((MediaDescriptionCompat) bundle.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"));
+                        MediaSessionCompat.Callback.this.onAddQueueItem((MediaDescriptionCompat) bundle.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"));
                     } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM_AT")) {
-                        Callback.this.onAddQueueItem((MediaDescriptionCompat) bundle.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), bundle.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX"));
+                        MediaSessionCompat.Callback.this.onAddQueueItem((MediaDescriptionCompat) bundle.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), bundle.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX"));
                     } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM")) {
-                        Callback.this.onRemoveQueueItem((MediaDescriptionCompat) bundle.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"));
+                        MediaSessionCompat.Callback.this.onRemoveQueueItem((MediaDescriptionCompat) bundle.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"));
                     } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM_AT")) {
-                        MediaSessionImplApi21 mediaSessionImplApi212 = (MediaSessionImplApi21) Callback.this.mSessionImpl.get();
+                        MediaSessionImplApi21 mediaSessionImplApi212 = (MediaSessionImplApi21) MediaSessionCompat.Callback.this.mSessionImpl.get();
                         if (mediaSessionImplApi212 != null && mediaSessionImplApi212.mQueue != null) {
                             int i = bundle.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX", -1);
                             if (i >= 0 && i < mediaSessionImplApi212.mQueue.size()) {
                                 queueItem = mediaSessionImplApi212.mQueue.get(i);
                             }
                             if (queueItem != null) {
-                                Callback.this.onRemoveQueueItem(queueItem.getDescription());
+                                MediaSessionCompat.Callback.this.onRemoveQueueItem(queueItem.getDescription());
                             }
                         }
                     } else {
-                        Callback.this.onCommand(str, bundle, resultReceiver);
+                        MediaSessionCompat.Callback.this.onCommand(str, bundle, resultReceiver);
                     }
                 } catch (BadParcelableException e) {
                     Log.e("MediaSessionCompat", "Could not unparcel the extra data.");
@@ -583,7 +583,7 @@ public class MediaSessionCompat {
             @Override // android.media.session.MediaSession.Callback
             public boolean onMediaButtonEvent(Intent intent) {
                 setCurrentControllerInfo();
-                boolean onMediaButtonEvent = Callback.this.onMediaButtonEvent(intent);
+                boolean onMediaButtonEvent = MediaSessionCompat.Callback.this.onMediaButtonEvent(intent);
                 clearCurrentControllerInfo();
                 return onMediaButtonEvent || super.onMediaButtonEvent(intent);
             }
@@ -591,7 +591,7 @@ public class MediaSessionCompat {
             @Override // android.media.session.MediaSession.Callback
             public void onPlay() {
                 setCurrentControllerInfo();
-                Callback.this.onPlay();
+                MediaSessionCompat.Callback.this.onPlay();
                 clearCurrentControllerInfo();
             }
 
@@ -599,7 +599,7 @@ public class MediaSessionCompat {
             public void onPlayFromMediaId(String str, Bundle bundle) {
                 MediaSessionCompat.ensureClassLoader(bundle);
                 setCurrentControllerInfo();
-                Callback.this.onPlayFromMediaId(str, bundle);
+                MediaSessionCompat.Callback.this.onPlayFromMediaId(str, bundle);
                 clearCurrentControllerInfo();
             }
 
@@ -607,7 +607,7 @@ public class MediaSessionCompat {
             public void onPlayFromSearch(String str, Bundle bundle) {
                 MediaSessionCompat.ensureClassLoader(bundle);
                 setCurrentControllerInfo();
-                Callback.this.onPlayFromSearch(str, bundle);
+                MediaSessionCompat.Callback.this.onPlayFromSearch(str, bundle);
                 clearCurrentControllerInfo();
             }
 
@@ -615,70 +615,70 @@ public class MediaSessionCompat {
             public void onPlayFromUri(Uri uri, Bundle bundle) {
                 MediaSessionCompat.ensureClassLoader(bundle);
                 setCurrentControllerInfo();
-                Callback.this.onPlayFromUri(uri, bundle);
+                MediaSessionCompat.Callback.this.onPlayFromUri(uri, bundle);
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onSkipToQueueItem(long j) {
                 setCurrentControllerInfo();
-                Callback.this.onSkipToQueueItem(j);
+                MediaSessionCompat.Callback.this.onSkipToQueueItem(j);
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onPause() {
                 setCurrentControllerInfo();
-                Callback.this.onPause();
+                MediaSessionCompat.Callback.this.onPause();
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onSkipToNext() {
                 setCurrentControllerInfo();
-                Callback.this.onSkipToNext();
+                MediaSessionCompat.Callback.this.onSkipToNext();
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onSkipToPrevious() {
                 setCurrentControllerInfo();
-                Callback.this.onSkipToPrevious();
+                MediaSessionCompat.Callback.this.onSkipToPrevious();
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onFastForward() {
                 setCurrentControllerInfo();
-                Callback.this.onFastForward();
+                MediaSessionCompat.Callback.this.onFastForward();
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onRewind() {
                 setCurrentControllerInfo();
-                Callback.this.onRewind();
+                MediaSessionCompat.Callback.this.onRewind();
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onStop() {
                 setCurrentControllerInfo();
-                Callback.this.onStop();
+                MediaSessionCompat.Callback.this.onStop();
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onSeekTo(long j) {
                 setCurrentControllerInfo();
-                Callback.this.onSeekTo(j);
+                MediaSessionCompat.Callback.this.onSeekTo(j);
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onSetRating(Rating rating) {
                 setCurrentControllerInfo();
-                Callback.this.onSetRating(RatingCompat.fromRating(rating));
+                MediaSessionCompat.Callback.this.onSetRating(RatingCompat.fromRating(rating));
                 clearCurrentControllerInfo();
             }
 
@@ -690,37 +690,37 @@ public class MediaSessionCompat {
                     if (str.equals("android.support.v4.media.session.action.PLAY_FROM_URI")) {
                         Bundle bundle2 = bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS");
                         MediaSessionCompat.ensureClassLoader(bundle2);
-                        Callback.this.onPlayFromUri((Uri) bundle.getParcelable("android.support.v4.media.session.action.ARGUMENT_URI"), bundle2);
+                        MediaSessionCompat.Callback.this.onPlayFromUri((Uri) bundle.getParcelable("android.support.v4.media.session.action.ARGUMENT_URI"), bundle2);
                     } else if (str.equals("android.support.v4.media.session.action.PREPARE")) {
-                        Callback.this.onPrepare();
+                        MediaSessionCompat.Callback.this.onPrepare();
                     } else if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_MEDIA_ID")) {
                         String string = bundle.getString("android.support.v4.media.session.action.ARGUMENT_MEDIA_ID");
                         Bundle bundle3 = bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS");
                         MediaSessionCompat.ensureClassLoader(bundle3);
-                        Callback.this.onPrepareFromMediaId(string, bundle3);
+                        MediaSessionCompat.Callback.this.onPrepareFromMediaId(string, bundle3);
                     } else if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_SEARCH")) {
                         String string2 = bundle.getString("android.support.v4.media.session.action.ARGUMENT_QUERY");
                         Bundle bundle4 = bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS");
                         MediaSessionCompat.ensureClassLoader(bundle4);
-                        Callback.this.onPrepareFromSearch(string2, bundle4);
+                        MediaSessionCompat.Callback.this.onPrepareFromSearch(string2, bundle4);
                     } else if (str.equals("android.support.v4.media.session.action.PREPARE_FROM_URI")) {
                         Bundle bundle5 = bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS");
                         MediaSessionCompat.ensureClassLoader(bundle5);
-                        Callback.this.onPrepareFromUri((Uri) bundle.getParcelable("android.support.v4.media.session.action.ARGUMENT_URI"), bundle5);
+                        MediaSessionCompat.Callback.this.onPrepareFromUri((Uri) bundle.getParcelable("android.support.v4.media.session.action.ARGUMENT_URI"), bundle5);
                     } else if (str.equals("android.support.v4.media.session.action.SET_CAPTIONING_ENABLED")) {
-                        Callback.this.onSetCaptioningEnabled(bundle.getBoolean("android.support.v4.media.session.action.ARGUMENT_CAPTIONING_ENABLED"));
+                        MediaSessionCompat.Callback.this.onSetCaptioningEnabled(bundle.getBoolean("android.support.v4.media.session.action.ARGUMENT_CAPTIONING_ENABLED"));
                     } else if (str.equals("android.support.v4.media.session.action.SET_REPEAT_MODE")) {
-                        Callback.this.onSetRepeatMode(bundle.getInt("android.support.v4.media.session.action.ARGUMENT_REPEAT_MODE"));
+                        MediaSessionCompat.Callback.this.onSetRepeatMode(bundle.getInt("android.support.v4.media.session.action.ARGUMENT_REPEAT_MODE"));
                     } else if (str.equals("android.support.v4.media.session.action.SET_SHUFFLE_MODE")) {
-                        Callback.this.onSetShuffleMode(bundle.getInt("android.support.v4.media.session.action.ARGUMENT_SHUFFLE_MODE"));
+                        MediaSessionCompat.Callback.this.onSetShuffleMode(bundle.getInt("android.support.v4.media.session.action.ARGUMENT_SHUFFLE_MODE"));
                     } else if (str.equals("android.support.v4.media.session.action.SET_RATING")) {
                         Bundle bundle6 = bundle.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS");
                         MediaSessionCompat.ensureClassLoader(bundle6);
-                        Callback.this.onSetRating((RatingCompat) bundle.getParcelable("android.support.v4.media.session.action.ARGUMENT_RATING"), bundle6);
+                        MediaSessionCompat.Callback.this.onSetRating((RatingCompat) bundle.getParcelable("android.support.v4.media.session.action.ARGUMENT_RATING"), bundle6);
                     } else if (str.equals("android.support.v4.media.session.action.SET_PLAYBACK_SPEED")) {
-                        Callback.this.onSetPlaybackSpeed(bundle.getFloat("android.support.v4.media.session.action.ARGUMENT_PLAYBACK_SPEED", 1.0f));
+                        MediaSessionCompat.Callback.this.onSetPlaybackSpeed(bundle.getFloat("android.support.v4.media.session.action.ARGUMENT_PLAYBACK_SPEED", 1.0f));
                     } else {
-                        Callback.this.onCustomAction(str, bundle);
+                        MediaSessionCompat.Callback.this.onCustomAction(str, bundle);
                     }
                 } catch (BadParcelableException e) {
                     Log.e("MediaSessionCompat", "Could not unparcel the data.");
@@ -732,7 +732,7 @@ public class MediaSessionCompat {
                 if (Build.VERSION.SDK_INT >= 28) {
                     return;
                 }
-                MediaSessionImpl mediaSessionImpl = Callback.this.mSessionImpl != null ? Callback.this.mSessionImpl.get() : null;
+                MediaSessionImpl mediaSessionImpl = MediaSessionCompat.Callback.this.mSessionImpl != null ? MediaSessionCompat.Callback.this.mSessionImpl.get() : null;
                 if (mediaSessionImpl == null) {
                     return;
                 }
@@ -744,7 +744,7 @@ public class MediaSessionCompat {
             }
 
             void clearCurrentControllerInfo() {
-                MediaSessionImpl mediaSessionImpl = Callback.this.mSessionImpl != null ? Callback.this.mSessionImpl.get() : null;
+                MediaSessionImpl mediaSessionImpl = MediaSessionCompat.Callback.this.mSessionImpl != null ? MediaSessionCompat.Callback.this.mSessionImpl.get() : null;
                 if (mediaSessionImpl != null) {
                     mediaSessionImpl.setCurrentControllerInfo(null);
                 }
@@ -753,7 +753,7 @@ public class MediaSessionCompat {
             @Override // android.media.session.MediaSession.Callback
             public void onPrepare() {
                 setCurrentControllerInfo();
-                Callback.this.onPrepare();
+                MediaSessionCompat.Callback.this.onPrepare();
                 clearCurrentControllerInfo();
             }
 
@@ -761,7 +761,7 @@ public class MediaSessionCompat {
             public void onPrepareFromMediaId(String str, Bundle bundle) {
                 MediaSessionCompat.ensureClassLoader(bundle);
                 setCurrentControllerInfo();
-                Callback.this.onPrepareFromMediaId(str, bundle);
+                MediaSessionCompat.Callback.this.onPrepareFromMediaId(str, bundle);
                 clearCurrentControllerInfo();
             }
 
@@ -769,7 +769,7 @@ public class MediaSessionCompat {
             public void onPrepareFromSearch(String str, Bundle bundle) {
                 MediaSessionCompat.ensureClassLoader(bundle);
                 setCurrentControllerInfo();
-                Callback.this.onPrepareFromSearch(str, bundle);
+                MediaSessionCompat.Callback.this.onPrepareFromSearch(str, bundle);
                 clearCurrentControllerInfo();
             }
 
@@ -777,14 +777,14 @@ public class MediaSessionCompat {
             public void onPrepareFromUri(Uri uri, Bundle bundle) {
                 MediaSessionCompat.ensureClassLoader(bundle);
                 setCurrentControllerInfo();
-                Callback.this.onPrepareFromUri(uri, bundle);
+                MediaSessionCompat.Callback.this.onPrepareFromUri(uri, bundle);
                 clearCurrentControllerInfo();
             }
 
             @Override // android.media.session.MediaSession.Callback
             public void onSetPlaybackSpeed(float f) {
                 setCurrentControllerInfo();
-                Callback.this.onSetPlaybackSpeed(f);
+                MediaSessionCompat.Callback.this.onSetPlaybackSpeed(f);
                 clearCurrentControllerInfo();
             }
         }

@@ -426,7 +426,7 @@ public class MediaBrowserService extends LifecycleLoggedMediaBrowserService {
 
             /* JADX INFO: Access modifiers changed from: package-private */
             {
-                this.arg$1 = this;
+                this.arg$1 = MediaBrowserService.this;
                 this.arg$2 = clusteredSearchUri;
                 this.arg$3 = result;
                 this.arg$4 = z;

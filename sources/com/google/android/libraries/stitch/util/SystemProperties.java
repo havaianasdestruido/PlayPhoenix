@@ -49,8 +49,7 @@ public final class SystemProperties {
                 throw th;
             }
         } catch (Exception e3) {
-            e = e3;
-            ThrowableExtension.printStackTrace(e);
+            ThrowableExtension.printStackTrace(e3);
             sGetStringMethod = method;
             sGetIntMethod = method2;
             sGetLongMethod = method3;

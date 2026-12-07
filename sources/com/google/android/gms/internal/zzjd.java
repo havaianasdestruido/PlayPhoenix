@@ -152,7 +152,7 @@ public class zzjd {
                     return;
                 }
                 this.zzJR = true;
-                zza(new zzqk.zzc<zzje>(this) { // from class: com.google.android.gms.internal.zzjd.zzc.1
+                zza(new zzqk.zzc<zzje>() { // from class: com.google.android.gms.internal.zzjd.zzc.1
                     @Override // com.google.android.gms.internal.zzqk.zzc
                     /* renamed from: zzb */
                     public void zze(zzje zzjeVar) {
@@ -191,14 +191,14 @@ public class zzjd {
         public zzc zzgY() {
             final zzc zzcVar = new zzc(this);
             synchronized (this.zzrU) {
-                zza(new zzqk.zzc<zzja>(this) { // from class: com.google.android.gms.internal.zzjd.zzd.1
+                zza(new zzqk.zzc<zzja>() { // from class: com.google.android.gms.internal.zzjd.zzd.1
                     @Override // com.google.android.gms.internal.zzqk.zzc
                     /* renamed from: zza */
                     public void zze(zzja zzjaVar) {
                         zzpf.v("Getting a new session for JS Engine.");
                         zzcVar.zzh(zzjaVar.zzgV());
                     }
-                }, new zzqk.zza(this) { // from class: com.google.android.gms.internal.zzjd.zzd.2
+                }, new zzqk.zza() { // from class: com.google.android.gms.internal.zzjd.zzd.2
                     @Override // com.google.android.gms.internal.zzqk.zza
                     public void run() {
                         zzpf.v("Rejecting reference for JS Engine.");

@@ -84,13 +84,13 @@ public class zzlr {
         if (this.zzQe) {
             zzjd.zze zzji = zzji();
             if (zzji != null) {
-                zzji.zza(new zzqk.zzc<zzje>(this) { // from class: com.google.android.gms.internal.zzlr.1
+                zzji.zza(new zzqk.zzc<zzje>() { // from class: com.google.android.gms.internal.zzlr.1
                     @Override // com.google.android.gms.internal.zzqk.zzc
                     /* renamed from: zzb */
                     public void zze(zzje zzjeVar) {
                         zzaVar.zze(zzjeVar);
                     }
-                }, new zzqk.zza(this) { // from class: com.google.android.gms.internal.zzlr.2
+                }, new zzqk.zza() { // from class: com.google.android.gms.internal.zzlr.2
                     @Override // com.google.android.gms.internal.zzqk.zza
                     public void run() {
                         zzaVar.zzjj();
