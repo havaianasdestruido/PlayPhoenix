@@ -168,4 +168,10 @@ public final class UserSettingDirtyData extends ExtendableMessageNano<UserSettin
             }
         }
     }
+    public static final class Type {
+        public static final Type UNDEFINED = new Type();
+        public int getNumber() {
+            return 0;
+        }
+    }
 }

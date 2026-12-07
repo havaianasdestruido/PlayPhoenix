@@ -223,4 +223,10 @@ public final class PromotionCampaignStep extends ExtendableMessageNano<Promotion
             }
         }
     }
+    public static final class CompletionStage {
+        public static final CompletionStage UNKNOWN_COMPLETION_STAGE = new CompletionStage();
+        public int getNumber() {
+            return 0;
+        }
+    }
 }

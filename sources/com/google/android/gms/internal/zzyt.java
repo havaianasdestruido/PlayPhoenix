@@ -58,6 +58,11 @@ public abstract class zzyt<R extends Result> extends PendingResult<R> {
             super(looper);
         }
 
+        /* Phase01: Result-callback ctor used by wearable/reporting result wrappers */
+        public zza(com.google.android.gms.common.api.Status status, Object data) {
+            this(Looper.getMainLooper());
+        }
+
         /* JADX WARN: Multi-variable type inference failed */
         @Override // android.os.Handler
         public void handleMessage(Message message) {

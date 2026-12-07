@@ -23,9 +23,9 @@ public class zzqg {
             @Override // java.lang.Runnable
             public void run() {
                 try {
-                    zzqe.this.zzi(zzaVar.apply(zzqhVar.get()));
+                    zzqeVar.zzi(zzaVar.apply(zzqhVar.get()));
                 } catch (InterruptedException | CancellationException | ExecutionException e) {
-                    zzqe.this.cancel(true);
+                    zzqeVar.cancel(true);
                 }
             }
         });

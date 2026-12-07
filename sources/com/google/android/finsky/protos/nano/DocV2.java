@@ -10,8 +10,6 @@ import com.google.wireless.android.finsky.proto2api.Rating;
 
 import android.support.v4.app.FragmentTransaction;
 import android.support.v4.app.NotificationCompat;
-import com.google.android.finsky.protos.nano.Common;
-import com.google.wireless.android.finsky.proto2api.Common;
 import com.google.android.finsky.protos.nano.DocDetails;
 import com.google.android.finsky.protos.nano.FilterRules;
 import com.google.android.finsky.protos.nano.SearchBehaviorProto;
@@ -191,9 +189,9 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         this.bitField0_ = 0;
         this.docid_ = "";
         this.backendDocid_ = "";
-        this.docType_ = Common.DocumentType.Id.ANDROID_APP == null ? null : Integer.valueOf(Common.DocumentType.Id.ANDROID_APP.getNumber());
+        this.docType_ = com.google.wireless.android.finsky.proto2api.Common.DocumentType.Id.ANDROID_APP == null ? null : Integer.valueOf(com.google.wireless.android.finsky.proto2api.Common.DocumentType.Id.ANDROID_APP.getNumber());
         this.itemType_ = PhoneskyItemType.ItemType.UNKNOWN_ITEM_TYPE == null ? null : Integer.valueOf(PhoneskyItemType.ItemType.UNKNOWN_ITEM_TYPE.getNumber());
-        this.backendId_ = Common.Backend.Id.MULTI_CONTAINER == null ? null : Integer.valueOf(Common.Backend.Id.MULTI_CONTAINER.getNumber());
+        this.backendId_ = com.google.wireless.android.finsky.proto2api.Common.Backend.Id.MULTI_CONTAINER == null ? null : Integer.valueOf(com.google.wireless.android.finsky.proto2api.Common.Backend.Id.MULTI_CONTAINER.getNumber());
         this.backend_ = PhoneskyBackend.Backend.UNKNOWN_BACKEND == null ? null : Integer.valueOf(PhoneskyBackend.Backend.UNKNOWN_BACKEND.getNumber());
         this.title_ = "";
         this.subtitle_ = "";
@@ -205,7 +203,7 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         this.autoTranslatedPromotionalDescription_ = "";
         this.offer = com.google.android.finsky.protos.nano.Common.Offer.emptyArray();
         this.availability = null;
-        this.image = new Common.Image[0];
+        this.image = new com.google.wireless.android.finsky.proto2api.Common.Image[0];
         this.child = emptyArray();
         this.containerMetadata = null;
         this.details = null;
@@ -458,15 +456,15 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if (availability != null) {
             output.writeMessage(9, availability);
         }
-        Common.Image[] imageArr = this.image;
+        com.google.wireless.android.finsky.proto2api.Common.Image[] imageArr = this.image;
         if (imageArr != null && imageArr.length > 0) {
             int i3 = 0;
             while (true) {
-                Common.Image[] imageArr2 = this.image;
+                com.google.wireless.android.finsky.proto2api.Common.Image[] imageArr2 = this.image;
                 if (i3 >= imageArr2.length) {
                     break;
                 }
-                Common.Image image = imageArr2[i3];
+                com.google.wireless.android.finsky.proto2api.Common.Image image = imageArr2[i3];
                 if (image != null) {
                     output.writeMessageLite(10, image);
                 }
@@ -673,16 +671,16 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
         if (availability != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(9, availability);
         }
-        Common.Image[] imageArr = this.image;
+        com.google.wireless.android.finsky.proto2api.Common.Image[] imageArr = this.image;
         if (imageArr != null && imageArr.length > 0) {
             int i4 = computeSerializedSize;
             int i5 = 0;
             while (true) {
-                Common.Image[] imageArr2 = this.image;
+                com.google.wireless.android.finsky.proto2api.Common.Image[] imageArr2 = this.image;
                 if (i5 >= imageArr2.length) {
                     break;
                 }
-                Common.Image image = imageArr2[i5];
+                com.google.wireless.android.finsky.proto2api.Common.Image image = imageArr2[i5];
                 if (image != null) {
                     i4 += CodedOutputStream.computeMessageSize(10, image);
                 }
@@ -1060,20 +1058,20 @@ public final class DocV2 extends ExtendableMessageNano<DocV2> {
                     break;
                 case 82:
                     int repeatedFieldArrayLength2 = WireFormatNano.getRepeatedFieldArrayLength(input, 82);
-                    Common.Image[] imageArr = this.image;
+                    com.google.wireless.android.finsky.proto2api.Common.Image[] imageArr = this.image;
                     int length2 = imageArr == null ? 0 : imageArr.length;
                     int i2 = repeatedFieldArrayLength2 + length2;
-                    Common.Image[] imageArr2 = new Common.Image[i2];
+                    com.google.wireless.android.finsky.proto2api.Common.Image[] imageArr2 = new com.google.wireless.android.finsky.proto2api.Common.Image[i2];
                     if (length2 != 0) {
                         System.arraycopy(this.image, 0, imageArr2, 0, length2);
                     }
-                    Parser<Common.Image> parser = Common.Image.parser();
+                    Parser<com.google.wireless.android.finsky.proto2api.Common.Image> parser = com.google.wireless.android.finsky.proto2api.Common.Image.parser();
                     while (length2 < i2 - 1) {
-                        imageArr2[length2] = (Common.Image) input.readMessageLite(parser);
+                        imageArr2[length2] = (com.google.wireless.android.finsky.proto2api.Common.Image) input.readMessageLite(parser);
                         input.readTag();
                         length2++;
                     }
-                    imageArr2[length2] = (Common.Image) input.readMessageLite(parser);
+                    imageArr2[length2] = (com.google.wireless.android.finsky.proto2api.Common.Image) input.readMessageLite(parser);
                     this.image = imageArr2;
                     break;
                 case 90:

@@ -333,4 +333,10 @@ public final class SubscriptionSummaryContainer extends ExtendableMessageNano<Su
             }
         }
     }
+    public static final class WarningRenderType {
+        public static final WarningRenderType UNKNOWN_WARNING_RENDER_TYPE = new WarningRenderType();
+        public int getNumber() {
+            return 0;
+        }
+    }
 }

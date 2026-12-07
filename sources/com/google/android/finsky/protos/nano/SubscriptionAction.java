@@ -297,4 +297,10 @@ public final class SubscriptionAction extends ExtendableMessageNano<Subscription
             }
         }
     }
+    public static final class Type {
+        public static final Type UNKNOWN = new Type();
+        public int getNumber() {
+            return 0;
+        }
+    }
 }

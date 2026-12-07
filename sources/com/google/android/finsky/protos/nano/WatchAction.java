@@ -310,4 +310,10 @@ public final class WatchAction extends ExtendableMessageNano<WatchAction> {
             }
         }
     }
+    public static final class WatchRestriction {
+        public static final WatchRestriction UNKNOWN = new WatchRestriction();
+        public int getNumber() {
+            return 0;
+        }
+    }
 }

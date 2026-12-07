@@ -192,4 +192,10 @@ public final class TextLine extends ExtendableMessageNano<TextLine> {
             }
         }
     }
+    public static final class LineSize {
+        public static final LineSize UNKNOWN = new LineSize();
+        public int getNumber() {
+            return 0;
+        }
+    }
 }

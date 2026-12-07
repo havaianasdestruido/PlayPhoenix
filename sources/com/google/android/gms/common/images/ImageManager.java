@@ -52,6 +52,12 @@ public final class ImageManager {
 
     /* loaded from: classes.dex */
     private static final class zza extends LruCache<zza.C0019zza, Bitmap> {
+        /* Phase01: nested key type (dex ImageManager$zza$C0019zza equivalent) */
+        public static final class C0019zza {
+            public C0019zza(android.net.Uri uri) {
+            }
+        }
+
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // android.support.v4.util.LruCache
         /* renamed from: zza */

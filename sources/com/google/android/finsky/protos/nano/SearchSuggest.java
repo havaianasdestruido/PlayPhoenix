@@ -578,4 +578,12 @@ public abstract class SearchSuggest {
             return this;
         }
         }
+    public static final class SuggestType {
+        public static final class Id {
+            public static final Id UNKNOWN = new Id();
+            public int getNumber() {
+                return 0;
+            }
+        }
+    }
 }
