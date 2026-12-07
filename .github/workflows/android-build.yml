@@ -48,8 +48,8 @@ jobs:
               echo "::endgroup::"
             else
               status=$?
-              cat "$log_file"
-              while IFS= read -r line; do echo "::error::$line"; done <"$log_file"
+              tail -n 25 "$log_file"
+              while IFS= read -r line; do echo "::error::$line"; done < <(tail -n 25 "$log_file")
               echo "::endgroup::"
               exit "$status"
             fi
