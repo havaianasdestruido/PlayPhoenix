@@ -3,7 +3,7 @@
 PlayPhoenix is a recovery project turning a decompiled snapshot of **Google Play Music 8.22.8261-1.P** (`com.google.android.music`, versionCode `82611`) into a reproducible, offline-capable local Android music player built with Gradle and verified on GitHub Actions.
 
 > **Current status — PHASE 00 complete; Phase 01 Gradle port scaffolded.**
-> A single-module Android Gradle project, checked-in Gradle 8.7 wrapper, pinned AGP/JDK/SDK settings, CI workflow, source/resource mapping, and Phase 01 resource repairs are now present. A successful APK build is **not yet verified**: this sandbox has no JDK/Android SDK, and the decompiled source still contains known syntax/type defects and 330 `Method not decompiled` stubs. See [`docs/PHASE_01_BUILD.md`](docs/PHASE_01_BUILD.md) for exact scope and gates. Source recovery and runtime acceptance remain [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
+> A single-module Android Gradle project, checked-in Gradle 7.5.1 wrapper, pinned AGP/JDK/SDK settings, CI workflow, source/resource mapping, and Phase 01 resource repairs are now present. A successful APK build is **not yet verified**: this sandbox has no JDK/Android SDK, and the decompiled source still contains known syntax/type defects and 330 `Method not decompiled` stubs. See [`docs/PHASE_01_BUILD.md`](docs/PHASE_01_BUILD.md) for exact scope and gates. Source recovery and runtime acceptance remain [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
 
 ## Origin and provenance
 

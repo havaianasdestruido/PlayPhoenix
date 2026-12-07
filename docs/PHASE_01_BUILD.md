@@ -2,8 +2,8 @@
 
 ## Project/toolchain
 
-- Single Android application module: `:app`; `settings.gradle` and root `build.gradle` pin AGP 8.6.1.
-- Checked-in Gradle 8.7 wrapper; CI and local builds use JDK 17. AGP was raised from 8.2.2 after CI's AAPT2 resource merge crashed in its XML parser, to retest the same recovered resources with a newer compiler.
+- Single Android application module: `:app`; `settings.gradle` and root `build.gradle` pin AGP 7.4.2.
+- Checked-in Gradle 7.5.1 wrapper; CI and local builds use JDK 17. AGP was moved from 8.2.2 to 8.6.1 and then to 7.4.2 while isolating an AAPT2 XML-parser crash during resource merging; 7.4.2 is the API-29-era compatible fallback called out in the Phase 00 build-path analysis.
 - `compileSdk 29`, `minSdk 16`, `targetSdk 28`, package/application ID `com.google.android.music`, Java 8 source/target, core-library desugaring, multidex, vector drawable support, and optional `org.apache.http.legacy` are configured in `app/build.gradle`.
 - Android build-tools 34.0.0 are used with the API-29 compile platform. These tool versions are intentionally independent (AAPT2/build tools are not the app's compile API).
 - Build products, local SDK paths, and credentials remain ignored. No APK or signing key is generated into the source tree.
@@ -38,4 +38,4 @@ python3 -m unittest discover -s tests -v
 
 The repository's 7,587 Java files are a JADX recovery, not a clean upstream source release. The existing baseline documents syntax errors, type-inference issues, hundreds of decompiler stubs, mixed support/AndroidX source families, and missing dependency ABI evidence. Those compilation/runtime repairs are explicitly Phase 02 work; this port does not hide them by excluding app code, disabling compilation, or generating a placeholder APK. As a result, the first real Java compile and APK assembly remain an acceptance gate and are not claimed as successful here.
 
-The Arena build workspace for this change has no JDK, `javac`, Android SDK, `aapt2`, or installed Gradle. The checked-in wrapper uses the upstream Gradle 8.7 wrapper. CI successfully sets up its toolchain and passes the repository audit/resource checks, but the first AAPT2 resource merge failed under AGP 8.2.2 with a Java XML parser `NullPointerException` across merged values resources. The workflow now uploads a build log and surfaces the failure summary; AGP 8.6.1 is pinned to retest with an updated AAPT2. A successful resource link, Java compile, and APK assembly are still acceptance gates, and any diagnostics must be repaired without broad source exclusions.
+The Arena build workspace for this change has no JDK, `javac`, Android SDK, `aapt2`, or installed Gradle. The checked-in wrapper uses the upstream Gradle 7.5.1 wrapper. CI successfully sets up its toolchain and passes the repository audit/resource checks, but AAPT2 resource merging failed under both AGP 8.2.2 and 8.6.1 with a Java XML parser `NullPointerException` across merged values resources. The workflow uploads a build log and surfaces the failure summary; AGP 7.4.2 is now pinned as the API-29-era fallback to verify whether the failure is compiler-version-specific. A successful resource link, Java compile, and APK assembly are still acceptance gates, and any diagnostics must be repaired without broad source exclusions.
