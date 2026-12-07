@@ -14,7 +14,7 @@ import com.google.android.gms.internal.zzqa;
 public final class SearchAdView extends ViewGroup {
     public SearchAdView(android.content.Context context) { super(context); }
     public SearchAdView(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
-    private final zzfi zzrQ;
+    private zzfi zzrQ;
 
     public AdListener getAdListener() {
         return this.zzrQ.getAdListener();

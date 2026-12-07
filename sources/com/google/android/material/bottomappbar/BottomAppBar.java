@@ -41,10 +41,10 @@ public class BottomAppBar extends Toolbar implements CoordinatorLayout.AttachedB
     AnimatorListenerAdapter fabAnimationListener;
     private int fabAnimationMode;
     private boolean fabAttached;
-    private final int fabOffsetEndMode;
+    private int fabOffsetEndMode;
     TransformationCallback<FloatingActionButton> fabTransformationCallback;
     private boolean hideOnScroll;
-    private final MaterialShapeDrawable materialShapeDrawable;
+    private MaterialShapeDrawable materialShapeDrawable;
     private Animator menuAnimator;
     private Animator modeAnimator;
 

@@ -36,8 +36,8 @@ public final class ViewPager2 extends ViewGroup {
     private RecyclerView.ItemAnimator mSavedItemAnimator;
     private boolean mSavedItemAnimatorPresent;
     ScrollEventAdapter mScrollEventAdapter;
-    private final Rect mTmpChildRect;
-    private final Rect mTmpContainerRect;
+    private Rect mTmpChildRect;
+    private Rect mTmpContainerRect;
     private boolean mUserInputEnabled;
 
     /* loaded from: classes.dex */

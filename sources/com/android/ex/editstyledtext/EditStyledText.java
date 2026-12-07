@@ -1301,7 +1301,7 @@ public class EditStyledText extends EditText {
         /* loaded from: classes.dex */
         public static class RescalableImageSpan extends ImageSpan {
         public RescalableImageSpan(android.graphics.drawable.Drawable d) { super(d); }
-            private final int MAXWIDTH;
+            private int MAXWIDTH;
             Uri mContentUri;
             private Context mContext;
             private Drawable mDrawable;

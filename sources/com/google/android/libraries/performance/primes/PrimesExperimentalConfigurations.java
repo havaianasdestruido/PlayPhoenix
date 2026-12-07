@@ -4,6 +4,6 @@ import com.google.common.base.Optional;
 
 /* loaded from: classes.dex */
 public final class PrimesExperimentalConfigurations {
-    final Optional<PrimesProfilingConfigurations> profilingConfigurations;
-    final Optional<PrimesStrictModeConfigurations> strictModeConfigurations;
+    Optional<PrimesProfilingConfigurations> profilingConfigurations;
+    Optional<PrimesStrictModeConfigurations> strictModeConfigurations;
 }

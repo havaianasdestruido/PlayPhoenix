@@ -4,9 +4,9 @@ import java.util.regex.Pattern;
 
 /* loaded from: classes.dex */
 public final class PrimesDirStatsConfigurations {
-    private final boolean enabled;
-    private final Pattern[] listFilesPatterns;
-    private final int maxFolderDepth;
+    private boolean enabled;
+    private Pattern[] listFilesPatterns;
+    private int maxFolderDepth;
 
     public boolean isEnabled() {
         return this.enabled;

@@ -26,21 +26,21 @@ import java.util.concurrent.ExecutorService;
 public final class ImageManager {
     private static final Object zzaQl = new Object();
     private static HashSet<Uri> zzaQm = new HashSet<>();
-    private final Context mContext;
-    private final Handler mHandler;
-    private final ExecutorService zzaQp;
-    private final zza zzaQq;
-    private final zzabd zzaQr;
-    private final Map<com.google.android.gms.common.images.zza, ImageReceiver> zzaQs;
-    private final Map<Uri, ImageReceiver> zzaQt;
-    private final Map<Uri, Long> zzaQu;
+    private Context mContext;
+    private Handler mHandler;
+    private ExecutorService zzaQp;
+    private zza zzaQq;
+    private zzabd zzaQr;
+    private Map<com.google.android.gms.common.images.zza, ImageReceiver> zzaQs;
+    private Map<Uri, ImageReceiver> zzaQt;
+    private Map<Uri, Long> zzaQu;
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public final class ImageReceiver extends ResultReceiver {
         ImageReceiver(android.os.Handler h) { super(h); }
         private final Uri mUri;
-        private final ArrayList<com.google.android.gms.common.images.zza> zzaQv;
+        private ArrayList<com.google.android.gms.common.images.zza> zzaQv;
         final /* synthetic */ ImageManager zzaQw;
 
         @Override // android.os.ResultReceiver

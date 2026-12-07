@@ -32,14 +32,14 @@ import android.widget.SpinnerAdapter;
 /* loaded from: classes.dex */
 public class AppCompatSpinner extends Spinner implements TintableBackgroundView {
     private static final int[] ATTRS_ANDROID_SPINNERMODE = {16843505};
-    private final AppCompatBackgroundHelper mBackgroundTintHelper;
+    private AppCompatBackgroundHelper mBackgroundTintHelper;
     int mDropDownWidth;
     private ForwardingListener mForwardingListener;
     private SpinnerPopup mPopup;
-    private final Context mPopupContext;
-    private final boolean mPopupSet;
+    private Context mPopupContext;
+    private boolean mPopupSet;
     private SpinnerAdapter mTempAdapter;
-    final Rect mTempRect;
+    Rect mTempRect;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: classes.dex */

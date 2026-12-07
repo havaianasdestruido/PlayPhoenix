@@ -25,10 +25,10 @@ public class BottomNavigationView extends FrameLayout {
     public BottomNavigationView(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private static final int DEF_STYLE_RES = R.style.Widget_Design_BottomNavigationView;
     private ColorStateList itemRippleColor;
-    private final MenuBuilder menu;
+    private MenuBuilder menu;
     private MenuInflater menuInflater;
-    private final BottomNavigationMenuView menuView;
-    private final BottomNavigationPresenter presenter;
+    private BottomNavigationMenuView menuView;
+    private BottomNavigationPresenter presenter;
     private OnNavigationItemReselectedListener reselectedListener;
     private OnNavigationItemSelectedListener selectedListener;
 

@@ -963,7 +963,7 @@ public final class MediaBrowserCompat {
     /* loaded from: classes.dex */
     private static class ItemReceiver extends ResultReceiver {
         private final ItemCallback mCallback;
-        private final String mMediaId;
+        private String mMediaId;
 
         @Override // android.support.v4.os.ResultReceiver
         protected void onReceiveResult(int i, Bundle bundle) {
@@ -987,7 +987,7 @@ public final class MediaBrowserCompat {
     private static class SearchResultReceiver extends ResultReceiver {
         private final SearchCallback mCallback;
         private final Bundle mExtras;
-        private final String mQuery;
+        private String mQuery;
 
         @Override // android.support.v4.os.ResultReceiver
         protected void onReceiveResult(int i, Bundle bundle) {
@@ -1013,7 +1013,7 @@ public final class MediaBrowserCompat {
 
     /* loaded from: classes.dex */
     private static class CustomActionResultReceiver extends ResultReceiver {
-        private final String mAction;
+        private String mAction;
         private final CustomActionCallback mCallback;
         private final Bundle mExtras;
 

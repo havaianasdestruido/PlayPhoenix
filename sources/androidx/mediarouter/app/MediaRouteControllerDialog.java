@@ -64,7 +64,7 @@ import java.util.concurrent.TimeUnit;
 /* loaded from: classes.dex */
 public class MediaRouteControllerDialog extends AlertDialog {
     private Interpolator mAccelerateDecelerateInterpolator;
-    final AccessibilityManager mAccessibilityManager;
+    AccessibilityManager mAccessibilityManager;
     int mArtIconBackgroundColor;
     Bitmap mArtIconBitmap;
     boolean mArtIconIsLoaded;
@@ -72,7 +72,7 @@ public class MediaRouteControllerDialog extends AlertDialog {
     Uri mArtIconUri;
     private ImageView mArtView;
     private boolean mAttachedToWindow;
-    private final MediaRouterCallback mCallback;
+    private MediaRouterCallback mCallback;
     private ImageButton mCloseButton;
     Context mContext;
     MediaControllerCallback mControllerCallback;
@@ -108,10 +108,10 @@ public class MediaRouteControllerDialog extends AlertDialog {
     boolean mPendingUpdateAnimationNeeded;
     private ImageButton mPlaybackControlButton;
     private RelativeLayout mPlaybackControlLayout;
-    final MediaRouter.RouteInfo mRoute;
+    MediaRouter.RouteInfo mRoute;
     MediaRouter.RouteInfo mRouteInVolumeSliderTouched;
     private TextView mRouteNameTextView;
-    final MediaRouter mRouter;
+    MediaRouter mRouter;
     PlaybackStateCompat mState;
     private Button mStopCastingButton;
     private TextView mSubtitleView;
@@ -124,7 +124,7 @@ public class MediaRouteControllerDialog extends AlertDialog {
     private int mVolumeGroupListItemHeight;
     private int mVolumeGroupListItemIconSize;
     private int mVolumeGroupListMaxHeight;
-    private final int mVolumeGroupListPaddingTop;
+    private int mVolumeGroupListPaddingTop;
     SeekBar mVolumeSlider;
     Map<MediaRouter.RouteInfo, SeekBar> mVolumeSliderMap;
     static final boolean DEBUG = Log.isLoggable("MediaRouteCtrlDialog", 3);

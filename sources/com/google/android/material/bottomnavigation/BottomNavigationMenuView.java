@@ -23,30 +23,30 @@ public class BottomNavigationMenuView extends ViewGroup implements MenuView {
     public BottomNavigationMenuView(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private static final int[] CHECKED_STATE_SET = {16842912};
     private static final int[] DISABLED_STATE_SET = {-16842910};
-    private final int activeItemMaxWidth;
-    private final int activeItemMinWidth;
+    private int activeItemMaxWidth;
+    private int activeItemMinWidth;
     private SparseArray<BadgeDrawable> badgeDrawables;
     private BottomNavigationItemView[] buttons;
-    private final int inactiveItemMaxWidth;
-    private final int inactiveItemMinWidth;
+    private int inactiveItemMaxWidth;
+    private int inactiveItemMinWidth;
     private Drawable itemBackground;
     private int itemBackgroundRes;
-    private final int itemHeight;
+    private int itemHeight;
     private boolean itemHorizontalTranslationEnabled;
     private int itemIconSize;
     private ColorStateList itemIconTint;
-    private final Pools.Pool<BottomNavigationItemView> itemPool;
+    private Pools.Pool<BottomNavigationItemView> itemPool;
     private int itemTextAppearanceActive;
     private int itemTextAppearanceInactive;
-    private final ColorStateList itemTextColorDefault;
+    private ColorStateList itemTextColorDefault;
     private ColorStateList itemTextColorFromUser;
     private int labelVisibilityMode;
     private MenuBuilder menu;
-    private final View.OnClickListener onClickListener;
+    private View.OnClickListener onClickListener;
     private BottomNavigationPresenter presenter;
     private int selectedItemId;
     private int selectedItemPosition;
-    private final TransitionSet set;
+    private TransitionSet set;
     private int[] tempChildWidths;
 
     @Override // android.support.v7.view.menu.MenuView

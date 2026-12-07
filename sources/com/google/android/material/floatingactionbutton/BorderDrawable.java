@@ -23,13 +23,13 @@ class BorderDrawable extends Drawable {
     private int bottomOuterStrokeColor;
     private int currentBorderTintColor;
     private boolean invalidateShader;
-    private final Paint paint;
-    private final ShapeAppearancePathProvider pathProvider;
-    private final Rect rect;
-    private final RectF rectF;
+    private Paint paint;
+    private ShapeAppearancePathProvider pathProvider;
+    private Rect rect;
+    private RectF rectF;
     private ShapeAppearanceModel shapeAppearanceModel;
-    private final Path shapePath;
-    private final BorderState state;
+    private Path shapePath;
+    private BorderState state;
     private int topInnerStrokeColor;
     private int topOuterStrokeColor;
 

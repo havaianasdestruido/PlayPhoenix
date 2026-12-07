@@ -53,7 +53,7 @@ public final class AudioTrack {
 
     /* loaded from: classes.dex */
     public static final class InitializationException extends Exception {
-        public final int audioTrackState;
+        public int audioTrackState;
 
         /* JADX WARN: Illegal instructions before constructor call */
         /*
@@ -90,7 +90,7 @@ public final class AudioTrack {
 
     /* loaded from: classes.dex */
     public static final class WriteException extends Exception {
-        public final int errorCode;
+        public int errorCode;
 
         /* JADX WARN: Illegal instructions before constructor call */
         /*

@@ -18,17 +18,17 @@ public class Slider extends View {
     public Slider(android.content.Context context) { super(context); }
     public Slider(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
     private ColorStateList activeTrackColor;
-    private final Paint activeTrackPaint;
+    private Paint activeTrackPaint;
     private LabelFormatter formatter;
-    private final Paint haloPaint;
+    private Paint haloPaint;
     private int haloRadius;
     private ColorStateList inactiveTrackColor;
-    private final Paint inactiveTrackPaint;
-    private final Drawable label;
+    private Paint inactiveTrackPaint;
+    private Drawable label;
     private int labelHeight;
     private String labelText;
-    private final Rect labelTextBounds;
-    private final Paint labelTextPaint;
+    private Rect labelTextBounds;
+    private Paint labelTextPaint;
     private int labelTextTopOffset;
     private int labelTopOffset;
     private int labelWidth;
@@ -36,14 +36,14 @@ public class Slider extends View {
     private float stepSize;
     private ColorStateList textColor;
     private ColorStateList thumbColor;
-    private final MaterialShapeDrawable thumbDrawable;
+    private MaterialShapeDrawable thumbDrawable;
     private boolean thumbIsPressed;
-    private final Paint thumbPaint;
+    private Paint thumbPaint;
     private float thumbPosition;
     private int thumbRadius;
     private ColorStateList tickColor;
     private float[] ticksCoordinates;
-    private final Paint ticksPaint;
+    private Paint ticksPaint;
     private int trackSidePadding;
     private int trackTop;
     private int trackTopDiscrete;

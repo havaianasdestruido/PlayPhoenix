@@ -26,16 +26,16 @@ import org.xmlpull.v1.XmlSerializer;
 /* JADX INFO: Access modifiers changed from: package-private */
 /* loaded from: classes.dex */
 public class ActivityChooserModel extends DataSetObservable {
-    private final List<ActivityResolveInfo> mActivities;
+    private List<ActivityResolveInfo> mActivities;
     private OnChooseActivityListener mActivityChoserModelPolicy;
     private ActivitySorter mActivitySorter;
     boolean mCanReadHistoricalData;
-    final Context mContext;
-    private final List<HistoricalRecord> mHistoricalRecords;
+    Context mContext;
+    private List<HistoricalRecord> mHistoricalRecords;
     private boolean mHistoricalRecordsChanged;
-    final String mHistoryFileName;
+    String mHistoryFileName;
     private int mHistoryMaxSize;
-    private final Object mInstanceLock;
+    private Object mInstanceLock;
     private Intent mIntent;
     private boolean mReadShareHistoryCalled;
     private boolean mReloadActivities;

@@ -43,7 +43,7 @@ public interface HttpDataSource extends UriDataSource {
 
     /* loaded from: classes.dex */
     public static final class InvalidContentTypeException extends HttpDataSourceException {
-        public final String contentType;
+        public String contentType;
 
         /* JADX WARN: Illegal instructions before constructor call */
         /*
@@ -75,8 +75,8 @@ public interface HttpDataSource extends UriDataSource {
 
     /* loaded from: classes.dex */
     public static final class InvalidResponseCodeException extends HttpDataSourceException {
-        public final Map<String, List<String>> headerFields;
-        public final int responseCode;
+        public Map<String, List<String>> headerFields;
+        public int responseCode;
 
         /* JADX WARN: Illegal instructions before constructor call */
         /*

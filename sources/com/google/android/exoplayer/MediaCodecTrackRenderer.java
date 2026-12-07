@@ -77,10 +77,10 @@ public abstract class MediaCodecTrackRenderer extends SampleSourceTrackRenderer 
 
     /* loaded from: classes.dex */
     public static class DecoderInitializationException extends Exception {
-        public final String decoderName;
-        public final String diagnosticInfo;
-        public final String mimeType;
-        public final boolean secureDecoderRequired;
+        public String decoderName;
+        public String diagnosticInfo;
+        public String mimeType;
+        public boolean secureDecoderRequired;
 
         /* JADX WARN: Illegal instructions before constructor call */
         /*

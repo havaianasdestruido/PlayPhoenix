@@ -30,13 +30,13 @@ import java.util.List;
 public class MediaRouteDynamicChooserDialog extends AppCompatDialog {
     private RecyclerAdapter mAdapter;
     private boolean mAttachedToWindow;
-    private final MediaRouterCallback mCallback;
+    private MediaRouterCallback mCallback;
     private ImageButton mCloseButton;
     Context mContext;
-    private final Handler mHandler;
+    private Handler mHandler;
     private long mLastUpdateTime;
     private RecyclerView mRecyclerView;
-    final MediaRouter mRouter;
+    MediaRouter mRouter;
     List<MediaRouter.RouteInfo> mRoutes;
     private MediaRouteSelector mSelector;
     private long mUpdateRoutesDelayMs;

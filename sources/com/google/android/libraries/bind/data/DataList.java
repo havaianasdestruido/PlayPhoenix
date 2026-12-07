@@ -22,11 +22,11 @@ public class DataList {
     private CopyOnWriteArraySet<DataListListener> dataListListeners;
     private int dataVersion;
     private boolean hasPendingPropagatedRefresh;
-    private final Snapshot invalidSnapshot;
+    private Snapshot invalidSnapshot;
     private boolean isAutoRefreshing;
     protected Logd logd;
-    private final PriorityDataObservable observable;
-    protected final int primaryKey;
+    private PriorityDataObservable observable;
+    protected int primaryKey;
     private boolean propagatingRefreshEnabled;
     private boolean registeredForInvalidation;
     private Snapshot snapshot;

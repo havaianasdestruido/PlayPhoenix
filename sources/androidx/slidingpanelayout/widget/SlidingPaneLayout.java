@@ -32,17 +32,17 @@ public class SlidingPaneLayout extends ViewGroup {
     private boolean mCanSlide;
     private int mCoveredFadeColor;
     private boolean mDisplayListReflectionLoaded;
-    final ViewDragHelper mDragHelper;
+    ViewDragHelper mDragHelper;
     private boolean mFirstLayout;
     private Method mGetDisplayList;
     private float mInitialMotionX;
     private float mInitialMotionY;
     boolean mIsUnableToDrag;
-    private final int mOverhangSize;
+    private int mOverhangSize;
     private PanelSlideListener mPanelSlideListener;
     private int mParallaxBy;
     private float mParallaxOffset;
-    final ArrayList<DisableLayerRunnable> mPostedRunnables;
+    ArrayList<DisableLayerRunnable> mPostedRunnables;
     boolean mPreservedOpenState;
     private Field mRecreateDisplayList;
     private Drawable mShadowDrawableLeft;
@@ -51,7 +51,7 @@ public class SlidingPaneLayout extends ViewGroup {
     int mSlideRange;
     View mSlideableView;
     private int mSliderFadeColor;
-    private final Rect mTmpRect;
+    private Rect mTmpRect;
 
     /* loaded from: classes.dex */
     public interface PanelSlideListener {

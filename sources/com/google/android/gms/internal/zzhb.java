@@ -7,10 +7,10 @@ import com.google.android.gms.ads.formats.NativeAd;
 @zzlz
 /* loaded from: classes.dex */
 public class zzhb extends NativeAd.Image {
-    private final Drawable mDrawable;
-    private final Uri mUri;
-    private final double zzGd;
-    private final zzha zzHf;
+    private Drawable mDrawable;
+    private Uri mUri;
+    private double zzGd;
+    private zzha zzHf;
 
     /* JADX WARN: Can't wrap try/catch for region: R(12:1|(2:2|3)|(9:5|6|7|8|9|10|11|12|13)|22|6|7|8|9|10|11|12|13) */
     /* JADX WARN: Can't wrap try/catch for region: R(13:1|2|3|(9:5|6|7|8|9|10|11|12|13)|22|6|7|8|9|10|11|12|13) */

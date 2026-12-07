@@ -16,13 +16,13 @@ public final class ScrollEventAdapter extends RecyclerView.OnScrollListener {
     private boolean mDispatchSelected;
     private int mDragStartPosition;
     private boolean mFakeDragging;
-    private final LinearLayoutManager mLayoutManager;
-    private final RecyclerView mRecyclerView;
+    private LinearLayoutManager mLayoutManager;
+    private RecyclerView mRecyclerView;
     private boolean mScrollHappened;
     private int mScrollState;
     private ScrollEventValues mScrollValues;
     private int mTarget;
-    private final ViewPager2 mViewPager;
+    private ViewPager2 mViewPager;
 
     private void resetState() {
         this.mAdapterState = 0;

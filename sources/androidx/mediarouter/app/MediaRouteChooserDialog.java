@@ -32,11 +32,11 @@ import java.util.List;
 public class MediaRouteChooserDialog extends AppCompatDialog {
     private RouteAdapter mAdapter;
     private boolean mAttachedToWindow;
-    private final MediaRouterCallback mCallback;
-    private final Handler mHandler;
+    private MediaRouterCallback mCallback;
+    private Handler mHandler;
     private long mLastUpdateTime;
     private ListView mListView;
-    private final MediaRouter mRouter;
+    private MediaRouter mRouter;
     private ArrayList<MediaRouter.RouteInfo> mRoutes;
     private MediaRouteSelector mSelector;
     private TextView mTitleView;

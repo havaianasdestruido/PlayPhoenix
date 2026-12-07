@@ -26,21 +26,21 @@ import android.widget.TextView;
 public class ActivityChooserView extends ViewGroup {
     public ActivityChooserView(android.content.Context context) { super(context); }
     public ActivityChooserView(android.content.Context context, android.util.AttributeSet attrs) { super(context, attrs); }
-    private final View mActivityChooserContent;
-    final ActivityChooserViewAdapter mAdapter;
-    private final Callbacks mCallbacks;
+    private View mActivityChooserContent;
+    ActivityChooserViewAdapter mAdapter;
+    private Callbacks mCallbacks;
     private int mDefaultActionButtonContentDescription;
-    final FrameLayout mDefaultActivityButton;
-    final FrameLayout mExpandActivityOverflowButton;
-    private final ImageView mExpandActivityOverflowButtonImage;
+    FrameLayout mDefaultActivityButton;
+    FrameLayout mExpandActivityOverflowButton;
+    private ImageView mExpandActivityOverflowButtonImage;
     int mInitialActivityCount;
     private boolean mIsAttachedToWindow;
     boolean mIsSelectingDefaultActivity;
-    private final int mListPopupMaxWidth;
+    private int mListPopupMaxWidth;
     private ListPopupWindow mListPopupWindow;
-    final DataSetObserver mModelDataSetObserver;
+    DataSetObserver mModelDataSetObserver;
     PopupWindow.OnDismissListener mOnDismissListener;
-    private final ViewTreeObserver.OnGlobalLayoutListener mOnGlobalLayoutListener;
+    private ViewTreeObserver.OnGlobalLayoutListener mOnGlobalLayoutListener;
     ActionProvider mProvider;
 
     public void setActivityChooserModel(ActivityChooserModel activityChooserModel) {

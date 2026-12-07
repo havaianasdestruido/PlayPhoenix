@@ -69,12 +69,12 @@ public class PlayQueueFeeder extends LoggableHandler {
 
     /* loaded from: classes2.dex */
     private static class MixRequestData {
-        public final boolean canStream;
-        public final boolean isInitialRequest;
-        public final Listener listener;
-        public final MixDescriptor mix;
-        public final List<ContentIdentifier> recentlyPlayed;
-        public final boolean useFastFirstTrack;
+        public boolean canStream;
+        public boolean isInitialRequest;
+        public Listener listener;
+        public MixDescriptor mix;
+        public List<ContentIdentifier> recentlyPlayed;
+        public boolean useFastFirstTrack;
     }
 
     /* loaded from: classes2.dex */

@@ -27,7 +27,7 @@ public final class zzg {
 
     /* loaded from: classes.dex */
     public static final class zza {
-        public final Set<Scope> zzamH;
+        public Set<Scope> zzamH;
     }
 
     public zzg(Account account, Set<Scope> set, Map<Api<?>, zza> map, int i, View view, String str, String str2, zzbgd zzbgdVar) {
