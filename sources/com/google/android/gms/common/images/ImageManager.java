@@ -39,9 +39,9 @@ public final class ImageManager {
     /* loaded from: classes.dex */
     public final class ImageReceiver extends ResultReceiver {
         ImageReceiver(android.os.Handler h) { super(h); }
-        private final Uri mUri;
+        private Uri mUri;
         private ArrayList<com.google.android.gms.common.images.zza> zzaQv;
-        final /* synthetic */ ImageManager zzaQw;
+        /* synthetic */ ImageManager zzaQw;
 
         @Override // android.os.ResultReceiver
         public void onReceiveResult(int i, Bundle bundle) {
@@ -74,7 +74,7 @@ public final class ImageManager {
 
     /* loaded from: classes.dex */
     private final class zzb implements Runnable {
-        private final Uri mUri;
+        private Uri mUri;
         private final ParcelFileDescriptor zzaQx;
 
         public zzb(Uri uri, ParcelFileDescriptor parcelFileDescriptor) {
@@ -129,7 +129,7 @@ public final class ImageManager {
     /* loaded from: classes.dex */
     private final class zze implements Runnable {
         private final Bitmap mBitmap;
-        private final Uri mUri;
+        private Uri mUri;
         private boolean zzaQz;
         private final CountDownLatch zztC;
 

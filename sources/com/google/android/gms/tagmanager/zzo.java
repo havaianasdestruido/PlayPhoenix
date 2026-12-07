@@ -26,7 +26,7 @@ public class zzo implements ContainerHolder {
     /* loaded from: classes.dex */
     public class zzb extends Handler {
         private ContainerHolder.ContainerAvailableListener zzcto;
-        final /* synthetic */ zzo zzctp;
+        /* synthetic */ zzo zzctp;
 
         @Override // android.os.Handler
         public void handleMessage(Message message) {

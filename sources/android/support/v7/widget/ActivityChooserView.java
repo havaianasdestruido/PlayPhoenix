@@ -203,61 +203,60 @@ public class ActivityChooserView extends ViewGroup {
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: classes.dex */
     public class Callbacks implements View.OnClickListener, View.OnLongClickListener, AdapterView.OnItemClickListener, PopupWindow.OnDismissListener {
-        final /* synthetic */ ActivityChooserView this$0;
 
         @Override // android.widget.AdapterView.OnItemClickListener
         public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
             int itemViewType = ((ActivityChooserViewAdapter) adapterView.getAdapter()).getItemViewType(i);
             if (itemViewType != 0) {
                 if (itemViewType == 1) {
-                    this.this$0.showPopupUnchecked(Integer.MAX_VALUE);
+                    ActivityChooserView.this.showPopupUnchecked(Integer.MAX_VALUE);
                     return;
                 }
                 throw new IllegalArgumentException();
             }
-            this.this$0.dismissPopup();
-            if (this.this$0.mIsSelectingDefaultActivity) {
+            ActivityChooserView.this.dismissPopup();
+            if (ActivityChooserView.this.mIsSelectingDefaultActivity) {
                 if (i > 0) {
-                    this.this$0.mAdapter.getDataModel().setDefaultActivity(i);
+                    ActivityChooserView.this.mAdapter.getDataModel().setDefaultActivity(i);
                     return;
                 }
                 return;
             }
-            if (!this.this$0.mAdapter.getShowDefaultActivity()) {
+            if (!ActivityChooserView.this.mAdapter.getShowDefaultActivity()) {
                 i++;
             }
-            Intent chooseActivity = this.this$0.mAdapter.getDataModel().chooseActivity(i);
+            Intent chooseActivity = ActivityChooserView.this.mAdapter.getDataModel().chooseActivity(i);
             if (chooseActivity != null) {
                 chooseActivity.addFlags(524288);
-                this.this$0.getContext().startActivity(chooseActivity);
+                ActivityChooserView.this.getContext().startActivity(chooseActivity);
             }
         }
 
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            if (view != this.this$0.mDefaultActivityButton) {
-                if (view == this.this$0.mExpandActivityOverflowButton) {
-                    this.this$0.mIsSelectingDefaultActivity = false;
-                    ActivityChooserView activityChooserView = this.this$0;
+            if (view != ActivityChooserView.this.mDefaultActivityButton) {
+                if (view == ActivityChooserView.this.mExpandActivityOverflowButton) {
+                    ActivityChooserView.this.mIsSelectingDefaultActivity = false;
+                    ActivityChooserView activityChooserView = ActivityChooserView.this;
                     activityChooserView.showPopupUnchecked(activityChooserView.mInitialActivityCount);
                     return;
                 }
                 throw new IllegalArgumentException();
             }
-            this.this$0.dismissPopup();
-            Intent chooseActivity = this.this$0.mAdapter.getDataModel().chooseActivity(this.this$0.mAdapter.getDataModel().getActivityIndex(this.this$0.mAdapter.getDefaultActivity()));
+            ActivityChooserView.this.dismissPopup();
+            Intent chooseActivity = ActivityChooserView.this.mAdapter.getDataModel().chooseActivity(ActivityChooserView.this.mAdapter.getDataModel().getActivityIndex(ActivityChooserView.this.mAdapter.getDefaultActivity()));
             if (chooseActivity != null) {
                 chooseActivity.addFlags(524288);
-                this.this$0.getContext().startActivity(chooseActivity);
+                ActivityChooserView.this.getContext().startActivity(chooseActivity);
             }
         }
 
         @Override // android.view.View.OnLongClickListener
         public boolean onLongClick(View view) {
-            if (view == this.this$0.mDefaultActivityButton) {
-                if (this.this$0.mAdapter.getCount() > 0) {
-                    this.this$0.mIsSelectingDefaultActivity = true;
-                    ActivityChooserView activityChooserView = this.this$0;
+            if (view == ActivityChooserView.this.mDefaultActivityButton) {
+                if (ActivityChooserView.this.mAdapter.getCount() > 0) {
+                    ActivityChooserView.this.mIsSelectingDefaultActivity = true;
+                    ActivityChooserView activityChooserView = ActivityChooserView.this;
                     activityChooserView.showPopupUnchecked(activityChooserView.mInitialActivityCount);
                 }
                 return true;
@@ -268,14 +267,14 @@ public class ActivityChooserView extends ViewGroup {
         @Override // android.widget.PopupWindow.OnDismissListener
         public void onDismiss() {
             notifyOnDismissListener();
-            if (this.this$0.mProvider != null) {
-                this.this$0.mProvider.subUiVisibilityChanged(false);
+            if (ActivityChooserView.this.mProvider != null) {
+                ActivityChooserView.this.mProvider.subUiVisibilityChanged(false);
             }
         }
 
         private void notifyOnDismissListener() {
-            if (this.this$0.mOnDismissListener != null) {
-                this.this$0.mOnDismissListener.onDismiss();
+            if (ActivityChooserView.this.mOnDismissListener != null) {
+                ActivityChooserView.this.mOnDismissListener.onDismiss();
             }
         }
     }
@@ -288,16 +287,15 @@ public class ActivityChooserView extends ViewGroup {
         private int mMaxActivityCount;
         private boolean mShowDefaultActivity;
         private boolean mShowFooterView;
-        final /* synthetic */ ActivityChooserView this$0;
 
         public void setDataModel(ActivityChooserModel activityChooserModel) {
-            ActivityChooserModel dataModel = this.this$0.mAdapter.getDataModel();
-            if (dataModel != null && this.this$0.isShown()) {
-                dataModel.unregisterObserver(this.this$0.mModelDataSetObserver);
+            ActivityChooserModel dataModel = ActivityChooserView.this.mAdapter.getDataModel();
+            if (dataModel != null && ActivityChooserView.this.isShown()) {
+                dataModel.unregisterObserver(ActivityChooserView.this.mModelDataSetObserver);
             }
             this.mDataModel = activityChooserModel;
-            if (activityChooserModel != null && this.this$0.isShown()) {
-                activityChooserModel.registerObserver(this.this$0.mModelDataSetObserver);
+            if (activityChooserModel != null && ActivityChooserView.this.isShown()) {
+                activityChooserModel.registerObserver(ActivityChooserView.this.mModelDataSetObserver);
             }
             notifyDataSetChanged();
         }
@@ -351,9 +349,9 @@ public class ActivityChooserView extends ViewGroup {
             if (itemViewType != 0) {
                 if (itemViewType == 1) {
                     if (view == null || view.getId() != 1) {
-                        View inflate = LayoutInflater.from(this.this$0.getContext()).inflate(R.layout.abc_activity_chooser_view_list_item, viewGroup, false);
+                        View inflate = LayoutInflater.from(ActivityChooserView.this.getContext()).inflate(R.layout.abc_activity_chooser_view_list_item, viewGroup, false);
                         inflate.setId(1);
-                        ((TextView) inflate.findViewById(R.id.title)).setText(this.this$0.getContext().getString(R.string.abc_activity_chooser_view_see_all));
+                        ((TextView) inflate.findViewById(R.id.title)).setText(ActivityChooserView.this.getContext().getString(R.string.abc_activity_chooser_view_see_all));
                         return inflate;
                     }
                     return view;
@@ -361,9 +359,9 @@ public class ActivityChooserView extends ViewGroup {
                 throw new IllegalArgumentException();
             }
             if (view == null || view.getId() != R.id.list_item) {
-                view = LayoutInflater.from(this.this$0.getContext()).inflate(R.layout.abc_activity_chooser_view_list_item, viewGroup, false);
+                view = LayoutInflater.from(ActivityChooserView.this.getContext()).inflate(R.layout.abc_activity_chooser_view_list_item, viewGroup, false);
             }
-            PackageManager packageManager = this.this$0.getContext().getPackageManager();
+            PackageManager packageManager = ActivityChooserView.this.getContext().getPackageManager();
             ResolveInfo resolveInfo = (ResolveInfo) getItem(i);
             ((ImageView) view.findViewById(R.id.icon)).setImageDrawable(resolveInfo.loadIcon(packageManager));
             ((TextView) view.findViewById(R.id.title)).setText(resolveInfo.loadLabel(packageManager));

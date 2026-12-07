@@ -28,7 +28,7 @@ public class zzaaq<R extends Result> extends TransformedResult<R> implements Res
 
     /* loaded from: classes.dex */
     private final class zza extends Handler {
-        final /* synthetic */ zzaaq zzaPc;
+        /* synthetic */ zzaaq zzaPc;
 
         @Override // android.os.Handler
         public void handleMessage(Message message) {
