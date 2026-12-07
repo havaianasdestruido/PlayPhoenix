@@ -1,0 +1,90 @@
+name: Android CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug:
+    name: Audit & Assemble Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Phase 00 baseline immutability & resource generators
+        run: |
+          python3 scripts/phase00_audit.py
+          python3 scripts/generate_phase01_resources.py --check
+          python3 -m unittest discover -s tests -v
+
+      - name: Validate Gradle Wrapper JAR
+        uses: gradle/actions/wrapper-validation@v3
+
+      - name: Set up pinned JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up pinned Android SDK packages
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platforms;android-29
+            build-tools;34.0.0
+            platform-tools
+
+      - name: Set up Gradle caching
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          cache-read-only: false
+
+      - name: Print Gradle wrapper version
+        run: ./gradlew --no-daemon --version
+
+      - name: Assemble debug APK and run JVM unit tests
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:testDebugUnitTest
+
+      - name: Inspect produced debug APK
+        if: success()
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK"
+          ls -lh "$APK"
+          sha256sum "$APK"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$APK" | head -n 25
+          # Verify legacy keystore and upstream signing metadata are excluded
+          ! unzip -l "$APK" | grep -E 'google\.jks|META-INF/CERT\.RSA'
+
+      - name: Upload debug APK artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playphoenix-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload unit test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 7
