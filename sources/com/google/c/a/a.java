@@ -240,7 +240,7 @@ public abstract class a implements com.google.c.a.f<Character> {
     public static final class C_b extends m {
         static final C_b o = new C_b();
 
-        b() {
+        C_b() {
             super("CharMatcher.ascii()");
         }
 
