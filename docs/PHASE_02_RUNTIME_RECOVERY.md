@@ -13,4 +13,4 @@ The acceptance work remains the plan's `OFFLINE_LOCAL_PLAYBACK_V1` path: install
 
 ## Verification environment
 
-The Python suite can check snapshot and manifest invariants without an Android SDK. Android unit tests require JDK 17 and the Android SDK. The machine used for this pass initially selected a Java 11 JRE; a JDK 17 installation is present and Gradle verification is being retried with that toolchain. Emulator availability is checked separately because an APK build alone does not prove runtime behavior.
+The Python suite can check snapshot and manifest invariants without an Android SDK. Android unit tests require JDK 17 and the Android SDK. The machine used for this pass initially selected a Java 11 JRE, so the first Gradle attempt failed before tests started. A JDK 17 installation is present, but the retry did not return a test result. Emulator launch and playback were not verified.
