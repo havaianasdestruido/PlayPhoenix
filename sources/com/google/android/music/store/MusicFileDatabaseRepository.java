@@ -156,7 +156,14 @@ public class MusicFileDatabaseRepository {
             com.google.android.music.utils.IOUtils.safeClose(r5)
             return r1
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.android.music.store.MusicFileDatabaseRepository.hasRemoteSongs(int):boolean");
+        Cursor cursor = this.mStore.executeRawQuery(
+                "SELECT 1 FROM MUSIC WHERE MUSIC.SourceAccount!=0 LIMIT ?,1",
+                new String[]{Integer.toString(r5)});
+        try {
+            return cursor != null && cursor.moveToFirst();
+        } finally {
+            IOUtils.safeClose(cursor);
+        }
     }
 
     public byte[] getCpData(long localMusicId, boolean initIfNeeded) throws FileNotFoundException {

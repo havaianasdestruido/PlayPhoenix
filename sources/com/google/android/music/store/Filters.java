@@ -39,7 +39,7 @@ public class Filters {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct code enable 'Show inconsistent code' option in preferences
     */
-    public static int getMusicFilterIndex(android.content.Context r4, boolean r5, boolean r6) {
+    public static int getMusicFilterIndex(android.content.Context context, boolean localOnly, boolean includeStreamable) {
         /*
             java.lang.Object r0 = new java.lang.Object
             r0.<init>()
@@ -83,7 +83,30 @@ public class Filters {
             com.google.android.music.preferences.MusicPreferences.releaseMusicPreferences(r0)
             throw r4
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.android.music.store.Filters.getMusicFilterIndex(android.content.Context, boolean, boolean):int");
+        Object token = new Object();
+        com.google.android.music.preferences.MusicPreferences preferences =
+                com.google.android.music.preferences.MusicPreferences.getMusicPreferences(context, token);
+        boolean cachedStreaming;
+        boolean downloadedOnly;
+        try {
+            cachedStreaming = preferences.isCachedStreamingMusicEnabled();
+            downloadedOnly = preferences.isDownloadedOnlyMode();
+        } finally {
+            com.google.android.music.preferences.MusicPreferences.releaseMusicPreferences(token);
+        }
+        return getMusicFilterIndex(localOnly, downloadedOnly, cachedStreaming, includeStreamable);
+    }
+
+    static int getMusicFilterIndex(boolean localOnly, boolean downloadedOnly,
+            boolean cachedStreaming, boolean includeStreamable) {
+        boolean includeLocalCopies = !includeStreamable;
+        if (!(localOnly && downloadedOnly)) {
+            return includeLocalCopies ? 3 : 0;
+        }
+        if (cachedStreaming) {
+            return includeLocalCopies ? 5 : 2;
+        }
+        return includeLocalCopies ? 4 : 1;
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

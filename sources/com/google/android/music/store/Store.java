@@ -1494,7 +1494,25 @@ public class Store extends BaseStore {
             r2.<init>(r0)
             throw r2
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.android.music.store.Store.getAutoPlayIsAllLocal(long):boolean");
+        String selection;
+        if (r17 == -4) {
+            selection = "(Rating > 3)";
+        } else if (r17 == -1) {
+            selection = "SongId IN (SELECT SongId FROM MUSIC WHERE +Domain=0 ORDER BY MUSIC.FileDate DESC LIMIT 500)";
+        } else if (r17 == -3) {
+            selection = "(TrackType IN (2,3,1) AND +Domain=0)";
+        } else if (r17 == -2) {
+            selection = "+Domain=0";
+        } else {
+            throw new IllegalStateException("Failed to create query for auto list id: " + r17);
+        }
+        android.database.Cursor cursor = executeQuery(false, "MUSIC", new String[]{"Id"}, selection,
+                null, "SongId", "MAX(LocalCopyType) = 0", null, "1");
+        try {
+            return cursor == null || !cursor.moveToFirst();
+        } finally {
+            com.google.android.music.utils.IOUtils.safeClose(cursor);
+        }
     }
 
     /* JADX WARN: Removed duplicated region for block: B:72:0x022a A[Catch: all -> 0x0281, TRY_LEAVE, TryCatch #3 {all -> 0x0281, blocks: (B:70:0x020f, B:72:0x022a, B:30:0x0147, B:32:0x014d, B:36:0x0161, B:40:0x0170, B:42:0x0187, B:44:0x0190, B:57:0x01b8, B:63:0x01c9, B:39:0x016c, B:35:0x015b), top: B:90:0x0147 }] */
