@@ -2,9 +2,9 @@
 
 PlayPhoenix is a recovery project turning a decompiled snapshot of **Google Play Music 8.22.8261-1.P** (`com.google.android.music`, versionCode `82611`) into a reproducible, offline-capable local Android music player built with Gradle and verified on GitHub Actions.
 
-> **Current status — PHASE 01 complete (Gradle port & clean-checkout debug APK build green).**
+> **Current status — Phase 01 complete; Phase 02 is in progress.** Phase 02 has added API-aware audio permission handling, recovered several local-store/playback helpers, and added regression tests. See [`docs/PHASE_02_RUNTIME_RECOVERY.md`](docs/PHASE_02_RUNTIME_RECOVERY.md) for verified work and remaining acceptance blockers.
 > All 6,983 active Java files compile cleanly, JVM unit tests pass, and GitHub Actions assembles and uploads `app-debug.apk` from a clean checkout without secrets or machine-local SDK config (see [`docs/PHASE_01_GRADLE_PORT.md`](docs/PHASE_01_GRADLE_PORT.md)).
-> **Important:** Runtime emulator launch, offline startup without a Google account, and end-to-end local audio playback have **not** been verified yet — 329 `Method not decompiled` stubs (45 tagged critical-path) remain for [Phases 02–03](PLAN.md#phase-02--recover-compilation-and-runtime-behavior).
+> **Important:** Runtime emulator launch, offline startup without a Google account, and end-to-end local audio playback have **not** been verified yet — 323 `Method not decompiled` stubs remain, including 41 tagged critical-path methods.
 
 ## Origin and provenance
 
@@ -95,5 +95,5 @@ Emulator install/launch and instrumentation commands (`:app:connectedDebugAndroi
 
 - [x] **Phase 00 — Establish a reproducible baseline:** inventory, JADX fingerprint, 100% APK↔DEX/ARSC/AXML comparison, dependency inventory, compile/runtime risk register, `OFFLINE_LOCAL_PLAYBACK_V1` acceptance flow, and CC0 test fixture.
 - [x] **Phase 01 — Port to a conventional Gradle Android project:** Gradle 8.2.1 wrapper, AGP 8.2.2 / JDK 17 / SDK 29 toolchain pins, source-set mapping, 9 Maven dependency replacements, compile-only hidden platform stubs, deterministic overlays (manifest, 139 `ids.xml` entries, `nowplaying_art_page` aliases, 148 `<declare-styleable>` blocks, merged RTL styles, protobuf SPI), 40 delegating `R.java` aliases, Java compilation repairs (`17,121 → 0` `javac` errors across 6,983 active files), and GitHub Actions debug APK build + DEX/signing inspection.
-- [ ] **Phase 02 — Recover compilation and runtime behavior:** repair critical-path `Method not decompiled` stubs on startup/library/playback paths, gate cloud/sign-in/Nautilus onboarding offline, add unit tests, emulator diagnostics.
+- [ ] **Phase 02 — Recover compilation and runtime behavior:** in progress; see [`docs/PHASE_02_RUNTIME_RECOVERY.md`](docs/PHASE_02_RUNTIME_RECOVERY.md) for completed changes and remaining blockers.
 - [ ] **Phase 03 — Release-ready local player & CI:** end-to-end emulator playback + stop smoke test offline, lint, artifacts, final run/troubleshooting docs.

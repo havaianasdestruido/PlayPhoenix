@@ -140,6 +140,14 @@ def build_manifest_text() -> str:
                 restored_dollar_names += 1
 
         out_lines.append(line)
+        if (
+            stripped.startswith('<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"')
+            and stripped.endswith("/>")
+        ):
+            # Phase 02 local media access is version-aware: pre-33 storage
+            # permission for legacy devices and the scoped media permission on 33+.
+            out_lines.append('    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>')
+            out_lines.append('    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>')
 
     assert removed_uses_sdk == 1, f"Expected 1 <uses-sdk>, removed {removed_uses_sdk}"
     assert deduped_original_pkg == 1, f"Expected 1 duplicate <original-package>, removed {deduped_original_pkg}"
@@ -419,7 +427,9 @@ def main(argv: list[str] | None = None) -> int:
             path = REPO_ROOT / rel
             if not path.exists():
                 mismatches.append(f"MISSING: {rel}")
-            elif path.read_bytes() != expected:
+            # Git may check text files out with CRLF on Windows. Compare their
+            # logical text bytes so --check is stable across checkout settings.
+            elif path.read_bytes().replace(b"\r\n", b"\n") != expected.replace(b"\r\n", b"\n"):
                 mismatches.append(f"DRIFT:   {rel}")
         if mismatches:
             for m in mismatches:

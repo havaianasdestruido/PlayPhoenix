@@ -77,6 +77,13 @@ class TestPhase01ResourceGenerator(unittest.TestCase):
             self.assertNotIn(forbidden_attr, root.attrib)
         self.assertIsNone(root.find("uses-sdk"))
 
+        permissions = {
+            el.attrib.get(ANDROID_NS + "name"): el.attrib.get(ANDROID_NS + "maxSdkVersion")
+            for el in root.findall("uses-permission")
+        }
+        self.assertEqual(permissions.get("android.permission.READ_EXTERNAL_STORAGE"), "32")
+        self.assertIsNone(permissions.get("android.permission.READ_MEDIA_AUDIO"))
+
         # Deduplicated <original-package android:name="com.android.music"/>.
         orig_pkgs = [
             el.attrib.get(ANDROID_NS + "name")
@@ -199,7 +206,7 @@ class TestPhase01ResourceGenerator(unittest.TestCase):
             REPO_ROOT
             / "app/src/main/resources/META-INF/services/com.google.protobuf.GeneratedExtensionRegistryLoader"
         ).read_bytes()
-        self.assertEqual(actual, expected)
+        self.assertEqual(actual.replace(b"\r\n", b"\n"), expected.replace(b"\r\n", b"\n"))
         self.assertGreater(len(actual), 0)
 
 
