@@ -11,6 +11,11 @@ import java.util.ArrayList;
 public class PermissionUtils {
     public static final String[] DEFAULT_REQUESTED_PERMISSIONS = {"android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"};
 
+    /** Returns the audio permission appropriate for this Android release. */
+    public static String getReadAudioPermission(int sdkInt) {
+        return sdkInt >= 33 ? "android.permission.READ_MEDIA_AUDIO" : "android.permission.READ_EXTERNAL_STORAGE";
+    }
+
     public static boolean showPermissionsRequestIfNeeded(Context context) {
         if (Build.VERSION.SDK_INT >= 23) {
             if (!checkReadStoragePermission(context) || !checkWriteStoragePermission(context)) {
@@ -26,7 +31,7 @@ public class PermissionUtils {
     }
 
     public static boolean checkReadStoragePermission(Context context) {
-        return checkSelfPermission(context, "android.permission.READ_EXTERNAL_STORAGE");
+        return checkSelfPermission(context, getReadAudioPermission(Build.VERSION.SDK_INT));
     }
 
     public static boolean checkWriteStoragePermission(Context context) {
@@ -44,7 +49,7 @@ public class PermissionUtils {
     public static boolean requestDefaultMusicPermissions(final Activity activity) {
         ArrayList arrayList = new ArrayList();
         if (!checkReadStoragePermission(activity)) {
-            arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            arrayList.add(getReadAudioPermission(Build.VERSION.SDK_INT));
         }
         if (!checkWriteStoragePermission(activity)) {
             arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
