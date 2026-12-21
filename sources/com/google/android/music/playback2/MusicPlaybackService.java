@@ -351,7 +351,28 @@ public class MusicPlaybackService extends ForegroundService implements ChangeNot
                 Method dump skipped, instructions count: 284
                 To view this dump change 'Code comments level' option to 'DEBUG'
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.google.android.music.playback2.MusicPlaybackService.AnonymousClass11.onReceive(android.content.Context, android.content.Intent):void");
+            if (r7 == null) {
+                return;
+            }
+            String action = r7.getAction();
+            if ("com.android.music.musicservicecommand".equals(action)) {
+                String command = r7.getStringExtra("command");
+                if (command == null || command.length() == 0) {
+                    return;
+                }
+                if (command.startsWith("com.android.music.") || command.startsWith("com.google.android.music.")) {
+                    action = command;
+                } else if ("loadradio".equals(command) || "cancelradio".equals(command)
+                        || "refreshradio".equals(command) || "setrepeatmode".equals(command)
+                        || "setshufflemode".equals(command)) {
+                    action = "com.google.android.music.musicservicecommand." + command;
+                } else {
+                    action = "com.android.music.musicservicecommand." + command;
+                }
+            }
+            if (action != null) {
+                MusicPlaybackService.this.executeAction(r7, action);
+            }
         }
     };
 

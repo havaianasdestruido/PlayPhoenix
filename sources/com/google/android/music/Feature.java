@@ -280,7 +280,7 @@ public class Feature {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct code enable 'Show inconsistent code' option in preferences
     */
-    private boolean isTopChartsAndNewReleasesEnabled(android.content.Context r6) {
+    private boolean isTopChartsAndNewReleasesEnabled(android.content.Context context) {
         /*
             r5 = this;
             java.lang.Object r0 = new java.lang.Object
@@ -331,7 +331,15 @@ public class Feature {
             com.google.android.music.preferences.MusicPreferences.releaseMusicPreferences(r0)
             throw r6
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.android.music.Feature.isTopChartsAndNewReleasesEnabled(android.content.Context):boolean");
+        Object token = new Object();
+        MusicPreferences preferences = MusicPreferences.getMusicPreferences(context, token);
+        try {
+            boolean hasNautilus = preferences.hasStreamingAccount() && preferences.isNautilusEnabled();
+            boolean hasWoodstock = preferences.hasStreamingAccount() && preferences.isWoodstockEnabled();
+            return hasNautilus || hasWoodstock || canShowChartsAndReleasesToAllInSubscriptionCountries();
+        } finally {
+            MusicPreferences.releaseMusicPreferences(token);
+        }
     }
 
     public boolean isHeadphoneNotificationV1BroadcastReceiverEnabled(Context context) {
