@@ -14,10 +14,12 @@ import com.google.common.io.Closeables;
 import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.DecimalFormat;
 import java.util.Locale;
+import java.util.UUID;
 
 /* loaded from: classes2.dex */
 public final class IOUtils {
@@ -176,7 +178,20 @@ public final class IOUtils {
         L71:
             return r1
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.android.music.utils.IOUtils.isWritableDirectory(java.io.File):boolean");
+        if (r5 == null || !r5.isDirectory()) {
+            return false;
+        }
+        File probe = new File(r5, getSafeFilename(UUID.randomUUID().toString(), ".tmp"));
+        try (FileOutputStream output = new FileOutputStream(probe)) {
+            output.write(42);
+            return true;
+        } catch (IOException e) {
+            return false;
+        } finally {
+            if (probe.exists() && !probe.delete()) {
+                Log.w("IOUtils", "Unable to remove directory write probe: " + probe);
+            }
+        }
     }
 
     public static Pair<String, String> readableFileSize(long size, String[] unitStrings) {
