@@ -38,22 +38,24 @@ public class TutorialUtils {
     public static boolean launchTutorialOnStartupIfNeeded(Activity hostActivity, MusicPreferences prefs) {
         boolean z = Gservices.getBoolean(hostActivity.getContentResolver(), "music_no_account_selected_auto_login", false);
         boolean isConnected = Factory.getNetworkConnectivityMonitor(hostActivity).isConnected();
-        if (prefs.getSyncAccount() == null && isConnected && z) {
-            startTutorialLaunchActivity(hostActivity, SignupNavigationContext.NEW_USER);
-            return true;
-        } else if (prefs.isForceSignupEnabled()) {
-            startTutorialLaunchActivity(hostActivity, SignupNavigationContext.NEW_USER);
-            return true;
-        } else {
-            if (Factory.getAnalysisExperimentsManager().isPeriodicallyUpsellFreeUsersActive() && shouldLaunchUpsellForFreeNonWoodstockUsers(prefs)) {
-                prefs.setTutorialViewed(false);
-            }
-            if (prefs.wasTutorialViewed()) {
-                return false;
-            }
-            startTutorialLaunchActivity(hostActivity, SignupNavigationContext.NEW_USER);
-            return true;
+        if (isConnected && Factory.getAnalysisExperimentsManager().isPeriodicallyUpsellFreeUsersActive()
+                && shouldLaunchUpsellForFreeNonWoodstockUsers(prefs)) {
+            prefs.setTutorialViewed(false);
         }
+        if (!shouldLaunchStartupTutorial(isConnected, prefs.getSyncAccount() != null, z,
+                prefs.isForceSignupEnabled(), prefs.wasTutorialViewed())) {
+            return false;
+        }
+        startTutorialLaunchActivity(hostActivity, SignupNavigationContext.NEW_USER);
+        return true;
+    }
+
+    static boolean shouldLaunchStartupTutorial(boolean connected, boolean hasAccount,
+            boolean autoLoginWithoutAccount, boolean forceSignup, boolean tutorialViewed) {
+        if (!connected) {
+            return false;
+        }
+        return (autoLoginWithoutAccount && !hasAccount) || forceSignup || !tutorialViewed;
     }
 
     public static boolean shouldLaunchUpsellForFreeNonWoodstockUsers(MusicPreferences prefs) {
