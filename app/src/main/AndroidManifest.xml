@@ -105,6 +105,7 @@
             </intent-filter>
         </activity>
         <activity android:theme="@style/MusicSettingsActivityTheme" android:label="PlayPhoenixSrv" android:name="com.google.android.music.server.PlayPhoenixServerSettingsActivity" android:exported="false" android:process=":ui" android:parentActivityName="com.google.android.music.ui.settings.MusicSettingsActivity" android:resizeableActivity="true"/>
+        <activity android:theme="@style/MusicSettingsActivityTheme" android:label="PlayPhoenixSrv tracks" android:name="com.google.android.music.server.PlayPhoenixServerBrowserActivity" android:exported="false" android:process=":ui" android:parentActivityName="com.google.android.music.server.PlayPhoenixServerSettingsActivity" android:resizeableActivity="true"/>
         <activity-alias android:name="com.google.android.music.Settings.NetworkUsage" android:exported="true" android:process=":ui" android:targetActivity="com.google.android.music.ui.settings.MusicSettingsActivity" android:resizeableActivity="true">
             <intent-filter>
                 <action android:name="android.intent.action.MANAGE_NETWORK_USAGE"/>

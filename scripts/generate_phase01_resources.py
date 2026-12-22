@@ -145,6 +145,7 @@ def build_manifest_text() -> str:
             add_server_settings_activity = True
         elif add_server_settings_activity and stripped == "</activity>":
             out_lines.append('        <activity android:theme="@style/MusicSettingsActivityTheme" android:label="PlayPhoenixSrv" android:name="com.google.android.music.server.PlayPhoenixServerSettingsActivity" android:exported="false" android:process=":ui" android:parentActivityName="com.google.android.music.ui.settings.MusicSettingsActivity" android:resizeableActivity="true"/>')
+            out_lines.append('        <activity android:theme="@style/MusicSettingsActivityTheme" android:label="PlayPhoenixSrv tracks" android:name="com.google.android.music.server.PlayPhoenixServerBrowserActivity" android:exported="false" android:process=":ui" android:parentActivityName="com.google.android.music.server.PlayPhoenixServerSettingsActivity" android:resizeableActivity="true"/>')
             add_server_settings_activity = False
         if (
             stripped.startswith('<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"')

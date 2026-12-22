@@ -53,7 +53,7 @@ Google shut down Google Play Music consumer service in 2020. Source code being p
 
 ## PlayPhoenixSrv
 
-A self-hosted Node.js server is in [server/README.md](server/README.md). Run it with Node.js 20+ and PHOENIX_MUSIC_DIR set to an audio directory. In the app, open Settings > PlayPhoenixSrv, enter the server base URL, and use Test connection. Remote hosts require HTTPS. The server has no built-in authentication or TLS, so use a trusted HTTPS reverse proxy for remote access.
+A self-hosted Node.js server is in [server/README.md](server/README.md). Run it with Node.js 20+ and PHOENIX_MUSIC_DIR set to an audio directory. In the app, open Settings > PlayPhoenixSrv, enter the server base URL, use Test connection, then choose Browse tracks to search and stream its library. Remote hosts require HTTPS. The server has no built-in authentication or TLS, so use a trusted HTTPS reverse proxy for remote access.
 
 ## Build and test instructions
 

@@ -39,6 +39,9 @@ public final class PlayPhoenixServerSettingsActivity extends Activity {
         Button check = new Button(this);
         check.setText("Test connection");
         root.addView(check);
+        Button browse = new Button(this);
+        browse.setText("Browse tracks");
+        root.addView(browse);
         status = new TextView(this);
         root.addView(status);
         setContentView(root);
@@ -55,6 +58,18 @@ public final class PlayPhoenixServerSettingsActivity extends Activity {
         });
         check.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) { testConnection(); }
+        });
+        browse.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                try {
+                    PlayPhoenixServerConfig.setBaseUrl(PlayPhoenixServerSettingsActivity.this,
+                            urlInput.getText().toString());
+                    startActivity(new android.content.Intent(PlayPhoenixServerSettingsActivity.this,
+                            PlayPhoenixServerBrowserActivity.class));
+                } catch (IllegalArgumentException invalid) {
+                    status.setText(invalid.getMessage());
+                }
+            }
         });
     }
 
