@@ -1,0 +1,11 @@
+{
+  "tracks": [
+    {
+      "id": "sample-1",
+      "title": "Example audio file",
+      "url": "https://storage.example.com/music/example.mp3",
+      "mimeType": "audio/mpeg",
+      "size": 1234567
+    }
+  ]
+}
