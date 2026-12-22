@@ -1,0 +1,12 @@
+{
+  "name": "playphoenixsrv",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted local audio library server for PlayPhoenix",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

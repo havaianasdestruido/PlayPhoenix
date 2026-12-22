@@ -98,6 +98,7 @@ def build_manifest_text() -> str:
     raw = DECODED_MANIFEST.read_text(encoding="utf-8")
     lines = raw.splitlines()
     out_lines: list[str] = []
+    add_server_settings_activity = False
     seen_original_pkgs: set[str] = set()
     removed_uses_sdk = 0
     deduped_original_pkg = 0
@@ -140,6 +141,11 @@ def build_manifest_text() -> str:
                 restored_dollar_names += 1
 
         out_lines.append(line)
+        if 'android:name="com.google.android.music.ui.settings.MusicSettingsActivity"' in stripped:
+            add_server_settings_activity = True
+        elif add_server_settings_activity and stripped == "</activity>":
+            out_lines.append('        <activity android:theme="@style/MusicSettingsActivityTheme" android:label="PlayPhoenixSrv" android:name="com.google.android.music.server.PlayPhoenixServerSettingsActivity" android:exported="false" android:process=":ui" android:parentActivityName="com.google.android.music.ui.settings.MusicSettingsActivity" android:resizeableActivity="true"/>')
+            add_server_settings_activity = False
         if (
             stripped.startswith('<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"')
             and stripped.endswith("/>")

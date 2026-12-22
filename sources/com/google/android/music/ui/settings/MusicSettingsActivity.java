@@ -226,6 +226,11 @@ public class MusicSettingsActivity extends AppCompatPreferenceActivity implement
         this.mPreferenceScreen = (PreferenceScreen) findPreference("stream_settings");
         this.mAccountCategory = (PreferenceCategory) findPreference(getResources().getString(R.string.settings_catergory_account_key));
         this.mGeneralCategory = (PreferenceCategory) findPreference(getResources().getString(R.string.settings_catergory_general_key));
+        Preference serverSettings = new Preference(this);
+        serverSettings.setTitle("PlayPhoenixSrv");
+        serverSettings.setSummary("Choose and test a self-hosted music server");
+        serverSettings.setIntent(new Intent(this, com.google.android.music.server.PlayPhoenixServerSettingsActivity.class));
+        this.mGeneralCategory.addPreference(serverSettings);
         this.mNotificationsCategory = (PreferenceCategory) findPreference(getResources().getString(R.string.settings_category_notifications_key));
         this.mDownloadingCategory = (PreferenceCategory) findPreference(getResources().getString(R.string.settings_catergory_download_key));
         this.mWearCategory = (PreferenceCategory) findPreference(getResources().getString(R.string.settings_catergory_wear_key));

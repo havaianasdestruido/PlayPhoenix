@@ -2,9 +2,9 @@
 
 PlayPhoenix is a recovery project turning a decompiled snapshot of **Google Play Music 8.22.8261-1.P** (`com.google.android.music`, versionCode `82611`) into a reproducible, offline-capable local Android music player built with Gradle and verified on GitHub Actions.
 
-> **Current status — Phase 01 complete; Phase 02 is in progress.** Phase 02 has added API-aware audio permission handling, recovered several local-store/playback helpers, and added regression tests. See [`docs/PHASE_02_RUNTIME_RECOVERY.md`](docs/PHASE_02_RUNTIME_RECOVERY.md) for verified work and remaining acceptance blockers.
+> **Current status — Phase 01 complete; Phase 02 is in progress.** Phase 02 has added API-aware audio permissions, recovered local-store/playback helpers, fixed offline startup crashes, and added PlayPhoenixSrv with app-side URL selection and health checks. See [`docs/PHASE_02_RUNTIME_RECOVERY.md`](docs/PHASE_02_RUNTIME_RECOVERY.md) for verified work and remaining acceptance blockers.
 > All 6,983 active Java files compile cleanly, JVM unit tests pass, and GitHub Actions assembles and uploads `app-debug.apk` from a clean checkout without secrets or machine-local SDK config (see [`docs/PHASE_01_GRADLE_PORT.md`](docs/PHASE_01_GRADLE_PORT.md)).
-> **Important:** Runtime emulator launch, offline startup without a Google account, and end-to-end local audio playback have **not** been verified yet — 323 `Method not decompiled` stubs remain, including 41 tagged critical-path methods.
+> **Important:** Offline launch is verified on API 29 AOSP; end-to-end local playback and PlayPhoenixSrv track streaming from the app remain incomplete — 323 `Method not decompiled` stubs remain, including 41 tagged critical-path methods.
 
 ## Origin and provenance
 
@@ -50,6 +50,10 @@ Google shut down Google Play Music consumer service in 2020. Source code being p
 | `scripts/phase00_audit.py` | Stdlib-only baseline/immutability/ratchet auditor | Tooling |
 | `scripts/generate_phase01_resources.py` | Deterministic generator (`--check`) for the 8 overlay files under `app/src/main/` | Tooling |
 | `scripts/generate_fixture.py`, `tests/` | Deterministic CC0 440 Hz WAV test tone (2 s, 176,444 bytes) and Python unit tests | Test fixtures & tooling tests |
+
+## PlayPhoenixSrv
+
+A self-hosted Node.js server is in [server/README.md](server/README.md). Run it with Node.js 20+ and PHOENIX_MUSIC_DIR set to an audio directory. In the app, open Settings > PlayPhoenixSrv, enter the server base URL, and use Test connection. Remote hosts require HTTPS. The server has no built-in authentication or TLS, so use a trusted HTTPS reverse proxy for remote access.
 
 ## Build and test instructions
 
