@@ -304,7 +304,7 @@ public class HomeActivity extends BaseActivity {
         }
         this.mNautilusStatus = newStatus;
         registerMusicEventListeners();
-        if (this.mNautilusStatus == NautilusStatus.GOT_NAUTILUS) {
+        if (shouldShowLibraryForStatus(this.mNautilusStatus)) {
             if (getPreferences().isDownloadedOnlyMode() && !this.mTargetScreen.isInDownloadOnly()) {
                 Toast.makeText(this, R.string.content_not_available_offline, 0).show();
                 this.mTargetScreen = Screen.getHomeScreen();
@@ -312,6 +312,10 @@ public class HomeActivity extends BaseActivity {
             }
             showSingleFragmentScreen(this.mTargetScreen);
         }
+    }
+
+    static boolean shouldShowLibraryForStatus(NautilusStatus status) {
+        return status == NautilusStatus.GOT_NAUTILUS || status == NautilusStatus.UNAVAILABLE;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

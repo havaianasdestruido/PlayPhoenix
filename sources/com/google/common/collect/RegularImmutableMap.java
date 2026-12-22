@@ -42,126 +42,23 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct code enable 'Show inconsistent code' option in preferences
     */
-    public static java.lang.Object createHashTable(java.lang.Object[] r9, int r10, int r11, int r12) {
-        /*
-            r0 = 1
-            if (r10 != r0) goto Le
-            r10 = r9[r12]
-            r11 = r12 ^ 1
-            r9 = r9[r11]
-            com.google.common.collect.CollectPreconditions.checkEntryNotNull(r10, r9)
-            r9 = 0
-            return r9
-        Le:
-            int r0 = r11 + (-1)
-            r1 = 128(0x80, float:1.794E-43)
-            r2 = 0
-            r3 = -1
-            if (r11 > r1) goto L52
-            byte[] r11 = new byte[r11]
-            java.util.Arrays.fill(r11, r3)
-        L1c:
-            if (r2 >= r10) goto L51
-            int r1 = r2 * 2
-            int r1 = r1 + r12
-            r3 = r9[r1]
-            r4 = r1 ^ 1
-            r4 = r9[r4]
-            com.google.common.collect.CollectPreconditions.checkEntryNotNull(r3, r4)
-            int r5 = r3.hashCode()
-            int r5 = com.google.common.collect.Hashing.smear(r5)
-        L32:
-            r5 = r5 & r0
-            r6 = r11[r5]
-            r7 = 255(0xff, float:3.57E-43)
-            r6 = r6 & r7
-            if (r6 != r7) goto L41
-            byte r1 = (byte) r1
-            r11[r5] = r1
-            int r2 = r2 + 1
-            goto L1c
-        L41:
-            r7 = r9[r6]
-            boolean r7 = r7.equals(r3)
-            if (r7 != 0) goto L4c
-            int r5 = r5 + 1
-            goto L32
-        L4c:
-            java.lang.IllegalArgumentException r9 = duplicateKeyException(r3, r4, r9, r6)
-            throw r9
-        L51:
-            return r11
-        L52:
-            r1 = 32768(0x8000, float:4.5918E-41)
-            if (r11 > r1) goto L94
-            short[] r11 = new short[r11]
-            java.util.Arrays.fill(r11, r3)
-        L5d:
-            if (r2 >= r10) goto L93
-            int r1 = r2 * 2
-            int r1 = r1 + r12
-            r3 = r9[r1]
-            r4 = r1 ^ 1
-            r4 = r9[r4]
-            com.google.common.collect.CollectPreconditions.checkEntryNotNull(r3, r4)
-            int r5 = r3.hashCode()
-            int r5 = com.google.common.collect.Hashing.smear(r5)
-        L73:
-            r5 = r5 & r0
-            short r6 = r11[r5]
-            r7 = 65535(0xffff, float:9.1834E-41)
-            r6 = r6 & r7
-            if (r6 != r7) goto L83
-            short r1 = (short) r1
-            r11[r5] = r1
-            int r2 = r2 + 1
-            goto L5d
-        L83:
-            r7 = r9[r6]
-            boolean r7 = r7.equals(r3)
-            if (r7 != 0) goto L8e
-            int r5 = r5 + 1
-            goto L73
-        L8e:
-            java.lang.IllegalArgumentException r9 = duplicateKeyException(r3, r4, r9, r6)
-            throw r9
-        L93:
-            return r11
-        L94:
-            int[] r11 = new int[r11]
-            java.util.Arrays.fill(r11, r3)
-        L9a:
-            if (r2 >= r10) goto Lcb
-            int r1 = r2 * 2
-            int r1 = r1 + r12
-            r4 = r9[r1]
-            r5 = r1 ^ 1
-            r5 = r9[r5]
-            com.google.common.collect.CollectPreconditions.checkEntryNotNull(r4, r5)
-            int r6 = r4.hashCode()
-            int r6 = com.google.common.collect.Hashing.smear(r6)
-        Lb0:
-            r6 = r6 & r0
-            r7 = r11[r6]
-            if (r7 != r3) goto Lbb
-            r11[r6] = r1
-            int r2 = r2 + 1
-            goto L9a
-        Lbb:
-            r8 = r9[r7]
-            boolean r8 = r8.equals(r4)
-            if (r8 != 0) goto Lc6
-            int r6 = r6 + 1
-            goto Lb0
-        Lc6:
-            java.lang.IllegalArgumentException r9 = duplicateKeyException(r4, r5, r9, r7)
-            throw r9
-        Lcb:
-            return r11
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.RegularImmutableMap.createHashTable(java.lang.Object[], int, int, int):java.lang.Object");
+    public static Object createHashTable(Object[] values, int size, int tableSize, int keyOffset) {
+        if (size == 1) { CollectPreconditions.checkEntryNotNull(values[keyOffset], values[keyOffset ^ 1]); return null; }
+        int mask = tableSize - 1;
+        if (tableSize <= 128) {
+            byte[] table = new byte[tableSize]; java.util.Arrays.fill(table, (byte) -1);
+            for (int entry = 0; entry < size; entry++) { int keyIndex = entry * 2 + keyOffset; Object key = values[keyIndex]; Object value = values[keyIndex ^ 1]; CollectPreconditions.checkEntryNotNull(key, value); int slot = Hashing.smear(key.hashCode()) & mask; while ((table[slot] & 255) != 255) { int previous = table[slot] & 255; if (values[previous].equals(key)) throw duplicateKeyException(key, value, values, previous); slot = (slot + 1) & mask; } table[slot] = (byte) keyIndex; }
+            return table;
+        }
+        if (tableSize <= 32768) {
+            short[] table = new short[tableSize]; java.util.Arrays.fill(table, (short) -1);
+            for (int entry = 0; entry < size; entry++) { int keyIndex = entry * 2 + keyOffset; Object key = values[keyIndex]; Object value = values[keyIndex ^ 1]; CollectPreconditions.checkEntryNotNull(key, value); int slot = Hashing.smear(key.hashCode()) & mask; while ((table[slot] & 65535) != 65535) { int previous = table[slot] & 65535; if (values[previous].equals(key)) throw duplicateKeyException(key, value, values, previous); slot = (slot + 1) & mask; } table[slot] = (short) keyIndex; }
+            return table;
+        }
+        int[] table = new int[tableSize]; java.util.Arrays.fill(table, -1);
+        for (int entry = 0; entry < size; entry++) { int keyIndex = entry * 2 + keyOffset; Object key = values[keyIndex]; Object value = values[keyIndex ^ 1]; CollectPreconditions.checkEntryNotNull(key, value); int slot = Hashing.smear(key.hashCode()) & mask; while (table[slot] != -1) { int previous = table[slot]; if (values[previous].equals(key)) throw duplicateKeyException(key, value, values, previous); slot = (slot + 1) & mask; } table[slot] = keyIndex; }
+        return table;
     }
-
     private static IllegalArgumentException duplicateKeyException(Object key, Object value, Object[] alternatingKeysAndValues, int previousKeyIndex) {
         String valueOf = String.valueOf(key);
         String valueOf2 = String.valueOf(value);

@@ -36,12 +36,16 @@ public class Gservices {
             sCache = new HashMap<>();
             sVersionToken = new Object();
             sPreloaded = false;
-            contentResolver.registerContentObserver(CONTENT_URI, true, new ContentObserver(null) { // from class: com.google.android.gsf.Gservices.1
-                @Override // android.database.ContentObserver
-                public void onChange(boolean z) {
-                    Gservices.sInvalidateCache.set(true);
-                }
-            });
+            try {
+                contentResolver.registerContentObserver(CONTENT_URI, true, new ContentObserver(null) { // from class: com.google.android.gsf.Gservices.1
+                    @Override // android.database.ContentObserver
+                    public void onChange(boolean z) {
+                        Gservices.sInvalidateCache.set(true);
+                    }
+                });
+            } catch (SecurityException unavailable) {
+                Log.i("Gservices", "Gservices provider unavailable; using local defaults");
+            }
         } else if (sInvalidateCache.getAndSet(false)) {
             sCache.clear();
             sBooleanCache.clear();
@@ -79,7 +83,12 @@ public class Gservices {
                     return str2;
                 }
             }
-            Cursor query = contentResolver.query(CONTENT_URI, null, null, new String[]{str}, null);
+            Cursor query;
+            try {
+                query = contentResolver.query(CONTENT_URI, null, null, new String[]{str}, null);
+            } catch (SecurityException unavailable) {
+                return str2;
+            }
             if (query == null) {
                 return str2;
             }
@@ -204,7 +213,13 @@ public class Gservices {
     }
 
     public static Map<String, String> getStringsByPrefix(ContentResolver contentResolver, String... strArr) {
-        Cursor query = contentResolver.query(CONTENT_PREFIX_URI, null, null, strArr, null);
+        Cursor query;
+        try {
+            query = contentResolver.query(CONTENT_PREFIX_URI, null, null, strArr, null);
+        } catch (SecurityException unavailable) {
+            Log.i("Gservices", "Gservices provider unavailable; skipping remote configuration preload");
+            return new TreeMap();
+        }
         TreeMap treeMap = new TreeMap();
         if (query == null) {
             return treeMap;

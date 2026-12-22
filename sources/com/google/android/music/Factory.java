@@ -439,7 +439,10 @@ public class Factory {
     }
 
     private Factory(Context context) {
-        this.mApplicationContext = context.getApplicationContext();
+        Context applicationContext = context.getApplicationContext();
+        // A few boot-time callers use an Application before ContextWrapper has
+        // attached its base context. Keep the supplied Application in that case.
+        this.mApplicationContext = applicationContext != null ? applicationContext : context;
     }
 
     public static ApplicationVisibilityTracker getActivityVisibilityTracker(Context context) {

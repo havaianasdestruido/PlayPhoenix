@@ -42,9 +42,9 @@ public class ArtResolverImpl implements ArtResolver {
             }
         }
     };
-    private final ManagedBitmapCache mBitmapCache = ManagedBitmapCache.createInstance(getBitmapCacheSizeBytes());
+    private final ManagedBitmapCache mBitmapCache;
     private final Handler mBackgroundWorker = new LoggableHandler("ArtResolverWorker");
-    private final BitmapRenderer mBitmapRenderer = new BitmapRenderer(this.mBitmapCache);
+    private final BitmapRenderer mBitmapRenderer;
 
     private void initHandlers() {
         this.mAvailableHandlers.put(DocumentArtDescriptor.class, new DocumentArtDescriptorHandler(this.mContext));
@@ -64,6 +64,9 @@ public class ArtResolverImpl implements ArtResolver {
     /* JADX INFO: Access modifiers changed from: package-private */
     public ArtResolverImpl(Context appContext) {
         this.mContext = appContext;
+        // Instance field initializers run before the constructor assigns mContext.
+        this.mBitmapCache = ManagedBitmapCache.createInstance(getBitmapCacheSizeBytes());
+        this.mBitmapRenderer = new BitmapRenderer(this.mBitmapCache);
         this.mSourceBitmapLoader = new SourceBitmapLoader(appContext, this.mBitmapCache, this.mBackgroundWorker);
         initHandlers();
     }
